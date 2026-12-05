@@ -1,7 +1,9 @@
 import { useRef, useState, useEffect, useCallback, lazy, Suspense } from 'react'
-import { useParams, Link, useNavigate } from 'react-router-dom'
+import { useParams, Link, Navigate, useNavigate } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
 import { useProgress } from '../hooks/useProgress'
+import { useFamily } from '../hooks/useFamily'
+import { isAssigned } from '../lib/courseAccess'
 import { isNativeShell } from '../lib/nativeBridge'
 import { useFreeChoiceFinish } from '../hooks/useFreeChoiceFinish'
 import { getSnapshot as playback } from '../lib/playbackStore'
@@ -44,6 +46,7 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice }) {
   }, [slug, lessonNum])
   const { data, loading, error, retry } = useQuery(`${slug}/${number}`, load)
   const { course, lesson, allLessons = [] } = data || {}
+  const { active, assignments } = useFamily()
 
   // Load vocab; the stale flag stops a slow response for a previous lesson
   // from clobbering the current one
@@ -82,6 +85,8 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice }) {
   const prevLesson = allLessons.find(l => l.lesson_number === lessonNum - 1)
   const nextLesson = allLessons.find(l => l.lesson_number === lessonNum + 1)
   const isCompleted = lesson && progress[lesson.id]?.status === 'completed'
+
+  if (!finishPlan && course && !isAssigned(active, assignments, course.id)) return <Navigate to="/" replace />
 
   if (loading || error || !lesson) {
     return <div className="app-page">

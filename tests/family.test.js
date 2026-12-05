@@ -103,6 +103,9 @@ test('a child sees only assigned courses; parents and the unassigned see all or 
   assert.equal(visibleCourses(courses, profiles[2], assignments).length, 3)
   assert.equal(visibleCourses(courses, null, assignments).length, 3)
   assert.equal(isAssigned(profiles[1], assignments, 'czech'), false)
+  const freeChoice = { ...profiles[0], free_choice_profiles: { profile_id: 'zinc' } }
+  assert.deepEqual(visibleCourses(courses, freeChoice, assignments).map(c => c.id), ['spanish-kids', 'math'])
+  assert.equal(isAssigned(freeChoice, assignments, 'czech'), false)
 })
 test('assignments load with the family and only an unlocked parent can change them', async () => {
   const { create, assignments } = fixture(); const store = create(); await store.load()

@@ -12,7 +12,7 @@ try {
   const page = await context.newPage()
   const errors = []; page.on('pageerror', error => errors.push(error.message))
   await page.goto('http://127.0.0.1:5191/')
-  await page.evaluate(() => localStorage.clear()); await page.reload()
+  await page.evaluate(() => { localStorage.clear(); localStorage.setItem('fixture:course_assignments', JSON.stringify([{ profile_id: 'zinc', course_id: 'kids' }, { profile_id: 'zinc', course_id: 'math' }])) }); await page.reload()
   await page.getByRole('link', { name: 'Parent', exact: true }).click()
   await page.getByRole('button', { name: /^Rush/ }).click()
   await page.getByRole('link', {name:'Start'}).waitFor()
@@ -26,17 +26,26 @@ try {
   }
   await page.getByLabel('Switch kid').selectOption('zinc')
   assert.equal(await page.locator('.account-email').innerText(),'Zinc')
-  await page.getByRole('link', {name:/Harmony/}).waitFor()
-  assert.equal(await page.locator('.course-button').count(),7)
-  const audio = 'http://127.0.0.1:5191/course/harmony/lesson/3'
-  await page.goto(audio)
-  await page.getByRole('button',{name:'Mark complete'}).click()
-  await page.getByText('+10¢ 💵').waitFor()
-  await page.reload()
-  await page.getByRole('button',{name:'Mark complete'}).click()
-  await page.getByText('+5¢ 💵').waitFor()
+  await page.getByRole('link', {name:/Spanish Quest/}).waitFor()
+  assert.deepEqual(await page.locator('.course-button h2').allTextContents(), ['Spanish Quest','Math Facts'])
+  for (const path of ['/course/harmony', '/course/harmony/lesson/3']) {
+    await page.goto('http://127.0.0.1:5191' + path)
+    await page.waitForURL('http://127.0.0.1:5191/')
+  }
+  await page.goto('http://127.0.0.1:5191/course/math-facts')
+  await page.getByRole('heading', {name:'Math Facts'}).waitFor()
+  await page.goto('http://127.0.0.1:5191/course/math-facts/lesson/1')
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  for (let i = 0; i < 25 && !(await page.getByRole('heading', { name: 'Set complete!' }).count()); i++) {
+    await page.getByRole('button', { name: 'Check answer' }).waitFor()
+    const [a, op, b] = await page.getByTestId('answer').locator('xpath=..').locator('span').allInnerTexts()
+    for (const ch of String(op === '+' ? Number(a) + Number(b) : Number(a) - Number(b))) await page.getByRole('button', { name: ch, exact: true }).click()
+    await page.getByRole('button', { name: 'Check answer' }).click()
+    await page.getByText('Yes!').or(page.getByRole('heading', { name: 'Set complete!' })).first().waitFor(); await page.waitForTimeout(550)
+  }
+  assert.equal(await page.getByTestId('earned').innerText(), '+10¢ 💵')
   await page.goto('http://127.0.0.1:5191/parent')
   await page.getByLabel('Parent password').waitFor()
   assert.deepEqual(errors, [])
-  console.log('PASS: fixed daily plan, sibling switch and direct links guarded; no page errors')
+  console.log('PASS: Rush fixed daily plan, Zinc sees only his two assigned courses, direct links guarded; no page errors')
 } finally { await browser.close() }
