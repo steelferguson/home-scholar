@@ -2,7 +2,7 @@ export function hasFreeChoice(active) {
   return active?.role === 'child' && Boolean(active.free_choice_profiles?.profile_id)
 }
 export function isAssigned(active, assignments, courseId) {
-  if (!active || active.role !== 'child' || hasFreeChoice(active)) return true
+  if (!active || active.role !== 'child') return true
   return (assignments[active.id] || []).includes(courseId)
 }
 
