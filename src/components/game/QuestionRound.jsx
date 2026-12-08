@@ -80,6 +80,8 @@ function SightWord({ question, onDone }) {
   const [answered, setAnswered] = useState(false)
   const play = useCallback(() => speakEnglish(question.word, question.audio_url), [question])
   useEffect(() => { play() }, [play])
+  // No voice and no MP3: show the word so the question stays answerable (a matching game).
+  const audioAvailable = !!question.audio_url || canSpeak()
 
   const pick = (choice) => {
     if (answered) return
@@ -96,7 +98,7 @@ function SightWord({ question, onDone }) {
   return (
     <div>
       <button onClick={play} className="mx-auto flex items-center gap-3 bg-white rounded-full px-6 py-3 shadow-lg text-2xl font-bold text-indigo-700 hover:scale-105 transition mb-6 animate-bounce-in">
-        <span className="text-3xl">🔊</span>{answered ? question.word : 'Listen'}
+        <span className="text-3xl">🔊</span>{answered || !audioAvailable ? question.word : 'Listen'}
       </button>
       <div className="flex flex-col gap-4 max-w-sm mx-auto">
         {question.choices.map(choice => {
