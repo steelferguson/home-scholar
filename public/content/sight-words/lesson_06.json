@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Second Grade Words 2",
+  "icon": "📖",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "fast"
+    },
+    {
+      "es": "first"
+    },
+    {
+      "es": "five"
+    },
+    {
+      "es": "found"
+    },
+    {
+      "es": "gave"
+    },
+    {
+      "es": "goes"
+    },
+    {
+      "es": "green"
+    },
+    {
+      "es": "its"
+    },
+    {
+      "es": "made"
+    },
+    {
+      "es": "many"
+    },
+    {
+      "es": "off"
+    },
+    {
+      "es": "or"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sight-word",
+      "word": "fast",
+      "choices": [
+        "fast",
+        "from",
+        "five"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "off",
+      "choices": [
+        "once",
+        "old",
+        "off"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "goes",
+      "choices": [
+        "give",
+        "gave",
+        "goes"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "or",
+      "choices": [
+        "or",
+        "of",
+        "off"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "found",
+      "choices": [
+        "from",
+        "found",
+        "first"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "first",
+      "choices": [
+        "found",
+        "first",
+        "from"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "many",
+      "choices": [
+        "many",
+        "made",
+        "may"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "five",
+      "choices": [
+        "from",
+        "five",
+        "fast"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "its",
+      "choices": [
+        "sit",
+        "use",
+        "its"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "made",
+      "choices": [
+        "many",
+        "made",
+        "may"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "green",
+      "choices": [
+        "green",
+        "gave",
+        "going"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "gave",
+      "choices": [
+        "gave",
+        "give",
+        "goes"
+      ]
+    }
+  ]
+}

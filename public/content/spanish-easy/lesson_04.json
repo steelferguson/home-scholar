@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "La Comida",
+  "icon": "🍎",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "la manzana",
+      "en": "apple",
+      "emoji": "🍎"
+    },
+    {
+      "es": "el plátano",
+      "en": "banana",
+      "emoji": "🍌"
+    },
+    {
+      "es": "la leche",
+      "en": "milk",
+      "emoji": "🥛"
+    },
+    {
+      "es": "el pan",
+      "en": "bread",
+      "emoji": "🍞"
+    }
+  ],
+  "questions": [
+    {
+      "type": "tap-picture",
+      "prompt_es": "la manzana",
+      "prompt_en": "apple",
+      "choices": [
+        {
+          "emoji": "🍎",
+          "label": "la manzana"
+        },
+        {
+          "emoji": "🥛",
+          "label": "la leche"
+        },
+        {
+          "emoji": "🍞",
+          "label": "el pan"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tap-picture",
+      "prompt_es": "el plátano",
+      "prompt_en": "banana",
+      "choices": [
+        {
+          "emoji": "🍌",
+          "label": "el plátano"
+        },
+        {
+          "emoji": "🍎",
+          "label": "la manzana"
+        },
+        {
+          "emoji": "🍞",
+          "label": "el pan"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tap-picture",
+      "prompt_es": "la leche",
+      "prompt_en": "milk",
+      "choices": [
+        {
+          "emoji": "🍎",
+          "label": "la manzana"
+        },
+        {
+          "emoji": "🥛",
+          "label": "la leche"
+        },
+        {
+          "emoji": "🍌",
+          "label": "el plátano"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tap-picture",
+      "prompt_es": "el pan",
+      "prompt_en": "bread",
+      "choices": [
+        {
+          "emoji": "🍌",
+          "label": "el plátano"
+        },
+        {
+          "emoji": "🥛",
+          "label": "la leche"
+        },
+        {
+          "emoji": "🍞",
+          "label": "el pan"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "listen-choose",
+      "prompt_es": "la manzana",
+      "choices": [
+        {
+          "emoji": "🍎",
+          "label": "la manzana"
+        },
+        {
+          "emoji": "🍌",
+          "label": "el plátano"
+        },
+        {
+          "emoji": "🍞",
+          "label": "el pan"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "listen-choose",
+      "prompt_es": "el plátano",
+      "choices": [
+        {
+          "emoji": "🍌",
+          "label": "el plátano"
+        },
+        {
+          "emoji": "🍎",
+          "label": "la manzana"
+        },
+        {
+          "emoji": "🥛",
+          "label": "la leche"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "match-pairs",
+      "pairs": [
+        {
+          "es": "la manzana",
+          "emoji": "🍎"
+        },
+        {
+          "es": "el plátano",
+          "emoji": "🍌"
+        },
+        {
+          "es": "la leche",
+          "emoji": "🥛"
+        }
+      ]
+    }
+  ]
+}

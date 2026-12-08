@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import confetti from 'canvas-confetti'
-import { speakSpanish, canSpeak } from '../../lib/speech'
+import { speakSpanish, speakEnglish, canSpeak } from '../../lib/speech'
 
-const SUPPORTED_TYPES = new Set(['tap-picture', 'listen-choose', 'match-pairs', 'word-order'])
+const SUPPORTED_TYPES = new Set(['tap-picture', 'listen-choose', 'match-pairs', 'word-order', 'sight-word'])
 
 function shuffle(arr) {
   const a = [...arr]
@@ -66,6 +66,49 @@ function TapPicture({ question, hidePromptText, onDone }) {
             >
               <div className="text-6xl mb-1">{choice.emoji}</div>
               {(answered || isWrong) && <div className="text-sm font-bold text-gray-600">{choice.label}</div>}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+/* ---------- Sight word: hear an English word, tap it in print ---------- */
+function SightWord({ question, onDone }) {
+  const [wrong, setWrong] = useState([])
+  const [answered, setAnswered] = useState(false)
+  const play = useCallback(() => speakEnglish(question.word, question.audio_url), [question])
+  useEffect(() => { play() }, [play])
+  // No voice and no MP3: show the word so the question stays answerable (a matching game).
+  const audioAvailable = !!question.audio_url || canSpeak()
+
+  const pick = (choice) => {
+    if (answered) return
+    if (choice === question.word) {
+      setAnswered(true)
+      smallBurst()
+      setTimeout(() => onDone(wrong.length === 0), 1100)
+    } else {
+      setWrong(w => [...w, choice])
+      play()
+    }
+  }
+
+  return (
+    <div>
+      <button onClick={play} className="mx-auto flex items-center gap-3 bg-white rounded-full px-6 py-3 shadow-lg text-2xl font-bold text-indigo-700 hover:scale-105 transition mb-6 animate-bounce-in">
+        <span className="text-3xl">🔊</span>{answered || !audioAvailable ? question.word : 'Listen'}
+      </button>
+      <div className="flex flex-col gap-4 max-w-sm mx-auto">
+        {question.choices.map(choice => {
+          const isWrong = wrong.includes(choice)
+          const isRight = answered && choice === question.word
+          return (
+            <button key={choice} onClick={() => pick(choice)} disabled={isWrong || answered}
+              className={`rounded-3xl py-5 shadow-lg text-5xl font-bold text-indigo-900 transition ${
+                isRight ? 'bg-green-300 animate-pop' : isWrong ? 'bg-red-200 opacity-50 animate-shake' : 'bg-white hover:scale-105 active:scale-95'}`}>
+              {choice}
             </button>
           )
         })}
@@ -279,6 +322,9 @@ export default function QuestionRound({ questions: allQuestions, coinPerCorrect,
       )}
       {question.type === 'match-pairs' && (
         <MatchPairs key={index} question={question} onDone={handleDone} />
+      )}
+      {question.type === 'sight-word' && (
+        <SightWord key={index} question={question} onDone={handleDone} />
       )}
       {question.type === 'word-order' && (
         <WordOrder key={index} question={question} onDone={handleDone} />

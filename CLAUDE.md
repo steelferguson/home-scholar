@@ -35,7 +35,7 @@ math_practice (Math Facts: 20 typed answers on a keypad, misses come back).
   served by the app itself at `/content/...` — publishing content is a git
   push plus a lessons-table row (see below), NOT a storage upload
 - Kids game: `QuestionRound` (tap-picture, listen-choose, match-pairs,
-  word-order; audio via browser Spanish TTS, per-question `audio_url` field
+  word-order, sight-word (English, content `lang: "en"`); audio via browser Spanish TTS, per-question `audio_url` field
   reserved for pre-generated MP3s) → coins/streaks in `player_state` +
   `quiz_results` (hooks/usePlayerState.js) → `ArcadeGame` (kaplay platformer,
   collectibles carry the lesson's Spanish words)

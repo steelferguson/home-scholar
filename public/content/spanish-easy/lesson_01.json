@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Los Colores",
+  "icon": "🎨",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "rojo",
+      "en": "red",
+      "emoji": "🔴"
+    },
+    {
+      "es": "azul",
+      "en": "blue",
+      "emoji": "🔵"
+    },
+    {
+      "es": "verde",
+      "en": "green",
+      "emoji": "🟢"
+    },
+    {
+      "es": "amarillo",
+      "en": "yellow",
+      "emoji": "🟡"
+    }
+  ],
+  "questions": [
+    {
+      "type": "tap-picture",
+      "prompt_es": "rojo",
+      "prompt_en": "red",
+      "choices": [
+        {
+          "emoji": "🟡",
+          "label": "amarillo"
+        },
+        {
+          "emoji": "🔴",
+          "label": "rojo"
+        },
+        {
+          "emoji": "🟢",
+          "label": "verde"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tap-picture",
+      "prompt_es": "azul",
+      "prompt_en": "blue",
+      "choices": [
+        {
+          "emoji": "🟢",
+          "label": "verde"
+        },
+        {
+          "emoji": "🔵",
+          "label": "azul"
+        },
+        {
+          "emoji": "🔴",
+          "label": "rojo"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tap-picture",
+      "prompt_es": "verde",
+      "prompt_en": "green",
+      "choices": [
+        {
+          "emoji": "🔵",
+          "label": "azul"
+        },
+        {
+          "emoji": "🟡",
+          "label": "amarillo"
+        },
+        {
+          "emoji": "🟢",
+          "label": "verde"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tap-picture",
+      "prompt_es": "amarillo",
+      "prompt_en": "yellow",
+      "choices": [
+        {
+          "emoji": "🟡",
+          "label": "amarillo"
+        },
+        {
+          "emoji": "🔵",
+          "label": "azul"
+        },
+        {
+          "emoji": "🔴",
+          "label": "rojo"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "listen-choose",
+      "prompt_es": "rojo",
+      "choices": [
+        {
+          "emoji": "🟡",
+          "label": "amarillo"
+        },
+        {
+          "emoji": "🟢",
+          "label": "verde"
+        },
+        {
+          "emoji": "🔴",
+          "label": "rojo"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "listen-choose",
+      "prompt_es": "azul",
+      "choices": [
+        {
+          "emoji": "🟢",
+          "label": "verde"
+        },
+        {
+          "emoji": "🔵",
+          "label": "azul"
+        },
+        {
+          "emoji": "🟡",
+          "label": "amarillo"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "match-pairs",
+      "pairs": [
+        {
+          "es": "rojo",
+          "emoji": "🔴"
+        },
+        {
+          "es": "azul",
+          "emoji": "🔵"
+        },
+        {
+          "es": "verde",
+          "emoji": "🟢"
+        }
+      ]
+    }
+  ]
+}

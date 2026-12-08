@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "La Familia",
+  "icon": "👨‍👩‍👦",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "mamá",
+      "en": "mom",
+      "emoji": "👩"
+    },
+    {
+      "es": "papá",
+      "en": "dad",
+      "emoji": "👨"
+    },
+    {
+      "es": "el bebé",
+      "en": "baby",
+      "emoji": "👶"
+    },
+    {
+      "es": "la abuela",
+      "en": "grandma",
+      "emoji": "👵"
+    }
+  ],
+  "questions": [
+    {
+      "type": "tap-picture",
+      "prompt_es": "mamá",
+      "prompt_en": "mom",
+      "choices": [
+        {
+          "emoji": "👨",
+          "label": "papá"
+        },
+        {
+          "emoji": "👵",
+          "label": "la abuela"
+        },
+        {
+          "emoji": "👩",
+          "label": "mamá"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tap-picture",
+      "prompt_es": "papá",
+      "prompt_en": "dad",
+      "choices": [
+        {
+          "emoji": "👶",
+          "label": "el bebé"
+        },
+        {
+          "emoji": "👨",
+          "label": "papá"
+        },
+        {
+          "emoji": "👵",
+          "label": "la abuela"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tap-picture",
+      "prompt_es": "el bebé",
+      "prompt_en": "baby",
+      "choices": [
+        {
+          "emoji": "👶",
+          "label": "el bebé"
+        },
+        {
+          "emoji": "👨",
+          "label": "papá"
+        },
+        {
+          "emoji": "👩",
+          "label": "mamá"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tap-picture",
+      "prompt_es": "la abuela",
+      "prompt_en": "grandma",
+      "choices": [
+        {
+          "emoji": "👶",
+          "label": "el bebé"
+        },
+        {
+          "emoji": "👨",
+          "label": "papá"
+        },
+        {
+          "emoji": "👵",
+          "label": "la abuela"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "listen-choose",
+      "prompt_es": "mamá",
+      "choices": [
+        {
+          "emoji": "👩",
+          "label": "mamá"
+        },
+        {
+          "emoji": "👨",
+          "label": "papá"
+        },
+        {
+          "emoji": "👶",
+          "label": "el bebé"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "listen-choose",
+      "prompt_es": "papá",
+      "choices": [
+        {
+          "emoji": "👵",
+          "label": "la abuela"
+        },
+        {
+          "emoji": "👨",
+          "label": "papá"
+        },
+        {
+          "emoji": "👶",
+          "label": "el bebé"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "match-pairs",
+      "pairs": [
+        {
+          "es": "mamá",
+          "emoji": "👩"
+        },
+        {
+          "es": "papá",
+          "emoji": "👨"
+        },
+        {
+          "es": "el bebé",
+          "emoji": "👶"
+        }
+      ]
+    }
+  ]
+}

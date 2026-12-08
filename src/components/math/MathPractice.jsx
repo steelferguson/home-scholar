@@ -37,7 +37,7 @@ export default function MathPractice({ lesson, onExit, onComplete, finishPlan, e
   const [summary, setSummary] = useState(null)
   const session = useMemo(() => {
     if (!content || !stats.ready) return null
-    return createSession(buildSet(allFacts(content.operation), stats.stats, content.questions || 20))
+    return createSession(buildSet(allFacts(content.operation, content.max), stats.stats, content.questions || 20))
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [content, stats.ready, round])
 
@@ -117,10 +117,17 @@ export default function MathPractice({ lesson, onExit, onComplete, finishPlan, e
         {wrong && <span className="text-red-400 line-through decoration-8 bg-red-950/40 rounded-2xl px-4" data-testid="wrong">{feedback.typed}</span>}
         <span className={`min-w-[2ch] text-center rounded-2xl px-4 ${wrong ? 'bg-yellow-300 text-teal-900 ring-8 ring-yellow-200/60' : 'bg-white/20'}`} data-testid="answer">{wrong ? feedback.fact.answer : (typed || '\u00a0')}</span>
       </div>
+      {content.dots && <Dots a={display.a} b={display.b} />}
       <p className={`text-2xl font-bold h-8 ${wrong ? 'text-red-300' : ''}`}>{wrong ? `Not quite. It’s ${feedback.fact.answer}. You’ll see this one again.` : flash ? 'Yes!' : '\u00a0'}</p>
       {wrong
         ? <button onClick={next} className="bg-yellow-300 text-teal-900 text-2xl font-extrabold rounded-full px-12 py-4 shadow-lg">Got it</button>
         : <Keypad value={typed} onChange={setTyped} onSubmit={submit} />}
     </div>
   </div>
+}
+
+// Counting help for the youngest: one dot per unit, the two numbers in two colors.
+function Dots({ a, b }) {
+  const row = (n, color) => <span className="flex gap-1">{Array.from({ length: n }, (_, i) => <span key={i} className={`w-6 h-6 rounded-full ${color}`} />)}</span>
+  return <div className="flex items-center gap-4 min-h-6" data-testid="dots" aria-hidden="true">{row(a, 'bg-yellow-300')}<span className="text-2xl font-bold">+</span>{row(b, 'bg-sky-300')}</div>
 }

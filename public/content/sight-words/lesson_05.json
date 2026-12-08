@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Second Grade Words 1",
+  "icon": "📖",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "always"
+    },
+    {
+      "es": "around"
+    },
+    {
+      "es": "because"
+    },
+    {
+      "es": "been"
+    },
+    {
+      "es": "before"
+    },
+    {
+      "es": "best"
+    },
+    {
+      "es": "both"
+    },
+    {
+      "es": "buy"
+    },
+    {
+      "es": "call"
+    },
+    {
+      "es": "cold"
+    },
+    {
+      "es": "does"
+    },
+    {
+      "es": "don't"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sight-word",
+      "word": "call",
+      "choices": [
+        "could",
+        "call",
+        "cold"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "both",
+      "choices": [
+        "both",
+        "been",
+        "best"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "around",
+      "choices": [
+        "around",
+        "after",
+        "always"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "always",
+      "choices": [
+        "around",
+        "always",
+        "again"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "cold",
+      "choices": [
+        "cold",
+        "call",
+        "could"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "been",
+      "choices": [
+        "best",
+        "both",
+        "been"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "does",
+      "choices": [
+        "don't",
+        "were",
+        "does"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "because",
+      "choices": [
+        "because",
+        "before",
+        "best"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "don't",
+      "choices": [
+        "does",
+        "found",
+        "don't"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "best",
+      "choices": [
+        "both",
+        "best",
+        "been"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "before",
+      "choices": [
+        "both",
+        "before",
+        "because"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "buy",
+      "choices": [
+        "best",
+        "buy",
+        "by"
+      ]
+    }
+  ]
+}

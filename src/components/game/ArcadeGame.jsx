@@ -14,7 +14,7 @@ const isTouchDevice = () => typeof window !== 'undefined'
 
 // Timed 2D platformer reward round. Collectible coins carry the lesson's
 // Spanish words — grabbing one says the word out loud.
-export default function ArcadeGame({ words, seconds, onEnd }) {
+export default function ArcadeGame({ words, seconds, lang, onEnd }) {
   const canvasRef = useRef(null)
   const controlsRef = useRef({ left: false, right: false })
   const gameRef = useRef(null)
@@ -194,7 +194,7 @@ export default function ArcadeGame({ words, seconds, onEnd }) {
       k.destroy(coin)
       setScore(s => s + 1)
       setLastWord(coin.word)
-      speakSpanish(coin.word)
+      speakSpanish(coin.word, undefined, lang)
     })
 
     player.onCollide('spike', hurt)

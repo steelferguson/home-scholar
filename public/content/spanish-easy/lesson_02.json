@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Los Números",
+  "icon": "🔢",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "uno",
+      "en": "one",
+      "emoji": "1️⃣"
+    },
+    {
+      "es": "dos",
+      "en": "two",
+      "emoji": "2️⃣"
+    },
+    {
+      "es": "tres",
+      "en": "three",
+      "emoji": "3️⃣"
+    },
+    {
+      "es": "cuatro",
+      "en": "four",
+      "emoji": "4️⃣"
+    },
+    {
+      "es": "cinco",
+      "en": "five",
+      "emoji": "5️⃣"
+    }
+  ],
+  "questions": [
+    {
+      "type": "tap-picture",
+      "prompt_es": "uno",
+      "prompt_en": "one",
+      "choices": [
+        {
+          "emoji": "5️⃣",
+          "label": "cinco"
+        },
+        {
+          "emoji": "3️⃣",
+          "label": "tres"
+        },
+        {
+          "emoji": "1️⃣",
+          "label": "uno"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tap-picture",
+      "prompt_es": "dos",
+      "prompt_en": "two",
+      "choices": [
+        {
+          "emoji": "3️⃣",
+          "label": "tres"
+        },
+        {
+          "emoji": "4️⃣",
+          "label": "cuatro"
+        },
+        {
+          "emoji": "2️⃣",
+          "label": "dos"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tap-picture",
+      "prompt_es": "tres",
+      "prompt_en": "three",
+      "choices": [
+        {
+          "emoji": "4️⃣",
+          "label": "cuatro"
+        },
+        {
+          "emoji": "3️⃣",
+          "label": "tres"
+        },
+        {
+          "emoji": "2️⃣",
+          "label": "dos"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tap-picture",
+      "prompt_es": "cuatro",
+      "prompt_en": "four",
+      "choices": [
+        {
+          "emoji": "4️⃣",
+          "label": "cuatro"
+        },
+        {
+          "emoji": "1️⃣",
+          "label": "uno"
+        },
+        {
+          "emoji": "2️⃣",
+          "label": "dos"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tap-picture",
+      "prompt_es": "cinco",
+      "prompt_en": "five",
+      "choices": [
+        {
+          "emoji": "4️⃣",
+          "label": "cuatro"
+        },
+        {
+          "emoji": "5️⃣",
+          "label": "cinco"
+        },
+        {
+          "emoji": "3️⃣",
+          "label": "tres"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "listen-choose",
+      "prompt_es": "uno",
+      "choices": [
+        {
+          "emoji": "5️⃣",
+          "label": "cinco"
+        },
+        {
+          "emoji": "1️⃣",
+          "label": "uno"
+        },
+        {
+          "emoji": "3️⃣",
+          "label": "tres"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "listen-choose",
+      "prompt_es": "dos",
+      "choices": [
+        {
+          "emoji": "1️⃣",
+          "label": "uno"
+        },
+        {
+          "emoji": "4️⃣",
+          "label": "cuatro"
+        },
+        {
+          "emoji": "2️⃣",
+          "label": "dos"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "match-pairs",
+      "pairs": [
+        {
+          "es": "uno",
+          "emoji": "1️⃣"
+        },
+        {
+          "es": "dos",
+          "emoji": "2️⃣"
+        },
+        {
+          "es": "tres",
+          "emoji": "3️⃣"
+        }
+      ]
+    }
+  ]
+}

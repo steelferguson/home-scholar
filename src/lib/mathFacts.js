@@ -1,12 +1,12 @@
 // Math Facts: single-digit addition (0+0..9+9) and the matching subtraction
-// (0-0..18-9). A set is 20 fresh questions; facts a child misses come back
+// (0-0..18-9). `max` lowers the top number for younger kids (5 gives 0+0..5+5). A set is 20 fresh questions; facts a child misses come back
 // more often. Pure functions so the rules can be unit tested.
 export const SET_SIZE = 20
 export const DECK_SLUG = 'math-facts'
 
-export function allFacts(operation) {
+export function allFacts(operation, max = 9) {
   const facts = []
-  for (let a = 0; a <= 9; a++) for (let b = 0; b <= 9; b++) {
+  for (let a = 0; a <= max; a++) for (let b = 0; b <= max; b++) {
     if (operation !== 'subtraction') facts.push({ key: `${a}+${b}`, a, b, op: '+', answer: a + b })
     if (operation !== 'addition') facts.push({ key: `${a + b}-${b}`, a: a + b, b, op: '-', answer: a })
   }

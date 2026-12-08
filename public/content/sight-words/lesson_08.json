@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Second Grade Words 4",
+  "icon": "📖",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "use"
+    },
+    {
+      "es": "very"
+    },
+    {
+      "es": "wash"
+    },
+    {
+      "es": "which"
+    },
+    {
+      "es": "why"
+    },
+    {
+      "es": "wish"
+    },
+    {
+      "es": "work"
+    },
+    {
+      "es": "would"
+    },
+    {
+      "es": "write"
+    },
+    {
+      "es": "your"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sight-word",
+      "word": "wish",
+      "choices": [
+        "wish",
+        "work",
+        "were"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "your",
+      "choices": [
+        "stop",
+        "were",
+        "your"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "very",
+      "choices": [
+        "very",
+        "take",
+        "goes"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "why",
+      "choices": [
+        "walk",
+        "why",
+        "wash"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "would",
+      "choices": [
+        "write",
+        "would",
+        "which"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "which",
+      "choices": [
+        "which",
+        "write",
+        "would"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "write",
+      "choices": [
+        "write",
+        "would",
+        "which"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "work",
+      "choices": [
+        "wish",
+        "wash",
+        "work"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "wash",
+      "choices": [
+        "walk",
+        "work",
+        "wash"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "use",
+      "choices": [
+        "us",
+        "upon",
+        "use"
+      ]
+    }
+  ]
+}

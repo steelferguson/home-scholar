@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "First Grade Words 3",
+  "icon": "📖",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "live"
+    },
+    {
+      "es": "may"
+    },
+    {
+      "es": "of"
+    },
+    {
+      "es": "old"
+    },
+    {
+      "es": "once"
+    },
+    {
+      "es": "open"
+    },
+    {
+      "es": "over"
+    },
+    {
+      "es": "put"
+    },
+    {
+      "es": "round"
+    },
+    {
+      "es": "some"
+    },
+    {
+      "es": "stop"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sight-word",
+      "word": "round",
+      "choices": [
+        "read",
+        "right",
+        "round"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "old",
+      "choices": [
+        "once",
+        "old",
+        "off"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "may",
+      "choices": [
+        "may",
+        "made",
+        "many"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "live",
+      "choices": [
+        "live",
+        "goes",
+        "let"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "stop",
+      "choices": [
+        "stop",
+        "some",
+        "sing"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "once",
+      "choices": [
+        "open",
+        "over",
+        "once"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "some",
+      "choices": [
+        "stop",
+        "sing",
+        "some"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "of",
+      "choices": [
+        "old",
+        "or",
+        "of"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "over",
+      "choices": [
+        "open",
+        "once",
+        "over"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "put",
+      "choices": [
+        "put",
+        "his",
+        "pull"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "open",
+      "choices": [
+        "once",
+        "open",
+        "over"
+      ]
+    }
+  ]
+}

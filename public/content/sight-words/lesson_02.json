@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "First Grade Words 2",
+  "icon": "📖",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "give"
+    },
+    {
+      "es": "going"
+    },
+    {
+      "es": "had"
+    },
+    {
+      "es": "has"
+    },
+    {
+      "es": "her"
+    },
+    {
+      "es": "him"
+    },
+    {
+      "es": "his"
+    },
+    {
+      "es": "how"
+    },
+    {
+      "es": "just"
+    },
+    {
+      "es": "know"
+    },
+    {
+      "es": "let"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sight-word",
+      "word": "going",
+      "choices": [
+        "give",
+        "going",
+        "green"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "just",
+      "choices": [
+        "from",
+        "just",
+        "open"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "him",
+      "choices": [
+        "how",
+        "him",
+        "his"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "his",
+      "choices": [
+        "his",
+        "has",
+        "had"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "let",
+      "choices": [
+        "let",
+        "buy",
+        "live"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "give",
+      "choices": [
+        "give",
+        "goes",
+        "gave"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "how",
+      "choices": [
+        "had",
+        "how",
+        "him"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "had",
+      "choices": [
+        "has",
+        "his",
+        "had"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "her",
+      "choices": [
+        "his",
+        "her",
+        "has"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "has",
+      "choices": [
+        "his",
+        "has",
+        "how"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "know",
+      "choices": [
+        "been",
+        "know",
+        "best"
+      ]
+    }
+  ]
+}
