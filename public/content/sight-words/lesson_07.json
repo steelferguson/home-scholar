@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Second Grade Words 3",
+  "icon": "📖",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "pull"
+    },
+    {
+      "es": "read"
+    },
+    {
+      "es": "right"
+    },
+    {
+      "es": "sing"
+    },
+    {
+      "es": "sit"
+    },
+    {
+      "es": "sleep"
+    },
+    {
+      "es": "tell"
+    },
+    {
+      "es": "their"
+    },
+    {
+      "es": "these"
+    },
+    {
+      "es": "those"
+    },
+    {
+      "es": "upon"
+    },
+    {
+      "es": "us"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sight-word",
+      "word": "us",
+      "choices": [
+        "upon",
+        "us",
+        "use"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "read",
+      "choices": [
+        "round",
+        "right",
+        "read"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "right",
+      "choices": [
+        "round",
+        "read",
+        "right"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "upon",
+      "choices": [
+        "use",
+        "upon",
+        "us"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "tell",
+      "choices": [
+        "tell",
+        "then",
+        "take"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "sleep",
+      "choices": [
+        "stop",
+        "sing",
+        "sleep"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "these",
+      "choices": [
+        "these",
+        "think",
+        "thank"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "pull",
+      "choices": [
+        "put",
+        "pull",
+        "many"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "those",
+      "choices": [
+        "those",
+        "their",
+        "think"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "sing",
+      "choices": [
+        "some",
+        "stop",
+        "sing"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "sit",
+      "choices": [
+        "sing",
+        "some",
+        "sit"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "their",
+      "choices": [
+        "these",
+        "their",
+        "thank"
+      ]
+    }
+  ]
+}

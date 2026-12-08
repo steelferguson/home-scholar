@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "First Grade Words 4",
+  "icon": "📖",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "take"
+    },
+    {
+      "es": "thank"
+    },
+    {
+      "es": "them"
+    },
+    {
+      "es": "then"
+    },
+    {
+      "es": "think"
+    },
+    {
+      "es": "walk"
+    },
+    {
+      "es": "were"
+    },
+    {
+      "es": "when"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sight-word",
+      "word": "when",
+      "choices": [
+        "wish",
+        "walk",
+        "when"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "thank",
+      "choices": [
+        "these",
+        "those",
+        "thank"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "walk",
+      "choices": [
+        "when",
+        "walk",
+        "wash"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "them",
+      "choices": [
+        "tell",
+        "them",
+        "then"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "take",
+      "choices": [
+        "them",
+        "tell",
+        "take"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "think",
+      "choices": [
+        "think",
+        "those",
+        "thank"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "were",
+      "choices": [
+        "wash",
+        "work",
+        "were"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "then",
+      "choices": [
+        "them",
+        "then",
+        "tell"
+      ]
+    }
+  ]
+}

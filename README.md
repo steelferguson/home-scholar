@@ -4,9 +4,14 @@ A web app for self-paced audio learning — language courses, music theory, and 
 
 ## Status
 
-_Last updated: 2026-11-14_
+_Last updated: 2026-12-07_
 
 **Live** (database migrated + seeded on the production Supabase project):
+- **Jett's courses** (age 5, free choice): `easy-math` (addition 0-5, ten
+  questions, counting dots on set 1), `spanish-easy` (colors, numbers, family,
+  food; three picture choices), `sight-words` (all 87 Dolch first and second
+  grade words; hear a word, tap it). Seeded by `scripts/seed_jett_courses.sql`,
+  which also creates Jett if missing and puts him on free choice.
 - **Kids wallet** — real cents: 10¢ for a finished lesson or practice set, 5¢
   for a lesson again, 50¢ a day (midnight Central). `award_wallet()` in
   `scripts/setup_wallet.sql` is the one place that decides an award;

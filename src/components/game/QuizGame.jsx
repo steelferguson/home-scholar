@@ -89,6 +89,7 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
         <ArcadeGame
           words={content.words || []}
           seconds={arcadeSeconds}
+          lang={content.lang}
           onEnd={() => setScreen('results')}
         />
       </Suspense>
@@ -132,7 +133,9 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
             {roundResult.correct === roundResult.total ? '🏆' : roundResult.correct >= roundResult.total / 2 ? '🌟' : '💪'}
           </div>
           <h1 className="text-4xl font-black text-white drop-shadow mb-2">
-            {roundResult.correct === roundResult.total ? '¡Perfecto!' : '¡Muy bien!'}
+            {content.lang === 'en'
+              ? (roundResult.correct === roundResult.total ? 'Perfect!' : 'Great job!')
+              : (roundResult.correct === roundResult.total ? '¡Perfecto!' : '¡Muy bien!')}
           </h1>
           <p className="text-white text-2xl font-bold mb-1">
             {roundResult.correct} / {roundResult.total} first try

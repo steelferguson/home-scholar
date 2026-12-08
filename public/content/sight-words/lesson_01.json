@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "First Grade Words 1",
+  "icon": "📖",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "after"
+    },
+    {
+      "es": "again"
+    },
+    {
+      "es": "an"
+    },
+    {
+      "es": "any"
+    },
+    {
+      "es": "as"
+    },
+    {
+      "es": "ask"
+    },
+    {
+      "es": "by"
+    },
+    {
+      "es": "could"
+    },
+    {
+      "es": "every"
+    },
+    {
+      "es": "fly"
+    },
+    {
+      "es": "from"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sight-word",
+      "word": "an",
+      "choices": [
+        "as",
+        "an",
+        "ask"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "by",
+      "choices": [
+        "best",
+        "buy",
+        "by"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "after",
+      "choices": [
+        "again",
+        "after",
+        "around"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "as",
+      "choices": [
+        "an",
+        "as",
+        "ask"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "fly",
+      "choices": [
+        "five",
+        "fly",
+        "fast"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "from",
+      "choices": [
+        "from",
+        "five",
+        "fast"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "could",
+      "choices": [
+        "call",
+        "could",
+        "cold"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "any",
+      "choices": [
+        "any",
+        "as",
+        "ask"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "ask",
+      "choices": [
+        "any",
+        "ask",
+        "as"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "every",
+      "choices": [
+        "sleep",
+        "think",
+        "every"
+      ]
+    },
+    {
+      "type": "sight-word",
+      "word": "again",
+      "choices": [
+        "again",
+        "after",
+        "around"
+      ]
+    }
+  ]
+}

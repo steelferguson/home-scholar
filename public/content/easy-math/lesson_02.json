@@ -1,0 +1,6 @@
+{
+  "type": "math_practice",
+  "operation": "addition",
+  "max": 5,
+  "questions": 10
+}

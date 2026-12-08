@@ -50,3 +50,9 @@ test('stat rows add to what is stored', () => {
     { card_key: '0+1', correct_count: 4, incorrect_count: 3 },
   ])
 })
+test('Easy Math: max 5 gives the 36 facts 0+0..5+5, sums 0-10', () => {
+  const facts = allFacts('addition', 5)
+  assert.equal(facts.length, 36)
+  assert.ok(facts.every(f => f.a <= 5 && f.b <= 5 && f.answer === f.a + f.b && f.answer <= 10))
+  assert.equal(buildSet(facts, {}, 10).length, 10)
+})
