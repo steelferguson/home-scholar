@@ -1,0 +1,122 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Mutton Busting",
+  "genre": "realistic",
+  "icon": "🐑",
+  "lexile_estimate": 580,
+  "word_count": 293,
+  "skills": [
+    "comp.evidence",
+    "craft.figurative",
+    "comp.inference",
+    "vocab.context",
+    "lit.character"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Hank had been to the county rodeo every spring of his life. He had watched cowboys ride bucking broncos and rope calves. This year, for the first time, Hank was going to ride, too. He had signed up for mutton busting."
+    },
+    {
+      "id": "p2",
+      "text": "Mutton busting is a rodeo event for little kids. Instead of riding a horse or a bull, kids ride a sheep! The sheep runs across the arena, and the kid hangs on as long as possible. At this rodeo, the longest ride would win a shiny belt buckle."
+    },
+    {
+      "id": "p3",
+      "text": "Behind the gate, a helper buckled a helmet on Hank's head and a padded vest around his chest. Hank's knees felt like jelly. \"What if I fall?\" he asked his dad. Dad grinned. \"Everybody falls,\" he said. \"That's the whole show.\""
+    },
+    {
+      "id": "p4",
+      "text": "The helper lifted Hank onto a fluffy white sheep named Marshmallow. Hank lay forward, hugged the sheep's neck, and grabbed two big handfuls of wool. Then the gate swung open."
+    },
+    {
+      "id": "p5",
+      "text": "Marshmallow took off like a rocket. Hank bounced up and down. The crowd cheered. He held on past the first barrel. He held on past the rodeo clown. Then Marshmallow made a sharp turn, and Hank slid right off into the soft dirt. Thump!"
+    },
+    {
+      "id": "p6",
+      "text": "For a second, Hank lay there with dirt on his nose. Then he heard the announcer. \"Let's hear it for Hank Miller, with a ride of six seconds!\" The crowd clapped and whistled. Hank jumped up and waved both arms."
+    },
+    {
+      "id": "p7",
+      "text": "Hank did not win the belt buckle. A tiny girl in pink boots rode for nine seconds and won it. But Hank got a ribbon, a sticker, and a dirt mustache that he would not wash off until bedtime. \"Next year,\" he told Marshmallow, \"I'm going for ten seconds.\""
+    }
+  ],
+  "glossary": {
+    "broncos": "wild horses that kick and jump",
+    "arena": "a big open space where people watch shows or games",
+    "announcer": "a person who talks to the crowd over a speaker"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How did Hank feel before his ride? Tap the sentence that shows it.",
+      "answer": "p3.s2"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Hank won the belt buckle.",
+      "answer": "no",
+      "evidence": "p7.s1"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Hank's mom took pictures of his ride.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "craft.figurative",
+      "prompt": "The story says, \"Marshmallow took off like a rocket.\" What does that mean?",
+      "choices": [
+        "The sheep started running very fast.",
+        "The sheep jumped high into the sky.",
+        "The sheep made a loud booming noise."
+      ],
+      "answer": 0,
+      "evidence": "p5.s1"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Dad say, \"That's the whole show\"?",
+      "choices": [
+        "He wanted Hank to stay home.",
+        "Falling off is part of the fun.",
+        "The rodeo was almost over."
+      ],
+      "answer": 1,
+      "evidence": "p3.s5"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The sheep runs across the \"arena.\" What is an arena?",
+      "word": "arena",
+      "choices": [
+        "a pen where the sheep sleep at night",
+        "a long road out to a farm",
+        "an open space where crowds watch"
+      ],
+      "answer": 2,
+      "evidence": "p2"
+    },
+    {
+      "id": "q7",
+      "type": "short_response",
+      "skill": "lit.character",
+      "prompt": "How did Hank feel at the end of the story? How do you know?"
+    }
+  ]
+}

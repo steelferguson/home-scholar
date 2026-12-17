@@ -1,0 +1,107 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Telling Time, Then and Now",
+  "genre": "informational",
+  "icon": "⏰",
+  "lexile_estimate": 555,
+  "word_count": 300,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "info.cause_effect",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "What time is it? Today, you can find out in a snap. Just look at a clock, a watch, or a phone. But long ago, there were no clocks. People still needed to know the time, so they found clever ways to tell it."
+    },
+    {
+      "id": "p2",
+      "text": "One of the oldest ways was to watch shadows. People stood a pole straight up in the ground. As the Sun moved across the sky, the pole's shadow moved, too. In the early morning, the shadow was long. Around noon, it was short. A shadow clock like this is called a sundial. A sundial worked well on sunny days, but it did not work at night or when it was cloudy."
+    },
+    {
+      "id": "p3",
+      "text": "People also used water to tell time. They filled a bowl that had a tiny hole in the bottom. The water dripped out slowly. Marks inside the bowl showed how much time had passed. An hourglass works in a similar way, but it uses sand. All the sand takes the same amount of time to fall each time you turn it over."
+    },
+    {
+      "id": "p4",
+      "text": "Today, many clocks have two hands. The short hand points to the hour. The long hand points to the minutes. It takes the long hand one hour to go all the way around. There are 60 minutes in one hour and 24 hours in one day. People split the day into two halves. The hours after midnight and before noon are a.m. hours. The hours after noon and before midnight are p.m. hours."
+    },
+    {
+      "id": "p5",
+      "text": "Why do clocks matter so much? They help people do things together. Trains and buses leave at certain times. Nurses know when to give medicine. Your family knows when to get to the game before it starts. Without clocks, it would be hard to meet anyone on time!"
+    }
+  ],
+  "glossary": {
+    "sundial": "a clock that uses a shadow from the Sun to show the time",
+    "hourglass": "a glass with sand that runs from the top half to the bottom half",
+    "similar": "almost the same"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What was one problem with a sundial? Tap the sentence that tells you.",
+      "answer": "p2.s7"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "On a clock with hands, the long hand points to the hour.",
+      "answer": "no",
+      "evidence": "p4.s2"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Sailors used hourglasses on their ships.",
+      "answer": "not_said",
+      "evidence": "p3"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "It is 3 o'clock in the afternoon. Is that an a.m. or a p.m. time?",
+      "choices": [
+        "a.m., because it is in the daytime",
+        "a.m., because the Sun is out",
+        "p.m., because it is after noon"
+      ],
+      "answer": 2,
+      "evidence": "p4.s8"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "info.cause_effect",
+      "prompt": "Why does the article say clocks matter?",
+      "choices": [
+        "They help people do things together.",
+        "They make a nice ticking sound.",
+        "They tell what the weather will be."
+      ],
+      "answer": 0,
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "An hourglass works in a \"similar\" way to the water bowl. What does similar mean?",
+      "word": "similar",
+      "choices": [
+        "much slower and older",
+        "almost the same",
+        "very different"
+      ],
+      "answer": 1,
+      "evidence": "p3"
+    }
+  ]
+}

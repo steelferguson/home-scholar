@@ -1,0 +1,127 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Rabbit and Coyote at the Pond",
+  "genre": "folktale",
+  "icon": "🐰",
+  "lexile_estimate": 630,
+  "word_count": 291,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "lit.character",
+    "vocab.context",
+    "lit.theme"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "This is a tale told in Mexico and in many places in the American Southwest. Long ago, Rabbit was nibbling clover in a field when Coyote crept up behind him and grabbed him by the ears."
+    },
+    {
+      "id": "p2",
+      "text": "\"At last!\" Coyote said, licking his lips. \"I will have rabbit for supper.\""
+    },
+    {
+      "id": "p3",
+      "text": "Rabbit's heart was pounding, but he kept his voice calm. \"Oh, Coyote,\" he said, \"I am much too small and skinny to fill your belly. Let me go, and tonight I will show you something much better. I know where there is a cheese as big as a wagon wheel.\""
+    },
+    {
+      "id": "p4",
+      "text": "Coyote loved cheese more than anything. His stomach rumbled. \"Show me,\" he growled. \"But if you are lying, I will eat you twice.\""
+    },
+    {
+      "id": "p5",
+      "text": "When the full moon rose, Rabbit led Coyote to a still pond. There, shining in the water, was a big, round, yellow circle. \"There it is,\" Rabbit whispered. \"But it is at the bottom of the pond. You will have to drink up the water to reach it.\""
+    },
+    {
+      "id": "p6",
+      "text": "Coyote was so greedy that he did not stop to think. He began to lap up the water with his long tongue. He drank and drank. His belly grew as round as a drum. Still the cheese stayed at the bottom. \"Keep going,\" Rabbit said. \"You are almost there!\""
+    },
+    {
+      "id": "p7",
+      "text": "Coyote drank until he was so full that he could not move. He lay on the bank, groaning, with his belly sloshing. That was when Rabbit hopped away into the dark, laughing to himself."
+    },
+    {
+      "id": "p8",
+      "text": "The cheese, of course, was only the moon shining on the water. Some people say that is why, even today, Coyote looks up at the moon and howls. He is still upset that he never got his cheese."
+    }
+  ],
+  "glossary": {
+    "clover": "a small plant with three round leaves",
+    "greedy": "wanting more than you need",
+    "lap": "drink by flicking the tongue, like a dog",
+    "sloshing": "splashing around inside"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What was the \"cheese\" really? Tap the sentence that tells you.",
+      "answer": "p8.s1"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Rabbit told Coyote that he was big and fat.",
+      "answer": "no",
+      "evidence": "p3.s2"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Rabbit had played tricks on Coyote before.",
+      "answer": "not_said",
+      "evidence": "p3"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "What was Rabbit's real reason for telling Coyote to drink the pond?",
+      "choices": [
+        "to help Coyote reach the cheese at the bottom",
+        "to make Coyote too full to chase him",
+        "because Coyote was very thirsty"
+      ],
+      "answer": 1,
+      "evidence": "p7.s3"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "lit.character",
+      "prompt": "Which word best tells what Rabbit is like?",
+      "choices": [
+        "clever",
+        "lazy",
+        "greedy"
+      ],
+      "answer": 0,
+      "evidence": "p5"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Coyote was \"greedy.\" What does greedy mean?",
+      "word": "greedy",
+      "choices": [
+        "very sleepy and slow",
+        "kind and willing to share",
+        "wanting more than you need"
+      ],
+      "answer": 2,
+      "evidence": "p6"
+    },
+    {
+      "id": "q7",
+      "type": "short_response",
+      "skill": "lit.theme",
+      "prompt": "What lesson could Coyote learn from this story?"
+    }
+  ]
+}

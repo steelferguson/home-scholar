@@ -1,0 +1,134 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "How to Measure a Room with Your Feet",
+  "genre": "how_to",
+  "icon": "🦶",
+  "lexile_estimate": 560,
+  "word_count": 268,
+  "skills": [
+    "info.order",
+    "comp.evidence",
+    "comp.inference",
+    "info.text_features",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "How long is your bedroom? You could find out with a tape measure. But you can also measure it with something you carry everywhere: your feet! This activity will also show you why people need units that are always the same size."
+    },
+    {
+      "id": "p2",
+      "text": "You will need: your feet in socks, a sheet of paper, a pencil, a grown-up, and a ruler."
+    },
+    {
+      "id": "p3",
+      "text": "Step 1: Stand with your heels against one wall. Put one foot right in front of the other, heel touching toe, and walk in a straight line across the room."
+    },
+    {
+      "id": "p4",
+      "text": "Step 2: Count each step out loud until your toes touch the other wall. If the last step does not fit, count it as a half. Write down your number."
+    },
+    {
+      "id": "p5",
+      "text": "Step 3: Now ask a grown-up to do the same thing. Write down that number, too."
+    },
+    {
+      "id": "p6",
+      "text": "Step 4: Compare the two numbers. Which one is bigger? The grown-up's feet are longer, so the grown-up needs fewer steps to cross the room. Your feet are shorter, so your number is bigger. The room did not change, but the numbers did!"
+    },
+    {
+      "id": "p7",
+      "text": "Step 5: Measure one of your feet with a ruler. A second grader's foot is often about seven or eight inches long. Most rulers are 12 inches long, and 12 inches make one foot. A yardstick is three feet long."
+    },
+    {
+      "id": "p8",
+      "text": "Long ago, people really did measure with body parts, like hands and feet. But everyone's feet are a different size, so their measurements did not match. That is why we use units like inches and feet today. An inch is always the same size, no matter who is measuring."
+    }
+  ],
+  "glossary": {
+    "heels": "the back parts of your feet",
+    "compare": "look at things to see how they are alike or different",
+    "yardstick": "a measuring stick that is three feet long",
+    "units": "amounts used for measuring, like inches and feet"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put the steps in order.",
+      "items": [
+        "Stand with your heels against a wall.",
+        "Walk heel to toe across the room and count.",
+        "Have a grown-up do the same thing.",
+        "Compare the two numbers.",
+        "Measure your foot with a ruler."
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why does a grown-up need fewer steps? Tap the sentence that tells you.",
+      "answer": "p6.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A yardstick is two feet long.",
+      "answer": "no",
+      "evidence": "p7.s4"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A meter stick is a little longer than a yardstick.",
+      "answer": "not_said",
+      "evidence": "p7"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Ruby walked across her room in 15 steps. Her dad did it in 10 steps. Why are the numbers different?",
+      "choices": [
+        "Dad walked across a much bigger room.",
+        "Ruby forgot to walk heel to toe.",
+        "Dad's feet are longer than Ruby's."
+      ],
+      "answer": 2,
+      "evidence": "p6"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "info.text_features",
+      "prompt": "Why does this how-to have numbered steps?",
+      "choices": [
+        "so you do the steps in order",
+        "so you know how long the room is",
+        "so you can skip the hard parts"
+      ],
+      "answer": 0,
+      "evidence": "p3"
+    },
+    {
+      "id": "q7",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Step 4 says to \"compare\" the two numbers. What does compare mean?",
+      "word": "compare",
+      "choices": [
+        "add them together",
+        "see how they are alike or different",
+        "write them very neatly"
+      ],
+      "answer": 1,
+      "evidence": "p6"
+    }
+  ]
+}

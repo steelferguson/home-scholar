@@ -1,110 +1,120 @@
 {
   "type": "reading_passage",
   "schema_version": 1,
-  "title": "The North Wind and the Sun",
+  "title": "The Crow and the Pitcher",
   "genre": "fable",
-  "icon": "🌬️",
-  "lexile_estimate": 480,
-  "word_count": 209,
+  "icon": "🐦",
+  "lexile_estimate": 500,
+  "word_count": 225,
   "skills": [
-    "lit.theme",
     "comp.evidence",
+    "comp.retell",
     "comp.inference",
-    "vocab.context"
+    "vocab.context",
+    "lit.theme"
   ],
   "passage": [
     {
       "id": "p1",
-      "text": "One cool morning, the North Wind and the Sun began to argue. \"I am the strongest,\" the North Wind boasted. \"I can bend trees and blow hats right off of heads.\" The Sun just smiled. \"Let's have a contest,\" she said. \"Do you see that traveler walking down the road? Whoever can get his coat off is the strongest.\""
+      "text": "It had not rained for many weeks. The ponds had dried up, and the creeks were only cracked mud. A crow flew from place to place, looking for something to drink. She was so thirsty that her wings felt heavy."
     },
     {
       "id": "p2",
-      "text": "The North Wind went first. He puffed out his cheeks and blew a cold, howling gust. Leaves flew off the trees. The traveler shivered and pulled his coat tighter. The North Wind blew harder and harder. But the harder he blew, the tighter the traveler held his coat."
+      "text": "At last, she spotted a tall clay pitcher sitting in a garden. She flew down and peeked inside. There was water at the bottom! But the pitcher was tall and narrow, and the water was low. The crow pushed her beak in as far as it would go. She still could not reach the water."
     },
     {
       "id": "p3",
-      "text": "At last, the North Wind gave up. He was so tired that he could only whisper. \"Your turn,\" he puffed."
+      "text": "She tried to tip the pitcher over, but it was too heavy. She pecked at its side, but the clay was too hard. The crow was tired and hot. She almost gave up and flew away."
     },
     {
       "id": "p4",
-      "text": "The Sun came out from behind a cloud. She did not push or shout. She simply shone down, warm and gentle. The traveler loosened his scarf. Then he unbuttoned his coat. Soon he was so warm that he took off his coat and sat down to rest in the shade of a tree."
+      "text": "Then she noticed some small pebbles on the garden path. The crow had an idea. She picked up a pebble in her beak and dropped it into the pitcher. Plunk! She dropped in another, and another. With each pebble, the water rose a tiny bit higher."
     },
     {
       "id": "p5",
-      "text": "The North Wind was amazed. \"How did you do that?\" he asked. \"I did not force him,\" said the Sun. \"Being gentle and patient can do what force cannot.\""
+      "text": "The crow kept working, one pebble at a time. It took a long time, but she did not stop. At last, the water was high enough. She dipped in her beak and drank until she was full."
+    },
+    {
+      "id": "p6",
+      "text": "The moral of the story: Little by little does the trick."
     }
   ],
   "glossary": {
-    "boasted": "bragged that he was the best",
-    "gust": "a sudden, strong puff of wind",
-    "patient": "able to wait calmly without getting upset"
+    "pitcher": "a tall jug for holding and pouring water",
+    "narrow": "thin, not wide",
+    "pebbles": "small, smooth stones"
   },
   "questions": [
     {
       "id": "q1",
-      "type": "choice",
-      "skill": "lit.theme",
-      "prompt": "What lesson does this fable teach?",
-      "choices": [
-        "Always wear a warm coat when it is windy.",
-        "Being gentle can work better than force.",
-        "The loudest one always wins a contest."
-      ],
-      "answer": 1,
-      "evidence": "p5.s4"
-    },
-    {
-      "id": "q2",
       "type": "find_evidence",
       "skill": "comp.evidence",
-      "prompt": "What did the traveler do when the North Wind blew? Tap a sentence that tells you.",
+      "prompt": "Why could the crow not drink at first? Tap a sentence that tells you.",
       "answer": [
         "p2.s4",
         "p2.s6"
       ]
     },
     {
-      "id": "q3",
+      "id": "q2",
       "type": "in_text",
       "skill": "comp.evidence",
-      "statement": "The North Wind blew the traveler's hat away.",
-      "answer": "not_said",
-      "evidence": "p2"
+      "statement": "The crow broke the pitcher with her beak.",
+      "answer": "no",
+      "evidence": "p3.s2"
+    },
+    {
+      "id": "q3",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "The crow flew around looking for water.",
+        "She found a pitcher in a garden.",
+        "She tried to tip the pitcher over.",
+        "She dropped pebbles into the pitcher.",
+        "She drank until she was full."
+      ]
     },
     {
       "id": "q4",
-      "type": "in_text",
-      "skill": "comp.evidence",
-      "statement": "The Sun shouted at the traveler to take off his coat.",
-      "answer": "no",
-      "evidence": "p4.s2"
-    },
-    {
-      "id": "q5",
       "type": "choice",
       "skill": "comp.inference",
-      "prompt": "Why did the traveler take off his coat?",
+      "prompt": "Why did the water in the pitcher rise?",
       "choices": [
-        "The warm sun made him too hot.",
-        "The wind finally pulled it off.",
-        "He wanted to lend it to a friend."
+        "The pebbles took up space inside.",
+        "Rain had fallen into the top of it.",
+        "The crow tipped it on its side."
       ],
       "answer": 0,
       "evidence": "p4.s6"
     },
     {
-      "id": "q6",
+      "id": "q5",
       "type": "vocab_context",
       "skill": "vocab.context",
-      "prompt": "What does \"boasted\" mean in this fable?",
-      "word": "boasted",
+      "prompt": "What does \"narrow\" mean in this fable?",
+      "word": "narrow",
       "choices": [
-        "said something softly and kindly",
-        "asked a question very politely",
-        "bragged that he was the best"
+        "very old and cracked",
+        "full to the top",
+        "thin, not wide"
       ],
       "answer": 2,
-      "evidence": "p1"
+      "evidence": "p2"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What lesson does this fable teach?",
+      "choices": [
+        "Never drink water from a pitcher.",
+        "Keep trying, one small step at a time.",
+        "Always fly away when a job is hard."
+      ],
+      "answer": 1,
+      "evidence": "p6"
     }
   ]
 }

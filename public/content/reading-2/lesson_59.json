@@ -1,0 +1,122 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Three Tacos, Four Cousins",
+  "genre": "play",
+  "icon": "🌮",
+  "lexile_estimate": 545,
+  "word_count": 265,
+  "skills": [
+    "lit.drama",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "lit.plot"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "CHARACTERS: ABUELA, the grandmother. Four cousins: LUCÍA, who is nine; TOMÁS, who is eight; and the twins, NICO and NINA, who are six.\nSETTING: Abuela's kitchen on a Sunday morning. A plate on the table holds three breakfast tacos."
+    },
+    {
+      "id": "p2",
+      "text": "TOMÁS: (sniffing the air) Breakfast tacos! Egg and potato, my favorite!\nLUCÍA: Wait. There are only three tacos. And there are four of us."
+    },
+    {
+      "id": "p3",
+      "text": "NICO: I'm the fastest. Whoever grabs one first gets one!\nNINA: No fair! You always win races.\nLUCÍA: I'm the oldest, so I should get one for sure."
+    },
+    {
+      "id": "p4",
+      "text": "ABUELA: (wiping her hands on her apron) My, my. Listen to all this noise. Do you know what this is called? When there is not enough of something for everyone who wants it, that is called scarcity.\nTOMÁS: Scare-city? It does sound scary. I am very hungry."
+    },
+    {
+      "id": "p5",
+      "text": "ABUELA: Then let's fix it. I could make more, but I have only two tortillas left.\nNINA: Then we would have five tacos. Five tacos still cannot be shared the same for four of us.\nLUCÍA: (thinking) What if we cut the tacos? If we cut each taco into four pieces, how many pieces would there be?"
+    },
+    {
+      "id": "p6",
+      "text": "NICO: (counting on his fingers) Four, eight, twelve! Twelve pieces!\nTOMÁS: And twelve pieces split four ways is three pieces each. That's fair!"
+    },
+    {
+      "id": "p7",
+      "text": "ABUELA: (cutting the tacos) Very good. Everyone gets the same.\n(The cousins each take three pieces and eat.)\nNINA: (with a full mouth) Abuela, what about the two tortillas?\nABUELA: (smiling) Those are for me. I am hungry, too!"
+    }
+  ],
+  "glossary": {
+    "scarcity": "not having enough of something for everyone who wants it",
+    "apron": "a cloth worn over clothes to keep them clean while cooking",
+    "tortillas": "thin, round, flat breads used to make tacos"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.drama",
+      "prompt": "In a play, what does the SETTING tell you?",
+      "choices": [
+        "which character talks first and last",
+        "where and when the play happens",
+        "how the tacos were cooked"
+      ],
+      "answer": 1,
+      "evidence": "p1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What does scarcity mean? Tap the sentence where Abuela explains it.",
+      "answer": "p4.s4"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "There were five tacos on the plate at the start.",
+      "answer": "no",
+      "evidence": "p1.s4"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Abuela made the tacos that morning.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why was Nina not happy with the idea of making two more tacos?",
+      "choices": [
+        "Five tacos would not be fair for four kids.",
+        "Five tacos would be too much food.",
+        "She did not like the egg and potato tacos at all."
+      ],
+      "answer": 0,
+      "evidence": "p5.s4"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Abuela wiped her hands on her \"apron.\" What is an apron?",
+      "word": "apron",
+      "choices": [
+        "a small towel used for drying wet dishes",
+        "a big plate for serving food",
+        "a cloth worn over clothes while cooking"
+      ],
+      "answer": 2,
+      "evidence": "p4"
+    },
+    {
+      "id": "q7",
+      "type": "short_response",
+      "skill": "lit.plot",
+      "prompt": "What was the cousins' problem, and how did they solve it?"
+    }
+  ]
+}

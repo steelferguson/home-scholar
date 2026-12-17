@@ -16,7 +16,7 @@ INSERT INTO public.lessons (course_id, lesson_number, title, lesson_type, conten
 SELECT c.id, v.n, v.title, 'reading_passage', v.url
 FROM public.courses c
 JOIN (VALUES
-  (31, 'The North Wind and the Sun', '/content/reading-2/lesson_31.json'),
+  (31, 'The Crow and the Pitcher', '/content/reading-2/lesson_31.json'),
   (32, 'The Sun, the Moon, and the Stars', '/content/reading-2/lesson_32.json'),
   (33, 'The Stomp Rocket', '/content/reading-2/lesson_33.json'),
   (34, 'Why the Sun and the Moon Live in the Sky', '/content/reading-2/lesson_34.json'),

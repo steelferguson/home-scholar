@@ -1,0 +1,125 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Let Kids Help Cook Dinner",
+  "genre": "persuasive",
+  "icon": "🍳",
+  "lexile_estimate": 595,
+  "word_count": 267,
+  "skills": [
+    "info.persuade",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Who makes dinner at your house? In many homes, grown-ups do all the cooking while kids wait at the table. I think that should change. Kids should help cook dinner, at least once a week. Here is why."
+    },
+    {
+      "id": "p2",
+      "text": "First, cooking is a sneaky way to practice math. A recipe might ask for two cups of flour, half a cup of milk, or three teaspoons of sugar. You have to measure carefully, or the food will not turn out right. If you double a recipe to feed more people, you have to add. Cooks use math every single day."
+    },
+    {
+      "id": "p3",
+      "text": "Second, cooking teaches you to keep track of time. Muffins might need to bake for twenty minutes. Rice might need to simmer on the stove for fifteen. A good cook checks the clock or sets a timer so nothing burns."
+    },
+    {
+      "id": "p4",
+      "text": "Third, kids who help cook are often more willing to try new foods. If you chopped the peppers yourself, you might be curious to see how they taste. You might even find a new favorite!"
+    },
+    {
+      "id": "p5",
+      "text": "Finally, cooking together is a way to help your family. When everyone pitches in, dinner is ready sooner, and the grown-ups get a little rest. Plus, it feels great to say, \"I made this!\""
+    },
+    {
+      "id": "p6",
+      "text": "Of course, kitchens have hot stoves and sharp knives. Kids should always cook with a grown-up nearby. They can start with safe jobs, like washing vegetables, stirring, and setting the table."
+    },
+    {
+      "id": "p7",
+      "text": "Cooking builds math skills, teaches time, opens the door to new foods, and helps the whole family. So tonight, walk into the kitchen and ask, \"How can I help?\""
+    }
+  ],
+  "glossary": {
+    "recipe": "directions that tell how to make a food",
+    "simmer": "cook slowly with small bubbles, just below boiling",
+    "willing": "ready and happy to do something",
+    "curious": "wanting to know or find out"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.persuade",
+      "prompt": "What does the author want kids to do?",
+      "choices": [
+        "cook dinner all by themselves",
+        "eat only foods they have chopped",
+        "help a grown-up cook dinner"
+      ],
+      "answer": 2,
+      "evidence": "p1.s4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Find a reason the author gives about math. Tap the sentence.",
+      "answer": [
+        "p2.s1",
+        "p2.s5"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The author says kids should cook alone so they learn faster.",
+      "answer": "no",
+      "evidence": "p6.s2"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Many grown-up cooks learned to cook when they were kids.",
+      "answer": "not_said",
+      "evidence": "p7"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why does the author say a good cook checks the clock?",
+      "choices": [
+        "so the food does not burn",
+        "so dinner is done before bedtime",
+        "so the flour is measured right"
+      ],
+      "answer": 0,
+      "evidence": "p3.s4"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "A \"recipe\" might ask for two cups of flour. What is a recipe?",
+      "word": "recipe",
+      "choices": [
+        "a tool for stirring soup",
+        "directions for making a food",
+        "a list of things to buy at the store"
+      ],
+      "answer": 1,
+      "evidence": "p2"
+    },
+    {
+      "id": "q7",
+      "type": "short_response",
+      "skill": "info.persuade",
+      "prompt": "Do you agree with the author? Give one reason from the text."
+    }
+  ]
+}
