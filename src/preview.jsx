@@ -9,6 +9,7 @@ import './index.css'
 const ArcadeGame = lazy(() => import('./components/game/ArcadeGame'))
 const ItemGallery = lazy(() => import('./components/cog/ItemGallery'))
 const ReadingPassage = lazy(() => import('./components/reading/ReadingPassage'))
+const WordWork = lazy(() => import('./components/words/WordWork'))
 
 // Dev-only harness: preview local content JSONs (content/**) through the real
 // lesson components without Supabase or uploads. Run `npm run dev` and open
@@ -118,6 +119,15 @@ function Preview() {
     return (
       <Suspense fallback={<div className="min-h-screen bg-purple-700 flex items-center justify-center text-white text-2xl">Loading...</div>}>
         <ReadingPassage key={selected.key} content={selected.content} onExit={() => setSelected(null)} onFinish={async () => null} />
+      </Suspense>
+    )
+  }
+
+  // Word work: the real player; no spelling stats, finishing saves and pays nothing.
+  if (selected.content.type === 'word_work') {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-orange-500 flex items-center justify-center text-white text-2xl">Loading...</div>}>
+        <WordWork key={selected.key} content={selected.content} onExit={() => setSelected(null)} onFinish={async () => null} />
       </Suspense>
     )
   }
