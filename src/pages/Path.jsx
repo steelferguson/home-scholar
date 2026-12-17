@@ -41,7 +41,7 @@ const EMOJI = {
   'lit.character': '🦁', 'lit.plot': '🧩', 'lit.setting': '🏞️', 'lit.theme': '💎', 'lit.poetry': '🎵', 'lit.drama': '🎭',
   'comp.evidence': '🔍', 'comp.key_details': '🗝️', 'comp.retell': '📜', 'comp.connect': '🔗', 'comp.inference': '🕵️',
   'comp.predict': '🔮', 'comp.compare_texts': '⚖️', 'info.central_idea': '🎯', 'info.text_features': '🏷️', 'info.order': '🪜',
-  'info.cause_effect': '💥', 'info.persuasive': '📣', 'craft.purpose': '🤔', 'craft.point_of_view': '👀',
+  'info.cause_effect': '💥', 'info.persuade': '📣', 'craft.figurative': '🎨', 'craft.purpose': '🤔', 'craft.point_of_view': '👀',
   'facts.strategy.fact_family': '🏠', 'time.read': '⏰', 'money.count': '🪙', 'mult.concept.arrays': '🔳',
 }
 const iconFor = skill => {
