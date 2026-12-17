@@ -31,8 +31,7 @@ const MATCH_PROMPTS = {
 }
 const promptFor = activity => activity.prompt || (activity.kind === 'match' ? MATCH_PROMPTS[activity.relation] : DEFAULT_PROMPTS[activity.kind]) || ''
 
-const mainBase = 'flex-1 w-full max-w-2xl mx-auto px-4 flex flex-col gap-5'
-const main = `${mainBase} pb-44`
+const main = 'flex-1 w-full max-w-2xl mx-auto px-4 flex flex-col gap-5 pb-44'
 
 // ---------------- spell ----------------
 
@@ -42,7 +41,7 @@ export function SpellActivity({ activity, stats, rng, track, onProgress, onDone 
   const driver = useStepDriver(() => pickWords(activity.words, stats, activity.count, rng), w => w.word, track, onDone, onProgress)
   const apostrophe = activity.words.some(w => w.word.includes("'"))
   return <SpellStep key={driver.turn} step={driver.step} returning={driver.returning} counter={driver.counter}
-    prompt={promptFor(activity)} apostrophe={apostrophe} keyboard={activity.keyboard} onNext={driver.finishStep} />
+    prompt={canSpeak() ? promptFor(activity) : 'Look at the word, hide it, then spell it.'} apostrophe={apostrophe} keyboard={activity.keyboard} onNext={driver.finishStep} />
 }
 
 function SpellStep({ step, returning, counter, prompt, apostrophe, keyboard, onNext }) {
@@ -64,7 +63,7 @@ function SpellStep({ step, returning, counter, prompt, apostrophe, keyboard, onN
   const where = findWordInSentence(step.sentence, step.word)
   const blank = <span className={`inline-block min-w-[4ch] mx-1 px-2 rounded-lg border-b-4 ${result?.correct ? 'border-green-500 bg-green-100 text-green-900' : 'border-orange-400 bg-orange-50 text-transparent'}`}>{result?.correct ? where?.form : '____'}</span>
 
-  return <main className={`${mainBase} pb-4`}>
+  return <main className="flex-1 w-full max-w-2xl mx-auto px-4 pb-3 flex flex-col gap-3 [@media(min-height:900px)]:gap-5">
     <Prompt text={prompt} counter={counter} />
     {peek ? <div className="rounded-3xl bg-white text-stone-900 p-6 shadow-xl flex flex-col items-center gap-4 text-center">
       <p className="text-lg font-bold text-orange-800">Look at the word. Then hide it and spell it.</p>
@@ -193,7 +192,7 @@ export function SortActivity({ activity, rng, track, onProgress, onDone }) {
     <div className={`grid gap-2 sm:gap-3 ${activity.bins.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
       {activity.bins.map((bin, b) => <button key={`${bin.id}-${note?.shake === bin.id ? note.n : 0}`} type="button" onClick={() => drop(bin.id)} data-bin={bin.id}
         className={`min-h-36 rounded-3xl border-4 p-2 sm:p-3 flex flex-col items-center gap-2 text-left shadow-lg ${BIN_COLORS[b]} ${note?.shake === bin.id ? 'animate-shake' : ''} ${note?.bin === bin.id ? 'ring-4 ring-yellow-300' : ''} ${selected !== null ? 'cursor-pointer' : ''}`}>
-        <span className="text-3xl sm:text-4xl font-black">{bin.label}</span>
+        <span className={`font-black text-center leading-tight ${bin.label.length > 6 ? 'text-xl sm:text-2xl' : 'text-3xl sm:text-4xl'}`}>{bin.label}</span>
         {bin.hint && <span className="text-sm sm:text-base font-semibold opacity-80 text-center">{bin.hint}</span>}
         <span className="flex flex-wrap justify-center gap-1">
           {cards.filter(card => placed[card.id]?.bin === bin.id).map(card => <span key={card.id}
@@ -204,7 +203,7 @@ export function SortActivity({ activity, rng, track, onProgress, onDone }) {
     <p className={`min-h-8 text-center text-xl font-bold ${note?.tone === 'oops' ? 'text-yellow-100' : ''}`} role="status">{note?.text || (left.length ? (selected === null ? 'Tap a word.' : 'Now tap its box.') : '')}</p>
     <div className="flex flex-wrap justify-center gap-3">
       {left.map(card => <button key={card.id} type="button" onClick={() => { setSelected(card.id); setNote(null) }} data-card={card.word} aria-pressed={selected === card.id}
-        className={`rounded-2xl px-5 py-3 text-3xl font-extrabold shadow-md transition ${selected === card.id ? 'bg-yellow-300 text-orange-950 ring-4 ring-white -translate-y-1' : 'bg-white text-stone-900'}`}>{card.word}</button>)}
+        className={`rounded-2xl font-extrabold shadow-md transition ${card.word.length > 12 ? 'w-full px-4 py-2.5 text-xl sm:text-2xl text-left' : 'px-5 py-3 text-3xl'} ${selected === card.id ? 'bg-yellow-300 text-orange-950 ring-4 ring-white -translate-y-1' : 'bg-white text-stone-900'}`}>{card.word}</button>)}
     </div>
     {left.length === 0 && <FeedbackBar tone="good" title="All sorted! 🎉" onAction={onDone} />}
   </main>
@@ -237,8 +236,8 @@ export function MatchActivity({ activity, rng, track, onProgress, onDone }) {
     setPick({ left: null, right: null })
   }
 
-  const card = (selected, done, wobble) => `w-full min-h-16 rounded-2xl px-3 py-3 text-2xl sm:text-3xl font-extrabold shadow-md transition ${
-    done ? 'bg-green-300 text-green-950 opacity-80' : selected ? 'bg-yellow-300 text-orange-950 ring-4 ring-white' : 'bg-white text-stone-900'} ${wobble ? 'animate-shake' : ''}`
+  const card = (selected, done, wobble) => `w-full min-h-16 rounded-2xl disabled:opacity-100! px-3 py-3 text-2xl sm:text-3xl font-extrabold shadow-md transition ${
+    done ? 'bg-green-200 text-green-900 shadow-none' : selected ? 'bg-yellow-300 text-orange-950 ring-4 ring-white' : 'bg-white text-stone-900'} ${wobble ? 'animate-shake' : ''}`
   return <main className={main}>
     <Prompt text={promptFor(activity)} counter={`${matched.length} / ${total}`} />
     <div className="grid grid-cols-2 gap-3">
@@ -322,9 +321,9 @@ function ContextStep({ step, returning, counter, prompt, onNext }) {
   return <main className={main}>
     <Prompt text={prompt} counter={counter} />
     <p className="rounded-3xl bg-amber-50 text-stone-900 px-5 py-5 text-2xl sm:text-3xl leading-relaxed shadow-xl" data-testid="context-sentence">
-      {step.sentence.slice(0, at)}<span className="font-extrabold underline decoration-orange-500 decoration-4 underline-offset-4">{step.word}</span>{step.sentence.slice(at + step.word.length)}
+      {step.sentence.slice(0, at)}<span className="font-extrabold border-b-4 border-orange-500 box-decoration-clone">{step.word}</span>{step.sentence.slice(at + step.word.length)}
     </p>
-    <p className="text-xl sm:text-2xl font-bold">{step.question || <>What does <span className="underline decoration-4 underline-offset-4">{step.word}</span> mean here?</>}</p>
+    <p className="text-xl sm:text-2xl font-bold">{step.question || <>What does <span className="border-b-4 border-white box-decoration-clone">{step.word}</span> mean here?</>}</p>
     <Choices choices={step.choices} right={got || missed !== null ? step.answer : null} missed={missed} locked={got || missed !== null}
       onPick={i => { if (i === step.answer) setGot(true); else setMissed(i) }} />
     {got && <FeedbackBar tone="good" title="Yes! 🎉" onAction={() => onNext(true)} />}
@@ -369,7 +368,7 @@ function WordPartsStep({ step, returning, counter, prompt, rng, onNext }) {
         onPick={i => { if (i === answerIndex) setBuilt(true); else setBuildMiss(i) }} />
     </>}
     {phase === 'meaning' && <>
-      <p className="text-xl sm:text-2xl font-bold">What does <span className="underline decoration-4 underline-offset-4">{step.result}</span> mean?</p>
+      <p className="text-xl sm:text-2xl font-bold">What does <span className="border-b-4 border-white box-decoration-clone">{step.result}</span> mean?</p>
       <Choices choices={step.meaning_choices} right={meant || meaningMiss !== null ? step.meaning_answer : null} missed={meaningMiss} locked={meant || meaningMiss !== null}
         onPick={i => { if (i === step.meaning_answer) setMeant(true); else setMeaningMiss(i) }} />
     </>}

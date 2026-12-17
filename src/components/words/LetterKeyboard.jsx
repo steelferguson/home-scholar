@@ -64,15 +64,15 @@ export default function LetterKeyboard({ value, onChange, onSubmit, apostrophe =
     {rows.map((row, r) => <div key={r} className="flex justify-center gap-1 sm:gap-1.5">
       {row.map(key => key === 'back'
         ? <button key={key} {...keyProps('back')} aria-label="Delete"
-          className="h-14 sm:h-16 flex-[1.5] max-w-20 rounded-xl bg-orange-200 text-orange-950 text-2xl font-extrabold shadow-md active:translate-y-0.5 disabled:opacity-40">⌫</button>
+          className="h-14 [@media(min-width:640px)_and_(min-height:900px)]:h-[4.5rem] flex-[1.5] max-w-20 rounded-xl bg-orange-200 text-orange-950 text-2xl font-extrabold shadow-md active:translate-y-0.5 disabled:opacity-40">⌫</button>
         : <button key={key} {...keyProps(key)} aria-label={key === "'" ? 'apostrophe' : key}
-          className={`h-14 sm:h-16 flex-1 rounded-xl bg-white text-orange-950 font-extrabold shadow-md active:translate-y-0.5 active:bg-yellow-100 disabled:opacity-40 ${layout === 'abc' ? 'max-w-16 text-3xl' : 'max-w-14 text-2xl sm:text-3xl'}`}>{key}</button>)}
+          className={`h-14 [@media(min-width:640px)_and_(min-height:900px)]:h-[4.5rem] flex-1 rounded-xl bg-white text-orange-950 font-extrabold shadow-md active:translate-y-0.5 active:bg-yellow-100 disabled:opacity-40 ${layout === 'abc' ? 'max-w-16 sm:max-w-20 text-3xl' : 'max-w-14 sm:max-w-[4.5rem] text-2xl sm:text-3xl'}`}>{key}</button>)}
     </div>)}
     <div className="flex justify-center gap-1.5 sm:gap-2 mt-0.5">
       <button type="button" onClick={switchLayout} disabled={disabled} aria-label={layout === 'abc' ? 'Use a QWERTY keyboard' : 'Use an ABC keyboard'}
-        className="h-14 sm:h-16 w-24 rounded-xl bg-white/25 text-white text-lg font-bold shadow-md disabled:opacity-40">{layout === 'abc' ? 'qwe' : 'abc'}</button>
+        className="h-14 [@media(min-width:640px)_and_(min-height:900px)]:h-[4.5rem] w-24 rounded-xl bg-white/25 text-white text-lg font-bold shadow-md disabled:opacity-40">{layout === 'abc' ? 'qwe' : 'abc'}</button>
       <button {...keyProps('enter')} disabled={disabled || !value} aria-label="Check spelling" data-testid="check"
-        className="h-14 sm:h-16 flex-1 max-w-72 rounded-xl bg-yellow-300 text-orange-950 text-2xl font-extrabold shadow-md active:translate-y-0.5 disabled:opacity-50">Check ✓</button>
+        className="h-14 [@media(min-width:640px)_and_(min-height:900px)]:h-[4.5rem] flex-1 max-w-72 rounded-xl bg-yellow-300 text-orange-950 text-2xl font-extrabold shadow-md active:translate-y-0.5 disabled:opacity-50">Check ✓</button>
     </div>
   </div>
 }
