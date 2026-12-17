@@ -123,7 +123,8 @@ function Preview() {
           savedStep={0}
           isCompleted={false}
           onSaveStep={() => {}}
-          onMarkComplete={() => alert('Lesson complete!')}
+          onMarkComplete={() => (selected.content.theme === 'kid' ? console.info('Lesson complete') : alert('Lesson complete!'))}
+          onExit={() => setSelected(null)}
         />
       </div>
     </div>
