@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "Research Project, Part 2: Share What I Learned",
+  "icon": "🗺️",
+  "week": 17,
+  "genre": "informational",
+  "skill": "write.research",
+  "prompt": "Use your research notes to write a short report. Give it a title, write the facts you found, and draw a picture with labels.",
+  "goal": "Write a title, 5 to 8 sentences and a labeled picture.",
+  "planner": [
+    {
+      "label": "Title",
+      "hint": "A good title."
+    },
+    {
+      "label": "Fact",
+      "hint": "A fact from your research."
+    },
+    {
+      "label": "Fact 2",
+      "hint": "Another fact."
+    },
+    {
+      "label": "Fact 3",
+      "hint": "One more fact."
+    },
+    {
+      "label": "Closing",
+      "hint": "Why is this topic cool?"
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "Every fact came from my research.",
+    "My picture has labels.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

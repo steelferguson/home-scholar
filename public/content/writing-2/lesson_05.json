@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "My Best Day Ever",
+  "icon": "🌟",
+  "week": 3,
+  "genre": "story",
+  "skill": "write.story",
+  "prompt": "Think about one of the best days you ever had. Tell what happened, in order.",
+  "goal": "Write 4 to 6 sentences.",
+  "planner": [
+    {
+      "label": "First",
+      "hint": "What happens first?"
+    },
+    {
+      "label": "Next",
+      "hint": "What happens next?"
+    },
+    {
+      "label": "Last",
+      "hint": "How does it end?"
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "I read it again and it makes sense.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

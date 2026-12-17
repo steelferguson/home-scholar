@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "A Thank-You Note",
+  "icon": "💌",
+  "week": 14,
+  "genre": "thank-you note",
+  "skill": "write.thank_you",
+  "prompt": "Think of someone who gave you a gift or did something kind for you. Write them a real thank-you note and give it to them.",
+  "goal": "Write a greeting, 3 to 5 sentences and a closing.",
+  "planner": [
+    {
+      "label": "Greeting",
+      "hint": "Dear ...,"
+    },
+    {
+      "label": "Thank you for",
+      "hint": "What did they give or do?"
+    },
+    {
+      "label": "Why I like it",
+      "hint": "How did you use it or feel?"
+    },
+    {
+      "label": "Closing",
+      "hint": "Your friend, or Love, and your name."
+    }
+  ],
+  "checklist": [
+    "I started with a greeting and a comma (Dear Aunt Rosa,).",
+    "I said thank you and told why I like it.",
+    "I ended with a closing and a comma, then my name.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "My Favorite Sport",
+  "icon": "🏀",
+  "week": 6,
+  "genre": "informational",
+  "skill": "write.informational",
+  "prompt": "Teach someone about your favorite sport. How many players are on a team? What do you need to play? How do you score?",
+  "goal": "Write 5 to 7 sentences.",
+  "planner": [
+    {
+      "label": "Topic",
+      "hint": "What is it about?"
+    },
+    {
+      "label": "Fact",
+      "hint": "One true fact."
+    },
+    {
+      "label": "Fact 2",
+      "hint": "Another true fact."
+    },
+    {
+      "label": "Closing",
+      "hint": "A last sentence to wrap it up."
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "Every fact is true. I did not make any up.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

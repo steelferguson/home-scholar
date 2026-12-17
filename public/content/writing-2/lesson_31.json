@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "Saving Up",
+  "icon": "🐷",
+  "week": 16,
+  "genre": "informational",
+  "skill": "write.informational",
+  "prompt": "What would you like to save your money for? How much does it cost? Write how you will earn it and save it.",
+  "goal": "Write 4 to 6 sentences.",
+  "planner": [
+    {
+      "label": "I am saving for",
+      "hint": "What do you want?"
+    },
+    {
+      "label": "It costs",
+      "hint": "How much?"
+    },
+    {
+      "label": "How I will earn it",
+      "hint": "Lessons? Chores?"
+    },
+    {
+      "label": "How I will save it",
+      "hint": "Where will you keep it?"
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "Every fact is true. I did not make any up.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

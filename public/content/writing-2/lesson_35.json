@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "A Letter to Third Grade Me",
+  "icon": "🎒",
+  "week": 18,
+  "genre": "letter",
+  "skill": "write.reflection",
+  "prompt": "Write a letter to yourself to open at the start of third grade. What did you learn this spring? What was hard? What are you proud of?",
+  "goal": "Write a greeting, 5 to 7 sentences and a closing.",
+  "planner": [
+    {
+      "label": "Greeting",
+      "hint": "Dear Third Grade Me,"
+    },
+    {
+      "label": "I learned",
+      "hint": "Something new."
+    },
+    {
+      "label": "It was hard",
+      "hint": "Something tricky."
+    },
+    {
+      "label": "I am proud",
+      "hint": "Something great."
+    },
+    {
+      "label": "Closing",
+      "hint": "From, and your name."
+    }
+  ],
+  "checklist": [
+    "I started with a greeting and a comma (Dear Grandma,).",
+    "I ended with a closing and a comma (Love,), then my name.",
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

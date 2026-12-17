@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "My Timeline",
+  "icon": "📏",
+  "week": 11,
+  "genre": "informational",
+  "skill": "write.informational",
+  "prompt": "Make a timeline of your life: a baby, a little kid, and now. Write one or two sentences for each part. What could you do at each age?",
+  "goal": "Write 3 parts with 1 or 2 sentences each.",
+  "planner": [
+    {
+      "label": "Baby",
+      "hint": "What could you do?"
+    },
+    {
+      "label": "Little kid",
+      "hint": "What did you learn?"
+    },
+    {
+      "label": "Now",
+      "hint": "What can you do now?"
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "Every fact is true. I did not make any up.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "A Letter to a Helper",
+  "icon": "🚒",
+  "week": 14,
+  "genre": "letter",
+  "skill": "write.letter",
+  "prompt": "Write a letter to a helper in your town, like a firefighter, a mail carrier or a librarian. Tell them why their job matters and ask them a question.",
+  "goal": "Write a greeting, 4 to 6 sentences and a closing.",
+  "planner": [
+    {
+      "label": "Greeting",
+      "hint": "Dear ...,"
+    },
+    {
+      "label": "Why it matters",
+      "hint": "How does their job help?"
+    },
+    {
+      "label": "Question",
+      "hint": "What do you want to know?"
+    },
+    {
+      "label": "Closing",
+      "hint": "Your friend, and your name."
+    }
+  ],
+  "checklist": [
+    "I started with a greeting and a comma (Dear Grandma,).",
+    "I ended with a closing and a comma (Love,), then my name.",
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

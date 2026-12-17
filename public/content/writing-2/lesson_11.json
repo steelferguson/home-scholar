@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "Pushes and Pulls",
+  "icon": "🚲",
+  "week": 6,
+  "genre": "informational",
+  "skill": "write.informational",
+  "prompt": "Pick something that moves, like a bike, a wagon or a swing. Tell what makes it move. Is it a push or a pull? What makes it go faster or slower?",
+  "goal": "Write 4 to 6 sentences.",
+  "planner": [
+    {
+      "label": "Topic",
+      "hint": "What is it about?"
+    },
+    {
+      "label": "Fact",
+      "hint": "One true fact."
+    },
+    {
+      "label": "Fact 2",
+      "hint": "Another true fact."
+    },
+    {
+      "label": "Closing",
+      "hint": "A last sentence to wrap it up."
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "Every fact is true. I did not make any up.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

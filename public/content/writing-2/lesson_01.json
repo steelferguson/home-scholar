@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "The Day My Shoes Could Talk",
+  "icon": "👟",
+  "week": 1,
+  "genre": "story",
+  "skill": "write.story",
+  "prompt": "One morning your sneakers start talking! What do they say? Where do they want to go? Tell what happens.",
+  "starter": "When I put on my shoes, the left one said,",
+  "goal": "Write 3 to 5 sentences.",
+  "planner": [
+    {
+      "label": "First",
+      "hint": "What happens first?"
+    },
+    {
+      "label": "Next",
+      "hint": "What happens next?"
+    },
+    {
+      "label": "Last",
+      "hint": "How does it end?"
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "I read it again and it makes sense.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "Weather Watch",
+  "icon": "⛅",
+  "week": 9,
+  "genre": "informational",
+  "skill": "write.informational",
+  "prompt": "Look outside. Tell what the weather is like today. What do you see, hear and feel? Is it a good day to play outside? Tell why.",
+  "goal": "Write 4 to 6 sentences.",
+  "planner": [
+    {
+      "label": "I see",
+      "hint": "Clouds? Sun? Rain?"
+    },
+    {
+      "label": "I hear",
+      "hint": "Wind? Thunder? Birds?"
+    },
+    {
+      "label": "I feel",
+      "hint": "Hot? Cold? Windy?"
+    },
+    {
+      "label": "Play outside?",
+      "hint": "Yes or no, and why."
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "Every fact is true. I did not make any up.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "All About Me",
+  "icon": "🙋",
+  "week": 5,
+  "genre": "informational",
+  "skill": "write.informational",
+  "prompt": "Write a page about you. Give it a title at the top, like a heading in a book. Tell three true facts about yourself.",
+  "goal": "Write a title and 4 to 6 sentences.",
+  "planner": [
+    {
+      "label": "Topic",
+      "hint": "What is it about?"
+    },
+    {
+      "label": "Fact",
+      "hint": "One true fact."
+    },
+    {
+      "label": "Fact 2",
+      "hint": "Another true fact."
+    },
+    {
+      "label": "Closing",
+      "hint": "A last sentence to wrap it up."
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "Every fact is true. I did not make any up.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

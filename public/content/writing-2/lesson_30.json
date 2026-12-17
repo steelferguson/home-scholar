@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "How to Fold a Paper Airplane",
+  "icon": "✈️",
+  "week": 15,
+  "genre": "how-to",
+  "skill": "write.how_to",
+  "prompt": "Teach someone how to fold a paper airplane, step by step. Use order words like first, next, then and last. Try your steps to see if they work!",
+  "goal": "Write 4 or more steps.",
+  "planner": [
+    {
+      "label": "First",
+      "hint": "The first step."
+    },
+    {
+      "label": "Next",
+      "hint": "The next step."
+    },
+    {
+      "label": "Then",
+      "hint": "Another step."
+    },
+    {
+      "label": "Last",
+      "hint": "The last step."
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "My steps are in the right order.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

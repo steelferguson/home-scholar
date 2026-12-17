@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "Retell a Favorite Story",
+  "icon": "📚",
+  "week": 4,
+  "genre": "story",
+  "skill": "write.story",
+  "prompt": "Pick a book or movie you know well. Tell what happens in the beginning, the middle and the end. Use your own words.",
+  "goal": "Write 5 to 7 sentences.",
+  "planner": [
+    {
+      "label": "Beginning",
+      "hint": "How does it start?"
+    },
+    {
+      "label": "Middle",
+      "hint": "What is the big problem or event?"
+    },
+    {
+      "label": "End",
+      "hint": "How does it end?"
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "I read it again and it makes sense.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}
