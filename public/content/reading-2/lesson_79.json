@@ -1,0 +1,128 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Boy Who Cried Wolf",
+  "genre": "fable",
+  "icon": "🐺",
+  "lexile_estimate": 595,
+  "word_count": 334,
+  "skills": [
+    "lit.theme",
+    "comp.inference",
+    "comp.evidence",
+    "lit.plot",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "High on a grassy hill above a small village, a shepherd boy named Pim watched over the village sheep. Every day was the same. The sheep ate grass. Pim sat on a rock. The clouds drifted slowly by. \"This is the most boring job in the world,\" Pim grumbled."
+    },
+    {
+      "id": "p2",
+      "text": "The villagers had given him one important rule. \"If a wolf ever comes,\" they said, \"shout as loud as you can, and we will run up the hill to help you.\""
+    },
+    {
+      "id": "p3",
+      "text": "One afternoon, Pim had an idea. He stood on his rock and shouted, \"Wolf! Wolf! A wolf is chasing the sheep!\" Down in the village, the farmers dropped their tools. They grabbed sticks and raced up the steep hill, huffing and puffing. But when they reached the top, there was no wolf at all. The sheep were munching grass, and Pim was laughing so hard that he fell off his rock."
+    },
+    {
+      "id": "p4",
+      "text": "\"You tricked us,\" said the baker, wiping his forehead. \"That is not funny.\" The villagers walked back down the hill, grumbling."
+    },
+    {
+      "id": "p5",
+      "text": "A week later, Pim was bored again, so he played the same trick. \"Wolf! Wolf!\" he cried. Once more, the villagers dropped everything and ran up the hill. Once more, there was no wolf. This time, nobody smiled."
+    },
+    {
+      "id": "p6",
+      "text": "The very next evening, as the sun was setting, a real wolf crept out of the forest. Its yellow eyes stared at the sheep. Pim's heart pounded. He jumped up and screamed, \"Wolf! Wolf! Please help! This time it's real!\""
+    },
+    {
+      "id": "p7",
+      "text": "In the village, the farmers heard him. But they just shook their heads. \"He is playing another trick,\" they said, and they went on with their work. No one came. The wolf chased the frightened sheep, and they scattered far into the woods."
+    },
+    {
+      "id": "p8",
+      "text": "Later that night, the villagers helped Pim find most of the sheep. Then an old woman put her hand on his shoulder. \"Nobody believes a liar,\" she said gently, \"even when he tells the truth.\" Pim never played that trick again."
+    }
+  ],
+  "glossary": {
+    "shepherd": "a person who takes care of sheep",
+    "villagers": "people who live in a small town called a village",
+    "scattered": "ran off in many different directions"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What lesson does this fable teach?",
+      "choices": [
+        "If you lie, people may not believe you.",
+        "Sheep should never be left alone on a hill.",
+        "Always run fast when you hear a shout."
+      ],
+      "answer": 0,
+      "evidence": "p8.s3"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.inference",
+      "prompt": "Why did no one come when the real wolf came? Tap the sentence that tells what the farmers thought.",
+      "answer": "p7.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The villagers ran up the hill the first time Pim shouted.",
+      "answer": "yes",
+      "evidence": "p3.s6"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The wolf ate all of the sheep.",
+      "answer": "no",
+      "evidence": "p8.s1"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Pim's parents were angry with him.",
+      "answer": "not_said",
+      "evidence": "p8"
+    },
+    {
+      "id": "q6",
+      "type": "sequence",
+      "skill": "lit.plot",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "Pim was bored watching the sheep.",
+        "Pim tricked the villagers the first time.",
+        "Pim played the same trick again.",
+        "A real wolf came out of the forest.",
+        "An old woman talked to Pim."
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The sheep \"scattered far into the woods.\" What does \"scattered\" mean?",
+      "word": "scattered",
+      "choices": [
+        "lay down in the grass to sleep",
+        "stood close together in one group",
+        "ran off in many directions"
+      ],
+      "answer": 2,
+      "evidence": "p7"
+    }
+  ]
+}

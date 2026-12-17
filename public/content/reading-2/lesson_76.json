@@ -1,0 +1,133 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Puppy Name Vote",
+  "genre": "realistic",
+  "icon": "🐶",
+  "lexile_estimate": 575,
+  "word_count": 272,
+  "skills": [
+    "comp.inference",
+    "comp.evidence",
+    "info.text_features",
+    "vocab.context",
+    "comp.retell"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "The Garza family had a brand-new puppy. She was brown with one white paw, and she chewed everything, even Dad's slippers. But she still did not have a name."
+    },
+    {
+      "id": "p2",
+      "text": "\"Let's call her Biscuit,\" said Mateo. \"No, Pepper!\" said his big sister Lucy. \"What about Daisy?\" said Mom. Dad just wanted his slippers back."
+    },
+    {
+      "id": "p3",
+      "text": "Everyone had a different idea, so Mateo had an idea of his own. \"Let's take a vote,\" he said. \"We can keep track of the votes with a tally chart, like I learned in math.\""
+    },
+    {
+      "id": "p4",
+      "text": "Mateo wrote three names on a big sheet of paper: Biscuit, Pepper, and Daisy. Mom said they should ask Grandma, Grandpa, and Aunt Rosa, too. That made seven voters. Each person got one vote. For every vote, Mateo drew a tally mark next to the name."
+    },
+    {
+      "id": "p5",
+      "text": "When the voting was done, Biscuit had three tally marks. Pepper had three tally marks, too. Daisy had only one. \"It's a tie!\" Lucy groaned."
+    },
+    {
+      "id": "p6",
+      "text": "Mateo turned the tally chart into a bar graph. He colored one box for each vote. The bars for Biscuit and Pepper were exactly the same height, and the bar for Daisy was short."
+    },
+    {
+      "id": "p7",
+      "text": "\"Let the puppy break the tie,\" Dad said. Mateo stood on one side of the room and called, \"Biscuit!\" Lucy stood on the other side and called, \"Pepper!\" The puppy looked at Mateo. She looked at Lucy. Then she ran right between them and grabbed Dad's slipper."
+    },
+    {
+      "id": "p8",
+      "text": "Everybody laughed. \"Maybe her name should be Slipper,\" said Dad. Mateo added a new row to his chart, and they voted one more time. This time, every single person voted for Slipper."
+    }
+  ],
+  "glossary": {
+    "tally": "a short line you draw to count something",
+    "voters": "people who make a choice in a vote",
+    "groaned": "made a long, unhappy sound"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Mateo want to take a vote?",
+      "choices": [
+        "The puppy would not come when called.",
+        "Dad asked him to make a bar graph.",
+        "The family could not agree."
+      ],
+      "answer": 2,
+      "evidence": "p3.s1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that tells how many people voted the first time.",
+      "answer": "p4.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Biscuit and Pepper got the same number of votes the first time.",
+      "answer": "yes",
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Aunt Rosa voted for Pepper.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "info.text_features",
+      "prompt": "In Mateo's first bar graph, which two bars were the same height?",
+      "choices": [
+        "Pepper and Daisy",
+        "Daisy and Biscuit",
+        "Biscuit and Pepper"
+      ],
+      "answer": 2,
+      "evidence": "p6.s3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "\"It's a tie!\" Lucy groaned. What does \"groaned\" mean?",
+      "word": "groaned",
+      "choices": [
+        "jumped up and down",
+        "made a long, unhappy sound",
+        "whispered a secret very quietly"
+      ],
+      "answer": 1,
+      "evidence": "p5"
+    },
+    {
+      "id": "q7",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "The family could not agree on a name.",
+        "Mateo made a tally chart.",
+        "Mateo made a bar graph.",
+        "The puppy grabbed Dad's slipper.",
+        "Everyone voted for Slipper."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "How to Do a Research Project",
+  "genre": "how_to",
+  "icon": "🔍",
+  "lexile_estimate": 570,
+  "word_count": 276,
+  "skills": [
+    "info.order",
+    "info.cause_effect",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Do you have a big question, like \"How do sharks find food?\" or \"Why do cats purr?\" A research project is a way to find the answer yourself. Researchers are people who look carefully for facts. Here is how you can be one."
+    },
+    {
+      "id": "p2",
+      "text": "What you need: a question, a notebook, a pencil, and some books or websites that a grown-up helps you choose."
+    },
+    {
+      "id": "p3",
+      "text": "Step 1: Pick a question. Choose something you really want to know. A good question is not too big. \"Everything about animals\" is too big. \"What do sea turtles eat?\" is just right."
+    },
+    {
+      "id": "p4",
+      "text": "Step 2: Find sources. A source is a place where you get facts, like a book, a magazine, or a website. Ask a librarian or a grown-up to help you find good ones. Try to use at least two sources, so you can check that the facts match."
+    },
+    {
+      "id": "p5",
+      "text": "Step 3: Take notes. When you find a fact that answers your question, write it down in a few words. Do not copy whole sentences. Write the name of the book or website next to each note, so you remember where the fact came from."
+    },
+    {
+      "id": "p6",
+      "text": "Step 4: Sort your facts. Read over your notes. Put facts that go together in a group. Cross out any facts that do not help answer your question."
+    },
+    {
+      "id": "p7",
+      "text": "Step 5: Share what you learned. You can write a short report, make a poster with labels, or give a talk to your family. Begin by telling your question. Then share your best facts and tell where you found them."
+    },
+    {
+      "id": "p8",
+      "text": "Remember, a good researcher never makes up facts. If you cannot find the answer, say so, and keep looking!"
+    }
+  ],
+  "glossary": {
+    "researchers": "people who look for facts to answer a question",
+    "sources": "places where you find facts, like books",
+    "labels": "words that name the parts of a picture"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put the steps in order.",
+      "items": [
+        "Pick a question.",
+        "Find sources.",
+        "Take notes.",
+        "Sort your facts.",
+        "Share what you learned."
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "info.cause_effect",
+      "prompt": "Why should you use at least two sources? Tap the sentence that tells.",
+      "answer": "p4.s4"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "You should copy whole sentences from a book into your notes.",
+      "answer": "no",
+      "evidence": "p5.s3"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A research project should take about one week.",
+      "answer": "not_said",
+      "evidence": "p3"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Which question is just right for a research project?",
+      "choices": [
+        "What is everything about oceans?",
+        "How long do sea turtles live?",
+        "What is every fact about animals?"
+      ],
+      "answer": 1,
+      "evidence": "p3.s4"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What are \"sources\" in this article?",
+      "word": "sources",
+      "choices": [
+        "places where you find facts",
+        "questions that you ask a grown-up",
+        "pictures that you draw"
+      ],
+      "answer": 0,
+      "evidence": "p4"
+    },
+    {
+      "id": "q7",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "What question would you like to research? Write it, and name one source you could use."
+    }
+  ]
+}

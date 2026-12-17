@@ -1,0 +1,133 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Why the Bear Has a Short Tail",
+  "genre": "folktale",
+  "icon": "🐻",
+  "lexile_estimate": 650,
+  "word_count": 315,
+  "skills": [
+    "lit.character",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "lit.plot"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Long, long ago, in the snowy forests of the far north, Bear had a long, bushy tail. He was very proud of it. Every morning he brushed it, fluffed it, and swished it back and forth so the other animals would notice."
+    },
+    {
+      "id": "p2",
+      "text": "One winter day, Bear was very hungry. The lakes had frozen, and food was hard to find. Then he saw Fox trotting through the trees with a string of fat fish slung over her shoulder."
+    },
+    {
+      "id": "p3",
+      "text": "\"Fox!\" Bear called. \"Where did you get those fish?\" Fox was a trickster, and she did not want to share. She thought fast. \"I caught them with my tail,\" she said. \"It's easy. Go out on the frozen lake and make a hole in the ice. Then hang your tail down into the water. The fish will bite your tail, and you can pull them up.\""
+    },
+    {
+      "id": "p4",
+      "text": "\"Is that all?\" Bear asked. \"Well,\" said Fox, \"you must sit very still, and you must wait a long time. The longer you wait, the more fish will bite. When it starts to sting, that means lots of fish are hanging on. Then pull as hard as you can!\""
+    },
+    {
+      "id": "p5",
+      "text": "So Bear clawed a hole in the ice and lowered his beautiful tail into the freezing water. He sat. And he sat. The wind howled, and snow piled up on his back. Soon his tail began to sting. \"That must be the fish biting,\" he thought happily. He sat even longer."
+    },
+    {
+      "id": "p6",
+      "text": "At last, Bear's tail stung so much that he was sure it was covered with fish. He gave a mighty pull. CRACK! The water had frozen solid around his tail, and most of the tail snapped right off."
+    },
+    {
+      "id": "p7",
+      "text": "Bear tumbled into the snow and looked behind him. Where his long, bushy tail had been, there was only a short stub. And that is why, to this very day, bears have short tails."
+    }
+  ],
+  "glossary": {
+    "trickster": "someone who fools others to get what they want",
+    "slung": "hung loosely over something",
+    "mighty": "very strong",
+    "stub": "a short piece left after the rest is gone"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.character",
+      "prompt": "Which words best tell what Fox is like?",
+      "choices": [
+        "Kind and helpful",
+        "Shy and quiet",
+        "Tricky and selfish"
+      ],
+      "answer": 2,
+      "evidence": "p3.s4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Bear believed Fox's trick. Tap a sentence that shows he believed it.",
+      "answer": [
+        "p5.s6",
+        "p6.s1",
+        "p5.s1"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "At the start of the story, Bear had a short tail.",
+      "answer": "no",
+      "evidence": "p1.s1"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Bear lived in a cave with his family.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "What was really making Bear's tail sting?",
+      "choices": [
+        "Lots of fish were biting it.",
+        "The icy water was freezing it.",
+        "Fox was pulling on it."
+      ],
+      "answer": 1,
+      "evidence": "p6.s4"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Bear's tail became a \"short stub.\" What is a stub?",
+      "word": "stub",
+      "choices": [
+        "a short piece that is left",
+        "a long and fluffy tail",
+        "a hole cut in the frozen lake ice"
+      ],
+      "answer": 0,
+      "evidence": "p7"
+    },
+    {
+      "id": "q7",
+      "type": "sequence",
+      "skill": "lit.plot",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "Bear saw Fox carrying fish.",
+        "Fox told Bear to fish with his tail.",
+        "Bear sat with his tail in the icy water.",
+        "Bear pulled, and his tail snapped off."
+      ]
+    }
+  ]
+}

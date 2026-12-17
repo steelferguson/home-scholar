@@ -1,0 +1,136 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Frogs: An Article and a Poem",
+  "genre": "paired",
+  "icon": "🐸",
+  "lexile_estimate": 565,
+  "word_count": 262,
+  "skills": [
+    "comp.compare_texts",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Text 1: How a Frog Grows Up (an article)"
+    },
+    {
+      "id": "p2",
+      "text": "A frog's life begins in the water. In spring, a mother frog lays hundreds or even thousands of eggs in a pond. The eggs stick together in a clump of clear jelly. Each tiny black dot in the jelly will grow into a tadpole."
+    },
+    {
+      "id": "p3",
+      "text": "A tadpole hatches after a week or two. It looks more like a little fish than a frog. It has a long tail for swimming, and it breathes underwater with gills. It eats tiny green plants that grow in the pond."
+    },
+    {
+      "id": "p4",
+      "text": "As the weeks go by, the tadpole changes. First it grows back legs. Then its front legs pop out. Its body grows lungs so it can breathe air, and its tail gets shorter and shorter. A young frog that still has a short tail is called a froglet."
+    },
+    {
+      "id": "p5",
+      "text": "At last, the young frog hops out of the pond onto land. Its tail is gone. Now it eats insects, catching them with its long, sticky tongue. When it is grown, it may have babies of its own, and the life cycle will begin again."
+    },
+    {
+      "id": "p6",
+      "text": "Text 2: Tadpole Song (a poem)"
+    },
+    {
+      "id": "p7",
+      "text": "I'm a wiggly dot in jelly,\nwaiting in the pond.\nI'm a tadpole with a tail,\nswimming to the reeds beyond."
+    },
+    {
+      "id": "p8",
+      "text": "I sprout two legs, then two legs more,\nmy tail is shrinking small.\nI poke my nose up into air.\nI'm hardly fish at all!"
+    },
+    {
+      "id": "p9",
+      "text": "I hop up on a lily pad\nand sing my froggy tune.\nI'll catch a fly for breakfast\nand croak beneath the moon."
+    }
+  ],
+  "glossary": {
+    "gills": "body parts that let an animal breathe underwater",
+    "froglet": "a young frog that still has a little tail",
+    "sprout": "to start to grow"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "comp.compare_texts",
+      "prompt": "What do BOTH texts tell about?",
+      "choices": [
+        "How to take care of a pet frog",
+        "How a tadpole changes into a frog",
+        "Why frogs sing when the moon is out"
+      ],
+      "answer": 1,
+      "evidence": "p4"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A tadpole's tail gets longer as it grows.",
+      "answer": "no",
+      "evidence": "p4.s4"
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "comp.compare_texts",
+      "prompt": "Text 1 says the tail gets shorter. Tap the lines in Text 2 that say the same thing.",
+      "answer": "p8.s1"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.compare_texts",
+      "prompt": "What does Text 1 tell that Text 2 does NOT?",
+      "choices": [
+        "A tadpole has a tail that it swims with.",
+        "A young frog with a short tail is a froglet.",
+        "A grown frog can catch a flying bug for a meal."
+      ],
+      "answer": 1,
+      "evidence": "p4.s5"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "In Text 2, what does \"I'm hardly fish at all\" mean?",
+      "choices": [
+        "The tadpole is afraid of the big fish.",
+        "The tadpole is turning into a fish.",
+        "The tadpole now looks more like a frog."
+      ],
+      "answer": 2,
+      "evidence": "p8.s3"
+    },
+    {
+      "id": "q6",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Some frogs can live for many years.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q7",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The poem says, \"I sprout two legs.\" What does \"sprout\" mean?",
+      "word": "sprout",
+      "choices": [
+        "begin to grow",
+        "fall off or drop away",
+        "hide away"
+      ],
+      "answer": 0,
+      "evidence": "p8"
+    }
+  ]
+}

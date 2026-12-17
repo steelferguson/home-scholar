@@ -1,0 +1,152 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Four Seasons on Our Street",
+  "genre": "poem",
+  "icon": "🍂",
+  "lexile_estimate": 580,
+  "word_count": 265,
+  "skills": [
+    "lit.poetry",
+    "comp.evidence",
+    "comp.inference",
+    "craft.figurative",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "On our street in Texas,\nthe year goes round and round.\nI watch it from our front porch\nand listen for each sound."
+    },
+    {
+      "id": "p2",
+      "text": "In spring, the bluebonnets\npaint the roadside blue.\nThe mockingbird keeps singing\nthe whole long morning through."
+    },
+    {
+      "id": "p3",
+      "text": "The rain comes down in buckets,\nthe puddles grow so wide.\nI stomp in my red rain boots,\nthen dash back home inside."
+    },
+    {
+      "id": "p4",
+      "text": "Mr. Lee plants tomatoes\nin rows beside his gate.\nHe waves and says, \"Come back in June.\nThey're worth the extra wait!\""
+    },
+    {
+      "id": "p5",
+      "text": "In summer, the sun is blazing,\nthe sidewalk sizzles hot.\nThe dogs all nap in shady yards\nand do not move a lot."
+    },
+    {
+      "id": "p6",
+      "text": "The ice cream truck comes jingling,\nwe chase it down the block.\nMy fudge bar drips down to my wrist\nand lands right on my sock."
+    },
+    {
+      "id": "p7",
+      "text": "We run through the sprinkler,\nwe eat a frozen treat.\nAt night the crickets chirp a song\nthat drifts across the street."
+    },
+    {
+      "id": "p8",
+      "text": "In fall, the air turns cooler,\nthough summer lingers on.\nThe pecans thump down on the roof\nand roll across the lawn."
+    },
+    {
+      "id": "p9",
+      "text": "The football lights are shining,\nthe band begins to play.\nWe cheer and stomp the bleachers\nuntil the end of play."
+    },
+    {
+      "id": "p10",
+      "text": "In winter, a cold wind whistles,\nwe pull our jackets tight.\nWe hope and hope for snowflakes\nand watch the sky all night."
+    },
+    {
+      "id": "p11",
+      "text": "Grandma makes hot cocoa\nwith marshmallows on top.\nWe sip it by the window\nand listen for each drop."
+    },
+    {
+      "id": "p12",
+      "text": "Then one day I see blue flowers\nbeside the road once more.\nThe year has gone around again,\nright past our own front door."
+    }
+  ],
+  "glossary": {
+    "blazing": "very hot and bright",
+    "lingers": "stays around longer than you expect",
+    "bleachers": "rows of seats where people sit to watch a game"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.poetry",
+      "prompt": "How is this poem put together?",
+      "choices": [
+        "It goes through the seasons of the year.",
+        "It goes through the days of one week.",
+        "It goes through the rooms of a house."
+      ],
+      "answer": 0,
+      "evidence": "p2"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the lines that show summer is very hot.",
+      "answer": [
+        "p5.s1",
+        "p6.s2"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The pecans fall from the tree in spring.",
+      "answer": "no",
+      "evidence": "p8"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The speaker has a little brother.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "How does the speaker feel about snow?",
+      "choices": [
+        "Hoping it will come",
+        "Tired of so much of it",
+        "Scared of how cold it is"
+      ],
+      "answer": 0,
+      "evidence": "p10.s2"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "craft.figurative",
+      "prompt": "What does \"the bluebonnets paint the roadside blue\" mean?",
+      "choices": [
+        "People paint the road blue in spring.",
+        "Blue rain washes the side of the road.",
+        "Lots of blue flowers grow by the road."
+      ],
+      "answer": 2,
+      "evidence": "p2"
+    },
+    {
+      "id": "q7",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"blazing\" mean in this poem?",
+      "word": "blazing",
+      "choices": [
+        "cool and cloudy",
+        "very hot and bright",
+        "wet, windy, and gray"
+      ],
+      "answer": 1,
+      "evidence": "p5"
+    }
+  ]
+}

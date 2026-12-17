@@ -1,0 +1,118 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Mae Jemison, Doctor in Space",
+  "genre": "biography",
+  "icon": "🚀",
+  "lexile_estimate": 600,
+  "word_count": 267,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Mae Jemison was born on October 17, 1956, in Decatur, Alabama. When she was about three years old, her family moved to Chicago, Illinois. Mae was a curious girl who asked lots of questions. In kindergarten, she told her teacher that she wanted to be a scientist when she grew up."
+    },
+    {
+      "id": "p2",
+      "text": "Mae loved to read about stars, planets, and dinosaurs. She also loved to dance, and she took dance classes for many years. When she watched astronauts on TV, she dreamed about going to space herself. At that time, no Black woman had ever gone to space, but Mae did not let that stop her dream."
+    },
+    {
+      "id": "p3",
+      "text": "Mae worked hard in school. She was only sixteen years old when she started college at Stanford University in California. There she studied engineering. Then she went to medical school and became a doctor. For two years, she worked as a doctor in Sierra Leone and Liberia, two countries in Africa."
+    },
+    {
+      "id": "p4",
+      "text": "In 1987, Mae was chosen to train as a NASA astronaut. She studied and practiced for years. Finally, on September 12, 1992, she blasted off on the space shuttle Endeavour. Mae became the first African American woman to travel into space."
+    },
+    {
+      "id": "p5",
+      "text": "Mae spent almost eight days in space. She circled Earth again and again and did science experiments. Some of her experiments studied why people sometimes feel sick in space."
+    },
+    {
+      "id": "p6",
+      "text": "After her trip, Mae left NASA and started her own company. She also started a science camp for students from around the world. Mae has often told young people never to let anyone take away their imagination or their curiosity."
+    }
+  ],
+  "glossary": {
+    "curious": "wanting to know or learn about things",
+    "engineering": "using science and math to design and build things",
+    "experiments": "tests that scientists do to find something out"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these events from Mae's life in order.",
+      "items": [
+        "Mae was born in Alabama.",
+        "Mae started college at sixteen.",
+        "Mae worked as a doctor in Africa.",
+        "Mae was chosen to train as an astronaut.",
+        "Mae flew into space."
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that shows Mae wanted to be a scientist when she was very young.",
+      "answer": "p1.s4"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mae was the first person ever to travel into space.",
+      "answer": "no",
+      "evidence": "p4.s4"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mae had a pet dog when she was a girl.",
+      "answer": "not_said",
+      "evidence": "p2"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "How might being a doctor have helped Mae in space?",
+      "choices": [
+        "She had to fix the shuttle's engines.",
+        "Only doctors were allowed to fly on it.",
+        "Some of her tests were about people's bodies."
+      ],
+      "answer": 2,
+      "evidence": "p5.s3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Mae was a \"curious\" girl. What does \"curious\" mean?",
+      "word": "curious",
+      "choices": [
+        "afraid to try anything new at all",
+        "wanting to know about things",
+        "always very sleepy"
+      ],
+      "answer": 1,
+      "evidence": "p1"
+    },
+    {
+      "id": "q7",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "Mae dreamed of going to space. What is a big dream you have, and what is one step toward it?"
+    }
+  ]
+}
