@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "Research Project, Part 1: Ask Questions",
+  "icon": "🔎",
+  "week": 17,
+  "genre": "informational",
+  "skill": "write.research",
+  "prompt": "Pick an animal or place you want to learn about. Write three questions about it. Then find the answers in a book or a website with a grown-up, and write down what you find.",
+  "goal": "Write 3 questions and the answers you find.",
+  "planner": [
+    {
+      "label": "My topic",
+      "hint": "What will you learn about?"
+    },
+    {
+      "label": "Question 1",
+      "hint": "What do you wonder?"
+    },
+    {
+      "label": "Question 2",
+      "hint": "Another question."
+    },
+    {
+      "label": "Question 3",
+      "hint": "One more."
+    }
+  ],
+  "checklist": [
+    "I wrote three questions.",
+    "I found answers in a book or website, not in my imagination.",
+    "I wrote where I found each answer.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "Try My Favorite Food!",
+  "icon": "🌮",
+  "week": 13,
+  "genre": "opinion",
+  "skill": "write.opinion",
+  "prompt": "Convince your family to have your favorite food for dinner. Tell what it is and give two strong reasons. Make them hungry!",
+  "goal": "Write 4 to 6 sentences.",
+  "planner": [
+    {
+      "label": "My opinion",
+      "hint": "What do you think?"
+    },
+    {
+      "label": "Reason",
+      "hint": "Why?"
+    },
+    {
+      "label": "Reason 2",
+      "hint": "Another why."
+    },
+    {
+      "label": "Closing",
+      "hint": "Say your opinion again in a new way."
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "I gave reasons for my opinion.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

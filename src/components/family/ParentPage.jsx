@@ -9,6 +9,7 @@ import { useWallet } from '../../hooks/useWallet'
 import { formatCents, entryLabel } from '../../lib/wallet'
 import { hasFreeChoice } from '../../lib/courseAccess'
 import PlanEditor from './PlanEditor'
+import ReviewQueue from './ReviewQueue'
 
 export default function ParentPage({ user, onSignOut }) {
   const { profiles, active, unlocked, loading, error: loadError, store } = useFamily()
@@ -86,6 +87,7 @@ export default function ParentPage({ user, onSignOut }) {
         <p>Each child’s day is built from a plan template the first time it is opened. Coins (🪙) mark steps that pay.</p>
         {planned.map(child => <PlanEditor key={child.id} child={child} courses={courses} />)}
       </section>}
+      {children.length > 0 && <ReviewQueue client={supabase} profiles={children} />}
       <button className="quiet-button" onClick={() => { stop(); store.lock() }}>Lock parent controls</button>
       <button className="quiet-button" disabled={busy} onClick={() => run(async () => { if (!store.getSnapshot().unlocked) throw new Error('Parent sign-in required.'); await onSignOut() })}>Sign out of family account</button>
     </>}

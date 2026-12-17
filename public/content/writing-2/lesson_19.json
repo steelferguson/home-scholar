@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "A Fable About Sharing",
+  "icon": "🦊",
+  "week": 10,
+  "genre": "story",
+  "skill": "write.story",
+  "prompt": "Write a fable where one animal will not share, and then learns why sharing matters. End with the lesson.",
+  "starter": "Fox had the biggest pile of berries in the forest, but",
+  "goal": "Write 5 to 7 sentences and the lesson.",
+  "planner": [
+    {
+      "label": "Who",
+      "hint": "Who is in the story?"
+    },
+    {
+      "label": "Where",
+      "hint": "Where does it happen?"
+    },
+    {
+      "label": "Problem",
+      "hint": "What goes wrong?"
+    },
+    {
+      "label": "Solution",
+      "hint": "How is it fixed?"
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "I read it again and it makes sense.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

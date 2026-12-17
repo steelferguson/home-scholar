@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "The Case of the Missing Cookies",
+  "icon": "🍪",
+  "week": 8,
+  "genre": "story",
+  "skill": "write.story",
+  "prompt": "Someone ate all the cookies! Be a detective. Write a mystery with clues, and show how the detective figures out who did it.",
+  "starter": "The cookie jar was empty, and there were crumbs on the",
+  "goal": "Write 5 to 7 sentences.",
+  "planner": [
+    {
+      "label": "The problem",
+      "hint": "What is missing?"
+    },
+    {
+      "label": "Clue 1",
+      "hint": "What does the detective find?"
+    },
+    {
+      "label": "Clue 2",
+      "hint": "Another clue."
+    },
+    {
+      "label": "Who did it",
+      "hint": "How do the clues show it?"
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "I read it again and it makes sense.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

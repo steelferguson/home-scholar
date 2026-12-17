@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "Good Citizens",
+  "icon": "🏛️",
+  "week": 7,
+  "genre": "informational",
+  "skill": "write.informational",
+  "prompt": "A good citizen helps make a place better. Write about three ways a kid can be a good citizen at home or in your town.",
+  "goal": "Write 4 to 6 sentences.",
+  "planner": [
+    {
+      "label": "Topic",
+      "hint": "What is a good citizen?"
+    },
+    {
+      "label": "Way 1",
+      "hint": "One way to help."
+    },
+    {
+      "label": "Way 2",
+      "hint": "Another way."
+    },
+    {
+      "label": "Way 3",
+      "hint": "One more way."
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "Every fact is true. I did not make any up.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "The Robot Who Made Pancakes",
+  "icon": "🤖",
+  "week": 4,
+  "genre": "story",
+  "skill": "write.story",
+  "prompt": "A robot moves into your kitchen and tries to make breakfast. Does it go well? Tell the story.",
+  "starter": "Beep, beep! The robot picked up a pan and",
+  "goal": "Write 5 to 7 sentences.",
+  "planner": [
+    {
+      "label": "Who",
+      "hint": "Who is in the story?"
+    },
+    {
+      "label": "Where",
+      "hint": "Where does it happen?"
+    },
+    {
+      "label": "Problem",
+      "hint": "What goes wrong?"
+    },
+    {
+      "label": "Solution",
+      "hint": "How is it fixed?"
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "I read it again and it makes sense.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

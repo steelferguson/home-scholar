@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "End Marks",
+  "icon": "❓",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "period"
+    },
+    {
+      "es": "question"
+    },
+    {
+      "es": "wow"
+    },
+    {
+      "es": "pizza"
+    },
+    {
+      "es": "spider"
+    },
+    {
+      "es": "bee"
+    },
+    {
+      "es": "rocket"
+    },
+    {
+      "es": "puppy"
+    }
+  ],
+  "questions": [
+    {
+      "type": "choose-word",
+      "skill": "gram.end_marks",
+      "sentence": "Where is my shoe___",
+      "choices": [
+        ".",
+        "?"
+      ],
+      "answer": 1,
+      "why": "It asks something, so it ends with a question mark."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.end_marks",
+      "sentence": "I have a new puppy___",
+      "choices": [
+        ".",
+        "?"
+      ],
+      "answer": 0,
+      "why": "It tells something, so it ends with a period."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.end_marks",
+      "sentence": "What time is it.",
+      "fixes": [
+        {
+          "word": "it.",
+          "fix": "it?",
+          "choices": [
+            "it!",
+            "it?"
+          ]
+        }
+      ],
+      "why": "It asks a question, so it ends with a question mark."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.end_marks",
+      "sentence": "Watch out for that bee___",
+      "choices": [
+        "!",
+        "?"
+      ],
+      "answer": 0,
+      "why": "It shows strong feeling, so it ends with an exclamation mark."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.end_marks",
+      "prompt": "Does it need a period or a question mark?",
+      "bins": [
+        "Ends with .",
+        "Ends with ?"
+      ],
+      "items": [
+        {
+          "word": "I see a bird",
+          "bin": "Ends with ."
+        },
+        {
+          "word": "The sun is hot",
+          "bin": "Ends with ."
+        },
+        {
+          "word": "We are home",
+          "bin": "Ends with ."
+        },
+        {
+          "word": "Is it raining",
+          "bin": "Ends with ?"
+        },
+        {
+          "word": "Do you see it",
+          "bin": "Ends with ?"
+        },
+        {
+          "word": "Where are you",
+          "bin": "Ends with ?"
+        }
+      ],
+      "why": "Telling sentences end with a period. Asking sentences end with a question mark."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.end_marks",
+      "sentence": "My cat is black and white",
+      "fixes": [
+        {
+          "word": "white",
+          "fix": "white.",
+          "choices": [
+            "white,",
+            "white."
+          ]
+        }
+      ],
+      "why": "A telling sentence ends with a period."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.end_marks",
+      "words": [
+        "Do",
+        "you",
+        "want",
+        "to",
+        "play?"
+      ],
+      "prompt_en": "Ask a friend to play."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.end_marks",
+      "sentence": "Do you like pizza.",
+      "fixes": [
+        {
+          "word": "pizza.",
+          "fix": "pizza?",
+          "choices": [
+            "pizza?",
+            "pizza!"
+          ]
+        }
+      ],
+      "why": "It asks a question, so it ends with a question mark."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.end_marks",
+      "sentence": "Can we go to the park___",
+      "choices": [
+        ".",
+        "?"
+      ],
+      "answer": 1,
+      "why": "It asks something, so it ends with a question mark."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.capitals",
+      "sentence": "how many legs does a spider have?",
+      "fixes": [
+        {
+          "word": "how",
+          "fix": "How",
+          "choices": [
+            "How",
+            "HOW"
+          ]
+        }
+      ],
+      "why": "A sentence starts with a capital letter."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.end_marks",
+      "sentence": "Wow, that rocket is so fast___",
+      "choices": [
+        "?",
+        "!"
+      ],
+      "answer": 1,
+      "why": "Wow shows strong feeling, so it ends with an exclamation mark."
+    }
+  ]
+}

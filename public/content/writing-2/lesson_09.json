@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "All About an Animal",
+  "icon": "🐢",
+  "week": 5,
+  "genre": "informational",
+  "skill": "write.informational",
+  "prompt": "Pick an animal you know a lot about. Write true facts about it: where it lives, what it eats and something cool it can do. Draw a picture and write a caption under it.",
+  "goal": "Write 4 to 6 sentences and one caption.",
+  "planner": [
+    {
+      "label": "Topic",
+      "hint": "What is it about?"
+    },
+    {
+      "label": "Fact",
+      "hint": "One true fact."
+    },
+    {
+      "label": "Fact 2",
+      "hint": "Another true fact."
+    },
+    {
+      "label": "Closing",
+      "hint": "A last sentence to wrap it up."
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "Every fact is true. I did not make any up.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

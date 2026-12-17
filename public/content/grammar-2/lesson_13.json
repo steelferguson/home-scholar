@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Conjunctions",
+  "icon": "🔗",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "and"
+    },
+    {
+      "es": "but"
+    },
+    {
+      "es": "or"
+    },
+    {
+      "es": "so"
+    },
+    {
+      "es": "because"
+    },
+    {
+      "es": "cats"
+    },
+    {
+      "es": "cookie"
+    },
+    {
+      "es": "muffin"
+    }
+  ],
+  "questions": [
+    {
+      "type": "choose-word",
+      "skill": "gram.conjunctions",
+      "sentence": "I like apples ___ bananas.",
+      "choices": [
+        "and",
+        "but",
+        "so"
+      ],
+      "answer": 0,
+      "why": "And joins two things you like."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.conjunctions",
+      "sentence": "I wanted to swim, ___ the pool was closed.",
+      "choices": [
+        "because",
+        "but"
+      ],
+      "answer": 1,
+      "why": "But shows something did not go the way you wanted."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.conjunctions",
+      "sentence": "It was raining, ___ we stayed inside.",
+      "choices": [
+        "so",
+        "but"
+      ],
+      "answer": 0,
+      "why": "So tells what happened because of the rain."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.conjunctions",
+      "prompt": "Is it a joining word (conjunction)?",
+      "bins": [
+        "Conjunction",
+        "Not a conjunction"
+      ],
+      "items": [
+        {
+          "word": "and",
+          "bin": "Conjunction"
+        },
+        {
+          "word": "but",
+          "bin": "Conjunction"
+        },
+        {
+          "word": "or",
+          "bin": "Conjunction"
+        },
+        {
+          "word": "so",
+          "bin": "Conjunction"
+        },
+        {
+          "word": "dog",
+          "bin": "Not a conjunction"
+        },
+        {
+          "word": "blue",
+          "bin": "Not a conjunction"
+        },
+        {
+          "word": "sing",
+          "bin": "Not a conjunction"
+        },
+        {
+          "word": "under",
+          "bin": "Not a conjunction"
+        }
+      ]
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.conjunctions",
+      "sentence": "Do you want milk ___ juice?",
+      "choices": [
+        "but",
+        "or"
+      ],
+      "answer": 1,
+      "why": "Or gives a choice."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.conjunctions",
+      "words": [
+        "I",
+        "like",
+        "dogs",
+        "and",
+        "cats."
+      ],
+      "prompt_en": "Tell two animals I like."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.conjunctions",
+      "sentence": "I wore a coat ___ it was cold.",
+      "choices": [
+        "because",
+        "but"
+      ],
+      "answer": 0,
+      "why": "Because tells why."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.conjunctions",
+      "text": "Because it was hot.",
+      "answer": false,
+      "why": "It starts to give a reason, but it does not finish the thought."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.conjunctions",
+      "words": [
+        "Do",
+        "you",
+        "want",
+        "a",
+        "cookie",
+        "or",
+        "a",
+        "muffin?"
+      ],
+      "prompt_en": "Ask about a snack."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.conjunctions",
+      "text": "It was hot, so we got ice cream.",
+      "answer": true,
+      "why": "It tells who (we) and what happened, and so joins the two parts."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.conjunctions",
+      "sentence": "The dog barked ___ it saw a squirrel.",
+      "choices": [
+        "or",
+        "because"
+      ],
+      "answer": 1,
+      "why": "Because tells why the dog barked."
+    }
+  ]
+}
