@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useFamily } from '../../hooks/useFamily'
 import { stop } from '../../lib/playbackStore'
@@ -7,6 +7,8 @@ import { supabase } from '../../supabaseClient'
 import { sendParentPasswordLink } from '../../lib/authStore'
 import { useWallet } from '../../hooks/useWallet'
 import { formatCents, entryLabel } from '../../lib/wallet'
+import { hasFreeChoice } from '../../lib/courseAccess'
+import PlanEditor from './PlanEditor'
 
 export default function ParentPage({ user, onSignOut }) {
   const { profiles, active, unlocked, loading, error: loadError, store } = useFamily()
@@ -19,6 +21,15 @@ export default function ParentPage({ user, onSignOut }) {
   const wallet = useWallet()
   const navigate = useNavigate()
   const children = profiles.filter(p => p.role === 'child')
+  const planned = children.filter(child => !hasFreeChoice(child))
+  const [courses, setCourses] = useState(null)
+  useEffect(() => {
+    if (!unlocked || !planned.length || courses) return
+    let live = true
+    supabase.from('courses').select('id,slug,title,audience').order('sort_order')
+      .then(({ data }) => { if (live && data) setCourses(data) }, () => {})
+    return () => { live = false }
+  }, [unlocked, planned.length, courses])
   const run = async action => {
     setBusy(true); setError(null)
     try { await action() } catch (err) { setError(err.message || 'Please try again.') }
@@ -52,7 +63,7 @@ export default function ParentPage({ user, onSignOut }) {
       {!profiles.some(p => p.role === 'parent') && <button disabled={busy} onClick={() => run(() => store.create('Parent', 'parent'))}>Create parent profile</button>}
       {children.length > 0 && wallet && <section className="family-money" aria-labelledby="family-money-heading">
         <h2 id="family-money-heading">Money</h2>
-        <p>Rush earns 10¢ per planned math set, then 10¢ for new Spanish or 5¢ for a repeat. Extra practice is unpaid. Zinc can choose any course and earn 10¢ per math set or new lesson and 5¢ per repeated lesson, up to 50¢ a day. Change a balance here with a reason.</p>
+        <p>In a daily plan, each Math Facts set earns 10¢; the other plan steps are unpaid, and so is extra practice. Zinc can choose any course and earn 10¢ per math set or new lesson and 5¢ per repeated lesson, up to 50¢ a day. Change a balance here with a reason.</p>
         {wallet.error && <p role="alert">{wallet.error} <button onClick={wallet.retry}>Try again</button></p>}
         {children.map(child => { const sum = wallet.summaryOf(child.id); const draft = adjusting[child.id] || { cents: '', reason: '' }
           const setDraft = changes => setAdjusting({ ...adjusting, [child.id]: { ...draft, ...changes } })
@@ -69,6 +80,11 @@ export default function ParentPage({ user, onSignOut }) {
             </form>
             {(wallet.entries[child.id] || []).slice(0, 5).map(entry => <div className="money-row money-entry" key={entry.id}><span>{entryLabel(entry)}</span><span>{entry.cents > 0 ? '+' : ''}{entry.cents}¢</span></div>)}
           </fieldset> })}
+      </section>}
+      {planned.length > 0 && courses && <section className="family-plan" aria-labelledby="family-plan-heading">
+        <h2 id="family-plan-heading">Daily plans</h2>
+        <p>Each child’s day is built from a plan template the first time it is opened. Coins (🪙) mark steps that pay.</p>
+        {planned.map(child => <PlanEditor key={child.id} child={child} courses={courses} />)}
       </section>}
       <button className="quiet-button" onClick={() => { stop(); store.lock() }}>Lock parent controls</button>
       <button className="quiet-button" disabled={busy} onClick={() => run(async () => { if (!store.getSnapshot().unlocked) throw new Error('Parent sign-in required.'); await onSignOut() })}>Sign out of family account</button>

@@ -55,7 +55,7 @@ try {
   assert.ok(stored.every(row => row.profile_id === 'rush' && row.deck_id === 'deck-math'))
   await page.getByRole('button', {name:'Done'}).click()
   await page.getByRole('link', {name:'Start'}).waitFor()
-  assert.match(await page.locator('.lesson-row').first().innerText(), /Complete/)
+  assert.match(await page.locator('.plan-step').first().innerText(), /Done/)
   assert.match(await page.getByRole('link', {name:'Start'}).getAttribute('href'), /lesson\/2$/)
   assert.deepEqual(errors, [])
   console.log('PASS: scheduled Math Facts, keypad answers, wrong answer returns, results 19/20, stats stored per fact, next set unlocked; no page errors')
