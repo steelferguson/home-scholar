@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Subtracting as Comparing",
+  "skills": [
+    "facts.sub.compare"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## How many more?\n\nSubtracting can also tell you how much bigger one group is.",
+      "say": "How many more. Subtracting can also tell you how much bigger one group is."
+    },
+    {
+      "type": "widget",
+      "widget": "counters",
+      "md": "Leo has 9 shells. Mia has 5. Match them up, one pair at a time.",
+      "props": {
+        "mode": "compare",
+        "top": 9,
+        "bottom": 5,
+        "topLabel": "Leo",
+        "bottomLabel": "Mia"
+      },
+      "goal": {
+        "type": "matched",
+        "hint": "Tap Match one pair until every pair is matched."
+      },
+      "say": "Leo has 9 shells. Mia has 5. Match them up, one pair at a time."
+    },
+    {
+      "type": "number",
+      "question": "How many more shells does Leo have?",
+      "answer": 4,
+      "explain": "4 shells have no partner. 9 - 5 = 4.",
+      "skill": "facts.sub.compare",
+      "say": "How many more shells does Leo have?",
+      "big": "9 - 5"
+    },
+    {
+      "type": "text",
+      "md": "## The gap is the answer\n\nThe extra ones with no partner show the difference.",
+      "say": "The gap is the answer. The extra ones with no partner show the difference."
+    },
+    {
+      "type": "widget",
+      "widget": "counters",
+      "md": "There are 7 cats and 12 dogs. Match them up.",
+      "props": {
+        "mode": "compare",
+        "top": 7,
+        "bottom": 12,
+        "topLabel": "Cats",
+        "bottomLabel": "Dogs"
+      },
+      "goal": {
+        "type": "matched",
+        "hint": "Tap Match one pair until every pair is matched."
+      },
+      "say": "There are 7 cats and 12 dogs. Match them up."
+    },
+    {
+      "type": "number",
+      "question": "How many more dogs than cats?",
+      "answer": 5,
+      "explain": "12 - 7 = 5.",
+      "skill": "facts.sub.compare",
+      "say": "How many more dogs than cats?",
+      "big": "12 - 7"
+    },
+    {
+      "type": "quiz",
+      "question": "Sam has 10 cars. Ana has 6. How many fewer cars does Ana have?",
+      "choices": [
+        "16",
+        "4",
+        "6"
+      ],
+      "answer": 1,
+      "explain": "10 - 6 = 4. More and fewer both use subtraction.",
+      "skill": "facts.sub.compare",
+      "say": "Sam has 10 cars. Ana has 6. How many fewer cars does Ana have?"
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "You can count up too. Hop from 6 to 10.",
+      "props": {
+        "mode": "count-up",
+        "min": 0,
+        "max": 20,
+        "start": 6,
+        "target": 10,
+        "jumps": [
+          1
+        ]
+      },
+      "goal": {
+        "type": "land-on",
+        "value": 10,
+        "hint": "Hop up to the red flag."
+      },
+      "say": "You can count up too. Hop from 6 to 10."
+    },
+    {
+      "type": "number",
+      "question": "10 - 6 = ?",
+      "answer": 4,
+      "explain": "From 6 to 10 is 4 hops.",
+      "skill": "facts.sub.compare",
+      "say": "10 - 6 = ?"
+    },
+    {
+      "type": "text",
+      "md": "## Great comparing!\n\nTo find how many more, match them up. The gap is the answer.",
+      "say": "Great comparing! To find how many more, match them up. The gap is the answer."
+    }
+  ]
+}

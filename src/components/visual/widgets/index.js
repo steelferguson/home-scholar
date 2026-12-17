@@ -7,6 +7,16 @@ import AttentionHeatmap from './AttentionHeatmap'
 import BeforeAfter from './BeforeAfter'
 import WordHunt from './WordHunt'
 import PracticeTimer from './PracticeTimer'
+import TenFrame from './kids/TenFrame'
+import NumberLine from './kids/NumberLine'
+import BaseTenBlocks from './kids/BaseTenBlocks'
+import NumberBond from './kids/NumberBond'
+import Counters from './kids/Counters'
+import EqualGroups from './kids/EqualGroups'
+import ArrayGrid from './kids/ArrayGrid'
+import FairShare from './kids/FairShare'
+import FactFamily from './kids/FactFamily'
+import HundredChart from './kids/HundredChart'
 
 // Registry: lesson JSON references widgets by id, so content stays code-free.
 // Adding a new visualization = add a component here; old app versions render
@@ -21,4 +31,16 @@ export const WIDGETS = {
   'before-after': BeforeAfter,
   'word-hunt': WordHunt,
   'practice-timer': PracticeTimer,
+  // Kid math widgets (docs/KID_WIDGETS.md). Each takes an optional onState
+  // callback so the kid player can check a step's goal (kids/goals.js).
+  'ten-frame': TenFrame,
+  'number-line': NumberLine,
+  'base-ten-blocks': BaseTenBlocks,
+  'number-bond': NumberBond,
+  counters: Counters,
+  'equal-groups': EqualGroups,
+  'array-grid': ArrayGrid,
+  'fair-share': FairShare,
+  'fact-family': FactFamily,
+  'hundred-chart': HundredChart,
 }

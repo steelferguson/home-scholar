@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Multiplication and Division Are Partners",
+  "skills": [
+    "div.concept.inverse",
+    "alg.fact-family"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Partners\n\nMultiplying puts equal groups together. Dividing splits them apart. They undo each other!",
+      "say": "Partners. Multiplying puts equal groups together. Dividing splits them apart. They undo each other!"
+    },
+    {
+      "type": "widget",
+      "widget": "array-grid",
+      "md": "3 rows of 5 is 15.",
+      "props": {
+        "rows": 3,
+        "cols": 5,
+        "editable": false,
+        "rotatable": false
+      },
+      "say": "3 rows of 5 is 15."
+    },
+    {
+      "type": "number",
+      "question": "3 × 5 = ?",
+      "answer": 15,
+      "explain": "5, 10, 15.",
+      "skill": "div.concept.inverse",
+      "say": "3 × 5 = ?"
+    },
+    {
+      "type": "number",
+      "question": "Split 15 into 3 equal rows. How many in each row?",
+      "answer": 5,
+      "explain": "15 ÷ 3 = 5.",
+      "skill": "div.concept.inverse",
+      "say": "Split 15 into 3 equal rows. How many in each row?",
+      "big": "15 ÷ 3"
+    },
+    {
+      "type": "widget",
+      "widget": "fact-family",
+      "md": "3, 5 and 15 are a family. Tap to see their facts.",
+      "props": {
+        "numbers": [
+          3,
+          5
+        ],
+        "op": "multiply"
+      },
+      "goal": {
+        "type": "all-revealed",
+        "hint": "Tap all the cards."
+      },
+      "say": "3, 5 and 15 are a family. Tap to see their facts."
+    },
+    {
+      "type": "quiz",
+      "question": "4 × 2 = 8. So 8 ÷ 2 = ?",
+      "choices": [
+        "16",
+        "6",
+        "4"
+      ],
+      "answer": 2,
+      "explain": "Partners! 8 ÷ 2 = 4.",
+      "skill": "div.concept.inverse",
+      "say": "4 × 2 = 8. So 8 ÷ 2 = ?"
+    },
+    {
+      "type": "widget",
+      "widget": "fact-family",
+      "md": "Here is the 2, 10, 20 family.",
+      "props": {
+        "numbers": [
+          2,
+          10
+        ],
+        "op": "multiply"
+      },
+      "goal": {
+        "type": "all-revealed",
+        "hint": "Tap all the cards."
+      },
+      "say": "Here is the 2, 10, 20 family."
+    },
+    {
+      "type": "number",
+      "question": "20 ÷ 10 = ? Think: 10 × what = 20.",
+      "answer": 2,
+      "explain": "10 × 2 = 20, so 20 ÷ 10 = 2.",
+      "skill": "div.concept.inverse",
+      "say": "20 ÷ 10 = ? Think: 10 × what = 20."
+    },
+    {
+      "type": "widget",
+      "widget": "equal-groups",
+      "md": "4 groups of 3 is 12. So 12 ÷ 4 = 3, and 12 ÷ 3 = 4.",
+      "props": {
+        "groups": 4,
+        "each": 3,
+        "editable": false,
+        "showAddition": false
+      },
+      "say": "4 groups of 3 is 12. So 12 ÷ 4 = 3, and 12 ÷ 3 = 4."
+    },
+    {
+      "type": "quiz",
+      "question": "Which fact is a partner of 5 × 6 = 30?",
+      "choices": [
+        "5 + 6 = 11",
+        "30 ÷ 6 = 5",
+        "30 - 6 = 24"
+      ],
+      "answer": 1,
+      "explain": "30 ÷ 6 = 5 uses the same three numbers.",
+      "skill": "div.concept.inverse",
+      "say": "Which fact is a partner of 5 × 6 = 30?"
+    },
+    {
+      "type": "number",
+      "question": "6 × 2 = 12. So 12 ÷ 6 = ?",
+      "answer": 2,
+      "explain": "Partners! 12 ÷ 6 = 2.",
+      "skill": "div.concept.inverse",
+      "say": "6 × 2 = 12. So 12 ÷ 6 = ?"
+    },
+    {
+      "type": "text",
+      "md": "## You finished Math Ideas!\n\nAdd, subtract, multiply and divide. Now you know what they all mean!",
+      "say": "You finished Math Ideas! Add, subtract, multiply and divide. Now you know what they all mean!"
+    }
+  ]
+}

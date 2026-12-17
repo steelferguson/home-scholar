@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Subtracting on a Number Line",
+  "skills": [
+    "sub2.numberline",
+    "facts.sub.count-up"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Hop back to subtract\n\nTo take away, Hoppy hops to the left.",
+      "say": "Hop back to subtract. To take away, Hoppy hops to the left."
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "Hoppy is on 12. Take away 4. Hop back 4 times.",
+      "props": {
+        "min": 0,
+        "max": 20,
+        "start": 12,
+        "jumps": [
+          1
+        ],
+        "direction": "back"
+      },
+      "goal": {
+        "type": "land-on",
+        "value": 8,
+        "hint": "Tap -1 four times."
+      },
+      "say": "Hoppy is on 12. Take away 4. Hop back 4 times."
+    },
+    {
+      "type": "number",
+      "question": "12 - 4 = ?",
+      "answer": 8,
+      "explain": "Hoppy landed on 8.",
+      "skill": "sub2.numberline",
+      "say": "12 - 4 = ?"
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "15 - 6. Try one hop of 5 and one hop of 1.",
+      "props": {
+        "min": 0,
+        "max": 20,
+        "start": 15,
+        "jumps": [
+          1,
+          5
+        ],
+        "direction": "back"
+      },
+      "goal": {
+        "type": "land-on",
+        "value": 9,
+        "hint": "Hop back 5, then back 1."
+      },
+      "say": "15 - 6. Try one hop of 5 and one hop of 1."
+    },
+    {
+      "type": "number",
+      "question": "15 - 6 = ?",
+      "answer": 9,
+      "explain": "15, 10, 9.",
+      "skill": "sub2.numberline",
+      "say": "15 - 6 = ?"
+    },
+    {
+      "type": "text",
+      "md": "## Count up to find the difference\n\nFor 13 - 9, start at 9 and hop up to 13. Count your hops!",
+      "big": "9 up to 13",
+      "say": "Count up to find the difference. For 13 - 9, start at 9 and hop up to 13. Count your hops!"
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "Start at 9. Hop up to the flag.",
+      "props": {
+        "mode": "count-up",
+        "min": 0,
+        "max": 20,
+        "start": 9,
+        "target": 13,
+        "jumps": [
+          1
+        ]
+      },
+      "goal": {
+        "type": "land-on",
+        "value": 13,
+        "hint": "Hop up to the red flag."
+      },
+      "say": "Start at 9. Hop up to the flag."
+    },
+    {
+      "type": "number",
+      "question": "You hopped from 9 to 13. So 13 - 9 = ?",
+      "answer": 4,
+      "explain": "4 hops. 13 - 9 = 4.",
+      "skill": "facts.sub.count-up",
+      "say": "You hopped from 9 to 13. So 13 - 9 = ?",
+      "big": "13 - 9"
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "15 - 8. Count up from 8 to 15.",
+      "props": {
+        "mode": "count-up",
+        "min": 0,
+        "max": 20,
+        "start": 8,
+        "target": 15,
+        "jumps": [
+          1,
+          2
+        ]
+      },
+      "goal": {
+        "type": "land-on",
+        "value": 15,
+        "hint": "Hop up to the red flag."
+      },
+      "say": "15 - 8. Count up from 8 to 15."
+    },
+    {
+      "type": "number",
+      "question": "15 - 8 = ?",
+      "answer": 7,
+      "explain": "From 8 to 15 is 7 hops.",
+      "skill": "facts.sub.count-up",
+      "say": "15 - 8 = ?"
+    },
+    {
+      "type": "quiz",
+      "question": "To find 11 - 9 by counting up, Hoppy starts at...",
+      "choices": [
+        "9",
+        "11",
+        "2"
+      ],
+      "answer": 0,
+      "explain": "Start at the smaller number and hop up to 11.",
+      "skill": "facts.sub.count-up",
+      "say": "To find 11 - 9 by counting up, Hoppy starts at..."
+    },
+    {
+      "type": "text",
+      "md": "## Super hopping!\n\nHop back to take away. Or count up from the smaller number.",
+      "say": "Super hopping! Hop back to take away. Or count up from the smaller number."
+    }
+  ]
+}

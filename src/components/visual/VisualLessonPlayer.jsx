@@ -1,8 +1,9 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useLessonContent } from '../../hooks/useLessonContent'
 import StepRenderer from './StepRenderer'
+import KidLessonPlayer from './KidLessonPlayer'
 
-export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onSaveStep, onMarkComplete }) {
+export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onSaveStep, onMarkComplete, onExit }) {
   const { content, error } = useLessonContent(lesson.content_url)
   const [stepIndex, setStepIndex] = useState(0)
   const restoredRef = useRef(false)
@@ -12,6 +13,9 @@ export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onS
 
   const steps = Array.isArray(content?.steps) ? content.steps : null
   const badContent = content && (!steps || steps.length === 0)
+  // Content "theme": "kid" switches to the full-screen kid presentation.
+  // Adult lessons (no theme) render exactly as before.
+  const kid = content?.theme === 'kid'
 
   // Resume from saved step. Progress and content load independently, so keep
   // trying until the user navigates on their own.
@@ -48,8 +52,9 @@ export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onS
     scheduleSave(i)
   }, [stepCount])
 
-  // Keyboard navigation
+  // Keyboard navigation (adult theme only: kid steps can hold Next until done)
   useEffect(() => {
+    if (kid) return
     const onKey = (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return
       if (e.key === 'ArrowRight') goTo(stepIndex + 1)
@@ -57,7 +62,7 @@ export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onS
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [stepIndex, goTo])
+  }, [stepIndex, goTo, kid])
 
   if (error || badContent) {
     return (
@@ -78,6 +83,20 @@ export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onS
   // Clamp defensively: content re-published with fewer steps must not crash
   const current = Math.min(stepIndex, steps.length - 1)
   const isLast = current === steps.length - 1
+
+  if (kid) {
+    return (
+      <KidLessonPlayer
+        title={content.title}
+        steps={steps}
+        current={current}
+        goTo={goTo}
+        isCompleted={isCompleted}
+        onMarkComplete={onMarkComplete}
+        onExit={onExit}
+      />
+    )
+  }
 
   return (
     <div>

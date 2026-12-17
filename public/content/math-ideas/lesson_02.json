@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Make Ten",
+  "skills": [
+    "facts.add.make10"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Ten is a magic number\n\nA ten frame has 10 squares. When it is full, you have 10.",
+      "say": "Ten is a magic number. A ten frame has 10 squares. When it is full, you have 10."
+    },
+    {
+      "type": "widget",
+      "widget": "ten-frame",
+      "md": "7 are here. Tap to fill the whole frame.",
+      "props": {
+        "start": {
+          "a": 7
+        },
+        "add": "b"
+      },
+      "goal": {
+        "type": "total",
+        "value": 10,
+        "hint": "Fill every square!"
+      },
+      "say": "7 are here. Tap to fill the whole frame."
+    },
+    {
+      "type": "number",
+      "question": "How many blue did you add to make 10?",
+      "answer": 3,
+      "explain": "7 + 3 = 10.",
+      "skill": "facts.add.make10",
+      "say": "How many blue did you add to make 10?",
+      "big": "7 + ? = 10"
+    },
+    {
+      "type": "widget",
+      "widget": "number-bond",
+      "md": "6 and what make 10?",
+      "props": {
+        "whole": 10,
+        "parts": [
+          6,
+          4
+        ],
+        "missing": 1
+      },
+      "goal": {
+        "type": "solved",
+        "hint": "Tap the number for the empty circle."
+      },
+      "say": "6 and what make 10?"
+    },
+    {
+      "type": "widget",
+      "widget": "ten-frame",
+      "md": "8 are here. Make 10.",
+      "props": {
+        "start": {
+          "a": 8
+        },
+        "add": "b"
+      },
+      "goal": {
+        "type": "total",
+        "value": 10,
+        "hint": "Fill every square!"
+      },
+      "say": "8 are here. Make 10."
+    },
+    {
+      "type": "quiz",
+      "question": "Which pair makes 10?",
+      "choices": [
+        "6 + 3",
+        "2 + 8",
+        "4 + 4"
+      ],
+      "answer": 1,
+      "explain": "2 + 8 = 10. They are ten buddies.",
+      "skill": "facts.add.make10",
+      "say": "Which pair makes 10?"
+    },
+    {
+      "type": "text",
+      "md": "## Use ten to add bigger numbers\n\n9 + 4 is tricky. Make a ten first! Move 1 from the 4 over to the 9.",
+      "big": "9 + 4 = 10 + 3",
+      "say": "Use ten to add bigger numbers. 9 + 4 is tricky. Make a ten first! Move 1 from the 4 over to the 9."
+    },
+    {
+      "type": "widget",
+      "widget": "ten-frame",
+      "md": "See? 1 blue fills up the ten. Then 3 more. 10 and 3 is 13.",
+      "props": {
+        "frames": 2,
+        "start": {
+          "a": 9,
+          "b": 4
+        },
+        "add": "none"
+      },
+      "say": "See? 1 blue fills up the ten. Then 3 more. 10 and 3 is 13."
+    },
+    {
+      "type": "widget",
+      "widget": "ten-frame",
+      "md": "Now you. 8 orange are here. Add **5 blue**. Fill the top frame first.",
+      "props": {
+        "frames": 2,
+        "start": {
+          "a": 8
+        },
+        "add": "b"
+      },
+      "goal": {
+        "type": "counts",
+        "a": 8,
+        "b": 5,
+        "hint": "Add 5 blue counters."
+      },
+      "say": "Now you. 8 orange are here. Add 5 blue. Fill the top frame first."
+    },
+    {
+      "type": "number",
+      "question": "8 + 5 = ?",
+      "answer": 13,
+      "explain": "8 + 2 makes 10. Then 3 more is 13.",
+      "skill": "facts.add.make10",
+      "say": "8 + 5 = ?",
+      "hint": "Make ten first. 8 + 2 = 10. Then 3 more."
+    },
+    {
+      "type": "quiz",
+      "question": "9 + 6 is the same as...",
+      "choices": [
+        "10 + 6",
+        "10 + 5",
+        "9 + 5"
+      ],
+      "answer": 1,
+      "explain": "Move 1 from the 6 to the 9. Now it is 10 + 5.",
+      "skill": "facts.add.make10",
+      "say": "9 + 6 is the same as..."
+    },
+    {
+      "type": "text",
+      "md": "## Great work!\n\nWhen you add, look for a ten. Ten makes adding easy.",
+      "say": "Great work! When you add, look for a ten. Ten makes adding easy."
+    }
+  ]
+}

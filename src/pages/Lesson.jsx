@@ -167,6 +167,7 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice }) {
                 isCompleted={freeFinish || finishPlan ? receipt?.lessonId === lesson.id : isCompleted}
                 onSaveStep={(i) => { if (!isCompleted) savePosition(lesson.id, i).catch(() => {}) }}
                 onMarkComplete={handleMarkComplete}
+                onExit={() => navigate(finishPlan ? '/' : `/course/${slug}`)}
               />
             </Suspense>
           </div>

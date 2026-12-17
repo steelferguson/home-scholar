@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Making Groups",
+  "skills": [
+    "div.concept.group"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Another way to divide\n\nYou can also ask: how many groups can I make?",
+      "say": "Another way to divide. You can also ask: how many groups can I make?"
+    },
+    {
+      "type": "widget",
+      "widget": "fair-share",
+      "md": "12 blocks. Make groups of 4.",
+      "props": {
+        "mode": "group",
+        "total": 12,
+        "size": 4,
+        "shape": "square"
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap Make a group of 4."
+      },
+      "say": "12 blocks. Make groups of 4."
+    },
+    {
+      "type": "number",
+      "question": "How many groups of 4?",
+      "answer": 3,
+      "explain": "12 blocks make 3 groups of 4.",
+      "skill": "div.concept.group",
+      "say": "How many groups of 4?"
+    },
+    {
+      "type": "text",
+      "md": "## Same sign, new question\n\n12 ÷ 4 = 3 means 12 makes 3 groups of 4.",
+      "big": "12 ÷ 4 = 3",
+      "say": "Same sign, new question. 12 ÷ 4 = 3 means 12 makes 3 groups of 4."
+    },
+    {
+      "type": "widget",
+      "widget": "fair-share",
+      "md": "15 fish. 5 fish fit in each tank.",
+      "props": {
+        "mode": "group",
+        "total": 15,
+        "size": 5,
+        "shape": "fish"
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap Make a group of 5."
+      },
+      "say": "15 fish. 5 fish fit in each tank."
+    },
+    {
+      "type": "number",
+      "question": "15 ÷ 5 = ?",
+      "answer": 3,
+      "explain": "3 tanks of 5 fish.",
+      "skill": "div.concept.group",
+      "say": "15 ÷ 5 = ?"
+    },
+    {
+      "type": "widget",
+      "widget": "fair-share",
+      "md": "10 socks. Make pairs. A pair is a group of 2.",
+      "props": {
+        "mode": "group",
+        "total": 10,
+        "size": 2,
+        "shape": "star"
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap Make a group of 2."
+      },
+      "say": "10 socks. Make pairs. A pair is a group of 2."
+    },
+    {
+      "type": "number",
+      "question": "10 ÷ 2 = ?",
+      "answer": 5,
+      "explain": "5 pairs of socks.",
+      "skill": "div.concept.group",
+      "say": "10 ÷ 2 = ?"
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "You can hop back to divide too. Hop back by 5s from 20 to 0. Count the hops.",
+      "props": {
+        "mode": "hop",
+        "min": 0,
+        "max": 20,
+        "start": 20,
+        "jumps": [
+          5
+        ],
+        "direction": "back"
+      },
+      "goal": {
+        "type": "land-on",
+        "value": 0,
+        "hint": "Tap -5 until Hoppy reaches 0."
+      },
+      "say": "You can hop back to divide too. Hop back by 5s from 20 to 0. Count the hops."
+    },
+    {
+      "type": "number",
+      "question": "How many hops of 5 from 20 to 0? So 20 ÷ 5 = ?",
+      "answer": 4,
+      "explain": "4 hops of 5.",
+      "skill": "div.concept.group",
+      "say": "How many hops of 5 from 20 to 0? So 20 ÷ 5 = ?",
+      "big": "20 ÷ 5"
+    },
+    {
+      "type": "quiz",
+      "question": "18 children make teams of 6. How many teams?",
+      "choices": [
+        "12",
+        "3",
+        "24"
+      ],
+      "answer": 1,
+      "explain": "6 + 6 + 6 = 18. That is 3 teams.",
+      "skill": "div.concept.group",
+      "say": "18 children make teams of 6. How many teams?"
+    },
+    {
+      "type": "text",
+      "md": "## Group genius!\n\nDividing can mean: how many groups can I make?",
+      "say": "Group genius! Dividing can mean: how many groups can I make?"
+    }
+  ]
+}

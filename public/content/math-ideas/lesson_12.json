@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Arrays",
+  "skills": [
+    "mult.concept.arrays"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Rows and rows\n\nAn array is things set out in neat rows. Every row has the same number.",
+      "say": "Rows and rows. An array is things set out in neat rows. Every row has the same number."
+    },
+    {
+      "type": "widget",
+      "widget": "array-grid",
+      "md": "3 rows. 4 in each row. Count by 4s: 4, 8, 12.",
+      "props": {
+        "rows": 3,
+        "cols": 4,
+        "editable": false,
+        "rotatable": false
+      },
+      "say": "3 rows. 4 in each row. Count by 4s: 4, 8, 12."
+    },
+    {
+      "type": "number",
+      "question": "How many dots in all?",
+      "answer": 12,
+      "explain": "3 rows of 4 is 12.",
+      "skill": "mult.concept.arrays",
+      "say": "How many dots in all?",
+      "big": "3 × 4"
+    },
+    {
+      "type": "widget",
+      "widget": "array-grid",
+      "md": "Make **4 rows** with **5** in each row.",
+      "props": {
+        "rows": 2,
+        "cols": 2,
+        "rotatable": false
+      },
+      "goal": {
+        "type": "size",
+        "rows": 4,
+        "cols": 5,
+        "hint": "Use the + buttons. 4 rows, 5 in each row."
+      },
+      "say": "Make 4 rows with 5 in each row."
+    },
+    {
+      "type": "number",
+      "question": "4 × 5 = ?",
+      "answer": 20,
+      "explain": "Count by 5s: 5, 10, 15, 20.",
+      "skill": "mult.concept.arrays",
+      "say": "4 × 5 = ?"
+    },
+    {
+      "type": "text",
+      "md": "## Turn it around\n\nWhat happens if you turn an array?",
+      "say": "Turn it around. What happens if you turn an array?"
+    },
+    {
+      "type": "widget",
+      "widget": "array-grid",
+      "md": "Tap **Turn it** and watch.",
+      "props": {
+        "rows": 3,
+        "cols": 4,
+        "editable": false
+      },
+      "goal": {
+        "type": "rotated",
+        "hint": "Tap Turn it."
+      },
+      "say": "Tap Turn it and watch."
+    },
+    {
+      "type": "quiz",
+      "question": "3 × 4 and 4 × 3...",
+      "choices": [
+        "are the same",
+        "are different"
+      ],
+      "answer": 0,
+      "explain": "Turning the array does not change how many dots there are.",
+      "skill": "mult.concept.arrays",
+      "say": "3 × 4 and 4 × 3..."
+    },
+    {
+      "type": "number",
+      "question": "2 × 6 = 12. So 6 × 2 = ?",
+      "answer": 12,
+      "explain": "Turn it around. Still 12!",
+      "skill": "mult.concept.arrays",
+      "say": "2 × 6 = 12. So 6 × 2 = ?"
+    },
+    {
+      "type": "widget",
+      "widget": "array-grid",
+      "md": "Make an array with **18** dots. There is more than one way!",
+      "props": {
+        "rows": 1,
+        "cols": 1
+      },
+      "goal": {
+        "type": "total",
+        "value": 18,
+        "hint": "Try 3 rows of 6, or 2 rows of 9."
+      },
+      "say": "Make an array with 18 dots. There is more than one way!"
+    },
+    {
+      "type": "quiz",
+      "question": "Which array shows 5 × 2?",
+      "choices": [
+        "2 rows of 7",
+        "5 rows of 5",
+        "5 rows of 2"
+      ],
+      "answer": 2,
+      "explain": "5 × 2 means 5 rows of 2.",
+      "skill": "mult.concept.arrays",
+      "say": "Which array shows 5 × 2?"
+    },
+    {
+      "type": "text",
+      "md": "## Array star!\n\nRows times how many in each row. Turn it and you get the same number.",
+      "say": "Array star! Rows times how many in each row. Turn it and you get the same number."
+    }
+  ]
+}
