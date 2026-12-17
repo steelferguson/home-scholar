@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Where We Live",
+  "skills": [
+    "soc.geo.where-we-live",
+    "soc.geo.directions"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Your place in the world\n\nYou live in a home. Your home is in a **city** or town. Your city is in the **state** of **Texas**.",
+      "say": "Your place in the world You live in a home. Your home is in a city or town. Your city is in the state of Texas."
+    },
+    {
+      "type": "text",
+      "md": "Texas is in a **country** called the **United States of America**. The United States is on the continent of **North America**.",
+      "say": "Texas is in a country called the United States of America. The United States is on the continent of North America."
+    },
+    {
+      "type": "widget",
+      "widget": "world-map",
+      "md": "This is North America. Texas has a star. Tap each place to hear its name.",
+      "props": {
+        "view": "north-america",
+        "show": "land"
+      },
+      "say": "This is North America. Texas has a star. Tap each place to hear its name.",
+      "goal": {
+        "type": "tapped",
+        "ids": [
+          "texas",
+          "canada",
+          "mexico"
+        ],
+        "hint": "Tap Texas, Canada, and Mexico."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "What state do we live in?",
+      "choices": [
+        "Mexico",
+        "Texas",
+        "Canada"
+      ],
+      "answer": 1,
+      "explain": "We live in Texas.",
+      "skill": "soc.geo.where-we-live",
+      "say": "What state do we live in? Mexico, Texas, or Canada?"
+    },
+    {
+      "type": "text",
+      "md": "The United States has two neighbor countries. **Canada** is to the **north**. **Mexico** is to the **south**.",
+      "say": "The United States has two neighbor countries. Canada is to the north. Mexico is to the south."
+    },
+    {
+      "type": "text",
+      "md": "A river called the **Rio Grande** runs between Texas and Mexico.",
+      "say": "A river called the Rio Grande runs between Texas and Mexico."
+    },
+    {
+      "type": "widget",
+      "widget": "world-map",
+      "md": "Find each place on the map.",
+      "props": {
+        "view": "north-america",
+        "mode": "find",
+        "targets": [
+          "texas",
+          "united-states",
+          "mexico",
+          "canada"
+        ]
+      },
+      "say": "Find each place on the map.",
+      "goal": {
+        "type": "found",
+        "hint": "Tap the place named above the map."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which country is north of the United States?",
+      "choices": [
+        "Mexico",
+        "Canada",
+        "Texas"
+      ],
+      "answer": 1,
+      "explain": "Canada is north of the United States.",
+      "skill": "soc.geo.where-we-live",
+      "say": "Which country is north of the United States? Mexico, Canada, or Texas?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which country is just south of Texas?",
+      "choices": [
+        "Canada",
+        "France",
+        "Mexico"
+      ],
+      "answer": 2,
+      "explain": "Mexico is south of Texas.",
+      "skill": "soc.geo.where-we-live",
+      "say": "Which country is just south of Texas? Canada, France, or Mexico?"
+    },
+    {
+      "type": "widget",
+      "widget": "world-map",
+      "md": "Last one! Find these bodies of water.",
+      "props": {
+        "view": "north-america",
+        "mode": "find",
+        "targets": [
+          "gulf",
+          "pacific"
+        ]
+      },
+      "say": "Last one! Find these bodies of water.",
+      "goal": {
+        "type": "found",
+        "hint": "Tap the water named above the map."
+      }
+    },
+    {
+      "type": "text",
+      "md": "## Home, city, state, country, continent\n\nYou live in Texas, in the United States, in North America!",
+      "say": "Home, city, state, country, continent You live in Texas, in the United States, in North America!"
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nPractice saying your address: your house number and street, your city, and the state of Texas. Then find Texas on a map of the United States.",
+      "say": "Try it at home. Practice saying your address: your house number and street, your city, and the state of Texas. Then find Texas on a map of the United States."
+    }
+  ]
+}

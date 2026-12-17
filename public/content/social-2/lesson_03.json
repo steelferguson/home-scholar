@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Continents and Oceans",
+  "skills": [
+    "soc.geo.continents-oceans"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Our world\n\nEarth has big pieces of land called **continents** and big bodies of salt water called **oceans**.",
+      "say": "Our world Earth has big pieces of land called continents and big bodies of salt water called oceans."
+    },
+    {
+      "type": "text",
+      "md": "There are **7 continents** and **5 oceans**. Most of Earth is covered by water!",
+      "say": "There are 7 continents and 5 oceans. Most of Earth is covered by water!"
+    },
+    {
+      "type": "widget",
+      "widget": "world-map",
+      "md": "Tap each continent to hear its name.",
+      "props": {
+        "show": "land"
+      },
+      "say": "Tap each continent to hear its name.",
+      "goal": {
+        "type": "tapped",
+        "ids": [
+          "north-america",
+          "south-america",
+          "europe",
+          "africa",
+          "asia",
+          "australia",
+          "antarctica"
+        ],
+        "hint": "Tap all 7 continents. Antarctica is at the bottom!"
+      }
+    },
+    {
+      "type": "number",
+      "question": "How many continents are there?",
+      "answer": 7,
+      "explain": "There are 7 continents.",
+      "hint": "Count the colored pieces of land.",
+      "skill": "soc.geo.continents-oceans",
+      "say": "How many continents are there?"
+    },
+    {
+      "type": "text",
+      "md": "We live in **North America**. Asia is the biggest continent. Antarctica is the coldest. It is covered in ice!",
+      "say": "We live in North America. Asia is the biggest continent. Antarctica is the coldest. It is covered in ice!"
+    },
+    {
+      "type": "widget",
+      "widget": "world-map",
+      "md": "Now tap each ocean to hear its name.",
+      "props": {
+        "show": "water"
+      },
+      "say": "Now tap each ocean to hear its name.",
+      "goal": {
+        "type": "tapped",
+        "ids": [
+          "pacific",
+          "atlantic",
+          "indian",
+          "arctic",
+          "southern"
+        ],
+        "hint": "Tap the water in 5 places. Try the top and the bottom too."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which is the biggest ocean?",
+      "choices": [
+        "The Arctic Ocean",
+        "The Pacific Ocean",
+        "The Indian Ocean"
+      ],
+      "answer": 1,
+      "explain": "The Pacific Ocean is the biggest and deepest ocean.",
+      "skill": "soc.geo.continents-oceans",
+      "say": "Which is the biggest ocean? The Arctic Ocean, The Pacific Ocean, or The Indian Ocean?"
+    },
+    {
+      "type": "widget",
+      "widget": "world-map",
+      "md": "Can you find them? Tap the place it asks for.",
+      "props": {
+        "mode": "find",
+        "targets": [
+          "north-america",
+          "africa",
+          "atlantic",
+          "asia"
+        ]
+      },
+      "say": "Can you find them? Tap the place it asks for.",
+      "goal": {
+        "type": "found",
+        "hint": "Tap the place shown above the map."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which continent do we live on?",
+      "choices": [
+        "Europe",
+        "South America",
+        "North America"
+      ],
+      "answer": 2,
+      "explain": "Texas is in North America.",
+      "skill": "soc.geo.continents-oceans",
+      "say": "Which continent do we live on? Europe, South America, or North America?"
+    },
+    {
+      "type": "text",
+      "md": "## Around the world!\n\n7 continents, 5 oceans, and we live in **North America**.",
+      "say": "Around the world! 7 continents, 5 oceans, and we live in North America."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nLook at a globe or a world map together. Find all 7 continents. Which ocean would you cross to fly from Texas to Africa? (The Atlantic!)",
+      "say": "Try it at home. Look at a globe or a world map together. Find all 7 continents. Which ocean would you cross to fly from Texas to Africa? (The Atlantic!)"
+    }
+  ]
+}

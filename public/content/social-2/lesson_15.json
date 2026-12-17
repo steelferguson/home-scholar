@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Holidays and Why We Celebrate",
+  "skills": [
+    "soc.hist.holidays"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Holidays\n\nA **holiday** is a special day. Many holidays help us remember people and events from history.",
+      "say": "Holidays A holiday is a special day. Many holidays help us remember people and events from history."
+    },
+    {
+      "type": "text",
+      "md": "**Independence Day** is July 4. In 1776, leaders signed the **Declaration of Independence**. It is our country's birthday!",
+      "say": "Independence Day is July 4. In 1776, leaders signed the Declaration of Independence. It is our country's birthday!"
+    },
+    {
+      "type": "text",
+      "md": "**Texas Independence Day** is March 2. On that day in 1836, Texas said it was free from Mexico.",
+      "say": "Texas Independence Day is March 2. On that day in 1836, Texas said it was free from Mexico."
+    },
+    {
+      "type": "text",
+      "md": "**Juneteenth** is June 19. In 1865, in **Galveston, Texas**, enslaved people were told they were free. Juneteenth celebrates freedom.",
+      "say": "Juneteenth is June 19. In 1865, in Galveston, Texas, enslaved people were told they were free. Juneteenth celebrates freedom."
+    },
+    {
+      "type": "text",
+      "md": "**Memorial Day** in May remembers soldiers who died serving our country. **Veterans Day** on November 11 thanks everyone who served in the military.",
+      "say": "Memorial Day in May remembers soldiers who died serving our country. Veterans Day on November 11 thanks everyone who served in the military."
+    },
+    {
+      "type": "text",
+      "md": "**Presidents' Day** in February honors George Washington and other presidents. On **Thanksgiving** in November, we give thanks. In 1621, the Pilgrims and the Wampanoag people shared a harvest feast.",
+      "say": "Presidents' Day in February honors George Washington and other presidents. On Thanksgiving in November, we give thanks. In 1621, the Pilgrims and the Wampanoag people shared a harvest feast."
+    },
+    {
+      "type": "widget",
+      "widget": "timeline",
+      "md": "Put these holidays in calendar order, January to December.",
+      "props": {
+        "startLabel": "January",
+        "endLabel": "December",
+        "events": [
+          {
+            "label": "Presidents' Day",
+            "emoji": "🎩",
+            "when": "February"
+          },
+          {
+            "label": "Texas Independence Day",
+            "emoji": "⭐",
+            "when": "March 2"
+          },
+          {
+            "label": "Memorial Day",
+            "emoji": "🎗️",
+            "when": "May"
+          },
+          {
+            "label": "Juneteenth",
+            "emoji": "🎉",
+            "when": "June 19"
+          },
+          {
+            "label": "Independence Day",
+            "emoji": "🎆",
+            "when": "July 4"
+          },
+          {
+            "label": "Veterans Day",
+            "emoji": "🇺🇸",
+            "when": "November 11"
+          }
+        ]
+      },
+      "say": "Put these holidays in calendar order, January to December.",
+      "goal": {
+        "type": "ordered",
+        "hint": "Which holiday comes first in the year?"
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which holiday is our country's birthday?",
+      "choices": [
+        "Thanksgiving",
+        "Independence Day",
+        "Memorial Day"
+      ],
+      "answer": 1,
+      "explain": "July 4, Independence Day, is the birthday of the United States.",
+      "skill": "soc.hist.holidays",
+      "say": "Which holiday is our country's birthday? Thanksgiving, Independence Day, or Memorial Day?"
+    },
+    {
+      "type": "widget",
+      "widget": "who-does-it",
+      "md": "Match each holiday to why we celebrate.",
+      "props": {
+        "leftTitle": "Holiday",
+        "rightTitle": "Why",
+        "pairs": [
+          {
+            "left": {
+              "label": "Thanksgiving",
+              "emoji": "🦃"
+            },
+            "right": {
+              "label": "Giving thanks"
+            }
+          },
+          {
+            "left": {
+              "label": "Veterans Day",
+              "emoji": "🇺🇸"
+            },
+            "right": {
+              "label": "Thanking people who served in the military"
+            }
+          },
+          {
+            "left": {
+              "label": "Juneteenth",
+              "emoji": "🎉"
+            },
+            "right": {
+              "label": "Celebrating the end of slavery"
+            }
+          }
+        ]
+      },
+      "say": "Match each holiday to why we celebrate.",
+      "goal": {
+        "type": "matched",
+        "hint": "Tap a holiday, then tap why we celebrate it."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Juneteenth started in which state?",
+      "choices": [
+        "Texas",
+        "Florida",
+        "Alaska"
+      ],
+      "answer": 0,
+      "explain": "Juneteenth began in Galveston, Texas, in 1865.",
+      "skill": "soc.hist.holidays",
+      "say": "Juneteenth started in which state? Texas, Florida, or Alaska?"
+    },
+    {
+      "type": "quiz",
+      "question": "On Memorial Day, we remember...",
+      "choices": [
+        "our birthdays",
+        "soldiers who died serving our country",
+        "the first snow"
+      ],
+      "answer": 1,
+      "explain": "Memorial Day honors soldiers who gave their lives.",
+      "skill": "soc.hist.holidays",
+      "say": "On Memorial Day, we remember... our birthdays, soldiers who died serving our country, or the first snow?"
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nFind the next holiday on a calendar. Plan one way to celebrate it, like making a card for a veteran or flying a flag.",
+      "say": "Try it at home. Find the next holiday on a calendar. Plan one way to celebrate it, like making a card for a veteran or flying a flag."
+    }
+  ]
+}

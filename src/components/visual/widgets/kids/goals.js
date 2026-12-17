@@ -18,6 +18,7 @@ import * as factFamily from './factFamily.js'
 import * as hundredChart from './hundredChart.js'
 import { SCIENCE_LOGIC } from './science/logic.js'
 import { STRAND_LOGIC } from './strands/logic.js'
+import { SOCIAL_LOGIC } from './social/logic.js'
 
 export const KID_WIDGET_LOGIC = {
   'ten-frame': tenFrame,
@@ -32,6 +33,7 @@ export const KID_WIDGET_LOGIC = {
   'hundred-chart': hundredChart,
   ...SCIENCE_LOGIC,
   ...STRAND_LOGIC,
+  ...SOCIAL_LOGIC,
 }
 
 export function goalSupported(widget, goal) {

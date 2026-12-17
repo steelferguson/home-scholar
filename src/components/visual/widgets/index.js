@@ -19,6 +19,7 @@ import FactFamily from './kids/FactFamily'
 import HundredChart from './kids/HundredChart'
 import { SCIENCE_WIDGETS } from './kids/science'
 import { STRAND_WIDGETS } from './kids/strands'
+import { SOCIAL_WIDGETS } from './kids/social'
 
 // Registry: lesson JSON references widgets by id, so content stays code-free.
 // Adding a new visualization = add a component here; old app versions render
@@ -47,4 +48,5 @@ export const WIDGETS = {
   'hundred-chart': HundredChart,
   ...SCIENCE_WIDGETS,
   ...STRAND_WIDGETS,
+  ...SOCIAL_WIDGETS,
 }

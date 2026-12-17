@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Rules and Laws",
+  "skills": [
+    "soc.civ.rules-laws"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Rules\n\nA **rule** tells us what to do or not do. Families and schools have rules.",
+      "say": "Rules A rule tells us what to do or not do. Families and schools have rules."
+    },
+    {
+      "type": "text",
+      "md": "Rules keep us **safe**, help us be **fair**, and help everyone get along.",
+      "say": "Rules keep us safe, help us be fair, and help everyone get along."
+    },
+    {
+      "type": "text",
+      "md": "## Laws\n\nA **law** is a rule for everyone in a city, a state, or a country. Leaders in our **government** make laws.",
+      "say": "Laws A law is a rule for everyone in a city, a state, or a country. Leaders in our government make laws."
+    },
+    {
+      "type": "quiz",
+      "question": "Why do we have rules?",
+      "choices": [
+        "To keep us safe and be fair",
+        "To make the day boring",
+        "To stop all fun"
+      ],
+      "answer": 0,
+      "explain": "Rules keep us safe and fair.",
+      "skill": "soc.civ.rules-laws",
+      "say": "Why do we have rules? To keep us safe and be fair, To make the day boring, or To stop all fun?"
+    },
+    {
+      "type": "widget",
+      "widget": "social-sort",
+      "md": "Is it a home or school rule, or a law for everyone? Tap a bin.",
+      "props": {
+        "bins": [
+          {
+            "id": "rule",
+            "label": "Home or school rule",
+            "emoji": "🏫"
+          },
+          {
+            "id": "law",
+            "label": "Law for everyone",
+            "emoji": "⚖️"
+          }
+        ],
+        "items": [
+          {
+            "label": "Raise your hand in class",
+            "emoji": "✋",
+            "bin": "rule"
+          },
+          {
+            "label": "Stop at a red light",
+            "emoji": "🚦",
+            "bin": "law"
+          },
+          {
+            "label": "Brush your teeth before bed",
+            "emoji": "🪥",
+            "bin": "rule"
+          },
+          {
+            "label": "Wear a seat belt in the car",
+            "emoji": "🚗",
+            "bin": "law"
+          },
+          {
+            "label": "No feet on the couch",
+            "emoji": "🛋️",
+            "bin": "rule"
+          },
+          {
+            "label": "Do not litter",
+            "emoji": "🚯",
+            "bin": "law"
+          }
+        ]
+      },
+      "say": "Is it a home or school rule, or a law for everyone? Tap a bin.",
+      "goal": {
+        "type": "sorted",
+        "hint": "Is it just for your home or school, or for everyone?"
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Who makes laws?",
+      "choices": [
+        "Kids at recess",
+        "Leaders in our government",
+        "The weather"
+      ],
+      "answer": 1,
+      "explain": "Leaders in our government make laws.",
+      "skill": "soc.civ.rules-laws",
+      "say": "Who makes laws? Kids at recess, Leaders in our government, or The weather?"
+    },
+    {
+      "type": "text",
+      "md": "When someone breaks a rule or a law, there is a **consequence**. A consequence is what happens because of what you did.",
+      "say": "When someone breaks a rule or a law, there is a consequence. A consequence is what happens because of what you did."
+    },
+    {
+      "type": "quiz",
+      "question": "Why do cars stop at a red light?",
+      "choices": [
+        "To look at the light",
+        "It is a law that keeps people safe",
+        "To rest"
+      ],
+      "answer": 1,
+      "explain": "Traffic laws keep drivers and walkers safe.",
+      "skill": "soc.civ.rules-laws",
+      "say": "Why do cars stop at a red light? To look at the light, It is a law that keeps people safe, or To rest?"
+    },
+    {
+      "type": "text",
+      "md": "## Rules and laws help us all\n\nRules are for homes and schools. Laws are for everyone.",
+      "say": "Rules and laws help us all Rules are for homes and schools. Laws are for everyone."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nMake one new family rule together. Talk about why it is a good rule and what the consequence should be if someone forgets.",
+      "say": "Try it at home. Make one new family rule together. Talk about why it is a good rule and what the consequence should be if someone forgets."
+    }
+  ]
+}

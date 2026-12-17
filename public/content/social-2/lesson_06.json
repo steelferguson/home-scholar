@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Good Citizens",
+  "skills": [
+    "soc.civ.good-citizen"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## What is a citizen?\n\nA **citizen** is a member of a community, a state, or a country. You are a citizen!",
+      "say": "What is a citizen? A citizen is a member of a community, a state, or a country. You are a citizen!"
+    },
+    {
+      "type": "text",
+      "md": "A **good citizen** helps make the community a good place for everyone.",
+      "say": "A good citizen helps make the community a good place for everyone."
+    },
+    {
+      "type": "widget",
+      "widget": "symbols",
+      "md": "Tap each card to learn a way to be a good citizen.",
+      "props": {
+        "cards": [
+          {
+            "name": "Honesty",
+            "emoji": "🗣️",
+            "meaning": "Telling the truth, even when it is hard."
+          },
+          {
+            "name": "Respect",
+            "emoji": "🤝",
+            "meaning": "Being kind and polite to others and their things."
+          },
+          {
+            "name": "Responsibility",
+            "emoji": "✅",
+            "meaning": "Doing your jobs and keeping your promises."
+          },
+          {
+            "name": "Helping",
+            "emoji": "🫶",
+            "meaning": "Lending a hand to make things better for others."
+          }
+        ]
+      },
+      "say": "Tap each card to learn a way to be a good citizen.",
+      "goal": {
+        "type": "all-flipped",
+        "hint": "Tap all 4 cards."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "You break a cup by accident. What does an honest person do?",
+      "choices": [
+        "Hide the pieces",
+        "Tell the truth",
+        "Blame the dog"
+      ],
+      "answer": 1,
+      "explain": "Honest people tell the truth.",
+      "skill": "soc.civ.good-citizen",
+      "say": "You break a cup by accident. What does an honest person do? Hide the pieces, Tell the truth, or Blame the dog?"
+    },
+    {
+      "type": "widget",
+      "widget": "social-sort",
+      "md": "Is it a good citizen choice? Tap a bin.",
+      "props": {
+        "bins": [
+          {
+            "id": "yes",
+            "label": "Good citizen",
+            "emoji": "👍"
+          },
+          {
+            "id": "no",
+            "label": "Not a good choice",
+            "emoji": "✋"
+          }
+        ],
+        "items": [
+          {
+            "label": "Pick up trash at the park",
+            "emoji": "🗑️",
+            "bin": "yes"
+          },
+          {
+            "label": "Cut in line",
+            "emoji": "🚶",
+            "bin": "no",
+            "why": "Waiting your turn is fair to everyone."
+          },
+          {
+            "label": "Help a neighbor carry bags",
+            "emoji": "🛍️",
+            "bin": "yes"
+          },
+          {
+            "label": "Take a toy without asking",
+            "emoji": "🧸",
+            "bin": "no",
+            "why": "Ask first. That shows respect."
+          },
+          {
+            "label": "Say thank you",
+            "emoji": "🙏",
+            "bin": "yes"
+          },
+          {
+            "label": "Feed your pet every day",
+            "emoji": "🐶",
+            "bin": "yes",
+            "why": "That is being responsible."
+          }
+        ]
+      },
+      "say": "Is it a good citizen choice? Tap a bin.",
+      "goal": {
+        "type": "sorted",
+        "hint": "Tap Good citizen or Not a good choice."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Doing your chores without being asked shows...",
+      "choices": [
+        "responsibility",
+        "scarcity",
+        "a landform"
+      ],
+      "answer": 0,
+      "explain": "Doing your jobs shows responsibility.",
+      "skill": "soc.civ.good-citizen",
+      "say": "Doing your chores without being asked shows... responsibility, scarcity, or a landform?"
+    },
+    {
+      "type": "text",
+      "md": "Good citizens also follow rules, take turns, and take care of places we all share, like parks and libraries.",
+      "say": "Good citizens also follow rules, take turns, and take care of places we all share, like parks and libraries."
+    },
+    {
+      "type": "quiz",
+      "question": "Which one shows respect?",
+      "choices": [
+        "Yelling at a friend",
+        "Listening when others talk",
+        "Writing on a library book"
+      ],
+      "answer": 1,
+      "explain": "Listening is a way to show respect.",
+      "skill": "soc.civ.good-citizen",
+      "say": "Which one shows respect? Yelling at a friend, Listening when others talk, or Writing on a library book?"
+    },
+    {
+      "type": "text",
+      "md": "## You are a good citizen!\n\nBe **honest**, show **respect**, be **responsible**, and **help** others.",
+      "say": "You are a good citizen! Be honest, show respect, be responsible, and help others."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nPick one helping job to do this week for your family or a neighbor. At dinner, talk about it: who did it help?",
+      "say": "Try it at home. Pick one helping job to do this week for your family or a neighbor. At dinner, talk about it: who did it help?"
+    }
+  ]
+}

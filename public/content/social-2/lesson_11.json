@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Past, Present, and Future",
+  "skills": [
+    "soc.hist.time-words"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Time words\n\nThe **past** is what already happened. The **present** is now. The **future** is what has not happened yet.",
+      "say": "Time words The past is what already happened. The present is now. The future is what has not happened yet."
+    },
+    {
+      "type": "text",
+      "md": "**Yesterday** was in the past. **Today** is the present. **Tomorrow** is in the future.",
+      "say": "Yesterday was in the past. Today is the present. Tomorrow is in the future."
+    },
+    {
+      "type": "widget",
+      "widget": "social-sort",
+      "md": "Past, present, or future? Tap a bin.",
+      "props": {
+        "bins": [
+          {
+            "id": "past",
+            "label": "Past",
+            "emoji": "⏪"
+          },
+          {
+            "id": "present",
+            "label": "Present",
+            "emoji": "⏺️"
+          },
+          {
+            "id": "future",
+            "label": "Future",
+            "emoji": "⏩"
+          }
+        ],
+        "items": [
+          {
+            "label": "When you were a baby",
+            "emoji": "👶",
+            "bin": "past"
+          },
+          {
+            "label": "Right now",
+            "emoji": "⏰",
+            "bin": "present"
+          },
+          {
+            "label": "When you grow up",
+            "emoji": "🧑",
+            "bin": "future"
+          },
+          {
+            "label": "Yesterday",
+            "emoji": "📅",
+            "bin": "past"
+          },
+          {
+            "label": "Next summer",
+            "emoji": "☀️",
+            "bin": "future"
+          },
+          {
+            "label": "Today",
+            "emoji": "🌞",
+            "bin": "present"
+          }
+        ]
+      },
+      "say": "Past, present, or future? Tap a bin.",
+      "goal": {
+        "type": "sorted",
+        "hint": "Did it happen already, is it now, or is it still coming?"
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Tomorrow is in the...",
+      "choices": [
+        "past",
+        "present",
+        "future"
+      ],
+      "answer": 2,
+      "explain": "Tomorrow has not happened yet, so it is the future.",
+      "skill": "soc.hist.time-words",
+      "say": "Tomorrow is in the... past, present, or future?"
+    },
+    {
+      "type": "text",
+      "md": "Your life has a past, a present, and a future too!",
+      "say": "Your life has a past, a present, and a future too!"
+    },
+    {
+      "type": "widget",
+      "widget": "timeline",
+      "md": "Put your life in order. Tap what comes first.",
+      "props": {
+        "zones": true,
+        "startLabel": "Long ago",
+        "endLabel": "Someday",
+        "events": [
+          {
+            "label": "I was born",
+            "emoji": "👶",
+            "time": "past"
+          },
+          {
+            "label": "I learned to walk",
+            "emoji": "🚶",
+            "time": "past"
+          },
+          {
+            "label": "I am in second grade",
+            "emoji": "🎒",
+            "time": "present"
+          },
+          {
+            "label": "I will be a grown up",
+            "emoji": "🧑",
+            "time": "future"
+          }
+        ]
+      },
+      "say": "Put your life in order. Tap what comes first.",
+      "goal": {
+        "type": "ordered",
+        "hint": "Tap the thing that happened first."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is in the past?",
+      "choices": [
+        "Learning to walk",
+        "Being a grown up",
+        "Next birthday"
+      ],
+      "answer": 0,
+      "explain": "You already learned to walk, so it is in the past.",
+      "skill": "soc.hist.time-words",
+      "say": "Which one is in the past? Learning to walk, Being a grown up, or Next birthday?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which word means right now?",
+      "choices": [
+        "Past",
+        "Present",
+        "Future"
+      ],
+      "answer": 1,
+      "explain": "The present is right now.",
+      "skill": "soc.hist.time-words",
+      "say": "Which word means right now? Past, Present, or Future?"
+    },
+    {
+      "type": "text",
+      "md": "## Great!\n\nPast: already happened. Present: now. Future: still to come.",
+      "say": "Great! Past: already happened. Present: now. Future: still to come."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nLook at baby photos with your family. Talk about what you could do then (past), what you can do now (present), and what you want to do someday (future).",
+      "say": "Try it at home. Look at baby photos with your family. Talk about what you could do then (past), what you can do now (present), and what you want to do someday (future)."
+    }
+  ]
+}

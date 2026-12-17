@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Goods and Services",
+  "skills": [
+    "soc.econ.goods-services"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Goods\n\n**Goods** are things you can touch, like apples, shoes, and books. People make or grow goods.",
+      "say": "Goods Goods are things you can touch, like apples, shoes, and books. People make or grow goods."
+    },
+    {
+      "type": "text",
+      "md": "## Services\n\nA **service** is work someone does for you, like cutting your hair, teaching a class, or fixing a car.",
+      "say": "Services A service is work someone does for you, like cutting your hair, teaching a class, or fixing a car."
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is a good?",
+      "choices": [
+        "A haircut",
+        "A pair of shoes",
+        "A car wash"
+      ],
+      "answer": 1,
+      "explain": "You can touch shoes. They are a good.",
+      "skill": "soc.econ.goods-services",
+      "say": "Which one is a good? A haircut, A pair of shoes, or A car wash?"
+    },
+    {
+      "type": "widget",
+      "widget": "goods-services",
+      "md": "Good or service? Tap a bin.",
+      "props": {
+        "kind": "good-service"
+      },
+      "say": "Good or service? Tap a bin.",
+      "goal": {
+        "type": "sorted",
+        "hint": "Can you hold it? Then it is a good."
+      }
+    },
+    {
+      "type": "text",
+      "md": "Some places give us both! A restaurant cooks food (a good) and a server brings it to you (a service).",
+      "say": "Some places give us both! A restaurant cooks food (a good) and a server brings it to you (a service)."
+    },
+    {
+      "type": "quiz",
+      "question": "A doctor checks you when you are sick. Is that a good or a service?",
+      "choices": [
+        "A good",
+        "A service"
+      ],
+      "answer": 1,
+      "explain": "The doctor does work for you. That is a service.",
+      "skill": "soc.econ.goods-services",
+      "say": "A doctor checks you when you are sick. Is that a good or a service? A good or A service?"
+    },
+    {
+      "type": "widget",
+      "widget": "map-explorer",
+      "md": "Many places in a town give services. Find them.",
+      "props": {
+        "map": "town",
+        "tasks": [
+          {
+            "prompt": "Doctors and nurses give a service here. Tap it.",
+            "target": "hospital"
+          },
+          {
+            "prompt": "Teachers give a service here. Tap it.",
+            "target": "school"
+          }
+        ]
+      },
+      "say": "Many places in a town give services. Find them.",
+      "goal": {
+        "type": "done",
+        "hint": "Use the legend to find each place."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is a service?",
+      "choices": [
+        "A teacher teaching a class",
+        "A pencil",
+        "A banana"
+      ],
+      "answer": 0,
+      "explain": "Teaching is work done for you, so it is a service.",
+      "skill": "soc.econ.goods-services",
+      "say": "Which one is a service? A teacher teaching a class, A pencil, or A banana?"
+    },
+    {
+      "type": "text",
+      "md": "## Goods and services\n\nGoods are things. Services are work done for you.",
+      "say": "Goods and services Goods are things. Services are work done for you."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nOn a walk or a drive, spot 3 goods for sale and 3 services, like a car wash or a hair salon.",
+      "say": "Try it at home. On a walk or a drive, spot 3 goods for sale and 3 services, like a car wash or a hair salon."
+    }
+  ]
+}
