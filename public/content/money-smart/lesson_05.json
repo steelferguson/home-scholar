@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Borrowing and Lending",
+  "skills": [
+    "money.borrow"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Borrow and lend\n\nWhen you **borrow**, you use something that belongs to someone else, and you give it back. When you **lend**, you let someone use something of yours.",
+      "say": "Borrow and lend When you borrow, you use something that belongs to someone else, and you give it back. When you lend, you let someone use something of yours."
+    },
+    {
+      "type": "quiz",
+      "question": "Mia lets Leo use her crayons. Who is lending?",
+      "choices": [
+        "Mia",
+        "Leo",
+        "nobody"
+      ],
+      "answer": 0,
+      "explain": "Mia owns the crayons and lets Leo use them, so Mia is lending.",
+      "skill": "money.borrow",
+      "say": "Mia lets Leo use her crayons. Who is lending?"
+    },
+    {
+      "type": "quiz",
+      "question": "Leo is using Mia's crayons. What is Leo doing?",
+      "choices": [
+        "lending",
+        "borrowing",
+        "selling"
+      ],
+      "answer": 1,
+      "explain": "Leo uses something that is not his and will give it back. He is borrowing.",
+      "skill": "money.borrow",
+      "say": "Leo is using Mia's crayons. What is Leo doing?"
+    },
+    {
+      "type": "text",
+      "md": "## Borrowed money must be paid back\n\nIf you borrow money, you **owe** it. That means you must pay it back. Only borrow what you can pay back.",
+      "say": "Borrowed money must be paid back If you borrow money, you owe it. That means you must pay it back. Only borrow what you can pay back."
+    },
+    {
+      "type": "number",
+      "question": "Leo borrows 20 cents from his sister. He pays back 10 cents. How much does he still owe?",
+      "answer": 10,
+      "explain": "20 - 10 = 10. He still owes 10 cents.",
+      "skill": "money.borrow",
+      "hint": "Take 10 away from 20.",
+      "big": "20 - 10",
+      "say": "Leo borrows 20 cents from his sister. He pays back 10 cents. How much does he still owe?"
+    },
+    {
+      "type": "widget",
+      "widget": "equal-groups",
+      "md": "Sam borrows 20 cents. He pays back **5 cents** each day. Each plate is one day. Add plates until he has paid back **20 cents**.",
+      "props": {
+        "groups": 1,
+        "each": 5,
+        "max": 6,
+        "shape": "circle",
+        "showMultiplication": false
+      },
+      "goal": {
+        "type": "total",
+        "value": 20,
+        "hint": "Tap Add a plate until the total is 20."
+      },
+      "say": "Sam borrows 20 cents. He pays back 5 cents each day. Each plate is one day. Add plates until he has paid back 20 cents."
+    },
+    {
+      "type": "number",
+      "question": "How many days did it take Sam to pay back 20 cents?",
+      "answer": 4,
+      "explain": "5, 10, 15, 20. That is 4 days.",
+      "skill": "money.borrow",
+      "hint": "Count the plates.",
+      "say": "How many days did it take Sam to pay back 20 cents?"
+    },
+    {
+      "type": "quiz",
+      "question": "You borrowed money from a friend. What is the right thing to do?",
+      "choices": [
+        "forget about it",
+        "borrow more from someone else",
+        "pay it back when you said you would"
+      ],
+      "answer": 2,
+      "explain": "Paying back on time is responsible. It helps people trust you.",
+      "skill": "money.borrow",
+      "say": "You borrowed money from a friend. What is the right thing to do?"
+    },
+    {
+      "type": "quiz",
+      "question": "A friend wants to borrow your favorite book. What is a good plan?",
+      "choices": [
+        "say yes, and agree on when it comes back",
+        "grab it back right away",
+        "hide it"
+      ],
+      "answer": 0,
+      "explain": "Lending is kind. Agreeing on when it comes back keeps it fair.",
+      "skill": "money.borrow",
+      "say": "A friend wants to borrow your favorite book. What is a good plan?"
+    },
+    {
+      "type": "text",
+      "md": "## Ask a grown-up first\n\nThis app does not lend money. If you ever want to borrow or lend money, talk with a grown-up first.",
+      "say": "Ask a grown-up first This app does not lend money. If you ever want to borrow or lend money, talk with a grown-up first."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nBorrow only what you can pay back. Pay back when you said you would. Lend with a plan.",
+      "say": "You did it! Borrow only what you can pay back. Pay back when you said you would. Lend with a plan."
+    }
+  ]
+}

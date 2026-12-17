@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "type": "typing_practice",
+  "title": "R and U",
+  "stage": "top_row",
+  "new_keys": [
+    "r",
+    "u"
+  ],
+  "lines": [
+    "frf juj frf",
+    "ru ru ur ur",
+    "red rug rid",
+    "rule sure far",
+    "he hurried",
+    "full jars"
+  ],
+  "goal_accuracy": 90
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "type": "cog_practice",
+  "title": "Mixed Shapes",
+  "subtests": [
+    "figure_matrices",
+    "figure_classification",
+    "paper_folding"
+  ],
+  "level": 1,
+  "questions": 9
+}

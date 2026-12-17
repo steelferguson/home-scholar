@@ -27,6 +27,8 @@ function skillFromUrl() {
   const content = { type: 'skill_practice', title: q.get('title') || q.get('skill'), skills: q.get('skill').split(','), level: Number(q.get('level') || 1), questions: Number(q.get('questions') || 10) }
   return { key: `url/${q}`, course: 'url', file: 'url', content }
 }
+const CogPractice = lazy(() => import('./components/cog/CogPractice'))
+const TypingPractice = lazy(() => import('./components/typing/TypingPractice'))
 
 // Dev-only harness: preview local content JSONs (content/**) through the real
 // lesson components without Supabase or uploads. Run `npm run dev` and open
@@ -196,6 +198,24 @@ function Preview() {
     return (
       <Suspense fallback={<div className="min-h-screen bg-teal-600 flex items-center justify-center text-white text-2xl">Loading...</div>}>
         <SkillPractice key={selected.key} content={selected.content} seedBase={urlSeed()} onExit={() => setSelected(null)} onFinish={async () => null} />
+      </Suspense>
+    )
+  }
+
+  // Mind Quest sets: the real player at level 1 (no stored levels); finishing saves nothing and pays nothing.
+  if (selected.content.type === 'cog_practice') {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-indigo-700 flex items-center justify-center text-white text-2xl">Loading...</div>}>
+        <CogPractice key={selected.key} content={selected.content} onExit={() => setSelected(null)} onFinish={async summary => { window.__lastCogSummary = summary; return null }} />
+      </Suspense>
+    )
+  }
+
+  // Typing practice: the real player; finishing saves nothing and pays nothing.
+  if (selected.content.type === 'typing_practice') {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-slate-800 flex items-center justify-center text-white text-2xl">Loading...</div>}>
+        <TypingPractice key={selected.key} content={selected.content} onExit={() => setSelected(null)} onFinish={async summary => { window.__lastTypingSummary = summary; return null }} />
       </Suspense>
     )
   }
