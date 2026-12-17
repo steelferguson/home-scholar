@@ -3,23 +3,31 @@ import { useFreeChoiceFinish } from '../../hooks/useFreeChoiceFinish'
 import { useLessonContent } from '../../hooks/useLessonContent'
 import { useFamily } from '../../hooks/useFamily'
 import { useWallet } from '../../hooks/useWallet'
+import { recordSkillResults } from '../../lib/recordSkills'
+import { skillPracticeResults } from '../../lib/skillResults'
 import SkillPractice from './SkillPractice'
 
 const shell = 'min-h-screen bg-gradient-to-b from-emerald-400 to-teal-700 text-white flex flex-col items-center justify-center gap-4'
 
 // Lesson.jsx entry for lesson_type 'skill_practice': loads the content and
 // pays through the same path as the other kid lessons (free choice, then the
-// daily plan, then a plain wallet award). Per-item results are not stored yet;
-// the summary's bySkill block is what the skill map will record.
+// daily plan, then a plain wallet award). Every finished set reports its
+// first-try results per skill (sets are generated, so a replay is new work);
+// a retried save does not report twice.
 export default function SkillPracticeLesson({ lesson, onExit, onComplete, finishPlan, extraPractice }) {
   const { content, error } = useLessonContent(lesson.content_url)
   const { active } = useFamily()
   const wallet = useWallet()
   const freeFinish = useFreeChoiceFinish()
   const attempt = useRef(null)
+  const reportedFor = useRef(null)
 
-  const onFinish = async () => {
+  const onFinish = async summary => {
     attempt.current ??= crypto.randomUUID()
+    if (reportedFor.current !== attempt.current) {
+      reportedFor.current = attempt.current
+      void recordSkillResults(active?.id, lesson.id, skillPracticeResults(summary))
+    }
     let earned
     if (freeFinish) earned = await freeFinish(lesson.id, attempt.current)
     else if (finishPlan) earned = await finishPlan(lesson.id)

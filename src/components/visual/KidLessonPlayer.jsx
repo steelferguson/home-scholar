@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
 import KidStep, { SayButton } from './KidStep'
 import { isGated, checkGoal } from './widgets/kids/goals'
 import { speakEnglish } from '../../lib/speech'
+import { kidLessonSkillResults } from '../../lib/skillResults'
 
 const DEFAULT_HINT = 'Do the activity first, then tap Next.'
 
@@ -10,11 +11,16 @@ const DEFAULT_HINT = 'Do the activity first, then tap Next.'
 // One step per screen, a progress bar, a big Next button that waits for
 // steps with a goal, and a celebration at the end. Navigation and progress
 // saving stay in VisualLessonPlayer (goTo).
-export default function KidLessonPlayer({ title, steps, current, goTo, isCompleted, onMarkComplete, onExit }) {
+// onSkillResults(results) is called once, on the first Finish of this visit,
+// with the first answer on each quiz and number step that carries a skill
+// (kidLessonSkillResults). "Look again" and a second Finish do not repeat it.
+export default function KidLessonPlayer({ title, steps, current, goTo, isCompleted, onMarkComplete, onExit, onSkillResults }) {
   const [met, setMet] = useState(() => new Set())
   const [nudge, setNudge] = useState(0) // bumps when a locked Next is tapped
   const [finished, setFinished] = useState(false)
   const [saving, setSaving] = useState(false)
+  const firstTries = useRef({}) // step index -> first answer right?
+  const skillsSent = useRef(false)
 
   const step = steps[current]
   const gated = isGated(step)
@@ -29,6 +35,7 @@ export default function KidLessonPlayer({ title, steps, current, goTo, isComplet
     setNudge(0)
     if (isLast) {
       setFinished(true)
+      if (!skillsSent.current) { skillsSent.current = true; onSkillResults?.(kidLessonSkillResults(steps, firstTries.current)) }
       confetti({ particleCount: 160, spread: 100, origin: { y: 0.6 } })
     } else goTo(current + 1)
   }
@@ -72,7 +79,8 @@ export default function KidLessonPlayer({ title, steps, current, goTo, isComplet
           <SayButton text={step.say} />
         </div>}
         <div className="flex-1" key={current}>
-          <KidStep step={step} onState={onState} onSolved={() => markMet(current)} />
+          <KidStep step={step} onState={onState} onSolved={() => markMet(current)}
+            onAnswer={correct => { if (!(current in firstTries.current)) firstTries.current[current] = correct }} />
         </div>
       </main>
 

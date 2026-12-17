@@ -29,7 +29,7 @@ const SUBJECT_LOOK = {
 const STRAND_ICONS = {
   facts: '➕', pv: '💯', add2: '➕', sub2: '➖', alg: '🧩', wp: '📚', mult: '✖️', div: '➗', time: '⏰', money: '🪙',
   meas: '📏', geo: '🔷', frac: '🍕', data: '📊', fin: '🐷', comp: '🔍', lit: '🐉', info: '🌎', craft: '🖋️', vocab: '💬',
-  flu: '🚀', phon: '🔤', spell: '✏️', gram: '🧱', write: '📝', sci: '🔬', ss: '🗺️',
+  flu: '🚀', phon: '🔤', spell: '✏️', gram: '🧱', write: '📝', sci: '🔬', soc: '🗺️',
 }
 // Math facts read better as a tiny sum than as a picture.
 const GLYPHS = {
@@ -45,6 +45,23 @@ const EMOJI = {
   'comp.predict': '🔮', 'comp.compare_texts': '⚖️', 'info.central_idea': '🎯', 'info.text_features': '🏷️', 'info.order': '🪜',
   'info.cause_effect': '💥', 'info.persuade': '📣', 'craft.figurative': '🎨', 'craft.purpose': '🤔', 'craft.point_of_view': '👀',
   'facts.strategy.fact_family': '🏠', 'time.read': '⏰', 'money.count': '🪙', 'mult.concept.arrays': '🔳',
+  'fin.earn': '🧹', 'fin.save_spend': '🐷', 'fin.bank': '🏦', 'fin.borrow': '🤝', 'fin.producers': '🏭',
+  'gram.proper_nouns': '🏷️', 'gram.plurals': '🐈', 'gram.tense': '⏳', 'gram.commas_series': '📝', 'gram.commas_dates_letters': '📅',
+  'write.story': '📖', 'write.informational': '📚', 'write.opinion': '💭', 'write.how_to': '🪜', 'write.poem': '🎵',
+  'write.letter': '✉️', 'write.thank_you': '💌', 'write.research': '🔎', 'write.reflection': '🪞',
+  'sci.matter.properties': '🧊', 'sci.matter.states': '💧', 'sci.matter.heat_cool': '🌡️', 'sci.matter.shape_change': '✂️',
+  'sci.matter.combine': '🧱', 'sci.force.push_pull': '🛒', 'sci.force.strength': '💪', 'sci.force.motion': '🛝',
+  'sci.force.sound': '🥁', 'sci.force.pitch_volume': '🎶', 'sci.earth.sun': '☀️', 'sci.earth.moon_stars': '🌙',
+  'sci.earth.rocks': '🪨', 'sci.earth.water_land': '🌊', 'sci.earth.weather': '⛅', 'sci.earth.resources': '♻️',
+  'sci.life.needs': '🌱', 'sci.life.seasons': '🍂', 'sci.life.food_chains': '🦊', 'sci.life.plant_parts': '🌻',
+  'sci.life.animal_parts': '🦒', 'sci.life.life_cycles': '🦋',
+  'soc.geo.map_parts': '🗺️', 'soc.geo.map_use': '📍', 'soc.geo.directions': '🧭', 'soc.geo.continents_oceans': '🌎',
+  'soc.geo.landforms': '⛰️', 'soc.geo.where_we_live': '🏡', 'soc.civ.good_citizen': '🤗', 'soc.civ.rules_laws': '📜',
+  'soc.civ.government': '🏛️', 'soc.civ.community_helpers': '🚒', 'soc.civ.leaders': '🎖️', 'soc.civ.voting': '🗳️',
+  'soc.civ.symbols': '🔔', 'soc.civ.pledges': '🇺🇸', 'soc.hist.time_words': '🕰️', 'soc.hist.timelines': '📏',
+  'soc.hist.then_now': '🏚️', 'soc.hist.figures': '🧑‍🏫', 'soc.hist.holidays': '🎉', 'soc.econ.needs_wants': '🍎',
+  'soc.econ.goods_services': '🛍️', 'soc.econ.producers_consumers': '🏭', 'soc.econ.work_income': '💼',
+  'soc.econ.scarcity': '⚖️', 'soc.econ.saving': '🐷',
 }
 const iconFor = skill => {
   const [root, second, third] = skill.id.split('.')

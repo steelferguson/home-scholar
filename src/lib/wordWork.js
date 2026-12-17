@@ -109,13 +109,14 @@ export function createStepSession(steps, keyOf = step => step.key) {
   }
 }
 
-// Collects first-try results across a whole lesson. Keys are namespaced by
+// Collects first-try results across a whole lesson (with the skill each
+// answer practises, when given). Keys are namespaced by
 // activity so the same word in two activities counts twice (once each).
 export function createTracker() {
   const results = {} // key -> { kind, word, correct, misses }
   return {
-    record(key, { kind, word, correct }) {
-      const entry = results[key] ||= { kind, word, correct: true, misses: 0 }
+    record(key, { kind, word, correct, skill }) {
+      const entry = results[key] ||= { kind, word, ...(skill ? { skill } : {}), correct: true, misses: 0 }
       if (!correct) { entry.correct = false; entry.misses++ }
       return entry
     },

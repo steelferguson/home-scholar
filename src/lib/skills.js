@@ -136,21 +136,32 @@ export function recordResults(progress, results, day) {
 // ---- The map ----
 export const skillIndex = map => new Map((map?.skills || []).map(skill => [skill.id, skill]))
 
+// Every id content may use (map ids and aliases) -> the map skill ids it
+// stands for. A map id stands for itself; an alias can stand for several
+// skills ("facts.mult.2-5-10").
+export function skillOwners(map) {
+  const owners = new Map()
+  for (const skill of map?.skills || []) owners.set(skill.id, [skill.id])
+  for (const skill of map?.skills || []) for (const alias of skill.aliases || []) {
+    if (owners.get(alias)?.[0] === alias) continue // a map id wins over an alias
+    owners.set(alias, [...owners.get(alias) || [], skill.id])
+  }
+  return owners
+}
+
 // Lesson results may name an alias (an id used in content, such as
 // "mult.concept.equal-groups") or a skill that also credits others
 // (credited_by). Returns results on canonical ids; unknown ids pass through.
 export function expandResults(map, results) {
-  const index = skillIndex(map)
-  const owners = new Map()
+  const owners = skillOwners(map)
   const creditors = new Map()
   for (const skill of map?.skills || []) {
-    for (const alias of skill.aliases || []) owners.set(alias, [...owners.get(alias) || [], skill.id])
     for (const from of skill.credited_by || []) creditors.set(from, [...creditors.get(from) || [], skill.id])
   }
   const out = []
   for (const r of Array.isArray(results) ? results : []) {
     if (!r || typeof r.skill !== 'string') continue
-    const targets = new Set(index.has(r.skill) ? [r.skill] : owners.get(r.skill) || [r.skill])
+    const targets = new Set(owners.get(r.skill) || [r.skill])
     for (const id of [...targets]) for (const extra of creditors.get(id) || []) targets.add(extra)
     for (const id of targets) out.push({ skill: id, correct: r.correct, attempts: r.attempts })
   }
@@ -329,7 +340,7 @@ export function factSkillResults(content, summary) {
 // Generator sources ({generator, level}) become playable once a skill_practice
 // lesson exists for them. lessons: [{ course, lesson_number, content }] with
 // content {type: "skill_practice", skill, level}. Returns a new map whose
-// matching sources carry course and lesson_number (scripts/link_skill_sources.mjs).
+// matching sources carry course and lesson_number (scripts/link_content_sources.mjs).
 export function linkGeneratorSources(map, lessons) {
   const byKey = new Map()
   for (const lesson of lessons) {
@@ -346,4 +357,57 @@ export function linkGeneratorSources(map, lessons) {
     return { ...source, course: lesson.course, lesson_number: lesson.lesson_number }
   }) }))
   return { map: { ...map, skills }, linked }
+}
+
+// ---- Linking content to the map (scripts/link_content_sources.mjs) ----
+
+// Every skill id a lesson's content carries: any "skill": "<id>" string and
+// any "skills": ["<id>", ...] list, at any depth (questions, steps,
+// activities, words). Sorted, no repeats.
+export function contentSkillIds(content) {
+  const found = new Set()
+  const walk = node => {
+    if (Array.isArray(node)) { node.forEach(walk); return }
+    if (!node || typeof node !== 'object') return
+    for (const [key, value] of Object.entries(node)) {
+      if (key === 'skill' && typeof value === 'string') found.add(value)
+      else if (key === 'skills' && Array.isArray(value)) for (const v of value) if (typeof v === 'string') found.add(v)
+      walk(value)
+    }
+  }
+  walk(content)
+  return [...found].sort()
+}
+
+// Content type -> source role: visual lessons teach (concept), every other
+// kid lesson type practises.
+export const sourceRoleFor = content => (content?.type === 'visual' ? 'concept' : 'practice')
+
+// Adds a source { course, lesson_number, role } to every skill a lesson's
+// content names (by id or alias), unless the skill already lists that lesson
+// (a linked generator source counts). Sources stay concept first, otherwise in
+// the order they were added. lessons: [{ course, lesson_number, content }],
+// sorted by course then number. Returns { map, linked, unknown }, where
+// unknown lists [{ id, course, lesson_number }] for ids the map does not know.
+export function linkContentSources(map, lessons) {
+  const owners = skillOwners(map)
+  const skills = map.skills.map(skill => ({ ...skill, sources: skill.sources.slice() }))
+  const byId = new Map(skills.map(skill => [skill.id, skill]))
+  const unknown = []
+  let linked = 0
+  for (const { course, lesson_number, content } of lessons) {
+    for (const id of contentSkillIds(content)) {
+      const targets = owners.get(id)
+      if (!targets) { unknown.push({ id, course, lesson_number }); continue }
+      for (const target of targets) {
+        const skill = byId.get(target)
+        if (skill.sources.some(s => s.course === course && s.lesson_number === lesson_number)) continue
+        skill.sources.push({ course, lesson_number, role: sourceRoleFor(content) })
+        linked++
+      }
+    }
+  }
+  const rank = source => (source.role === 'concept' ? 0 : 1)
+  for (const skill of skills) skill.sources = skill.sources.map((s, i) => [s, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([s]) => s)
+  return { map: { ...map, skills }, linked, unknown }
 }

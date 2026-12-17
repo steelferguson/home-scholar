@@ -2,7 +2,7 @@
   "version": 1,
   "grade": 2,
   "title": "Second grade skill map",
-  "note": "Skill ids follow SECOND_GRADE_PLAN.md section 4. Units follow the 18-week sequence in section 5. Sources with a generator but no course and lesson_number are linked by scripts/link_skill_sources.mjs once their lessons exist.",
+  "note": "Skill ids follow SECOND_GRADE_PLAN.md section 4. Units follow the 18-week sequence in section 5. Sources are linked from the lesson content by scripts/link_content_sources.mjs; content may use a skill id or any of its aliases.",
   "subjects": [
     {
       "id": "math",
@@ -129,7 +129,10 @@
         "time.read",
         "money.count",
         "money.notation",
+        "fin.earn",
         "fin.save_spend",
+        "fin.bank",
+        "fin.borrow",
         "fin.producers"
       ]
     },
@@ -365,6 +368,8 @@
       "weeks": "3-4",
       "skills": [
         "gram.nouns",
+        "gram.proper_nouns",
+        "gram.plurals",
         "gram.capitals"
       ]
     },
@@ -375,6 +380,7 @@
       "weeks": "5-6",
       "skills": [
         "gram.verbs",
+        "gram.tense",
         "gram.agreement"
       ]
     },
@@ -403,7 +409,8 @@
       "title": "Commas",
       "weeks": "11-12",
       "skills": [
-        "gram.commas"
+        "gram.commas_series",
+        "gram.commas_dates_letters"
       ]
     },
     {
@@ -433,18 +440,23 @@
       "title": "Share what you know",
       "weeks": "5-12",
       "skills": [
-        "write.info",
+        "write.informational",
+        "write.opinion",
+        "write.how_to",
         "write.revise"
       ]
     },
     {
       "id": "writing-3",
       "subject": "writing",
-      "title": "Letters and notes",
+      "title": "Poems, letters and projects",
       "weeks": "13-18",
       "skills": [
+        "write.poem",
         "write.letter",
-        "write.research"
+        "write.thank_you",
+        "write.research",
+        "write.reflection"
       ]
     },
     {
@@ -453,30 +465,38 @@
       "title": "Matter",
       "weeks": "1-2",
       "skills": [
-        "sci.matter",
-        "sci.changes"
+        "sci.matter.properties",
+        "sci.matter.states",
+        "sci.matter.heat_cool",
+        "sci.matter.shape_change",
+        "sci.matter.combine"
       ]
     },
     {
       "id": "science-2",
       "subject": "science",
-      "title": "Push, pull and sound",
+      "title": "Force, motion and sound",
       "weeks": "5-6",
       "skills": [
-        "sci.force",
-        "sci.sound"
+        "sci.force.push_pull",
+        "sci.force.strength",
+        "sci.force.motion",
+        "sci.force.sound",
+        "sci.force.pitch_volume"
       ]
     },
     {
       "id": "science-3",
       "subject": "science",
-      "title": "Earth and sky",
+      "title": "Earth and space",
       "weeks": "9-10",
       "skills": [
-        "sci.sky",
-        "sci.rocks_water",
-        "sci.weather",
-        "sci.resources"
+        "sci.earth.sun",
+        "sci.earth.moon_stars",
+        "sci.earth.rocks",
+        "sci.earth.water_land",
+        "sci.earth.weather",
+        "sci.earth.resources"
       ]
     },
     {
@@ -485,32 +505,42 @@
       "title": "Living things",
       "weeks": "13-18",
       "skills": [
-        "sci.food_chains",
-        "sci.adaptations",
-        "sci.life_cycles"
+        "sci.life.needs",
+        "sci.life.seasons",
+        "sci.life.food_chains",
+        "sci.life.plant_parts",
+        "sci.life.animal_parts",
+        "sci.life.life_cycles"
       ]
     },
     {
       "id": "social-1",
       "subject": "social",
-      "title": "Maps",
+      "title": "Maps and places",
       "weeks": "3-4",
       "skills": [
-        "ss.maps",
-        "ss.places",
-        "ss.continents",
-        "ss.landforms"
+        "soc.geo.map_parts",
+        "soc.geo.map_use",
+        "soc.geo.directions",
+        "soc.geo.continents_oceans",
+        "soc.geo.landforms",
+        "soc.geo.where_we_live"
       ]
     },
     {
       "id": "social-2",
       "subject": "social",
-      "title": "Citizens",
+      "title": "Citizens and government",
       "weeks": "7-8",
       "skills": [
-        "ss.citizens",
-        "ss.government",
-        "ss.symbols"
+        "soc.civ.good_citizen",
+        "soc.civ.rules_laws",
+        "soc.civ.government",
+        "soc.civ.community_helpers",
+        "soc.civ.leaders",
+        "soc.civ.voting",
+        "soc.civ.symbols",
+        "soc.civ.pledges"
       ]
     },
     {
@@ -519,8 +549,11 @@
       "title": "Long ago",
       "weeks": "11-12",
       "skills": [
-        "ss.timelines",
-        "ss.heroes"
+        "soc.hist.time_words",
+        "soc.hist.timelines",
+        "soc.hist.then_now",
+        "soc.hist.figures",
+        "soc.hist.holidays"
       ]
     },
     {
@@ -529,8 +562,12 @@
       "title": "Money and work",
       "weeks": "15-16",
       "skills": [
-        "ss.goods_services",
-        "ss.scarcity"
+        "soc.econ.needs_wants",
+        "soc.econ.goods_services",
+        "soc.econ.producers_consumers",
+        "soc.econ.work_income",
+        "soc.econ.scarcity",
+        "soc.econ.saving"
       ]
     }
   ],
@@ -763,6 +800,11 @@
           "role": "concept"
         },
         {
+          "course": "math-ideas",
+          "lesson_number": 17,
+          "role": "concept"
+        },
+        {
           "course": "math-strategies",
           "lesson_number": 7,
           "role": "practice"
@@ -787,6 +829,11 @@
         {
           "course": "math-ideas",
           "lesson_number": 9,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 7,
           "role": "concept"
         },
         {
@@ -818,6 +865,21 @@
       ],
       "sources": [
         {
+          "course": "math-ideas",
+          "lesson_number": 18,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 19,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 23,
+          "role": "concept"
+        },
+        {
           "generator": "pv.read",
           "level": 1,
           "role": "practice",
@@ -842,6 +904,11 @@
           "generator": "pv.read",
           "level": 4,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 50,
+          "role": "practice"
         }
       ]
     },
@@ -856,6 +923,11 @@
         "pv.read"
       ],
       "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 20,
+          "role": "concept"
+        },
         {
           "generator": "pv.compare",
           "level": 1,
@@ -879,6 +951,16 @@
           "generator": "pv.compare",
           "level": 4,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 50,
+          "role": "practice"
         }
       ]
     },
@@ -893,6 +975,11 @@
         "pv.compare"
       ],
       "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 21,
+          "role": "concept"
+        },
         {
           "generator": "pv.order",
           "level": 1,
@@ -914,6 +1001,11 @@
           "generator": "pv.order",
           "level": 4,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 49,
+          "role": "practice"
         }
       ]
     },
@@ -928,6 +1020,11 @@
         "pv.read"
       ],
       "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 22,
+          "role": "concept"
+        },
         {
           "generator": "pv.more_less",
           "level": 1,
@@ -966,6 +1063,11 @@
       ],
       "sources": [
         {
+          "course": "math-ideas",
+          "lesson_number": 21,
+          "role": "concept"
+        },
+        {
           "generator": "pv.number_line",
           "level": 1,
           "role": "practice",
@@ -987,6 +1089,11 @@
         {
           "generator": "pv.number_line",
           "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 50,
           "role": "practice"
         }
       ]
@@ -1085,6 +1192,16 @@
           "generator": "add2.regroup",
           "level": 4,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 49,
+          "role": "practice"
         }
       ]
     },
@@ -1176,6 +1293,16 @@
           "generator": "sub2.regroup",
           "level": 4,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 49,
+          "role": "practice"
         }
       ]
     },
@@ -1234,6 +1361,11 @@
       ],
       "sources": [
         {
+          "course": "math-ideas",
+          "lesson_number": 51,
+          "role": "concept"
+        },
+        {
           "generator": "wp.add_sub",
           "level": 1,
           "role": "practice",
@@ -1256,6 +1388,16 @@
           "generator": "wp.add_sub",
           "level": 4,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 40,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 49,
+          "role": "practice"
         }
       ]
     },
@@ -1270,6 +1412,11 @@
         "facts.strategy.doubles"
       ],
       "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 24,
+          "role": "concept"
+        },
         {
           "generator": "alg.even_odd",
           "level": 1,
@@ -1290,6 +1437,11 @@
         {
           "generator": "alg.even_odd",
           "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 20,
           "role": "practice"
         }
       ]
@@ -1749,6 +1901,11 @@
       ],
       "sources": [
         {
+          "course": "math-ideas",
+          "lesson_number": 52,
+          "role": "concept"
+        },
+        {
           "generator": "wp.two_step",
           "level": 1,
           "role": "practice",
@@ -1784,6 +1941,31 @@
       ],
       "sources": [
         {
+          "course": "math-ideas",
+          "lesson_number": 25,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 26,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 27,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 28,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 29,
+          "role": "concept"
+        },
+        {
           "generator": "time.read",
           "level": 1,
           "role": "practice",
@@ -1808,6 +1990,11 @@
           "generator": "time.read",
           "level": 4,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 40,
+          "role": "practice"
         }
       ]
     },
@@ -1822,6 +2009,31 @@
         "mult.concept.skip_count"
       ],
       "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 30,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 31,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 32,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 33,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 34,
+          "role": "concept"
+        },
         {
           "generator": "money.count",
           "level": 1,
@@ -1847,6 +2059,11 @@
           "generator": "money.count",
           "level": 4,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 40,
+          "role": "practice"
         }
       ]
     },
@@ -1863,6 +2080,24 @@
       "sources": []
     },
     {
+      "id": "fin.earn",
+      "name": "Earning money",
+      "description": "People earn money by doing work.",
+      "subject": "math",
+      "strand": "financial literacy",
+      "prereqs": [],
+      "aliases": [
+        "money.earn"
+      ],
+      "sources": [
+        {
+          "course": "money-smart",
+          "lesson_number": 1,
+          "role": "concept"
+        }
+      ]
+    },
+    {
       "id": "fin.save_spend",
       "name": "Saving and spending",
       "description": "Choose when to save and when to spend.",
@@ -1870,7 +2105,60 @@
       "strand": "financial literacy",
       "teks": "2.11A",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "money-smart",
+          "lesson_number": 2,
+          "role": "concept"
+        },
+        {
+          "course": "money-smart",
+          "lesson_number": 3,
+          "role": "concept"
+        }
+      ],
+      "aliases": [
+        "money.save",
+        "money.spend"
+      ]
+    },
+    {
+      "id": "fin.bank",
+      "name": "Deposit and withdraw",
+      "description": "Put money in the bank and take it out.",
+      "subject": "math",
+      "strand": "financial literacy",
+      "teks": "2.11C",
+      "prereqs": [],
+      "aliases": [
+        "money.bank"
+      ],
+      "sources": [
+        {
+          "course": "money-smart",
+          "lesson_number": 4,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "fin.borrow",
+      "name": "Borrow and lend",
+      "description": "Borrowed money has to be paid back.",
+      "subject": "math",
+      "strand": "financial literacy",
+      "teks": "2.11D",
+      "prereqs": [],
+      "aliases": [
+        "money.borrow"
+      ],
+      "sources": [
+        {
+          "course": "money-smart",
+          "lesson_number": 5,
+          "role": "concept"
+        }
+      ]
     },
     {
       "id": "fin.producers",
@@ -1880,7 +2168,16 @@
       "strand": "financial literacy",
       "teks": "2.11F",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "money-smart",
+          "lesson_number": 6,
+          "role": "concept"
+        }
+      ],
+      "aliases": [
+        "money.produce"
+      ]
     },
     {
       "id": "meas.length",
@@ -1893,6 +2190,26 @@
         "pv.read"
       ],
       "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 35,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 36,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 37,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 38,
+          "role": "concept"
+        },
         {
           "generator": "meas.length",
           "level": 1,
@@ -1915,6 +2232,11 @@
         {
           "generator": "meas.length",
           "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 49,
           "role": "practice"
         }
       ]
@@ -1941,7 +2263,13 @@
       "prereqs": [
         "mult.concept.arrays"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 39,
+          "role": "concept"
+        }
+      ]
     },
     {
       "id": "geo.shapes",
@@ -1952,6 +2280,16 @@
       "teks": "2.8C",
       "prereqs": [],
       "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 40,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 41,
+          "role": "concept"
+        },
         {
           "generator": "geo.shapes",
           "level": 1,
@@ -1990,7 +2328,13 @@
       "prereqs": [
         "geo.shapes"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 42,
+          "role": "concept"
+        }
+      ]
     },
     {
       "id": "geo.compose",
@@ -2002,7 +2346,13 @@
       "prereqs": [
         "geo.shapes"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 43,
+          "role": "concept"
+        }
+      ]
     },
     {
       "id": "frac.name",
@@ -2015,6 +2365,26 @@
         "geo.shapes"
       ],
       "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 44,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 45,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 46,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 47,
+          "role": "concept"
+        },
         {
           "generator": "frac.name",
           "level": 1,
@@ -2041,6 +2411,9 @@
           "level": 4,
           "role": "practice"
         }
+      ],
+      "aliases": [
+        "frac.equal_parts"
       ]
     },
     {
@@ -2067,6 +2440,21 @@
       ],
       "sources": [
         {
+          "course": "math-ideas",
+          "lesson_number": 48,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 49,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 50,
+          "role": "concept"
+        },
+        {
           "generator": "data.graph",
           "level": 1,
           "role": "practice",
@@ -2088,6 +2476,16 @@
         {
           "generator": "data.graph",
           "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 40,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 49,
           "role": "practice"
         }
       ]
@@ -3479,6 +3877,61 @@
           "course": "reading-2",
           "lesson_number": 90,
           "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 25,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 28,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 34,
+          "role": "practice"
         }
       ]
     },
@@ -4687,7 +5140,18 @@
       "subject": "words",
       "strand": "phonics",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 3,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "spell.hfw",
@@ -4696,7 +5160,98 @@
       "subject": "words",
       "strand": "spelling",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 8,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 18,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 26,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 28,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 32,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 34,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 36,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "phon.r_controlled",
@@ -4707,7 +5262,18 @@
       "prereqs": [
         "phon.vowel_team"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 7,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "vocab.abc_order",
@@ -4716,7 +5282,53 @@
       "subject": "words",
       "strand": "vocabulary",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 8,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 26,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 34,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 36,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "phon.silent_e",
@@ -4725,7 +5337,13 @@
       "subject": "words",
       "strand": "phonics",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 9,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "phon.syllables",
@@ -4736,7 +5354,18 @@
       "prereqs": [
         "phon.silent_e"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 27,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "spell.pattern",
@@ -4747,7 +5376,188 @@
       "prereqs": [
         "phon.vowel_team"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 8,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 15,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 18,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 19,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 23,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 25,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 26,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 27,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 28,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 29,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 31,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 32,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 33,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 34,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 35,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 36,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "phon.compound",
@@ -4756,7 +5566,13 @@
       "subject": "words",
       "strand": "phonics",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 13,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "phon.contraction",
@@ -4765,7 +5581,18 @@
       "subject": "words",
       "strand": "phonics",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 15,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 36,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "phon.prefix",
@@ -4776,7 +5603,13 @@
       "prereqs": [
         "phon.syllables"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 17,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "phon.suffix",
@@ -4787,7 +5620,33 @@
       "prereqs": [
         "phon.syllables"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 19,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "vocab.prefix",
@@ -4798,7 +5657,23 @@
       "prereqs": [
         "phon.prefix"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 18,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 33,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "vocab.suffix",
@@ -4809,7 +5684,23 @@
       "prereqs": [
         "phon.suffix"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 19,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 27,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 35,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "vocab.synonym",
@@ -4819,7 +5710,18 @@
       "strand": "vocabulary",
       "teks": "2.3D",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 23,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "vocab.antonym",
@@ -4829,7 +5731,18 @@
       "strand": "vocabulary",
       "teks": "2.3D",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 23,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "phon.multisyllable",
@@ -4840,7 +5753,13 @@
       "prereqs": [
         "phon.syllables"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 25,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "vocab.homograph",
@@ -4850,7 +5769,23 @@
       "strand": "vocabulary",
       "teks": "2.3D",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 29,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 31,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "vocab.idiom",
@@ -4860,7 +5795,18 @@
       "strand": "vocabulary",
       "teks": "2.3D",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 31,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 32,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "gram.sentences",
@@ -4869,7 +5815,28 @@
       "subject": "grammar",
       "strand": "conventions",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "gram.end_marks",
@@ -4878,7 +5845,23 @@
       "subject": "grammar",
       "strand": "conventions",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "gram.nouns",
@@ -4889,7 +5872,62 @@
       "prereqs": [
         "gram.sentences"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.proper_nouns",
+      "name": "Proper nouns",
+      "description": "Names of people, places, days and months.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.nouns"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.plurals",
+      "name": "Plural nouns",
+      "description": "One cat, two cats. One box, two boxes.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.nouns"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "gram.capitals",
@@ -4900,18 +5938,87 @@
       "prereqs": [
         "gram.nouns"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 15,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "gram.verbs",
-      "name": "Verbs and tense",
-      "description": "Past, present and future action words.",
+      "name": "Verbs",
+      "description": "Action words that tell what someone does.",
       "subject": "grammar",
       "strand": "conventions",
       "prereqs": [
         "gram.sentences"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.tense",
+      "name": "Past, present, future",
+      "description": "Verbs tell when: walked, walk, will walk.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.verbs"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "gram.agreement",
@@ -4923,7 +6030,18 @@
         "gram.verbs",
         "gram.nouns"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "gram.apostrophes",
@@ -4934,7 +6052,23 @@
       "prereqs": [
         "gram.end_marks"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 8,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "gram.adjectives",
@@ -4945,7 +6079,18 @@
       "prereqs": [
         "gram.nouns"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "gram.adverbs",
@@ -4956,18 +6101,62 @@
       "prereqs": [
         "gram.verbs"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
     },
     {
-      "id": "gram.commas",
-      "name": "Commas",
-      "description": "Commas in lists and in dates.",
+      "id": "gram.commas_series",
+      "name": "Commas in a list",
+      "description": "Red, blue, and green: commas split a list.",
       "subject": "grammar",
       "strand": "conventions",
       "prereqs": [
         "gram.end_marks"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.commas_dates_letters",
+      "name": "Commas in dates and letters",
+      "description": "May 4, 2026 and Dear Grandma, need commas.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.end_marks"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 15,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "gram.pronouns",
@@ -4978,7 +6167,23 @@
       "prereqs": [
         "gram.nouns"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "gram.prepositions",
@@ -4987,7 +6192,18 @@
       "subject": "grammar",
       "strand": "conventions",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "gram.conjunctions",
@@ -4998,7 +6214,18 @@
       "prereqs": [
         "gram.sentences"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "write.sentences",
@@ -5018,10 +6245,76 @@
       "prereqs": [
         "write.sentences"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 8,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 15,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 19,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 20,
+          "role": "practice"
+        }
+      ]
     },
     {
-      "id": "write.info",
+      "id": "write.informational",
       "name": "Teach with writing",
       "description": "Write facts about a topic you know.",
       "subject": "writing",
@@ -5029,7 +6322,100 @@
       "prereqs": [
         "write.sentences"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 18,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 29,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 31,
+          "role": "practice"
+        }
+      ],
+      "aliases": [
+        "write.info"
+      ]
+    },
+    {
+      "id": "write.opinion",
+      "name": "Share your opinion",
+      "description": "Say what you think and give reasons.",
+      "subject": "writing",
+      "strand": "writing",
+      "prereqs": [
+        "write.sentences"
+      ],
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 26,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "write.how_to",
+      "name": "How-to steps",
+      "description": "Teach how to do something, step by step.",
+      "subject": "writing",
+      "strand": "writing",
+      "prereqs": [
+        "write.sentences"
+      ],
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 32,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "write.revise",
@@ -5043,15 +6429,75 @@
       "sources": []
     },
     {
+      "id": "write.poem",
+      "name": "Write a poem",
+      "description": "Play with rhyme, rhythm and sound.",
+      "subject": "writing",
+      "strand": "writing",
+      "prereqs": [
+        "write.sentences"
+      ],
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 23,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 36,
+          "role": "practice"
+        }
+      ]
+    },
+    {
       "id": "write.letter",
-      "name": "Letters and thank-you notes",
+      "name": "Write a letter",
       "description": "Greeting, message and closing.",
       "subject": "writing",
       "strand": "writing",
       "prereqs": [
         "write.sentences"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 25,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 28,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "write.thank_you",
+      "name": "Thank-you notes",
+      "description": "Say thank you and tell why.",
+      "subject": "writing",
+      "strand": "writing",
+      "prereqs": [
+        "write.sentences"
+      ],
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 27,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "write.research",
@@ -5060,213 +6506,846 @@
       "subject": "writing",
       "strand": "writing",
       "prereqs": [
-        "write.info"
+        "write.sentences"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 33,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 34,
+          "role": "practice"
+        }
+      ]
     },
     {
-      "id": "sci.matter",
-      "name": "What things are made of",
-      "description": "Sort things by how they look and feel.",
+      "id": "write.reflection",
+      "name": "Look back and reflect",
+      "description": "Write about what you learned and how you grew.",
+      "subject": "writing",
+      "strand": "writing",
+      "prereqs": [
+        "write.sentences"
+      ],
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 35,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "sci.matter.properties",
+      "name": "What is it like?",
+      "description": "Sort things by color, shape, texture and more.",
       "subject": "science",
       "strand": "matter",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 1,
+          "role": "concept"
+        },
+        {
+          "course": "science-2",
+          "lesson_number": 5,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "sci.changes",
-      "name": "Heat and cool",
-      "description": "Heating, cooling, cutting and folding change things.",
+      "id": "sci.matter.states",
+      "name": "Solids and liquids",
+      "description": "Solids keep their shape. Liquids take the shape of their container.",
       "subject": "science",
       "strand": "matter",
-      "prereqs": [
-        "sci.matter"
-      ],
-      "sources": []
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 2,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "sci.force",
+      "id": "sci.matter.heat_cool",
+      "name": "Heating and cooling",
+      "description": "Heat can melt things and cold can freeze them.",
+      "subject": "science",
+      "strand": "matter",
+      "prereqs": [],
+      "aliases": [
+        "sci.matter.heat-cool"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 3,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.matter.shape_change",
+      "name": "Cut, fold and sand",
+      "description": "Cutting, folding and sanding change how things look.",
+      "subject": "science",
+      "strand": "matter",
+      "prereqs": [],
+      "aliases": [
+        "sci.matter.shape-change"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 4,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.matter.combine",
+      "name": "Build with materials",
+      "description": "Put materials together to make something new.",
+      "subject": "science",
+      "strand": "matter",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 5,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.force.push_pull",
       "name": "Pushes and pulls",
-      "description": "Strong and gentle pushes and pulls move things.",
+      "description": "A push or a pull makes things move.",
       "subject": "science",
       "strand": "force and motion",
       "prereqs": [],
-      "sources": []
+      "aliases": [
+        "sci.force.push-pull"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 6,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "sci.sound",
-      "name": "Sound",
+      "id": "sci.force.strength",
+      "name": "Bigger push, bigger change",
+      "description": "A stronger push moves things farther and faster.",
+      "subject": "science",
+      "strand": "force and motion",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 7,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.force.motion",
+      "name": "Ramps and rough roads",
+      "description": "Ramps and bumpy ground change how things roll.",
+      "subject": "science",
+      "strand": "force and motion",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 8,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.force.sound",
+      "name": "Sound is shaking",
       "description": "Sound comes from things that vibrate.",
       "subject": "science",
       "strand": "force and motion",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 9,
+          "role": "concept"
+        },
+        {
+          "course": "science-2",
+          "lesson_number": 10,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "sci.sky",
-      "name": "Sun, Moon and stars",
-      "description": "What we see in the sky by day and night.",
+      "id": "sci.force.pitch_volume",
+      "name": "Loud, soft, high and low",
+      "description": "Sounds can be loud or soft, high or low.",
+      "subject": "science",
+      "strand": "force and motion",
+      "prereqs": [],
+      "aliases": [
+        "sci.force.pitch-volume"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 10,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.earth.sun",
+      "name": "Our star, the Sun",
+      "description": "The Sun gives us light and heat.",
       "subject": "science",
       "strand": "earth and space",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 11,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "sci.rocks_water",
-      "name": "Rocks and water",
-      "description": "Rocks, soil and bodies of water.",
+      "id": "sci.earth.moon_stars",
+      "name": "The Moon and stars",
+      "description": "What we see in the sky at night.",
       "subject": "science",
       "strand": "earth and space",
       "prereqs": [],
-      "sources": []
+      "aliases": [
+        "sci.earth.moon-stars"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 12,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "sci.weather",
-      "name": "Weather",
-      "description": "Measure weather and stay safe in storms.",
+      "id": "sci.earth.rocks",
+      "name": "Rocks",
+      "description": "Sort rocks by size, texture and color.",
       "subject": "science",
       "strand": "earth and space",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 13,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "sci.resources",
+      "id": "sci.earth.water_land",
+      "name": "Water shapes the land",
+      "description": "Rivers, lakes and oceans, and how water and wind change the land.",
+      "subject": "science",
+      "strand": "earth and space",
+      "prereqs": [],
+      "aliases": [
+        "sci.earth.water-land"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 14,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.earth.weather",
+      "name": "Weather watchers",
+      "description": "Measure the weather and stay safe in storms.",
+      "subject": "science",
+      "strand": "earth and space",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 15,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.earth.resources",
       "name": "Taking care of Earth",
       "description": "Natural resources and how to save them.",
       "subject": "science",
       "strand": "earth and space",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 5,
+          "role": "concept"
+        },
+        {
+          "course": "science-2",
+          "lesson_number": 13,
+          "role": "concept"
+        },
+        {
+          "course": "science-2",
+          "lesson_number": 14,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "sci.food_chains",
+      "id": "sci.life.needs",
+      "name": "What living things need",
+      "description": "Food, water, air and shelter.",
+      "subject": "science",
+      "strand": "organisms",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 16,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.life.seasons",
+      "name": "Seasons and living things",
+      "description": "How weather and seasons change what plants and animals do.",
+      "subject": "science",
+      "strand": "organisms",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 16,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.life.food_chains",
       "name": "Food chains",
       "description": "Who eats what in nature.",
       "subject": "science",
       "strand": "organisms",
       "prereqs": [],
-      "sources": []
+      "aliases": [
+        "sci.life.food-chains"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 17,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "sci.adaptations",
-      "name": "Body parts that help",
-      "description": "How plant and animal parts help them live.",
+      "id": "sci.life.plant_parts",
+      "name": "Plant parts",
+      "description": "Roots, stems, leaves and flowers help plants live.",
       "subject": "science",
       "strand": "organisms",
       "prereqs": [],
-      "sources": []
+      "aliases": [
+        "sci.life.plant-parts"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 18,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "sci.life_cycles",
+      "id": "sci.life.animal_parts",
+      "name": "Body parts that help",
+      "description": "How animal body parts help them live.",
+      "subject": "science",
+      "strand": "organisms",
+      "prereqs": [],
+      "aliases": [
+        "sci.life.animal-parts"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 19,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.life.life_cycles",
       "name": "Life cycles",
       "description": "How living things grow and change.",
       "subject": "science",
       "strand": "organisms",
       "prereqs": [],
-      "sources": []
+      "aliases": [
+        "sci.life.life-cycles"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 20,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "ss.maps",
-      "name": "Read a map",
+      "id": "soc.geo.map_parts",
+      "name": "Map parts",
       "description": "Title, compass rose and map key.",
       "subject": "social",
       "strand": "geography",
       "prereqs": [],
-      "sources": []
+      "aliases": [
+        "soc.geo.map-parts"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 1,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "ss.places",
-      "name": "Where we live",
-      "description": "Find Texas, the United States, Canada and Mexico.",
+      "id": "soc.geo.map_use",
+      "name": "Use a map",
+      "description": "Find places and plan a trip on a map.",
       "subject": "social",
       "strand": "geography",
-      "prereqs": [
-        "ss.maps"
+      "prereqs": [],
+      "aliases": [
+        "soc.geo.map-use"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 1,
+          "role": "concept"
+        },
+        {
+          "course": "social-2",
+          "lesson_number": 2,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "ss.continents",
+      "id": "soc.geo.directions",
+      "name": "North, south, east, west",
+      "description": "Use directions to find your way.",
+      "subject": "social",
+      "strand": "geography",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 2,
+          "role": "concept"
+        },
+        {
+          "course": "social-2",
+          "lesson_number": 5,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.geo.continents_oceans",
       "name": "Continents and oceans",
       "description": "Name the big land and water on Earth.",
       "subject": "social",
       "strand": "geography",
-      "prereqs": [
-        "ss.maps"
+      "prereqs": [],
+      "aliases": [
+        "soc.geo.continents-oceans"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 3,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "ss.landforms",
-      "name": "Landforms",
+      "id": "soc.geo.landforms",
+      "name": "Landforms and water",
       "description": "Mountains, rivers, plains and islands.",
       "subject": "social",
       "strand": "geography",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 4,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "ss.citizens",
+      "id": "soc.geo.where_we_live",
+      "name": "Where we live",
+      "description": "Find Texas, the United States, Canada and Mexico.",
+      "subject": "social",
+      "strand": "geography",
+      "prereqs": [],
+      "aliases": [
+        "soc.geo.where-we-live"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 5,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.civ.good_citizen",
       "name": "Good citizens",
       "description": "Help others, tell the truth and follow rules.",
       "subject": "social",
       "strand": "citizenship",
       "prereqs": [],
-      "sources": []
+      "aliases": [
+        "soc.civ.good-citizen"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 6,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "ss.government",
-      "name": "Leaders",
-      "description": "What a mayor, governor and president do.",
+      "id": "soc.civ.rules_laws",
+      "name": "Rules and laws",
+      "description": "Rules and laws keep us safe and fair.",
       "subject": "social",
       "strand": "government",
       "prereqs": [],
-      "sources": []
+      "aliases": [
+        "soc.civ.rules-laws"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 7,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "ss.symbols",
-      "name": "Symbols",
-      "description": "Flags, pledges, the Alamo and the Liberty Bell.",
+      "id": "soc.civ.government",
+      "name": "What government does",
+      "description": "Government makes laws and runs services for everyone.",
+      "subject": "social",
+      "strand": "government",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 8,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.civ.community_helpers",
+      "name": "Community helpers",
+      "description": "Firefighters, teachers and others who serve us.",
+      "subject": "social",
+      "strand": "government",
+      "prereqs": [],
+      "aliases": [
+        "soc.civ.community-helpers"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 8,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.civ.leaders",
+      "name": "Mayor, governor, president",
+      "description": "Leaders of a city, a state and a country.",
+      "subject": "social",
+      "strand": "government",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 9,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.civ.voting",
+      "name": "Voting",
+      "description": "Voting is how a group makes a fair choice.",
       "subject": "social",
       "strand": "citizenship",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 9,
+          "role": "concept"
+        },
+        {
+          "course": "social-2",
+          "lesson_number": 10,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "ss.timelines",
+      "id": "soc.civ.symbols",
+      "name": "Symbols",
+      "description": "Flags, the Alamo, the Liberty Bell and more.",
+      "subject": "social",
+      "strand": "citizenship",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 10,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.civ.pledges",
+      "name": "Pledges",
+      "description": "The pledges to the United States and Texas flags.",
+      "subject": "social",
+      "strand": "citizenship",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 10,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.hist.time_words",
+      "name": "Past, present, future",
+      "description": "Words for long ago, now and later.",
+      "subject": "social",
+      "strand": "history",
+      "prereqs": [],
+      "aliases": [
+        "soc.hist.time-words"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 11,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.hist.timelines",
       "name": "Timelines",
-      "description": "Past, present and future in order.",
+      "description": "Put events in order on a timeline.",
       "subject": "social",
       "strand": "history",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 12,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "ss.heroes",
-      "name": "People in history",
-      "description": "People and holidays we remember.",
+      "id": "soc.hist.then_now",
+      "name": "Long ago and today",
+      "description": "How life then is like and unlike life now.",
       "subject": "social",
       "strand": "history",
       "prereqs": [],
-      "sources": []
+      "aliases": [
+        "soc.hist.then-now"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 13,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "ss.goods_services",
+      "id": "soc.hist.figures",
+      "name": "People who made a difference",
+      "description": "People in history and what they did.",
+      "subject": "social",
+      "strand": "history",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 14,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.hist.holidays",
+      "name": "Holidays",
+      "description": "Holidays and why we celebrate them.",
+      "subject": "social",
+      "strand": "history",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 15,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.econ.needs_wants",
+      "name": "Needs and wants",
+      "description": "What we must have and what we would like.",
+      "subject": "social",
+      "strand": "economics",
+      "prereqs": [],
+      "aliases": [
+        "soc.econ.needs-wants"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 16,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.econ.goods_services",
       "name": "Goods and services",
       "description": "Things we buy and work people do for us.",
       "subject": "social",
       "strand": "economics",
       "prereqs": [],
-      "sources": []
+      "aliases": [
+        "soc.econ.goods-services"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 17,
+          "role": "concept"
+        }
+      ]
     },
     {
-      "id": "ss.scarcity",
+      "id": "soc.econ.producers_consumers",
+      "name": "Producers and consumers",
+      "description": "Makers make things and buyers use them.",
+      "subject": "social",
+      "strand": "economics",
+      "prereqs": [],
+      "aliases": [
+        "soc.econ.producers-consumers"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 18,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.econ.work_income",
+      "name": "Work and income",
+      "description": "People work to earn money.",
+      "subject": "social",
+      "strand": "economics",
+      "prereqs": [],
+      "aliases": [
+        "soc.econ.work-income"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 19,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.econ.scarcity",
       "name": "Not enough for all",
       "description": "When there is not enough, we must choose.",
       "subject": "social",
       "strand": "economics",
       "prereqs": [],
-      "sources": []
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 20,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.econ.saving",
+      "name": "Saving",
+      "description": "Save a little at a time for something you want.",
+      "subject": "social",
+      "strand": "economics",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 20,
+          "role": "concept"
+        }
+      ]
     },
     {
       "id": "craft.figurative",
