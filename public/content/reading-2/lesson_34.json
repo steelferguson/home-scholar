@@ -1,0 +1,112 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Why the Sun and the Moon Live in the Sky",
+  "genre": "folktale",
+  "icon": "☀️",
+  "lexile_estimate": 495,
+  "word_count": 225,
+  "skills": [
+    "craft.purpose",
+    "comp.evidence",
+    "comp.retell",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "This is an old tale told by the Efik people of Nigeria, in Africa. Long ago, the Sun and his wife, the Moon, lived on Earth in a little house. Their best friend was Water. The Sun often went to visit Water, but Water never came to visit them."
+    },
+    {
+      "id": "p2",
+      "text": "\"Why don't you ever come to our house?\" the Sun asked one day. Water answered, \"Your house is not big enough. I have so many people with me. If I came, there would be no room for you.\""
+    },
+    {
+      "id": "p3",
+      "text": "So the Sun and the Moon built a huge new house. It had thick walls and a very high roof. Then they invited Water to come and visit."
+    },
+    {
+      "id": "p4",
+      "text": "Water came flowing through the door with all the fish, crabs, and turtles. Soon the water was up to the Sun's knees. \"May more of my people come in?\" Water asked. \"Yes, come in,\" said the Sun, who wanted to be a kind host. More water poured in, and it rose higher and higher. The Sun and the Moon had to climb up onto the roof."
+    },
+    {
+      "id": "p5",
+      "text": "Still, Water kept coming. At last, the Sun and the Moon jumped right up into the sky. They liked it so much up there that they stayed. And that, the story says, is why the Sun and the Moon live in the sky today."
+    }
+  ],
+  "glossary": {
+    "tale": "a story, often a very old one",
+    "invited": "asked someone to come",
+    "flowing": "moving along smoothly, like a river"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "craft.purpose",
+      "prompt": "What does this tale try to explain?",
+      "choices": [
+        "why fish and crabs live in the sea",
+        "why the Sun and Moon are up high",
+        "how people learned to build houses"
+      ],
+      "answer": 1,
+      "evidence": "p5.s4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did Water not visit at first? Tap the sentence that tells you.",
+      "answer": "p2.s2"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The Sun and the Moon were angry at Water for filling their house.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q4",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "The Sun asked Water to visit.",
+        "The Sun and the Moon built a huge house.",
+        "Water filled up the house.",
+        "The Sun and the Moon went up into the sky."
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did the Sun and the Moon climb onto the roof?",
+      "choices": [
+        "They wanted to see the stars.",
+        "Water told them to go away.",
+        "The water inside got too high."
+      ],
+      "answer": 2,
+      "evidence": "p4.s6"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"flowing\" mean in this tale?",
+      "word": "flowing",
+      "choices": [
+        "moving along like a river",
+        "jumping up very high",
+        "falling fast asleep"
+      ],
+      "answer": 0,
+      "evidence": "p4"
+    }
+  ]
+}

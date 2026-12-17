@@ -1,0 +1,107 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "A Birthday for Texas",
+  "genre": "realistic",
+  "icon": "⭐",
+  "lexile_estimate": 560,
+  "word_count": 236,
+  "skills": [
+    "comp.inference",
+    "comp.evidence",
+    "comp.key_details",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "On the second day of March, Carmen and her dad drove to a little town called Washington, on the Brazos River. There were flags everywhere, and some people were dressed in old-fashioned clothes. \"Why is everyone dressed up?\" Carmen asked. \"It's a birthday party,\" Dad said. \"Today is Texas Independence Day.\""
+    },
+    {
+      "id": "p2",
+      "text": "Dad took her to a small wooden building. \"This is a copy of the building where it happened,\" he explained. \"On March 2, 1836, a group of men met right here. They signed a paper saying that Texas was free from Mexico and would make its own rules. That paper is called the Texas Declaration of Independence.\""
+    },
+    {
+      "id": "p3",
+      "text": "\"So Texas became its own country?\" Carmen asked. \"Yes,\" said Dad. \"For almost ten years, Texas was a country called the Republic of Texas. Then it joined the United States and became a state.\""
+    },
+    {
+      "id": "p4",
+      "text": "Outside, a man in a tall hat was telling stories to a crowd. He said that March 2 was special for another reason, too. It was the birthday of Sam Houston, one of the most famous leaders in Texas history. Later, Texans chose him to be the president of the Republic of Texas."
+    },
+    {
+      "id": "p5",
+      "text": "Before they went home, Carmen bought a tiny Texas flag with one white star. In the car, she waved it out the window. \"Happy birthday, Texas!\" she shouted. Dad laughed. \"I think Texas heard you all the way to El Paso.\""
+    }
+  ],
+  "glossary": {
+    "independence": "being free to make your own choices and rules",
+    "declaration": "an important paper or speech that tells everyone something",
+    "republic": "a country where the people choose their leaders"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Dad call Texas Independence Day a birthday party?",
+      "choices": [
+        "Texas started as a free country that day.",
+        "It was Dad's birthday, and he wanted a party.",
+        "The people there were all eating cake."
+      ],
+      "answer": 0,
+      "evidence": "p2.s4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What is the name of the paper the men signed? Tap the sentence that tells you.",
+      "answer": "p2.s5"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Texas has always been a part of the United States.",
+      "answer": "no",
+      "evidence": "p3.s5"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Sam Houston was born in Texas.",
+      "answer": "not_said",
+      "evidence": "p4"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.key_details",
+      "prompt": "How long was Texas its own country?",
+      "choices": [
+        "about one hundred years",
+        "only one day",
+        "almost ten years"
+      ],
+      "answer": 2,
+      "evidence": "p3.s4"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"independence\" mean?",
+      "word": "independence",
+      "choices": [
+        "a big party with lots of flags",
+        "a very old wooden building",
+        "being free to make your own rules"
+      ],
+      "answer": 2,
+      "evidence": "p1"
+    }
+  ]
+}

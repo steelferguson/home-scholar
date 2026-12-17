@@ -1,0 +1,107 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Rocks All Around",
+  "genre": "informational",
+  "icon": "🪨",
+  "lexile_estimate": 500,
+  "word_count": 213,
+  "skills": [
+    "info.central_idea",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Rocks are everywhere. They are on the ground, under rivers, and deep inside mountains. Some rocks are as big as a house. Others are as tiny as a grain of sand. In fact, most sand is made of tiny bits of rock."
+    },
+    {
+      "id": "p2",
+      "text": "Rock scientists, called geologists, sort rocks in many ways. One way is by size. A very large rock is called a boulder. You would need a big machine to move a boulder. A small rock that fits in your hand is called a pebble."
+    },
+    {
+      "id": "p3",
+      "text": "Rocks can also be sorted by texture. Texture is how something feels when you touch it. Some rocks feel rough and bumpy. Others feel smooth. Rocks in rivers often feel smooth because rushing water rubs them for a very long time."
+    },
+    {
+      "id": "p4",
+      "text": "Color is another way to sort rocks. Rocks can be gray, black, white, red, or even pink. In the Texas Hill Country, there is a giant dome of pink rock called Enchanted Rock. It is so big that people hike all the way to the top. It is made of a rock called granite."
+    },
+    {
+      "id": "p5",
+      "text": "Next time you go outside, pick up a few rocks. Look at their size and color. Feel their texture. Then sort them into groups. You will be thinking just like a geologist!"
+    }
+  ],
+  "glossary": {
+    "geologists": "scientists who study rocks",
+    "boulder": "a very big rock",
+    "texture": "how something feels when you touch it",
+    "granite": "a hard rock with tiny specks of color"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is the main idea of this article?",
+      "choices": [
+        "Enchanted Rock is the biggest rock on Earth.",
+        "Rocks are different and can be sorted.",
+        "Pebbles are the best rocks to collect."
+      ],
+      "answer": 1,
+      "evidence": "p2"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why are rocks in rivers often smooth? Tap the sentence that tells you.",
+      "answer": "p3.s5"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Enchanted Rock is gray.",
+      "answer": "no",
+      "evidence": "p4.s3"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Lina finds a small rock that is very smooth. Where might it have been for a long time?",
+      "choices": [
+        "in a rushing river",
+        "in a box in the garage",
+        "on a high kitchen shelf"
+      ],
+      "answer": 0,
+      "evidence": "p3.s5"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"texture\" mean?",
+      "word": "texture",
+      "choices": [
+        "how heavy something is when you lift it",
+        "the color something is in the sun",
+        "how something feels when you touch it"
+      ],
+      "answer": 2,
+      "evidence": "p3"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "Think of a rock you have seen or held. Tell its size, color, and texture."
+    }
+  ]
+}

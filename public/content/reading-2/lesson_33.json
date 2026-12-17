@@ -1,0 +1,112 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Stomp Rocket",
+  "genre": "realistic",
+  "icon": "🚀",
+  "lexile_estimate": 490,
+  "word_count": 230,
+  "skills": [
+    "lit.plot",
+    "comp.evidence",
+    "comp.retell",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Theo wanted to launch a rocket. He did not have a real one, so he and his big sister, Ivy, decided to build one. They found an empty plastic soda bottle, a short piece of garden hose, some paper, and a roll of tape."
+    },
+    {
+      "id": "p2",
+      "text": "First, Ivy taped one end of the hose onto the top of the bottle. Then Theo rolled a sheet of paper into a tube and taped a paper cone on top. He slid his paper rocket over the other end of the hose."
+    },
+    {
+      "id": "p3",
+      "text": "Theo set the bottle on the grass and stomped on it as hard as he could. Whoosh! Air rushed through the hose. The rocket wobbled up and flopped into the grass a few feet away. \"That was not a launch,\" Theo groaned. \"That was a sneeze.\""
+    },
+    {
+      "id": "p4",
+      "text": "Ivy looked closely at the rocket. There was a tiny gap where the cone met the tube. \"Maybe the air is escaping,\" she said. They wrapped more tape around the cone until it was sealed tight. Theo also added three paper fins so the rocket would fly straight."
+    },
+    {
+      "id": "p5",
+      "text": "Theo blew into the hose to pop the bottle back into shape. Then he jumped and stomped with both feet. Whoosh! The rocket shot high over the fence and landed on the roof of the doghouse. Their dog, Pickles, barked at it. \"Now that,\" said Ivy, \"was a launch!\""
+    }
+  ],
+  "glossary": {
+    "launch": "to send something up into the air",
+    "escaping": "getting out",
+    "sealed": "closed up tight"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.plot",
+      "prompt": "What went wrong the first time Theo stomped on the bottle?",
+      "choices": [
+        "The rocket only went a few feet.",
+        "The bottle broke into pieces.",
+        "Pickles ran off with the rocket."
+      ],
+      "answer": 0,
+      "evidence": "p3.s4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What did Ivy think was wrong with the rocket? Tap the sentence that tells you.",
+      "answer": "p4.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The rocket landed on the roof of Theo's house.",
+      "answer": "no",
+      "evidence": "p5.s4"
+    },
+    {
+      "id": "q4",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "Ivy taped the hose to the bottle.",
+        "The rocket flopped into the grass.",
+        "They added more tape and three fins.",
+        "The rocket landed on the doghouse."
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Theo say the first try was \"a sneeze\"?",
+      "choices": [
+        "He had caught a cold from the wind.",
+        "Pickles sneezed on the paper rocket.",
+        "The launch was small and weak."
+      ],
+      "answer": 2,
+      "evidence": "p3.s4"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"sealed\" mean in this story?",
+      "word": "sealed",
+      "choices": [
+        "painted a bright color",
+        "closed up tight",
+        "cut into small pieces"
+      ],
+      "answer": 1,
+      "evidence": "p4"
+    }
+  ]
+}

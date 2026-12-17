@@ -1,0 +1,107 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Raccoon Who Came to Camp",
+  "genre": "realistic",
+  "icon": "🦝",
+  "lexile_estimate": 530,
+  "word_count": 252,
+  "skills": [
+    "comp.evidence",
+    "comp.retell",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "On the first night of their camping trip, Jonah and his little sister, Pearl, helped Aunt Rosa set up the tent by the river. They roasted hot dogs for dinner. Then Aunt Rosa put a bag of marshmallows on the picnic table. \"We will save these for tomorrow,\" she said."
+    },
+    {
+      "id": "p2",
+      "text": "That night, Jonah woke up to a strange sound. Crinkle, crinkle, crunch. He unzipped the tent a tiny bit and peeked out with his flashlight. Two shiny eyes stared back at him from the picnic table. A raccoon was sitting on the marshmallow bag, holding one marshmallow in its little hands like a snack at the movies."
+    },
+    {
+      "id": "p3",
+      "text": "\"Pearl, wake up!\" Jonah whispered. \"A bandit is stealing our marshmallows!\" Pearl sat up and rubbed her eyes. \"A real bandit?\" she asked. Jonah pointed at the black mask around the raccoon's eyes. Pearl giggled so loudly that the raccoon grabbed one more marshmallow and scampered into the bushes."
+    },
+    {
+      "id": "p4",
+      "text": "In the morning, Aunt Rosa found the bag torn open. Sticky white crumbs were everywhere. \"Raccoons are very clever,\" she said. \"Their front paws can open bags, lids, and even some coolers. From now on, all our food goes in the car at night.\""
+    },
+    {
+      "id": "p5",
+      "text": "That evening, they toasted the last few marshmallows over the campfire. Pearl named the raccoon Mr. Sticky Paws. Before bed, Jonah locked the food in the car and checked the doors twice. Then he left a note on the picnic table. It said, \"Sorry, Mr. Sticky Paws. The snack bar is closed.\""
+    }
+  ],
+  "glossary": {
+    "bandit": "a robber who steals things",
+    "scampered": "ran away with quick, light steps",
+    "clever": "smart and good at figuring things out"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did Jonah call the raccoon a bandit? Tap the sentence that gives a clue.",
+      "answer": "p3.s6"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The raccoon ate every one of the marshmallows.",
+      "answer": "no",
+      "evidence": "p5.s1"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Aunt Rosa was angry at the raccoon.",
+      "answer": "not_said",
+      "evidence": "p4"
+    },
+    {
+      "id": "q4",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "They roasted hot dogs for dinner.",
+        "Jonah heard a crinkling sound.",
+        "The raccoon ran into the bushes.",
+        "Aunt Rosa found the torn bag.",
+        "Jonah left a note on the table."
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Jonah lock the food in the car the next night?",
+      "choices": [
+        "so the food would stay warm",
+        "so Pearl would not eat it all",
+        "so the raccoon could not get it"
+      ],
+      "answer": 2,
+      "evidence": "p4.s5"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"scampered\" mean in this story?",
+      "word": "scampered",
+      "choices": [
+        "fell fast asleep",
+        "ran off quickly",
+        "climbed up slowly"
+      ],
+      "answer": 1,
+      "evidence": "p3"
+    }
+  ]
+}

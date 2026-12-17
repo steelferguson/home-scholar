@@ -1,0 +1,110 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The North Wind and the Sun",
+  "genre": "fable",
+  "icon": "🌬️",
+  "lexile_estimate": 480,
+  "word_count": 209,
+  "skills": [
+    "lit.theme",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "One cool morning, the North Wind and the Sun began to argue. \"I am the strongest,\" the North Wind boasted. \"I can bend trees and blow hats right off of heads.\" The Sun just smiled. \"Let's have a contest,\" she said. \"Do you see that traveler walking down the road? Whoever can get his coat off is the strongest.\""
+    },
+    {
+      "id": "p2",
+      "text": "The North Wind went first. He puffed out his cheeks and blew a cold, howling gust. Leaves flew off the trees. The traveler shivered and pulled his coat tighter. The North Wind blew harder and harder. But the harder he blew, the tighter the traveler held his coat."
+    },
+    {
+      "id": "p3",
+      "text": "At last, the North Wind gave up. He was so tired that he could only whisper. \"Your turn,\" he puffed."
+    },
+    {
+      "id": "p4",
+      "text": "The Sun came out from behind a cloud. She did not push or shout. She simply shone down, warm and gentle. The traveler loosened his scarf. Then he unbuttoned his coat. Soon he was so warm that he took off his coat and sat down to rest in the shade of a tree."
+    },
+    {
+      "id": "p5",
+      "text": "The North Wind was amazed. \"How did you do that?\" he asked. \"I did not force him,\" said the Sun. \"Being gentle and patient can do what force cannot.\""
+    }
+  ],
+  "glossary": {
+    "boasted": "bragged that he was the best",
+    "gust": "a sudden, strong puff of wind",
+    "patient": "able to wait calmly without getting upset"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What lesson does this fable teach?",
+      "choices": [
+        "Always wear a warm coat when it is windy.",
+        "Being gentle can work better than force.",
+        "The loudest one always wins a contest."
+      ],
+      "answer": 1,
+      "evidence": "p5.s4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What did the traveler do when the North Wind blew? Tap a sentence that tells you.",
+      "answer": [
+        "p2.s4",
+        "p2.s6"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The North Wind blew the traveler's hat away.",
+      "answer": "not_said",
+      "evidence": "p2"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The Sun shouted at the traveler to take off his coat.",
+      "answer": "no",
+      "evidence": "p4.s2"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did the traveler take off his coat?",
+      "choices": [
+        "The warm sun made him too hot.",
+        "The wind finally pulled it off.",
+        "He wanted to lend it to a friend."
+      ],
+      "answer": 0,
+      "evidence": "p4.s6"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"boasted\" mean in this fable?",
+      "word": "boasted",
+      "choices": [
+        "said something softly and kindly",
+        "asked a question very politely",
+        "bragged that he was the best"
+      ],
+      "answer": 2,
+      "evidence": "p1"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Case of the Missing Cookies",
+  "genre": "drama",
+  "icon": "🍪",
+  "lexile_estimate": 520,
+  "word_count": 239,
+  "skills": [
+    "lit.drama",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "lit.character"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "CHARACTERS: MAYA, a girl who loves mysteries. LEO, her little brother. GRANDPA. WAFFLES, the family dog."
+    },
+    {
+      "id": "p2",
+      "text": "SETTING: Grandpa's kitchen on a Saturday afternoon."
+    },
+    {
+      "id": "p3",
+      "text": "MAYA: (pointing at an empty plate) This morning, Grandpa baked twelve sugar cookies. Now the plate is empty. This is a case for Detective Maya!"
+    },
+    {
+      "id": "p4",
+      "text": "LEO: Don't look at me. I was building a block tower all morning."
+    },
+    {
+      "id": "p5",
+      "text": "MAYA: (looking closely at Leo) Then why are there pink sprinkles on your shirt?"
+    },
+    {
+      "id": "p6",
+      "text": "LEO: (brushing off his shirt) Okay, okay. I ate one cookie. Just one!"
+    },
+    {
+      "id": "p7",
+      "text": "MAYA: (pointing at the floor) Look! There is a trail of crumbs from the counter to the back door."
+    },
+    {
+      "id": "p8",
+      "text": "WAFFLES: Woof!"
+    },
+    {
+      "id": "p9",
+      "text": "MAYA: Waffles has crumbs on his nose, too. But he is too short to reach the counter. Hmm."
+    },
+    {
+      "id": "p10",
+      "text": "GRANDPA: (coming in the back door with a picnic basket) What is all this fuss about?"
+    },
+    {
+      "id": "p11",
+      "text": "MAYA: Grandpa, the cookies are missing!"
+    },
+    {
+      "id": "p12",
+      "text": "GRANDPA: (laughing) They are not missing. I packed ten of them in this basket for our picnic. And I gave Waffles a dog biscuit on my way out."
+    },
+    {
+      "id": "p13",
+      "text": "LEO: (counting on his fingers) Twelve cookies, take away my one, take away ten in the basket. That leaves one more!"
+    },
+    {
+      "id": "p14",
+      "text": "GRANDPA: (patting his belly) I ate that one. It was delicious."
+    },
+    {
+      "id": "p15",
+      "text": "MAYA: (closing her notebook) Case closed! But wait. Everyone got a cookie except the detective."
+    },
+    {
+      "id": "p16",
+      "text": "GRANDPA: (handing her a cookie from the basket) Then this one is for you, Detective."
+    }
+  ],
+  "glossary": {
+    "detective": "a person who solves mysteries",
+    "fuss": "a lot of worry or noise about something",
+    "delicious": "tasting very good"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.drama",
+      "prompt": "In a play, what do the words in parentheses, like (laughing), tell you?",
+      "choices": [
+        "the words a character says out loud",
+        "what a character does",
+        "the place where the play happens"
+      ],
+      "answer": 1,
+      "evidence": "p12.s1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What clue showed that Leo ate a cookie? Tap the sentence.",
+      "answer": "p5.s1"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Grandpa baked twenty cookies.",
+      "answer": "no",
+      "evidence": "p3.s1"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Waffles have crumbs on his nose?",
+      "choices": [
+        "He ate cookies off the counter.",
+        "Grandpa gave him a dog biscuit.",
+        "He licked the crumbs on Leo's shirt."
+      ],
+      "answer": 1,
+      "evidence": "p12.s3"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"fuss\" mean in this play?",
+      "word": "fuss",
+      "choices": [
+        "a very yummy snack",
+        "a quiet nap on the couch",
+        "a lot of worry and noise"
+      ],
+      "answer": 2,
+      "evidence": "p10"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "lit.character",
+      "prompt": "What makes Maya a good detective? Use a clue from the play."
+    }
+  ]
+}
