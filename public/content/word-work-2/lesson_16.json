@@ -1,0 +1,101 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: contractions",
+  "pattern": "contractions",
+  "week": 8,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "can't",
+          "sentence": "I can't reach the top shelf."
+        },
+        {
+          "word": "don't",
+          "sentence": "Don't forget your hat."
+        },
+        {
+          "word": "isn't",
+          "sentence": "The milk isn't cold yet."
+        },
+        {
+          "word": "didn't",
+          "sentence": "We didn't see the bus."
+        },
+        {
+          "word": "it's",
+          "sentence": "It's time for lunch."
+        },
+        {
+          "word": "we're",
+          "sentence": "We're going to the zoo on Saturday."
+        },
+        {
+          "word": "let's",
+          "sentence": "Let's build a fort with the pillows."
+        },
+        {
+          "word": "she's",
+          "sentence": "She's my best friend."
+        },
+        {
+          "word": "before",
+          "sentence": "Wash your hands before dinner.",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "both",
+          "sentence": "I held the kitten with both hands.",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "abc_order",
+      "skill": "vocab.abc_order",
+      "sets": [
+        {
+          "words": [
+            "both",
+            "because",
+            "before"
+          ],
+          "answer": [
+            "because",
+            "before",
+            "both"
+          ]
+        },
+        {
+          "words": [
+            "don't",
+            "can't",
+            "isn't",
+            "let's"
+          ],
+          "answer": [
+            "can't",
+            "don't",
+            "isn't",
+            "let's"
+          ]
+        },
+        {
+          "words": [
+            "we're",
+            "she's",
+            "it's"
+          ],
+          "answer": [
+            "it's",
+            "she's",
+            "we're"
+          ]
+        }
+      ]
+    }
+  ]
+}

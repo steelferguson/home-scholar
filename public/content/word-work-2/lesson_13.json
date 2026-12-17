@@ -1,0 +1,175 @@
+{
+  "type": "word_work",
+  "title": "Compound words: two words in one",
+  "pattern": "compound words",
+  "week": 7,
+  "part": "learn",
+  "activities": [
+    {
+      "kind": "sort",
+      "skill": "phon.compound",
+      "bins": [
+        {
+          "id": "yes",
+          "label": "two words in one",
+          "hint": "cup + cake"
+        },
+        {
+          "id": "no",
+          "label": "one word",
+          "hint": "zebra"
+        }
+      ],
+      "items": [
+        {
+          "word": "sunset",
+          "bin": "yes"
+        },
+        {
+          "word": "rainbow",
+          "bin": "yes"
+        },
+        {
+          "word": "backpack",
+          "bin": "yes"
+        },
+        {
+          "word": "snowman",
+          "bin": "yes"
+        },
+        {
+          "word": "bedroom",
+          "bin": "yes"
+        },
+        {
+          "word": "rabbit",
+          "bin": "no"
+        },
+        {
+          "word": "pencil",
+          "bin": "no"
+        },
+        {
+          "word": "lemon",
+          "bin": "no"
+        },
+        {
+          "word": "tiger",
+          "bin": "no"
+        },
+        {
+          "word": "doctor",
+          "bin": "no"
+        }
+      ],
+      "prompt": "Is it two small words put together?"
+    },
+    {
+      "kind": "build",
+      "skill": "phon.compound",
+      "words": [
+        {
+          "word": "raincoat",
+          "tiles": [
+            "rain",
+            "coat"
+          ],
+          "extra": [
+            "bow"
+          ],
+          "clue": "A jacket you wear when it is wet outside."
+        },
+        {
+          "word": "snowman",
+          "tiles": [
+            "snow",
+            "man"
+          ],
+          "extra": [
+            "ball"
+          ],
+          "clue": "You build him in the winter."
+        },
+        {
+          "word": "cupcake",
+          "tiles": [
+            "cup",
+            "cake"
+          ],
+          "extra": [
+            "pan"
+          ],
+          "clue": "A little cake just for you."
+        }
+      ],
+      "prompt": "Tap two words to build one new word."
+    },
+    {
+      "kind": "match",
+      "skill": "phon.compound",
+      "relation": "compound",
+      "pairs": [
+        [
+          "sun",
+          "set"
+        ],
+        [
+          "foot",
+          "ball"
+        ],
+        [
+          "pop",
+          "corn"
+        ],
+        [
+          "back",
+          "pack"
+        ],
+        [
+          "bed",
+          "room"
+        ]
+      ]
+    },
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "sunset",
+          "sentence": "The sky turned pink at sunset."
+        },
+        {
+          "word": "rainbow",
+          "sentence": "A rainbow came out after the rain."
+        },
+        {
+          "word": "cupcake",
+          "sentence": "I put sprinkles on my cupcake."
+        },
+        {
+          "word": "football",
+          "sentence": "We tossed the football in the yard."
+        },
+        {
+          "word": "backpack",
+          "sentence": "My lunch is in my backpack."
+        },
+        {
+          "word": "bedroom",
+          "sentence": "My bedroom has blue walls."
+        },
+        {
+          "word": "snowman",
+          "sentence": "We gave our snowman a carrot nose."
+        },
+        {
+          "word": "popcorn",
+          "sentence": "We ate popcorn at the movie."
+        }
+      ],
+      "count": 6,
+      "prompt": "Listen, then spell the word. Use the pattern you just practiced."
+    }
+  ]
+}

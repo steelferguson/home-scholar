@@ -1,0 +1,93 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: silent e",
+  "pattern": "silent e",
+  "week": 5,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "cake",
+          "sentence": "Grandma baked a chocolate cake."
+        },
+        {
+          "word": "game",
+          "sentence": "We played a board game after dinner."
+        },
+        {
+          "word": "bike",
+          "sentence": "I ride my bike to the library."
+        },
+        {
+          "word": "smile",
+          "sentence": "Her smile was big and bright."
+        },
+        {
+          "word": "home",
+          "sentence": "We walked home after school."
+        },
+        {
+          "word": "stone",
+          "sentence": "I skipped a flat stone across the pond."
+        },
+        {
+          "word": "cute",
+          "sentence": "The baby goat was so cute."
+        },
+        {
+          "word": "tube",
+          "sentence": "Squeeze the tube of toothpaste from the bottom."
+        },
+        {
+          "word": "very",
+          "sentence": "The soup is very hot.",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "which",
+          "sentence": "Which book do you want to read?",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "context",
+      "skill": "vocab.context",
+      "items": [
+        {
+          "sentence": "The kitten has a cute pink nose.",
+          "word": "cute",
+          "choices": [
+            "very loud",
+            "nice to look at",
+            "very cold"
+          ],
+          "answer": 1
+        },
+        {
+          "sentence": "Sam threw a stone into the pond.",
+          "word": "stone",
+          "choices": [
+            "a small rock",
+            "a kind of fish",
+            "a tall tree"
+          ],
+          "answer": 0
+        },
+        {
+          "sentence": "The paint comes in a tube.",
+          "word": "tube",
+          "choices": [
+            "a flat plate",
+            "a heavy rock",
+            "a long, thin holder"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ]
+}

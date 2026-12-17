@@ -1,0 +1,236 @@
+{
+  "type": "word_work",
+  "title": "Bossy r: er, ir and ur",
+  "pattern": "er, ir and ur",
+  "week": 4,
+  "part": "learn",
+  "activities": [
+    {
+      "kind": "sort",
+      "skill": "phon.r_controlled",
+      "bins": [
+        {
+          "id": "er",
+          "label": "er",
+          "hint": "like germ"
+        },
+        {
+          "id": "ir",
+          "label": "ir",
+          "hint": "like stir"
+        },
+        {
+          "id": "ur",
+          "label": "ur",
+          "hint": "like fur"
+        }
+      ],
+      "items": [
+        {
+          "word": "her",
+          "bin": "er"
+        },
+        {
+          "word": "fern",
+          "bin": "er"
+        },
+        {
+          "word": "perch",
+          "bin": "er"
+        },
+        {
+          "word": "bird",
+          "bin": "ir"
+        },
+        {
+          "word": "girl",
+          "bin": "ir"
+        },
+        {
+          "word": "shirt",
+          "bin": "ir"
+        },
+        {
+          "word": "turn",
+          "bin": "ur"
+        },
+        {
+          "word": "hurt",
+          "bin": "ur"
+        },
+        {
+          "word": "nurse",
+          "bin": "ur"
+        },
+        {
+          "word": "curl",
+          "bin": "ur"
+        }
+      ]
+    },
+    {
+      "kind": "build",
+      "skill": "phon.r_controlled",
+      "words": [
+        {
+          "word": "shirt",
+          "tiles": [
+            "sh",
+            "ir",
+            "t"
+          ],
+          "extra": [
+            "ur"
+          ],
+          "clue": "You wear it on the top half of your body."
+        },
+        {
+          "word": "burn",
+          "tiles": [
+            "b",
+            "ur",
+            "n"
+          ],
+          "extra": [
+            "er"
+          ],
+          "clue": "What a fire can do to your hand."
+        },
+        {
+          "word": "third",
+          "tiles": [
+            "th",
+            "ir",
+            "d"
+          ],
+          "extra": [
+            "ur"
+          ],
+          "clue": "First, second, ____."
+        },
+        {
+          "word": "church",
+          "tiles": [
+            "ch",
+            "ur",
+            "ch"
+          ],
+          "extra": [
+            "ir"
+          ],
+          "clue": "A building where people go to pray."
+        }
+      ]
+    },
+    {
+      "kind": "word_parts",
+      "skill": "phon.suffix",
+      "items": [
+        {
+          "base": "turn",
+          "part": "-ed",
+          "result": "turned",
+          "result_choices": [
+            "turned",
+            "turnd",
+            "turnned"
+          ],
+          "meaning_choices": [
+            "will turn later",
+            "turned before now",
+            "is turning now"
+          ],
+          "meaning_answer": 1
+        },
+        {
+          "base": "burn",
+          "part": "-ing",
+          "result": "burning",
+          "result_choices": [
+            "burnning",
+            "burning",
+            "burnig"
+          ],
+          "meaning_choices": [
+            "on fire right now",
+            "cold as ice",
+            "put out last night"
+          ],
+          "meaning_answer": 0
+        },
+        {
+          "base": "curl",
+          "part": "-ed",
+          "result": "curled",
+          "result_choices": [
+            "curld",
+            "curlled",
+            "curled"
+          ],
+          "meaning_choices": [
+            "will curl up soon",
+            "never curls",
+            "curled up before now"
+          ],
+          "meaning_answer": 2
+        },
+        {
+          "base": "surf",
+          "part": "-er",
+          "result": "surfer",
+          "result_choices": [
+            "surfer",
+            "surffer",
+            "surfor"
+          ],
+          "meaning_choices": [
+            "a person who rides waves",
+            "a big wave",
+            "a sandy beach"
+          ],
+          "meaning_answer": 0
+        }
+      ]
+    },
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "bird",
+          "sentence": "A bird built a nest in our tree."
+        },
+        {
+          "word": "girl",
+          "sentence": "The girl kicked the ball into the goal."
+        },
+        {
+          "word": "shirt",
+          "sentence": "I spilled juice on my shirt."
+        },
+        {
+          "word": "dirt",
+          "sentence": "The worm wiggled in the dirt."
+        },
+        {
+          "word": "turn",
+          "sentence": "It is your turn to roll the dice."
+        },
+        {
+          "word": "hurt",
+          "sentence": "I hurt my knee when I fell."
+        },
+        {
+          "word": "nurse",
+          "sentence": "The nurse gave me a sticker."
+        },
+        {
+          "word": "her",
+          "sentence": "Ana gave her dog a bath."
+        }
+      ],
+      "count": 6,
+      "prompt": "Listen, then spell the word. Use the pattern you just practiced."
+    }
+  ]
+}

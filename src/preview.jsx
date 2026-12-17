@@ -29,6 +29,7 @@ function skillFromUrl() {
 }
 const CogPractice = lazy(() => import('./components/cog/CogPractice'))
 const TypingPractice = lazy(() => import('./components/typing/TypingPractice'))
+const WordWork = lazy(() => import('./components/words/WordWork'))
 
 // Dev-only harness: preview local content JSONs (content/**) through the real
 // lesson components without Supabase or uploads. Run `npm run dev` and open
@@ -216,6 +217,15 @@ function Preview() {
     return (
       <Suspense fallback={<div className="min-h-screen bg-slate-800 flex items-center justify-center text-white text-2xl">Loading...</div>}>
         <TypingPractice key={selected.key} content={selected.content} onExit={() => setSelected(null)} onFinish={async summary => { window.__lastTypingSummary = summary; return null }} />
+      </Suspense>
+    )
+  }
+
+  // Word work: the real player; no spelling stats, finishing saves and pays nothing.
+  if (selected.content.type === 'word_work') {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-orange-500 flex items-center justify-center text-white text-2xl">Loading...</div>}>
+        <WordWork key={selected.key} content={selected.content} onExit={() => setSelected(null)} onFinish={async () => null} />
       </Suspense>
     )
   }

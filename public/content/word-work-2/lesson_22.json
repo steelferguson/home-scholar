@@ -1,0 +1,94 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: synonyms and antonyms",
+  "pattern": "synonyms and antonyms",
+  "week": 11,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "glad",
+          "sentence": "I am glad you came to my party."
+        },
+        {
+          "word": "large",
+          "sentence": "An elephant is a large animal."
+        },
+        {
+          "word": "quick",
+          "sentence": "The quick bunny got away."
+        },
+        {
+          "word": "shout",
+          "sentence": "Do not shout in the library."
+        },
+        {
+          "word": "quiet",
+          "sentence": "Please be quiet while the baby sleeps."
+        },
+        {
+          "word": "loud",
+          "sentence": "The thunder was very loud."
+        },
+        {
+          "word": "start",
+          "sentence": "The race will start at noon."
+        },
+        {
+          "word": "finish",
+          "sentence": "I will finish my snack, then play."
+        },
+        {
+          "word": "upon",
+          "sentence": "Once upon a time, there was a tiny dragon.",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "every",
+          "sentence": "I read a book every night.",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "context",
+      "skill": "vocab.context",
+      "items": [
+        {
+          "sentence": "The dog was so enormous that it could not fit in the car.",
+          "word": "enormous",
+          "choices": [
+            "very big",
+            "very fast",
+            "very sleepy"
+          ],
+          "answer": 0
+        },
+        {
+          "sentence": "Mia was famished, so she ate two sandwiches.",
+          "word": "famished",
+          "choices": [
+            "very tired",
+            "very hungry",
+            "very angry"
+          ],
+          "answer": 1
+        },
+        {
+          "sentence": "The path was so narrow that only one person could walk on it.",
+          "word": "narrow",
+          "choices": [
+            "very muddy",
+            "very long",
+            "not wide"
+          ],
+          "answer": 2
+        }
+      ],
+      "prompt": "Use the other words in the sentence. What does the underlined word mean?"
+    }
+  ]
+}

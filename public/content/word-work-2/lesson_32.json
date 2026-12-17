@@ -1,0 +1,104 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: homographs and idioms",
+  "pattern": "homographs and idioms",
+  "week": 16,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "wave",
+          "sentence": "A big wave knocked over my sandcastle."
+        },
+        {
+          "word": "saw",
+          "sentence": "Dad cut the board with a saw."
+        },
+        {
+          "word": "bear",
+          "sentence": "A brown bear caught a fish."
+        },
+        {
+          "word": "seal",
+          "sentence": "The seal clapped its flippers."
+        },
+        {
+          "word": "spring",
+          "sentence": "Flowers bloom in the spring."
+        },
+        {
+          "word": "match",
+          "sentence": "These two socks do not match."
+        },
+        {
+          "word": "fair",
+          "sentence": "We rode the Ferris wheel at the fair."
+        },
+        {
+          "word": "letter",
+          "sentence": "I wrote a letter to my cousin."
+        },
+        {
+          "word": "once",
+          "sentence": "I have been on a plane once.",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "other",
+          "sentence": "Where is my other shoe?",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "context",
+      "skill": "vocab.idiom",
+      "items": [
+        {
+          "sentence": "This math is a piece of cake for me.",
+          "word": "a piece of cake",
+          "choices": [
+            "a dessert",
+            "very easy",
+            "very hard"
+          ],
+          "answer": 1
+        },
+        {
+          "sentence": "It is raining cats and dogs, so take an umbrella.",
+          "word": "raining cats and dogs",
+          "choices": [
+            "raining very hard",
+            "pets falling from the sky",
+            "a light rain"
+          ],
+          "answer": 0
+        },
+        {
+          "sentence": "I am going to hit the hay because I am tired.",
+          "word": "hit the hay",
+          "choices": [
+            "hit some grass",
+            "feed a horse",
+            "go to bed"
+          ],
+          "answer": 2
+        },
+        {
+          "sentence": "Dad used a saw to cut the wood.",
+          "word": "saw",
+          "choices": [
+            "looked at something",
+            "a tool with sharp teeth",
+            "a kind of wood"
+          ],
+          "answer": 1
+        }
+      ],
+      "prompt": "Read the sentence. What does the underlined part mean?"
+    }
+  ]
+}

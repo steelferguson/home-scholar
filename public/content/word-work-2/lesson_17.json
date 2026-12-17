@@ -1,0 +1,223 @@
+{
+  "type": "word_work",
+  "title": "Prefixes: un-, re- and dis-",
+  "pattern": "prefixes un-, re- and dis-",
+  "week": 9,
+  "part": "learn",
+  "activities": [
+    {
+      "kind": "sort",
+      "skill": "phon.prefix",
+      "bins": [
+        {
+          "id": "un",
+          "label": "un-",
+          "hint": "means not"
+        },
+        {
+          "id": "re",
+          "label": "re-",
+          "hint": "means again"
+        },
+        {
+          "id": "dis",
+          "label": "dis-",
+          "hint": "means not"
+        }
+      ],
+      "items": [
+        {
+          "word": "unlock",
+          "bin": "un"
+        },
+        {
+          "word": "unkind",
+          "bin": "un"
+        },
+        {
+          "word": "untie",
+          "bin": "un"
+        },
+        {
+          "word": "redo",
+          "bin": "re"
+        },
+        {
+          "word": "refill",
+          "bin": "re"
+        },
+        {
+          "word": "reread",
+          "bin": "re"
+        },
+        {
+          "word": "rebuild",
+          "bin": "re"
+        },
+        {
+          "word": "dislike",
+          "bin": "dis"
+        },
+        {
+          "word": "disagree",
+          "bin": "dis"
+        },
+        {
+          "word": "disappear",
+          "bin": "dis"
+        }
+      ],
+      "prompt": "Sort the words by how they start."
+    },
+    {
+      "kind": "build",
+      "skill": "phon.prefix",
+      "words": [
+        {
+          "word": "unlock",
+          "tiles": [
+            "un",
+            "lock"
+          ],
+          "extra": [
+            "re"
+          ],
+          "clue": "Open something with a key."
+        },
+        {
+          "word": "refill",
+          "tiles": [
+            "re",
+            "fill"
+          ],
+          "extra": [
+            "un"
+          ],
+          "clue": "Fill it up again."
+        },
+        {
+          "word": "dislike",
+          "tiles": [
+            "dis",
+            "like"
+          ],
+          "extra": [
+            "un"
+          ],
+          "clue": "Not like something."
+        }
+      ],
+      "prompt": "Tap the prefix and the base word to build the word."
+    },
+    {
+      "kind": "word_parts",
+      "skill": "vocab.prefix",
+      "items": [
+        {
+          "base": "happy",
+          "part": "un-",
+          "result": "unhappy",
+          "result_choices": [
+            "unhappy",
+            "rehappy",
+            "dishappy"
+          ],
+          "meaning_choices": [
+            "very happy",
+            "not happy",
+            "happy again"
+          ],
+          "meaning_answer": 1
+        },
+        {
+          "base": "tell",
+          "part": "re-",
+          "result": "retell",
+          "result_choices": [
+            "untell",
+            "retell",
+            "distell"
+          ],
+          "meaning_choices": [
+            "tell again",
+            "not tell",
+            "tell a lie"
+          ],
+          "meaning_answer": 0
+        },
+        {
+          "base": "agree",
+          "part": "dis-",
+          "result": "disagree",
+          "result_choices": [
+            "unagree",
+            "reagree",
+            "disagree"
+          ],
+          "meaning_choices": [
+            "agree again",
+            "agree a lot",
+            "not agree"
+          ],
+          "meaning_answer": 2
+        },
+        {
+          "base": "pack",
+          "part": "un-",
+          "result": "unpack",
+          "result_choices": [
+            "unpack",
+            "repack",
+            "dispack"
+          ],
+          "meaning_choices": [
+            "take things out",
+            "put things in again",
+            "buy a bag"
+          ],
+          "meaning_answer": 0
+        }
+      ]
+    },
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "unlock",
+          "sentence": "Use the key to unlock the door."
+        },
+        {
+          "word": "unhappy",
+          "sentence": "The puppy was unhappy in the rain."
+        },
+        {
+          "word": "unkind",
+          "sentence": "It is unkind to tease people."
+        },
+        {
+          "word": "redo",
+          "sentence": "I had to redo my messy drawing."
+        },
+        {
+          "word": "refill",
+          "sentence": "Can you refill my water bottle?"
+        },
+        {
+          "word": "reread",
+          "sentence": "I like to reread my favorite book."
+        },
+        {
+          "word": "dislike",
+          "sentence": "I dislike cold, soggy toast."
+        },
+        {
+          "word": "disagree",
+          "sentence": "My brother and I disagree about the best color."
+        }
+      ],
+      "count": 6,
+      "prompt": "Listen, then spell the word. Use the pattern you just practiced."
+    }
+  ]
+}

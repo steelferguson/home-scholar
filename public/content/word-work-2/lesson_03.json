@@ -1,0 +1,186 @@
+{
+  "type": "word_work",
+  "title": "Vowel teams: ee, ea and oa",
+  "pattern": "ee, ea and oa",
+  "week": 2,
+  "part": "learn",
+  "activities": [
+    {
+      "kind": "sort",
+      "skill": "phon.vowel_team",
+      "bins": [
+        {
+          "id": "ee",
+          "label": "ee",
+          "hint": "like feet"
+        },
+        {
+          "id": "ea",
+          "label": "ea",
+          "hint": "like eat"
+        },
+        {
+          "id": "oa",
+          "label": "oa",
+          "hint": "like goat"
+        }
+      ],
+      "items": [
+        {
+          "word": "green",
+          "bin": "ee"
+        },
+        {
+          "word": "sleep",
+          "bin": "ee"
+        },
+        {
+          "word": "teeth",
+          "bin": "ee"
+        },
+        {
+          "word": "beach",
+          "bin": "ea"
+        },
+        {
+          "word": "dream",
+          "bin": "ea"
+        },
+        {
+          "word": "leaf",
+          "bin": "ea"
+        },
+        {
+          "word": "boat",
+          "bin": "oa"
+        },
+        {
+          "word": "road",
+          "bin": "oa"
+        },
+        {
+          "word": "soap",
+          "bin": "oa"
+        }
+      ]
+    },
+    {
+      "kind": "build",
+      "skill": "phon.vowel_team",
+      "words": [
+        {
+          "word": "sheep",
+          "tiles": [
+            "sh",
+            "ee",
+            "p"
+          ],
+          "extra": [
+            "ea"
+          ],
+          "clue": "A farm animal with soft wool."
+        },
+        {
+          "word": "dream",
+          "tiles": [
+            "dr",
+            "ea",
+            "m"
+          ],
+          "extra": [
+            "ee"
+          ],
+          "clue": "A story you see while you sleep."
+        },
+        {
+          "word": "boat",
+          "tiles": [
+            "b",
+            "oa",
+            "t"
+          ],
+          "extra": [
+            "ee"
+          ],
+          "clue": "It floats on the water."
+        },
+        {
+          "word": "toast",
+          "tiles": [
+            "t",
+            "oa",
+            "s",
+            "t"
+          ],
+          "extra": [
+            "ea"
+          ],
+          "clue": "Bread that is warm and crunchy."
+        }
+      ]
+    },
+    {
+      "kind": "match",
+      "skill": "vocab.context",
+      "relation": "meaning",
+      "pairs": [
+        [
+          "boat",
+          "it floats"
+        ],
+        [
+          "road",
+          "cars drive on it"
+        ],
+        [
+          "teeth",
+          "you chew with them"
+        ],
+        [
+          "dream",
+          "a story while you sleep"
+        ]
+      ]
+    },
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "green",
+          "sentence": "The frog sat on a green leaf."
+        },
+        {
+          "word": "sleep",
+          "sentence": "I sleep with my teddy bear."
+        },
+        {
+          "word": "teeth",
+          "sentence": "Brush your teeth before bed."
+        },
+        {
+          "word": "dream",
+          "sentence": "Last night I had a dream about dragons."
+        },
+        {
+          "word": "beach",
+          "sentence": "We built a sandcastle at the beach."
+        },
+        {
+          "word": "boat",
+          "sentence": "The little boat floated on the lake."
+        },
+        {
+          "word": "road",
+          "sentence": "The road was bumpy and long."
+        },
+        {
+          "word": "coat",
+          "sentence": "Zip up your coat before you go out."
+        }
+      ],
+      "count": 6,
+      "prompt": "Listen, then spell the word. Use the pattern you just practiced."
+    }
+  ]
+}

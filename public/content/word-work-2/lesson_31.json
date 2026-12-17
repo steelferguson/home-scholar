@@ -1,0 +1,154 @@
+{
+  "type": "word_work",
+  "title": "More homographs, and idioms",
+  "pattern": "homographs and idioms",
+  "week": 16,
+  "part": "learn",
+  "activities": [
+    {
+      "kind": "sort",
+      "skill": "vocab.homograph",
+      "bins": [
+        {
+          "id": "ocean",
+          "label": "🌊 ocean water"
+        },
+        {
+          "id": "hand",
+          "label": "👋 hand move"
+        }
+      ],
+      "items": [
+        {
+          "word": "A big wave hit the sand.",
+          "bin": "ocean"
+        },
+        {
+          "word": "We rode a wave on a board.",
+          "bin": "ocean"
+        },
+        {
+          "word": "The wave was cold and salty.",
+          "bin": "ocean"
+        },
+        {
+          "word": "Wave goodbye to Grandma.",
+          "bin": "hand"
+        },
+        {
+          "word": "I wave to my friend.",
+          "bin": "hand"
+        },
+        {
+          "word": "Wave the flag up high.",
+          "bin": "hand"
+        }
+      ],
+      "prompt": "What does wave mean in each sentence?"
+    },
+    {
+      "kind": "build",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "spring",
+          "tiles": [
+            "spr",
+            "ing"
+          ],
+          "extra": [
+            "ink"
+          ],
+          "clue": "The season after winter."
+        },
+        {
+          "word": "match",
+          "tiles": [
+            "m",
+            "a",
+            "tch"
+          ],
+          "extra": [
+            "ch"
+          ],
+          "clue": "Two things that are the same."
+        },
+        {
+          "word": "letter",
+          "tiles": [
+            "let",
+            "ter"
+          ],
+          "extra": [
+            "tur"
+          ],
+          "clue": "A note you mail to someone."
+        }
+      ]
+    },
+    {
+      "kind": "match",
+      "skill": "vocab.idiom",
+      "relation": "meaning",
+      "pairs": [
+        [
+          "a piece of cake",
+          "very easy"
+        ],
+        [
+          "raining cats and dogs",
+          "raining very hard"
+        ],
+        [
+          "hit the hay",
+          "go to bed"
+        ],
+        [
+          "under the weather",
+          "feeling sick"
+        ]
+      ],
+      "prompt": "Some sayings do not mean what the words say. Match each saying to what it really means."
+    },
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "wave",
+          "sentence": "A big wave knocked over my sandcastle."
+        },
+        {
+          "word": "saw",
+          "sentence": "Dad cut the board with a saw."
+        },
+        {
+          "word": "bear",
+          "sentence": "A brown bear caught a fish."
+        },
+        {
+          "word": "seal",
+          "sentence": "The seal clapped its flippers."
+        },
+        {
+          "word": "spring",
+          "sentence": "Flowers bloom in the spring."
+        },
+        {
+          "word": "match",
+          "sentence": "These two socks do not match."
+        },
+        {
+          "word": "fair",
+          "sentence": "We rode the Ferris wheel at the fair."
+        },
+        {
+          "word": "letter",
+          "sentence": "I wrote a letter to my cousin."
+        }
+      ],
+      "count": 6,
+      "prompt": "Listen, then spell the word. Use the pattern you just practiced."
+    }
+  ]
+}

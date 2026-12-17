@@ -1,0 +1,154 @@
+{
+  "type": "word_work",
+  "title": "Synonyms and antonyms",
+  "pattern": "synonyms and antonyms",
+  "week": 11,
+  "part": "learn",
+  "activities": [
+    {
+      "kind": "sort",
+      "skill": "vocab.synonym",
+      "bins": [
+        {
+          "id": "same",
+          "label": "mean the same",
+          "hint": "big and large"
+        },
+        {
+          "id": "opposite",
+          "label": "opposites",
+          "hint": "hot and cold"
+        }
+      ],
+      "items": [
+        {
+          "word": "fast and quick",
+          "bin": "same"
+        },
+        {
+          "word": "glad and happy",
+          "bin": "same"
+        },
+        {
+          "word": "small and little",
+          "bin": "same"
+        },
+        {
+          "word": "shout and yell",
+          "bin": "same"
+        },
+        {
+          "word": "wet and dry",
+          "bin": "opposite"
+        },
+        {
+          "word": "up and down",
+          "bin": "opposite"
+        },
+        {
+          "word": "loud and quiet",
+          "bin": "opposite"
+        },
+        {
+          "word": "start and finish",
+          "bin": "opposite"
+        }
+      ],
+      "prompt": "Do the two words mean the same thing, or are they opposites?"
+    },
+    {
+      "kind": "match",
+      "skill": "vocab.synonym",
+      "relation": "synonym",
+      "pairs": [
+        [
+          "big",
+          "large"
+        ],
+        [
+          "fast",
+          "quick"
+        ],
+        [
+          "glad",
+          "happy"
+        ],
+        [
+          "begin",
+          "start"
+        ],
+        [
+          "shout",
+          "yell"
+        ]
+      ]
+    },
+    {
+      "kind": "match",
+      "skill": "vocab.antonym",
+      "relation": "antonym",
+      "pairs": [
+        [
+          "loud",
+          "quiet"
+        ],
+        [
+          "wet",
+          "dry"
+        ],
+        [
+          "above",
+          "below"
+        ],
+        [
+          "finish",
+          "begin"
+        ],
+        [
+          "open",
+          "shut"
+        ]
+      ]
+    },
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "glad",
+          "sentence": "I am glad you came to my party."
+        },
+        {
+          "word": "large",
+          "sentence": "An elephant is a large animal."
+        },
+        {
+          "word": "quick",
+          "sentence": "The quick bunny got away."
+        },
+        {
+          "word": "shout",
+          "sentence": "Do not shout in the library."
+        },
+        {
+          "word": "quiet",
+          "sentence": "Please be quiet while the baby sleeps."
+        },
+        {
+          "word": "loud",
+          "sentence": "The thunder was very loud."
+        },
+        {
+          "word": "start",
+          "sentence": "The race will start at noon."
+        },
+        {
+          "word": "finish",
+          "sentence": "I will finish my snack, then play."
+        }
+      ],
+      "count": 6,
+      "prompt": "Listen, then spell the word. Use the pattern you just practiced."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: ai and ay",
+  "pattern": "ai and ay",
+  "week": 1,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "rain",
+          "sentence": "The rain fell on our tent all night."
+        },
+        {
+          "word": "wait",
+          "sentence": "Please wait for me at the gate."
+        },
+        {
+          "word": "paint",
+          "sentence": "We used red paint on the fence."
+        },
+        {
+          "word": "train",
+          "sentence": "The train went into the long tunnel."
+        },
+        {
+          "word": "play",
+          "sentence": "Can you come out and play?"
+        },
+        {
+          "word": "stay",
+          "sentence": "The dog will stay on his bed."
+        },
+        {
+          "word": "gray",
+          "sentence": "A gray cloud covered the sun."
+        },
+        {
+          "word": "today",
+          "sentence": "Today is my sister's birthday."
+        },
+        {
+          "word": "because",
+          "sentence": "I wore a coat because it was cold.",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "could",
+          "sentence": "She could see the moon from her window.",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "context",
+      "skill": "vocab.context",
+      "items": [
+        {
+          "sentence": "Dad will paint the fence white.",
+          "word": "paint",
+          "choices": [
+            "put color on something",
+            "build something new",
+            "wash something clean"
+          ],
+          "answer": 0
+        },
+        {
+          "sentence": "Please wait by the door until I come back.",
+          "word": "wait",
+          "choices": [
+            "run away fast",
+            "stay until something happens",
+            "shout very loud"
+          ],
+          "answer": 1
+        },
+        {
+          "sentence": "We will train the puppy to sit.",
+          "word": "train",
+          "choices": [
+            "a long line of cars on a track",
+            "give a bath to",
+            "teach how to do something"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ]
+}

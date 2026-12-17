@@ -1,0 +1,126 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: more synonyms, antonyms and context clues",
+  "pattern": "more synonyms, antonyms and context clues",
+  "week": 12,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "tiny",
+          "sentence": "A tiny ant carried a crumb."
+        },
+        {
+          "word": "huge",
+          "sentence": "A huge wave crashed on the shore."
+        },
+        {
+          "word": "brave",
+          "sentence": "The brave firefighter climbed the ladder."
+        },
+        {
+          "word": "afraid",
+          "sentence": "My little brother is afraid of the dark."
+        },
+        {
+          "word": "early",
+          "sentence": "We woke up early to see the sunrise."
+        },
+        {
+          "word": "late",
+          "sentence": "Hurry, or we will be late for the show."
+        },
+        {
+          "word": "empty",
+          "sentence": "The cookie jar is empty."
+        },
+        {
+          "word": "full",
+          "sentence": "My cup is full of lemonade."
+        },
+        {
+          "word": "your",
+          "sentence": "Is this your blue sweater?",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "gave",
+          "sentence": "Grandpa gave me a new book.",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "context",
+      "skill": "vocab.context",
+      "items": [
+        {
+          "sentence": "The baby was drowsy and soon fell asleep.",
+          "word": "drowsy",
+          "choices": [
+            "sleepy",
+            "silly",
+            "hungry"
+          ],
+          "answer": 0
+        },
+        {
+          "sentence": "The lemon was so sour that I made a funny face.",
+          "word": "sour",
+          "choices": [
+            "sweet like candy",
+            "soft like bread",
+            "sharp and strong like a lemon"
+          ],
+          "answer": 2
+        },
+        {
+          "sentence": "Ben was furious when his tower got knocked down. He stomped his feet.",
+          "word": "furious",
+          "choices": [
+            "very sleepy",
+            "very angry",
+            "very happy"
+          ],
+          "answer": 1
+        }
+      ],
+      "prompt": "Use the other words in the sentence. What does the underlined word mean?"
+    },
+    {
+      "kind": "abc_order",
+      "skill": "vocab.abc_order",
+      "sets": [
+        {
+          "words": [
+            "tiny",
+            "huge",
+            "early"
+          ],
+          "answer": [
+            "early",
+            "huge",
+            "tiny"
+          ]
+        },
+        {
+          "words": [
+            "full",
+            "empty",
+            "brave",
+            "late"
+          ],
+          "answer": [
+            "brave",
+            "empty",
+            "full",
+            "late"
+          ]
+        }
+      ]
+    }
+  ]
+}

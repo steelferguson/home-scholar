@@ -1,0 +1,116 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: review: word parts and long words",
+  "pattern": "review: word parts and long words",
+  "week": 18,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "unpack",
+          "sentence": "Let us unpack the groceries."
+        },
+        {
+          "word": "repaint",
+          "sentence": "We will repaint the old bench."
+        },
+        {
+          "word": "hopping",
+          "sentence": "The bunny is hopping across the grass."
+        },
+        {
+          "word": "cried",
+          "sentence": "The baby cried for her bottle."
+        },
+        {
+          "word": "happiest",
+          "sentence": "That was the happiest day of my life."
+        },
+        {
+          "word": "sunflower",
+          "sentence": "The sunflower grew taller than me."
+        },
+        {
+          "word": "wouldn't",
+          "sentence": "The door wouldn't open."
+        },
+        {
+          "word": "problem",
+          "sentence": "We fixed the problem together."
+        },
+        {
+          "word": "different",
+          "sentence": "My two socks are different colors.",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "almost",
+          "sentence": "I am almost done with my book.",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "match",
+      "skill": "phon.contraction",
+      "relation": "contraction",
+      "pairs": [
+        [
+          "wouldn't",
+          "would not"
+        ],
+        [
+          "couldn't",
+          "could not"
+        ],
+        [
+          "you're",
+          "you are"
+        ],
+        [
+          "they're",
+          "they are"
+        ],
+        [
+          "won't",
+          "will not"
+        ]
+      ]
+    },
+    {
+      "kind": "abc_order",
+      "skill": "vocab.abc_order",
+      "sets": [
+        {
+          "words": [
+            "almost",
+            "apple",
+            "answer"
+          ],
+          "answer": [
+            "almost",
+            "answer",
+            "apple"
+          ]
+        },
+        {
+          "words": [
+            "different",
+            "dinosaur",
+            "doctor",
+            "daisy"
+          ],
+          "answer": [
+            "daisy",
+            "different",
+            "dinosaur",
+            "doctor"
+          ]
+        }
+      ]
+    }
+  ]
+}

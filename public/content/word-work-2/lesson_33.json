@@ -1,0 +1,222 @@
+{
+  "type": "word_work",
+  "title": "Review: vowel teams, bossy r and silent e",
+  "pattern": "review: vowel teams, bossy r, silent e",
+  "week": 17,
+  "part": "learn",
+  "activities": [
+    {
+      "kind": "sort",
+      "skill": "spell.pattern",
+      "bins": [
+        {
+          "id": "team",
+          "label": "vowel team",
+          "hint": "rain"
+        },
+        {
+          "id": "r",
+          "label": "bossy r",
+          "hint": "car"
+        },
+        {
+          "id": "e",
+          "label": "silent e",
+          "hint": "cake"
+        }
+      ],
+      "items": [
+        {
+          "word": "snail",
+          "bin": "team"
+        },
+        {
+          "word": "peach",
+          "bin": "team"
+        },
+        {
+          "word": "float",
+          "bin": "team"
+        },
+        {
+          "word": "shark",
+          "bin": "r"
+        },
+        {
+          "word": "third",
+          "bin": "r"
+        },
+        {
+          "word": "porch",
+          "bin": "r"
+        },
+        {
+          "word": "stripe",
+          "bin": "e"
+        },
+        {
+          "word": "globe",
+          "bin": "e"
+        },
+        {
+          "word": "flute",
+          "bin": "e"
+        }
+      ],
+      "prompt": "Sort the words by their spelling pattern."
+    },
+    {
+      "kind": "build",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "float",
+          "tiles": [
+            "fl",
+            "oa",
+            "t"
+          ],
+          "extra": [
+            "ow"
+          ],
+          "clue": "Stay on top of the water."
+        },
+        {
+          "word": "stripe",
+          "tiles": [
+            "str",
+            "i",
+            "p",
+            "e"
+          ],
+          "extra": [
+            "igh"
+          ],
+          "clue": "A long line of color."
+        },
+        {
+          "word": "peach",
+          "tiles": [
+            "p",
+            "ea",
+            "ch"
+          ],
+          "extra": [
+            "ee"
+          ],
+          "clue": "A fuzzy fruit."
+        }
+      ]
+    },
+    {
+      "kind": "word_parts",
+      "skill": "vocab.prefix",
+      "items": [
+        {
+          "base": "paint",
+          "part": "re-",
+          "result": "repaint",
+          "result_choices": [
+            "repaint",
+            "unpaint",
+            "dispaint"
+          ],
+          "meaning_choices": [
+            "paint again",
+            "not paint",
+            "paint very fast"
+          ],
+          "meaning_answer": 0
+        },
+        {
+          "base": "safe",
+          "part": "un-",
+          "result": "unsafe",
+          "result_choices": [
+            "resafe",
+            "unsafe",
+            "dissafe"
+          ],
+          "meaning_choices": [
+            "safe again",
+            "not safe",
+            "very safe"
+          ],
+          "meaning_answer": 1
+        },
+        {
+          "base": "float",
+          "part": "-ed",
+          "result": "floated",
+          "result_choices": [
+            "floatted",
+            "floted",
+            "floated"
+          ],
+          "meaning_choices": [
+            "will float later",
+            "is floating now",
+            "floated before now"
+          ],
+          "meaning_answer": 2
+        },
+        {
+          "base": "brave",
+          "part": "-est",
+          "result": "bravest",
+          "result_choices": [
+            "bravest",
+            "braveest",
+            "bravist"
+          ],
+          "meaning_choices": [
+            "the most brave of all",
+            "not brave",
+            "brave again"
+          ],
+          "meaning_answer": 0
+        }
+      ]
+    },
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "snail",
+          "sentence": "The snail left a shiny trail."
+        },
+        {
+          "word": "peach",
+          "sentence": "This peach is soft and sweet."
+        },
+        {
+          "word": "float",
+          "sentence": "Leaves float down the creek."
+        },
+        {
+          "word": "shark",
+          "sentence": "The shark swam near the boat."
+        },
+        {
+          "word": "third",
+          "sentence": "I came in third in the race."
+        },
+        {
+          "word": "stripe",
+          "sentence": "My shirt has a red stripe."
+        },
+        {
+          "word": "globe",
+          "sentence": "Find Texas on the globe."
+        },
+        {
+          "word": "porch",
+          "sentence": "We ate ice pops on the porch."
+        }
+      ],
+      "count": 6,
+      "prompt": "Listen, then spell the word. Use the pattern you just practiced."
+    }
+  ]
+}
