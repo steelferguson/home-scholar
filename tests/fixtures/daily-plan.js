@@ -3,21 +3,14 @@
 // the real rule; keep this in step with it.
 import { courses, lessons } from './supabase'
 import { chicagoDate } from '../../src/lib/wallet'
+import { DEFAULT_PLAN } from '../../src/lib/dailyPlan'
 
 const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback } catch { return fallback } }
 const write = (key, value) => localStorage.setItem(key, JSON.stringify(value))
 
-export const DEFAULT_TEMPLATE = [
-  { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 1 }, paid: true, label: 'Math Facts' },
-  { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 2 }, paid: true, label: 'Math Facts' },
-  { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 3 }, paid: true, label: 'Math Facts' },
-  { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 3 }, paid: true, label: 'Math Facts' },
-  { kind: 'next_lesson', config: { course: 'math-ideas' }, paid: false, label: null },
-  { kind: 'next_lesson', config: { course: 'reading-2' }, paid: false, label: null },
-  { kind: 'rotate', config: { courses: ['spanish-kids-1', 'math-strategies', 'times-tables'], mode: 'weekday' }, paid: false, label: null },
-  { kind: 'offline', config: { title: 'Read a real book for 20 minutes', note: 'Any book you like. Tick it when you are done.' }, paid: false, label: 'Reading time' },
-  { kind: 'offline', config: { title: 'Writing on paper', note: 'Write a few sentences or practice letters. Show a grown-up.' }, paid: false, label: 'Writing' },
-]
+// The default day is src/lib/dailyPlan.js DEFAULT_PLAN (the same list as
+// default_plan_template() in the SQL).
+export const DEFAULT_TEMPLATE = DEFAULT_PLAN
 const payable = slot => ['course_lesson', 'next_lesson'].includes(slot.kind) && slot.config?.course === 'math-facts'
 const courseBySlug = slug => courses.find(course => course.slug === slug)
 const lessonsOf = course => lessons.filter(lesson => lesson.course_id === course.id).sort((a, b) => a.lesson_number - b.lesson_number)
@@ -32,6 +25,13 @@ export const templateRows = id => {
 const anyOrder = id => Boolean(read(settingsKey(id), {}).any_order)
 const allSteps = id => Object.keys(localStorage).filter(key => key.startsWith(`fixture:plan:${id}:`))
   .flatMap(key => (read(key, []) || []).filter(step => step && typeof step === 'object' && step.slot).map(step => ({ ...step, day: key.split(':').pop() })))
+
+// Mirrors plan_once_retired(): finished once, or skipped on an earlier day.
+function onceRetired(id, lesson, day) {
+  const progress = read('fixture:user_progress', [])
+  return progress.some(row => row.lesson_id === lesson.id && row.status === 'completed' && (!row.profile_id || row.profile_id === id))
+    || allSteps(id).some(step => step.lesson_id === lesson.id && (step.completed || (step.skipped && step.day < day)))
+}
 
 function nextLesson(id, course, day, planned) {
   const progress = read('fixture:user_progress', [])
@@ -73,6 +73,7 @@ function build(id, day, kept) {
         ? lessonsOf(course).find(l => l.lesson_number === Number(slot.config.lesson_number))
         : nextLesson(id, course, day, steps.map(step => step.lesson_id))
       if (!lesson) continue
+      if (slot.config.once === true && onceRetired(id, lesson, day)) continue
     } else if (slot.kind !== 'offline' || !slot.config.title?.trim()) continue
     const step = {
       school_day: day, slot: Math.max(0, ...steps.map(s => s.slot)) + 1, kind: slot.kind,
@@ -81,6 +82,7 @@ function build(id, day, kept) {
       title: lesson?.title || slot.config.title.trim(), lesson_type: lesson?.lesson_type || null,
       note: slot.config.note?.trim() || null, paid: Boolean(slot.paid && payable(slot)),
       completed: false, skipped: false, cents: 0, template_position: slot.pos,
+      form: slot.kind === 'offline' && slot.config.form === 'reading_log' ? 'reading_log' : null,
     }
     steps.push(step); matched.add(step)
   }
@@ -99,7 +101,7 @@ function today(id) {
   return steps
 }
 const save = (id, steps) => write(dayKey(id, chicagoDate()), steps)
-const rows = id => today(id).map(step => { const copy = { ...step, any_order: anyOrder(id) }; delete copy.template_position; return copy })
+const rows = id => today(id).map(step => { const copy = { ...step, any_order: anyOrder(id), form: step.form ?? null }; delete copy.template_position; delete copy.completed_at; return copy })
 
 // Returns { data } or { error } like supabase.rpc, or undefined when not a plan RPC.
 export async function planRpc(name, args, award) {
@@ -116,7 +118,7 @@ export async function planRpc(name, args, award) {
     let receipt
     if (step.paid) receipt = (await award(step.lesson_type === 'math_practice' ? 'practice' : 'lesson')).data[0]
     else receipt = { cents: 0, earned_today: (await award(null)).earnedToday, cap: 50, kind: 'unpaid' }
-    Object.assign(step, { completed: true, cents: receipt.cents })
+    Object.assign(step, { completed: true, cents: receipt.cents, completed_at: new Date().toISOString() })
     save(id, steps)
     return { data: [receipt] }
   }

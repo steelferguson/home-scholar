@@ -60,10 +60,10 @@ INSERT INTO public.flashcard_decks (slug, title, description, category, card_cou
 VALUES ('spelling-2', 'Spelling (grade 2)', 'Word Work spelling words: weekly pattern words and high-frequency words', 'spelling', 180, 1)
 ON CONFLICT (slug) DO NOTHING;
 
--- 4. Give every child the course (same shape as seed_math_facts.sql).
+-- 4. Give every child on a daily plan (not free choice) the course (same shape as seed_math_facts.sql).
 INSERT INTO public.course_assignments (profile_id, course_id)
 SELECT p.id, c.id FROM public.profiles p JOIN public.courses c ON c.slug = 'word-work-2'
-WHERE p.role = 'child'
+WHERE p.role = 'child' AND public.is_planned_child(p.id) -- not free choice (setup_lesson_types.sql)
 ON CONFLICT (profile_id, course_id) DO NOTHING;
 
 -- Check.

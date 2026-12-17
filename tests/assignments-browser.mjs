@@ -17,12 +17,13 @@ try {
   await page.getByRole('button', { name: /^Rush/ }).click()
   await page.getByRole('link', {name:'Start'}).waitFor()
   // Default plan: four paid Math Facts sets, the rotating Spanish slot, two
-  // off-screen cards; courses not in the fixture (math-ideas, reading-2) are skipped.
+  // off-screen cards; courses not in the fixture (checkups, math-ideas,
+  // reading-2, word work and the rest) are skipped.
   assert.deepEqual(await page.locator('.plan-step h2').allTextContents(), [
-    'Addition','Subtraction','Mixed','Mixed','A new beginning','Read a real book for 20 minutes','Writing on paper',
+    'Addition','Subtraction','Mixed','Mixed','A new beginning','Read a real book for 20 minutes','Handwriting on paper',
   ])
   assert.deepEqual(await page.locator('.plan-step-label').allTextContents(), [
-    'Math Facts 🪙','Math Facts 🪙','Math Facts 🪙','Math Facts 🪙','Spanish Quest','Reading time','Writing',
+    'Math Facts 🪙','Math Facts 🪙','Math Facts 🪙','Math Facts 🪙','Spanish Quest','Reading time','Handwriting',
   ])
   assert.equal(await page.locator('.plan-step a').count(),1)
   assert.equal(await page.getByTestId('plan-progress').innerText(), '0 of 7 done')

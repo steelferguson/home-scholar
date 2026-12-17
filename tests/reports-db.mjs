@@ -6,6 +6,7 @@
 import { createRequire } from 'node:module'
 import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import { subjectForCourse } from '../src/lib/report.js'
 const require = createRequire(process.argv[2] || import.meta.url)
 const { PGlite } = require('@electric-sql/pglite')
 const read = file => readFile(new URL(`../scripts/${file}`, import.meta.url), 'utf8')
@@ -225,5 +226,12 @@ try {
   assert.equal(await can('authenticated', 'report_subject(text,text)'), false)
   assert.deepEqual((await rows(`SELECT report_subject('times-tables',NULL) a, report_subject('sight-words',NULL) b, report_subject('science-2',NULL) c,
     report_subject('math-facts','offline') d, report_subject('coding-with-ai',NULL) e`))[0], { a: 'math', b: 'words', c: 'science', d: 'offline', e: 'other' })
+  // SQL and src/lib/report.js agree on every course slug the app uses.
+  const slugs = ['math-facts', 'math-strategies', 'times-tables', 'math-ideas', 'math-practice', 'easy-math', 'reading-2', 'word-work-2', 'sight-words',
+    'grammar-2', 'writing-2', 'science-2', 'social-2', 'mind-quest', 'typing-1', 'money-smart', 'spanish-kids-1', 'spanish-easy', 'checkups',
+    'coding-with-ai', 'ml-interview-visual', 'czech-2', 'harmony', 'spanish-1']
+  const sqlSubjects = Object.fromEntries((await rows(`SELECT s, report_subject(s, NULL) AS subject FROM unnest($1::text[]) s`, [slugs])).map(r => [r.s, r.subject]))
+  assert.deepEqual(sqlSubjects, Object.fromEntries(slugs.map(s => [s, subjectForCourse(s)])))
+  assert.deepEqual([sqlSubjects['money-smart'], sqlSubjects['typing-1'], sqlSubjects.checkups, sqlSubjects['word-work-2']], ['enrichment', 'enrichment', 'checkup', 'words'])
   console.log('PASS: setup_reports.sql applies in any order; weekly report, records, settings, screen time, ownership and grants')
 } finally { await db.close() }

@@ -5,6 +5,7 @@ import {
   weekStart, shiftWeek, weekDays, weekLabel, currentWeekStart, canGoForward, shortDate, clockTime, timeSpan,
   pct, outOfTen, evidenceSentence, centsText, shapeReport, stepResult, dayStatus,
   coverage, coverageState, coverageSummary, sourceAvailability, csvField, buildCsv, recordsFileName, subjectName, compactResult,
+  subjectForCourse,
 } from '../src/lib/report.js'
 import { minutesUsed, timeBudgetState, MAX_STEP_MINUTES, FIRST_STEP_MINUTES } from '../src/lib/timeBudget.js'
 import { sampleWeekReport } from './fixtures/report.js'
@@ -147,4 +148,21 @@ test('time budget: estimate from finish times', () => {
   assert.equal(timeBudgetState({ completedAt: day, budgetMinutes: null }).show, false, 'no budget, no card')
   assert.equal(timeBudgetState({ completedAt: day, budgetMinutes: 0 }).show, false)
   assert.equal(timeBudgetState().show, false)
+})
+
+// Every course the second grade plan and Jett's free choice use, with its report subject.
+const COURSE_SUBJECTS = {
+  'math-facts': 'math', 'math-strategies': 'math', 'times-tables': 'math', 'math-ideas': 'math', 'math-practice': 'math', 'easy-math': 'math',
+  'reading-2': 'reading', 'word-work-2': 'words', 'sight-words': 'words', 'grammar-2': 'grammar', 'writing-2': 'writing',
+  'science-2': 'science', 'social-2': 'social', 'mind-quest': 'enrichment', 'typing-1': 'enrichment', 'money-smart': 'enrichment',
+  'spanish-kids-1': 'spanish', 'spanish-easy': 'spanish', checkups: 'checkup', 'coding-with-ai': 'other',
+}
+
+test('every course slug maps to its subject', () => {
+  for (const [slug, subject] of Object.entries(COURSE_SUBJECTS)) assert.equal(subjectForCourse(slug), subject, slug)
+  assert.equal(subjectForCourse('math-facts', 'offline'), 'offline')
+  assert.equal(subjectForCourse(null, 'next_lesson'), 'other')
+  assert.equal(subjectName('words'), 'Word work')
+  assert.equal(subjectName('enrichment'), 'Enrichment')
+  assert.equal(subjectName('checkup'), 'Check-ups')
 })

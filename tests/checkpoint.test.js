@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import {
   validateCheckpoint, checkpointParts, newResults, nextPosition, isComplete, partsDone, factsQuestions, answerFact,
   factsSummary, median, ladderState, ladderItem, answerLadder, readingState, startPassage, answerReading, readingSummary,
-  answerSurvey, placementOutcome, checkQuestions, isEvidenceQuestion, passageUrl, sectionResult, FACTS_FAST_MS,
+  answerSurvey, placementOutcome, practiceSource, checkQuestions, isEvidenceQuestion, passageUrl, sectionResult, FACTS_FAST_MS,
 } from '../src/lib/checkpoint.js'
 import { answerLabel } from '../src/lib/mathgen/item.js'
 
@@ -281,4 +281,24 @@ test('placementOutcome levels and findings for a mixed run', () => {
   const partial = placementOutcome(d, { version: 1, seed: 1, sections: { a: { done: false, answers: ladderAnswers([true]) } } }, null)
   assert.deepEqual(partial.skills, [])
   assert.equal(partial.complete, false)
+})
+
+test('practiceSource: the lesson the review slot uses for a placed skill', () => {
+  assert.deepEqual(practiceSource({ sources: [{ course: 'math-ideas', lesson_number: 1, role: 'concept' }, { course: 'math-facts', lesson_number: 1, role: 'practice' }] }),
+    { course: 'math-facts', lesson_number: 1 })
+  assert.deepEqual(practiceSource({ sources: [
+    { generator: 'pv.read', level: 1, role: 'practice', course: 'math-practice', lesson_number: 1 },
+    { generator: 'pv.read', level: 3, role: 'practice', course: 'math-practice', lesson_number: 13 },
+    { generator: 'pv.read', level: 4, role: 'practice' },
+  ] }), { course: 'math-practice', lesson_number: 13 }, 'the highest level that names a lesson')
+  assert.deepEqual(practiceSource({ sources: [{ course: 'math-ideas', lesson_number: 14, role: 'concept' }] }), { course: 'math-ideas', lesson_number: 14 })
+  assert.equal(practiceSource({ sources: [{ generator: 'x', role: 'practice' }] }), null)
+  assert.equal(practiceSource(undefined), null)
+  // Every placed skill from the real check-up carries a lesson from the map.
+  const o = placementOutcome(placement, takeCheck(placement, true), map)
+  const by = Object.fromEntries(o.skills.map(s => [s.skill, s]))
+  assert.deepEqual(by['facts.add.within10'].source, { course: 'math-facts', lesson_number: 1 })
+  assert.equal(by['pv.read'].source.course, 'math-practice')
+  for (const s of o.skills) if (s.source) assert.ok(Number.isInteger(s.source.lesson_number) && typeof s.source.course === 'string', s.skill)
+  assert.ok(o.skills.filter(s => s.state === 'mastered').every(s => s.source), 'every mastered skill has a review lesson')
 })

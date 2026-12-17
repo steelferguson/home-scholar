@@ -47,6 +47,8 @@ math_practice (Math Facts: 20 typed answers on a keypad, misses come back).
 
 ## Database setup order (Supabase SQL editor)
 
+`scripts/README.md` is the full ordered list (what production still needs,
+and a fresh database), with the traps; `tests/full-setup-db.mjs` checks it.
 1. `scripts/setup_db.sql` 2. `scripts/migrate_visual_lessons.sql`
 3. `scripts/seed_visual_lessons.sql`
 All three have been run on the production project (July 2026).

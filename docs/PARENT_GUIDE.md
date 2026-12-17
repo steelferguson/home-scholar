@@ -7,12 +7,28 @@ sections below appear.
 ## The daily plan
 
 Each school day your child opens the app to a plan that is already laid out:
-a list of steps, done top to bottom. Out of the box the plan is four Math
-Facts sets, then a Math Ideas lesson, a Reading passage, one rotating course
-(Spanish Quest, Math Strategies or Times Tables, by weekday), and two
-off-screen cards ("Read a real book for 20 minutes" and "Writing on paper")
-that your child ticks with "I did it". Courses that are not set up yet are
-left out.
+a list of steps, done top to bottom. Out of the box (about 50 to 60 minutes
+in the app) the plan is:
+
+1. **Getting Started Check-up** (check-ups lesson 1), only until it is done
+   once. It places your child in the right lesson of each course. Your child
+   can stop after any part and come back; if you skip it for a day it does
+   not come back.
+2. Four **Math Facts** sets (adding, taking away, mixed, mixed).
+3. **Math Ideas** on Monday, Wednesday and Friday, **Math Practice** on
+   Tuesday and Thursday.
+4. The next **Reading** passage.
+5. A **Review** step when a mastered skill is due (left out when none is).
+6. **Word Work** on Monday and Wednesday, **Writing** on Tuesday and
+   Thursday, **Grammar** on Friday.
+7. One of **Science** (Monday), **Mind Quest** (Tuesday), **Social Studies**
+   (Wednesday), **Typing** (Thursday), **Spanish Quest** (Friday).
+8. Two off-screen cards: **Read a real book for 20 minutes** (your child
+   taps **Log my book**, writes what they read and it is ticked) and
+   **Handwriting on paper** (ticked with "I did it").
+
+Courses that are not set up yet are left out, and a rotation skips them and
+picks among the rest. Weekends follow the same rotation if you use them.
 
 Only the Math Facts sets pay: 10 cents each, up to 50 cents a day. Every
 other step is unpaid, and so is extra practice.
@@ -20,10 +36,16 @@ other step is unpaid, and so is extra practice.
 The plan for a day is built the first time it is opened that day and then
 stays fixed.
 
+When your child has used the app for their daily app time (Settings,
+about 60 minutes by default), a card at the top of the plan says that is
+enough screen time for today. Tapping **OK** hides it for the rest of the
+day; nothing is locked.
+
 ## Editing the plan
 
 Under **Daily plans**, tap **Edit (name)'s plan**. You can:
 
+- See which course a rotating step gives on each weekday (shown under it).
 - Add, remove and reorder steps. A step can be a set lesson, "the next lesson
   in a course", a course that rotates, an off-screen card with your own
   words, or a **Review** step (a mastered skill that is due for a check-up).

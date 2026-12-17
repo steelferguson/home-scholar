@@ -363,9 +363,22 @@ const list = words => (words.length < 3 ? words.join(' and ') : `${words.slice(0
 const lowerFirst = s => (/^I\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1))
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1)
 
+// The lesson that practices a skill, from the skill map's sources: the
+// highest-level practice source that names a lesson, else the first practice
+// source, else the first source with a lesson. apply_placement stores it so the
+// daily plan's review slot has a lesson for a skill placed as mastered before
+// it ever reported results. null when the map names no lesson.
+export function practiceSource(mapSkill) {
+  const withLesson = (mapSkill?.sources || []).filter(s => typeof s?.course === 'string' && Number.isInteger(s.lesson_number) && s.lesson_number > 0)
+  const practice = withLesson.filter(s => s.role === 'practice')
+  const leveled = practice.filter(s => Number.isInteger(s.level))
+  const pick = leveled.length ? leveled.reduce((a, b) => (b.level > a.level ? b : a)) : practice[0] || withLesson[0]
+  return pick ? { course: pick.course, lesson_number: pick.lesson_number } : null
+}
+
 // placementOutcome(definition, results, skillMap) ->
 //   { version, title, complete,
-//     skills:  [{ skill, name, kind: 'ladder'|'facts'|'credited', level?, max_level?, state, levels?, start_level?, correct, asked }]
+//     skills:  [{ skill, name, kind: 'ladder'|'facts'|'credited', level?, max_level?, state, levels?, start_level?, correct, asked, source? }]
 //     facts:   [{ section, skill, name, total, correct, accuracy, median_ms, rating }]
 //     reading: { course, start_lesson, placed_rung, passages: [{ rung, lesson, first_try, total }], evidence: { first_try, total } } | null
 //     survey:  [{ id, prompt, report, answers: [{ id, label, icon }] }]
@@ -422,11 +435,16 @@ export function placementOutcome(def, results, skillMap) {
       }
     }
   }
+  // A practice lesson per skill (practiceSource) for the review slot.
+  const withSource = entry => {
+    const source = practiceSource(mapSkills.get(entry.skill))
+    return source ? { ...entry, source } : entry
+  }
   return {
     version: 1,
     title: def?.title || 'Check-up',
     complete: isComplete(def, results),
-    skills: [...skills.values()],
+    skills: [...skills.values()].map(withSource),
     facts,
     reading,
     survey,

@@ -2,16 +2,23 @@
 -- Run in the Supabase SQL Editor. Safe to re-run.
 -- 1. New lesson type. Drops whatever the existing check on lesson_type is
 --    called (the auto-generated name is not guaranteed), then adds ours.
+--    Skipped when the check already allows math_practice, so a re-run never
+--    narrows it (setup_lesson_types.sql holds the full list).
 DO $$
 DECLARE c record;
 BEGIN
+  -- Already allowed (for example setup_lesson_types.sql has run, with every
+  -- second grade type): leave the check alone, so a re-run never narrows it.
+  IF EXISTS (SELECT FROM pg_constraint
+             WHERE conrelid = 'public.lessons'::regclass AND contype = 'c'
+               AND pg_get_constraintdef(oid) ILIKE '%lesson_type%' AND pg_get_constraintdef(oid) ILIKE '%''math_practice''%') THEN RETURN; END IF;
   FOR c IN SELECT conname FROM pg_constraint
            WHERE conrelid = 'public.lessons'::regclass AND contype = 'c'
              AND pg_get_constraintdef(oid) ILIKE '%lesson_type%'
   LOOP EXECUTE format('ALTER TABLE public.lessons DROP CONSTRAINT %I', c.conname); END LOOP;
+  ALTER TABLE public.lessons ADD CONSTRAINT lessons_lesson_type_check
+    CHECK (lesson_type IN ('audio', 'visual', 'quiz_game', 'math_practice'));
 END $$;
-ALTER TABLE public.lessons ADD CONSTRAINT lessons_lesson_type_check
-  CHECK (lesson_type IN ('audio', 'visual', 'quiz_game', 'math_practice'));
 
 -- 2. Course row (kids audience so it is hidden from children until a parent ticks it).
 INSERT INTO public.courses (slug, title, description, language_from, language_to, lesson_count, audience, sort_order)

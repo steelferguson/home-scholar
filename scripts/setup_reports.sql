@@ -25,12 +25,17 @@
 BEGIN;
 
 -- Subject of a plan step or lesson, from its course slug. Course slugs follow
--- "<subject>-<grade>" or a known name; anything else is "other".
+-- "<subject>-<grade>" or a known name; anything else is "other". Checked in
+-- order; src/lib/report.js SUBJECT_RULES is the same list (tests/reports-db.mjs
+-- checks they agree for every course slug). Money Smart and Typing are
+-- enrichment (SECOND_GRADE_PLAN.md 7.8), Check-ups their own subject.
 CREATE OR REPLACE FUNCTION public.report_subject(p_course_slug text, p_kind text)
 RETURNS text LANGUAGE sql IMMUTABLE SET search_path = '' AS $$
   SELECT CASE
     WHEN p_kind = 'offline' THEN 'offline'
     WHEN p_course_slug IS NULL THEN 'other'
+    WHEN p_course_slug ~ '^(checkups?|placement)' THEN 'checkup'
+    WHEN p_course_slug ~ '^(mind-quest|cog|reasoning|typing|keyboard|money-smart)' THEN 'enrichment'
     WHEN p_course_slug ~ '^(math|times-tables|easy-math|money|clocks?|place-value|fractions|geometry|measurement)' THEN 'math'
     WHEN p_course_slug ~ '^reading' THEN 'reading'
     WHEN p_course_slug ~ '^(sight-words|words?-|word-work|spelling|phonics|vocab)' THEN 'words'
@@ -39,7 +44,6 @@ RETURNS text LANGUAGE sql IMMUTABLE SET search_path = '' AS $$
     WHEN p_course_slug ~ '^science' THEN 'science'
     WHEN p_course_slug ~ '^social' THEN 'social'
     WHEN p_course_slug ~ '^spanish' THEN 'spanish'
-    WHEN p_course_slug ~ '^(mind-quest|cog|reasoning)' THEN 'enrichment'
     ELSE 'other' END
 $$;
 

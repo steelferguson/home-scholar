@@ -12,6 +12,42 @@ export const KIND_LABELS = {
   review: 'Review a skill that is due',
 }
 
+// The default day (default_plan_template() in scripts/daily_plan_v2.sql; the
+// offline fixture builds from this list, and tests/daily-plan.test.js checks
+// it matches the SQL). Only the Math Facts slots pay (Steel, 2026-12-17).
+export const DEFAULT_PLAN = [
+  { kind: 'course_lesson', config: { course: 'checkups', lesson_number: 1, once: true, note: 'A short check so your lessons start in the right place. You can stop after any part and come back.' }, paid: false, label: 'Getting started' },
+  { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 1 }, paid: true, label: 'Math Facts' },
+  { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 2 }, paid: true, label: 'Math Facts' },
+  { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 3 }, paid: true, label: 'Math Facts' },
+  { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 3 }, paid: true, label: 'Math Facts' },
+  { kind: 'rotate', config: { courses: ['math-ideas', 'math-practice'], mode: 'weekday' }, paid: false, label: null },
+  { kind: 'next_lesson', config: { course: 'reading-2' }, paid: false, label: null },
+  { kind: 'review', config: {}, paid: false, label: null },
+  { kind: 'rotate', config: { courses: ['word-work-2', 'writing-2', 'word-work-2', 'writing-2', 'grammar-2'], mode: 'weekday' }, paid: false, label: null },
+  { kind: 'rotate', config: { courses: ['science-2', 'mind-quest', 'social-2', 'typing-1', 'spanish-kids-1'], mode: 'weekday' }, paid: false, label: null },
+  { kind: 'offline', config: { title: 'Read a real book for 20 minutes', note: 'Any book you like. When you finish, tap Log my book and write down what you read.', form: 'reading_log' }, paid: false, label: 'Reading time' },
+  { kind: 'offline', config: { title: 'Handwriting on paper', note: 'Copy a sentence in your best handwriting, or practice your cursive letters. Show a grown-up.' }, paid: false, label: 'Handwriting' },
+]
+
+export const WEEKDAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+// Which course a weekday rotation picks on an ISO weekday (1 = Monday), as
+// plan_build_steps() does: courses that do not exist are dropped first, then
+// the list wraps. existing(slug) says whether a course has lessons.
+export function rotationPick(courses = [], isoWeekday, existing = () => true) {
+  const ready = courses.filter(existing)
+  return ready.length ? ready[(isoWeekday - 1) % ready.length] : null
+}
+// "Mon Word Work, Tue Writing, ..." for a weekday rotation, school days only.
+// Empty when it is not a weekday rotation or no listed course exists.
+export function weekdayRotation(slot, courses = []) {
+  if (slot?.kind !== 'rotate' || (slot.config?.mode || 'weekday') !== 'weekday') return ''
+  const bySlug = new Map(courses.map(course => [course.slug, course.title]))
+  const list = slot.config?.courses || []
+  const days = [1, 2, 3, 4, 5].map(d => [d, rotationPick(list, d, slug => bySlug.has(slug))])
+  return days.some(([, slug]) => slug) ? days.map(([d, slug]) => `${WEEKDAY_NAMES[d - 1]} ${bySlug.get(slug)}`).join(', ') : ''
+}
+
 // Steps that count today: skipped steps are shown but do not count.
 export function planState(steps = []) {
   const counted = steps.filter(step => !step.skipped)
@@ -84,6 +120,8 @@ export function slotProblem(slot) {
   if (slot.kind === 'course_lesson' && !(Number.isInteger(Number(c.lesson_number)) && Number(c.lesson_number) >= 1)) return 'Choose a lesson number.'
   if (slot.kind === 'rotate' && !(Array.isArray(c.courses) && c.courses.length >= 1 && c.courses.length <= 10)) return 'Pick one to ten courses to rotate.'
   if (slot.kind === 'offline' && (!c.title?.trim() || c.title.length > 120)) return 'Give the card a title (120 letters at most).'
+  if ('once' in c && (typeof c.once !== 'boolean' || !['course_lesson', 'next_lesson', 'rotate'].includes(slot.kind))) return 'Once is only for lesson slots.'
+  if ('form' in c && (slot.kind !== 'offline' || c.form !== 'reading_log')) return 'Only an off-screen card can open the reading log.'
   if ((slot.label || '').length > 40) return 'Keep the label to 40 letters.'
   if (slot.paid && !canPay(slot)) return 'Only Math Facts slots can pay for now.'
   return null

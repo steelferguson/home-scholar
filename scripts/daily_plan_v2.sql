@@ -16,12 +16,23 @@
 --   rotate         {"courses": ["a", "b"], "mode": "weekday" | "round_robin"}
 --                  picks one course (by weekday, or the least recently planned),
 --                  then next_lesson within it
---   offline        {"title": "Read a real book for 20 minutes", "note": "..."}
---                  no lesson; the child or a parent ticks it done
---   review         {} reserved for skills due for review; skipped until the
---                  skill system ships
+--   offline        {"title": "Read a real book for 20 minutes", "note": "...",
+--                   "form": "reading_log"?}
+--                  no lesson; the child or a parent ticks it done. form
+--                  "reading_log" makes the card open the reading log (the
+--                  step's form column, returned by daily_plan()).
+--   review         {} a mastered skill due for review; filled in by
+--                  setup_skills.sql, skipped here (and on days nothing is due)
+-- Any lesson slot may add "once": true: it is planned only until its lesson
+-- is finished once, or a parent skipped it on an earlier day (the placement
+-- check in the default plan uses this so it never nags).
 -- Courses that do not exist yet, or have no lessons, are skipped when the day
 -- is built. Building never raises for missing content.
+--
+-- Order (scripts/README.md): after daily_plan.sql and setup_wallet.sql;
+-- setup_skills.sql replaces plan_build_steps() and setup_checkpoints.sql
+-- replaces plan_next_lesson(), so re-run both (in that order) after any
+-- re-run of this file.
 BEGIN;
 
 -- Per-child settings. Other workstreams add columns here (ADD COLUMN IF NOT
@@ -64,7 +75,8 @@ ALTER TABLE public.child_daily_steps
   ADD COLUMN IF NOT EXISTS title text,
   ADD COLUMN IF NOT EXISTS note text,
   ADD COLUMN IF NOT EXISTS skipped boolean NOT NULL DEFAULT false,
-  ADD COLUMN IF NOT EXISTS completed_at timestamptz;
+  ADD COLUMN IF NOT EXISTS completed_at timestamptz,
+  ADD COLUMN IF NOT EXISTS form text;
 -- Five-slot days from daily_plan.sql: slots 1 to 4 were fixed Math Facts sets,
 -- slot 5 the next Spanish Quest lesson. Completed steps were paid steps; an
 -- unfinished non-math step follows the new rule (unpaid).
@@ -88,21 +100,34 @@ ALTER TABLE public.child_daily_steps DROP CONSTRAINT IF EXISTS child_daily_steps
 ALTER TABLE public.child_daily_steps ADD CONSTRAINT child_daily_steps_lesson_needed
   CHECK (lesson_id IS NOT NULL OR kind = 'offline');
 
--- The plan used when a child has no template rows. Four paid Math Facts sets as
--- before, then unpaid slots (Steel, 2026-12-17).
+-- The plan used when a child has no template rows: the daily shape of
+-- SECOND_GRADE_PLAN.md section 3, about 45 to 60 minutes in the app. Four paid
+-- Math Facts sets as before (Steel, 2026-12-17), every other slot unpaid.
+-- Rotations by ISO weekday (Mon = first course, list wraps; courses that do
+-- not exist are dropped before counting):
+--   math     Mon, Wed, Fri Math Ideas; Tue, Thu Math Practice
+--   words    Mon, Wed Word Work; Tue, Thu Writing; Fri Grammar
+--   explore  Mon Science, Tue Mind Quest, Wed Social Studies, Thu Typing,
+--            Fri Spanish Quest
+-- The placement check (checkups lesson 1) comes first, once (see "once").
+-- src/lib/dailyPlan.js DEFAULT_PLAN and tests/fixtures/daily-plan.js mirror
+-- this list; tests/daily-plan.test.js checks they agree with it.
 CREATE OR REPLACE FUNCTION public.default_plan_template()
 RETURNS TABLE (pos integer, kind text, config jsonb, paid boolean, label text)
 LANGUAGE sql IMMUTABLE SET search_path = '' AS $$
   VALUES
-    (1, 'course_lesson', '{"course":"math-facts","lesson_number":1}'::jsonb, true, 'Math Facts'),
-    (2, 'course_lesson', '{"course":"math-facts","lesson_number":2}'::jsonb, true, 'Math Facts'),
-    (3, 'course_lesson', '{"course":"math-facts","lesson_number":3}'::jsonb, true, 'Math Facts'),
+    (1, 'course_lesson', '{"course":"checkups","lesson_number":1,"once":true,"note":"A short check so your lessons start in the right place. You can stop after any part and come back."}'::jsonb, false, 'Getting started'),
+    (2, 'course_lesson', '{"course":"math-facts","lesson_number":1}'::jsonb, true, 'Math Facts'),
+    (3, 'course_lesson', '{"course":"math-facts","lesson_number":2}'::jsonb, true, 'Math Facts'),
     (4, 'course_lesson', '{"course":"math-facts","lesson_number":3}'::jsonb, true, 'Math Facts'),
-    (5, 'next_lesson', '{"course":"math-ideas"}'::jsonb, false, NULL),
-    (6, 'next_lesson', '{"course":"reading-2"}'::jsonb, false, NULL),
-    (7, 'rotate', '{"courses":["spanish-kids-1","math-strategies","times-tables"],"mode":"weekday"}'::jsonb, false, NULL),
-    (8, 'offline', '{"title":"Read a real book for 20 minutes","note":"Any book you like. Tick it when you are done."}'::jsonb, false, 'Reading time'),
-    (9, 'offline', '{"title":"Writing on paper","note":"Write a few sentences or practice letters. Show a grown-up."}'::jsonb, false, 'Writing')
+    (5, 'course_lesson', '{"course":"math-facts","lesson_number":3}'::jsonb, true, 'Math Facts'),
+    (6, 'rotate', '{"courses":["math-ideas","math-practice"],"mode":"weekday"}'::jsonb, false, NULL),
+    (7, 'next_lesson', '{"course":"reading-2"}'::jsonb, false, NULL),
+    (8, 'review', '{}'::jsonb, false, NULL),
+    (9, 'rotate', '{"courses":["word-work-2","writing-2","word-work-2","writing-2","grammar-2"],"mode":"weekday"}'::jsonb, false, NULL),
+    (10, 'rotate', '{"courses":["science-2","mind-quest","social-2","typing-1","spanish-kids-1"],"mode":"weekday"}'::jsonb, false, NULL),
+    (11, 'offline', '{"title":"Read a real book for 20 minutes","note":"Any book you like. When you finish, tap Log my book and write down what you read.","form":"reading_log"}'::jsonb, false, 'Reading time'),
+    (12, 'offline', '{"title":"Handwriting on paper","note":"Copy a sentence in your best handwriting, or practice your cursive letters. Show a grown-up."}'::jsonb, false, 'Handwriting')
 $$;
 
 -- The child's template, or the default when the child has none.
@@ -122,6 +147,16 @@ $$;
 CREATE OR REPLACE FUNCTION public.plan_slot_payable(p_kind text, p_config jsonb)
 RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path = '' AS $$
   SELECT p_kind IN ('course_lesson','next_lesson') AND p_config->>'course' = 'math-facts'
+$$;
+
+-- A "once" slot is retired when its lesson was finished (user_progress or any
+-- day's plan) or a parent skipped it on an earlier day.
+CREATE OR REPLACE FUNCTION public.plan_once_retired(p_profile_id uuid, p_lesson_id uuid, p_day date)
+RETURNS boolean LANGUAGE sql STABLE SET search_path = '' AS $$
+  SELECT EXISTS (SELECT FROM public.user_progress u
+      WHERE u.profile_id = p_profile_id AND u.lesson_id = p_lesson_id AND u.status = 'completed')
+    OR EXISTS (SELECT FROM public.child_daily_steps s
+      WHERE s.profile_id = p_profile_id AND s.lesson_id = p_lesson_id AND (s.completed OR (s.skipped AND s.school_day < p_day)))
 $$;
 
 -- Next lesson in a course: not done first, then least recently done, then by
@@ -214,6 +249,7 @@ BEGIN
         v_lesson := public.plan_next_lesson(p_profile_id, v_course_id, p_day, nullif(t.config->>'lesson_type', ''));
       END IF;
       IF v_lesson IS NULL THEN CONTINUE; END IF;
+      IF t.config->>'once' = 'true' AND public.plan_once_retired(p_profile_id, v_lesson, p_day) THEN CONTINUE; END IF;
     ELSIF t.kind = 'offline' THEN
       IF coalesce(trim(t.config->>'title'), '') = '' THEN CONTINUE; END IF;
     ELSE
@@ -221,13 +257,14 @@ BEGIN
     END IF;
     v_slot := v_slot + 1;
     INSERT INTO public.child_daily_steps(profile_id, school_day, slot, lesson_id, kind, label, paid,
-      course_slug, course_title, template_position, title, note)
+      course_slug, course_title, template_position, title, note, form)
     VALUES (p_profile_id, p_day, v_slot, v_lesson, t.kind,
       coalesce(nullif(trim(t.label), ''), v_course_title, 'Off screen'),
       t.paid AND public.plan_slot_payable(t.kind, t.config),
       v_course_slug, v_course_title, t.pos,
       CASE WHEN t.kind = 'offline' THEN trim(t.config->>'title') END,
-      nullif(trim(coalesce(t.config->>'note', '')), ''));
+      nullif(trim(coalesce(t.config->>'note', '')), ''),
+      CASE WHEN t.kind = 'offline' AND t.config->>'form' = 'reading_log' THEN 'reading_log' END);
     v_added := v_added + 1;
     v_matched := v_matched || v_slot;
   END LOOP;
@@ -250,7 +287,7 @@ DROP FUNCTION IF EXISTS public.daily_plan(uuid);
 CREATE FUNCTION public.daily_plan(p_profile_id uuid)
 RETURNS TABLE (school_day date, slot integer, kind text, label text, lesson_id uuid, slug text, course_title text,
   lesson_number integer, title text, lesson_type text, note text, paid boolean, completed boolean, skipped boolean,
-  cents integer, any_order boolean)
+  cents integer, any_order boolean, form text)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 #variable_conflict use_column
 DECLARE
@@ -263,7 +300,7 @@ BEGIN
   END IF;
   RETURN QUERY SELECT s.school_day, s.slot, s.kind, s.label, s.lesson_id, s.course_slug, s.course_title,
     l.lesson_number::integer, coalesce(l.title, s.title)::text, l.lesson_type::text, s.note, s.paid, s.completed, s.skipped,
-    s.cents, coalesce((SELECT cs.any_order FROM public.child_settings cs WHERE cs.profile_id = p_profile_id), false)
+    s.cents, coalesce((SELECT cs.any_order FROM public.child_settings cs WHERE cs.profile_id = p_profile_id), false), s.form
   FROM public.child_daily_steps s LEFT JOIN public.lessons l ON l.id = s.lesson_id
   WHERE s.profile_id = p_profile_id AND s.school_day = today ORDER BY s.slot;
 END $$;
@@ -370,6 +407,10 @@ BEGIN
       OR length(coalesce(v_config->>'note', '')) > 300) THEN
       RAISE EXCEPTION 'Slot %: an offline card needs a title (120 letters at most)', item.n; END IF;
     IF v_label IS NOT NULL AND length(v_label) > 40 THEN RAISE EXCEPTION 'Slot %: label is too long', item.n; END IF;
+    IF v_config ? 'once' AND (jsonb_typeof(v_config->'once') <> 'boolean' OR v_kind NOT IN ('course_lesson','next_lesson','rotate')) THEN
+      RAISE EXCEPTION 'Slot %: once is true or false, on a lesson slot', item.n; END IF;
+    IF v_config ? 'form' AND (v_kind <> 'offline' OR v_config->>'form' IS DISTINCT FROM 'reading_log') THEN
+      RAISE EXCEPTION 'Slot %: form must be reading_log, on an offline card', item.n; END IF;
     IF v_paid AND NOT public.plan_slot_payable(v_kind, v_config) THEN
       RAISE EXCEPTION 'Slot %: only Math Facts slots can pay', item.n; END IF;
     INSERT INTO public.daily_plan_templates(profile_id, position, kind, config, paid, label)
@@ -432,6 +473,7 @@ BEGIN
 END $$;
 
 REVOKE ALL ON FUNCTION public.default_plan_template(), public.plan_template_rows(uuid), public.plan_slot_payable(text, jsonb),
+  public.plan_once_retired(uuid, uuid, date),
   public.plan_next_lesson(uuid, uuid, date, text), public.plan_build_steps(uuid, date), public.plan_child_user(uuid),
   public.daily_plan(uuid), public.finish_daily_step(uuid, date, integer, uuid), public.plan_template(uuid),
   public.save_plan_template(uuid, jsonb), public.set_plan_any_order(uuid, boolean), public.skip_plan_step(uuid, integer, boolean),

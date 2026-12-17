@@ -32,6 +32,7 @@ try {
   await course('math-facts', 'Math Facts', 3, 'math_practice')
   await course('reading-2', 'Reading', 25, 'reading_passage')
   await course('math-ideas', 'Math Ideas', 25, 'visual')
+  await course('math-practice', 'Math Practice', 13, 'skill_practice')
   await as(family)
   const [rush] = await rows(`INSERT INTO profiles(user_id,name) VALUES ($1,'Rush') RETURNING id`, [family])
   const [parent] = await rows(`SELECT id FROM profiles WHERE user_id=$1 AND role='parent'`, [family])
@@ -64,10 +65,10 @@ try {
   const outcome = {
     version: 1, title: 'Getting Started Check-up', complete: true,
     skills: [
-      { skill: 'pv.read', kind: 'ladder', level: 4, state: 'mastered' },
+      { skill: 'pv.read', kind: 'ladder', level: 4, state: 'mastered', source: { course: 'math-practice', lesson_number: 13 } },
       { skill: 'add2.no_regroup', kind: 'ladder', level: 3, state: 'practicing' },
       { skill: 'add2.regroup', kind: 'ladder', level: 0, state: 'learning' },
-      { skill: 'facts.add.within10', kind: 'facts', state: 'mastered' },
+      { skill: 'facts.add.within10', kind: 'facts', state: 'mastered', source: { course: 'Bad Slug!', lesson_number: 1 } },
       { skill: 'facts.sub.within10', kind: 'facts', state: 'practicing' },
       { skill: 'time.read', kind: 'ladder', level: 2, state: 'practicing' },
       { skill: 'Bad Id', state: 'mastered' }, { skill: 'pv.compare', state: 'expert' },
@@ -103,7 +104,8 @@ try {
   ], 'raises only, skips learning and bad entries')
   const progress = Object.fromEntries((await rows(`SELECT skill_id, state, sessions, mastered_at::text, next_review::text, review_step, placement FROM skill_progress WHERE profile_id=$1`, [rush.id])).map(r => [r.skill_id, r]))
   assert.deepEqual([progress['pv.read'].mastered_at, progress['pv.read'].next_review], [today, addDays(today, 3)])
-  assert.deepEqual(progress['pv.read'].placement, { run_id: run, day: today, from: 'learning', to: 'mastered', level: 4 })
+  assert.deepEqual(progress['pv.read'].placement, { run_id: run, day: today, from: 'learning', to: 'mastered', level: 4, source: { course: 'math-practice', lesson_number: 13 } })
+  assert.equal(progress['facts.add.within10'].placement.source, undefined, 'a malformed source is dropped')
   assert.equal(progress['facts.add.within10'].sessions.length, 1, 'sessions kept when raised')
   assert.equal(progress['time.read'].next_review, addDays(today, 11), 'a mastered skill is left alone')
   assert.equal(progress['time.read'].placement, null)
@@ -160,6 +162,25 @@ try {
   await db.exec(`DELETE FROM user_progress; DELETE FROM child_daily_steps`)
   assert.deepEqual((await plan())[0], ['reading-2', 1], 'no reading_start: unchanged order')
 
+  // 6b. The review slot for a skill mastered by placement alone: no lesson has
+  // reported results for it, so it reviews with placement.source; once a
+  // lesson reports, that lesson is used.
+  await db.query(`UPDATE skill_progress SET next_review = $2::date WHERE profile_id=$1 AND skill_id='pv.read'`, [rush.id, today])
+  assert.equal((await rows(`SELECT count(*)::int AS n FROM skill_events WHERE profile_id=$1 AND skill_id='pv.read' AND lesson_id IS NOT NULL`, [rush.id]))[0].n, 0)
+  await rows('SELECT save_plan_template($1,$2)', [rush.id, JSON.stringify([{ kind: 'review', config: {} }])])
+  await db.exec('DELETE FROM child_daily_steps')
+  let review = await rows('SELECT * FROM daily_plan($1)', [rush.id])
+  assert.deepEqual(review.map(s => [s.kind, s.label, s.slug, s.lesson_number, s.paid]), [['review', 'Review', 'math-practice', 13, false]])
+  const mp2 = (await rows(`SELECT l.id FROM lessons l JOIN courses c ON c.id=l.course_id WHERE c.slug='math-practice' AND l.lesson_number=2`))[0].id
+  await db.query(`INSERT INTO skill_events(profile_id, skill_id, school_day, correct, attempts, lesson_id) VALUES ($1,'pv.read',$2,5,5,$3)`, [rush.id, today, mp2])
+  await db.exec('DELETE FROM child_daily_steps')
+  review = await rows('SELECT * FROM daily_plan($1)', [rush.id])
+  assert.deepEqual(review.map(s => [s.slug, s.lesson_number]), [['math-practice', 2]], 'a lesson that reported results wins over the placement source')
+  await db.exec(`DELETE FROM skill_events WHERE lesson_id IS NOT NULL; DELETE FROM child_daily_steps`)
+  await db.query(`UPDATE skill_progress SET placement = placement - 'source' WHERE profile_id=$1 AND skill_id='pv.read'`, [rush.id])
+  assert.deepEqual(await rows('SELECT * FROM daily_plan($1)', [rush.id]), [], 'no events and no source: nothing to review, the slot is skipped')
+  await db.exec('DELETE FROM child_daily_steps')
+
   // 7. Ownership and grants.
   await as(other)
   await assert.rejects(rows('SELECT * FROM checkpoint_runs_for($1)', [rush.id]), /unavailable/)
@@ -178,5 +199,5 @@ try {
     const [g] = await rows(`SELECT has_function_privilege($1,'apply_placement(uuid)','execute') AS ok`, [role])
     assert.equal(g.ok, role === 'authenticated')
   }
-  console.log('PASS: seed applies twice; save, resume, finish; apply_placement raises only and is repeatable; later sessions follow the mastery rule (review passes, missed review resets); reading_start steers reading-2 next_lesson; ownership and grants')
+  console.log('PASS: seed applies twice; save, resume, finish; apply_placement raises only and is repeatable; later sessions follow the mastery rule (review passes, missed review resets); reading_start steers reading-2 next_lesson; review slot falls back to placement.source; ownership and grants')
 } finally { await db.close() }

@@ -86,10 +86,10 @@ JOIN (VALUES
 WHERE c.slug = 'writing-2'
 ON CONFLICT (course_id, lesson_number) DO NOTHING;
 
--- 4. Give every child both courses (same shape as seed_math_facts.sql).
+-- 4. Give every child on a daily plan (not free choice) both courses (same shape as seed_math_facts.sql).
 INSERT INTO public.course_assignments (profile_id, course_id)
 SELECT p.id, c.id FROM public.profiles p JOIN public.courses c ON c.slug IN ('grammar-2', 'writing-2')
-WHERE p.role = 'child'
+WHERE p.role = 'child' AND public.is_planned_child(p.id) -- not free choice (setup_lesson_types.sql)
 ON CONFLICT (profile_id, course_id) DO NOTHING;
 
 -- Check.

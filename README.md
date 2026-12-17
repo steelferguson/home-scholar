@@ -101,6 +101,12 @@ _Last updated: 2026-12-17_
   `scripts/seed_communication_course.sql` in the Supabase SQL editor
 
 
+- Second grade default day: placement check-up once, four paid Math Facts
+  sets, math, reading, review, word work or writing, one weekday course,
+  book log and handwriting cards; daily app time card on the plan. SQL is in
+  the repo, not yet run on production: follow `scripts/README.md` (list A),
+  then check who has the new courses with the query there.
+
 **Next up** (see CLAUDE.md for details):
 - Second grade homeschool plan (spring 2027): `SECOND_GRADE_PLAN.md`. Proposed,
   not yet built. First four workstreams: reading passages, math facts to 20
@@ -154,7 +160,8 @@ cp .env.example .env
 ```
 
 ### 4. Set up the database
-Run these in the Supabase SQL Editor, in order:
+The full ordered list (production catch-up and a fresh database) is in
+`scripts/README.md`. The original four, in the Supabase SQL Editor, in order:
 1. `scripts/setup_db.sql` — tables, RLS, seed courses
 2. `scripts/migrate_visual_lessons.sql` — visual/quiz lesson support
 3. `scripts/seed_visual_lessons.sql` — registers the visual/quiz lessons

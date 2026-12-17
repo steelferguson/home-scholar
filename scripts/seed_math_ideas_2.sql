@@ -58,11 +58,11 @@ WHERE c.slug = 'math-ideas'
 ON CONFLICT (course_id, lesson_number) DO UPDATE
   SET title = EXCLUDED.title, lesson_type = EXCLUDED.lesson_type, content_url = EXCLUDED.content_url;
 
--- 3. Every child already has the course from seed_math_ideas.sql; this keeps
+-- 3. Every child on a daily plan already has the course from seed_math_ideas.sql; this keeps
 -- it true for children added since.
 INSERT INTO public.course_assignments (profile_id, course_id)
 SELECT p.id, c.id FROM public.profiles p JOIN public.courses c ON c.slug = 'math-ideas'
-WHERE p.role = 'child'
+WHERE p.role = 'child' AND public.is_planned_child(p.id) -- not free choice (setup_lesson_types.sql)
 ON CONFLICT (profile_id, course_id) DO NOTHING;
 
 COMMIT;
