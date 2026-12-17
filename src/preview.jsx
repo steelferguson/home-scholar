@@ -14,6 +14,7 @@ const ReadingPassage = lazy(() => import('./components/reading/ReadingPassage'))
 const WritingPrompt = lazy(() => import('./components/writing/WritingPrompt'))
 const ReviewPreview = lazy(() => import('./components/family/ReviewPreview'))
 const SkillPractice = lazy(() => import('./components/skill/SkillPractice'))
+const CheckpointPreview = lazy(() => import('./components/checkpoint/CheckpointPreview'))
 
 // Skill practice can also open straight from the URL, for checking one skill:
 // /preview.html?skill=time.read&level=3&seed=7&questions=5
@@ -226,6 +227,16 @@ function Preview() {
     return (
       <Suspense fallback={<div className="min-h-screen bg-orange-500 flex items-center justify-center text-white text-2xl">Loading...</div>}>
         <WordWork key={selected.key} content={selected.content} onExit={() => setSelected(null)} onFinish={async () => null} />
+      </Suspense>
+    )
+  }
+
+  // Check-ups: the real player with runs kept in memory; finishing opens the
+  // parent results for the runs taken. `?seed=N` fixes the problems.
+  if (selected.content.type === 'checkpoint') {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-indigo-600 flex items-center justify-center text-white text-2xl">Loading...</div>}>
+        <CheckpointPreview key={selected.key} entry={selected} title={selected.content.title} seed={urlSeed()} onExit={() => setSelected(null)} />
       </Suspense>
     )
   }

@@ -149,7 +149,9 @@ function responseText(item, response) {
   return String(response)
 }
 
-function Problem({ item, feedback, returning, onRespond, onNext }) {
+// Exported for the checkpoint player, which shows a problem with no feedback
+// (feedback stays null) and moves on by itself.
+export function Problem({ item, feedback, returning, onRespond, onNext }) {
   const [typed, setTyped] = useState('')
   const [time, setTime] = useState({ hour: '', minute: '', field: 'hour' })
   const state = !feedback ? 'answering' : feedback.correct ? 'right' : 'wrong'
