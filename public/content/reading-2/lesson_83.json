@@ -1,0 +1,116 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Symbols of Texas",
+  "genre": "informational",
+  "icon": "⭐",
+  "lexile_estimate": 620,
+  "word_count": 272,
+  "skills": [
+    "info.text_features",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "A symbol is something that stands for something else. A heart can stand for love, and a red light means \"stop.\" States have symbols, too. Over the years, Texas lawmakers have chosen official symbols to show what makes Texas special. Here are some of them."
+    },
+    {
+      "id": "p2",
+      "text": "The Lone Star Flag. The Texas flag has one white star on a blue stripe, plus a white stripe and a red stripe. The single star is the reason Texas is called the Lone Star State. A Texas law says the blue stands for loyalty, the white stands for purity, and the red stands for bravery."
+    },
+    {
+      "id": "p3",
+      "text": "The Bluebonnet. The state flower is the bluebonnet. Each spring, bluebonnets cover hillsides and roadsides with blue. The flowers got their name because people thought they looked like the bonnets, or sun hats, that women wore long ago."
+    },
+    {
+      "id": "p4",
+      "text": "The Mockingbird. The state bird is the mockingbird. This gray bird can copy the songs of many other birds. It sings loudly, and it bravely guards its nest, even chasing away cats and hawks."
+    },
+    {
+      "id": "p5",
+      "text": "The Pecan Tree. The state tree is the pecan. Pecan trees grow wild along many Texas rivers, and their tasty nuts go into pies, cookies, and candy."
+    },
+    {
+      "id": "p6",
+      "text": "Three Mammals. Texas has three state mammals. The longhorn, a kind of cattle with horns that can grow wider than a grown-up is tall, is the large mammal. The armadillo is the small mammal. The Mexican free-tailed bat is the flying mammal."
+    },
+    {
+      "id": "p7",
+      "text": "The Motto. Even the state motto is a symbol. The motto is just one word: \"Friendship.\" The name Texas comes from a word in the Caddo language that means \"friends.\""
+    }
+  ],
+  "glossary": {
+    "official": "chosen by the people in charge",
+    "loyalty": "sticking by someone or something",
+    "purity": "being clean and good",
+    "motto": "a short saying that tells what a group believes"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.text_features",
+      "prompt": "Each part starts with a short title, like \"The Mockingbird.\" How does that help you?",
+      "choices": [
+        "It tells what that part is about.",
+        "It tells the name of the person who wrote it.",
+        "It tells how long that part is."
+      ],
+      "answer": 0,
+      "evidence": "p4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why is Texas called the Lone Star State? Tap the sentence that tells.",
+      "answer": "p2.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Texas has only one state mammal.",
+      "answer": "no",
+      "evidence": "p6.s2"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Bluebonnets grow best in sunny places.",
+      "answer": "not_said",
+      "evidence": "p3"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why might \"Friendship\" be a good motto for Texas?",
+      "choices": [
+        "Texans held a contest to choose a word.",
+        "The name Texas comes from a word for friends.",
+        "It is the shortest word lawmakers knew."
+      ],
+      "answer": 1,
+      "evidence": "p7.s4"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"symbol\" mean? Look at the first sentence for a clue.",
+      "word": "symbol",
+      "choices": [
+        "a thing that stands for another thing",
+        "a law that tells people what to do",
+        "a flag with stars and stripes on it"
+      ],
+      "answer": 0,
+      "evidence": "p1"
+    }
+  ]
+}

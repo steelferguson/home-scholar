@@ -1,0 +1,123 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Elves and the Shoemaker",
+  "genre": "folktale",
+  "icon": "👞",
+  "lexile_estimate": 595,
+  "word_count": 334,
+  "skills": [
+    "lit.theme",
+    "comp.inference",
+    "comp.evidence",
+    "lit.plot",
+    "vocab.context",
+    "lit.character"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Long ago, there lived a kind shoemaker and his wife. The shoemaker worked hard, but times were tough, and people were not buying many shoes. One night, he had only enough leather left to make one last pair."
+    },
+    {
+      "id": "p2",
+      "text": "He cut out the pieces carefully and laid them on his workbench. \"I will sew them in the morning,\" he said with a sigh, and he went upstairs to bed."
+    },
+    {
+      "id": "p3",
+      "text": "The next morning, the shoemaker came downstairs and could not believe his eyes. On the bench sat a finished pair of shoes! Every stitch was tiny and perfect. That afternoon, a rich man came into the shop, tried on the shoes, and paid twice the usual price for them."
+    },
+    {
+      "id": "p4",
+      "text": "With that money, the shoemaker bought enough leather for two pairs. Again he cut out the pieces and left them on the bench. Again, in the morning, the shoes were finished. This went on night after night, and soon the little shop was full of happy customers."
+    },
+    {
+      "id": "p5",
+      "text": "One evening, the shoemaker's wife said, \"I wonder who is helping us. Let's stay up and see.\" So they hid behind a curtain. At midnight, two tiny elves climbed in through the window. They wore no shoes, and their clothes were old and torn. They sewed and hammered so fast that their little hands were a blur. Before the sun came up, they hurried away."
+    },
+    {
+      "id": "p6",
+      "text": "\"Those elves have helped us so much,\" said the wife. \"But they must be cold. Let's make them something to thank them.\" She sewed two little shirts, two pairs of pants, and two warm coats. The shoemaker made two tiny pairs of boots."
+    },
+    {
+      "id": "p7",
+      "text": "That night, they laid the gifts on the bench and hid again. When the elves saw the clothes, they clapped their hands with joy. They dressed quickly and danced around the room. Then they skipped out the window and never came back. But the shoemaker and his wife did well from then on, and they always remembered to be kind to others."
+    }
+  ],
+  "glossary": {
+    "leather": "strong material made from animal skin, used for shoes",
+    "customers": "people who buy things at a store",
+    "blur": "something moving too fast to see clearly"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What lesson does this tale teach?",
+      "choices": [
+        "When someone helps you, show thanks.",
+        "Always stay awake until midnight.",
+        "Never leave your work for the morning."
+      ],
+      "answer": 0,
+      "evidence": "p6.s3"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.inference",
+      "prompt": "How did the wife guess the elves were cold? Tap the sentence that gave her the clue.",
+      "answer": "p5.s5"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The shoemaker saw the elves on the very first night.",
+      "answer": "no",
+      "evidence": "p2.s2"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The elves lived deep in the forest.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q5",
+      "type": "sequence",
+      "skill": "lit.plot",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "The shoemaker had leather for one last pair.",
+        "A rich man bought the first pair of shoes.",
+        "The shoemaker and his wife hid behind a curtain.",
+        "The wife sewed tiny clothes.",
+        "The elves danced and left."
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The elves' hands \"were a blur.\" What is a blur?",
+      "word": "blur",
+      "choices": [
+        "something covered with dirt",
+        "something cold and shaking all over",
+        "something too fast to see well"
+      ],
+      "answer": 2,
+      "evidence": "p5"
+    },
+    {
+      "id": "q7",
+      "type": "short_response",
+      "skill": "lit.character",
+      "prompt": "Why do you think the elves never came back? Use something from the story."
+    }
+  ]
+}

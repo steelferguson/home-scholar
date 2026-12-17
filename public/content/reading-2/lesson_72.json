@@ -1,0 +1,138 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "From Egg to Butterfly",
+  "genre": "informational",
+  "icon": "🦋",
+  "lexile_estimate": 556,
+  "word_count": 270,
+  "skills": [
+    "info.text_features",
+    "info.order",
+    "info.cause_effect",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "A monarch butterfly does not start out with wings. It changes its shape again and again as it grows. Scientists call the stages of its life a life cycle. A monarch's life cycle has four stages: egg, caterpillar, chrysalis, and butterfly."
+    },
+    {
+      "id": "p2",
+      "text": "Stage 1: The Egg"
+    },
+    {
+      "id": "p3",
+      "text": "A mother monarch lays her eggs on the leaves of a plant called milkweed. Each egg is about as big as the head of a pin. After about four days, a tiny caterpillar chews its way out."
+    },
+    {
+      "id": "p4",
+      "text": "Stage 2: The Caterpillar"
+    },
+    {
+      "id": "p5",
+      "text": "The hungry caterpillar eats its own eggshell first. Then it munches on milkweed leaves all day long. Monarch caterpillars eat only milkweed. The caterpillar grows so fast that it gets too big for its skin. So it sheds its old skin and keeps growing. It does this several times in about two weeks."
+    },
+    {
+      "id": "p6",
+      "text": "Stage 3: The Chrysalis"
+    },
+    {
+      "id": "p7",
+      "text": "When the caterpillar is fully grown, it finds a safe spot and hangs upside down in the shape of the letter J. Then it sheds its skin one last time. Underneath is a hard green case called a chrysalis, with tiny gold dots. From the outside, it looks like nothing is happening. But inside, the caterpillar's body is changing into a butterfly."
+    },
+    {
+      "id": "p8",
+      "text": "Stage 4: The Butterfly"
+    },
+    {
+      "id": "p9",
+      "text": "After about two weeks, the chrysalis splits open and a butterfly crawls out. At first its wings are wet and crumpled. The butterfly pumps fluid into its wings and waits for them to dry. A few hours later, it is ready to fly. Before long, a female will lay eggs of her own, and the life cycle starts all over again."
+    }
+  ],
+  "glossary": {
+    "chrysalis": "a hard case where a caterpillar changes into a butterfly",
+    "crumpled": "wrinkled and folded up",
+    "fluid": "something wet that flows, like a liquid"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.text_features",
+      "prompt": "Which heading would help you find out what a monarch caterpillar eats?",
+      "choices": [
+        "Stage 1: The Egg",
+        "Stage 4: The Butterfly",
+        "Stage 2: The Caterpillar"
+      ],
+      "answer": 2,
+      "evidence": "p5.s3"
+    },
+    {
+      "id": "q2",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put the monarch's life in order.",
+      "items": [
+        "A mother monarch lays an egg on milkweed.",
+        "A caterpillar chews its way out of the egg.",
+        "The caterpillar hangs upside down like a J.",
+        "A hard green chrysalis forms.",
+        "A butterfly crawls out with wet wings."
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "info.cause_effect",
+      "prompt": "Why does a caterpillar shed its skin? Tap the sentence that tells.",
+      "answer": "p5.s4"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A monarch caterpillar will eat any kind of leaf.",
+      "answer": "no",
+      "evidence": "p5.s3"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Birds do not like the taste of monarch butterflies.",
+      "answer": "not_said",
+      "evidence": "p9"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why does a new butterfly wait before it flies?",
+      "choices": [
+        "It is waiting for its mother to return.",
+        "It is too full from eating milkweed.",
+        "Its wings are wet and need to dry."
+      ],
+      "answer": 2,
+      "evidence": "p9.s3"
+    },
+    {
+      "id": "q7",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"crumpled\" mean in this article?",
+      "word": "crumpled",
+      "choices": [
+        "bright, shiny, and new",
+        "wrinkled and folded",
+        "long and pointed"
+      ],
+      "answer": 1,
+      "evidence": "p9"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Sock-Finder 3000",
+  "genre": "play",
+  "icon": "🧦",
+  "lexile_estimate": 636,
+  "word_count": 304,
+  "skills": [
+    "lit.drama",
+    "comp.inference",
+    "comp.evidence",
+    "lit.plot",
+    "vocab.context",
+    "lit.theme"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "CHARACTERS: NOAH, an eight-year-old inventor. JUNE, his big sister. DAD. MITTENS, the family cat."
+    },
+    {
+      "id": "p2",
+      "text": "SETTING: Noah's bedroom on a Saturday morning. Clothes and toys are everywhere."
+    },
+    {
+      "id": "p3",
+      "text": "DAD: (calling from the hall) Noah, we leave for your soccer game in ten minutes! Find your socks!"
+    },
+    {
+      "id": "p4",
+      "text": "NOAH: (digging through a pile) I only have one red sock. Every week, my socks disappear. This is a job for an inventor!"
+    },
+    {
+      "id": "p5",
+      "text": "JUNE: (leaning in the doorway) Or a job for someone who should clean his room."
+    },
+    {
+      "id": "p6",
+      "text": "NOAH: (ignoring her) I will build the Sock-Finder 3000! (He tapes a flashlight to a toy truck and ties a magnet to the front with string.)"
+    },
+    {
+      "id": "p7",
+      "text": "JUNE: Noah, a magnet only picks up some kinds of metal, like paper clips. Socks are made of cloth."
+    },
+    {
+      "id": "p8",
+      "text": "NOAH: (pushing the truck under the bed) Every great inventor has to test. (He pulls the truck back out. Three paper clips and a spoon are stuck to the magnet.) Hmm. Test one did not work. But now I know where my missing spoon went."
+    },
+    {
+      "id": "p9",
+      "text": "JUNE: (laughing) Why was there a spoon under your bed?"
+    },
+    {
+      "id": "p10",
+      "text": "NOAH: Don't ask. (He thinks hard.) New plan! If I can't find my socks, I will make my socks find me. (He holds the red sock under the cat's nose.) Mittens, go find the other one!"
+    },
+    {
+      "id": "p11",
+      "text": "(MITTENS walks under the desk. She comes back out with a red sock in her mouth.)"
+    },
+    {
+      "id": "p12",
+      "text": "NOAH: (amazed) The Sock-Finder 3000 is a cat!"
+    },
+    {
+      "id": "p13",
+      "text": "DAD: (poking his head in) Two minutes! Did you find your socks?"
+    },
+    {
+      "id": "p14",
+      "text": "NOAH: Yes! And I solved the mystery. Mittens has been taking my socks and hiding them under the desk!"
+    },
+    {
+      "id": "p15",
+      "text": "JUNE: (peeking under the desk) There are fourteen socks under here. I guess your invention worked after all."
+    },
+    {
+      "id": "p16",
+      "text": "NOAH: (grinning) See? Every great inventor learns something from a test that fails."
+    }
+  ],
+  "glossary": {
+    "magnet": "a piece of metal that pulls some other metals to it",
+    "amazed": "very surprised",
+    "mystery": "something strange that nobody understands yet"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.drama",
+      "prompt": "In a play, the words in ( ) tell what the actors do. What does Noah do the first time he speaks?",
+      "choices": [
+        "He calls from the hall.",
+        "He digs through a pile.",
+        "He leans in the doorway."
+      ],
+      "answer": 1,
+      "evidence": "p4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.inference",
+      "prompt": "Why could the magnet not find the socks? Tap a sentence that tells.",
+      "answer": [
+        "p7.s2",
+        "p7.s1"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The magnet picked up a red sock.",
+      "answer": "no",
+      "evidence": "p8.s3"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Noah scored a goal at his soccer game.",
+      "answer": "not_said",
+      "evidence": "p3"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "lit.plot",
+      "prompt": "Where had Noah's missing socks been going?",
+      "choices": [
+        "June took them to her own room.",
+        "Mittens hid them under the desk.",
+        "Dad packed them in a soccer bag."
+      ],
+      "answer": 1,
+      "evidence": "p14.s3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Noah is \"amazed\" when Mittens finds the sock. What does \"amazed\" mean?",
+      "word": "amazed",
+      "choices": [
+        "very sleepy",
+        "a little angry",
+        "very surprised"
+      ],
+      "answer": 2,
+      "evidence": "p12"
+    },
+    {
+      "id": "q7",
+      "type": "short_response",
+      "skill": "lit.theme",
+      "prompt": "Noah says, \"Every great inventor learns something from a test that fails.\" What did Noah learn from his first test?"
+    }
+  ]
+}

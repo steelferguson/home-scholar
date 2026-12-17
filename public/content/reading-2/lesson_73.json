@@ -1,0 +1,134 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Tortoise and the Hare",
+  "genre": "fable",
+  "icon": "🐢",
+  "lexile_estimate": 560,
+  "word_count": 274,
+  "skills": [
+    "lit.theme",
+    "lit.character",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "lit.plot"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Hare was the fastest animal in the meadow, and he never let anyone forget it. \"Nobody can beat me,\" he bragged every morning. \"I am as fast as the wind!\""
+    },
+    {
+      "id": "p2",
+      "text": "One day, Tortoise was slowly walking by. Hare laughed at him. \"Tortoise, you are so slow that a snail could pass you.\" Tortoise stopped and looked at Hare calmly. \"I may be slow,\" he said, \"but I will race you, and I think I can win.\""
+    },
+    {
+      "id": "p3",
+      "text": "All the animals gathered to watch. Fox drew a starting line in the dirt and pointed to a big oak tree at the top of the hill. \"The first one to reach the oak tree wins,\" Fox said. \"Ready, set, go!\""
+    },
+    {
+      "id": "p4",
+      "text": "Hare shot off like an arrow. In a few seconds, Tortoise was far behind him. Hare looked back and grinned. \"This race is too easy,\" he said. \"I have plenty of time to take a nap.\" He lay down in the cool shade of a bush and closed his eyes."
+    },
+    {
+      "id": "p5",
+      "text": "Tortoise kept walking. Step by step, he moved up the hill. He did not stop to rest, and he did not stop to eat. He passed the bush where Hare was snoring."
+    },
+    {
+      "id": "p6",
+      "text": "The sun was going down when Hare finally woke up. He stretched and yawned. Then he saw something that made his ears stand straight up. Tortoise was almost at the oak tree! Hare raced up the hill as fast as he could, but it was too late. Tortoise had already reached the tree."
+    },
+    {
+      "id": "p7",
+      "text": "The animals cheered. Hare hung his head. \"How did you beat me?\" he asked. Tortoise smiled. \"Slow and steady wins the race.\""
+    }
+  ],
+  "glossary": {
+    "bragged": "talked about how great you are",
+    "calmly": "in a quiet way, without getting upset",
+    "steady": "moving at the same even speed, without stopping"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What lesson does this fable teach?",
+      "choices": [
+        "Keep going and do not give up.",
+        "The fastest animal always wins.",
+        "A short nap will make you stronger."
+      ],
+      "answer": 0,
+      "evidence": "p7.s5"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "lit.character",
+      "prompt": "Tap a sentence that shows Hare was too sure he would win.",
+      "answer": [
+        "p4.s4",
+        "p4.s5",
+        "p1.s2"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Tortoise stopped to eat on his way up the hill.",
+      "answer": "no",
+      "evidence": "p5.s3"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Tortoise had raced other animals before.",
+      "answer": "not_said",
+      "evidence": "p2"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Hare's ears stand straight up?",
+      "choices": [
+        "He saw that Tortoise was about to win.",
+        "He heard Fox shouting his name from the hill.",
+        "A loud bird woke him from his nap."
+      ],
+      "answer": 0,
+      "evidence": "p6.s4"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Tortoise says, \"Slow and steady wins the race.\" What does \"steady\" mean?",
+      "word": "steady",
+      "choices": [
+        "rushing as fast as you can",
+        "stopping often to take a rest",
+        "always moving at an even pace"
+      ],
+      "answer": 2,
+      "evidence": "p7"
+    },
+    {
+      "id": "q7",
+      "type": "sequence",
+      "skill": "lit.plot",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "Hare laughed at Tortoise.",
+        "Fox started the race.",
+        "Hare took a nap under a bush.",
+        "Tortoise passed the sleeping Hare.",
+        "Tortoise reached the oak tree first."
+      ]
+    }
+  ]
+}

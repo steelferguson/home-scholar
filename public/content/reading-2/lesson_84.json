@@ -1,0 +1,125 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Our Town Needs a Bike Path",
+  "genre": "persuasive",
+  "icon": "🚲",
+  "lexile_estimate": 625,
+  "word_count": 272,
+  "skills": [
+    "info.persuade",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Every month, the Pine Creek City Council holds a meeting where anyone in town can stand up and speak. Last month, eight-year-old Ava Thompson walked up to the microphone. Her knees were shaking, but her voice was loud and clear. This is what she said."
+    },
+    {
+      "id": "p2",
+      "text": "\"Hello. My name is Ava, and I think our town should build a bike path from the neighborhoods to the park and the library."
+    },
+    {
+      "id": "p3",
+      "text": "\"First, a bike path would keep kids safe. Right now, kids have to ride on Main Street, where the cars go fast. My mom will not let me ride there, and I don't blame her. A path just for bikes and walkers would keep us away from the cars."
+    },
+    {
+      "id": "p4",
+      "text": "\"Second, a bike path would be good for our health. Riding a bike is great exercise. Grown-ups could ride to work, and kids could ride to the park instead of sitting in front of a screen. Even my grandpa says he would walk on it every morning."
+    },
+    {
+      "id": "p5",
+      "text": "\"Third, a bike path would help our whole town. If more people rode bikes, there would be fewer cars on the road. That means less traffic and cleaner air for everyone."
+    },
+    {
+      "id": "p6",
+      "text": "\"Some people might say a bike path costs too much. But our town already owns an empty strip of land next to the creek. We would only need to pave it. My friends and I would even help plant trees along it."
+    },
+    {
+      "id": "p7",
+      "text": "\"Please vote yes for a bike path. Thank you for listening.\""
+    },
+    {
+      "id": "p8",
+      "text": "The council members clapped. The mayor said they would talk about the idea at the next meeting. Ava smiled all the way home."
+    }
+  ],
+  "glossary": {
+    "council": "a group of people chosen to make decisions for a town",
+    "traffic": "lots of cars and trucks moving on the roads",
+    "pave": "to cover the ground with a hard, smooth top"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.persuade",
+      "prompt": "What does Ava want the city council to do?",
+      "choices": [
+        "Fix up the library",
+        "Make Main Street wider",
+        "Build a bike path"
+      ],
+      "answer": 2,
+      "evidence": "p2.s2"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "info.persuade",
+      "prompt": "Ava says kids are not safe riding bikes right now. Tap the sentence that tells why.",
+      "answer": "p3.s2"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The council voted yes for the bike path that night.",
+      "answer": "no",
+      "evidence": "p8.s2"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Ava's friends will come to the next meeting.",
+      "answer": "not_said",
+      "evidence": "p8"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why does Ava talk about the empty land by the creek?",
+      "choices": [
+        "To show where her family lives",
+        "To show where kids like to swim",
+        "To show the path might not cost so much"
+      ],
+      "answer": 2,
+      "evidence": "p6.s3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"pave\" mean in Ava's speech?",
+      "word": "pave",
+      "choices": [
+        "dig a long, deep hole all the way through",
+        "cover with a hard, smooth top",
+        "fill up with creek water"
+      ],
+      "answer": 1,
+      "evidence": "p6"
+    },
+    {
+      "id": "q7",
+      "type": "short_response",
+      "skill": "info.persuade",
+      "prompt": "Which of Ava's reasons do you think is the strongest? Tell why."
+    }
+  ]
+}

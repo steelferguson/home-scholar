@@ -1,0 +1,108 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Eight Fair Slices",
+  "genre": "realistic",
+  "icon": "🍕",
+  "lexile_estimate": 552,
+  "word_count": 262,
+  "skills": [
+    "comp.inference",
+    "comp.evidence",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "On Friday night, Dad brought home one large pepperoni pizza. There were four people in the Okafor family: Dad, Mom, Theo, and his little sister Nia. Theo was so hungry that his stomach growled like a bear."
+    },
+    {
+      "id": "p2",
+      "text": "Dad set the box on the table and opened the lid. The pizza was not cut yet! \"Who wants to be the pizza cutter?\" Dad asked. Theo grabbed the round cutter before anyone else could. Dad held the box steady while Theo worked."
+    },
+    {
+      "id": "p3",
+      "text": "Theo rolled the cutter straight across the middle. Now there were two pieces. \"Halves!\" said Mom. \"Each piece is one half of the pizza.\" But two halves were not enough for four people."
+    },
+    {
+      "id": "p4",
+      "text": "Theo turned the box and made a second cut across the first one. Now there were four pieces that were all the same size. \"Fourths,\" said Dad. \"Each person can have one fourth.\""
+    },
+    {
+      "id": "p5",
+      "text": "Nia frowned. \"But one piece is not enough. I want two pieces!\" Theo had an idea. He cut each fourth in half. Now the pizza had eight slices, and every slice was the same size. \"Eighths!\" Theo said proudly."
+    },
+    {
+      "id": "p6",
+      "text": "Everybody got two slices. Nia counted hers and smiled. Then Theo noticed something funny. \"Wait,\" he said. \"Two eighths is the same amount of pizza as one fourth. I just cut it into smaller pieces!\" \"That's right,\" said Mom. \"Fair shares are the same size, even when you cut them smaller.\""
+    },
+    {
+      "id": "p7",
+      "text": "Theo ate his two slices in about one minute. Then he looked sadly at the empty box. \"Next time,\" he said, \"can we get two pizzas?\""
+    }
+  ],
+  "glossary": {
+    "halves": "two equal parts of one whole thing",
+    "eighths": "eight equal parts of one whole thing",
+    "proudly": "in a way that shows you feel good about what you did"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Theo cut the fourths in half?",
+      "choices": [
+        "Dad said eight was the rule.",
+        "Nia wanted two pieces, not one.",
+        "The slices were too hot to hold."
+      ],
+      "answer": 1,
+      "evidence": "p5.s3"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that shows Theo was very hungry.",
+      "answer": "p1.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Pepperoni is Theo's favorite kind of pizza.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The eight slices were all different sizes.",
+      "answer": "no",
+      "evidence": "p5.s6"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Theo said \"Eighths!\" proudly. What does \"proudly\" mean?",
+      "word": "proudly",
+      "choices": [
+        "feeling good about what you did",
+        "feeling worried about a mistake",
+        "feeling too sleepy to talk"
+      ],
+      "answer": 0,
+      "evidence": "p5"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "Tell about a time you shared something with someone. How did you make it fair?"
+    }
+  ]
+}

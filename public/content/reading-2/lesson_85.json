@@ -1,0 +1,119 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Helpers Who Keep a City Running",
+  "genre": "informational",
+  "icon": "🚒",
+  "lexile_estimate": 632,
+  "word_count": 284,
+  "skills": [
+    "info.central_idea",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Imagine waking up to find no water in the faucet, trash piled on the curb, and a giant pothole in front of your house. Who fixes problems like these? In most towns, the answer is the city government and the people who work for it."
+    },
+    {
+      "id": "p2",
+      "text": "City Workers. A city hires many workers to keep things running. Firefighters put out fires and help people in emergencies. Police officers help keep neighborhoods safe. Librarians help people find books and information. Sanitation workers pick up trash and recycling. Other workers fix roads, take care of parks, and make sure clean water flows into every home."
+    },
+    {
+      "id": "p3",
+      "text": "Who Pays for It? People who live in a city pay taxes. A tax is money that people pay to the government. The city uses tax money to pay its workers and to buy things like fire trucks, library books, and paint for the roads."
+    },
+    {
+      "id": "p4",
+      "text": "Who Decides? Voters choose a mayor and a city council. The council decides how to spend the tax money. Should the city build a new pool or fix old sidewalks first? The council talks it over and votes. Council meetings are open to the public, so anyone can come to listen or share an idea."
+    },
+    {
+      "id": "p5",
+      "text": "Volunteers Help, Too. Not every community helper gets paid. Volunteers give their time for free. Some volunteers coach kids' sports teams. Others pick up litter or read to children at the library. In many small towns, even the firefighters are volunteers."
+    },
+    {
+      "id": "p6",
+      "text": "How Can You Help? You can be a community helper right now. Throw your trash in the can, return library books on time, and say thank you to the workers you see. A city works best when everyone does a part."
+    }
+  ],
+  "glossary": {
+    "emergencies": "sudden, dangerous times when people need help fast",
+    "sanitation": "keeping a place clean by taking away trash",
+    "public": "open to everyone",
+    "volunteers": "people who help without being paid"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is this article mostly about?",
+      "choices": [
+        "The people who help a city work",
+        "How to become a firefighter",
+        "Why a city should build a new pool"
+      ],
+      "answer": 0,
+      "evidence": "p1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that tells what a tax is.",
+      "answer": "p3.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Every community helper gets paid for the work.",
+      "answer": "no",
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Sanitation workers start work very early in the morning.",
+      "answer": "not_said",
+      "evidence": "p2"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "A slide at the city park is broken. Who would most likely decide to spend money to fix it?",
+      "choices": [
+        "The city council",
+        "The town librarians",
+        "The volunteer coaches"
+      ],
+      "answer": 0,
+      "evidence": "p4.s3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What are \"volunteers\"?",
+      "word": "volunteers",
+      "choices": [
+        "people who drive big trucks",
+        "people who write the laws",
+        "people who help for free"
+      ],
+      "answer": 2,
+      "evidence": "p5"
+    },
+    {
+      "id": "q7",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "Name a community helper you have seen. What was that person doing?"
+    }
+  ]
+}
