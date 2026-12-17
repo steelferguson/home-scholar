@@ -2750,6 +2750,106 @@
           "course": "reading-2",
           "lesson_number": 70,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 71,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 74,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 78,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 79,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 80,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 81,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 82,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 83,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 84,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 85,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 86,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 87,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 88,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 89,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 90,
+          "role": "practice"
         }
       ]
     },
@@ -2828,6 +2928,21 @@
           "course": "reading-2",
           "lesson_number": 70,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 82,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 88,
+          "role": "practice"
         }
       ]
     },
@@ -2877,6 +2992,31 @@
         {
           "course": "reading-2",
           "lesson_number": 59,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 79,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 82,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 86,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 88,
           "role": "practice"
         }
       ]
@@ -3239,6 +3379,106 @@
           "course": "reading-2",
           "lesson_number": 70,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 71,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 74,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 78,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 79,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 80,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 81,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 82,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 83,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 84,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 85,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 86,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 87,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 88,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 89,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 90,
+          "role": "practice"
         }
       ]
     },
@@ -3266,6 +3506,11 @@
         {
           "course": "reading-2",
           "lesson_number": 44,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 82,
           "role": "practice"
         }
       ]
@@ -3350,6 +3595,16 @@
           "course": "reading-2",
           "lesson_number": 51,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 80,
+          "role": "practice"
         }
       ]
     },
@@ -3418,6 +3673,31 @@
           "course": "reading-2",
           "lesson_number": 67,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 71,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 80,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 85,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 90,
+          "role": "practice"
         }
       ]
     },
@@ -3481,6 +3761,21 @@
           "course": "reading-2",
           "lesson_number": 65,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 78,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 81,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 85,
+          "role": "practice"
         }
       ]
     },
@@ -3498,6 +3793,21 @@
         {
           "course": "reading-2",
           "lesson_number": 60,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 83,
           "role": "practice"
         }
       ]
@@ -3577,6 +3887,21 @@
           "course": "reading-2",
           "lesson_number": 68,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 89,
+          "role": "practice"
         }
       ]
     },
@@ -3619,6 +3944,26 @@
         {
           "course": "reading-2",
           "lesson_number": 65,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 78,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 81,
           "role": "practice"
         }
       ]
@@ -3933,6 +4278,106 @@
           "course": "reading-2",
           "lesson_number": 70,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 71,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 74,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 78,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 79,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 80,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 81,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 82,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 83,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 84,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 85,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 86,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 87,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 88,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 89,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 90,
+          "role": "practice"
         }
       ]
     },
@@ -4008,6 +4453,21 @@
           "course": "reading-2",
           "lesson_number": 70,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 79,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 86,
+          "role": "practice"
         }
       ]
     },
@@ -4049,6 +4509,11 @@
           "course": "reading-2",
           "lesson_number": 66,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 77,
+          "role": "practice"
         }
       ]
     },
@@ -4076,6 +4541,11 @@
         {
           "course": "reading-2",
           "lesson_number": 59,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 86,
           "role": "practice"
         }
       ]
@@ -4153,6 +4623,16 @@
           "course": "reading-2",
           "lesson_number": 64,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 84,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 87,
+          "role": "practice"
         }
       ]
     },
@@ -4178,7 +4658,18 @@
         "info.central_idea",
         "comp.key_details"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 74,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 87,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "flu.rate",
@@ -4800,6 +5291,21 @@
         {
           "course": "reading-2",
           "lesson_number": 63,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 89,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 90,
           "role": "practice"
         }
       ]
