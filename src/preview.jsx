@@ -9,6 +9,8 @@ import './index.css'
 const ArcadeGame = lazy(() => import('./components/game/ArcadeGame'))
 const ItemGallery = lazy(() => import('./components/cog/ItemGallery'))
 const ReadingPassage = lazy(() => import('./components/reading/ReadingPassage'))
+const WritingPrompt = lazy(() => import('./components/writing/WritingPrompt'))
+const ReviewPreview = lazy(() => import('./components/family/ReviewPreview'))
 
 // Dev-only harness: preview local content JSONs (content/**) through the real
 // lesson components without Supabase or uploads. Run `npm run dev` and open
@@ -27,6 +29,7 @@ function contentUrlFor(content) {
 function Preview() {
   const [selected, setSelected] = useState(null)
   const [gallery, setGallery] = useState(false)
+  const [review, setReview] = useState(false)
   const [arcade, setArcade] = useState(false)
   const [roundResult, setRoundResult] = useState(null)
 
@@ -45,6 +48,14 @@ function Preview() {
     )
   }
 
+  if (review) {
+    return (
+      <Suspense fallback={<div className="p-8 text-gray-400">Loading review queue...</div>}>
+        <ReviewPreview onBack={() => setReview(false)} />
+      </Suspense>
+    )
+  }
+
   if (!selected) {
     return (
       <div className="min-h-screen bg-gray-50 p-8">
@@ -56,6 +67,13 @@ function Preview() {
         >
           CogAT item gallery
           <span className="ml-2 text-xs font-normal text-blue-500">generated items, by subtest and level</span>
+        </button>
+        <button
+          onClick={() => setReview(true)}
+          className="mb-6 block w-full max-w-lg rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-left font-medium text-amber-900 hover:border-amber-400"
+        >
+          Parent review queue
+          <span className="ml-2 text-xs font-normal text-amber-600">mock data, no Supabase</span>
         </button>
         <div className="grid gap-2 max-w-lg">
           {LESSONS.map(l => (
@@ -106,6 +124,7 @@ function Preview() {
           <QuestionRound
             questions={selected.content.questions}
             coinPerCorrect={selected.content.coin_per_correct ?? DEFAULT_COIN_PER_CORRECT}
+            lang={selected.content.lang}
             onRoundEnd={(correct, total, coins) => setRoundResult({ correct, total, coins })}
           />
         )}
@@ -118,6 +137,15 @@ function Preview() {
     return (
       <Suspense fallback={<div className="min-h-screen bg-purple-700 flex items-center justify-center text-white text-2xl">Loading...</div>}>
         <ReadingPassage key={selected.key} content={selected.content} onExit={() => setSelected(null)} onFinish={async () => null} />
+      </Suspense>
+    )
+  }
+
+  // Writing prompts: the real component; finishing saves nothing and pays nothing.
+  if (selected.content.type === 'writing_prompt') {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-rose-600 flex items-center justify-center text-white text-2xl">Loading...</div>}>
+        <WritingPrompt key={selected.key} content={selected.content} onExit={() => setSelected(null)} onFinish={async record => { window.__lastWritingRecord = record; return null }} />
       </Suspense>
     )
   }

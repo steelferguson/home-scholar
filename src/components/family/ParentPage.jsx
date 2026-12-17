@@ -7,6 +7,7 @@ import { supabase } from '../../supabaseClient'
 import { sendParentPasswordLink } from '../../lib/authStore'
 import { useWallet } from '../../hooks/useWallet'
 import { formatCents, entryLabel } from '../../lib/wallet'
+import ReviewQueue from './ReviewQueue'
 
 export default function ParentPage({ user, onSignOut }) {
   const { profiles, active, unlocked, loading, error: loadError, store } = useFamily()
@@ -70,6 +71,7 @@ export default function ParentPage({ user, onSignOut }) {
             {(wallet.entries[child.id] || []).slice(0, 5).map(entry => <div className="money-row money-entry" key={entry.id}><span>{entryLabel(entry)}</span><span>{entry.cents > 0 ? '+' : ''}{entry.cents}¢</span></div>)}
           </fieldset> })}
       </section>}
+      {children.length > 0 && <ReviewQueue client={supabase} profiles={children} />}
       <button className="quiet-button" onClick={() => { stop(); store.lock() }}>Lock parent controls</button>
       <button className="quiet-button" disabled={busy} onClick={() => run(async () => { if (!store.getSnapshot().unlocked) throw new Error('Parent sign-in required.'); await onSignOut() })}>Sign out of family account</button>
     </>}
