@@ -4,6 +4,7 @@ import { awardCents, chicagoDate } from '../src/lib/wallet'
 import { planRpc } from './fixtures/daily-plan'
 import { skillRpc } from './fixtures/skills'
 import { engagementRpc, workItemsFrom } from './fixtures/engagement'
+import { reportRpc } from './fixtures/report'
 const user = { id: 'family', email: 'parent@example.test' }
 const initial = [{ id: 'zinc', free_choice_profiles: { profile_id: 'zinc' }, user_id: 'family', name: 'Zinc', role: 'child' }, { id: 'rush', user_id: 'family', name: 'Rush', role: 'child' }, { id: 'parent', user_id: 'family', name: 'Parent', role: 'parent' }]
 const listeners = new Set()
@@ -42,6 +43,8 @@ export const supabase = {
     const engaged = engagementRpc(name, args)
     if (engaged) return engaged
     // Skill RPCs mirror scripts/setup_skills.sql (tests/fixtures/skills.js).
+    const reported = reportRpc(name, args)
+    if (reported) return reported
     const skilled = skillRpc(name, args)
     if (skilled) return skilled
     // Daily plan RPCs mirror scripts/daily_plan_v2.sql (tests/fixtures/daily-plan.js).
