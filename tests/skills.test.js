@@ -47,7 +47,7 @@ test('the map covers every skill family the plan and the parallel workstreams us
     'phon.prefix', 'phon.suffix', 'phon.multisyllable', 'spell.pattern', 'spell.hfw', 'vocab.synonym', 'vocab.antonym',
     'vocab.context', 'vocab.homograph', 'vocab.idiom', 'vocab.abc_order', 'vocab.prefix', 'vocab.suffix']
   for (const id of needed) assert.ok(ids.has(id), id)
-  for (const prefix of ['mult.concept.', 'div.concept.', 'gram.', 'write.', 'sci.', 'ss.', 'fin.', 'flu.', 'lit.', 'info.', 'craft.', 'comp.'])
+  for (const prefix of ['mult.concept.', 'div.concept.', 'gram.', 'write.', 'sci.', 'soc.', 'fin.', 'flu.', 'lit.', 'info.', 'craft.', 'comp.'])
     assert.ok(map.skills.some(s => s.id.startsWith(prefix)), prefix)
   // Every generator skill has levels 1 to 4 as practice sources.
   for (const g of needed.slice(0, 21)) {

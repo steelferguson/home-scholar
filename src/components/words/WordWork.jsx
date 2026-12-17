@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import confetti from 'canvas-confetti'
 import EarnedBanner from '../wallet/EarnedBanner'
 import { createTracker, playableActivities } from '../../lib/wordWork'
+import { wordWorkSkillFor } from '../../lib/skillResults'
 import { SpellActivity, BuildActivity, SortActivity, MatchActivity, AbcOrderActivity, ContextActivity, WordPartsActivity } from './Activities'
 
 const shell = 'min-h-screen bg-gradient-to-b from-orange-400 to-rose-600 text-white flex flex-col'
@@ -22,6 +23,7 @@ const NAMES = { spell: 'Spell', build: 'Build', sort: 'Sort', word_parts: 'Word 
 //   onExit()     leave the lesson
 //   onFinish(summary) -> Promise<earned | null>  pay and save; throw to offer a retry
 //                summary = { total, firstTry, stars, results, spelling: { results } }
+//                (results entries carry the skill each answer practises)
 //   waitForSave  block leaving while onFinish runs (daily plan, free choice)
 //   allowReplay  offer "Play again" on the results screen
 //   rng          random source, for tests
@@ -108,7 +110,7 @@ export default function WordWork({ content, stats = {}, onExit, onFinish, waitFo
       <span className="text-lg font-bold tabular-nums" aria-label={`Part ${index + 1} of ${activities.length}`}>{ICONS[activity.kind]} {index + 1}/{activities.length}</span>
     </div>
     <View key={`${round}-${index}`} activity={activity} stats={stats} rng={rng}
-      track={(key, word, correct) => tracker.record(`${index}:${activity.kind}:${key}`, { kind: activity.kind, word, correct })}
+      track={(key, word, correct) => tracker.record(`${index}:${activity.kind}:${key}`, { kind: activity.kind, word, correct, skill: wordWorkSkillFor(activity, word) })}
       onProgress={setShare} onDone={nextActivity} />
   </div>
 }

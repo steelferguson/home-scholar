@@ -5,6 +5,8 @@
 //   localStorage 'fixture:skill-courses' = '1'  adds the second grade kids
 //     courses the skill map points at (reading-2, math-strategies,
 //     times-tables, math-ideas, more Math Facts sets)
+//   localStorage 'fixture:more-courses' = '1'   with the above, also adds
+//     science-2 and social-2 (kid visual lessons)
 //   localStorage 'fixture:skills' = 'sample'    seeds mixed progress for Rush
 //   localStorage 'fixture:skills' = 'missing'   skill RPCs fail (tables not set up)
 import { courses, lessons } from './supabase'
@@ -18,6 +20,13 @@ const TABLES = ['Times 2', 'Times 5', 'Times 10', 'Mixed 2, 5 and 10', 'Times 3'
 const IDEAS = ['What Adding Means', 'Make Ten', 'Adding on a Number Line', 'Adding Tens and Ones', 'Regrouping: Trade Ten Ones for a Ten',
   'What Subtracting Means', 'Subtracting on a Number Line', 'Subtracting as Comparing', 'Breaking a Ten to Subtract', 'Fact Families',
   'Equal Groups', 'Arrays', 'Skip Counting', 'Multiplying by 2, 5 and 10', 'Sharing Fairly', 'Making Groups', 'Multiplication and Division Are Partners']
+const SCIENCE = ['What Is It Like?', 'Solids and Liquids', 'Heating and Cooling', 'Cut, Fold and Sand', 'Build With Materials', 'Pushes and Pulls',
+  'Bigger Push, Bigger Change', 'Ramps and Rough Roads', 'Sound Is Shaking', 'Loud, Soft, High and Low', 'Our Star, the Sun', 'The Moon and the Night Sky',
+  'Rocks Rock', 'Water Shapes the Land', 'Weather Watchers', 'What Living Things Need', 'Food Chains', 'Plant Parts', 'Body Parts That Help Animals', 'Life Cycles']
+const SOCIAL = ['What Is a Map?', 'Using a Map', 'Continents and Oceans', 'Landforms and Water', 'Where We Live', 'Good Citizens', 'Rules and Laws',
+  'Government and Community Helpers', 'Mayor, Governor, President', 'Symbols, Pledges, and Voting', 'Past, Present, and Future', 'Timelines',
+  'Long Ago and Today', 'People Who Made a Difference', 'Holidays and Why We Celebrate', 'Needs and Wants', 'Goods and Services',
+  'Producers and Consumers', 'Work, Earning, and Income', 'Scarcity, Choices, and Saving']
 const pad = n => String(n).padStart(2, '0')
 
 if (typeof localStorage !== 'undefined' && localStorage.getItem('fixture:skill-courses')) {
@@ -32,6 +41,10 @@ if (typeof localStorage !== 'undefined' && localStorage.getItem('fixture:skill-c
   ;['Adding to 20', 'Subtracting from 20', 'Missing Numbers'].forEach((title, i) => lessons.push({
     id: `math-${i + 4}`, course_id: 'math', lesson_number: i + 4, title, lesson_type: 'math_practice', content_url: `/content/math-facts/lesson_0${i + 4}.json`,
   }))
+  if (localStorage.getItem('fixture:more-courses')) {
+    add('science', 'science-2', 'Science', 'visual', SCIENCE)
+    add('social', 'social-2', 'Social Studies', 'visual', SOCIAL)
+  }
 }
 
 // Mixed progress as of today: some mastered (one due for review), some

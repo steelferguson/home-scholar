@@ -7,10 +7,10 @@ How Home Scholar knows what a child can do (SECOND_GRADE_PLAN.md 6.1 and 6.2).
 | Skill map (content) | `public/content/skills/grade2.json` |
 | Rules (pure, tested) | `src/lib/skills.js`, `tests/skills.test.js` |
 | Database | `scripts/setup_skills.sql` (after `daily_plan_v2.sql`), `tests/skills-db.mjs` |
-| Reporting from a lesson | `src/lib/recordSkills.js` |
+| Reporting from a lesson | `src/lib/recordSkills.js`; summary converters in `src/lib/skillResults.js` (`tests/skill-results.test.js`) |
 | Reading progress in React | `src/hooks/useSkills.js` |
 | Kid path screen | `src/pages/Path.jsx`, route `/path` |
-| Linking generator lessons | `scripts/link_skill_sources.mjs` |
+| Linking lessons to skills | `scripts/link_content_sources.mjs`, `tests/skill-content.test.js` |
 
 ## Reporting results from a lesson type (one call)
 
@@ -38,24 +38,55 @@ void recordSkillResults(active?.id, lesson.id, [
   exact same questions (reading passages do this); generated sets (Math
   Facts, skill_practice) report every set.
 
-Already wired: `ReadingLesson` (per skill from the passage summary,
-`readingSkillResults(summary)`) and `MathPractice` (per fact family skill
-from the set summary, `factSkillResults(content, summary)` via MathSet's
-`onResults`). To wire after their branches merge:
+## What reports
 
-- `skill_practice`: turn its session summary's first-try results per skill
-  into `[{ skill, correct, attempts }]` and make the one call above.
-  Then run `node scripts/link_skill_sources.mjs` so the map's
-  `{generator, level}` sources get `course: "math-practice"` and their
-  `lesson_number` (the path hides a source until it has both), and commit
-  the map.
-- `word_work`: per activity skill (`phon.*`, `spell.*`, `vocab.*`, ids match
-  the map).
-- grammar `quiz_game` rounds: per question `skill` (`gram.*`). The map's
-  `gram.*` ids are placeholders; rename them or add `aliases` to match the
-  content when it lands.
-- math-ideas concept lessons, if their quizzes report: their content `skills`
-  ids are aliases in the map already.
+Each lesson type turns its own summary into results with a pure function,
+then makes the one call above next to where it saves its own results (never
+awaited, never in the payment path).
+
+| Lesson type | Component | Results from | When |
+|---|---|---|---|
+| `reading_passage` | `ReadingLesson` | `readingSkillResults(summary)` (skills.js) | first finish per visit |
+| `math_practice` | `MathPractice` via MathSet `onResults` | `factSkillResults(content, summary)` (skills.js) | every set |
+| `skill_practice` | `SkillPracticeLesson` | `skillPracticeResults(summary)`: the session summary's `bySkill` first tries | every set (generated); a retried save does not repeat it |
+| `word_work` | `WordWorkLesson` | `wordWorkSkillResults(summary)`: each answer's skill is the word's own `skill` if it has one (`spell.hfw`), else the activity's (`wordWorkSkillFor`, set in `WordWork`'s tracker) | first finish per visit (a replay repeats the activities) |
+| `quiz_game` | `QuizGame` | `quizSkillResults(answers)`: `QuestionRound` passes `{ skill, firstTry }` per question as the 4th `onRoundEnd` argument; questions without a `skill` (Spanish) report nothing | first finished round per visit (Practice again repeats the questions) |
+| `visual` with `"theme": "kid"` | `VisualLessonPlayer` -> `KidLessonPlayer` `onSkillResults` | `kidLessonSkillResults(steps, firstTries)`: the first answer on each `quiz` and `number` step that carries a `skill` this visit (`KidStep` calls `onAnswer`) | first Finish per visit ("Look again" and a second Finish do not repeat it). The reporter is loaded on demand, so `/preview.html` never needs Supabase |
+
+Not reported:
+
+- `writing_prompt`: writing skills are on the map (the path links the
+  prompts), but a piece has no right or wrong first try. Results would have to
+  come from the parent review (stickers today). Until then writing skills stay
+  at "ready to start", so no skill lists a playable writing skill as a prereq.
+- `cog_practice` (Mind Quest) and `typing_practice`: enrichment, kept off the
+  map. Their own progress (levels, speed) is stored as before.
+
+## Linking lessons to skills
+
+`node scripts/link_content_sources.mjs` reads every course under
+`public/content/`, then
+
+1. fills `course` and `lesson_number` into the map's `{generator, level}`
+   sources from the `skill_practice` lessons that play them, and
+2. adds a source for every skill id the content carries (`"skill"` or
+   `"skills"` at any depth: questions, steps, activities, words), by map id or
+   alias: visual lessons as `concept`, every other type as `practice`.
+   Existing sources stay; concept sources come first.
+
+It fails, writing nothing, on a skill id the map does not know. Run it
+whenever lessons are added (`--check` only reports), then commit the map.
+`tests/skill-content.test.js` fails if a content id is unknown or the
+committed map is not linked.
+
+Content ids and map ids: map ids use `[a-z0-9_]` parts (the database checks
+the same pattern), so content ids with hyphens are aliases of the underscore
+id (`sci.matter.heat-cool` -> `sci.matter.heat_cool`). Science and social
+studies use their course's ids; money-smart's `money.earn` and friends are
+aliases of the plan's `fin.*` skills; math-ideas concept ids
+(`facts.add.make10`, `frac.equal_parts`, ...) are aliases of the skills they
+introduce. `recordSkillResults` resolves aliases before the database sees
+them.
 
 ## The map
 

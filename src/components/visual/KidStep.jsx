@@ -9,6 +9,8 @@ import { canSpeak, speakEnglish } from '../../lib/speech'
 // Kid theme step renderer: big type, one idea per screen. Steps that hold
 // the Next button (quiz, number, widget with a goal) call onSolved() or
 // onState(); the player decides when Next unlocks (widgets/kids/goals.js).
+// Quiz and number steps also call onAnswer(correct) on every answer; the
+// player keeps the first one per step for the skill map.
 
 export function KidMarkdown({ md }) {
   if (!md) return null
@@ -30,7 +32,7 @@ function Big({ text }) {
   return <p className="my-4 text-center text-5xl font-black tabular-nums tracking-wide text-slate-800 sm:text-6xl">{text}</p>
 }
 
-export default function KidStep({ step, onState, onSolved }) {
+export default function KidStep({ step, onState, onSolved, onAnswer }) {
   switch (step.type) {
     case 'text':
       return <div className="flex flex-col gap-2">
@@ -48,10 +50,10 @@ export default function KidStep({ step, onState, onSolved }) {
       return <div><KidMarkdown md={step.md} /><div className="text-2xl"><MathBlock tex={step.tex} caption={step.caption} /></div></div>
 
     case 'quiz':
-      return <KidQuiz step={step} onSolved={onSolved} />
+      return <KidQuiz step={step} onSolved={onSolved} onAnswer={onAnswer} />
 
     case 'number':
-      return <KidNumber step={step} onSolved={onSolved} />
+      return <KidNumber step={step} onSolved={onSolved} onAnswer={onAnswer} />
 
     case 'widget': {
       const Widget = WIDGETS[step.widget]
@@ -74,7 +76,7 @@ export default function KidStep({ step, onState, onSolved }) {
 
 // Multiple choice, kid style: a wrong tap wiggles and is dimmed, a right tap
 // turns green and shows the explanation. Next unlocks on the right answer.
-function KidQuiz({ step, onSolved }) {
+function KidQuiz({ step, onSolved, onAnswer }) {
   const choices = Array.isArray(step.choices) ? step.choices : []
   const [wrong, setWrong] = useState([])
   const [last, setLast] = useState(null)
@@ -82,6 +84,7 @@ function KidQuiz({ step, onSolved }) {
   const choose = i => {
     if (right) return
     setLast(i)
+    onAnswer?.(i === step.answer)
     if (i === step.answer) { setRight(true); onSolved?.() } else if (!wrong.includes(i)) setWrong([...wrong, i])
   }
   const short = choices.every(c => String(c).length <= 12)
@@ -109,13 +112,14 @@ function KidQuiz({ step, onSolved }) {
 
 // Type the number on the big keypad. Two misses show the answer to copy,
 // so the step can never lock a child out.
-function KidNumber({ step, onSolved }) {
+function KidNumber({ step, onSolved, onAnswer }) {
   const [typed, setTyped] = useState('')
   const [misses, setMisses] = useState(0)
   const [right, setRight] = useState(false)
   const [shake, setShake] = useState(0)
   const check = () => {
     if (right || typed === '') return
+    onAnswer?.(Number(typed) === step.answer)
     if (Number(typed) === step.answer) { setRight(true); onSolved?.() } else { setMisses(m => m + 1); setShake(s => s + 1); setTyped('') }
   }
   return <div className="flex flex-col items-center gap-4">

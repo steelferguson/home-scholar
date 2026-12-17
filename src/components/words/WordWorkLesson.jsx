@@ -4,6 +4,8 @@ import { useLessonContent } from '../../hooks/useLessonContent'
 import { useSpellingStats } from '../../hooks/useSpellingStats'
 import { useFamily } from '../../hooks/useFamily'
 import { useWallet } from '../../hooks/useWallet'
+import { recordSkillResults } from '../../lib/recordSkills'
+import { wordWorkSkillResults } from '../../lib/skillResults'
 import WordWork from './WordWork'
 
 const shell = 'min-h-screen bg-gradient-to-b from-orange-400 to-rose-600 text-white flex flex-col items-center justify-center gap-4'
@@ -11,6 +13,8 @@ const shell = 'min-h-screen bg-gradient-to-b from-orange-400 to-rose-600 text-wh
 // Lesson.jsx entry for lesson_type 'word_work': loads the content and the
 // spelling stats, pays through the same path as the other kid lessons, and
 // saves per-word spelling results to flashcard_progress (deck spelling-2).
+// The first finish reports first-try results per skill; a replay repeats the
+// same activities, so it does not.
 export default function WordWorkLesson({ lesson, onExit, onComplete, finishPlan, extraPractice }) {
   const { content, error } = useLessonContent(lesson.content_url)
   const spelling = useSpellingStats()
@@ -19,6 +23,7 @@ export default function WordWorkLesson({ lesson, onExit, onComplete, finishPlan,
   const freeFinish = useFreeChoiceFinish()
   const attempt = useRef(null)
   const savedFor = useRef(null)
+  const skillsSent = useRef(false)
 
   const onFinish = async summary => {
     attempt.current ??= crypto.randomUUID()
@@ -26,6 +31,7 @@ export default function WordWorkLesson({ lesson, onExit, onComplete, finishPlan,
     // which words come up next, so a failure never blocks finishing.
     if (savedFor.current !== attempt.current) {
       savedFor.current = attempt.current
+      if (!skillsSent.current) { skillsSent.current = true; void recordSkillResults(active?.id, lesson.id, wordWorkSkillResults(summary)) }
       try { await spelling.record(summary.spelling) } catch { /* optional */ }
     }
     let earned

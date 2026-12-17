@@ -3,9 +3,18 @@ import { useLessonContent } from '../../hooks/useLessonContent'
 import StepRenderer from './StepRenderer'
 import KidLessonPlayer from './KidLessonPlayer'
 import { lessonSteps } from './activity'
+import { useFamily } from '../../hooks/useFamily'
+
+// Kid lessons report quiz results to the skill map (docs/SKILLS.md). Loaded on
+// demand so /preview.html (no family, no Supabase settings) never loads the client.
+function reportSkills(profileId, lessonId, results) {
+  if (!profileId || !results?.length) return
+  import('../../lib/recordSkills').then(m => m.recordSkillResults(profileId, lessonId, results)).catch(() => {})
+}
 
 export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onSaveStep, onMarkComplete, onExit }) {
   const { content, error } = useLessonContent(lesson.content_url)
+  const profileId = useFamily()?.active?.id
   const [stepIndex, setStepIndex] = useState(0)
   const restoredRef = useRef(false)
   const saveTimerRef = useRef(null)
@@ -96,6 +105,7 @@ export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onS
         isCompleted={isCompleted}
         onMarkComplete={onMarkComplete}
         onExit={onExit}
+        onSkillResults={results => reportSkills(profileId, lesson.id, results)}
       />
     )
   }

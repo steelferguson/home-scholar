@@ -266,7 +266,10 @@ function WordOrder({ question, lang, onDone }) {
   )
 }
 
-/* ---------- Round driver ---------- */
+/* ---------- Round driver ----------
+   onRoundEnd(firstTryCorrect, total, coins, answers): answers is one
+   { skill, firstTry } per question asked, in order (skill null when the
+   question has none), for the skill map. */
 export default function QuestionRound({ questions: allQuestions, coinPerCorrect, lang, onRoundEnd }) {
   // Skip question types this app version doesn't know — newer content must
   // never soft-lock the round
@@ -278,10 +281,11 @@ export default function QuestionRound({ questions: allQuestions, coinPerCorrect,
   const [firstTryCorrect, setFirstTryCorrect] = useState(0)
   const [coins, setCoins] = useState(0)
   const [coinPop, setCoinPop] = useState(false)
+  const [answers, setAnswers] = useState([])
 
   const empty = questions.length === 0
   useEffect(() => {
-    if (empty) onRoundEnd(0, 0, 0)
+    if (empty) onRoundEnd(0, 0, 0, [])
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [empty])
 
@@ -293,6 +297,8 @@ export default function QuestionRound({ questions: allQuestions, coinPerCorrect,
   const handleDone = (wasFirstTry) => {
     const nextCorrect = firstTryCorrect + (wasFirstTry ? 1 : 0)
     const nextCoins = coins + (wasFirstTry ? coinPerCorrect : 1)
+    const nextAnswers = [...answers, { skill: typeof question.skill === 'string' ? question.skill : null, firstTry: Boolean(wasFirstTry) }]
+    setAnswers(nextAnswers)
     setFirstTryCorrect(nextCorrect)
     setCoins(nextCoins)
     setCoinPop(true)
@@ -300,7 +306,7 @@ export default function QuestionRound({ questions: allQuestions, coinPerCorrect,
     if (index + 1 < questions.length) {
       setIndex(index + 1)
     } else {
-      setTimeout(() => onRoundEnd(nextCorrect, questions.length, nextCoins), 600)
+      setTimeout(() => onRoundEnd(nextCorrect, questions.length, nextCoins, nextAnswers), 600)
     }
   }
 
