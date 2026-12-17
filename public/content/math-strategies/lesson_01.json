@@ -1,0 +1,9 @@
+{
+  "type": "math_practice",
+  "title": "Plus 0 and Plus 1",
+  "operation": "mixed",
+  "max": 10,
+  "strategy": "plus0and1",
+  "questions": 20,
+  "grid": "addition"
+}

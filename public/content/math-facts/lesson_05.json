@@ -1,0 +1,9 @@
+{
+  "type": "math_practice",
+  "title": "Subtracting from 20",
+  "operation": "subtraction",
+  "max_sum": 20,
+  "min_sum": 10,
+  "questions": 20,
+  "grid": "subtraction"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "math_practice",
+  "title": "Divide by 2, 5 and 10",
+  "operation": "division",
+  "tables": [
+    2,
+    5,
+    10
+  ],
+  "questions": 20,
+  "grid": "division"
+}

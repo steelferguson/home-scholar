@@ -1,0 +1,7 @@
+{
+  "type": "math_practice",
+  "title": "All Times Tables",
+  "operation": "multiplication",
+  "questions": 20,
+  "grid": "multiplication"
+}

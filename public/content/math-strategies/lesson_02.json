@@ -1,0 +1,9 @@
+{
+  "type": "math_practice",
+  "title": "Doubles",
+  "operation": "mixed",
+  "max": 10,
+  "strategy": "doubles",
+  "questions": 20,
+  "grid": "addition"
+}

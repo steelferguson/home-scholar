@@ -3,6 +3,8 @@ import { useState, useMemo, useEffect, lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import VisualLessonPlayer from './components/visual/VisualLessonPlayer'
 import QuestionRound from './components/game/QuestionRound'
+import MathSet from './components/math/MathSet'
+import { statRows } from './lib/mathFacts'
 import { DEFAULT_COIN_PER_CORRECT, DEFAULT_ARCADE_SECONDS } from './components/game/constants'
 import './index.css'
 
@@ -24,7 +26,18 @@ function contentUrlFor(content) {
   return URL.createObjectURL(new Blob([JSON.stringify(content)], { type: 'application/json' }))
 }
 
+// Math sets keep per-fact stats in memory here (fast days count per real day).
+function useMemoryFactStats() {
+  const [stats, setStats] = useState({})
+  const record = async summary => {
+    const day = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' })
+    setStats(old => ({ ...old, ...Object.fromEntries(statRows(summary, old, { day }).map(row => [row.card_key, row])) }))
+  }
+  return { ready: true, stats, record }
+}
+
 function Preview() {
+  const mathStats = useMemoryFactStats()
   const [selected, setSelected] = useState(null)
   const [gallery, setGallery] = useState(false)
   const [arcade, setArcade] = useState(false)
@@ -65,7 +78,7 @@ function Preview() {
               className="text-left bg-white border border-gray-200 rounded-lg px-4 py-3 hover:border-blue-400"
             >
               <span className="text-xs text-gray-400 mr-2">{l.course}</span>
-              <span className="font-medium">{l.content.title}</span>
+              <span className="font-medium">{l.content.title || l.file}</span>
               <span className="ml-2 text-xs text-gray-400">({l.content.type})</span>
             </button>
           ))}
@@ -80,6 +93,19 @@ function Preview() {
       &larr; All lessons
     </button>
   )
+
+  if (selected.content.type === 'math_practice') {
+    return (
+      <MathSet
+        key={selected.key}
+        lesson={{ id: selected.key, title: selected.content.title || selected.file, content_url: contentUrl }}
+        stats={mathStats}
+        finishRound={async () => null}
+        onExit={() => setSelected(null)}
+        onComplete={async () => {}}
+      />
+    )
+  }
 
   if (selected.content.type === 'quiz_game') {
     if (arcade) {
