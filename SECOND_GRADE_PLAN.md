@@ -1,6 +1,6 @@
 # Second Grade Homeschool Plan
 
-_Written 2026-12-17. Status: approved by Steel 2026-12-17, build in progress._
+_Written 2026-12-17. Status: approved by Steel 2026-12-17. Workstreams A to P are built on branch `claude/second-grade-plan` (see the Status column in section 9); nothing has been applied to the production database or deployed yet. SQL order: `scripts/README.md`._
 
 A build plan for turning Home Scholar into the daily backbone of a Texas second
 grader's homeschool, spring semester 2027 (January to May). Any session can pick
@@ -473,24 +473,24 @@ in `CLAUDE.md` (build and lint pass, renders in `/preview.html`, unknown types
 degrade gracefully, README status updated). Open a PR per workstream; check
 open PRs and branches first so two sessions do not take the same one.
 
-| Phase | Id | Workstream | Depends on | Size |
-|---|---|---|---|---|
-| 1 (before January start) | A | `reading_passage` lesson type, preview support, first 10 passages, content validator test | none | L |
-| 1 | B | Math facts: within 20, strategy sets, fact grid, missing-number form | none | M |
-| 1 | C | Kid visual lessons: kid theme for the visual player, widgets for ten frame, number line, base-ten blocks, number bonds; concept lessons for addition and subtraction | none | L |
-| 1 | D | Configurable daily plan and updated `ChildPlan` | none (wallet decision in section 12) | M |
-| 2 | E | Skill map file, `skill_progress`, mastery function, path screen | D | L |
-| 2 | F | `mathgen` engine and `skill_practice` type: place value, two-digit add and subtract, word problems | C for hints | L |
-| 2 | G | Multiplication and division: equal groups, array, sharing widgets; concept lessons; facts for 2, 5, 10, then the rest | B, C | L |
-| 2 | H | Spelling and word work | A's shell work | M |
-| 3 | I | Grammar rounds and writing prompts with the review queue | none | M |
-| 3 | J | Time, money, measurement, geometry, fractions, data: widgets, generators, lessons | C, F | XL (split by strand) |
-| 3 | K | Parent dashboard, reports, settings, printables | E | L |
-| 4 | L | Science units (four) and social studies units (four) | C | L, mostly content |
-| 4 | M | Placement checks and six-week checkpoints | E, F, A | M |
-| 4 | N | Reading log, fluency check, streaks and weekly quests | E | M |
-| 5 | O | Enrichment: Mind Quest wiring, typing, financial literacy, audio stories | varies | M each |
-| ongoing | P | Content: 10 passages every two weeks, concept lessons ahead of the scope and sequence | A, C | steady |
+| Phase | Id | Workstream | Depends on | Size | Status |
+|---|---|---|---|---|---|
+| 1 (before January start) | A | `reading_passage` lesson type, preview support, first 10 passages, content validator test | none | L | built, 90 passages (course `reading-2`) |
+| 1 | B | Math facts: within 20, strategy sets, fact grid, missing-number form | none | M | built (`math-strategies`, `times-tables`, fact grid) |
+| 1 | C | Kid visual lessons: kid theme for the visual player, widgets for ten frame, number line, base-ten blocks, number bonds; concept lessons for addition and subtraction | none | L | built (`math-ideas` 1 to 17, `docs/KID_WIDGETS.md`) |
+| 1 | D | Configurable daily plan and updated `ChildPlan` | none (wallet decision in section 12) | M | built (`scripts/daily_plan_v2.sql`) |
+| 2 | E | Skill map file, `skill_progress`, mastery function, path screen | D | L | built (`docs/SKILLS.md`, `/path`) |
+| 2 | F | `mathgen` engine and `skill_practice` type: place value, two-digit add and subtract, word problems | C for hints | L | built (`math-practice`, 50 sets) |
+| 2 | G | Multiplication and division: equal groups, array, sharing widgets; concept lessons; facts for 2, 5, 10, then the rest | B, C | L | built inside B and C (widgets, concept lessons, `times-tables`) |
+| 2 | H | Spelling and word work | A's shell work | M | built (`word-work-2`, 36 lessons) |
+| 3 | I | Grammar rounds and writing prompts with the review queue | none | M | built (`grammar-2`, `writing-2`, review queue) |
+| 3 | J | Time, money, measurement, geometry, fractions, data: widgets, generators, lessons | C, F | XL (split by strand) | built (`math-ideas` 18 to 52, ten widgets) |
+| 3 | K | Parent dashboard, reports, settings, printables | E | L | built (`docs/PARENT_GUIDE.md`); printables not built |
+| 4 | L | Science units (four) and social studies units (four) | C | L, mostly content | built (`science-2`, `social-2`, 20 lessons each) |
+| 4 | M | Placement checks and six-week checkpoints | E, F, A | M | built (course `checkups`) |
+| 4 | N | Reading log, fluency check, streaks and weekly quests | E | M | built (streak, quest, badges, reading log, fluency check) |
+| 5 | O | Enrichment: Mind Quest wiring, typing, financial literacy, audio stories | varies | M each | built (`mind-quest`, `typing-1`, `money-smart`); audio stories not built |
+| ongoing | P | Content: 10 passages every two weeks, concept lessons ahead of the scope and sequence | A, C | steady | passages 1 to 90 written; ongoing |
 
 Minimum to start school in January: A, B, C and D. Until E lands, courses and
 the daily plan template stand in for the path.
