@@ -9,7 +9,7 @@ export const KIND_LABELS = {
   next_lesson: 'Next lesson in a course',
   rotate: 'Rotate between courses',
   offline: 'Off-screen card',
-  review: 'Review (coming later)',
+  review: 'Review a skill that is due',
 }
 
 // Steps that count today: skipped steps are shown but do not count.
@@ -107,5 +107,5 @@ export function describeSlot(slot, courses = []) {
   if (slot.kind === 'next_lesson') return `Next lesson in ${title(c.course)}`
   if (slot.kind === 'rotate') return `Rotate ${c.mode === 'round_robin' ? 'in turn' : 'by weekday'}: ${(c.courses || []).map(title).join(', ')}`
   if (slot.kind === 'offline') return c.title || 'Off-screen card'
-  return 'Review (skipped until skills exist)'
+  return 'Review: a mastered skill that is due (skipped when none is due)'
 }

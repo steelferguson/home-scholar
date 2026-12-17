@@ -115,7 +115,7 @@ export default function PlanEditor({ child, courses }) {
           <label>Card title<input maxLength={120} value={slot.config.title || ''} onChange={event => setConfig(index, { title: event.target.value })} placeholder="Read a real book for 20 minutes" /></label>
           <label>Note (optional)<input maxLength={300} value={slot.config.note || ''} onChange={event => setConfig(index, { note: event.target.value })} /></label>
         </>}
-        {slot.kind === 'review' && <p className="plan-slot-note">Review is skipped until the skill system exists.</p>}
+        {slot.kind === 'review' && <p className="plan-slot-note">Plans a lesson for a mastered skill that is due for review (needs scripts/setup_skills.sql). Skipped on days when nothing is due.</p>}
         <label>Label shown to {child.name} (optional)<input maxLength={40} value={slot.label} onChange={event => edit(index, { ...slot, label: event.target.value })} placeholder={slot.kind === 'offline' ? 'Off screen' : 'Course name'} /></label>
         <label className="plan-check"><input type="checkbox" checked={slot.paid} disabled={!canPay(slot)} onChange={event => edit(index, { ...slot, paid: event.target.checked })} />Pays (10¢ new, 5¢ repeat, 50¢ a day)</label>
         {!canPay(slot) && <p className="plan-slot-note">Only Math Facts slots can pay for now.</p>}
