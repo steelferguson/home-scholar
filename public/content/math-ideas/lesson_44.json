@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Equal Parts",
+  "skills": [
+    "frac.equal_parts"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Fair shares\n\nWhen something is cut into **equal parts**, every part is the same size. Fair for everyone!",
+      "say": "Fair shares. When something is cut into equal parts, every part is the same size. Fair for everyone!"
+    },
+    {
+      "type": "widget",
+      "widget": "fraction-cutter",
+      "md": "Equal parts, or not? Look closely.",
+      "props": {
+        "mode": "equal",
+        "items": [
+          {
+            "shape": "rect",
+            "parts": 2
+          },
+          {
+            "shape": "circle",
+            "sizes": [
+              0.65,
+              0.35
+            ]
+          },
+          {
+            "shape": "square",
+            "parts": 4
+          },
+          {
+            "shape": "rect",
+            "sizes": [
+              0.2,
+              0.3,
+              0.25,
+              0.25
+            ]
+          },
+          {
+            "shape": "circle",
+            "parts": 4
+          },
+          {
+            "shape": "bar",
+            "sizes": [
+              0.5,
+              0.3,
+              0.2
+            ]
+          }
+        ]
+      },
+      "goal": {
+        "type": "sorted",
+        "hint": "Tap Equal parts or Not equal for each shape."
+      },
+      "say": "Equal parts, or not? Look closely."
+    },
+    {
+      "type": "quiz",
+      "question": "4 friends share a pizza cut into 4 slices of different sizes. Is it fair?",
+      "choices": [
+        "yes",
+        "no"
+      ],
+      "answer": 1,
+      "explain": "Fair shares are equal parts.",
+      "skill": "frac.equal_parts",
+      "say": "4 friends share a pizza cut into 4 slices of different sizes. Is it fair?"
+    },
+    {
+      "type": "widget",
+      "widget": "fraction-cutter",
+      "md": "Cut the rectangle into **2 equal parts**.",
+      "props": {
+        "shape": "rect",
+        "cuts": [
+          2,
+          4
+        ],
+        "shading": false
+      },
+      "goal": {
+        "type": "parts",
+        "value": 2,
+        "hint": "Tap the 2 parts button."
+      },
+      "say": "Cut the rectangle into 2 equal parts."
+    },
+    {
+      "type": "widget",
+      "widget": "fraction-cutter",
+      "md": "Cut the circle into **8 equal parts**.",
+      "props": {
+        "shape": "circle",
+        "shading": false
+      },
+      "goal": {
+        "type": "parts",
+        "value": 8,
+        "hint": "Tap the 8 parts button."
+      },
+      "say": "Cut the circle into 8 equal parts."
+    },
+    {
+      "type": "widget",
+      "widget": "fraction-cutter",
+      "md": "More shapes. Equal or not?",
+      "props": {
+        "mode": "equal",
+        "items": [
+          {
+            "shape": "circle",
+            "sizes": [
+              0.5,
+              0.25,
+              0.25
+            ]
+          },
+          {
+            "shape": "bar",
+            "parts": 8
+          },
+          {
+            "shape": "square",
+            "sizes": [
+              0.4,
+              0.6
+            ]
+          },
+          {
+            "shape": "rect",
+            "parts": 3
+          }
+        ]
+      },
+      "goal": {
+        "type": "sorted",
+        "hint": "Are all the parts the same size?"
+      },
+      "say": "More shapes. Equal or not?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which sandwich is cut into equal parts?",
+      "choices": [
+        "cut right down the middle",
+        "cut near one edge"
+      ],
+      "answer": 0,
+      "explain": "Down the middle makes two same-size parts.",
+      "skill": "frac.equal_parts",
+      "say": "Which sandwich is cut into equal parts?"
+    },
+    {
+      "type": "number",
+      "question": "A cake is cut into 8 equal parts. 3 are eaten. How many parts are left?",
+      "answer": 5,
+      "explain": "8 - 3 = 5.",
+      "skill": "frac.equal_parts",
+      "say": "A cake is cut into 8 equal parts. 3 are eaten. How many parts are left?"
+    },
+    {
+      "type": "quiz",
+      "question": "A bar is cut into 4 parts. One part is much bigger. Are they fourths?",
+      "choices": [
+        "yes",
+        "no"
+      ],
+      "answer": 1,
+      "explain": "Fourths must be 4 equal parts.",
+      "skill": "frac.equal_parts",
+      "say": "A bar is cut into 4 parts. One part is much bigger. Are they fourths?"
+    },
+    {
+      "type": "text",
+      "md": "## Fair and square!\n\nEqual parts are all the same size.",
+      "say": "Fair and square!. Equal parts are all the same size."
+    }
+  ]
+}

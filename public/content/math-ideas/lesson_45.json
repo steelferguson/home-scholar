@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Halves, Fourths and Eighths",
+  "skills": [
+    "frac.name"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Names for parts\n\n2 equal parts are **halves**. 4 equal parts are **fourths**. 8 equal parts are **eighths**.",
+      "say": "Names for parts. 2 equal parts are halves. 4 equal parts are fourths. 8 equal parts are eighths."
+    },
+    {
+      "type": "widget",
+      "widget": "fraction-cutter",
+      "md": "Cut the circle in half. Color **one half**.",
+      "props": {
+        "shape": "circle",
+        "cuts": [
+          2
+        ]
+      },
+      "goal": {
+        "type": "shaded",
+        "value": 1,
+        "parts": 2,
+        "hint": "Tap 2 parts, then tap one part to color it."
+      },
+      "say": "Cut the circle in half. Color one half."
+    },
+    {
+      "type": "widget",
+      "widget": "fraction-cutter",
+      "md": "Cut into fourths. Color **three fourths**.",
+      "props": {
+        "shape": "rect"
+      },
+      "goal": {
+        "type": "shaded",
+        "value": 3,
+        "parts": 4,
+        "hint": "Tap 4 parts, then color 3 of them."
+      },
+      "say": "Cut into fourths. Color three fourths."
+    },
+    {
+      "type": "quiz",
+      "question": "A pizza is cut into 4 equal slices. Each slice is one...",
+      "choices": [
+        "half",
+        "fourth",
+        "eighth"
+      ],
+      "answer": 1,
+      "explain": "4 equal parts are fourths.",
+      "skill": "frac.name",
+      "say": "A pizza is cut into 4 equal slices. Each slice is one.."
+    },
+    {
+      "type": "widget",
+      "widget": "fraction-cutter",
+      "md": "Cut the bar into eighths. Color **five eighths**.",
+      "props": {
+        "shape": "bar"
+      },
+      "goal": {
+        "type": "shaded",
+        "value": 5,
+        "parts": 8,
+        "hint": "Tap 8 parts, then color 5."
+      },
+      "say": "Cut the bar into eighths. Color five eighths."
+    },
+    {
+      "type": "quiz",
+      "question": "How many fourths make one whole?",
+      "choices": [
+        "2",
+        "4",
+        "8"
+      ],
+      "answer": 1,
+      "explain": "Four fourths make a whole.",
+      "skill": "frac.name",
+      "say": "How many fourths make one whole?"
+    },
+    {
+      "type": "number",
+      "question": "How many eighths make one whole?",
+      "answer": 8,
+      "explain": "Eight eighths.",
+      "skill": "frac.name",
+      "say": "How many eighths make one whole?"
+    },
+    {
+      "type": "quiz",
+      "question": "Two halves make...",
+      "choices": [
+        "one whole",
+        "one fourth",
+        "two wholes"
+      ],
+      "answer": 0,
+      "explain": "Half and half is the whole thing.",
+      "skill": "frac.name",
+      "say": "Two halves make.."
+    },
+    {
+      "type": "widget",
+      "widget": "fraction-cutter",
+      "md": "This pie has 8 equal slices. Color **two eighths**.",
+      "props": {
+        "shape": "circle",
+        "parts": 8,
+        "cutting": false
+      },
+      "goal": {
+        "type": "shaded",
+        "value": 2,
+        "parts": 8,
+        "hint": "Tap two slices."
+      },
+      "say": "This pie has 8 equal slices. Color two eighths."
+    },
+    {
+      "type": "quiz",
+      "question": "3 of 4 equal parts are colored. That is...",
+      "choices": [
+        "three fourths",
+        "four thirds",
+        "three eighths"
+      ],
+      "answer": 0,
+      "explain": "3 parts out of 4 equal parts.",
+      "skill": "frac.name",
+      "say": "3 of 4 equal parts are colored. That is.."
+    },
+    {
+      "type": "text",
+      "md": "## Fraction namer!\n\nHalves, fourths, eighths.",
+      "say": "Fraction namer!. Halves, fourths, eighths."
+    }
+  ]
+}

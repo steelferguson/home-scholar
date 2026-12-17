@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { goalSupported, isGated, validateWidget } from '../src/components/visual/widgets/kids/goals.js'
 import { initBaseTen, value as blockValue } from '../src/components/visual/widgets/kids/baseTen.js'
 
@@ -10,15 +10,21 @@ import { initBaseTen, value as blockValue } from '../src/components/visual/widge
 const dir = new URL('../public/content/math-ideas/', import.meta.url)
 const files = readdirSync(dir).filter(f => f.endsWith('.json')).sort()
 const lessons = files.map(file => ({ file, raw: readFileSync(new URL(file, dir), 'utf8') }))
-const registry = readFileSync(new URL('../src/components/visual/widgets/index.js', import.meta.url), 'utf8')
+// Widgets registered in widgets/index.js, plus registries spread into it from kids/<strand>/index.js.
+const kidsDir = new URL('../src/components/visual/widgets/kids/', import.meta.url)
+const registry = [new URL('../src/components/visual/widgets/index.js', import.meta.url),
+  ...readdirSync(kidsDir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => new URL(`${d.name}/index.js`, kidsDir))]
+  .filter(u => existsSync(u)).map(u => readFileSync(u, 'utf8')).join('\n')
 const registered = new Set([...registry.matchAll(/^\s+'?([a-z][a-z0-9-]*)'?:\s*[A-Z]\w*,/gm)].map(m => m[1]))
-const seed = readFileSync(new URL('../scripts/seed_math_ideas.sql', import.meta.url), 'utf8')
+const scriptsDir = new URL('../scripts/', import.meta.url)
+const seed = readdirSync(scriptsDir).filter(f => /^seed_math_ideas.*\.sql$/.test(f)).sort()
+  .map(f => readFileSync(new URL(f, scriptsDir), 'utf8')).join('\n')
 const STEP_TYPES = new Set(['text', 'image', 'math', 'quiz', 'number', 'widget', 'video'])
-const SKILL = /^[a-z0-9]+(\.[a-z0-9-]+)+$/
+const SKILL = /^[a-z0-9]+(\.[a-z0-9_-]+)+$/ // practice generator ids use _ (pv.more_less)
 const EM_DASH = '\u2014'
 
-test('seventeen lessons, numbered in order, each listed in the seed', () => {
-  assert.equal(files.length, 17)
+test('at least seventeen lessons, numbered in order, each listed in a seed', () => {
+  assert.ok(files.length >= 17)
   files.forEach((f, i) => assert.equal(f, `lesson_${String(i + 1).padStart(2, '0')}.json`))
   const urls = [...seed.matchAll(/'\/content\/math-ideas\/(lesson_\d+\.json)'/g)].map(m => m[1])
   assert.deepEqual(urls, files)
@@ -115,7 +121,7 @@ test('no em dash in the lessons, the widgets, the kid player, the docs or the se
   const kidDir = new URL('../src/components/visual/widgets/kids/', import.meta.url)
   const texts = [
     ...lessons.map(l => [l.file, l.raw]),
-    ...readdirSync(kidDir).map(f => [f, readFileSync(new URL(f, kidDir), 'utf8')]),
+    ...readdirSync(kidDir).filter(f => f.includes('.')).map(f => [f, readFileSync(new URL(f, kidDir), 'utf8')]),
     ...['../src/components/visual/KidStep.jsx', '../src/components/visual/KidLessonPlayer.jsx', '../docs/KID_WIDGETS.md', '../scripts/seed_math_ideas.sql', './kid-widgets.test.js']
       .map(f => [f, readFileSync(new URL(f, import.meta.url), 'utf8')]),
   ]

@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Word Problems: Draw It",
+  "skills": [
+    "wp.add_sub"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Draw it\n\nA word problem is a story with numbers. Draw it to see what happens. Are things put together, taken away, or compared?",
+      "say": "Draw it. A word problem is a story with numbers. Draw it to see what happens. Are things put together, taken away, or compared?"
+    },
+    {
+      "type": "text",
+      "md": "**Mia has 8 shells. She finds 5 more. How many shells does she have now?**",
+      "say": "Mia has 8 shells. She finds 5 more. How many shells does she have now?"
+    },
+    {
+      "type": "widget",
+      "widget": "ten-frame",
+      "md": "Show Mia's 8 shells, then add 5 more.",
+      "props": {
+        "frames": 2,
+        "start": {
+          "a": 8
+        },
+        "add": "b"
+      },
+      "goal": {
+        "type": "counts",
+        "a": 8,
+        "b": 5,
+        "hint": "Tap 5 empty squares to add blue counters."
+      },
+      "say": "Show Mia's 8 shells, then add 5 more."
+    },
+    {
+      "type": "quiz",
+      "question": "In Mia's story, do we put together or take away?",
+      "choices": [
+        "put together",
+        "take away"
+      ],
+      "answer": 0,
+      "explain": "She finds more, so we add.",
+      "skill": "wp.add_sub",
+      "say": "In Mia's story, do we put together or take away?"
+    },
+    {
+      "type": "number",
+      "question": "8 + 5 = ?",
+      "answer": 13,
+      "explain": "8 + 2 is 10, then 3 more is 13.",
+      "skill": "wp.add_sub",
+      "say": "8 + 5 = ?"
+    },
+    {
+      "type": "text",
+      "md": "## A bar model\n\nA number bond shows the whole and its two parts. Find the part that is missing.",
+      "say": "A bar model. A number bond shows the whole and its two parts. Find the part that is missing."
+    },
+    {
+      "type": "widget",
+      "widget": "number-bond",
+      "md": "Leo had 15 stickers. He gave some away. Now he has 9. How many did he give away?",
+      "props": {
+        "whole": 15,
+        "parts": [
+          9,
+          6
+        ],
+        "missing": 1
+      },
+      "goal": {
+        "type": "solved",
+        "hint": "Which number and 9 make 15?"
+      },
+      "say": "Leo had 15 stickers. He gave some away. Now he has 9. How many did he give away?"
+    },
+    {
+      "type": "quiz",
+      "question": "In Leo's story, which number was unknown?",
+      "choices": [
+        "how many he had at the start",
+        "how many he gave away",
+        "how many he has now"
+      ],
+      "answer": 1,
+      "explain": "We knew the start, 15, and the end, 9.",
+      "skill": "wp.add_sub",
+      "say": "In Leo's story, which number was unknown?"
+    },
+    {
+      "type": "widget",
+      "widget": "counters",
+      "md": "Sam has 12 cars. Ava has 7. How many more cars does Sam have?",
+      "props": {
+        "mode": "compare",
+        "top": 12,
+        "bottom": 7,
+        "topLabel": "Sam",
+        "bottomLabel": "Ava"
+      },
+      "goal": {
+        "type": "matched",
+        "hint": "Tap Match one pair until every car has a partner."
+      },
+      "say": "Sam has 12 cars. Ava has 7. How many more cars does Sam have?"
+    },
+    {
+      "type": "number",
+      "question": "How many more cars does Sam have?",
+      "answer": 5,
+      "explain": "12 - 7 = 5.",
+      "skill": "wp.add_sub",
+      "say": "How many more cars does Sam have?"
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "Some kids were on a bus. 6 got off. Now 14 are on. Work backward: start at 14 and add back the 6.",
+      "props": {
+        "min": 0,
+        "max": 25,
+        "start": 14,
+        "jumps": [
+          1,
+          2,
+          5
+        ],
+        "tickEvery": 1,
+        "labelEvery": 5
+      },
+      "goal": {
+        "type": "land-on",
+        "value": 20,
+        "hint": "Hop 6 forward from 14."
+      },
+      "say": "Some kids were on a bus. 6 got off. Now 14 are on. Work backward: start at 14 and add back the 6."
+    },
+    {
+      "type": "number",
+      "question": "How many kids were on the bus at the start?",
+      "answer": 20,
+      "explain": "14 + 6 = 20.",
+      "skill": "wp.add_sub",
+      "say": "How many kids were on the bus at the start?"
+    },
+    {
+      "type": "text",
+      "md": "## Story solver!\n\nDraw it. Then decide: put together, take away, or compare.",
+      "say": "Story solver!. Draw it. Then decide: put together, take away, or compare."
+    }
+  ]
+}

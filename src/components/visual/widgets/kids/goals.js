@@ -16,6 +16,7 @@ import * as arrayGrid from './arrayGrid.js'
 import * as fairShare from './fairShare.js'
 import * as factFamily from './factFamily.js'
 import * as hundredChart from './hundredChart.js'
+import { STRAND_LOGIC } from './strands/logic.js'
 
 export const KID_WIDGET_LOGIC = {
   'ten-frame': tenFrame,
@@ -28,6 +29,7 @@ export const KID_WIDGET_LOGIC = {
   'fair-share': fairShare,
   'fact-family': factFamily,
   'hundred-chart': hundredChart,
+  ...STRAND_LOGIC,
 }
 
 export function goalSupported(widget, goal) {

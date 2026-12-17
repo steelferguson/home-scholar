@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Hundreds, Tens and Ones",
+  "skills": [
+    "pv.read"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Big numbers\n\nTen ones make a ten. Ten tens make a **hundred**. Let us build big numbers!",
+      "say": "Big numbers. Ten ones make a ten. Ten tens make a hundred. Let us build big numbers!"
+    },
+    {
+      "type": "widget",
+      "widget": "place-value-chart",
+      "md": "**2** hundreds, **3** tens, **4** ones. That is 234.",
+      "props": {
+        "start": 234,
+        "editable": false,
+        "showExpanded": false,
+        "showWord": false
+      },
+      "say": "2 hundreds, 3 tens, 4 ones. That is 234."
+    },
+    {
+      "type": "number",
+      "question": "How many tens are in 234?",
+      "answer": 3,
+      "explain": "The 3 is in the tens place.",
+      "skill": "pv.read",
+      "hint": "Look at the middle digit.",
+      "big": "234",
+      "say": "How many tens are in 234?"
+    },
+    {
+      "type": "widget",
+      "widget": "place-value-chart",
+      "md": "Make **153**: 1 hundred, 5 tens, 3 ones.",
+      "props": {
+        "start": 0,
+        "showExpanded": false,
+        "showWord": false
+      },
+      "goal": {
+        "type": "value",
+        "value": 153,
+        "hint": "Tap + under Hundreds once, Tens 5 times, Ones 3 times."
+      },
+      "say": "Make 153: 1 hundred, 5 tens, 3 ones."
+    },
+    {
+      "type": "quiz",
+      "question": "Which number is 4 hundreds, 0 tens, 6 ones?",
+      "choices": [
+        "46",
+        "406",
+        "460"
+      ],
+      "answer": 1,
+      "explain": "No tens, so a 0 holds the tens place.",
+      "skill": "pv.read",
+      "say": "Which number is 4 hundreds, 0 tens, 6 ones?"
+    },
+    {
+      "type": "text",
+      "md": "## Zero holds the place\n\nIn 406 there are no tens. The 0 keeps the 4 in the hundreds place.",
+      "big": "406",
+      "say": "Zero holds the place. In 406 there are no tens. The 0 keeps the 4 in the hundreds place."
+    },
+    {
+      "type": "widget",
+      "widget": "place-value-chart",
+      "md": "Make **307**.",
+      "props": {
+        "start": 0,
+        "showExpanded": false,
+        "showWord": false
+      },
+      "goal": {
+        "type": "value",
+        "value": 307,
+        "hint": "3 hundreds, 0 tens, 7 ones."
+      },
+      "say": "Make 307."
+    },
+    {
+      "type": "number",
+      "question": "In 582, the 8 means 8 tens. How much is 8 tens?",
+      "answer": 80,
+      "explain": "8 tens is 80.",
+      "skill": "pv.read",
+      "big": "582",
+      "say": "In 582, the 8 means 8 tens. How much is 8 tens?"
+    },
+    {
+      "type": "number",
+      "question": "How many hundreds are in 900?",
+      "answer": 9,
+      "explain": "900 is 9 hundreds.",
+      "skill": "pv.read",
+      "say": "How many hundreds are in 900?"
+    },
+    {
+      "type": "quiz",
+      "question": "What is 6 hundreds, 2 tens, 9 ones?",
+      "choices": [
+        "629",
+        "926",
+        "692"
+      ],
+      "answer": 0,
+      "explain": "Hundreds first: 6, then 2 tens, then 9 ones.",
+      "skill": "pv.read",
+      "say": "What is 6 hundreds, 2 tens, 9 ones?"
+    },
+    {
+      "type": "text",
+      "md": "## Place value pro!\n\nHundreds, tens, ones. Each place tells how many.",
+      "say": "Place value pro!. Hundreds, tens, ones. Each place tells how many."
+    }
+  ]
+}

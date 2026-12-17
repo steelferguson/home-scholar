@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Bigger Units, Fewer Units",
+  "skills": [
+    "meas.length"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Same pencil, two numbers\n\nAn inch is bigger than a centimeter. So it takes **fewer** inches and **more** centimeters to measure the same thing.",
+      "say": "Same pencil, two numbers. An inch is bigger than a centimeter. So it takes fewer inches and more centimeters to measure the same thing."
+    },
+    {
+      "type": "widget",
+      "widget": "ruler-measure",
+      "md": "Count the inches. Then count the centimeters.",
+      "props": {
+        "mode": "units",
+        "object": {
+          "shape": "pencil",
+          "length": 5,
+          "color": "#facc15",
+          "name": "pencil"
+        }
+      },
+      "goal": {
+        "type": "counted",
+        "hint": "Tap Count inches, then Count centimeters."
+      },
+      "say": "Count the inches. Then count the centimeters."
+    },
+    {
+      "type": "quiz",
+      "question": "Which number was bigger?",
+      "choices": [
+        "the inches",
+        "the centimeters"
+      ],
+      "answer": 1,
+      "explain": "5 inches, about 13 centimeters.",
+      "skill": "meas.length",
+      "say": "Which number was bigger?"
+    },
+    {
+      "type": "quiz",
+      "question": "Why are there more centimeters?",
+      "choices": [
+        "centimeters are smaller",
+        "centimeters are bigger",
+        "the pencil grew"
+      ],
+      "answer": 0,
+      "explain": "Small units fit more times.",
+      "skill": "meas.length",
+      "say": "Why are there more centimeters?"
+    },
+    {
+      "type": "widget",
+      "widget": "ruler-measure",
+      "md": "Try it with a crayon.",
+      "props": {
+        "mode": "units",
+        "object": {
+          "shape": "crayon",
+          "length": 3,
+          "color": "#ef4444",
+          "name": "crayon"
+        }
+      },
+      "goal": {
+        "type": "counted",
+        "hint": "Tap both Count buttons."
+      },
+      "say": "Try it with a crayon."
+    },
+    {
+      "type": "quiz",
+      "question": "A table is 4 feet long. In inches, the number will be...",
+      "choices": [
+        "more than 4",
+        "less than 4",
+        "exactly 4"
+      ],
+      "answer": 0,
+      "explain": "Inches are smaller than feet, so you need more of them.",
+      "skill": "meas.length",
+      "say": "A table is 4 feet long. In inches, the number will be.."
+    },
+    {
+      "type": "quiz",
+      "question": "Which unit needs the fewest to measure a car?",
+      "choices": [
+        "inches",
+        "feet",
+        "centimeters"
+      ],
+      "answer": 1,
+      "explain": "Feet are the biggest unit here.",
+      "skill": "meas.length",
+      "say": "Which unit needs the fewest to measure a car?"
+    },
+    {
+      "type": "number",
+      "question": "1 foot is 12 inches. How many inches are in 2 feet?",
+      "answer": 24,
+      "explain": "12 + 12 = 24.",
+      "skill": "meas.length",
+      "say": "1 foot is 12 inches. How many inches are in 2 feet?"
+    },
+    {
+      "type": "quiz",
+      "question": "A rope is 3 meters long. In centimeters it is...",
+      "choices": [
+        "3",
+        "30",
+        "300"
+      ],
+      "answer": 2,
+      "explain": "Each meter is 100 centimeters.",
+      "skill": "meas.length",
+      "say": "A rope is 3 meters long. In centimeters it is.."
+    },
+    {
+      "type": "text",
+      "md": "## Unit smart!\n\nBigger units, fewer of them. Smaller units, more of them.",
+      "say": "Unit smart!. Bigger units, fewer of them. Smaller units, more of them."
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Putting Shapes Together and Taking Them Apart",
+  "skills": [
+    "geo.compose"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Shapes inside shapes\n\nSmall shapes can fit together to make a bigger shape. Big shapes can be cut into smaller ones.",
+      "say": "Shapes inside shapes. Small shapes can fit together to make a bigger shape. Big shapes can be cut into smaller ones."
+    },
+    {
+      "type": "widget",
+      "widget": "shape-builder",
+      "md": "Add triangles to fill the square.",
+      "props": {
+        "mode": "compose",
+        "figure": "square-2-triangles"
+      },
+      "goal": {
+        "type": "filled",
+        "hint": "Tap Add a triangle until the square is full."
+      },
+      "say": "Add triangles to fill the square."
+    },
+    {
+      "type": "quiz",
+      "question": "2 triangles made a...",
+      "choices": [
+        "square",
+        "circle",
+        "hexagon"
+      ],
+      "answer": 0,
+      "explain": "Two triangles fit into a square.",
+      "skill": "geo.compose",
+      "say": "2 triangles made a.."
+    },
+    {
+      "type": "widget",
+      "widget": "shape-builder",
+      "md": "Fill the rectangle with squares. Then take it apart.",
+      "props": {
+        "mode": "compose",
+        "figure": "rectangle-2-squares"
+      },
+      "goal": {
+        "type": "apart",
+        "hint": "Fill it, then tap Take it apart."
+      },
+      "say": "Fill the rectangle with squares. Then take it apart."
+    },
+    {
+      "type": "widget",
+      "widget": "shape-builder",
+      "md": "Fill the hexagon with triangles.",
+      "props": {
+        "mode": "compose",
+        "figure": "hexagon-6-triangles"
+      },
+      "goal": {
+        "type": "filled",
+        "hint": "Keep tapping Add a triangle."
+      },
+      "say": "Fill the hexagon with triangles."
+    },
+    {
+      "type": "number",
+      "question": "How many triangles make the hexagon?",
+      "answer": 6,
+      "explain": "6 triangles meet in the middle.",
+      "skill": "geo.compose",
+      "say": "How many triangles make the hexagon?"
+    },
+    {
+      "type": "widget",
+      "widget": "shape-builder",
+      "md": "Now fill a hexagon with trapezoids.",
+      "props": {
+        "mode": "compose",
+        "figure": "hexagon-2-trapezoids"
+      },
+      "goal": {
+        "type": "filled",
+        "hint": "Tap Add a trapezoid."
+      },
+      "say": "Now fill a hexagon with trapezoids."
+    },
+    {
+      "type": "widget",
+      "widget": "shape-builder",
+      "md": "And with rhombuses.",
+      "props": {
+        "mode": "compose",
+        "figure": "hexagon-3-rhombuses"
+      },
+      "goal": {
+        "type": "filled",
+        "hint": "Tap Add a rhombus."
+      },
+      "say": "And with rhombuses."
+    },
+    {
+      "type": "quiz",
+      "question": "Which can make a hexagon?",
+      "choices": [
+        "2 trapezoids",
+        "2 squares",
+        "2 circles"
+      ],
+      "answer": 0,
+      "explain": "Two trapezoids fit together into a hexagon.",
+      "skill": "geo.compose",
+      "say": "Which can make a hexagon?"
+    },
+    {
+      "type": "number",
+      "question": "A trapezoid is made of 3 triangles. How many triangles are in 2 trapezoids?",
+      "answer": 6,
+      "explain": "3 + 3 = 6.",
+      "skill": "geo.compose",
+      "say": "A trapezoid is made of 3 triangles. How many triangles are in 2 trapezoids?"
+    },
+    {
+      "type": "quiz",
+      "question": "Cut a square from corner to corner. You get 2...",
+      "choices": [
+        "triangles",
+        "squares",
+        "circles"
+      ],
+      "answer": 0,
+      "explain": "Remember the first puzzle?",
+      "skill": "geo.compose",
+      "say": "Cut a square from corner to corner. You get 2.."
+    },
+    {
+      "type": "text",
+      "md": "## Shape puzzler!\n\nShapes can be put together and taken apart.",
+      "say": "Shape puzzler!. Shapes can be put together and taken apart."
+    }
+  ]
+}

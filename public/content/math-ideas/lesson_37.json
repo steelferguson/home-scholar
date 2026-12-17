@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Estimating Length",
+  "skills": [
+    "meas.length"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Make a smart guess\n\nAn **estimate** is a smart guess. Use things you know. A paper clip is about 1 inch. A big step is about 1 meter.",
+      "say": "Make a smart guess. An estimate is a smart guess. Use things you know. A paper clip is about 1 inch. A big step is about 1 meter."
+    },
+    {
+      "type": "quiz",
+      "question": "About how long is a new crayon?",
+      "choices": [
+        "about 3 inches",
+        "about 30 inches",
+        "about 3 feet"
+      ],
+      "answer": 0,
+      "explain": "A crayon fits in your hand.",
+      "skill": "meas.length",
+      "say": "About how long is a new crayon?"
+    },
+    {
+      "type": "quiz",
+      "question": "About how tall is a door?",
+      "choices": [
+        "about 2 meters",
+        "about 2 centimeters",
+        "about 20 meters"
+      ],
+      "answer": 0,
+      "explain": "A door is taller than a grown-up.",
+      "skill": "meas.length",
+      "say": "About how tall is a door?"
+    },
+    {
+      "type": "widget",
+      "widget": "ruler-measure",
+      "md": "Guess first: how many inches long is the block? Then slide it to 0 and check.",
+      "props": {
+        "unit": "in",
+        "max": 8,
+        "start": 1,
+        "showReading": false,
+        "object": {
+          "shape": "block",
+          "length": 6,
+          "color": "#a78bfa",
+          "name": "block"
+        }
+      },
+      "goal": {
+        "type": "aligned",
+        "hint": "Tap ◀ until the block starts at 0."
+      },
+      "say": "Guess first: how many inches long is the block? Then slide it to 0 and check."
+    },
+    {
+      "type": "number",
+      "question": "How long is the block, in inches?",
+      "answer": 6,
+      "explain": "It ends at 6.",
+      "skill": "meas.length",
+      "say": "How long is the block, in inches?"
+    },
+    {
+      "type": "quiz",
+      "question": "A pencil is about...",
+      "choices": [
+        "7 inches",
+        "70 inches",
+        "7 feet"
+      ],
+      "answer": 0,
+      "explain": "7 feet would be taller than a grown-up!",
+      "skill": "meas.length",
+      "say": "A pencil is about.."
+    },
+    {
+      "type": "quiz",
+      "question": "A good estimate for a book's length is...",
+      "choices": [
+        "about 1 meter",
+        "about 25 centimeters",
+        "about 5 centimeters"
+      ],
+      "answer": 1,
+      "explain": "A book is a bit longer than a ruler is wide... about 25 cm.",
+      "skill": "meas.length",
+      "say": "A good estimate for a book's length is.."
+    },
+    {
+      "type": "number",
+      "question": "You guessed 4 inches. The real length is 6 inches. How far off was the guess?",
+      "answer": 2,
+      "explain": "6 - 4 = 2.",
+      "skill": "meas.length",
+      "say": "You guessed 4 inches. The real length is 6 inches. How far off was the guess?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which is the best unit for the length of a room?",
+      "choices": [
+        "inches",
+        "feet",
+        "centimeters"
+      ],
+      "answer": 1,
+      "explain": "A room is many feet long. Inches would be a huge number.",
+      "skill": "meas.length",
+      "say": "Which is the best unit for the length of a room?"
+    },
+    {
+      "type": "text",
+      "md": "## Great guesser!\n\nEstimate first, then measure to check.",
+      "say": "Great guesser!. Estimate first, then measure to check."
+    }
+  ]
+}

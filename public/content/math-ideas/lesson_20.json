@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Comparing Numbers",
+  "skills": [
+    "pv.compare"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Which is bigger?\n\nTo compare numbers, start with the biggest place. Hundreds first!",
+      "say": "Which is bigger?. To compare numbers, start with the biggest place. Hundreds first!"
+    },
+    {
+      "type": "text",
+      "md": "## The signs\n\n**>** means greater than. **<** means less than. **=** means equal. The open side faces the bigger number.",
+      "big": "7 > 3",
+      "say": "The signs. Greater than, less than, and equal to. The open side faces the bigger number. 7 is greater than 3."
+    },
+    {
+      "type": "widget",
+      "widget": "compare-numbers",
+      "md": "Compare **345** and **354**. Tap the right sign.",
+      "props": {
+        "a": 345,
+        "b": 354
+      },
+      "goal": {
+        "type": "solved",
+        "hint": "The hundreds match. Look at the tens: 4 tens and 5 tens."
+      },
+      "say": "Compare 345 and 354. Tap the right sign."
+    },
+    {
+      "type": "widget",
+      "widget": "compare-numbers",
+      "md": "Compare **612** and **589**.",
+      "props": {
+        "a": 612,
+        "b": 589
+      },
+      "goal": {
+        "type": "solved",
+        "hint": "Look at the hundreds first: 6 and 5."
+      },
+      "say": "Compare 612 and 589."
+    },
+    {
+      "type": "quiz",
+      "question": "Which is true?",
+      "choices": [
+        "420 > 402",
+        "420 < 402",
+        "420 = 402"
+      ],
+      "answer": 0,
+      "explain": "The tens decide: 2 tens is more than 0 tens.",
+      "skill": "pv.compare",
+      "say": "Which is true? 420 is greater than 402. 420 is less than 402. Or 420 equals 402."
+    },
+    {
+      "type": "widget",
+      "widget": "compare-numbers",
+      "md": "Compare **78** and **87**.",
+      "props": {
+        "a": 78,
+        "b": 87
+      },
+      "goal": {
+        "type": "solved",
+        "hint": "Look at the tens: 7 and 8."
+      },
+      "say": "Compare 78 and 87."
+    },
+    {
+      "type": "widget",
+      "widget": "compare-numbers",
+      "md": "Compare **250** and **250**.",
+      "props": {
+        "a": 250,
+        "b": 250,
+        "showBlocks": false
+      },
+      "goal": {
+        "type": "solved",
+        "hint": "Every place is the same."
+      },
+      "say": "Compare 250 and 250."
+    },
+    {
+      "type": "quiz",
+      "question": "Which number is greater than 563?",
+      "choices": [
+        "536",
+        "499",
+        "571"
+      ],
+      "answer": 2,
+      "explain": "571 has 7 tens. 563 has only 6 tens.",
+      "skill": "pv.compare",
+      "say": "Which number is greater than 563?"
+    },
+    {
+      "type": "quiz",
+      "question": "999 ? 1,000",
+      "choices": [
+        "<",
+        ">",
+        "="
+      ],
+      "answer": 0,
+      "explain": "1,000 has a thousand. 999 does not.",
+      "skill": "pv.compare",
+      "big": "999 ? 1,000",
+      "say": "Which sign goes between 999 and 1,000?"
+    },
+    {
+      "type": "number",
+      "question": "How much bigger is 350 than 340?",
+      "answer": 10,
+      "explain": "350 has one more ten.",
+      "skill": "pv.compare",
+      "say": "How much bigger is 350 than 340?"
+    },
+    {
+      "type": "text",
+      "md": "## Compare champ!\n\nStart at the biggest place. The first place that is different decides.",
+      "say": "Compare champ!. Start at the biggest place. The first place that is different decides."
+    }
+  ]
+}

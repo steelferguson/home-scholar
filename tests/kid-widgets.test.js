@@ -235,7 +235,7 @@ test('hundred chart: pattern squares color, others wiggle', () => {
 })
 
 test('goal contract: gating and unknown goals never lock', () => {
-  assert.equal(Object.keys(KID_WIDGET_LOGIC).length, 10)
+  assert.ok(['ten-frame', 'number-line', 'base-ten-blocks', 'number-bond', 'counters', 'equal-groups', 'array-grid', 'fair-share', 'fact-family', 'hundred-chart'].every(id => KID_WIDGET_LOGIC[id]))
   assert.ok(isGated({ type: 'widget', widget: 'ten-frame', goal: { type: 'total', value: 10 } }))
   assert.equal(isGated({ type: 'widget', widget: 'ten-frame', goal: { type: 'dance' } }), false)
   assert.equal(isGated({ type: 'widget', widget: 'mystery', goal: { type: 'total' } }), false)

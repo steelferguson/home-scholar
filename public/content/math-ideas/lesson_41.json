@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Naming Polygons",
+  "skills": [
+    "geo.shapes"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Shape names\n\nThe name tells the number of sides. **Tri** means 3. **Penta** means 5. **Hexa** means 6. **Octa** means 8.",
+      "say": "Shape names. The name tells the number of sides. Tri means 3. Penta means 5. Hexa means 6. Octa means 8."
+    },
+    {
+      "type": "widget",
+      "widget": "shape-builder",
+      "md": "Tap shapes to see their names.",
+      "props": {
+        "mode": "polygons",
+        "sides": [
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          12
+        ]
+      },
+      "goal": {
+        "type": "seen",
+        "value": 4,
+        "hint": "Tap 4 different shapes."
+      },
+      "say": "Tap shapes to see their names."
+    },
+    {
+      "type": "quiz",
+      "question": "An octagon has how many sides?",
+      "choices": [
+        "6",
+        "8",
+        "10"
+      ],
+      "answer": 1,
+      "explain": "Octa means 8, like an octopus.",
+      "skill": "geo.shapes",
+      "say": "An octagon has how many sides?"
+    },
+    {
+      "type": "quiz",
+      "question": "A stop sign has 8 sides. It is an...",
+      "choices": [
+        "octagon",
+        "hexagon",
+        "decagon"
+      ],
+      "answer": 0,
+      "explain": "8 sides: octagon.",
+      "skill": "geo.shapes",
+      "say": "A stop sign has 8 sides. It is an.."
+    },
+    {
+      "type": "number",
+      "question": "A decagon has 10 sides. How many vertices?",
+      "answer": 10,
+      "explain": "Sides and vertices match.",
+      "skill": "geo.shapes",
+      "say": "A decagon has 10 sides. How many vertices?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which shape has 12 sides?",
+      "choices": [
+        "dodecagon",
+        "decagon",
+        "pentagon"
+      ],
+      "answer": 0,
+      "explain": "A dodecagon has 12.",
+      "skill": "geo.shapes",
+      "say": "Which shape has 12 sides?"
+    },
+    {
+      "type": "widget",
+      "widget": "shape-builder",
+      "md": "A heptagon has 7 sides. Tap all three.",
+      "props": {
+        "mode": "polygons",
+        "sides": [
+          5,
+          6,
+          7
+        ]
+      },
+      "goal": {
+        "type": "seen",
+        "value": 3,
+        "hint": "Tap each of the three shapes."
+      },
+      "say": "A heptagon has 7 sides. Tap all three."
+    },
+    {
+      "type": "quiz",
+      "question": "A shape has 5 vertices. It is a...",
+      "choices": [
+        "hexagon",
+        "pentagon",
+        "quadrilateral"
+      ],
+      "answer": 1,
+      "explain": "5 vertices, 5 sides: pentagon.",
+      "skill": "geo.shapes",
+      "say": "A shape has 5 vertices. It is a.."
+    },
+    {
+      "type": "number",
+      "question": "How many more sides does a hexagon have than a triangle?",
+      "answer": 3,
+      "explain": "6 - 3 = 3.",
+      "skill": "geo.shapes",
+      "say": "How many more sides does a hexagon have than a triangle?"
+    },
+    {
+      "type": "quiz",
+      "question": "A square and a rectangle are both...",
+      "choices": [
+        "quadrilaterals",
+        "pentagons",
+        "triangles"
+      ],
+      "answer": 0,
+      "explain": "They both have 4 sides.",
+      "skill": "geo.shapes",
+      "say": "A square and a rectangle are both.."
+    },
+    {
+      "type": "text",
+      "md": "## Name that shape!\n\nCount the sides, then say the name.",
+      "say": "Name that shape!. Count the sides, then say the name."
+    }
+  ]
+}

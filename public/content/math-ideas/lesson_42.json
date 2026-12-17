@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Solid Shapes",
+  "skills": [
+    "geo.solids"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Solid shapes\n\nSolid shapes are not flat. You can hold them. A ball is a **sphere**. A box is a **rectangular prism**.",
+      "say": "Solid shapes. Solid shapes are not flat. You can hold them. A ball is a sphere. A box is a rectangular prism."
+    },
+    {
+      "type": "widget",
+      "widget": "shape-builder",
+      "md": "Tap a solid, then tap **Count its parts**. Do three.",
+      "props": {
+        "mode": "solids"
+      },
+      "goal": {
+        "type": "explored",
+        "value": 3,
+        "hint": "Tap a solid name, then Count its parts. Do it for three solids."
+      },
+      "say": "Tap a solid, then tap Count its parts. Do three."
+    },
+    {
+      "type": "quiz",
+      "question": "Which solid has 6 square faces?",
+      "choices": [
+        "cube",
+        "cylinder",
+        "cone"
+      ],
+      "answer": 0,
+      "explain": "A cube is made of 6 squares.",
+      "skill": "geo.solids",
+      "say": "Which solid has 6 square faces?"
+    },
+    {
+      "type": "number",
+      "question": "How many vertices does a cube have?",
+      "answer": 8,
+      "explain": "4 on top and 4 on the bottom.",
+      "skill": "geo.solids",
+      "say": "How many vertices does a cube have?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which solid can roll?",
+      "choices": [
+        "cube",
+        "cylinder",
+        "rectangular prism"
+      ],
+      "answer": 1,
+      "explain": "A cylinder has a curved side.",
+      "skill": "geo.solids",
+      "say": "Which solid can roll?"
+    },
+    {
+      "type": "widget",
+      "widget": "shape-builder",
+      "md": "Look at these three.",
+      "props": {
+        "mode": "solids",
+        "solids": [
+          "tri_prism",
+          "rect_prism",
+          "cone"
+        ]
+      },
+      "goal": {
+        "type": "explored",
+        "value": 3,
+        "hint": "Count the parts of all three."
+      },
+      "say": "Look at these three."
+    },
+    {
+      "type": "number",
+      "question": "How many faces does a triangular prism have?",
+      "answer": 5,
+      "explain": "2 triangles and 3 rectangles.",
+      "skill": "geo.solids",
+      "say": "How many faces does a triangular prism have?"
+    },
+    {
+      "type": "quiz",
+      "question": "A can of soup is shaped like a...",
+      "choices": [
+        "cone",
+        "sphere",
+        "cylinder"
+      ],
+      "answer": 2,
+      "explain": "A can has 2 round flat faces.",
+      "skill": "geo.solids",
+      "say": "A can of soup is shaped like a.."
+    },
+    {
+      "type": "quiz",
+      "question": "Which solid has no flat faces?",
+      "choices": [
+        "sphere",
+        "cube",
+        "cylinder"
+      ],
+      "answer": 0,
+      "explain": "A sphere is curved all over.",
+      "skill": "geo.solids",
+      "say": "Which solid has no flat faces?"
+    },
+    {
+      "type": "number",
+      "question": "How many edges does a cube have?",
+      "answer": 12,
+      "explain": "4 on top, 4 on the bottom, 4 going up.",
+      "skill": "geo.solids",
+      "say": "How many edges does a cube have?"
+    },
+    {
+      "type": "quiz",
+      "question": "An ice cream cone is shaped like a...",
+      "choices": [
+        "cylinder",
+        "cone",
+        "prism"
+      ],
+      "answer": 1,
+      "explain": "One round face and a point.",
+      "skill": "geo.solids",
+      "say": "An ice cream cone is shaped like a.."
+    },
+    {
+      "type": "text",
+      "md": "## Solid work!\n\nFaces, edges and vertices tell solids apart.",
+      "say": "Solid work!. Faces, edges and vertices tell solids apart."
+    }
+  ]
+}

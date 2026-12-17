@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Expanded Form and Word Form",
+  "skills": [
+    "pv.read"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Three ways to write a number\n\nStandard form: 347. Expanded form: 300 + 40 + 7. Word form: three hundred forty-seven.",
+      "say": "Three ways to write a number. Standard form: 347. Expanded form: 300 + 40 + 7. Word form: three hundred forty-seven."
+    },
+    {
+      "type": "widget",
+      "widget": "place-value-chart",
+      "md": "Look at all three forms of 347.",
+      "props": {
+        "start": 347,
+        "editable": false
+      },
+      "say": "Look at all three forms of 347."
+    },
+    {
+      "type": "widget",
+      "widget": "place-value-chart",
+      "md": "Make the number for **500 + 20 + 8**.",
+      "big": "500 + 20 + 8",
+      "props": {
+        "start": 0
+      },
+      "goal": {
+        "type": "expanded",
+        "parts": [
+          500,
+          20,
+          8
+        ],
+        "hint": "500 is 5 hundreds. 20 is 2 tens. 8 is 8 ones."
+      },
+      "say": "Make the number for 500 + 20 + 8."
+    },
+    {
+      "type": "quiz",
+      "question": "What is 600 + 40 + 1?",
+      "choices": [
+        "641",
+        "6401",
+        "614"
+      ],
+      "answer": 0,
+      "explain": "6 hundreds, 4 tens, 1 one.",
+      "skill": "pv.read",
+      "big": "600 + 40 + 1",
+      "say": "What is 600 + 40 + 1?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which is the expanded form of 258?",
+      "choices": [
+        "2 + 5 + 8",
+        "200 + 50 + 8",
+        "20 + 50 + 8"
+      ],
+      "answer": 1,
+      "explain": "The 2 is worth 200 and the 5 is worth 50.",
+      "skill": "pv.read",
+      "big": "258",
+      "say": "Which is the expanded form of 258?"
+    },
+    {
+      "type": "widget",
+      "widget": "place-value-chart",
+      "md": "Make **seven hundred nine**.",
+      "props": {
+        "start": 0
+      },
+      "goal": {
+        "type": "value",
+        "value": 709,
+        "hint": "7 hundreds, 0 tens, 9 ones."
+      },
+      "say": "Make seven hundred nine."
+    },
+    {
+      "type": "quiz",
+      "question": "Which number is two hundred sixty?",
+      "choices": [
+        "206",
+        "260",
+        "2,060"
+      ],
+      "answer": 1,
+      "explain": "Sixty is 6 tens, so 260.",
+      "skill": "pv.read",
+      "say": "Which number is two hundred sixty?"
+    },
+    {
+      "type": "number",
+      "question": "300 + ? + 4 = 374",
+      "answer": 70,
+      "explain": "The 7 in 374 is 7 tens, which is 70.",
+      "skill": "pv.read",
+      "big": "300 + ? + 4 = 374",
+      "say": "300 plus what plus 4 equals 374?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which words name 815?",
+      "choices": [
+        "eight hundred fifteen",
+        "eight hundred fifty",
+        "eighty-one five"
+      ],
+      "answer": 0,
+      "explain": "800 is eight hundred, 15 is fifteen.",
+      "skill": "pv.read",
+      "big": "815",
+      "say": "Which words name 815?"
+    },
+    {
+      "type": "number",
+      "question": "435 = 4 hundreds, ? tens, 5 ones",
+      "answer": 3,
+      "explain": "The 3 is in the tens place.",
+      "skill": "pv.read",
+      "big": "400 + 30 + 5",
+      "say": "435 is 4 hundreds, how many tens, and 5 ones?"
+    },
+    {
+      "type": "text",
+      "md": "## Number writer!\n\nStandard, expanded and word form all name the same number.",
+      "say": "Number writer!. Standard, expanded and word form all name the same number."
+    }
+  ]
+}

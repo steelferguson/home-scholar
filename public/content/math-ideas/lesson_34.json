@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "One Dollar",
+  "skills": [
+    "money.count"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## One dollar\n\n100 cents make **one dollar**: $1.00.",
+      "big": "100¢ = $1.00",
+      "say": "One dollar. 100 cents make one dollar."
+    },
+    {
+      "type": "widget",
+      "widget": "coin-tray",
+      "md": "Make **$1.00** with quarters.",
+      "props": {
+        "coins": [
+          25
+        ],
+        "showDollars": true
+      },
+      "goal": {
+        "type": "amount",
+        "value": 100,
+        "hint": "Tap the quarter 4 times: 25, 50, 75, 100."
+      },
+      "say": "Make one dollar with quarters."
+    },
+    {
+      "type": "number",
+      "question": "How many quarters make a dollar?",
+      "answer": 4,
+      "explain": "25, 50, 75, 100.",
+      "skill": "money.count",
+      "say": "How many quarters make a dollar?"
+    },
+    {
+      "type": "widget",
+      "widget": "coin-tray",
+      "md": "Now make a dollar with dimes.",
+      "props": {
+        "coins": [
+          10
+        ],
+        "showDollars": true
+      },
+      "goal": {
+        "type": "amount",
+        "value": 100,
+        "hint": "Count by 10s to 100."
+      },
+      "say": "Now make a dollar with dimes."
+    },
+    {
+      "type": "number",
+      "question": "How many dimes make a dollar?",
+      "answer": 10,
+      "explain": "Ten 10s make 100.",
+      "skill": "money.count",
+      "say": "How many dimes make a dollar?"
+    },
+    {
+      "type": "widget",
+      "widget": "coin-tray",
+      "md": "Make **$1.00** any way you like.",
+      "props": {
+        "showDollars": true
+      },
+      "goal": {
+        "type": "amount",
+        "value": 100,
+        "hint": "Try 2 quarters, 4 dimes and 2 nickels."
+      },
+      "say": "Make one dollar any way you like."
+    },
+    {
+      "type": "quiz",
+      "question": "Which is one dollar?",
+      "choices": [
+        "10 nickels",
+        "4 quarters",
+        "10 pennies"
+      ],
+      "answer": 1,
+      "explain": "4 quarters is 100 cents.",
+      "skill": "money.count",
+      "say": "Which is one dollar?"
+    },
+    {
+      "type": "number",
+      "question": "You have 75¢. How many more cents make a dollar?",
+      "answer": 25,
+      "explain": "75 + 25 = 100.",
+      "skill": "money.count",
+      "say": "You have 75 cents. How many more cents make a dollar?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which is more: $1.00 or 90¢?",
+      "choices": [
+        "$1.00",
+        "90¢",
+        "they are equal"
+      ],
+      "answer": 0,
+      "explain": "$1.00 is 100 cents.",
+      "skill": "money.count",
+      "say": "Which is more: one dollar, or 90 cents?"
+    },
+    {
+      "type": "number",
+      "question": "How many nickels make a dollar?",
+      "answer": 20,
+      "explain": "Count by 5s to 100: twenty nickels.",
+      "skill": "money.count",
+      "say": "How many nickels make a dollar?"
+    },
+    {
+      "type": "text",
+      "md": "## Dollar!\n\n100 cents is one dollar.",
+      "say": "Dollar!. 100 cents is one dollar."
+    }
+  ]
+}
