@@ -47,6 +47,9 @@ export function numberWords(n) {
   return `${ONES[Math.floor(n / 1000)]} thousand` + (n % 1000 ? ` ${numberWords(n % 1000)}` : '')
 }
 
+// "1 ten", "3 tens", "0 ones".
+export const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
+
 // Digits by place: placeDigits(456) -> { thousands: 0, hundreds: 4, tens: 5, ones: 6 }
 export const placeDigits = (n) => ({
   thousands: Math.floor(n / 1000), hundreds: Math.floor(n / 100) % 10, tens: Math.floor(n / 10) % 10, ones: n % 10,

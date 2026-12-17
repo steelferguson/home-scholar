@@ -1,4 +1,4 @@
-import { fmt, expanded, numberWords, placeDigits, pickChoices } from '../item.js'
+import { fmt, expanded, numberWords, placeDigits, pickChoices, count } from '../item.js'
 
 // pv.read: hundreds, tens and ones to a number, expanded form, word form, up to 1,200.
 // Level ladder (`from` = first level the form appears):
@@ -29,7 +29,7 @@ export function generatePvRead({ level, rng }) {
         prompt: 'What number do the blocks show?',
         display: { kind: 'base_ten', hundreds: 0, tens: d.tens, ones: d.ones },
         answerType: 'number', answer: n,
-        explanation: `${d.tens} tens and ${d.ones} ones make ${n}.`,
+        explanation: `${count(d.tens, 'ten')} and ${count(d.ones, 'one')} make ${n}.`,
         tags: { form: form.name },
       }
     }
@@ -40,7 +40,7 @@ export function generatePvRead({ level, rng }) {
         prompt: 'What number do the blocks show?',
         display: { kind: 'base_ten', hundreds: d.hundreds, tens: d.tens, ones: d.ones },
         answerType: 'number', answer: n,
-        explanation: `${d.hundreds} hundreds, ${d.tens} tens and ${d.ones} ones make ${n}.`,
+        explanation: `${count(d.hundreds, 'hundred')}, ${count(d.tens, 'ten')} and ${count(d.ones, 'one')} make ${n}.`,
         tags: { form: form.name },
       }
     }
@@ -112,9 +112,9 @@ export function generatePvRead({ level, rng }) {
       if (n > 1200) return null
       return {
         prompt: 'What number is this?',
-        display: { kind: 'text', text: `${hundreds} hundreds, ${tens} tens, ${ones} ones` },
+        display: { kind: 'text', text: `${count(hundreds, 'hundred')}, ${tens} tens, ${count(ones, 'one')}` },
         answerType: 'number', answer: n,
-        explanation: `${tens} tens is 1 hundred and ${tens - 10} tens, so the number is ${fmt(n)}.`,
+        explanation: `${tens} tens is 1 hundred and ${count(tens - 10, 'ten')}, so the number is ${fmt(n)}.`,
         tags: { form: form.name },
       }
     }

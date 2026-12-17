@@ -30,9 +30,9 @@ export function Pictograph({ title, categories }) {
     <table className="w-full border-collapse">
       <tbody>
         {categories.map((c) => <tr key={c.label} className="border-t-2 border-teal-100 first:border-t-0">
-          <th scope="row" className="text-left align-middle pr-2 py-1.5 w-24 sm:w-32 text-base sm:text-lg font-extrabold text-teal-900 whitespace-nowrap">{c.label}</th>
+          <th scope="row" className="text-left align-middle pr-2 py-1.5 w-16 sm:w-32 text-[15px] sm:text-lg font-extrabold text-teal-900 whitespace-nowrap">{c.label}</th>
           <td className="py-1.5 border-l-2 border-teal-200 pl-2">
-            <span className="flex flex-wrap gap-x-0.5 text-[22px] sm:text-[28px] leading-tight" aria-label={`${c.value} ${c.label}`}>
+            <span className="flex flex-wrap sm:gap-x-0.5 text-[16px] sm:text-[24px] leading-tight" aria-label={`${c.value} ${c.label}`}>
               {Array.from({ length: c.value }, (_, i) => <span key={i} aria-hidden="true">{c.emoji}</span>)}
             </span>
           </td>

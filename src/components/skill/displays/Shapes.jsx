@@ -36,8 +36,8 @@ const SOLID_ART = {
   rect_prism: () => prism(20, 95, 130, 70, 32, 28),
   tri_prism: () => <g stroke={LINE} strokeWidth="3" strokeLinejoin="round">
     <path d="M60 60 L140 45 L180 140 L100 155 Z" fill={SIDE} />
+    <path d="M140 45 L180 140" fill="none" />
     <path d="M20 155 L60 60 L100 155 Z" fill={FRONT} />
-    <path d="M20 155 L100 155 L180 140 L140 140" fill="none" />
   </g>,
   cylinder: () => <g stroke={LINE} strokeWidth="3">
     <path d="M50 50 V150 A50 16 0 0 0 150 150 V50" fill={FRONT} />

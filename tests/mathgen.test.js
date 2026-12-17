@@ -36,9 +36,9 @@ const int = (s) => Number(String(s).replace(/,/g, ''))
 function valueOf(text) {
   if (/^[\d,]+$/.test(text)) return int(text)
   if (text.includes('+')) return text.split('+').reduce((s, p) => s + int(p.trim()), 0)
-  if (/hundreds|tens|ones/.test(text)) {
+  if (/\d+ (hundred|ten|one)/.test(text)) {
     let v = 0
-    for (const m of text.matchAll(/(\d+) (hundreds|tens|ones)/g)) v += Number(m[1]) * { hundreds: 100, tens: 10, ones: 1 }[m[2]]
+    for (const m of text.matchAll(/(\d+) (hundred|ten|one)s?\b/g)) v += Number(m[1]) * { hundred: 100, ten: 10, one: 1 }[m[2]]
     return v
   }
   return parseWords(text)
@@ -360,6 +360,13 @@ test('every item is well formed', () => {
     assert.ok(answerLabel(item) !== null || item.choices[item.answer].display, `${at} no answer label`)
     // Round-trips through JSON (items are data, not functions).
     assert.deepEqual(JSON.parse(JSON.stringify(item)), item, at)
+  }
+})
+
+test('place names agree in number: 1 ten, 2 tens', () => {
+  for (const x of ALL) {
+    const raw = JSON.stringify(x.item)
+    assert.ok(!/\b1 (hundreds|tens|ones)\b/.test(raw), `${where(x)}: ${raw.slice(0, 160)}`)
   }
 })
 

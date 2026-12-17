@@ -16,14 +16,15 @@ export default function Clock({ hour, minute, size = 'w-52 h-52 sm:w-64 sm:h-64'
       return <line key={i} x1={100 + inner * Math.cos(r)} y1={100 + inner * Math.sin(r)} x2={100 + 91 * Math.cos(r)} y2={100 + 91 * Math.sin(r)}
         stroke="#134e4a" strokeWidth={big ? 3 : 1.2} />
     })}
+    <line x1="100" y1="100" {...hand(minuteAngle, 82)} stroke="#2563eb" strokeWidth="5" strokeLinecap="round" data-testid="minute-hand" />
+    <line x1="100" y1="100" {...hand(hourAngle, 48)} stroke="#dc2626" strokeWidth="9" strokeLinecap="round" data-testid="hour-hand" />
+    {/* Numbers sit over the hands with a white halo, so a hand never hides one. */}
     {Array.from({ length: 12 }, (_, i) => {
       const n = i + 1
       const r = (n * 30 - 90) * Math.PI / 180
       return <text key={n} x={100 + 66 * Math.cos(r)} y={100 + 66 * Math.sin(r)} textAnchor="middle" dominantBaseline="central"
-        fontSize="19" fontWeight="800" fill="#134e4a" fontFamily="system-ui, sans-serif">{n}</text>
+        fontSize="19" fontWeight="800" fill="#134e4a" stroke="#fff" strokeWidth="5" paintOrder="stroke" fontFamily="system-ui, sans-serif">{n}</text>
     })}
-    <line x1="100" y1="100" {...hand(minuteAngle, 78)} stroke="#2563eb" strokeWidth="5" strokeLinecap="round" data-testid="minute-hand" />
-    <line x1="100" y1="100" {...hand(hourAngle, 48)} stroke="#dc2626" strokeWidth="9" strokeLinecap="round" data-testid="hour-hand" />
     <circle cx="100" cy="100" r="7" fill="#134e4a" />
   </svg>
 }

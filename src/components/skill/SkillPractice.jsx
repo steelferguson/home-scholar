@@ -162,16 +162,19 @@ function Problem({ item, feedback, returning, onRespond, onNext }) {
   const chosen = item.answerType === 'compare' ? (state === 'wrong' ? item.answer : feedback?.response) : null
   const marks = item.answerType === 'choice' && feedback ? { [item.answer]: 'right', ...(feedback.correct ? {} : { [feedback.response]: 'wrong' }) } : {}
   const sayText = item.say || item.prompt
+  const picture = item.display && item.display.kind !== 'order' && <div className="w-full rounded-3xl bg-white p-4 sm:p-6 shadow-xl flex justify-center" data-testid="display" data-kind={item.display.kind}>
+    <SkillDisplay display={item.display} slot={slot} chosen={chosen} />
+  </div>
 
   return <main className="flex-1 w-full max-w-2xl mx-auto px-4 pb-6 flex flex-col items-center gap-4">
     {returning && <p className="rounded-full bg-white/20 px-4 py-1 text-base font-bold" data-testid="again">Try this one again</p>}
+    {/* Story problems read in order: the story card, then the question under it. */}
+    {story && picture}
     <div className="w-full flex items-start gap-3">
       <h1 className="flex-1 text-2xl sm:text-3xl font-extrabold leading-snug drop-shadow-sm" data-testid="prompt">{question}</h1>
       <Speaker text={sayText} />
     </div>
-    {item.display && item.display.kind !== 'order' && <div className="w-full rounded-3xl bg-white p-4 sm:p-6 shadow-xl flex justify-center" data-testid="display" data-kind={item.display.kind}>
-      <SkillDisplay display={item.display} slot={slot} chosen={chosen} />
-    </div>}
+    {!story && picture}
 
     {/* Answer box for answers that do not land inside the picture. */}
     {numeric && !inline && <div className="flex items-center gap-3 text-5xl font-extrabold tabular-nums" aria-live="polite">

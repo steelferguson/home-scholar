@@ -41,11 +41,11 @@ function Equation({ parts, slot }) {
 }
 
 function Sequence({ terms, slot }) {
-  return <div className="flex flex-wrap items-center justify-center gap-2 text-3xl sm:text-5xl font-extrabold text-teal-950 tabular-nums" data-testid="sequence">
-    {terms.map((t, i) => <span key={i} className="flex items-center gap-2">
-      {t === null ? <AnswerBox slot={slot} /> : <span>{fmt(t)}</span>}
-      {i < terms.length - 1 && <span className="text-teal-400 text-2xl">,</span>}
-    </span>)}
+  // Terms sit in separate tiles, not a comma list: a comma would read as part of 1,025.
+  const big = terms.some((t) => t !== null && t >= 1000)
+  return <div className={`flex flex-wrap items-center justify-center gap-2 sm:gap-3 font-extrabold text-teal-950 tabular-nums ${big ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'}`} data-testid="sequence">
+    {terms.map((t, i) => t === null ? <AnswerBox key={i} slot={slot} />
+      : <span key={i} className="rounded-xl bg-teal-50 px-2 py-1">{fmt(t)}</span>)}
   </div>
 }
 
@@ -71,14 +71,14 @@ function Groups({ groups, each, emoji, share }) {
     </div>
   }
   return <div className="flex flex-wrap justify-center gap-3 max-w-md" data-testid="groups">
-    {Array.from({ length: groups }, (_, g) => <div key={g} className="flex flex-wrap justify-center content-center gap-0.5 w-[4.5rem] h-[4.5rem] sm:w-24 sm:h-24 rounded-full border-4 border-teal-400 bg-teal-50 text-xl sm:text-2xl">
+    {Array.from({ length: groups }, (_, g) => <div key={g} className={`grid ${each > 4 ? 'grid-cols-3' : 'grid-cols-2'} place-items-center gap-0.5 p-2 rounded-3xl border-4 border-teal-400 bg-teal-50 text-xl sm:text-2xl leading-none`}>
       {Array.from({ length: each }, (_, i) => <span key={i} aria-hidden="true">{emoji}</span>)}
     </div>)}
   </div>
 }
 
 function Compare({ left, right, chosen }) {
-  const side = (t) => <span className={`text-center font-extrabold text-teal-950 ${t.length > 6 ? 'text-2xl sm:text-3xl' : 'text-5xl sm:text-6xl'} tabular-nums`}>{t}</span>
+  const side = (t) => <span className={`flex-1 text-center font-extrabold text-teal-950 tabular-nums leading-tight ${t.length > 10 ? 'text-xl sm:text-3xl' : t.length > 6 ? 'text-2xl sm:text-4xl' : 'text-4xl sm:text-6xl'}`}>{t}</span>
   return <div className="flex items-center justify-center gap-3 sm:gap-6 w-full" data-testid="compare">
     {side(left.text)}
     <span className="shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-4 border-dashed border-teal-400 bg-teal-50 flex items-center justify-center text-5xl font-black text-teal-900">{chosen || ''}</span>

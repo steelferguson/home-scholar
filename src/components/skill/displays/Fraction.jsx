@@ -28,7 +28,7 @@ function Shape({ shape, parts, shaded, size }) {
 }
 
 export default function Fraction({ shape, parts, shaded, wholes = 1, also, small = false }) {
-  const size = small ? (shape === 'rect' ? 'w-28 h-14' : 'w-16 h-16') : shape === 'rect' ? 'w-56 h-28 sm:w-72 sm:h-36' : 'w-36 h-36 sm:w-44 sm:h-44'
+  const size = small ? (shape === 'rect' ? 'w-32 h-16' : 'w-24 h-24') : shape === 'rect' ? 'w-56 h-28 sm:w-72 sm:h-36' : 'w-36 h-36 sm:w-44 sm:h-44'
   if (also) {
     // Two same-size bars for "which part is bigger".
     return <div className="flex flex-col items-center gap-3" data-testid="fraction">

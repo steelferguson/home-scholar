@@ -30,7 +30,7 @@ export function generatePvCompare({ level, rng }) {
   let right = { text: fmt(b) }
   if (level >= 4 && rng.next() < 0.6) {
     // Write one side another way.
-    const other = rng.next() < 0.5 ? expanded(b) : placeNames(b)
+    const other = rng.next() < 0.5 || b >= 1000 ? expanded(b) : placeNames(b)
     if (other.includes('+') || other.includes('hundred')) right = { text: other }
   }
   if (rng.next() < 0.5) { [a, b] = [b, a]; [left, right] = [right, left] }
@@ -48,8 +48,8 @@ export function generatePvCompare({ level, rng }) {
 function placeNames(n) {
   const h = Math.floor(n / 100), t = Math.floor(n / 10) % 10, o = n % 10
   const parts = []
-  if (h) parts.push(`${h} hundreds`)
-  if (t) parts.push(`${t} tens`)
-  if (o) parts.push(`${o} ones`)
+  if (h) parts.push(`${h} hundred${h === 1 ? '' : 's'}`)
+  if (t) parts.push(`${t} ten${t === 1 ? '' : 's'}`)
+  if (o) parts.push(`${o} one${o === 1 ? '' : 's'}`)
   return parts.join(', ')
 }
