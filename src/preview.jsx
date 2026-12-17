@@ -9,6 +9,20 @@ import './index.css'
 const ArcadeGame = lazy(() => import('./components/game/ArcadeGame'))
 const ItemGallery = lazy(() => import('./components/cog/ItemGallery'))
 const ReadingPassage = lazy(() => import('./components/reading/ReadingPassage'))
+const SkillPractice = lazy(() => import('./components/skill/SkillPractice'))
+
+// Skill practice can also open straight from the URL, for checking one skill:
+// /preview.html?skill=time.read&level=3&seed=7&questions=5
+const urlSeed = () => {
+  const seed = new URLSearchParams(window.location.search).get('seed')
+  return seed === null ? undefined : Number(seed)
+}
+function skillFromUrl() {
+  const q = new URLSearchParams(window.location.search)
+  if (!q.get('skill')) return null
+  const content = { type: 'skill_practice', title: q.get('title') || q.get('skill'), skills: q.get('skill').split(','), level: Number(q.get('level') || 1), questions: Number(q.get('questions') || 10) }
+  return { key: `url/${q}`, course: 'url', file: 'url', content }
+}
 
 // Dev-only harness: preview local content JSONs (content/**) through the real
 // lesson components without Supabase or uploads. Run `npm run dev` and open
@@ -25,7 +39,7 @@ function contentUrlFor(content) {
 }
 
 function Preview() {
-  const [selected, setSelected] = useState(null)
+  const [selected, setSelected] = useState(skillFromUrl)
   const [gallery, setGallery] = useState(false)
   const [arcade, setArcade] = useState(false)
   const [roundResult, setRoundResult] = useState(null)
@@ -118,6 +132,16 @@ function Preview() {
     return (
       <Suspense fallback={<div className="min-h-screen bg-purple-700 flex items-center justify-center text-white text-2xl">Loading...</div>}>
         <ReadingPassage key={selected.key} content={selected.content} onExit={() => setSelected(null)} onFinish={async () => null} />
+      </Suspense>
+    )
+  }
+
+  // Skill practice: the real player; finishing saves nothing and pays nothing.
+  // `?seed=N` on the URL (or a URL-opened skill) fixes the problems.
+  if (selected.content.type === 'skill_practice') {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-teal-600 flex items-center justify-center text-white text-2xl">Loading...</div>}>
+        <SkillPractice key={selected.key} content={selected.content} seedBase={urlSeed()} onExit={() => setSelected(null)} onFinish={async () => null} />
       </Suspense>
     )
   }

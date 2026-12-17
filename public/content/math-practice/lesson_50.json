@@ -1,0 +1,19 @@
+{
+  "type": "skill_practice",
+  "title": "Challenge: Big Numbers to 1,200",
+  "skills": [
+    {
+      "skill": "pv.read",
+      "level": 4
+    },
+    {
+      "skill": "pv.compare",
+      "level": 4
+    },
+    {
+      "skill": "pv.number_line",
+      "level": 4
+    }
+  ],
+  "questions": 12
+}

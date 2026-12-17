@@ -1,0 +1,23 @@
+{
+  "type": "skill_practice",
+  "title": "Review: Money, Time, Graphs",
+  "skills": [
+    {
+      "skill": "money.count",
+      "level": 2
+    },
+    {
+      "skill": "time.read",
+      "level": 2
+    },
+    {
+      "skill": "data.graph",
+      "level": 2
+    },
+    {
+      "skill": "wp.add_sub",
+      "level": 2
+    }
+  ],
+  "questions": 12
+}
