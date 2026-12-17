@@ -147,7 +147,8 @@ function promptFor(question) {
 }
 
 // The passage on its own. "I finished reading" unlocks after a few seconds.
-function ReadScreen({ content, words, glossary, exitButton, onDone }) {
+// Exported (with EvidencePicker and LookBack) for the checkpoint player.
+export function ReadScreen({ content, words, glossary, exitButton, onDone }) {
   const lockMs = readingLockMs(words)
   const started = useRef(null)
   const [elapsed, setElapsed] = useState(0)
@@ -187,7 +188,7 @@ function ReadScreen({ content, words, glossary, exitButton, onDone }) {
 }
 
 // find_evidence: the passage itself is the answer surface.
-function EvidencePicker({ passage, glossary, state, missed, highlight, reveal, onCheck }) {
+export function EvidencePicker({ passage, glossary, state, missed, highlight, reveal, onCheck }) {
   const [pick, setPick] = useState(null)
   const locked = state === 'correct' || state === 'reveal'
   const shownReveal = state === 'correct' ? pick : reveal
@@ -239,7 +240,7 @@ function Feedback({ question, state, passage, revealSentence, onLook, onNext }) 
 
 // The passage, one tap away during questions. After a miss, the paragraph
 // holding the evidence is yellow and scrolled into view.
-function LookBack({ content, glossary, highlight, reveal, retry, onClose }) {
+export function LookBack({ content, glossary, highlight, reveal, retry, onClose }) {
   useEffect(() => {
     const before = document.body.style.overflow
     document.body.style.overflow = 'hidden'

@@ -21,6 +21,7 @@ const MathPractice = lazy(() => import('../components/math/MathPractice'))
 const ReadingLesson = lazy(() => import('../components/reading/ReadingLesson'))
 const WritingPromptLesson = lazy(() => import('../components/writing/WritingPromptLesson'))
 const SkillPracticeLesson = lazy(() => import('../components/skill/SkillPracticeLesson'))
+const CheckpointLesson = lazy(() => import('../components/checkpoint/CheckpointLesson'))
 const NativeAudioPlayer = lazy(() => import('../components/audio/NativeAudioPlayer'))
 
 const loadingCard = (
@@ -155,6 +156,14 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice, exi
     return (
       <Suspense fallback={<div className="min-h-screen bg-gradient-to-b from-emerald-400 to-teal-700 flex items-center justify-center"><div className="text-white text-3xl animate-bounce">🧮 Loading...</div></div>}>
         <SkillPracticeLesson key={lesson.id} lesson={lesson} finishPlan={finishPlan} extraPractice={extraPractice} onExit={() => navigate(finishPlan ? '/' : `/course/${slug}`)} onComplete={handleMarkComplete} />
+      </Suspense>
+    )
+  }
+
+  if (lesson.lesson_type === 'checkpoint') {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-gradient-to-b from-sky-500 to-indigo-700 flex items-center justify-center"><div className="text-white text-3xl animate-bounce">🧭 Loading...</div></div>}>
+        <CheckpointLesson key={lesson.id} lesson={lesson} finishPlan={finishPlan} onExit={() => navigate(exitHref)} onComplete={handleMarkComplete} />
       </Suspense>
     )
   }

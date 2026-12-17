@@ -1,0 +1,237 @@
+{
+  "type": "checkpoint",
+  "schema_version": 1,
+  "title": "Week 18 Check-up",
+  "intro": "You made it to the end of the semester! Show what you know now.",
+  "part_minutes": 10,
+  "sections": [
+    {
+      "id": "about_you",
+      "kind": "survey",
+      "title": "All about you",
+      "questions": [
+        {
+          "id": "favorite",
+          "prompt": "What was the most fun to learn?",
+          "report": "Most fun lately",
+          "multi": true,
+          "choices": [
+            {
+              "id": "math",
+              "label": "Math",
+              "icon": "🔢"
+            },
+            {
+              "id": "reading",
+              "label": "Reading",
+              "icon": "📖"
+            },
+            {
+              "id": "science",
+              "label": "Science",
+              "icon": "🔬"
+            },
+            {
+              "id": "social",
+              "label": "Maps and history",
+              "icon": "🗺️"
+            },
+            {
+              "id": "spanish",
+              "label": "Spanish",
+              "icon": "🌮"
+            },
+            {
+              "id": "writing",
+              "label": "Writing",
+              "icon": "✏️"
+            }
+          ]
+        },
+        {
+          "id": "tricky",
+          "prompt": "What feels tricky right now?",
+          "report": "Feels tricky right now",
+          "multi": true,
+          "choices": [
+            {
+              "id": "facts",
+              "label": "Math facts",
+              "icon": "⚡"
+            },
+            {
+              "id": "big_numbers",
+              "label": "Big numbers",
+              "icon": "🧱"
+            },
+            {
+              "id": "stories",
+              "label": "Story problems",
+              "icon": "📖"
+            },
+            {
+              "id": "reading",
+              "label": "Reading questions",
+              "icon": "🔎"
+            },
+            {
+              "id": "spelling",
+              "label": "Spelling",
+              "icon": "🔤"
+            },
+            {
+              "id": "nothing",
+              "label": "Nothing!",
+              "icon": "😎"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "add20",
+      "kind": "facts",
+      "title": "Bigger adding facts",
+      "skill": "facts.add.within20",
+      "operation": "addition",
+      "max": 9,
+      "min_sum": 11,
+      "questions": 8
+    },
+    {
+      "id": "sub20",
+      "kind": "facts",
+      "title": "Bigger taking away facts",
+      "skill": "facts.sub.within20",
+      "operation": "subtraction",
+      "max": 9,
+      "min_sum": 11,
+      "questions": 8
+    },
+    {
+      "id": "mult2",
+      "kind": "facts",
+      "title": "Times 2",
+      "skill": "facts.mult.2",
+      "operation": "multiplication",
+      "tables": [
+        2
+      ],
+      "questions": 6
+    },
+    {
+      "id": "mult5",
+      "kind": "facts",
+      "title": "Times 5",
+      "skill": "facts.mult.5",
+      "operation": "multiplication",
+      "tables": [
+        5
+      ],
+      "questions": 6
+    },
+    {
+      "id": "mult10",
+      "kind": "facts",
+      "title": "Times 10",
+      "skill": "facts.mult.10",
+      "operation": "multiplication",
+      "tables": [
+        10
+      ],
+      "questions": 6
+    },
+    {
+      "id": "reading",
+      "kind": "reading_ladder",
+      "title": "Read and answer",
+      "course": "reading-2",
+      "rungs": [
+        {
+          "id": "low",
+          "lesson": 21,
+          "start_lesson": 22
+        },
+        {
+          "id": "mid",
+          "lesson": 37,
+          "start_lesson": 38
+        },
+        {
+          "id": "high",
+          "lesson": 49,
+          "start_lesson": 50
+        }
+      ],
+      "start_rung": "mid",
+      "max_passages": 3,
+      "floor_start": 1
+    },
+    {
+      "id": "add2_regroup",
+      "kind": "skill_ladder",
+      "title": "Adding with regrouping",
+      "skill": "add2.regroup"
+    },
+    {
+      "id": "sub2_regroup",
+      "kind": "skill_ladder",
+      "title": "Taking away with regrouping",
+      "skill": "sub2.regroup"
+    },
+    {
+      "id": "alg_missing",
+      "kind": "skill_ladder",
+      "title": "Missing numbers",
+      "skill": "alg.missing"
+    },
+    {
+      "id": "wp_two_step",
+      "kind": "skill_ladder",
+      "title": "Two-step story problems",
+      "skill": "wp.two_step"
+    },
+    {
+      "id": "wp_equal_groups",
+      "kind": "skill_ladder",
+      "title": "Equal groups",
+      "skill": "wp.equal_groups"
+    },
+    {
+      "id": "time_read",
+      "kind": "skill_ladder",
+      "title": "Telling time",
+      "skill": "time.read"
+    },
+    {
+      "id": "money_count",
+      "kind": "skill_ladder",
+      "title": "Counting coins",
+      "skill": "money.count"
+    },
+    {
+      "id": "meas_length",
+      "kind": "skill_ladder",
+      "title": "Measuring",
+      "skill": "meas.length"
+    },
+    {
+      "id": "geo_shapes",
+      "kind": "skill_ladder",
+      "title": "Shapes",
+      "skill": "geo.shapes"
+    },
+    {
+      "id": "frac_name",
+      "kind": "skill_ladder",
+      "title": "Fractions",
+      "skill": "frac.name"
+    },
+    {
+      "id": "data_graph",
+      "kind": "skill_ladder",
+      "title": "Graphs",
+      "skill": "data.graph"
+    }
+  ]
+}
