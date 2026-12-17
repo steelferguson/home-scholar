@@ -41,6 +41,8 @@ test('sentenceMap addresses sentences as pN.sM', () => {
   assert.equal(map[1].sentences[0].text, 'One day Mr. Lopez lost a sock.')
   assert.equal(sentenceText(passage, 'p2.s3'), 'There were twelve socks.')
   assert.equal(sentenceText(passage, 'p9.s1'), null)
+  const poem = sentenceMap([{ id: 'p1', text: 'The yard was white.\nIt almost never snows,\nbut it snowed last night. Hooray!' }])[0].sentences
+  assert.deepEqual(poem.map(s => [s.text, s.breakAfter]), [['The yard was white.', true], ['It almost never snows,\nbut it snowed last night.', false], ['Hooray!', false]])
 })
 
 test('word counts and reading lock', () => {

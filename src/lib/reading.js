@@ -11,6 +11,12 @@ export const SCHEMA_VERSION = 1
 export const QUESTION_TYPES = ['choice', 'find_evidence', 'in_text', 'sequence', 'vocab_context', 'short_response']
 export const GRADED_TYPES = QUESTION_TYPES.filter(type => type !== 'short_response')
 export const IN_TEXT_ANSWERS = ['yes', 'no', 'not_said']
+// Labels for the three in_text buttons.
+export const IN_TEXT_OPTIONS = [
+  { value: 'yes', label: 'Yes', hint: 'The text says this.', icon: '✅' },
+  { value: 'no', label: 'No', hint: 'The text says something different.', icon: '❌' },
+  { value: 'not_said', label: 'It does not say', hint: 'The text does not tell us.', icon: '🤷' },
+]
 export const GENRES = ['realistic', 'fable', 'folktale', 'informational', 'poem', 'how_to', 'play', 'persuasive', 'paired']
 // Plain "find the detail" questions. At most half of a passage's graded
 // questions may be recall, so most questions make him think or look back.
@@ -44,12 +50,22 @@ export function splitSentences(text) {
   return sentences.filter(Boolean)
 }
 
-// [{ id: 'p1', sentences: [{ id: 'p1.s1', text }] }]
+// [{ id: 'p1', sentences: [{ id: 'p1.s1', text, breakAfter }] }]
+// breakAfter: a line break follows the sentence (poems keep their lines).
 export function sentenceMap(passage) {
-  return (Array.isArray(passage) ? passage : []).map(paragraph => ({
-    id: paragraph.id,
-    sentences: splitSentences(paragraph.text).map((text, i) => ({ id: `${paragraph.id}.s${i + 1}`, text })),
-  }))
+  return (Array.isArray(passage) ? passage : []).map(paragraph => {
+    const source = String(paragraph?.text || '')
+    let from = 0
+    return {
+      id: paragraph?.id,
+      sentences: splitSentences(source).map((text, i) => {
+        const at = source.indexOf(text, from)
+        from = at < 0 ? from : at + text.length
+        const gap = source.slice(from).match(/^\s*/)[0]
+        return { id: `${paragraph?.id}.s${i + 1}`, text, breakAfter: gap.includes('\n') }
+      }),
+    }
+  })
 }
 
 export function sentenceText(passage, sentenceId) {

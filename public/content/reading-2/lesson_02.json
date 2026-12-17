@@ -1,0 +1,103 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Armadillos: Little Armored Ones",
+  "genre": "informational",
+  "icon": "🦔",
+  "lexile_estimate": 520,
+  "word_count": 191,
+  "skills": [
+    "info.central_idea",
+    "comp.evidence",
+    "vocab.context",
+    "info.cause_effect"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "If you live in Texas, you might see a small animal that looks like it is wearing armor. It is called an armadillo. Its name means \"little armored one\" in Spanish. The armadillo is the state small mammal of Texas."
+    },
+    {
+      "id": "p2",
+      "text": "An armadillo's shell is made of hard plates covered with tough skin. The shell helps keep it safe from thorny bushes and hungry animals. Only a few kinds of armadillos can roll up into a ball. The kind that lives in Texas cannot do it. Instead, it runs away or digs a hole very fast."
+    },
+    {
+      "id": "p3",
+      "text": "Armadillos are great diggers. They use their strong claws to dig burrows, which are holes where they sleep and stay cool. They also dig for food. They sniff the ground with their long noses to find beetles, ants, and worms. Then they lick them up with their sticky tongues."
+    },
+    {
+      "id": "p4",
+      "text": "Armadillos cannot see very well, but they can smell very well. Most of them come out at night, so the evening is the best time to look for one. If an armadillo gets scared, it may jump straight up into the air, like a piece of popcorn!"
+    }
+  ],
+  "glossary": {
+    "armor": "a hard covering that keeps something safe",
+    "mammal": "an animal with hair or fur that feeds its babies milk",
+    "burrows": "holes in the ground where animals live"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is this article mostly about?",
+      "choices": [
+        "how to keep an armadillo as a pet",
+        "why armadillos like to swim",
+        "how armadillos live and stay safe"
+      ],
+      "answer": 2,
+      "evidence": "p2"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The armadillo that lives in Texas can roll up into a ball.",
+      "answer": "no",
+      "evidence": "p2.s4"
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How does an armadillo find its food? Tap the sentence that tells you.",
+      "answer": "p3.s4"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Armadillos like to eat strawberries.",
+      "answer": "not_said",
+      "evidence": "p3"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "In this article, what are \"burrows\"?",
+      "word": "burrows",
+      "choices": [
+        "holes where armadillos sleep and stay cool",
+        "nests made of sticks in trees",
+        "the hard plates on a shell"
+      ],
+      "answer": 0,
+      "evidence": "p3.s2"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "info.cause_effect",
+      "prompt": "Why is the evening the best time to look for an armadillo?",
+      "choices": [
+        "Armadillos sleep in trees all day.",
+        "Most armadillos come out at night.",
+        "Armadillos are afraid of the sun."
+      ],
+      "answer": 1,
+      "evidence": "p4.s2"
+    }
+  ]
+}
