@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Using a Map",
+  "skills": [
+    "soc.geo.directions",
+    "soc.geo.map-use"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Four directions\n\nThe four main directions are **north**, **south**, **east**, and **west**.",
+      "say": "Four directions The four main directions are north, south, east, and west."
+    },
+    {
+      "type": "text",
+      "md": "On most maps, **north** is at the top. **South** is at the bottom. **East** is on the right. **West** is on the left.",
+      "say": "On most maps, north is at the top. South is at the bottom. East is on the right. West is on the left."
+    },
+    {
+      "type": "widget",
+      "widget": "map-explorer",
+      "md": "Tap each letter on the compass rose.",
+      "props": {
+        "map": "park",
+        "tasks": [
+          {
+            "prompt": "Tap N for north.",
+            "target": "compass:N"
+          },
+          {
+            "prompt": "Tap S for south.",
+            "target": "compass:S"
+          },
+          {
+            "prompt": "Tap E for east.",
+            "target": "compass:E"
+          },
+          {
+            "prompt": "Tap W for west.",
+            "target": "compass:W"
+          }
+        ]
+      },
+      "say": "Tap each letter on the compass rose.",
+      "goal": {
+        "type": "done",
+        "hint": "The letters are around the compass rose."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "On most maps, north points...",
+      "choices": [
+        "down",
+        "up",
+        "to the right"
+      ],
+      "answer": 1,
+      "explain": "North is at the top of most maps.",
+      "skill": "soc.geo.directions",
+      "say": "On most maps, north points... down, up, or to the right?"
+    },
+    {
+      "type": "widget",
+      "widget": "map-explorer",
+      "md": "Start at the pond. Use the compass rose to answer.",
+      "props": {
+        "map": "park",
+        "tasks": [
+          {
+            "prompt": "What is north of the pond? Tap it.",
+            "target": "playground",
+            "relation": {
+              "dir": "N",
+              "of": "pond"
+            }
+          },
+          {
+            "prompt": "What is south of the pond? Tap it.",
+            "target": "bridge",
+            "relation": {
+              "dir": "S",
+              "of": "pond"
+            }
+          },
+          {
+            "prompt": "What is east of the pond? Tap it.",
+            "target": "garden",
+            "relation": {
+              "dir": "E",
+              "of": "pond"
+            }
+          },
+          {
+            "prompt": "What is west of the pond? Tap it.",
+            "target": "picnic",
+            "relation": {
+              "dir": "W",
+              "of": "pond"
+            }
+          }
+        ]
+      },
+      "say": "Start at the pond. Use the compass rose to answer.",
+      "goal": {
+        "type": "done",
+        "hint": "North is up, south is down, east is right, west is left."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "In Bluebonnet Park, the garden is ___ of the pond.",
+      "choices": [
+        "west",
+        "north",
+        "east"
+      ],
+      "answer": 2,
+      "explain": "The garden is to the right of the pond. Right is east.",
+      "skill": "soc.geo.directions",
+      "say": "In Bluebonnet Park, the garden is ___ of the pond. west, north, or east?"
+    },
+    {
+      "type": "widget",
+      "widget": "map-explorer",
+      "md": "Here is a ranch. Use the legend and the compass rose.",
+      "props": {
+        "map": "ranch",
+        "tasks": [
+          {
+            "prompt": "Find the windmill.",
+            "target": "windmill"
+          },
+          {
+            "prompt": "What is north of the stock pond? Tap it.",
+            "target": "barn",
+            "relation": {
+              "dir": "N",
+              "of": "pond"
+            }
+          },
+          {
+            "prompt": "Find a bridge on the map.",
+            "target": "kind:bridge"
+          }
+        ]
+      },
+      "say": "Here is a ranch. Use the legend and the compass rose.",
+      "goal": {
+        "type": "done",
+        "hint": "Check the legend to see what each symbol is."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "You walk from the hill to the stock pond. Which way do you go?",
+      "choices": [
+        "East",
+        "West",
+        "North"
+      ],
+      "answer": 0,
+      "explain": "The pond is to the right of the hill. Right is east.",
+      "skill": "soc.geo.directions",
+      "say": "You walk from the hill to the stock pond. Which way do you go? East, West, or North?"
+    },
+    {
+      "type": "text",
+      "md": "## Great map reading!\n\nUse the **compass rose** for directions and the **legend** for symbols.",
+      "say": "Great map reading! Use the compass rose for directions and the legend for symbols."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nGo outside in the morning with a grown up. The sun comes up in the **east**. Face the sun, then point north (to your left), south (to your right), and west (behind you).",
+      "say": "Try it at home. Go outside in the morning with a grown up. The sun comes up in the east. Face the sun, then point north (to your left), south (to your right), and west (behind you)."
+    }
+  ]
+}

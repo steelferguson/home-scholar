@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Scarcity, Choices, and Saving",
+  "skills": [
+    "soc.econ.scarcity",
+    "soc.econ.saving"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Scarcity\n\n**Scarcity** means there is not enough to have everything we want. Money, time, and things run out.",
+      "say": "Scarcity Scarcity means there is not enough to have everything we want. Money, time, and things run out."
+    },
+    {
+      "type": "text",
+      "md": "Because of scarcity, we must make **choices**. When you choose one thing, you give up something else.",
+      "say": "Because of scarcity, we must make choices. When you choose one thing, you give up something else."
+    },
+    {
+      "type": "widget",
+      "widget": "goods-services",
+      "md": "You have $5. Look at the prices. Pick one thing to buy.",
+      "props": {
+        "mode": "shop",
+        "budget": 5,
+        "items": [
+          {
+            "id": "ball",
+            "label": "Ball",
+            "emoji": "⚽",
+            "price": 4
+          },
+          {
+            "id": "book",
+            "label": "Book",
+            "emoji": "📕",
+            "price": 3
+          },
+          {
+            "id": "kite",
+            "label": "Kite",
+            "emoji": "🪁",
+            "price": 5
+          }
+        ]
+      },
+      "say": "You have $5. Look at the prices. Pick one thing to buy.",
+      "goal": {
+        "type": "bought",
+        "hint": "Tap one thing to buy it."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "You have $5. The ball costs $4 and the book costs $3. Can you buy both?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "answer": 1,
+      "explain": "$4 and $3 make $7. That is more than $5. You must choose!",
+      "skill": "soc.econ.scarcity",
+      "say": "You have $5. The ball costs $4 and the book costs $3. Can you buy both? Yes or No?"
+    },
+    {
+      "type": "text",
+      "md": "## Saving\n\n**Saving** means keeping money to use later. You can save for something big.",
+      "say": "Saving Saving means keeping money to use later. You can save for something big."
+    },
+    {
+      "type": "text",
+      "md": "Putting money into a bank or a jar is a **deposit**. Taking money out is a **withdrawal**.",
+      "say": "Putting money into a bank or a jar is a deposit. Taking money out is a withdrawal."
+    },
+    {
+      "type": "widget",
+      "widget": "goods-services",
+      "md": "You have $6. Deposit $3 in the saving jar. Then make one withdrawal.",
+      "props": {
+        "mode": "shop",
+        "budget": 6,
+        "jar": true,
+        "items": [
+          {
+            "id": "yoyo",
+            "label": "Yo-yo",
+            "emoji": "🪀",
+            "price": 2
+          }
+        ]
+      },
+      "say": "You have $6. Deposit $3 in the saving jar. Then make one withdrawal.",
+      "goal": {
+        "type": "withdrew",
+        "hint": "Tap Deposit 3 times, then tap Withdraw."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Putting money into your saving jar is called a...",
+      "choices": [
+        "withdrawal",
+        "deposit",
+        "scarcity"
+      ],
+      "answer": 1,
+      "explain": "A deposit puts money in.",
+      "skill": "soc.econ.saving",
+      "say": "Putting money into your saving jar is called a... withdrawal, deposit, or scarcity?"
+    },
+    {
+      "type": "quiz",
+      "question": "Taking money out of the bank is called a...",
+      "choices": [
+        "withdrawal",
+        "deposit",
+        "producer"
+      ],
+      "answer": 0,
+      "explain": "A withdrawal takes money out.",
+      "skill": "soc.econ.saving",
+      "say": "Taking money out of the bank is called a... withdrawal, deposit, or producer?"
+    },
+    {
+      "type": "number",
+      "question": "You save $2 every week. How many dollars do you have after 4 weeks?",
+      "answer": 8,
+      "explain": "2 + 2 + 2 + 2 = 8 dollars.",
+      "hint": "Count by twos: 2, 4, ...",
+      "skill": "soc.econ.saving",
+      "say": "You save $2 every week. How many dollars do you have after 4 weeks?"
+    },
+    {
+      "type": "text",
+      "md": "## Smart choices!\n\nScarcity means we choose. Saving helps us get bigger things later.",
+      "say": "Smart choices! Scarcity means we choose. Saving helps us get bigger things later."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nLook at your wallet in this app with a grown up. Pick something to save for. Set up a real jar at home for saving coins, and make your first deposit!",
+      "say": "Try it at home. Look at your wallet in this app with a grown up. Pick something to save for. Set up a real jar at home for saving coins, and make your first deposit!"
+    }
+  ]
+}

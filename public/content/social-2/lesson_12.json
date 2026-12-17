@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Timelines",
+  "skills": [
+    "soc.hist.timelines"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## What is a timeline?\n\nA **timeline** shows things in the order they happened. The first thing goes at the start.",
+      "say": "What is a timeline? A timeline shows things in the order they happened. The first thing goes at the start."
+    },
+    {
+      "type": "widget",
+      "widget": "timeline",
+      "md": "Put this day in order.",
+      "props": {
+        "startLabel": "Morning",
+        "endLabel": "Night",
+        "events": [
+          {
+            "label": "Wake up",
+            "emoji": "⏰"
+          },
+          {
+            "label": "Eat breakfast",
+            "emoji": "🥣"
+          },
+          {
+            "label": "Do school",
+            "emoji": "📚"
+          },
+          {
+            "label": "Eat dinner",
+            "emoji": "🍝"
+          },
+          {
+            "label": "Go to bed",
+            "emoji": "🛏️"
+          }
+        ]
+      },
+      "say": "Put this day in order.",
+      "goal": {
+        "type": "ordered",
+        "hint": "What do you do first in the morning?"
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "On a timeline, the first thing goes...",
+      "choices": [
+        "at the end",
+        "at the start",
+        "in the middle"
+      ],
+      "answer": 1,
+      "explain": "Timelines start with what happened first.",
+      "skill": "soc.hist.timelines",
+      "say": "On a timeline, the first thing goes... at the end, at the start, or in the middle?"
+    },
+    {
+      "type": "widget",
+      "widget": "timeline",
+      "md": "Here is a family's week. Put it in order.",
+      "props": {
+        "startLabel": "Sunday",
+        "endLabel": "Saturday",
+        "events": [
+          {
+            "label": "Visit Grandma",
+            "emoji": "👵",
+            "when": "Sunday"
+          },
+          {
+            "label": "Library day",
+            "emoji": "📖",
+            "when": "Tuesday"
+          },
+          {
+            "label": "Soccer practice",
+            "emoji": "⚽",
+            "when": "Thursday"
+          },
+          {
+            "label": "Pizza night",
+            "emoji": "🍕",
+            "when": "Friday"
+          },
+          {
+            "label": "Park picnic",
+            "emoji": "🧺",
+            "when": "Saturday"
+          }
+        ]
+      },
+      "say": "Here is a family's week. Put it in order.",
+      "goal": {
+        "type": "ordered",
+        "hint": "Start with Sunday. The day is on each card after you place it."
+      }
+    },
+    {
+      "type": "text",
+      "md": "## Timelines of history\n\nHistory timelines use **years**. A smaller year number happened longer ago.",
+      "say": "Timelines of history History timelines use years. A smaller year number happened longer ago."
+    },
+    {
+      "type": "widget",
+      "widget": "timeline",
+      "md": "Here is a history timeline. Tap each event to hear it.",
+      "props": {
+        "mode": "show",
+        "startLabel": "Long ago",
+        "endLabel": "Closer to today",
+        "events": [
+          {
+            "label": "The United States says it is free",
+            "emoji": "📜",
+            "when": "1776"
+          },
+          {
+            "label": "Texas wins its independence",
+            "emoji": "⭐",
+            "when": "1836"
+          },
+          {
+            "label": "Texas becomes a state",
+            "emoji": "🇺🇸",
+            "when": "1845"
+          },
+          {
+            "label": "The first airplane flight",
+            "emoji": "✈️",
+            "when": "1903"
+          },
+          {
+            "label": "People walk on the Moon",
+            "emoji": "🌕",
+            "when": "1969"
+          }
+        ]
+      },
+      "say": "Here is a history timeline. Tap each event to hear it.",
+      "goal": {
+        "type": "heard",
+        "hint": "Tap each event to hear it."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which happened first?",
+      "choices": [
+        "The first airplane flight",
+        "People walk on the Moon",
+        "Texas becomes a state"
+      ],
+      "answer": 2,
+      "explain": "Texas became a state in 1845. That is before 1903 and 1969.",
+      "skill": "soc.hist.timelines",
+      "say": "Which happened first? The first airplane flight, People walk on the Moon, or Texas becomes a state?"
+    },
+    {
+      "type": "quiz",
+      "question": "People walked on the Moon in 1969. Was that before or after the first airplane flight in 1903?",
+      "choices": [
+        "Before",
+        "After"
+      ],
+      "answer": 1,
+      "explain": "1969 comes after 1903.",
+      "skill": "soc.hist.timelines",
+      "say": "People walked on the Moon in 1969. Was that before or after the first airplane flight in 1903? Before or After?"
+    },
+    {
+      "type": "text",
+      "md": "## Time travelers!\n\nTimelines put things in order, from first to last.",
+      "say": "Time travelers! Timelines put things in order, from first to last."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nMake a timeline of your life with 5 photos or drawings, from when you were a baby until now. Tape them in order on a long strip of paper.",
+      "say": "Try it at home. Make a timeline of your life with 5 photos or drawings, from when you were a baby until now. Tape them in order on a long strip of paper."
+    }
+  ]
+}

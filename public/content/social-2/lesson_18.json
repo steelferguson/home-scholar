@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Producers and Consumers",
+  "skills": [
+    "soc.econ.producers-consumers"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Producers\n\nA **producer** makes, grows, or does something for others. A farmer, a baker, and a barber are producers.",
+      "say": "Producers A producer makes, grows, or does something for others. A farmer, a baker, and a barber are producers."
+    },
+    {
+      "type": "text",
+      "md": "## Consumers\n\nA **consumer** buys or uses goods and services. When you eat a sandwich, you are a consumer!",
+      "say": "Consumers A consumer buys or uses goods and services. When you eat a sandwich, you are a consumer!"
+    },
+    {
+      "type": "quiz",
+      "question": "A farmer grows corn. The farmer is a...",
+      "choices": [
+        "consumer",
+        "producer"
+      ],
+      "answer": 1,
+      "explain": "The farmer grows something, so the farmer is a producer.",
+      "skill": "soc.econ.producers-consumers",
+      "say": "A farmer grows corn. The farmer is a... consumer or producer?"
+    },
+    {
+      "type": "widget",
+      "widget": "goods-services",
+      "md": "Producer or consumer? Tap a bin.",
+      "props": {
+        "kind": "producer-consumer"
+      },
+      "say": "Producer or consumer? Tap a bin.",
+      "goal": {
+        "type": "sorted",
+        "hint": "Is the person making it or using it?"
+      }
+    },
+    {
+      "type": "text",
+      "md": "Here is a secret: everyone is a consumer. And grown ups are often producers at their jobs too. The baker eats food that a farmer grew!",
+      "say": "Here is a secret: everyone is a consumer. And grown ups are often producers at their jobs too. The baker eats food that a farmer grew!"
+    },
+    {
+      "type": "widget",
+      "widget": "timeline",
+      "md": "How does bread get to you? Put the steps in order.",
+      "props": {
+        "startLabel": "First",
+        "endLabel": "Last",
+        "events": [
+          {
+            "label": "A farmer grows wheat",
+            "emoji": "🌾"
+          },
+          {
+            "label": "A mill makes flour",
+            "emoji": "🏭"
+          },
+          {
+            "label": "A baker bakes bread",
+            "emoji": "🍞"
+          },
+          {
+            "label": "A store sells the bread",
+            "emoji": "🏪"
+          },
+          {
+            "label": "Your family buys and eats it",
+            "emoji": "🥪"
+          }
+        ]
+      },
+      "say": "How does bread get to you? Put the steps in order.",
+      "goal": {
+        "type": "ordered",
+        "hint": "Bread starts as a plant in a field."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Who is the consumer in that story?",
+      "choices": [
+        "The farmer",
+        "The baker",
+        "Your family"
+      ],
+      "answer": 2,
+      "explain": "Your family buys and uses the bread.",
+      "skill": "soc.econ.producers-consumers",
+      "say": "Who is the consumer in that story? The farmer, The baker, or Your family?"
+    },
+    {
+      "type": "quiz",
+      "question": "You buy a book at the store. You are a...",
+      "choices": [
+        "producer",
+        "consumer"
+      ],
+      "answer": 1,
+      "explain": "You are buying and using it, so you are a consumer.",
+      "skill": "soc.econ.producers-consumers",
+      "say": "You buy a book at the store. You are a... producer or consumer?"
+    },
+    {
+      "type": "text",
+      "md": "## Producers and consumers need each other\n\nProducers make things. Consumers buy and use them.",
+      "say": "Producers and consumers need each other Producers make things. Consumers buy and use them."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nBake or make something simple together, like cookies or lemonade. Who was the producer? Who were the consumers?",
+      "say": "Try it at home. Bake or make something simple together, like cookies or lemonade. Who was the producer? Who were the consumers?"
+    }
+  ]
+}

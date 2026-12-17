@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Mayor, Governor, President",
+  "skills": [
+    "soc.civ.leaders",
+    "soc.civ.voting"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Leaders\n\nEvery level of government has a leader.",
+      "say": "Leaders Every level of government has a leader."
+    },
+    {
+      "type": "text",
+      "md": "A **mayor** leads a **city** or town. A **governor** leads a **state**, like Texas. The **president** leads our **country**, the United States.",
+      "say": "A mayor leads a city or town. A governor leads a state, like Texas. The president leads our country, the United States."
+    },
+    {
+      "type": "widget",
+      "widget": "who-does-it",
+      "md": "Match each leader to what they lead.",
+      "props": {
+        "set": "leaders",
+        "nest": true
+      },
+      "say": "Match each leader to what they lead.",
+      "goal": {
+        "type": "matched",
+        "hint": "Tap a leader, then tap what they lead."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Who leads the state of Texas?",
+      "choices": [
+        "The mayor",
+        "The governor",
+        "The president"
+      ],
+      "answer": 1,
+      "explain": "The governor leads the state.",
+      "skill": "soc.civ.leaders",
+      "say": "Who leads the state of Texas? The mayor, The governor, or The president?"
+    },
+    {
+      "type": "text",
+      "md": "A city is inside a state, and a state is inside a country. Each leader has a bigger job than the one before.",
+      "say": "A city is inside a state, and a state is inside a country. Each leader has a bigger job than the one before."
+    },
+    {
+      "type": "widget",
+      "widget": "who-does-it",
+      "md": "Where does each leader work? Match them.",
+      "props": {
+        "leftTitle": "Leader",
+        "rightTitle": "Works at",
+        "pairs": [
+          {
+            "left": {
+              "label": "Mayor",
+              "emoji": "🏢"
+            },
+            "right": {
+              "label": "City hall",
+              "emoji": "🏘️"
+            }
+          },
+          {
+            "left": {
+              "label": "Governor",
+              "emoji": "🏛️"
+            },
+            "right": {
+              "label": "The Texas Capitol in Austin",
+              "emoji": "⭐"
+            }
+          },
+          {
+            "left": {
+              "label": "President",
+              "emoji": "🦅"
+            },
+            "right": {
+              "label": "The White House in Washington, D.C.",
+              "emoji": "🏠"
+            }
+          }
+        ]
+      },
+      "say": "Where does each leader work? Match them.",
+      "goal": {
+        "type": "matched",
+        "hint": "Tap a leader, then tap where they work."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Who leads the whole country?",
+      "choices": [
+        "The president",
+        "The mayor",
+        "The governor"
+      ],
+      "answer": 0,
+      "explain": "The president leads the United States.",
+      "skill": "soc.civ.leaders",
+      "say": "Who leads the whole country? The president, The mayor, or The governor?"
+    },
+    {
+      "type": "text",
+      "md": "## How do we choose leaders?\n\nWe **vote**! Grown up citizens vote in an **election**. The person with the most votes wins.",
+      "say": "How do we choose leaders? We vote! Grown up citizens vote in an election. The person with the most votes wins."
+    },
+    {
+      "type": "quiz",
+      "question": "What is the capital city of Texas?",
+      "choices": [
+        "Houston",
+        "Dallas",
+        "Austin"
+      ],
+      "answer": 2,
+      "explain": "Austin is the capital of Texas.",
+      "skill": "soc.civ.leaders",
+      "say": "What is the capital city of Texas? Houston, Dallas, or Austin?"
+    },
+    {
+      "type": "text",
+      "md": "## Great job!\n\nMayor: city. Governor: state. President: country. Citizens vote to choose them.",
+      "say": "Great job! Mayor: city. Governor: state. President: country. Citizens vote to choose them."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nAsk a grown up the names of your mayor and your governor. Look at a picture of the Texas Capitol in Austin together.",
+      "say": "Try it at home. Ask a grown up the names of your mayor and your governor. Look at a picture of the Texas Capitol in Austin together."
+    }
+  ]
+}

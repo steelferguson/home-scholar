@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Government and Community Helpers",
+  "skills": [
+    "soc.civ.government",
+    "soc.civ.community-helpers"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## What does government do?\n\nA **government** is a group of people who lead a city, a state, or a country.",
+      "say": "What does government do? A government is a group of people who lead a city, a state, or a country."
+    },
+    {
+      "type": "text",
+      "md": "Government **makes laws**, keeps people **safe**, and gives **services** we all share, like roads, parks, and libraries.",
+      "say": "Government makes laws, keeps people safe, and gives services we all share, like roads, parks, and libraries."
+    },
+    {
+      "type": "text",
+      "md": "Government pays for these with **taxes**. Taxes are money people pay to the government.",
+      "say": "Government pays for these with taxes. Taxes are money people pay to the government."
+    },
+    {
+      "type": "widget",
+      "widget": "map-explorer",
+      "md": "Government runs many places in a town. Find them.",
+      "props": {
+        "map": "town",
+        "tasks": [
+          {
+            "prompt": "Firefighters work here. Tap it.",
+            "target": "fire-station"
+          },
+          {
+            "prompt": "You can borrow books here for free. Tap it.",
+            "target": "library"
+          },
+          {
+            "prompt": "Families play here. Tap it.",
+            "target": "park"
+          },
+          {
+            "prompt": "Cars drive on this. Tap a road.",
+            "target": "kind:road"
+          }
+        ]
+      },
+      "say": "Government runs many places in a town. Find them.",
+      "goal": {
+        "type": "done",
+        "hint": "Use the legend to find each place."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "What does government do?",
+      "choices": [
+        "Makes laws and keeps people safe",
+        "Picks your snack",
+        "Makes it rain"
+      ],
+      "answer": 0,
+      "explain": "Government makes laws, keeps people safe, and gives services.",
+      "skill": "soc.civ.government",
+      "say": "What does government do? Makes laws and keeps people safe, Picks your snack, or Makes it rain?"
+    },
+    {
+      "type": "text",
+      "md": "## Community helpers\n\nMany people help our community. Some work for the government, like firefighters, police officers, and mail carriers.",
+      "say": "Community helpers Many people help our community. Some work for the government, like firefighters, police officers, and mail carriers."
+    },
+    {
+      "type": "widget",
+      "widget": "who-does-it",
+      "md": "Match each helper to what they do.",
+      "props": {
+        "set": "helpers"
+      },
+      "say": "Match each helper to what they do.",
+      "goal": {
+        "type": "matched",
+        "hint": "Tap a helper, then tap what they do."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Who brings letters to your mailbox?",
+      "choices": [
+        "A firefighter",
+        "A doctor",
+        "A mail carrier"
+      ],
+      "answer": 2,
+      "explain": "A mail carrier brings the mail.",
+      "skill": "soc.civ.community-helpers",
+      "say": "Who brings letters to your mailbox? A firefighter, A doctor, or A mail carrier?"
+    },
+    {
+      "type": "quiz",
+      "question": "Where does government get money to pay for roads and parks?",
+      "choices": [
+        "Taxes",
+        "A treasure chest",
+        "The bank gives it away"
+      ],
+      "answer": 0,
+      "explain": "People pay taxes to the government.",
+      "skill": "soc.civ.government",
+      "say": "Where does government get money to pay for roads and parks? Taxes, A treasure chest, or The bank gives it away?"
+    },
+    {
+      "type": "text",
+      "md": "## Thank you, helpers!\n\nGovernment and community helpers keep our community safe and working.",
+      "say": "Thank you, helpers! Government and community helpers keep our community safe and working."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nWrite or draw a thank you card for a community helper, like a firefighter, librarian, or mail carrier. Deliver it together.",
+      "say": "Try it at home. Write or draw a thank you card for a community helper, like a firefighter, librarian, or mail carrier. Deliver it together."
+    }
+  ]
+}

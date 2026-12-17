@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Work, Earning, and Income",
+  "skills": [
+    "soc.econ.work-income"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Why do people work?\n\nPeople work at **jobs** to **earn** money. The money you earn is called **income**.",
+      "say": "Why do people work? People work at jobs to earn money. The money you earn is called income."
+    },
+    {
+      "type": "text",
+      "md": "People use their income to buy needs, like food and a home, and some wants.",
+      "say": "People use their income to buy needs, like food and a home, and some wants."
+    },
+    {
+      "type": "widget",
+      "widget": "who-does-it",
+      "md": "Match each worker to the work they do.",
+      "props": {
+        "leftTitle": "Worker",
+        "rightTitle": "Work",
+        "pairs": [
+          {
+            "left": {
+              "label": "Baker",
+              "emoji": "🧁"
+            },
+            "right": {
+              "label": "Makes bread and cakes"
+            }
+          },
+          {
+            "left": {
+              "label": "Teacher",
+              "emoji": "🍎"
+            },
+            "right": {
+              "label": "Helps kids learn"
+            }
+          },
+          {
+            "left": {
+              "label": "Farmer",
+              "emoji": "🚜"
+            },
+            "right": {
+              "label": "Grows food"
+            }
+          },
+          {
+            "left": {
+              "label": "Builder",
+              "emoji": "🔨"
+            },
+            "right": {
+              "label": "Builds houses"
+            }
+          }
+        ]
+      },
+      "say": "Match each worker to the work they do.",
+      "goal": {
+        "type": "matched",
+        "hint": "Tap a worker, then tap their work."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "What is income?",
+      "choices": [
+        "Money you earn from work",
+        "A kind of fruit",
+        "A place to play"
+      ],
+      "answer": 0,
+      "explain": "Income is the money you earn.",
+      "skill": "soc.econ.work-income",
+      "say": "What is income? Money you earn from work, A kind of fruit, or A place to play?"
+    },
+    {
+      "type": "text",
+      "md": "Some work is not paid, like helping at home or helping a neighbor. That work matters too!",
+      "say": "Some work is not paid, like helping at home or helping a neighbor. That work matters too!"
+    },
+    {
+      "type": "text",
+      "md": "## Your wallet\n\nIn this app, finishing some lessons earns cents in your **wallet**. That is a little like income for your learning work!",
+      "say": "Your wallet In this app, finishing some lessons earns cents in your wallet. That is a little like income for your learning work!"
+    },
+    {
+      "type": "number",
+      "question": "You earn 10 cents for a lesson. You finish 3 lessons. How many cents do you earn?",
+      "answer": 30,
+      "explain": "10 + 10 + 10 = 30 cents.",
+      "hint": "Count by tens: 10, 20, ...",
+      "skill": "soc.econ.work-income",
+      "say": "You earn 10 cents for a lesson. You finish 3 lessons. How many cents do you earn?"
+    },
+    {
+      "type": "quiz",
+      "question": "Why do grown ups go to work?",
+      "choices": [
+        "To earn money and help others",
+        "Because work is a holiday",
+        "To get away from home"
+      ],
+      "answer": 0,
+      "explain": "Work earns income, and jobs help other people too.",
+      "skill": "soc.econ.work-income",
+      "say": "Why do grown ups go to work? To earn money and help others, Because work is a holiday, or To get away from home?"
+    },
+    {
+      "type": "quiz",
+      "question": "A family earns money. What should they pay for first?",
+      "choices": [
+        "Their needs",
+        "Toys",
+        "A vacation"
+      ],
+      "answer": 0,
+      "explain": "Needs come first.",
+      "skill": "soc.econ.work-income",
+      "say": "A family earns money. What should they pay for first? Their needs, Toys, or A vacation?"
+    },
+    {
+      "type": "text",
+      "md": "## Hard work pays off!\n\nPeople work to earn income. Income buys needs and wants.",
+      "say": "Hard work pays off! People work to earn income. Income buys needs and wants."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nAsk a grown up about their job: What do you do? Who does it help? What do you like about it?",
+      "say": "Try it at home. Ask a grown up about their job: What do you do? Who does it help? What do you like about it?"
+    }
+  ]
+}
