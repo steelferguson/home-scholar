@@ -5,17 +5,23 @@
 -- 1. Lesson types. Drops whatever the existing check on lesson_type is called
 --    (the auto-generated name is not guaranteed), then adds the full list:
 --    every existing type, plus reading_passage and skill_practice (math
---    generator sets, another second grade workstream).
+--    generator sets, another second grade workstream). Skipped when the check
+--    already allows reading_passage, so it never undoes setup_lesson_types.sql.
 DO $$
 DECLARE c record;
 BEGIN
+  -- Already allowed (for example setup_lesson_types.sql has run, with every
+  -- second grade type): leave the check alone, so a re-run never narrows it.
+  IF EXISTS (SELECT FROM pg_constraint
+             WHERE conrelid = 'public.lessons'::regclass AND contype = 'c'
+               AND pg_get_constraintdef(oid) ILIKE '%lesson_type%' AND pg_get_constraintdef(oid) ILIKE '%''reading_passage''%') THEN RETURN; END IF;
   FOR c IN SELECT conname FROM pg_constraint
            WHERE conrelid = 'public.lessons'::regclass AND contype = 'c'
              AND pg_get_constraintdef(oid) ILIKE '%lesson_type%'
   LOOP EXECUTE format('ALTER TABLE public.lessons DROP CONSTRAINT %I', c.conname); END LOOP;
+  ALTER TABLE public.lessons ADD CONSTRAINT lessons_lesson_type_check
+    CHECK (lesson_type IN ('audio', 'visual', 'quiz_game', 'math_practice', 'reading_passage', 'skill_practice'));
 END $$;
-ALTER TABLE public.lessons ADD CONSTRAINT lessons_lesson_type_check
-  CHECK (lesson_type IN ('audio', 'visual', 'quiz_game', 'math_practice', 'reading_passage', 'skill_practice'));
 
 -- 2. One row per question per attempt. Graded questions record first_try and
 --    tries (for skill reports); short_response rows hold what he typed (for

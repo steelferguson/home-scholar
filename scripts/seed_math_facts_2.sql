@@ -64,11 +64,11 @@ JOIN (VALUES
 WHERE c.slug = 'times-tables'
 ON CONFLICT (course_id, lesson_number) DO NOTHING;
 
--- 3. Give every child the two new courses (same shape as seed_math_facts.sql).
+-- 3. Give every child on a daily plan (not free choice) the two new courses (same shape as seed_math_facts.sql).
 --    A parent can untick them on the parent page.
 INSERT INTO public.course_assignments (profile_id, course_id)
 SELECT p.id, c.id FROM public.profiles p JOIN public.courses c ON c.slug IN ('math-strategies', 'times-tables')
-WHERE p.role = 'child'
+WHERE p.role = 'child' AND public.is_planned_child(p.id) -- not free choice (setup_lesson_types.sql)
 ON CONFLICT (profile_id, course_id) DO NOTHING;
 
 -- Check.

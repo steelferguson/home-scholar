@@ -3,7 +3,7 @@ import { supabase } from '../../supabaseClient'
 import { queryData } from '../../hooks/useQuery'
 import {
   SLOT_KINDS, KIND_LABELS, canPay, newSlot, changeKind, moveSlot, slotProblem,
-  fromTemplateRows, toTemplateJson, describeSlot,
+  fromTemplateRows, toTemplateJson, describeSlot, weekdayRotation,
 } from '../../lib/dailyPlan'
 
 // Parent controls for one child's daily plan: the template (from tomorrow, or
@@ -103,14 +103,17 @@ export default function PlanEditor({ child, courses }) {
           <input type="number" min="1" step="1" value={slot.config.lesson_number ?? ''} onChange={event => setConfig(index, { lesson_number: event.target.value })} /></label>}
         {slot.kind === 'rotate' && <div className="plan-rotate">
           <span className="plan-slot-note">Courses to rotate (missing ones are skipped)</span>
-          {[...courseChoices, ...(slot.config.courses || []).filter(s => !courseChoices.some(c => c.slug === s)).map(s => ({ slug: s, title: `${s} (not added yet)` }))].map(course =>
+          {[...courseChoices, ...[...new Set(slot.config.courses || [])].filter(s => !courseChoices.some(c => c.slug === s)).map(s => ({ slug: s, title: `${s} (not added yet)` }))].map(course =>
             <label className="plan-check" key={course.slug}><input type="checkbox" checked={(slot.config.courses || []).includes(course.slug)}
               onChange={event => setConfig(index, { courses: event.target.checked ? [...(slot.config.courses || []), course.slug] : (slot.config.courses || []).filter(s => s !== course.slug) })} />{course.title}</label>)}
           <label>Pick
             <select value={slot.config.mode || 'weekday'} onChange={event => setConfig(index, { mode: event.target.value })}>
               <option value="weekday">By weekday</option><option value="round_robin">In turn (least recent first)</option>
             </select></label>
+          {weekdayRotation(slot, courses) && <span className="plan-slot-note" data-testid={`rotation-${child.name}-${index + 1}`}>{weekdayRotation(slot, courses)}</span>}
         </div>}
+        {slot.config.once === true && <p className="plan-slot-note">Offered until it is done once. Skipping it for a day retires it.</p>}
+        {slot.kind === 'offline' && slot.config.form === 'reading_log' && <p className="plan-slot-note">Opens the reading log: {child.name} writes down the book.</p>}
         {slot.kind === 'offline' && <>
           <label>Card title<input maxLength={120} value={slot.config.title || ''} onChange={event => setConfig(index, { title: event.target.value })} placeholder="Read a real book for 20 minutes" /></label>
           <label>Note (optional)<input maxLength={300} value={slot.config.note || ''} onChange={event => setConfig(index, { note: event.target.value })} /></label>

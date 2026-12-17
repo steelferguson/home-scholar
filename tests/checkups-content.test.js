@@ -81,3 +81,17 @@ test('later check-ups add what the semester has taught by then', () => {
   for (const skill of ['frac.name', 'data.graph', 'meas.length', 'geo.shapes']) assert.ok(skillsOf(week18, 'skill_ladder').includes(skill))
   assert.ok(!skillsOf(byNumber(2), 'skill_ladder').includes('wp.equal_groups'), 'week 6 does not check multiplication ideas yet')
 })
+
+test('later check-ups read late passages he is unlikely to have read yet, never the same one twice', () => {
+  // About five passages a week: by week 6 he is near passage 30, by week 12
+  // near 60, by week 18 near 90. Each check-up reads ahead of that.
+  const rungs = n => byNumber(n).sections.find(s => s.kind === 'reading_ladder').rungs
+  for (const [n, after] of [[2, 30], [3, 60], [4, 80]]) {
+    for (const r of rungs(n)) {
+      assert.ok(r.lesson > after, `check-up ${n} passage ${r.lesson} is after ${after}`)
+      assert.ok(r.start_lesson <= r.lesson && r.start_lesson > after, `check-up ${n} starts reading at ${r.start_lesson}`)
+    }
+  }
+  const all = [1, 2, 3, 4].flatMap(n => rungs(n).map(r => r.lesson))
+  assert.equal(new Set(all).size, all.length, 'no passage in two check-ups')
+})

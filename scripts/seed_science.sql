@@ -45,10 +45,10 @@ WHERE c.slug = 'science-2'
 ON CONFLICT (course_id, lesson_number) DO UPDATE
   SET title = EXCLUDED.title, lesson_type = EXCLUDED.lesson_type, content_url = EXCLUDED.content_url;
 
--- 3. Give every child the course (same shape as seed_math_ideas.sql).
+-- 3. Give every child on a daily plan (not free choice) the course (same shape as seed_math_ideas.sql).
 INSERT INTO public.course_assignments (profile_id, course_id)
 SELECT p.id, c.id FROM public.profiles p JOIN public.courses c ON c.slug = 'science-2'
-WHERE p.role = 'child'
+WHERE p.role = 'child' AND public.is_planned_child(p.id) -- not free choice (setup_lesson_types.sql)
 ON CONFLICT (profile_id, course_id) DO NOTHING;
 
 COMMIT;

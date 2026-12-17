@@ -48,10 +48,10 @@ FROM public.courses c
 WHERE c.id = l.course_id AND c.slug = 'reading-2' AND l.lesson_number = 31
   AND l.title IS DISTINCT FROM 'The Crow and the Pitcher';
 
--- 4. Give every child the course (same shape as seed_reading.sql).
+-- 4. Give every child on a daily plan (not free choice) the course (same shape as seed_reading.sql).
 INSERT INTO public.course_assignments (profile_id, course_id)
 SELECT p.id, c.id FROM public.profiles p JOIN public.courses c ON c.slug = 'reading-2'
-WHERE p.role = 'child'
+WHERE p.role = 'child' AND public.is_planned_child(p.id) -- not free choice (setup_lesson_types.sql)
 ON CONFLICT (profile_id, course_id) DO NOTHING;
 
 -- Check.

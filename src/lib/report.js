@@ -7,11 +7,33 @@ import { chicagoDate, addDays, skillIndex, SUBJECTS } from './skills.js'
 
 export const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 export const SUBJECT_NAMES = {
-  math: 'Math', reading: 'Reading', words: 'Words', grammar: 'Grammar', writing: 'Writing', science: 'Science',
-  social: 'Social studies', spanish: 'Spanish', enrichment: 'Thinking games', offline: 'Off screen', other: 'Other',
+  math: 'Math', reading: 'Reading', words: 'Word work', grammar: 'Grammar', writing: 'Writing', science: 'Science',
+  social: 'Social studies', spanish: 'Spanish', enrichment: 'Enrichment', checkup: 'Check-ups', offline: 'Off screen', other: 'Other',
 }
 export const subjectName = id => SUBJECT_NAMES[id] || (id ? id[0].toUpperCase() + id.slice(1) : 'Other')
-const SUBJECT_ORDER = ['math', 'reading', 'words', 'grammar', 'writing', 'science', 'social', 'spanish', 'enrichment', 'other', 'offline']
+const SUBJECT_ORDER = ['math', 'reading', 'words', 'grammar', 'writing', 'science', 'social', 'spanish', 'enrichment', 'checkup', 'other', 'offline']
+
+// Subject of a plan step or lesson from its course slug: the same rules, in
+// the same order, as report_subject() in scripts/setup_reports.sql (the
+// report's subject totals and the records export come from the SQL one;
+// tests/reports-db.mjs checks the two agree for every course slug).
+export const SUBJECT_RULES = [
+  ['checkup', /^(checkups?|placement)/],
+  ['enrichment', /^(mind-quest|cog|reasoning|typing|keyboard|money-smart)/],
+  ['math', /^(math|times-tables|easy-math|money|clocks?|place-value|fractions|geometry|measurement)/],
+  ['reading', /^reading/],
+  ['words', /^(sight-words|words?-|word-work|spelling|phonics|vocab)/],
+  ['grammar', /^grammar/],
+  ['writing', /^writing/],
+  ['science', /^science/],
+  ['social', /^social/],
+  ['spanish', /^spanish/],
+]
+export function subjectForCourse(slug, kind = null) {
+  if (kind === 'offline') return 'offline'
+  if (slug == null) return 'other'
+  return SUBJECT_RULES.find(([, pattern]) => pattern.test(slug))?.[0] || 'other'
+}
 
 // ---- Weeks (Monday start, Chicago dates as 'YYYY-MM-DD') ----
 const weekday = day => (new Date(`${day}T12:00:00Z`).getUTCDay() + 6) % 7 // 0 = Monday

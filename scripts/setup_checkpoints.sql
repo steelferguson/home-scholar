@@ -1,7 +1,8 @@
 -- Placement check and six-week checkpoints (SECOND_GRADE_PLAN.md 7.9), lesson
--- type 'checkpoint'. Apply after setup_skills.sql. Safe to re-run.
--- If daily_plan_v2.sql is ever re-run, run this file again afterwards: it
--- replaces plan_next_lesson() so a reading_start is honored.
+-- type 'checkpoint'. Apply after daily_plan_v2.sql and setup_skills.sql.
+-- Safe to re-run. If daily_plan_v2.sql is ever re-run, run setup_skills.sql
+-- and then this file again afterwards: it replaces plan_next_lesson() so a
+-- reading_start is honored. Full order: scripts/README.md.
 --
 -- A check-up run (checkpoint_runs) holds the child's answers as JSON while the
 -- check is under way (it can stop after any part and resume later), then the
@@ -11,6 +12,10 @@
 --   * raises skill_progress states to the suggested ones, never lowers them.
 --     A skill raised to mastered gets mastered_at today and its first review
 --     3 school days later, so the usual review rule checks the placement soon.
+--     The outcome names a practice lesson per skill (source, from the skill
+--     map); it is kept in placement.source so the plan's review slot
+--     (plan_review_lesson in setup_skills.sql) has a lesson for a skill that
+--     has never reported results.
 --     A skill raised to practicing keeps its sessions; the usual rule masters it.
 --     The skill_progress.placement column records what placement did; the
 --     mastery rule (skill_step) never reads it, and record_skill_results leaves
@@ -125,7 +130,10 @@ BEGIN
   IF run.finished_at IS NULL OR run.outcome IS NULL THEN RAISE EXCEPTION 'This check-up is not finished yet'; END IF;
   PERFORM pg_advisory_xact_lock(hashtext(run.profile_id::text));
   FOR item IN
-    SELECT e->>'skill' AS skill, e->>'state' AS state, CASE WHEN e->>'level' ~ '^[0-9]$' THEN (e->>'level')::integer END AS level
+    SELECT e->>'skill' AS skill, e->>'state' AS state, CASE WHEN e->>'level' ~ '^[0-9]$' THEN (e->>'level')::integer END AS level,
+      CASE WHEN jsonb_typeof(e->'source') = 'object' AND e->'source'->>'course' ~ '^[a-z0-9][a-z0-9-]{0,59}$'
+        AND jsonb_typeof(e->'source'->'lesson_number') = 'number' AND e->'source'->>'lesson_number' ~ '^[1-9][0-9]{0,5}$'
+        THEN jsonb_build_object('course', e->'source'->>'course', 'lesson_number', (e->'source'->>'lesson_number')::integer) END AS source
     FROM jsonb_array_elements(CASE WHEN jsonb_typeof(run.outcome->'skills') = 'array' THEN run.outcome->'skills' ELSE '[]'::jsonb END) e
     WHERE jsonb_typeof(e) = 'object' AND e->>'skill' ~ '^[a-z][a-z0-9_]*(\.[a-z0-9_]+){1,4}$' AND length(e->>'skill') <= 60
       AND e->>'state' IN ('practicing', 'mastered')
@@ -140,7 +148,8 @@ BEGIN
         review_correct, review_attempts, placement, updated_at)
       VALUES (run.profile_id, item.skill, item.state,
         CASE WHEN item.state = 'mastered' THEN today END, CASE WHEN item.state = 'mastered' THEN today + 3 END, 0, 0, 0,
-        jsonb_strip_nulls(jsonb_build_object('run_id', run.id, 'day', today, 'from', coalesce(v_old, 'learning'), 'to', item.state, 'level', item.level)),
+        jsonb_strip_nulls(jsonb_build_object('run_id', run.id, 'day', today, 'from', coalesce(v_old, 'learning'), 'to', item.state, 'level', item.level,
+          'source', item.source)),
         now())
       ON CONFLICT (profile_id, skill_id) DO UPDATE SET state = excluded.state,
         mastered_at = CASE WHEN excluded.state = 'mastered' THEN excluded.mastered_at ELSE p.mastered_at END,

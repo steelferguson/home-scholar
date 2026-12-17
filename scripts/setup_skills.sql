@@ -1,7 +1,8 @@
 -- Skill progress and mastery (SECOND_GRADE_PLAN.md section 6.1), and the
 -- daily plan's `review` slot. Apply after daily_plan_v2.sql. Safe to re-run.
--- If daily_plan_v2.sql is ever re-run, run this file again afterwards: it
--- replaces plan_build_steps() so review slots plan a lesson.
+-- If daily_plan_v2.sql is ever re-run, run this file again afterwards (then
+-- setup_checkpoints.sql): it replaces plan_build_steps() so review slots plan
+-- a lesson. Full order: scripts/README.md.
 --
 -- The skill map itself is content (public/content/skills/grade2.json); the
 -- database only knows skill ids. Lessons report first-try results per skill
@@ -207,34 +208,53 @@ BEGIN
   FROM public.skill_progress p WHERE p.profile_id = p_profile_id ORDER BY p.skill_id;
 END $$;
 
+-- What placement (apply_placement in setup_checkpoints.sql) did to a skill,
+-- including the lesson that practices it: {"source": {"course", "lesson_number"}}.
+-- Added here too so plan_review_lesson() below can read it in any order.
+ALTER TABLE public.skill_progress ADD COLUMN IF NOT EXISTS placement jsonb;
+
 -- The review slot: the skill most overdue for review that a lesson can
 -- practice, and that lesson. A lesson practices a skill when it reported
 -- results for it before (a skill_practice set, a Math Facts set, a reading
 -- passage). Never a lesson already in the child's plan that day; among a
--- skill's lessons, the one it was practiced with least recently. NULL when
--- nothing is due.
+-- skill's lessons, the one it was practiced with least recently. A skill with
+-- no such lesson yet (mastered by placement alone) uses the practice lesson
+-- placement stored for it (placement.source, from the skill map's sources).
+-- NULL when nothing is due.
 CREATE OR REPLACE FUNCTION public.plan_review_lesson(p_profile_id uuid, p_day date)
 RETURNS TABLE (lesson_id uuid, course_slug text, course_title text, skill_id text)
 LANGUAGE sql STABLE SET search_path = '' AS $$
-  SELECT l.id, c.slug, c.title, p.skill_id
-  FROM public.skill_progress p
-  JOIN LATERAL (
-    SELECT e.lesson_id, max(e.created_at) AS last_used FROM public.skill_events e
-    WHERE e.profile_id = p.profile_id AND e.skill_id = p.skill_id AND e.lesson_id IS NOT NULL
-    GROUP BY e.lesson_id
-  ) used ON true
-  JOIN public.lessons l ON l.id = used.lesson_id
-  JOIN public.courses c ON c.id = l.course_id
-  WHERE p.profile_id = p_profile_id AND p.state = 'mastered' AND p.next_review <= p_day
-    AND NOT EXISTS (SELECT FROM public.child_daily_steps s
-      WHERE s.profile_id = p_profile_id AND s.school_day = p_day AND s.lesson_id = l.id)
-  ORDER BY p.next_review, p.skill_id, used.last_used, l.lesson_number
+  SELECT x.id, x.slug, x.title, x.skill_id FROM (
+    SELECT l.id, c.slug, c.title, p.skill_id, p.next_review, 0 AS fallback, used.last_used, l.lesson_number
+    FROM public.skill_progress p
+    JOIN LATERAL (
+      SELECT e.lesson_id, max(e.created_at) AS last_used FROM public.skill_events e
+      WHERE e.profile_id = p.profile_id AND e.skill_id = p.skill_id AND e.lesson_id IS NOT NULL
+      GROUP BY e.lesson_id
+    ) used ON true
+    JOIN public.lessons l ON l.id = used.lesson_id
+    JOIN public.courses c ON c.id = l.course_id
+    WHERE p.profile_id = p_profile_id AND p.state = 'mastered' AND p.next_review <= p_day
+    UNION ALL
+    SELECT l.id, c.slug, c.title, p.skill_id, p.next_review, 1, NULL, l.lesson_number
+    FROM public.skill_progress p
+    JOIN public.courses c ON c.slug = p.placement->'source'->>'course'
+    JOIN public.lessons l ON l.course_id = c.id AND l.lesson_number::text = p.placement->'source'->>'lesson_number'
+    WHERE p.profile_id = p_profile_id AND p.state = 'mastered' AND p.next_review <= p_day
+      AND jsonb_typeof(p.placement->'source') = 'object'
+      AND NOT EXISTS (SELECT FROM public.skill_events e
+        WHERE e.profile_id = p.profile_id AND e.skill_id = p.skill_id AND e.lesson_id IS NOT NULL)
+  ) x
+  WHERE NOT EXISTS (SELECT FROM public.child_daily_steps s
+    WHERE s.profile_id = p_profile_id AND s.school_day = p_day AND s.lesson_id = x.id)
+  ORDER BY x.next_review, x.skill_id, x.fallback, x.last_used, x.lesson_number
   LIMIT 1
 $$;
 
 -- plan_build_steps() from daily_plan_v2.sql with the review slot filled in:
 -- a review step plans plan_review_lesson()'s lesson (labelled "Review",
--- never paid) and is skipped when nothing is due. Everything else is unchanged.
+-- never paid) and is skipped when nothing is due. Everything else (once
+-- slots, the reading-log form) is the same as there: change both together.
 
 CREATE OR REPLACE FUNCTION public.plan_build_steps(p_profile_id uuid, p_day date)
 RETURNS integer LANGUAGE plpgsql SET search_path = '' AS $$
@@ -308,6 +328,7 @@ BEGIN
         v_lesson := public.plan_next_lesson(p_profile_id, v_course_id, p_day, nullif(t.config->>'lesson_type', ''));
       END IF;
       IF v_lesson IS NULL THEN CONTINUE; END IF;
+      IF t.config->>'once' = 'true' AND public.plan_once_retired(p_profile_id, v_lesson, p_day) THEN CONTINUE; END IF;
     ELSIF t.kind = 'review' THEN
       -- A mastered skill due for review, and a lesson that practices it.
       SELECT r.lesson_id, r.course_slug, r.course_title INTO v_lesson, v_course_slug, v_course_title
@@ -320,13 +341,14 @@ BEGIN
     END IF;
     v_slot := v_slot + 1;
     INSERT INTO public.child_daily_steps(profile_id, school_day, slot, lesson_id, kind, label, paid,
-      course_slug, course_title, template_position, title, note)
+      course_slug, course_title, template_position, title, note, form)
     VALUES (p_profile_id, p_day, v_slot, v_lesson, t.kind,
       coalesce(nullif(trim(t.label), ''), CASE WHEN t.kind = 'review' THEN 'Review' END, v_course_title, 'Off screen'),
       t.paid AND public.plan_slot_payable(t.kind, t.config),
       v_course_slug, v_course_title, t.pos,
       CASE WHEN t.kind = 'offline' THEN trim(t.config->>'title') END,
-      nullif(trim(coalesce(t.config->>'note', '')), ''));
+      nullif(trim(coalesce(t.config->>'note', '')), ''),
+      CASE WHEN t.kind = 'offline' AND t.config->>'form' = 'reading_log' THEN 'reading_log' END);
     v_added := v_added + 1;
     v_matched := v_matched || v_slot;
   END LOOP;

@@ -12,6 +12,7 @@ import AppHeader from '../components/AppHeader'
 import EngagementStrip from '../components/kid/EngagementStrip'
 import MyBooks, { LogBookStepButton } from '../components/kid/MyBooks'
 import ReviewNotes from '../components/family/ReviewNotes'
+import TimeBudgetCard from '../components/family/TimeBudgetCard'
 import { stepForm } from '../lib/engagement'
 import Lesson from './Lesson'
 import Course from './Course'
@@ -44,6 +45,21 @@ export default function ChildPlan({ user }) {
   const plan = useQuery([active.id, day, slug, number, reload].join('/'), load)
   const steps = plan.data?.steps
   const state = planState(steps)
+  // Daily app time budget (parent setting, scripts/setup_reports.sql): the
+  // friendly stop card once today's estimate reaches it. Fails soft when the
+  // reports script has not run. OK hides it for the rest of the day.
+  const [screenTime, setScreenTime] = useState(null)
+  const budgetKey = `time-budget-ok:${active.id}:${day}`
+  const [budgetOk, setBudgetOk] = useState(() => { try { return sessionStorage.getItem(budgetKey) === '1' } catch { return false } })
+  useEffect(() => { try { setBudgetOk(sessionStorage.getItem(budgetKey) === '1') } catch { setBudgetOk(false) } }, [budgetKey])
+  useEffect(() => {
+    if (slug) return undefined
+    let live = true
+    Promise.resolve(supabase.rpc('child_screen_time_today', { p_profile_id: active.id }))
+      .then(({ data, error }) => { if (live) setScreenTime(error ? null : data) }, () => { if (live) setScreenTime(null) })
+    return () => { live = false }
+  }, [active.id, day, slug, state.done])
+  const closeBudget = () => { setBudgetOk(true); try { sessionStorage.setItem(budgetKey, '1') } catch { /* private mode */ } }
   const practice = steps ? practiceCourses(steps, plan.data.courses, assignments[active.id] || []) : []
 
   if (slug && steps) {
@@ -83,6 +99,7 @@ export default function ChildPlan({ user }) {
 
   return <div className="app-page"><AppHeader user={user} /><main className="dashboard-main plan-main">
     <h1 className="plan-heading">Today’s learning plan</h1>
+    {screenTime && !budgetOk && <TimeBudgetCard budgetMinutes={screenTime.daily_minutes_budget} completedAt={screenTime.completed_at || []} name={active.name} onClose={closeBudget} />}
     <Link to="/path" className="path-link"><span aria-hidden="true">🗺️</span> My path</Link>
     <MyBooks client={supabase} profile={active} />
     <EngagementStrip client={supabase} profile={active} refresh={`${day}/${state.done}`} />

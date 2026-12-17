@@ -68,9 +68,10 @@ try {
     [4, 'course_lesson', 'math-facts', 'Math Facts 3', true],
     [5, 'rotate', 'spanish-kids-1', 'Spanish Quest 1', false],
     [6, 'offline', null, 'Read a real book for 20 minutes', false],
-    [7, 'offline', null, 'Writing on paper', false],
-  ], 'math-ideas, reading-2, math-strategies and times-tables do not exist yet')
-  assert.equal(steps[5].label, 'Reading time'); assert.equal(steps[5].lesson_id, null); assert.ok(steps[5].note)
+    [7, 'offline', null, 'Handwriting on paper', false],
+  ], 'checkups, math-ideas, math-practice, reading-2, word work, grammar, writing, science, social, mind quest and typing do not exist yet; review has nothing due')
+  assert.equal(steps[5].label, 'Reading time'); assert.equal(steps[5].lesson_id, null); assert.match(steps[5].note, /Log my book/)
+  assert.deepEqual(steps.map(s => s.form), [null, null, null, null, null, 'reading_log', null], 'the reading card is marked by config, not by its words')
 
   // In order: an offline step cannot jump the queue; paid vs unpaid; cap still 50.
   await assert.rejects(finish(steps[5], kid2.id), /next step/)
@@ -164,6 +165,35 @@ try {
   const rotation = ['math-facts', 'spanish-kids-1', 'reading-2']
   assert.deepEqual((await plan(kid4.id)).map(s => s.slug), [rotation[(weekday - 1) % 3]])
 
+  // "once": the placement check (checkups 1) leads the default day until it is
+  // finished, or a parent skipped it on an earlier day; then it never comes back.
+  await course('checkups', 'Check-ups', 4, 'checkpoint')
+  const kid = async name => (await rows(`INSERT INTO profiles(user_id,name) VALUES ($1,$2) RETURNING id`, [family, name]))[0]
+  const nextDay = () => db.exec("UPDATE child_daily_steps SET school_day=school_day-1")
+  const [k5, k6, k7] = [await kid('Kid5'), await kid('Kid6'), await kid('Kid7')]
+  for (const k of [k5, k6, k7]) {
+    const first = (await plan(k.id))[0]
+    assert.deepEqual([first.slot, first.label, first.title, first.paid, first.lesson_type], [1, 'Getting started', 'Check-ups 1', false, 'checkpoint'])
+    assert.match(first.note, /stop after any part/)
+  }
+  await finish((await plan(k5.id))[0], k5.id) // Kid5 finishes it
+  await db.query('SELECT skip_plan_step($1,1)', [k6.id]) // a parent skips it for Kid6; Kid7 leaves it undone
+  await db.query('SELECT rebuild_today_plan($1)', [k6.id])
+  assert.equal((await plan(k6.id))[0].skipped, true, 'skipped today stays skipped on a rebuild')
+  await nextDay()
+  assert.notEqual((await plan(k5.id))[0].slug, 'checkups', 'finished: gone')
+  assert.notEqual((await plan(k6.id))[0].slug, 'checkups', 'skipped on an earlier day: gone')
+  assert.equal((await plan(k7.id))[0].slug, 'checkups', 'not done yet: offered again to resume')
+  await db.query(`INSERT INTO user_progress(user_id,profile_id,lesson_id,status) SELECT $1,$2,l.id,'completed' FROM lessons l JOIN courses c ON c.id=l.course_id WHERE c.slug='checkups' AND l.lesson_number=1`, [family, k7.id])
+  await nextDay()
+  assert.notEqual((await plan(k7.id))[0].slug, 'checkups', 'finished outside the plan: gone')
+  assert.equal((await plan(k7.id)).filter(s => s.slug === 'checkups').length, 0)
+  for (const [bad, msg] of [[{ kind: 'course_lesson', config: { course: 'checkups', lesson_number: 1, once: 'yes' } }, /once/],
+    [{ kind: 'offline', config: { title: 'Card', once: true } }, /once/], [{ kind: 'offline', config: { title: 'Card', form: 'quiz' } }, /form/],
+    [{ kind: 'next_lesson', config: { course: 'reading-2', form: 'reading_log' } }, /form/]]) {
+    await assert.rejects(rows('SELECT save_plan_template($1,$2)', [k5.id, JSON.stringify([bad])]), msg)
+  }
+
   // Ownership and grants.
   await as(other)
   for (const q of ['SELECT * FROM daily_plan($1)', 'SELECT * FROM plan_template($1)', 'SELECT save_plan_template($1,NULL)', 'SELECT set_plan_any_order($1,true)', 'SELECT skip_plan_step($1,1)', 'SELECT rebuild_today_plan($1)'])
@@ -179,7 +209,9 @@ try {
   assert.equal((await rows(`SELECT has_table_privilege('authenticated','public.daily_plan_templates','select') AS ok`))[0].ok, false)
   await db.exec(await read('setup_wallet.sql'))
   assert.equal(await priv('award_wallet(uuid,text,uuid)'), false, 'rerunning wallet setup keeps award_wallet closed')
+  const todayBefore = await plan()
+  assert.equal(todayBefore.length, 9, 'Rush: the four sets, the check-up, reading, Spanish and the two cards')
   await db.exec(v2)
-  assert.equal((await plan()).length, 8, 'a third run of the migration keeps today')
-  console.log('PASS: in-place migration (twice), default template with missing courses skipped, paid vs unpaid, 50 cent cap, in order vs any order, offline steps, skip and rebuild overrides, ownership and grants')
+  assert.deepEqual(await plan(), todayBefore, 'a third run of the migration keeps today')
+  console.log('PASS: in-place migration (twice), default template with missing courses skipped, paid vs unpaid, 50 cent cap, in order vs any order, offline steps, skip and rebuild overrides, ownership and grants; once slots retire when finished or skipped; reading card form by config')
 } finally { await db.close() }

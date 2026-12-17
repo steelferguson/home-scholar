@@ -124,6 +124,14 @@ const readSettings = id => {
   return { ...SETTINGS, ...(stored.extra || {}), any_order: Boolean(stored.any_order) }
 }
 
+// Finish times of today's finished lesson steps, from the plan fixture's
+// localStorage day (tests/fixtures/daily-plan.js), like child_screen_time_today().
+const finishTimesToday = id => {
+  let steps = []
+  try { steps = JSON.parse(localStorage.getItem(`fixture:plan:${id}:${chicagoDate()}`)) || [] } catch { steps = [] }
+  return (Array.isArray(steps) ? steps : []).filter(s => s && s.completed && s.completed_at && s.kind !== 'offline').map(s => s.completed_at).sort()
+}
+
 // Returns { data } or { error } like supabase.rpc, or undefined when not a report RPC.
 export function reportRpc(name, args) {
   if (!['child_week_report', 'child_records', 'child_settings_get', 'child_settings_set', 'child_screen_time_today'].includes(name)) return undefined
@@ -145,5 +153,5 @@ export function reportRpc(name, args) {
     localStorage.setItem(settingsKey(id), JSON.stringify({ ...stored, ...(anyOrder !== undefined ? { any_order: anyOrder } : {}), extra: { ...(stored.extra || {}), ...extra } }))
     return { data: readSettings(id) }
   }
-  return { data: { day: chicagoDate(), daily_minutes_budget: readSettings(id).daily_minutes_budget, completed_at: [] } }
+  return { data: { day: chicagoDate(), daily_minutes_budget: readSettings(id).daily_minutes_budget, completed_at: finishTimesToday(id) } }
 }
