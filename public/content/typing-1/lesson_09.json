@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "type": "typing_practice",
+  "title": "T and Y",
+  "stage": "top_row",
+  "new_keys": [
+    "t",
+    "y"
+  ],
+  "lines": [
+    "ftf jyj ftf",
+    "ty ty yt yt",
+    "yet try tray",
+    "the yard sat",
+    "stay a day",
+    "they ate it"
+  ],
+  "goal_accuracy": 90
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "type": "typing_practice",
+  "title": "S and L",
+  "stage": "home_row",
+  "new_keys": [
+    "s",
+    "l"
+  ],
+  "lines": [
+    "sss lll",
+    "sl sl sl",
+    "ls ls ls",
+    "sd lk sf lj",
+    "sdf lkj sdf",
+    "fls jsk dls"
+  ],
+  "goal_accuracy": 85
+}

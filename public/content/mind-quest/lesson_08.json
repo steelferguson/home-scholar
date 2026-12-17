@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "type": "cog_practice",
+  "title": "Shape Families",
+  "subtests": [
+    "figure_classification"
+  ],
+  "level": 1,
+  "questions": 8
+}

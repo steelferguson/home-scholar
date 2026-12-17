@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Spending and Choices",
+  "skills": [
+    "money.spend"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Spending means buying\n\nWhen you spend, you use money to buy something. Every time you spend, you make a choice.",
+      "say": "Spending means buying When you spend, you use money to buy something. Every time you spend, you make a choice."
+    },
+    {
+      "type": "text",
+      "md": "## Needs and wants\n\nA **need** is something you must have to live, like food, water and a home. A **want** is something nice to have, like a toy or a treat.",
+      "say": "Needs and wants A need is something you must have to live, like food, water and a home. A want is something nice to have, like a toy or a treat."
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is a need?",
+      "choices": [
+        "a toy car",
+        "water to drink",
+        "a sticker"
+      ],
+      "answer": 1,
+      "explain": "You need water to live. The others are wants.",
+      "skill": "money.spend",
+      "say": "Which one is a need?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is a want?",
+      "choices": [
+        "a candy bar",
+        "food for dinner",
+        "a warm coat in winter"
+      ],
+      "answer": 0,
+      "explain": "A candy bar is nice to have, but you do not need it.",
+      "skill": "money.spend",
+      "say": "Which one is a want?"
+    },
+    {
+      "type": "widget",
+      "widget": "counters",
+      "md": "You have **15 cents**. You buy a pencil for **6 cents**. Tap 6 counters to take them away.",
+      "props": {
+        "mode": "take-away",
+        "total": 15,
+        "perRow": 5,
+        "shape": "circle"
+      },
+      "goal": {
+        "type": "taken",
+        "value": 6,
+        "hint": "Tap 6 counters."
+      },
+      "say": "You have 15 cents. You buy a pencil for 6 cents. Tap 6 counters to take them away."
+    },
+    {
+      "type": "number",
+      "question": "You had 15 cents. The pencil cost 6 cents. How many cents are left?",
+      "answer": 9,
+      "explain": "15 - 6 = 9.",
+      "skill": "money.spend",
+      "hint": "Count the counters that are not crossed out.",
+      "big": "15 - 6",
+      "say": "You had 15 cents. The pencil cost 6 cents. How many cents are left?"
+    },
+    {
+      "type": "widget",
+      "widget": "counters",
+      "md": "You have **14 cents**. A ball costs **9 cents**. Match them up.",
+      "props": {
+        "mode": "compare",
+        "top": 14,
+        "bottom": 9,
+        "topLabel": "Your cents",
+        "bottomLabel": "Ball"
+      },
+      "goal": {
+        "type": "matched",
+        "hint": "Tap Match one pair until every pair is matched."
+      },
+      "say": "You have 14 cents. A ball costs 9 cents. Match them up."
+    },
+    {
+      "type": "number",
+      "question": "After you buy the ball, how many cents will you have left?",
+      "answer": 5,
+      "explain": "14 - 9 = 5. The extra counters are what is left.",
+      "skill": "money.spend",
+      "hint": "Count the ones with no partner.",
+      "big": "14 - 9",
+      "say": "After you buy the ball, how many cents will you have left?"
+    },
+    {
+      "type": "text",
+      "md": "## You cannot buy everything\n\nWhen you pick one thing, you give up the other. Choosing is part of spending.",
+      "say": "You cannot buy everything When you pick one thing, you give up the other. Choosing is part of spending."
+    },
+    {
+      "type": "quiz",
+      "question": "You have 50 cents. A ball costs 30 cents. A kite costs 40 cents. Can you buy both?",
+      "choices": [
+        "Yes, with 10 cents left",
+        "Yes, with nothing left",
+        "No, you have to choose one"
+      ],
+      "answer": 2,
+      "explain": "30 + 40 = 70. That is more than 50, so you choose one.",
+      "skill": "money.spend",
+      "say": "You have 50 cents. A ball costs 30 cents. A kite costs 40 cents. Can you buy both?"
+    },
+    {
+      "type": "number",
+      "question": "You choose the kite for 40 cents. How many cents are left from your 50?",
+      "answer": 10,
+      "explain": "50 - 40 = 10.",
+      "skill": "money.spend",
+      "hint": "Count up from 40 to 50.",
+      "big": "50 - 40",
+      "say": "You choose the kite for 40 cents. How many cents are left from your 50?"
+    },
+    {
+      "type": "text",
+      "md": "## Smart spender!\n\nBefore you spend, ask: Do I need it? Do I want it more than my goal?",
+      "say": "Smart spender! Before you spend, ask: Do I need it? Do I want it more than my goal?"
+    }
+  ]
+}

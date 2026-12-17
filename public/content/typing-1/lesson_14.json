@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "type": "typing_practice",
+  "title": "More Words",
+  "stage": "words",
+  "new_keys": [],
+  "lines": [
+    "fish frog duck",
+    "jump swim kick",
+    "book desk lamp",
+    "milk cake corn",
+    "play find help",
+    "home tree park"
+  ],
+  "goal_accuracy": 90
+}

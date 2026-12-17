@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "type": "cog_practice",
+  "title": "Finish the Sentence",
+  "subtests": [
+    "sentence_completion"
+  ],
+  "level": 1,
+  "questions": 8
+}

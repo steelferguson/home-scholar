@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "type": "typing_practice",
+  "title": "Sentences",
+  "stage": "sentences",
+  "new_keys": [],
+  "lines": [
+    "The sun is hot.",
+    "My cat can jump.",
+    "We play at the park.",
+    "Dad made a big cake.",
+    "I see a red fox.",
+    "Mom has a blue cup."
+  ],
+  "goal_accuracy": 90
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "type": "typing_practice",
+  "title": "A and ;",
+  "stage": "home_row",
+  "new_keys": [
+    "a",
+    ";"
+  ],
+  "lines": [
+    "aaa ;;;",
+    "a; a; a;",
+    "asdf ;lkj",
+    "fdsa jkl;",
+    "aa ;; aa ;;",
+    "asdf jkl;"
+  ],
+  "goal_accuracy": 85
+}

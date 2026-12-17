@@ -13,6 +13,8 @@ const ItemGallery = lazy(() => import('./components/cog/ItemGallery'))
 const ReadingPassage = lazy(() => import('./components/reading/ReadingPassage'))
 const WritingPrompt = lazy(() => import('./components/writing/WritingPrompt'))
 const ReviewPreview = lazy(() => import('./components/family/ReviewPreview'))
+const CogPractice = lazy(() => import('./components/cog/CogPractice'))
+const TypingPractice = lazy(() => import('./components/typing/TypingPractice'))
 
 // Dev-only harness: preview local content JSONs (content/**) through the real
 // lesson components without Supabase or uploads. Run `npm run dev` and open
@@ -172,6 +174,24 @@ function Preview() {
     return (
       <Suspense fallback={<div className="min-h-screen bg-rose-600 flex items-center justify-center text-white text-2xl">Loading...</div>}>
         <WritingPrompt key={selected.key} content={selected.content} onExit={() => setSelected(null)} onFinish={async record => { window.__lastWritingRecord = record; return null }} />
+      </Suspense>
+    )
+  }
+
+  // Mind Quest sets: the real player at level 1 (no stored levels); finishing saves nothing and pays nothing.
+  if (selected.content.type === 'cog_practice') {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-indigo-700 flex items-center justify-center text-white text-2xl">Loading...</div>}>
+        <CogPractice key={selected.key} content={selected.content} onExit={() => setSelected(null)} onFinish={async summary => { window.__lastCogSummary = summary; return null }} />
+      </Suspense>
+    )
+  }
+
+  // Typing practice: the real player; finishing saves nothing and pays nothing.
+  if (selected.content.type === 'typing_practice') {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-slate-800 flex items-center justify-center text-white text-2xl">Loading...</div>}>
+        <TypingPractice key={selected.key} content={selected.content} onExit={() => setSelected(null)} onFinish={async summary => { window.__lastTypingSummary = summary; return null }} />
       </Suspense>
     )
   }

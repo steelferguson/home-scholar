@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Saving for a Goal",
+  "skills": [
+    "money.save"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Saving means keeping money for later\n\nWhen you save, you do not spend your money now. You keep it so you can buy something bigger later. The thing you save for is your **goal**.",
+      "say": "Saving means keeping money for later When you save, you do not spend your money now. You keep it so you can buy something bigger later. The thing you save for is your goal."
+    },
+    {
+      "type": "widget",
+      "widget": "base-ten-blocks",
+      "md": "A ten rod can stand for a **dime** (10 cents). A one cube can stand for a **penny** (1 cent). Build **35 cents**.",
+      "props": {
+        "mode": "build"
+      },
+      "goal": {
+        "type": "value",
+        "value": 35,
+        "hint": "Use 3 tens and 5 ones."
+      },
+      "say": "A ten rod can stand for a dime (10 cents). A one cube can stand for a penny (1 cent). Build 35 cents."
+    },
+    {
+      "type": "text",
+      "md": "## Do you have enough?\n\nYou have 35 cents. The toy you want costs 60 cents.",
+      "big": "35¢ and 60¢",
+      "say": "You have 35 cents. The toy you want costs 60 cents."
+    },
+    {
+      "type": "quiz",
+      "question": "You have 35 cents. The toy costs 60 cents. Can you buy it now?",
+      "choices": [
+        "Yes",
+        "No, not yet"
+      ],
+      "answer": 1,
+      "explain": "35 is less than 60, so you need to save more.",
+      "skill": "money.save",
+      "say": "You have 35 cents. The toy costs 60 cents. Can you buy it now?"
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "Count up from 35 to 60. Hop by 5s or 10s to the red flag.",
+      "props": {
+        "mode": "count-up",
+        "min": 30,
+        "max": 60,
+        "start": 35,
+        "target": 60,
+        "jumps": [
+          5,
+          10
+        ],
+        "tickEvery": 5,
+        "labelEvery": 5
+      },
+      "goal": {
+        "type": "land-on",
+        "value": 60,
+        "hint": "Hop up to the red flag at 60."
+      },
+      "say": "Count up from 35 to 60. Hop by 5s or 10s to the red flag."
+    },
+    {
+      "type": "number",
+      "question": "You have 35 cents. The toy costs 60 cents. How many more cents do you need?",
+      "answer": 25,
+      "explain": "From 35 up to 60 is 25. 60 - 35 = 25.",
+      "skill": "money.save",
+      "hint": "Count up from 35: 45, 55, then 5 more.",
+      "big": "60 - 35",
+      "say": "You have 35 cents. The toy costs 60 cents. How many more cents do you need?"
+    },
+    {
+      "type": "text",
+      "md": "## Saving takes time\n\nIf you save a little each day, you get closer to your goal each day.",
+      "say": "Saving takes time If you save a little each day, you get closer to your goal each day."
+    },
+    {
+      "type": "number",
+      "question": "You save 10 cents each day. You need 30 more cents. How many days will it take?",
+      "answer": 3,
+      "explain": "10, 20, 30. Three days.",
+      "skill": "money.save",
+      "hint": "Count by tens to 30.",
+      "say": "You save 10 cents each day. You need 30 more cents. How many days will it take?"
+    },
+    {
+      "type": "number",
+      "question": "You have 40 cents. A book costs 75 cents. How many more cents do you need?",
+      "answer": 35,
+      "explain": "From 40 up to 75 is 35. 75 - 40 = 35.",
+      "skill": "money.save",
+      "hint": "Count up from 40 by tens, then add the ones.",
+      "big": "75 - 40",
+      "say": "You have 40 cents. A book costs 75 cents. How many more cents do you need?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which helps you reach a goal faster?",
+      "choices": [
+        "spending all your money each day",
+        "saving a little every day",
+        "forgetting about the goal"
+      ],
+      "answer": 1,
+      "explain": "Saving a little every day adds up.",
+      "skill": "money.save",
+      "say": "Which helps you reach a goal faster?"
+    },
+    {
+      "type": "quiz",
+      "question": "In this app, where can you see how much money you have?",
+      "choices": [
+        "the My money box",
+        "the math keypad",
+        "the arcade game"
+      ],
+      "answer": 0,
+      "explain": "The My money box shows how much is in your wallet.",
+      "skill": "money.save",
+      "say": "In this app, where can you see how much money you have?"
+    },
+    {
+      "type": "text",
+      "md": "## Great saving!\n\nPick a goal with a grown-up. Then watch your **My money** box grow, a little at a time.",
+      "say": "Great saving! Pick a goal with a grown-up. Then watch your My money box grow, a little at a time."
+    }
+  ]
+}

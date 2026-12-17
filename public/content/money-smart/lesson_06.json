@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Producers and Consumers",
+  "skills": [
+    "money.produce"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Producers and consumers\n\nA **producer** makes things or does work that others want. A **consumer** buys and uses things. Most people are both!",
+      "say": "Producers and consumers A producer makes things or does work that others want. A consumer buys and uses things. Most people are both!"
+    },
+    {
+      "type": "quiz",
+      "question": "A baker makes bread to sell. The baker is a...",
+      "choices": [
+        "producer",
+        "consumer",
+        "bank"
+      ],
+      "answer": 0,
+      "explain": "The baker makes bread, so the baker is a producer.",
+      "skill": "money.produce",
+      "say": "A baker makes bread to sell. The baker is a..."
+    },
+    {
+      "type": "quiz",
+      "question": "You buy a muffin and eat it. You are a...",
+      "choices": [
+        "producer",
+        "baker",
+        "consumer"
+      ],
+      "answer": 2,
+      "explain": "You buy and use the muffin, so you are a consumer.",
+      "skill": "money.produce",
+      "say": "You buy a muffin and eat it. You are a..."
+    },
+    {
+      "type": "text",
+      "md": "## Making things costs money\n\nTo run a lemonade stand you have to buy lemons, sugar and cups first. That is the **cost** of making lemonade.",
+      "say": "Making things costs money To run a lemonade stand you have to buy lemons, sugar and cups first. That is the cost of making lemonade."
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "Lemons cost **20 cents**. Start at 20. Sugar costs **10 cents** and cups cost **15 cents**. Hop to the total cost.",
+      "props": {
+        "mode": "hop",
+        "min": 0,
+        "max": 60,
+        "start": 20,
+        "jumps": [
+          5,
+          10
+        ],
+        "direction": "forward",
+        "tickEvery": 5,
+        "labelEvery": 10
+      },
+      "goal": {
+        "type": "land-on",
+        "value": 45,
+        "hint": "Hop 10 for sugar, then 15 more for cups."
+      },
+      "say": "Lemons cost 20 cents. Start at 20. Sugar costs 10 cents and cups cost 15 cents. Hop to the total cost."
+    },
+    {
+      "type": "number",
+      "question": "Lemons 20 cents, sugar 10 cents, cups 15 cents. What is the total cost?",
+      "answer": 45,
+      "explain": "20 + 10 + 15 = 45 cents.",
+      "skill": "money.produce",
+      "hint": "20 + 10 is 30. Then add 15.",
+      "big": "20 + 10 + 15",
+      "say": "Lemons 20 cents, sugar 10 cents, cups 15 cents. What is the total cost?"
+    },
+    {
+      "type": "text",
+      "md": "## Profit\n\nA producer wants to sell for more than it cost to make. The money left over is called **profit**.",
+      "say": "Profit A producer wants to sell for more than it cost to make. The money left over is called profit."
+    },
+    {
+      "type": "number",
+      "question": "You sell all your lemonade for 60 cents. It cost 45 cents to make. How much profit?",
+      "answer": 15,
+      "explain": "60 - 45 = 15 cents of profit.",
+      "skill": "money.produce",
+      "hint": "Count up from 45 to 60.",
+      "big": "60 - 45",
+      "say": "You sell all your lemonade for 60 cents. It cost 45 cents to make. How much profit?"
+    },
+    {
+      "type": "quiz",
+      "question": "If lemons cost more, what might happen to the price of lemonade?",
+      "choices": [
+        "it might go up",
+        "it must be free",
+        "it goes to zero"
+      ],
+      "answer": 0,
+      "explain": "When making something costs more, sellers often raise the price.",
+      "skill": "money.produce",
+      "say": "If lemons cost more, what might happen to the price of lemonade?"
+    },
+    {
+      "type": "quiz",
+      "question": "You do the work of learning, and this app pays cents into your wallet. That is most like...",
+      "choices": [
+        "borrowing money",
+        "doing a job",
+        "making a withdrawal"
+      ],
+      "answer": 1,
+      "explain": "You do work and get paid, a little like a job.",
+      "skill": "money.produce",
+      "say": "You do the work of learning, and this app pays cents into your wallet. That is most like..."
+    },
+    {
+      "type": "text",
+      "md": "## Great job!\n\nProducers make things and pay costs. Consumers buy and use them. You can be both!",
+      "say": "Great job! Producers make things and pay costs. Consumers buy and use them. You can be both!"
+    }
+  ]
+}

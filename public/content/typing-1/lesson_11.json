@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "type": "typing_practice",
+  "title": "V, B, N and M",
+  "stage": "bottom_row",
+  "new_keys": [
+    "v",
+    "b",
+    "n",
+    "m"
+  ],
+  "lines": [
+    "fvf jnj fvf",
+    "fbf jmj fbf",
+    "van bin man",
+    "move by me",
+    "a bump in the van",
+    "nine brave men"
+  ],
+  "goal_accuracy": 90
+}

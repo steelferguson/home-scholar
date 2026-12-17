@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "type": "cog_practice",
+  "title": "Mixed Numbers",
+  "subtests": [
+    "number_series",
+    "number_analogies",
+    "number_puzzles"
+  ],
+  "level": 1,
+  "questions": 9
+}

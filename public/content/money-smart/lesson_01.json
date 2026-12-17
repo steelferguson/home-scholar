@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Earning Money by Working",
+  "skills": [
+    "money.earn"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## People work to earn money\n\nA baker bakes bread. A nurse helps sick people. A farmer grows food. They do work, and they get paid money for it.",
+      "say": "People work to earn money. A baker bakes bread. A nurse helps sick people. A farmer grows food. They do work, and they get paid money for it."
+    },
+    {
+      "type": "quiz",
+      "question": "What does earn mean?",
+      "choices": [
+        "get money for doing work",
+        "find money on the ground",
+        "spend money at a store"
+      ],
+      "answer": 0,
+      "explain": "To earn means to get money because you did work.",
+      "skill": "money.earn",
+      "say": "What does earn mean?"
+    },
+    {
+      "type": "text",
+      "md": "## Your work is learning\n\nIn this app, your job is learning. When you finish some lessons, cents go into your wallet. Look for the **My money** box to see how much you have.",
+      "say": "Your work is learning In this app, your job is learning. When you finish some lessons, cents go into your wallet. Look for the My money box to see how much you have."
+    },
+    {
+      "type": "widget",
+      "widget": "equal-groups",
+      "md": "A new lesson can pay **10 cents**. Each plate is one lesson with 10 cents on it. Tap **Add a plate** until there are **3** lessons.",
+      "props": {
+        "groups": 1,
+        "each": 10,
+        "max": 6,
+        "shape": "circle",
+        "showMultiplication": false
+      },
+      "goal": {
+        "type": "groups",
+        "value": 3,
+        "hint": "Tap Add a plate until there are 3 plates."
+      },
+      "say": "A new lesson can pay 10 cents. Each plate is one lesson with 10 cents on it. Tap Add a plate until there are 3 lessons."
+    },
+    {
+      "type": "number",
+      "question": "You finish 3 new lessons. Each one pays 10 cents. How many cents is that?",
+      "answer": 30,
+      "explain": "10, 20, 30. Three tens make 30 cents.",
+      "skill": "money.earn",
+      "hint": "Count by tens: 10, 20, 30.",
+      "big": "10 + 10 + 10",
+      "say": "You finish 3 new lessons. Each one pays 10 cents. How many cents is that?"
+    },
+    {
+      "type": "text",
+      "md": "## There is a limit each day\n\nThe app pays up to **50 cents** a day. After that, you can still learn, but no more cents that day.",
+      "say": "There is a limit each day The app pays up to 50 cents a day. After that, you can still learn, but no more cents that day."
+    },
+    {
+      "type": "widget",
+      "widget": "hundred-chart",
+      "md": "Count by tens to 50. Tap **10, 20, 30, 40** and **50**.",
+      "props": {
+        "from": 1,
+        "to": 50,
+        "step": 10
+      },
+      "goal": {
+        "type": "pattern",
+        "step": 10,
+        "to": 50,
+        "hint": "The tens all end in 0."
+      },
+      "say": "Count by tens to 50. Tap 10, 20, 30, 40 and 50."
+    },
+    {
+      "type": "number",
+      "question": "How many 10 cent lessons make 50 cents?",
+      "answer": 5,
+      "explain": "10, 20, 30, 40, 50. That is 5 tens.",
+      "skill": "money.earn",
+      "hint": "Count by tens and keep track on your fingers.",
+      "say": "How many 10 cent lessons make 50 cents?"
+    },
+    {
+      "type": "quiz",
+      "question": "Doing a lesson again pays 5 cents. A new lesson can pay 10 cents. Which pays more?",
+      "choices": [
+        "doing a lesson again",
+        "a new lesson",
+        "they pay the same"
+      ],
+      "answer": 1,
+      "explain": "10 cents is more than 5 cents, so a new lesson pays more.",
+      "skill": "money.earn",
+      "say": "Doing a lesson again pays 5 cents. A new lesson can pay 10 cents. Which pays more?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which of these is work someone might pay you for?",
+      "choices": [
+        "sleeping late",
+        "watching a show",
+        "raking leaves for a neighbor"
+      ],
+      "answer": 2,
+      "explain": "Raking leaves is work that helps someone. People may pay for work like that.",
+      "skill": "money.earn",
+      "say": "Which of these is work someone might pay you for?"
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nWork earns money. Your work here is learning, and your wallet shows what you earn.",
+      "say": "You did it! Work earns money. Your work here is learning, and your wallet shows what you earn."
+    }
+  ]
+}

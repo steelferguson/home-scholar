@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "type": "typing_practice",
+  "title": "Home Row Together",
+  "stage": "home_row",
+  "new_keys": [],
+  "lines": [
+    "asdf jkl;",
+    "fjdk sla;",
+    "sad lad dad",
+    "ask a lad",
+    "all fall",
+    "a salad"
+  ],
+  "goal_accuracy": 90
+}
