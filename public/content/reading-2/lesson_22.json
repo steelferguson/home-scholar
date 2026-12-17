@@ -1,0 +1,111 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Something Had to Shake",
+  "genre": "poem",
+  "icon": "🥁",
+  "lexile_estimate": 480,
+  "word_count": 141,
+  "skills": [
+    "comp.evidence",
+    "lit.poetry",
+    "vocab.context",
+    "comp.inference"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Put your fingers on your throat\nand hum a happy tune.\nYou'll feel a buzzy little shake,\nlike bees in a balloon."
+    },
+    {
+      "id": "p2",
+      "text": "Inside your throat are two small folds.\nThey shake when you say, \"Hi!\"\nThey shake for every song you sing\nand every lullaby."
+    },
+    {
+      "id": "p3",
+      "text": "That shaking is vibration.\nIt rides along the air.\nIt wiggles to your ear, and then\nyou hear the sound right there!"
+    },
+    {
+      "id": "p4",
+      "text": "Pluck a rubber band and watch.\nIt blurs from side to side.\nA drum skin bounces when you bang.\nThe sound goes far and wide."
+    },
+    {
+      "id": "p5",
+      "text": "A hard bang makes a booming sound.\nA soft tap sounds quite small.\nAnd when the shaking stops for good,\nthere is no sound at all."
+    },
+    {
+      "id": "p6",
+      "text": "So when you hear a robin sing,\nor thunder, or a bell,\nremember something had to shake.\nAnd now you know it well!"
+    }
+  ],
+  "glossary": {
+    "vibration": "a fast shaking back and forth",
+    "pluck": "pull and let go quickly",
+    "blurs": "moves so fast it looks fuzzy"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that tells what happens when the shaking stops.",
+      "answer": "p5.s3"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A soft tap makes a booming sound.",
+      "answer": "no",
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "lit.poetry",
+      "prompt": "Which two words rhyme in the poem?",
+      "choices": [
+        "drum and bang",
+        "shake and sound",
+        "side and wide"
+      ],
+      "answer": 2,
+      "evidence": "p4"
+    },
+    {
+      "id": "q4",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What is \"vibration\" in this poem?",
+      "word": "vibration",
+      "choices": [
+        "a very quiet whisper",
+        "a fast shaking back and forth",
+        "a big drum in a band"
+      ],
+      "answer": 1,
+      "evidence": "p3"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "A guitar string is shaking and making a sound. You hold it still with your hand. What will happen?",
+      "choices": [
+        "The sound will stop.",
+        "The sound will get louder.",
+        "The sound will get higher."
+      ],
+      "answer": 0,
+      "evidence": "p5.s3"
+    },
+    {
+      "id": "q6",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Bees buzz by shaking their wings.",
+      "answer": "not_said",
+      "evidence": "p1"
+    }
+  ]
+}

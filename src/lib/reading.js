@@ -17,7 +17,7 @@ export const IN_TEXT_OPTIONS = [
   { value: 'no', label: 'No', hint: 'The text says something different.', icon: '❌' },
   { value: 'not_said', label: 'It does not say', hint: 'The text does not tell us.', icon: '🤷' },
 ]
-export const GENRES = ['realistic', 'fable', 'folktale', 'informational', 'poem', 'how_to', 'play', 'persuasive', 'paired']
+export const GENRES = ['realistic', 'fable', 'folktale', 'informational', 'poem', 'how_to', 'play', 'drama', 'persuasive', 'letter', 'paired']
 // Plain "find the detail" questions. At most half of a passage's graded
 // questions may be recall, so most questions make him think or look back.
 export const RECALL_SKILLS = ['comp.key_details']

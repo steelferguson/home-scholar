@@ -1,0 +1,107 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Night of Shooting Stars",
+  "genre": "realistic",
+  "icon": "🌠",
+  "lexile_estimate": 570,
+  "word_count": 229,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "comp.retell",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Ava's dad woke her up at two o'clock in the morning. \"It's time,\" he whispered. Ava and her brother, Caleb, had waited all week for this night. A meteor shower was coming, and the best time to see it was after midnight."
+    },
+    {
+      "id": "p2",
+      "text": "They drove out of town to a dark field, far from the city lights. Dad spread a blanket on the grass, and they lay on their backs. At first, Ava saw only a few stars. \"Give your eyes a few minutes,\" Dad said. \"They need time to get used to the dark.\" Slowly, more stars appeared, until the sky looked sprinkled with sugar."
+    },
+    {
+      "id": "p3",
+      "text": "Suddenly, a streak of light zipped across the sky. \"A shooting star!\" Caleb yelled. Dad explained that shooting stars are not really stars at all. They are tiny bits of space rock and dust. When they zoom into the air around Earth, they get very hot and glow. Most of them are smaller than a grain of sand."
+    },
+    {
+      "id": "p4",
+      "text": "Ava and Caleb started counting. Caleb was sure he saw more than Ava. They argued about one light that blinked red as it crept across the sky. \"That one was an airplane,\" Dad said, laughing. By the time the sky turned pink, they had counted thirty-one shooting stars."
+    },
+    {
+      "id": "p5",
+      "text": "On the drive home, Caleb fell asleep with his mouth open. Ava stayed awake, still watching the sky."
+    }
+  ],
+  "glossary": {
+    "meteor": "a bit of space rock that glows as it falls through the air",
+    "sprinkled": "covered with little bits all over",
+    "streak": "a long, thin line"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that tells what shooting stars really are.",
+      "answer": "p3.s5"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Shooting stars are big, bright stars falling to Earth.",
+      "answer": "no",
+      "evidence": "p3.s4"
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Dad drive them to a dark field, far from the city lights?",
+      "choices": [
+        "Shooting stars only fall over empty fields.",
+        "Stars are easier to see where it is dark.",
+        "The field was closer to the sky."
+      ],
+      "answer": 1,
+      "evidence": "p2"
+    },
+    {
+      "id": "q4",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "Dad woke Ava up.",
+        "They drove to a dark field.",
+        "Caleb yelled, \"A shooting star!\"",
+        "They counted thirty-one shooting stars.",
+        "Caleb fell asleep in the car."
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What is a \"streak\" of light?",
+      "word": "streak",
+      "choices": [
+        "a loud boom",
+        "a round, bright ball",
+        "a long, thin line"
+      ],
+      "answer": 2,
+      "evidence": "p3"
+    },
+    {
+      "id": "q6",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Ava saw more shooting stars than Caleb.",
+      "answer": "not_said",
+      "evidence": "p4"
+    }
+  ]
+}

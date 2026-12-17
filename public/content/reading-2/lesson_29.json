@@ -1,0 +1,114 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "A Letter from Austin",
+  "genre": "letter",
+  "icon": "✉️",
+  "lexile_estimate": 550,
+  "word_count": 185,
+  "skills": [
+    "craft.purpose",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "March 6, 2027"
+    },
+    {
+      "id": "p2",
+      "text": "Dear Sofia,"
+    },
+    {
+      "id": "p3",
+      "text": "Last Saturday, my family drove to Austin to see the Texas Capitol. You would not believe how big it is! The building is made of pink granite, and it has a giant dome on top. Our guide said the Texas Capitol is even taller than the United States Capitol in Washington, D.C."
+    },
+    {
+      "id": "p4",
+      "text": "We walked into the middle of the building, right under the dome. Then I looked straight up. Way up at the very top, there was a gold star. From the floor it looked tiny, but the guide said it is much bigger than it looks. Dad said it is like an airplane that looks small when it is high in the sky."
+    },
+    {
+      "id": "p5",
+      "text": "We also saw the governor's office. The governor was not there, but our guide told us the governor works in this building. I whispered anyway, just in case the governor was busy."
+    },
+    {
+      "id": "p6",
+      "text": "Outside, we had a picnic on the big green lawn and counted squirrels. I counted eleven! Next time you visit Texas, let's go together. I will show you the star."
+    },
+    {
+      "id": "p7",
+      "text": "Your cousin,\nMateo"
+    }
+  ],
+  "glossary": {
+    "granite": "a very hard kind of rock",
+    "dome": "a round roof shaped like half of a ball",
+    "guide": "a person who shows visitors around a place"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "craft.purpose",
+      "prompt": "Why did Mateo write this letter?",
+      "choices": [
+        "to ask Sofia to send him a gift",
+        "to tell Sofia about his trip",
+        "to teach Sofia how to build a dome"
+      ],
+      "answer": 1,
+      "evidence": "p3"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that tells what the Capitol is made of.",
+      "answer": "p3.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mateo met the governor.",
+      "answer": "no",
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did the gold star look tiny to Mateo?",
+      "choices": [
+        "It was made of paper.",
+        "It was painted very, very small.",
+        "It was very far above him."
+      ],
+      "answer": 2,
+      "evidence": "p4.s3"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Who is the \"guide\" in this letter?",
+      "word": "guide",
+      "choices": [
+        "a person who shows people around",
+        "a map that shows the whole building",
+        "a gold star on a ceiling"
+      ],
+      "answer": 0,
+      "evidence": "p3"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "What place in Texas would you like to visit? Write a sentence about it."
+    }
+  ]
+}

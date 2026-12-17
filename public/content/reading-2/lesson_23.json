@@ -1,0 +1,103 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Why Can You Hear a Drum?",
+  "genre": "informational",
+  "icon": "🔊",
+  "lexile_estimate": 530,
+  "word_count": 203,
+  "skills": [
+    "comp.inference",
+    "comp.evidence",
+    "info.order",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Bang a drum, and you hear a loud BOOM. But where does that sound come from? Every sound starts with a vibration. A vibration is a quick shake back and forth. When you hit a drum, the top of the drum shakes very fast. You cannot always see the shaking, but you can feel it with your fingers."
+    },
+    {
+      "id": "p2",
+      "text": "The shaking drum pushes on the air around it, so the air starts to shake, too. The shaking spreads through the air in every direction, like ripples in a pond. When it reaches your ear, your eardrum shakes. Then your brain tells you, \"That was a drum!\""
+    },
+    {
+      "id": "p3",
+      "text": "Sound can move through other things, too. If you put your ear on a table and a friend taps the other end, you can hear the tap. Whales send sounds through the water to call to each other."
+    },
+    {
+      "id": "p4",
+      "text": "Some sounds are high, like a whistle or a tiny bird. Some sounds are low, like a big truck or a bullfrog. Fast vibrations make high sounds. Slow vibrations make low sounds. You can test this with a rubber band. Stretch it tight and pluck it to hear a high sound. Let it get looser, and the sound gets lower."
+    }
+  ],
+  "glossary": {
+    "ripples": "small waves on top of water",
+    "eardrum": "a thin part inside your ear that shakes when sound reaches it",
+    "pluck": "pull and let go quickly"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "A tiny bird and a bullfrog both make sounds. Which one makes faster vibrations?",
+      "choices": [
+        "the bullfrog",
+        "the tiny bird",
+        "They are the same."
+      ],
+      "answer": 1,
+      "evidence": "p4.s3"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What happens inside your ear when a sound reaches it? Tap the sentence that tells you.",
+      "answer": "p2.s3"
+    },
+    {
+      "id": "q3",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put these in order, from the drum to your brain.",
+      "items": [
+        "You hit the drum.",
+        "The top of the drum shakes.",
+        "The air around the drum shakes.",
+        "Your eardrum shakes.",
+        "Your brain tells you it was a drum."
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Sound can only move through air.",
+      "answer": "no",
+      "evidence": "p3.s1"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Whales sing the loudest songs of any animal.",
+      "answer": "not_said",
+      "evidence": "p3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What are \"ripples\" in this article?",
+      "word": "ripples",
+      "choices": [
+        "small waves on top of water",
+        "loud booming sounds from a drum",
+        "tiny fish in a pond"
+      ],
+      "answer": 0,
+      "evidence": "p2"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Cardboard Robot",
+  "genre": "realistic",
+  "icon": "🤖",
+  "lexile_estimate": 490,
+  "word_count": 225,
+  "skills": [
+    "lit.plot",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Diego wanted to build a robot. It would not be a real robot with wires and batteries. It would be a robot costume made from boxes. The library was having an Invention Day on Friday, and every kid could bring something they made."
+    },
+    {
+      "id": "p2",
+      "text": "He found a big box for the body and a smaller one for the head. He cut a square window in the head box so he could see out. His little brother, Nico, covered the body box with foil. \"Now it is shiny,\" Nico said proudly."
+    },
+    {
+      "id": "p3",
+      "text": "The arms were the hard part. Diego made them from paper towel tubes and taped them to the sides of the box. But every time he lifted his arms, the tubes fell off and rolled under the couch. He tried more tape. He tried glue. Nothing worked."
+    },
+    {
+      "id": "p4",
+      "text": "Diego sat on the floor and frowned. Then he remembered the paper fasteners in Mom's desk drawer. Each one had two flat metal legs that could bend open. He poked one through a tube and through the box, then spread the legs flat inside. Now the arm could swing up and down without falling off!"
+    },
+    {
+      "id": "p5",
+      "text": "On Friday, Diego marched into the library in his shiny robot suit. A girl asked how the arms moved. \"Engineering,\" Diego said, just like his grandpa always did. Nico beeped all the way home."
+    }
+  ],
+  "glossary": {
+    "costume": "clothes you wear to look like someone or something else",
+    "fasteners": "small things that hold pieces together",
+    "engineering": "using science to plan and build things"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.plot",
+      "prompt": "What was Diego's problem?",
+      "choices": [
+        "Nico did not want to help.",
+        "He could not find a box.",
+        "The arms kept falling off."
+      ],
+      "answer": 2,
+      "evidence": "p3.s3"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How did Diego fix the arms? Tap the sentence that tells you.",
+      "answer": "p4.s4"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Diego's robot had real batteries inside.",
+      "answer": "no",
+      "evidence": "p1.s2"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "How did Nico feel about the robot?",
+      "choices": [
+        "He was excited about it.",
+        "He was bored and wanted to go play.",
+        "He was scared of it."
+      ],
+      "answer": 0,
+      "evidence": "p2.s4"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What are \"fasteners\" in this story?",
+      "word": "fasteners",
+      "choices": [
+        "people who run very fast in races",
+        "rolls of shiny foil",
+        "things that hold pieces together"
+      ],
+      "answer": 2,
+      "evidence": "p4"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "What would you build for Invention Day? What would it do?"
+    }
+  ]
+}

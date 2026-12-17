@@ -1,0 +1,109 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Ant and the Grasshopper",
+  "genre": "fable",
+  "icon": "🐜",
+  "lexile_estimate": 450,
+  "word_count": 189,
+  "skills": [
+    "lit.theme",
+    "lit.character",
+    "comp.inference",
+    "comp.evidence",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "All summer long, a grasshopper hopped through the tall grass. He sang songs and played his fiddle in the warm sun. Every day, he watched an ant march past him. The ant always carried a seed or a crumb on her back."
+    },
+    {
+      "id": "p2",
+      "text": "\"Why do you work so hard?\" asked the grasshopper. \"Come and sing with me!\" The ant shook her head. \"I am storing food for the winter,\" she said. \"When it gets cold, there will be nothing to eat.\" The grasshopper laughed. \"Winter is far away. I have plenty of food today.\""
+    },
+    {
+      "id": "p3",
+      "text": "The ant kept working. She carried food to her nest one piece at a time. The grasshopper kept playing. He took long naps in the shade."
+    },
+    {
+      "id": "p4",
+      "text": "Then the days grew short, and a cold wind blew. Frost covered the ground. The grasshopper could not find a single seed. He was cold and very hungry. He knocked on the ant's door."
+    },
+    {
+      "id": "p5",
+      "text": "The ant opened the door and looked at him. She had worked hard, but she was kind. She shared some of her seeds. The grasshopper said, \"Thank you. Next summer, I will sing while I work.\""
+    }
+  ],
+  "glossary": {
+    "fiddle": "a violin",
+    "storing": "saving something to use later",
+    "frost": "a thin layer of ice on the ground"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What lesson does this fable teach?",
+      "choices": [
+        "Plan ahead for hard times.",
+        "Singing is a waste of time.",
+        "Big bugs are stronger than small bugs."
+      ],
+      "answer": 0,
+      "evidence": "p2.s4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "lit.character",
+      "prompt": "Tap a sentence that shows the ant was kind.",
+      "answer": [
+        "p5.s2",
+        "p5.s3"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why could the grasshopper not find food in the winter?",
+      "choices": [
+        "The ant took all the seeds.",
+        "He was too tired to look for any.",
+        "The cold left no seeds to find."
+      ],
+      "answer": 2,
+      "evidence": "p2.s5"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The grasshopper lived next to a pond.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"storing\" mean in this fable?",
+      "word": "storing",
+      "choices": [
+        "eating it all right away",
+        "saving it to use later",
+        "giving it to friends"
+      ],
+      "answer": 1,
+      "evidence": "p2"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "lit.character",
+      "prompt": "Should the ant have shared her food? Why or why not?"
+    }
+  ]
+}

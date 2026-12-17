@@ -1,0 +1,98 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Solids, Liquids, and a Hot Day",
+  "genre": "informational",
+  "icon": "🧈",
+  "lexile_estimate": 470,
+  "word_count": 201,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Most things around you are solids or liquids. A solid keeps its own shape. A block, a spoon, and an ice cube are all solids. If you put a block in a bowl, it is still shaped like a block."
+    },
+    {
+      "id": "p2",
+      "text": "A liquid does not have its own shape. It takes the shape of whatever holds it. Pour juice into a tall glass, and it is shaped like a tall glass. Pour the same juice into a pie pan, and it spreads out flat. Water, milk, and syrup are all liquids."
+    },
+    {
+      "id": "p3",
+      "text": "Heating and cooling can change matter. When you heat a solid, it may melt and turn into a liquid. Butter melts in a warm pan. A crayon left in a hot car on a summer day can melt into a waxy puddle. When you cool a liquid enough, it can freeze and turn into a solid. Water freezes into ice in the freezer."
+    },
+    {
+      "id": "p4",
+      "text": "Some changes can go back. An ice cube can melt into water, and the water can freeze into ice again. Other changes cannot go back. When you bake cake batter in the oven, it turns into a cake. You can never turn that cake back into runny batter!"
+    }
+  ],
+  "glossary": {
+    "liquid": "something wet that flows, like water",
+    "waxy": "soft and smooth like a candle",
+    "batter": "a runny mix of flour, eggs and milk"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Syrup is a liquid.",
+      "answer": "yes",
+      "evidence": "p2.s5"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that tells what a solid does.",
+      "answer": "p1.s2"
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "You pour milk from a carton into a round bowl. What shape will the milk be?",
+      "choices": [
+        "the shape of the carton",
+        "a flat square",
+        "a tall, thin tube",
+        "the shape of the bowl"
+      ],
+      "answer": 3,
+      "evidence": "p2.s2"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "You can turn a cake back into batter.",
+      "answer": "no",
+      "evidence": "p4.s5"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "In this article, what is \"batter\"?",
+      "word": "batter",
+      "choices": [
+        "a hard block of butter",
+        "a player who swings a bat in baseball",
+        "a runny mix you bake into a cake"
+      ],
+      "answer": 2,
+      "evidence": "p4"
+    },
+    {
+      "id": "q6",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Crayons melt faster than butter.",
+      "answer": "not_said",
+      "evidence": "p3"
+    }
+  ]
+}
