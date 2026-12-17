@@ -8,6 +8,7 @@ import ChildPlan from './pages/ChildPlan'
 import Dashboard from './pages/Dashboard'
 import Course from './pages/Course'
 import Lesson from './pages/Lesson'
+import Path from './pages/Path'
 import ProgressProvider from './components/ProgressProvider'
 import Brand from './components/Brand'
 import FamilyProvider from './components/family/FamilyProvider'
@@ -44,6 +45,7 @@ function FamilyApp({ user, signOut }) {
         <Routes>
           <Route path="/parent" element={<ParentPage user={user} onSignOut={handleSignOut} />} />
           <Route path="/" element={planned ? <ChildPlan user={user} /> : <Dashboard user={user} />} />
+          <Route path="/path" element={<Path user={user} />} />
           <Route path="/course/:slug" element={planned ? <ChildPlan user={user} /> : <Course user={user} />} />
           <Route path="/course/:slug/lesson/:number" element={planned ? <ChildPlan user={user} /> : <Lesson user={user} />} />
           <Route path="*" element={<Navigate to="/" replace />} />

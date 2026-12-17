@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Deposit and Withdrawal",
+  "skills": [
+    "money.bank"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## A bank keeps money safe\n\nPeople keep money in a bank. Putting money in is a **deposit**. Taking money out is a **withdrawal**.",
+      "say": "A bank keeps money safe People keep money in a bank. Putting money in is a deposit. Taking money out is a withdrawal."
+    },
+    {
+      "type": "quiz",
+      "question": "A deposit means...",
+      "choices": [
+        "putting money in",
+        "taking money out",
+        "losing money"
+      ],
+      "answer": 0,
+      "explain": "Deposit means you put money in.",
+      "skill": "money.bank",
+      "say": "A deposit means..."
+    },
+    {
+      "type": "quiz",
+      "question": "A withdrawal means...",
+      "choices": [
+        "putting money in",
+        "counting money",
+        "taking money out"
+      ],
+      "answer": 2,
+      "explain": "Withdrawal means you take money out.",
+      "skill": "money.bank",
+      "say": "A withdrawal means..."
+    },
+    {
+      "type": "text",
+      "md": "## Your balance\n\nYour **balance** is how much money is there right now. In this app, the number in the **My money** box is your balance.",
+      "say": "Your balance Your balance is how much money is there right now. In this app, the number in the My money box is your balance."
+    },
+    {
+      "type": "widget",
+      "widget": "base-ten-blocks",
+      "md": "Your balance is **23 cents**. Show it with tens and ones.",
+      "props": {
+        "mode": "build"
+      },
+      "goal": {
+        "type": "value",
+        "value": 23,
+        "hint": "Use 2 tens and 3 ones."
+      },
+      "say": "Your balance is 23 cents. Show it with tens and ones."
+    },
+    {
+      "type": "number",
+      "question": "Your balance is 23 cents. You earn and deposit 10 cents. What is your new balance?",
+      "answer": 33,
+      "explain": "23 + 10 = 33. A deposit makes your balance go up.",
+      "skill": "money.bank",
+      "hint": "Add one ten to 23.",
+      "big": "23 + 10",
+      "say": "Your balance is 23 cents. You earn and deposit 10 cents. What is your new balance?"
+    },
+    {
+      "type": "widget",
+      "widget": "base-ten-blocks",
+      "md": "Now your balance is 33 cents. Make a **withdrawal** of **12 cents**. Tap blocks to take them away.",
+      "props": {
+        "mode": "subtract",
+        "start": {
+          "tens": 3,
+          "ones": 3
+        }
+      },
+      "goal": {
+        "type": "taken",
+        "value": 12,
+        "hint": "Take away 1 ten and 2 ones."
+      },
+      "say": "Now your balance is 33 cents. Make a withdrawal of 12 cents. Tap blocks to take them away."
+    },
+    {
+      "type": "number",
+      "question": "You had 33 cents. You took out 12 cents. What is your new balance?",
+      "answer": 21,
+      "explain": "33 - 12 = 21. A withdrawal makes your balance go down.",
+      "skill": "money.bank",
+      "hint": "Take away 1 ten, then 2 ones.",
+      "big": "33 - 12",
+      "say": "You had 33 cents. You took out 12 cents. What is your new balance?"
+    },
+    {
+      "type": "text",
+      "md": "## Plus and minus in your wallet\n\nYour wallet list shows a plus sign, like **+10¢**, for money that went in. A minus sign, like **-20¢**, means money went out. A grown-up can take money out, for example to buy what you saved for.",
+      "say": "Plus and minus in your wallet Your wallet list shows a plus sign, like +10¢, for money that went in. A minus sign, like -20¢, means money went out. A grown-up can take money out, for example to buy what you saved for."
+    },
+    {
+      "type": "quiz",
+      "question": "Your wallet list says +5¢. What does that mean?",
+      "choices": [
+        "5 cents went out",
+        "5 cents went in",
+        "you owe 5 cents"
+      ],
+      "answer": 1,
+      "explain": "A plus sign means money went in. That is like a deposit.",
+      "skill": "money.bank",
+      "say": "Your wallet list says +5¢. What does that mean?"
+    },
+    {
+      "type": "text",
+      "md": "## Bank words pro!\n\nDeposit: money in. Withdrawal: money out. Balance: how much you have now.",
+      "say": "Bank words pro! Deposit: money in. Withdrawal: money out. Balance: how much you have now."
+    }
+  ]
+}

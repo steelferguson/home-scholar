@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Regrouping: Trade Ten Ones for a Ten",
+  "skills": [
+    "add2.regroup"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Too many ones!\n\nThe ones place can only hold 9. When you get 10 ones, trade them for 1 ten.",
+      "say": "Too many ones! The ones place can only hold 9. When you get 10 ones, trade them for 1 ten."
+    },
+    {
+      "type": "widget",
+      "widget": "base-ten-blocks",
+      "md": "27 + 15. Put them together. Then trade 10 ones for a ten. Watch them snap!",
+      "props": {
+        "mode": "add",
+        "groups": [
+          {
+            "tens": 2,
+            "ones": 7
+          },
+          {
+            "tens": 1,
+            "ones": 5
+          }
+        ]
+      },
+      "goal": {
+        "type": "regrouped",
+        "hint": "Put them together, then tap Trade 10 ones for 1 ten."
+      },
+      "say": "27 + 15. Put them together. Then trade 10 ones for a ten. Watch them snap!"
+    },
+    {
+      "type": "number",
+      "question": "How many ones are left after the trade?",
+      "answer": 2,
+      "explain": "12 ones is 1 ten and 2 ones.",
+      "skill": "add2.regroup",
+      "say": "How many ones are left after the trade?"
+    },
+    {
+      "type": "number",
+      "question": "27 + 15 = ?",
+      "answer": 42,
+      "explain": "4 tens and 2 ones is 42.",
+      "skill": "add2.regroup",
+      "say": "27 + 15 = ?"
+    },
+    {
+      "type": "text",
+      "md": "## The number did not change\n\n10 ones and 1 ten are worth the same. Trading just makes it neat.",
+      "say": "The number did not change. 10 ones and 1 ten are worth the same. Trading just makes it neat."
+    },
+    {
+      "type": "quiz",
+      "question": "10 ones is the same as...",
+      "choices": [
+        "10 tens",
+        "1 ten",
+        "1 one"
+      ],
+      "answer": 1,
+      "explain": "10 ones make 1 ten.",
+      "skill": "add2.regroup",
+      "say": "10 ones is the same as..."
+    },
+    {
+      "type": "widget",
+      "widget": "base-ten-blocks",
+      "md": "Your turn: 38 + 24.",
+      "props": {
+        "mode": "add",
+        "groups": [
+          {
+            "tens": 3,
+            "ones": 8
+          },
+          {
+            "tens": 2,
+            "ones": 4
+          }
+        ]
+      },
+      "goal": {
+        "type": "regrouped",
+        "hint": "Put them together. Then trade 10 ones."
+      },
+      "say": "Your turn: 38 + 24."
+    },
+    {
+      "type": "number",
+      "question": "38 + 24 = ?",
+      "answer": 62,
+      "explain": "12 ones become 1 ten and 2 ones. 6 tens and 2 ones is 62.",
+      "skill": "add2.regroup",
+      "say": "38 + 24 = ?"
+    },
+    {
+      "type": "widget",
+      "widget": "base-ten-blocks",
+      "md": "19 + 19. A double!",
+      "props": {
+        "mode": "add",
+        "groups": [
+          {
+            "tens": 1,
+            "ones": 9
+          },
+          {
+            "tens": 1,
+            "ones": 9
+          }
+        ]
+      },
+      "goal": {
+        "type": "regrouped",
+        "hint": "Put them together. Then trade 10 ones."
+      },
+      "say": "19 + 19. A double!"
+    },
+    {
+      "type": "number",
+      "question": "19 + 19 = ?",
+      "answer": 38,
+      "explain": "18 ones is 1 ten and 8 ones. 3 tens and 8 ones is 38.",
+      "skill": "add2.regroup",
+      "say": "19 + 19 = ?"
+    },
+    {
+      "type": "quiz",
+      "question": "Do you need to trade for 32 + 15?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "answer": 1,
+      "explain": "2 + 5 is 7 ones. That is less than 10, so no trade.",
+      "skill": "add2.regroup",
+      "say": "Do you need to trade for 32 + 15?"
+    },
+    {
+      "type": "text",
+      "md": "## Trading pro!\n\nWhen you have 10 ones or more, trade 10 ones for a ten.",
+      "say": "Trading pro! When you have 10 ones or more, trade 10 ones for a ten."
+    }
+  ]
+}

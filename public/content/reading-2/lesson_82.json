@@ -1,0 +1,135 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The One That Got Away",
+  "genre": "realistic",
+  "icon": "🎣",
+  "lexile_estimate": 612,
+  "word_count": 322,
+  "skills": [
+    "lit.character",
+    "comp.key_details",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "lit.plot"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Early on Saturday, before the sun came up, Abuelo knocked on Diego's door. \"Wake up, fisherman,\" he whispered. \"The fish are waiting.\" Diego jumped out of bed so fast that he put his shirt on backward."
+    },
+    {
+      "id": "p2",
+      "text": "They drove to a small lake outside of town. The water was as smooth as glass, and fog floated above it. Abuelo showed Diego how to put a worm on the hook and how to cast the line far out into the water. Diego's first cast landed in a bush. His second cast landed right at his own feet. On his third try, the bobber plopped down in the middle of the lake."
+    },
+    {
+      "id": "p3",
+      "text": "\"Now what?\" Diego asked. \"Now we wait,\" said Abuelo. Diego waited. He watched the red and white bobber float. He watched a turtle sit in the sun on a log. He counted twelve dragonflies. \"This is the slowest sport in the world,\" he groaned."
+    },
+    {
+      "id": "p4",
+      "text": "Abuelo chuckled. \"Fishing teaches patience. The fish do not care what a hurry you are in.\""
+    },
+    {
+      "id": "p5",
+      "text": "Suddenly, the bobber jerked under the water. \"You've got one!\" Abuelo shouted. Diego grabbed the rod and turned the reel as fast as he could. The rod bent almost in half. Something big was pulling back. Diego pulled, and the fish pulled. His arms started to ache."
+    },
+    {
+      "id": "p6",
+      "text": "Then, with a big splash, a shiny green fish leaped out of the water. Diego could see its dark stripe and its wide mouth. A second later, the line went slack. The fish was gone, and so was the worm."
+    },
+    {
+      "id": "p7",
+      "text": "Diego stared at the empty hook. He felt like crying. Abuelo put a hand on his shoulder. \"That was a big bass,\" he said, \"and you fought it like a champion. Fishermen always say the one that got away makes the best story of all.\""
+    },
+    {
+      "id": "p8",
+      "text": "That night, Diego told the whole family about the fish. Each time he told it, the fish got a little bigger."
+    }
+  ],
+  "glossary": {
+    "cast": "to throw a fishing line out over the water",
+    "bobber": "a small float on a fishing line that dips under when a fish bites",
+    "patience": "being able to wait calmly",
+    "slack": "loose, not pulled tight"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "lit.character",
+      "prompt": "Tap the sentence that shows Diego was excited to go fishing.",
+      "answer": "p1.s4"
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "skill": "comp.key_details",
+      "prompt": "How did Diego know a fish was on the line?",
+      "choices": [
+        "Abuelo saw the fish swim by.",
+        "The bobber went under the water.",
+        "The turtle slid off its log."
+      ],
+      "answer": 1,
+      "evidence": "p5.s1"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The fish Diego hooked was a bass.",
+      "answer": "yes",
+      "evidence": "p7.s4"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Abuelo caught three fish that morning.",
+      "answer": "not_said",
+      "evidence": "p7"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did the fish get bigger each time Diego told the story?",
+      "choices": [
+        "The fish kept growing in the lake.",
+        "Diego made the story more exciting.",
+        "Abuelo told him it was much bigger."
+      ],
+      "answer": 1,
+      "evidence": "p8.s2"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The line \"went slack.\" What does \"slack\" mean?",
+      "word": "slack",
+      "choices": [
+        "wet and covered in mud",
+        "tangled up in a bush",
+        "loose, not tight"
+      ],
+      "answer": 2,
+      "evidence": "p6"
+    },
+    {
+      "id": "q7",
+      "type": "sequence",
+      "skill": "lit.plot",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "Abuelo woke Diego up.",
+        "Diego's cast landed in a bush.",
+        "Diego counted dragonflies.",
+        "A fish leaped out of the water.",
+        "Diego told his family the story."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: prefixes un-, re- and dis-",
+  "pattern": "prefixes un-, re- and dis-",
+  "week": 9,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "unlock",
+          "sentence": "Use the key to unlock the door."
+        },
+        {
+          "word": "unhappy",
+          "sentence": "The puppy was unhappy in the rain."
+        },
+        {
+          "word": "unkind",
+          "sentence": "It is unkind to tease people."
+        },
+        {
+          "word": "redo",
+          "sentence": "I had to redo my messy drawing."
+        },
+        {
+          "word": "refill",
+          "sentence": "Can you refill my water bottle?"
+        },
+        {
+          "word": "reread",
+          "sentence": "I like to reread my favorite book."
+        },
+        {
+          "word": "dislike",
+          "sentence": "I dislike cold, soggy toast."
+        },
+        {
+          "word": "disagree",
+          "sentence": "My brother and I disagree about the best color."
+        },
+        {
+          "word": "buy",
+          "sentence": "We will buy milk at the store.",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "found",
+          "sentence": "I found a shiny shell on the sand.",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "context",
+      "skill": "vocab.prefix",
+      "items": [
+        {
+          "sentence": "Please reread the sign so you know where to go.",
+          "word": "reread",
+          "choices": [
+            "read again",
+            "not read",
+            "read very fast"
+          ],
+          "answer": 0
+        },
+        {
+          "sentence": "It is unkind to laugh when someone falls.",
+          "word": "unkind",
+          "choices": [
+            "very kind",
+            "kind again",
+            "not kind"
+          ],
+          "answer": 2
+        },
+        {
+          "sentence": "I disagree. I think the red one is better.",
+          "word": "disagree",
+          "choices": [
+            "agree again",
+            "do not agree",
+            "agree a lot"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

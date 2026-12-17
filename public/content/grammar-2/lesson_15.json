@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Commas in Dates and Letters",
+  "icon": "✉️",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "Dear"
+    },
+    {
+      "es": "Love"
+    },
+    {
+      "es": "friend"
+    },
+    {
+      "es": "May"
+    },
+    {
+      "es": "June"
+    },
+    {
+      "es": "letter"
+    },
+    {
+      "es": "Grandma"
+    },
+    {
+      "es": "comma"
+    }
+  ],
+  "questions": [
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_dates_letters",
+      "sentence": "My birthday is May 5 2027.",
+      "fixes": [
+        {
+          "word": "5",
+          "fix": "5,",
+          "choices": [
+            "5,",
+            "5."
+          ]
+        }
+      ],
+      "why": "Put a comma between the day and the year."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.commas_dates_letters",
+      "sentence": "School starts on January 4___ 2027.",
+      "choices": [
+        ".",
+        ","
+      ],
+      "answer": 1,
+      "why": "Put a comma between the day and the year."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_dates_letters",
+      "sentence": "Dear Uncle Joe",
+      "fixes": [
+        {
+          "word": "Joe",
+          "fix": "Joe,",
+          "choices": [
+            "Joe,",
+            "Joe."
+          ]
+        }
+      ],
+      "why": "A letter greeting ends with a comma."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.capitals",
+      "sentence": "___ Aunt Rosa,",
+      "choices": [
+        "dear",
+        "Dear"
+      ],
+      "answer": 1,
+      "why": "A letter greeting starts with a capital letter."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.commas_dates_letters",
+      "prompt": "Is it a greeting (the start of a letter) or a closing (the end)?",
+      "bins": [
+        "Greeting",
+        "Closing"
+      ],
+      "items": [
+        {
+          "word": "Dear Mom,",
+          "bin": "Greeting"
+        },
+        {
+          "word": "Hi Grandpa,",
+          "bin": "Greeting"
+        },
+        {
+          "word": "Dear Coach,",
+          "bin": "Greeting"
+        },
+        {
+          "word": "Love,",
+          "bin": "Closing"
+        },
+        {
+          "word": "Your friend,",
+          "bin": "Closing"
+        },
+        {
+          "word": "Thank you,",
+          "bin": "Closing"
+        }
+      ],
+      "why": "Greetings and closings both end with a comma."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_dates_letters",
+      "sentence": "Your best friend",
+      "fixes": [
+        {
+          "word": "friend",
+          "fix": "friend,",
+          "choices": [
+            "friend,",
+            "friend."
+          ]
+        }
+      ],
+      "why": "A letter closing ends with a comma. Your name goes on the next line."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.commas_dates_letters",
+      "sentence": "The game is on Saturday, March 6___ 2027.",
+      "choices": [
+        "!",
+        ","
+      ],
+      "answer": 1,
+      "why": "Put a comma between the day and the year."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.commas_dates_letters",
+      "text": "On July 4, 2026.",
+      "answer": false,
+      "why": "It tells when, but it does not tell what happened."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_dates_letters",
+      "sentence": "We moved here on June 1 2025.",
+      "fixes": [
+        {
+          "word": "1",
+          "fix": "1,",
+          "choices": [
+            "1,",
+            "1."
+          ]
+        }
+      ],
+      "why": "Put a comma between the day and the year."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.commas_dates_letters",
+      "sentence": "With love___",
+      "choices": [
+        ".",
+        ","
+      ],
+      "answer": 1,
+      "why": "A letter closing ends with a comma."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.commas_dates_letters",
+      "words": [
+        "Dear",
+        "Grandma,",
+        "thank",
+        "you",
+        "for",
+        "the",
+        "book."
+      ],
+      "prompt_en": "Start a thank-you letter."
+    }
+  ]
+}

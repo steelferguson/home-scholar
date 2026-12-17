@@ -1,0 +1,101 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: ee, ea and oa",
+  "pattern": "ee, ea and oa",
+  "week": 2,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "green",
+          "sentence": "The frog sat on a green leaf."
+        },
+        {
+          "word": "sleep",
+          "sentence": "I sleep with my teddy bear."
+        },
+        {
+          "word": "teeth",
+          "sentence": "Brush your teeth before bed."
+        },
+        {
+          "word": "dream",
+          "sentence": "Last night I had a dream about dragons."
+        },
+        {
+          "word": "beach",
+          "sentence": "We built a sandcastle at the beach."
+        },
+        {
+          "word": "boat",
+          "sentence": "The little boat floated on the lake."
+        },
+        {
+          "word": "road",
+          "sentence": "The road was bumpy and long."
+        },
+        {
+          "word": "coat",
+          "sentence": "Zip up your coat before you go out."
+        },
+        {
+          "word": "would",
+          "sentence": "Would you like some juice?",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "their",
+          "sentence": "The kids rode their bikes to the park.",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "abc_order",
+      "skill": "vocab.abc_order",
+      "sets": [
+        {
+          "words": [
+            "road",
+            "green",
+            "boat"
+          ],
+          "answer": [
+            "boat",
+            "green",
+            "road"
+          ]
+        },
+        {
+          "words": [
+            "sleep",
+            "beach",
+            "dream",
+            "coat"
+          ],
+          "answer": [
+            "beach",
+            "coat",
+            "dream",
+            "sleep"
+          ]
+        },
+        {
+          "words": [
+            "toast",
+            "team",
+            "teeth"
+          ],
+          "answer": [
+            "team",
+            "teeth",
+            "toast"
+          ]
+        }
+      ]
+    }
+  ]
+}

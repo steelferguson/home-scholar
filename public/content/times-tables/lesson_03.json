@@ -1,0 +1,10 @@
+{
+  "type": "math_practice",
+  "title": "Times 10",
+  "operation": "multiplication",
+  "tables": [
+    10
+  ],
+  "questions": 20,
+  "grid": "multiplication"
+}

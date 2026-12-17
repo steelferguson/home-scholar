@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "A Rhyming Animal Poem",
+  "icon": "🐸",
+  "week": 11,
+  "genre": "poem",
+  "skill": "write.poem",
+  "prompt": "Write a poem about an animal. Make the ends of the lines rhyme, like frog and log. Give your poem a title.",
+  "goal": "Write 4 lines.",
+  "planner": [
+    {
+      "label": "Looks like",
+      "hint": "What do you see?"
+    },
+    {
+      "label": "Sounds like",
+      "hint": "What do you hear?"
+    },
+    {
+      "label": "Rhyming words",
+      "hint": "Words that rhyme, like cat and hat."
+    }
+  ],
+  "checklist": [
+    "My poem has a title.",
+    "I read it out loud to hear how it sounds.",
+    "I used strong, fun words.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

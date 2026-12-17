@@ -1,0 +1,94 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: words that end in -le and -y",
+  "pattern": "words that end in -le and -y",
+  "week": 14,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "little",
+          "sentence": "A little mouse ran under the bed."
+        },
+        {
+          "word": "purple",
+          "sentence": "I picked a purple crayon."
+        },
+        {
+          "word": "turtle",
+          "sentence": "The turtle hid inside its shell."
+        },
+        {
+          "word": "puzzle",
+          "sentence": "We finished the puzzle together."
+        },
+        {
+          "word": "happy",
+          "sentence": "The happy dog wagged its tail."
+        },
+        {
+          "word": "funny",
+          "sentence": "Dad told a funny joke."
+        },
+        {
+          "word": "candy",
+          "sentence": "We got candy at the parade."
+        },
+        {
+          "word": "story",
+          "sentence": "Tell me a story before bed."
+        },
+        {
+          "word": "laugh",
+          "sentence": "Clowns make me laugh.",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "people",
+          "sentence": "Lots of people came to the game.",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "context",
+      "skill": "vocab.context",
+      "items": [
+        {
+          "sentence": "The puzzle was a challenge, but we did not give up.",
+          "word": "challenge",
+          "choices": [
+            "something hard to do",
+            "something to eat",
+            "a kind of game piece"
+          ],
+          "answer": 0
+        },
+        {
+          "sentence": "My little brother giggled when the puppy licked his face.",
+          "word": "giggled",
+          "choices": [
+            "cried loudly",
+            "laughed in a happy way",
+            "fell asleep"
+          ],
+          "answer": 1
+        },
+        {
+          "sentence": "The turtle moved at a sluggish speed across the road.",
+          "word": "sluggish",
+          "choices": [
+            "very fast",
+            "very loud",
+            "very slow"
+          ],
+          "answer": 2
+        }
+      ],
+      "prompt": "Use the other words in the sentence. What does the underlined word mean?"
+    }
+  ]
+}

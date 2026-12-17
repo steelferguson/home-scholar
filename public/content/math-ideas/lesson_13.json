@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Skip Counting",
+  "skills": [
+    "mult.concept.skip-count"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Counting by jumps\n\nSkip counting means counting by 2s, 5s or 10s. It is faster than counting by 1s.",
+      "say": "Counting by jumps. Skip counting means counting by 2s, 5s or 10s. It is faster than counting by 1s."
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "Hop by 2s. Hop 5 times.",
+      "props": {
+        "mode": "skip",
+        "min": 0,
+        "max": 20,
+        "start": 0,
+        "step": 2
+      },
+      "goal": {
+        "type": "hops",
+        "value": 5,
+        "hint": "Tap +2 five times."
+      },
+      "say": "Hop by 2s. Hop 5 times."
+    },
+    {
+      "type": "number",
+      "question": "Where did Hoppy land after 5 hops of 2?",
+      "answer": 10,
+      "explain": "2, 4, 6, 8, 10.",
+      "skill": "mult.concept.skip-count",
+      "say": "Where did Hoppy land after 5 hops of 2?"
+    },
+    {
+      "type": "widget",
+      "widget": "hundred-chart",
+      "md": "Color the 5s: 5, 10, 15 and on up to 50.",
+      "props": {
+        "from": 1,
+        "to": 50,
+        "step": 5
+      },
+      "goal": {
+        "type": "pattern",
+        "step": 5,
+        "to": 50,
+        "hint": "Look at the last digit. The 5s end in 5 or 0."
+      },
+      "say": "Color the 5s: 5, 10, 15 and on up to 50."
+    },
+    {
+      "type": "quiz",
+      "question": "What do the 5s end in?",
+      "choices": [
+        "1 or 2",
+        "5 or 0",
+        "3 or 8"
+      ],
+      "answer": 1,
+      "explain": "5, 10, 15, 20... they end in 5 or 0.",
+      "skill": "mult.concept.skip-count",
+      "say": "What do the 5s end in?"
+    },
+    {
+      "type": "widget",
+      "widget": "hundred-chart",
+      "md": "Color the 10s.",
+      "props": {
+        "from": 1,
+        "to": 100,
+        "step": 10
+      },
+      "goal": {
+        "type": "pattern",
+        "step": 10,
+        "to": 100,
+        "hint": "The 10s end in 0."
+      },
+      "say": "Color the 10s."
+    },
+    {
+      "type": "number",
+      "question": "10, 20, 30, 40, __",
+      "answer": 50,
+      "explain": "Count by 10s: 50 comes next.",
+      "skill": "mult.concept.skip-count",
+      "say": "10, 20, 30, 40, __"
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "Hop by 5s six times.",
+      "props": {
+        "mode": "skip",
+        "min": 0,
+        "max": 50,
+        "start": 0,
+        "step": 5,
+        "tickEvery": 5,
+        "labelEvery": 5
+      },
+      "goal": {
+        "type": "hops",
+        "value": 6,
+        "hint": "Tap +5 six times."
+      },
+      "say": "Hop by 5s six times."
+    },
+    {
+      "type": "number",
+      "question": "5, 10, 15, 20, 25, __",
+      "answer": 30,
+      "explain": "Count by 5s: 30 comes next.",
+      "skill": "mult.concept.skip-count",
+      "say": "5, 10, 15, 20, 25, __"
+    },
+    {
+      "type": "widget",
+      "widget": "hundred-chart",
+      "md": "Color the 2s up to 30. These are the even numbers!",
+      "props": {
+        "from": 1,
+        "to": 30,
+        "step": 2
+      },
+      "goal": {
+        "type": "pattern",
+        "step": 2,
+        "to": 30,
+        "hint": "Start at 2. Skip one, color one."
+      },
+      "say": "Color the 2s up to 30. These are the even numbers!"
+    },
+    {
+      "type": "quiz",
+      "question": "Which list counts by 2s?",
+      "choices": [
+        "5, 10, 15, 20",
+        "2, 3, 4, 5",
+        "2, 4, 6, 8"
+      ],
+      "answer": 2,
+      "explain": "2, 4, 6, 8 jumps by 2 each time.",
+      "skill": "mult.concept.skip-count",
+      "say": "Which list counts by 2s?"
+    },
+    {
+      "type": "text",
+      "md": "## Skip, skip, hooray!\n\nCounting by 2s, 5s and 10s is a super power for times tables.",
+      "say": "Skip, skip, hooray! Counting by 2s, 5s and 10s is a super power for times tables."
+    }
+  ]
+}

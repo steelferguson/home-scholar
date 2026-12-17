@@ -1,0 +1,120 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Ice Pop",
+  "genre": "poem",
+  "icon": "🧊",
+  "lexile_estimate": 440,
+  "word_count": 156,
+  "skills": [
+    "info.cause_effect",
+    "comp.evidence",
+    "lit.poetry",
+    "vocab.context",
+    "comp.inference"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "I poured some grape juice in a mold.\nIt filled up every space.\nI put it in the freezer, in\nthat cold and frosty place."
+    },
+    {
+      "id": "p2",
+      "text": "The cold air worked on it all day.\nBy supper, it was done.\nThe runny juice had frozen stiff,\na solid purple one."
+    },
+    {
+      "id": "p3",
+      "text": "I tapped it on a plate. Clink, clink!\nIt did not drip or flow.\nI put it back to save it for\nthe next hot day, you know."
+    },
+    {
+      "id": "p4",
+      "text": "Next day I took it in the sun.\nThe Texas air was hot.\nA purple drip slid down my hand\nand made a sticky spot."
+    },
+    {
+      "id": "p5",
+      "text": "The heat was melting it to juice.\nI licked as fast as I could go.\nA big chunk slid off and fell down\nand landed on my toe!"
+    },
+    {
+      "id": "p6",
+      "text": "My dog came running for a taste.\nHe licked my toe clean, too.\nNext time I'll eat it in the shade.\nThat's what I plan to do!"
+    }
+  ],
+  "glossary": {
+    "frosty": "very cold, with ice on it",
+    "solid": "hard, and keeps its own shape",
+    "melting": "turning from solid to liquid because it got warm"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.cause_effect",
+      "prompt": "What turned the grape juice into an ice pop?",
+      "choices": [
+        "the hot Texas sun shining on it",
+        "the cold air in the freezer",
+        "the dog licking it"
+      ],
+      "answer": 1,
+      "evidence": "p2.s1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap a sentence that shows the ice pop was starting to melt.",
+      "answer": [
+        "p4.s3",
+        "p5.s1"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The ice pop was cherry flavored.",
+      "answer": "no",
+      "evidence": "p1.s1"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "lit.poetry",
+      "prompt": "Which two words rhyme in the poem?",
+      "choices": [
+        "sun and hot",
+        "shade and taste",
+        "go and toe"
+      ],
+      "answer": 2,
+      "evidence": "p4"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"melting\" mean in the poem?",
+      "word": "melting",
+      "choices": [
+        "turning to liquid from heat",
+        "getting sticky from sugar",
+        "turning hard and cold"
+      ],
+      "answer": 0,
+      "evidence": "p4"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why does the kid want to eat the next ice pop in the shade?",
+      "choices": [
+        "It will melt more slowly.",
+        "The dog cannot find him.",
+        "Juice tastes better there."
+      ],
+      "answer": 0,
+      "evidence": "p4"
+    }
+  ]
+}

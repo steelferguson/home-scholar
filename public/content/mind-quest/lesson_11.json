@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "type": "cog_practice",
+  "title": "Mixed Words",
+  "subtests": [
+    "verbal_analogies",
+    "verbal_classification",
+    "sentence_completion"
+  ],
+  "level": 1,
+  "questions": 9
+}

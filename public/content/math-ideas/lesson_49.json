@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Reading a Bar Graph",
+  "skills": [
+    "data.graph"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Bar graphs\n\nA **bar graph** uses bars. Read the number at the top of each bar, along the side.",
+      "say": "Bar graphs. A bar graph uses bars. Read the number at the top of each bar, along the side."
+    },
+    {
+      "type": "widget",
+      "widget": "graph-builder",
+      "md": "Read the bar graph.",
+      "props": {
+        "kind": "bar",
+        "title": "Favorite sport",
+        "editable": false,
+        "categories": [
+          {
+            "label": "Soccer",
+            "emoji": "⚽",
+            "start": 6
+          },
+          {
+            "label": "Swim",
+            "emoji": "🏊",
+            "start": 4
+          },
+          {
+            "label": "Bike",
+            "emoji": "🚲",
+            "start": 7
+          },
+          {
+            "label": "Tennis",
+            "emoji": "🎾",
+            "start": 2
+          }
+        ],
+        "questions": [
+          {
+            "question": "How many kids like soccer?",
+            "choices": [
+              "5",
+              "6",
+              "7"
+            ],
+            "answer": 1
+          },
+          {
+            "question": "Which sport is liked most?",
+            "choices": [
+              "Soccer",
+              "Bike",
+              "Swim"
+            ],
+            "answer": 1
+          },
+          {
+            "question": "How many fewer like tennis than swim?",
+            "choices": [
+              "2",
+              "4",
+              "6"
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      "goal": {
+        "type": "answered",
+        "hint": "Look at where the top of each bar lines up."
+      },
+      "say": "Read the bar graph."
+    },
+    {
+      "type": "quiz",
+      "question": "The tallest bar shows...",
+      "choices": [
+        "the most",
+        "the least",
+        "nothing"
+      ],
+      "answer": 0,
+      "explain": "Taller bar, bigger number.",
+      "skill": "data.graph",
+      "say": "The tallest bar shows.."
+    },
+    {
+      "type": "widget",
+      "widget": "graph-builder",
+      "md": "Books read this week.",
+      "props": {
+        "kind": "bar",
+        "title": "Books read",
+        "editable": false,
+        "categories": [
+          {
+            "label": "Mon",
+            "emoji": "📘",
+            "start": 3
+          },
+          {
+            "label": "Tue",
+            "emoji": "📗",
+            "start": 5
+          },
+          {
+            "label": "Wed",
+            "emoji": "📕",
+            "start": 2
+          },
+          {
+            "label": "Thu",
+            "emoji": "📙",
+            "start": 5
+          }
+        ],
+        "questions": [
+          {
+            "question": "Which two days are the same?",
+            "choices": [
+              "Mon and Wed",
+              "Tue and Thu",
+              "Mon and Tue"
+            ],
+            "answer": 1
+          },
+          {
+            "question": "How many books in all?",
+            "choices": [
+              "15",
+              "13",
+              "10"
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      "goal": {
+        "type": "answered",
+        "hint": "Add the four bars: 3 + 5 + 2 + 5."
+      },
+      "say": "Books read this week."
+    },
+    {
+      "type": "number",
+      "question": "One bar shows 8. Another shows 5. How many more is the first?",
+      "answer": 3,
+      "explain": "8 - 5 = 3.",
+      "skill": "data.graph",
+      "say": "One bar shows 8. Another shows 5. How many more is the first?"
+    },
+    {
+      "type": "quiz",
+      "question": "A bar stops half way between 4 and 6. It shows...",
+      "choices": [
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explain": "Half way between 4 and 6 is 5.",
+      "skill": "data.graph",
+      "say": "A bar stops half way between 4 and 6. It shows.."
+    },
+    {
+      "type": "number",
+      "question": "Three bars show 4, 2 and 3. What is the total?",
+      "answer": 9,
+      "explain": "4 + 2 + 3 = 9.",
+      "skill": "data.graph",
+      "say": "Three bars show 4, 2 and 3. What is the total?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which is a good question for a bar graph?",
+      "choices": [
+        "Which has the most?",
+        "What color is the sky?"
+      ],
+      "answer": 0,
+      "explain": "Graphs help us compare.",
+      "skill": "data.graph",
+      "say": "Which is a good question for a bar graph?"
+    },
+    {
+      "type": "text",
+      "md": "## Bar boss!\n\nRead the top of each bar, then compare.",
+      "say": "Bar boss!. Read the top of each bar, then compare."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: two-syllable words",
+  "pattern": "two-syllable words",
+  "week": 13,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "picnic",
+          "sentence": "We had a picnic under the oak tree."
+        },
+        {
+          "word": "pencil",
+          "sentence": "My pencil needs a sharp point."
+        },
+        {
+          "word": "garden",
+          "sentence": "We grow beans in our garden."
+        },
+        {
+          "word": "number",
+          "sentence": "Seven is my lucky number."
+        },
+        {
+          "word": "winter",
+          "sentence": "It snows here in the winter."
+        },
+        {
+          "word": "doctor",
+          "sentence": "The doctor listened to my heart."
+        },
+        {
+          "word": "sister",
+          "sentence": "My sister can do a cartwheel."
+        },
+        {
+          "word": "button",
+          "sentence": "A button fell off my coat."
+        },
+        {
+          "word": "only",
+          "sentence": "There is only one cookie left.",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "should",
+          "sentence": "We should take an umbrella.",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "abc_order",
+      "skill": "vocab.abc_order",
+      "sets": [
+        {
+          "words": [
+            "picnic",
+            "pencil",
+            "puppy"
+          ],
+          "answer": [
+            "pencil",
+            "picnic",
+            "puppy"
+          ]
+        },
+        {
+          "words": [
+            "winter",
+            "window",
+            "wagon"
+          ],
+          "answer": [
+            "wagon",
+            "window",
+            "winter"
+          ]
+        },
+        {
+          "words": [
+            "doctor",
+            "dinner",
+            "daisy",
+            "duck"
+          ],
+          "answer": [
+            "daisy",
+            "dinner",
+            "doctor",
+            "duck"
+          ]
+        }
+      ]
+    }
+  ]
+}

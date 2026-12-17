@@ -1,0 +1,149 @@
+// Rules for the configurable daily plan that the page needs. The database
+// (scripts/daily_plan_v2.sql) builds the day and decides payment; this file
+// only reads the returned rows and mirrors the template validation so the
+// parent editor can explain problems before saving.
+
+export const SLOT_KINDS = ['course_lesson', 'next_lesson', 'rotate', 'offline', 'review']
+export const KIND_LABELS = {
+  course_lesson: 'A fixed lesson',
+  next_lesson: 'Next lesson in a course',
+  rotate: 'Rotate between courses',
+  offline: 'Off-screen card',
+  review: 'Review a skill that is due',
+}
+
+// The default day (default_plan_template() in scripts/daily_plan_v2.sql; the
+// offline fixture builds from this list, and tests/daily-plan.test.js checks
+// it matches the SQL). Only the Math Facts slots pay (Steel, 2026-12-17).
+export const DEFAULT_PLAN = [
+  { kind: 'course_lesson', config: { course: 'checkups', lesson_number: 1, once: true, note: 'A short check so your lessons start in the right place. You can stop after any part and come back.' }, paid: false, label: 'Getting started' },
+  { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 1 }, paid: true, label: 'Math Facts' },
+  { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 2 }, paid: true, label: 'Math Facts' },
+  { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 3 }, paid: true, label: 'Math Facts' },
+  { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 3 }, paid: true, label: 'Math Facts' },
+  { kind: 'rotate', config: { courses: ['math-ideas', 'math-practice'], mode: 'weekday' }, paid: false, label: null },
+  { kind: 'next_lesson', config: { course: 'reading-2' }, paid: false, label: null },
+  { kind: 'review', config: {}, paid: false, label: null },
+  { kind: 'rotate', config: { courses: ['word-work-2', 'writing-2', 'word-work-2', 'writing-2', 'grammar-2'], mode: 'weekday' }, paid: false, label: null },
+  { kind: 'rotate', config: { courses: ['science-2', 'mind-quest', 'social-2', 'typing-1', 'spanish-kids-1'], mode: 'weekday' }, paid: false, label: null },
+  { kind: 'offline', config: { title: 'Read a real book for 20 minutes', note: 'Any book you like. When you finish, tap Log my book and write down what you read.', form: 'reading_log' }, paid: false, label: 'Reading time' },
+  { kind: 'offline', config: { title: 'Handwriting on paper', note: 'Copy a sentence in your best handwriting, or practice your cursive letters. Show a grown-up.' }, paid: false, label: 'Handwriting' },
+]
+
+export const WEEKDAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+// Which course a weekday rotation picks on an ISO weekday (1 = Monday), as
+// plan_build_steps() does: courses that do not exist are dropped first, then
+// the list wraps. existing(slug) says whether a course has lessons.
+export function rotationPick(courses = [], isoWeekday, existing = () => true) {
+  const ready = courses.filter(existing)
+  return ready.length ? ready[(isoWeekday - 1) % ready.length] : null
+}
+// "Mon Word Work, Tue Writing, ..." for a weekday rotation, school days only.
+// Empty when it is not a weekday rotation or no listed course exists.
+export function weekdayRotation(slot, courses = []) {
+  if (slot?.kind !== 'rotate' || (slot.config?.mode || 'weekday') !== 'weekday') return ''
+  const bySlug = new Map(courses.map(course => [course.slug, course.title]))
+  const list = slot.config?.courses || []
+  const days = [1, 2, 3, 4, 5].map(d => [d, rotationPick(list, d, slug => bySlug.has(slug))])
+  return days.some(([, slug]) => slug) ? days.map(([d, slug]) => `${WEEKDAY_NAMES[d - 1]} ${bySlug.get(slug)}`).join(', ') : ''
+}
+
+// Steps that count today: skipped steps are shown but do not count.
+export function planState(steps = []) {
+  const counted = steps.filter(step => !step.skipped)
+  const done = counted.filter(step => step.completed).length
+  const next = counted.find(step => !step.completed) || null
+  const anyOrder = steps.some(step => step.any_order)
+  return { total: counted.length, done, next, anyOrder, complete: counted.length > 0 && done === counted.length }
+}
+
+// Can the child start this step now? In order: only the next one.
+export function canStart(step, state) {
+  if (!step || step.completed || step.skipped) return false
+  return state.anyOrder || step === state.next || (state.next && step.slot === state.next.slot)
+}
+
+export const stepHref = step => step.slug && step.lesson_number != null ? `/course/${step.slug}/lesson/${step.lesson_number}` : null
+
+// The step a lesson URL opens, if the child may open it now.
+export function stepForLesson(steps, slug, number) {
+  const state = planState(steps)
+  return steps.find(step => step.slug === slug && step.lesson_number === Number(number) && canStart(step, state)) || null
+}
+
+// Course slugs a child may practice once the plan is done: today's plan
+// courses plus assigned courses, in that order, no repeats.
+export function practiceCourses(steps, courses = [], assignedIds = []) {
+  const bySlug = new Map(courses.map(course => [course.slug, course]))
+  const list = []
+  const add = course => { if (course && !list.some(c => c.slug === course.slug)) list.push(course) }
+  for (const step of steps) if (step.slug) add(bySlug.get(step.slug) || { slug: step.slug, title: step.course_title || step.slug })
+  for (const course of courses) if (assignedIds.includes(course.id)) add(course)
+  return list
+}
+
+// Only Math Facts slots pay for now (Steel, 2026-12-17). Mirrors plan_slot_payable().
+export const canPay = slot => ['course_lesson', 'next_lesson'].includes(slot.kind) && slot.config?.course === 'math-facts'
+
+export function newSlot(kind, courses = []) {
+  const first = courses[0]?.slug || 'math-facts'
+  if (kind === 'course_lesson') return { kind, config: { course: first, lesson_number: 1 }, paid: false, label: '' }
+  if (kind === 'next_lesson') return { kind, config: { course: first }, paid: false, label: '' }
+  if (kind === 'rotate') return { kind, config: { courses: courses.slice(0, 2).map(c => c.slug), mode: 'weekday' }, paid: false, label: '' }
+  if (kind === 'offline') return { kind, config: { title: '', note: '' }, paid: false, label: '' }
+  return { kind: 'review', config: {}, paid: false, label: '' }
+}
+
+// Switching kind keeps the course where it makes sense.
+export function changeKind(slot, kind, courses) {
+  const next = newSlot(kind, courses)
+  const course = slot.config?.course || slot.config?.courses?.[0]
+  if (course && next.config.course !== undefined) next.config.course = course
+  next.label = slot.label || ''
+  next.paid = slot.paid && canPay(next)
+  return next
+}
+
+export function moveSlot(slots, index, by) {
+  const to = index + by
+  if (to < 0 || to >= slots.length) return slots
+  const copy = slots.slice()
+  ;[copy[index], copy[to]] = [copy[to], copy[index]]
+  return copy
+}
+
+// Same checks as save_plan_template(); returns a message or null.
+export function slotProblem(slot) {
+  const c = slot.config || {}
+  if (!SLOT_KINDS.includes(slot.kind)) return 'Choose a kind of slot.'
+  if ((slot.kind === 'course_lesson' || slot.kind === 'next_lesson') && !c.course) return 'Choose a course.'
+  if (slot.kind === 'course_lesson' && !(Number.isInteger(Number(c.lesson_number)) && Number(c.lesson_number) >= 1)) return 'Choose a lesson number.'
+  if (slot.kind === 'rotate' && !(Array.isArray(c.courses) && c.courses.length >= 1 && c.courses.length <= 10)) return 'Pick one to ten courses to rotate.'
+  if (slot.kind === 'offline' && (!c.title?.trim() || c.title.length > 120)) return 'Give the card a title (120 letters at most).'
+  if ('once' in c && (typeof c.once !== 'boolean' || !['course_lesson', 'next_lesson', 'rotate'].includes(slot.kind))) return 'Once is only for lesson slots.'
+  if ('form' in c && (slot.kind !== 'offline' || c.form !== 'reading_log')) return 'Only an off-screen card can open the reading log.'
+  if ((slot.label || '').length > 40) return 'Keep the label to 40 letters.'
+  if (slot.paid && !canPay(slot)) return 'Only Math Facts slots can pay for now.'
+  return null
+}
+
+// The rows the editor gets from plan_template() become editable slots, and
+// back into the JSON save_plan_template() takes.
+export const fromTemplateRows = rows => rows.map(row => ({ kind: row.kind, config: row.config || {}, paid: Boolean(row.paid), label: row.label || '' }))
+export const toTemplateJson = slots => slots.map(slot => {
+  const config = { ...slot.config }
+  if (slot.kind === 'course_lesson') config.lesson_number = Number(config.lesson_number)
+  if (slot.kind === 'offline') { config.title = (config.title || '').trim(); config.note = (config.note || '').trim() }
+  return { kind: slot.kind, config, paid: Boolean(slot.paid && canPay(slot)), label: (slot.label || '').trim() || null }
+})
+
+// One line describing a slot, for the parent list.
+export function describeSlot(slot, courses = []) {
+  const title = slug => courses.find(course => course.slug === slug)?.title || slug
+  const c = slot.config || {}
+  if (slot.kind === 'course_lesson') return `${title(c.course)}, lesson ${c.lesson_number}`
+  if (slot.kind === 'next_lesson') return `Next lesson in ${title(c.course)}`
+  if (slot.kind === 'rotate') return `Rotate ${c.mode === 'round_robin' ? 'in turn' : 'by weekday'}: ${(c.courses || []).map(title).join(', ')}`
+  if (slot.kind === 'offline') return c.title || 'Off-screen card'
+  return 'Review: a mastered skill that is due (skipped when none is due)'
+}

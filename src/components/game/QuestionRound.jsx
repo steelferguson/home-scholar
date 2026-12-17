@@ -1,8 +1,9 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import confetti from 'canvas-confetti'
 import { speakSpanish, speakEnglish, canSpeak } from '../../lib/speech'
+import { GRAMMAR_QUESTIONS } from './questions'
 
-const SUPPORTED_TYPES = new Set(['tap-picture', 'listen-choose', 'match-pairs', 'word-order', 'sight-word'])
+const SUPPORTED_TYPES = new Set(['tap-picture', 'listen-choose', 'match-pairs', 'word-order', 'sight-word', ...Object.keys(GRAMMAR_QUESTIONS)])
 
 function shuffle(arr) {
   const a = [...arr]
@@ -191,7 +192,7 @@ function MatchPairs({ question, onDone }) {
 }
 
 /* ---------- Build the sentence ---------- */
-function WordOrder({ question, onDone }) {
+function WordOrder({ question, lang, onDone }) {
   const [available, setAvailable] = useState(() => shuffle(question.words.map((w, i) => ({ w, id: i }))))
   const [placed, setPlaced] = useState([])
   const [status, setStatus] = useState(null) // null | 'wrong' | 'right'
@@ -212,7 +213,8 @@ function WordOrder({ question, onDone }) {
     const answer = placed.map(t => t.w).join(' ')
     if (answer === question.words.join(' ')) {
       setStatus('right')
-      speakSpanish(answer)
+      // English rounds (grammar) are reading practice: nothing is spoken.
+      if (lang !== 'en') speakSpanish(answer)
       smallBurst()
       setTimeout(() => onDone(mistakes === 0), 1300)
     } else {
@@ -224,7 +226,7 @@ function WordOrder({ question, onDone }) {
   return (
     <div className="max-w-md mx-auto">
       <p className="text-center text-white text-2xl font-bold mb-2 drop-shadow">Build the sentence!</p>
-      <p className="text-center text-indigo-100 text-lg mb-6">&ldquo;{question.prompt_en}&rdquo;</p>
+      {question.prompt_en ? <p className="text-center text-indigo-100 text-lg mb-6">&ldquo;{question.prompt_en}&rdquo;</p> : <div className="mb-4" />}
 
       <div className={`bg-white/90 rounded-2xl min-h-16 p-3 flex flex-wrap gap-2 items-center justify-center mb-6 shadow-inner ${status === 'wrong' ? 'animate-shake' : ''}`}>
         {placed.length === 0 && <span className="text-gray-400">Tap the words below</span>}
@@ -264,8 +266,11 @@ function WordOrder({ question, onDone }) {
   )
 }
 
-/* ---------- Round driver ---------- */
-export default function QuestionRound({ questions: allQuestions, coinPerCorrect, onRoundEnd }) {
+/* ---------- Round driver ----------
+   onRoundEnd(firstTryCorrect, total, coins, answers): answers is one
+   { skill, firstTry } per question asked, in order (skill null when the
+   question has none), for the skill map. */
+export default function QuestionRound({ questions: allQuestions, coinPerCorrect, lang, onRoundEnd }) {
   // Skip question types this app version doesn't know — newer content must
   // never soft-lock the round
   const questions = useMemo(
@@ -276,20 +281,24 @@ export default function QuestionRound({ questions: allQuestions, coinPerCorrect,
   const [firstTryCorrect, setFirstTryCorrect] = useState(0)
   const [coins, setCoins] = useState(0)
   const [coinPop, setCoinPop] = useState(false)
+  const [answers, setAnswers] = useState([])
 
   const empty = questions.length === 0
   useEffect(() => {
-    if (empty) onRoundEnd(0, 0, 0)
+    if (empty) onRoundEnd(0, 0, 0, [])
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [empty])
 
   if (empty) return null
 
   const question = questions[index]
+  const Grammar = GRAMMAR_QUESTIONS[question.type]
 
   const handleDone = (wasFirstTry) => {
     const nextCorrect = firstTryCorrect + (wasFirstTry ? 1 : 0)
     const nextCoins = coins + (wasFirstTry ? coinPerCorrect : 1)
+    const nextAnswers = [...answers, { skill: typeof question.skill === 'string' ? question.skill : null, firstTry: Boolean(wasFirstTry) }]
+    setAnswers(nextAnswers)
     setFirstTryCorrect(nextCorrect)
     setCoins(nextCoins)
     setCoinPop(true)
@@ -297,7 +306,7 @@ export default function QuestionRound({ questions: allQuestions, coinPerCorrect,
     if (index + 1 < questions.length) {
       setIndex(index + 1)
     } else {
-      setTimeout(() => onRoundEnd(nextCorrect, questions.length, nextCoins), 600)
+      setTimeout(() => onRoundEnd(nextCorrect, questions.length, nextCoins, nextAnswers), 600)
     }
   }
 
@@ -327,8 +336,9 @@ export default function QuestionRound({ questions: allQuestions, coinPerCorrect,
         <SightWord key={index} question={question} onDone={handleDone} />
       )}
       {question.type === 'word-order' && (
-        <WordOrder key={index} question={question} onDone={handleDone} />
+        <WordOrder key={index} question={question} lang={lang} onDone={handleDone} />
       )}
+      {Grammar && <Grammar key={index} question={question} onDone={handleDone} />}
     </div>
   )
 }

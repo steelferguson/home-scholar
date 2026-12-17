@@ -1,0 +1,230 @@
+{
+  "type": "word_work",
+  "title": "Review: word parts and long words",
+  "pattern": "review: word parts and long words",
+  "week": 18,
+  "part": "learn",
+  "activities": [
+    {
+      "kind": "sort",
+      "skill": "spell.pattern",
+      "bins": [
+        {
+          "id": "prefix",
+          "label": "prefix",
+          "hint": "un-, re-, dis-"
+        },
+        {
+          "id": "ending",
+          "label": "ending",
+          "hint": "-ed, -ing, -est"
+        },
+        {
+          "id": "compound",
+          "label": "two words in one",
+          "hint": "cup + cake"
+        }
+      ],
+      "items": [
+        {
+          "word": "unpack",
+          "bin": "prefix"
+        },
+        {
+          "word": "repaint",
+          "bin": "prefix"
+        },
+        {
+          "word": "dislike",
+          "bin": "prefix"
+        },
+        {
+          "word": "hopping",
+          "bin": "ending"
+        },
+        {
+          "word": "cried",
+          "bin": "ending"
+        },
+        {
+          "word": "happiest",
+          "bin": "ending"
+        },
+        {
+          "word": "sunflower",
+          "bin": "compound"
+        },
+        {
+          "word": "raincoat",
+          "bin": "compound"
+        },
+        {
+          "word": "bathtub",
+          "bin": "compound"
+        }
+      ],
+      "prompt": "Sort the words. What was added?"
+    },
+    {
+      "kind": "build",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "sunflower",
+          "tiles": [
+            "sun",
+            "flow",
+            "er"
+          ],
+          "extra": [
+            "flour"
+          ],
+          "clue": "A tall yellow flower that follows the sun."
+        },
+        {
+          "word": "repaint",
+          "tiles": [
+            "re",
+            "paint"
+          ],
+          "extra": [
+            "un"
+          ],
+          "clue": "Paint it again."
+        },
+        {
+          "word": "wouldn't",
+          "tiles": [
+            "would",
+            "n't"
+          ],
+          "extra": [
+            "not"
+          ],
+          "clue": "would not, made short"
+        },
+        {
+          "word": "problem",
+          "tiles": [
+            "prob",
+            "lem"
+          ],
+          "extra": [
+            "lum"
+          ],
+          "clue": "Something you need to fix."
+        }
+      ]
+    },
+    {
+      "kind": "word_parts",
+      "skill": "vocab.suffix",
+      "items": [
+        {
+          "base": "cry",
+          "part": "-ed",
+          "result": "cried",
+          "result_choices": [
+            "cried",
+            "cryed",
+            "cride"
+          ],
+          "meaning_choices": [
+            "cried before now",
+            "will cry later",
+            "never cries"
+          ],
+          "meaning_answer": 0
+        },
+        {
+          "base": "happy",
+          "part": "-est",
+          "result": "happiest",
+          "result_choices": [
+            "happyest",
+            "happiest",
+            "hapiest"
+          ],
+          "meaning_choices": [
+            "a little happy",
+            "the most happy of all",
+            "not happy"
+          ],
+          "meaning_answer": 1
+        },
+        {
+          "base": "hop",
+          "part": "-ing",
+          "result": "hopping",
+          "result_choices": [
+            "hoping",
+            "hopeing",
+            "hopping"
+          ],
+          "meaning_choices": [
+            "hopped last week",
+            "will hop later",
+            "hopping right now"
+          ],
+          "meaning_answer": 2
+        },
+        {
+          "base": "pack",
+          "part": "un-",
+          "result": "unpack",
+          "result_choices": [
+            "unpack",
+            "repack",
+            "dispack"
+          ],
+          "meaning_choices": [
+            "take things out",
+            "pack again",
+            "pack a lot"
+          ],
+          "meaning_answer": 0
+        }
+      ]
+    },
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "unpack",
+          "sentence": "Let us unpack the groceries."
+        },
+        {
+          "word": "repaint",
+          "sentence": "We will repaint the old bench."
+        },
+        {
+          "word": "hopping",
+          "sentence": "The bunny is hopping across the grass."
+        },
+        {
+          "word": "cried",
+          "sentence": "The baby cried for her bottle."
+        },
+        {
+          "word": "happiest",
+          "sentence": "That was the happiest day of my life."
+        },
+        {
+          "word": "sunflower",
+          "sentence": "The sunflower grew taller than me."
+        },
+        {
+          "word": "wouldn't",
+          "sentence": "The door wouldn't open."
+        },
+        {
+          "word": "problem",
+          "sentence": "We fixed the problem together."
+        }
+      ],
+      "count": 6,
+      "prompt": "Listen, then spell the word. Use the pattern you just practiced."
+    }
+  ]
+}

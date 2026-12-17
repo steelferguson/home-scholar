@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "The New Kid",
+  "icon": "🤝",
+  "week": 7,
+  "genre": "story",
+  "skill": "write.story",
+  "prompt": "A new kid joins your team and does not know anyone. Write a story about how someone helps the new kid feel welcome.",
+  "goal": "Write 5 to 7 sentences.",
+  "planner": [
+    {
+      "label": "Who",
+      "hint": "Who is in the story?"
+    },
+    {
+      "label": "Where",
+      "hint": "Where does it happen?"
+    },
+    {
+      "label": "Problem",
+      "hint": "What goes wrong?"
+    },
+    {
+      "label": "Solution",
+      "hint": "How is it fixed?"
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "I read it again and it makes sense.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

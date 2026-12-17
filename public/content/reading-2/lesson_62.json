@@ -1,0 +1,115 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Town Mouse and the Country Mouse",
+  "genre": "fable",
+  "icon": "🐭",
+  "lexile_estimate": 575,
+  "word_count": 275,
+  "skills": [
+    "lit.theme",
+    "comp.evidence",
+    "lit.character",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Once, a mouse lived in a quiet field in the country. His home was a snug hole under an old oak tree. One day, his cousin from the city came to visit. The country mouse was so happy that he served the best food he had: barley, dried peas, and a bit of corn."
+    },
+    {
+      "id": "p2",
+      "text": "The town mouse nibbled a pea and wrinkled his nose. \"Cousin, how can you eat this plain food every day?\" he asked. \"Come to the city with me. I will show you how to really live.\""
+    },
+    {
+      "id": "p3",
+      "text": "So the two mice traveled to the city. The town mouse lived in a grand house with soft rugs and tall windows. That night, they crept into the dining room. The table was covered with leftovers from a feast: cheese, cake, grapes, and warm rolls. The country mouse had never seen so much food."
+    },
+    {
+      "id": "p4",
+      "text": "He had just taken one bite of cake when the door burst open. A cook came in, banging pots. The mice raced under a cupboard and hid, their hearts pounding. When the cook left, they crept out again. But just then, two big dogs came bounding in, barking. Once more, the mice ran and hid."
+    },
+    {
+      "id": "p5",
+      "text": "When the house was quiet at last, the country mouse picked up his little bag. \"Thank you, Cousin,\" he said, \"but I am going home. You may have cake and cheese, but you also have cooks and dogs. I would rather eat plain peas in peace than eat a feast in fear.\""
+    },
+    {
+      "id": "p6",
+      "text": "And back he went to his snug hole under the oak tree, where he ate his supper slowly and slept soundly all night long."
+    }
+  ],
+  "glossary": {
+    "barley": "a kind of grain, like wheat or oats",
+    "grand": "very big and fancy",
+    "feast": "a big, fancy meal with lots of food",
+    "cupboard": "a cabinet with shelves and a door"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What lesson does this fable teach?",
+      "choices": [
+        "Cousins should visit each other more.",
+        "Peace can matter more than fancy food.",
+        "Cake is better for you than peas."
+      ],
+      "answer": 1,
+      "evidence": "p5.s4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What did the town mouse think of the country food? Tap a sentence that shows it.",
+      "answer": [
+        "p2.s2",
+        "p2.s1"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The country mouse lived in a grand house.",
+      "answer": "no",
+      "evidence": "p1.s2"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The town mouse came to visit the country again the next summer.",
+      "answer": "not_said",
+      "evidence": "p6"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "lit.character",
+      "prompt": "Why did the country mouse decide to go home?",
+      "choices": [
+        "He did not like how cake tasted.",
+        "His cousin asked him to leave.",
+        "He felt afraid in the city."
+      ],
+      "answer": 2,
+      "evidence": "p5.s3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What is a \"feast\"?",
+      "word": "feast",
+      "choices": [
+        "a big meal with lots of food",
+        "a tiny bite of cheese",
+        "a fancy room in a big house for eating"
+      ],
+      "answer": 0,
+      "evidence": "p3"
+    }
+  ]
+}

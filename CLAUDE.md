@@ -1,10 +1,11 @@
 # Home Scholar
 
-Self-paced learning web app for the Ferguson family. Four lesson types:
-audio (Pimsleur-style language/music courses), visual (interactive ML/AI
-explainers for adult interview prep), quiz_game (Spanish for kids 6–8:
-question rounds earn coins, coins buy rounds of a 2D arcade platformer), and
-math_practice (Math Facts: 20 typed answers on a keypad, misses come back).
+Self-paced learning web app for the Ferguson family: audio courses
+(Pimsleur-style language/music), visual lessons (interactive ML/AI explainers
+for adults, and kid-theme lessons with touch widgets), kids' Spanish quiz and
+arcade, Math Facts, and a full second grade homeschool curriculum (reading,
+math, word work, grammar, writing, science, social studies, enrichment) built
+from `SECOND_GRADE_PLAN.md`.
 
 ## Stack
 
@@ -28,6 +29,24 @@ math_practice (Math Facts: 20 typed answers on a keypad, misses come back).
   audio (inline) | `visual` → `components/visual/VisualLessonPlayer` |
   `quiz_game` → `components/game/QuizGame` (full-screen kid theme) |
   `math_practice` → `components/math/MathPractice` (keypad sets; rules in `lib/mathFacts.js`)
+  `reading_passage` → `components/reading/ReadingLesson` (rules in `lib/reading.js`) |
+  `skill_practice` → `components/skill/SkillPracticeLesson` (generated items, `lib/mathgen/`) |
+  `word_work` → `components/words/WordWorkLesson` | `writing_prompt` →
+  `components/writing/WritingPromptLesson` | `cog_practice` → `components/cog/` |
+  `typing_practice` → `components/typing/` | `checkpoint` → `components/checkpoint/`.
+  Each kid type is a Supabase-free player plus a thin `*Lesson.jsx` wrapper
+  that finishes, pays and reports mastery; `scripts/setup_lesson_types.sql`
+  is the one place for the lesson_type check constraint
+- Kid visual lessons: `"theme": "kid"`, widgets with goals, see
+  `docs/KID_WIDGETS.md` (math in `widgets/kids/` and `kids/strands/`, science
+  in `kids/science/`, social studies in `kids/social/`)
+- Skills and mastery: `public/content/skills/grade2.json`, `lib/skills.js`,
+  `recordSkillResults()`; see `docs/SKILLS.md`. After adding content run
+  `node scripts/link_content_sources.mjs` and commit the map
+- Daily plan: templates and slots in `scripts/daily_plan_v2.sql`, mirrored in
+  `lib/dailyPlan.js`; only Math Facts slots pay (Steel, 2026-12-17)
+- Reading: he does the reading. No read-aloud; only glossary words are
+  tappable with sound (Steel, 2026-12-17)
 - Visual lessons = JSON step arrays (text | image | math | quiz | widget |
   video). Widgets are React components registered by id in
   `components/visual/widgets/index.js`; content JSON never contains code
@@ -47,6 +66,8 @@ math_practice (Math Facts: 20 typed answers on a keypad, misses come back).
 
 ## Database setup order (Supabase SQL editor)
 
+`scripts/README.md` is the full ordered list (what production still needs,
+and a fresh database), with the traps; `tests/full-setup-db.mjs` checks it.
 1. `scripts/setup_db.sql` 2. `scripts/migrate_visual_lessons.sql`
 3. `scripts/seed_visual_lessons.sql`
 All three have been run on the production project (July 2026).
@@ -77,6 +98,11 @@ All three have been run on the production project (July 2026).
   for wrong answers; generic platformer art only (no Nintendo IP)
 
 ## Known follow-ups (not yet built)
+
+- Second grade build-out is built but not live: run `scripts/README.md`
+  list A on production and deploy. Open items: printables, audio stories,
+  parent rating of writing feeding mastery, `tests/parent-audio-browser.mjs`
+  (fails on main too), holiday calendar for streaks
 
 - Pre-generated Spanish TTS MP3s wired into question `audio_url`
 - Atomic coin increment RPC for arcade coins (wallet awards already go through `award_wallet()`)

@@ -149,3 +149,7 @@ export default function ItemView({ item, revealed = false }) {
     </div>
   )
 }
+
+// The interactive Mind Quest player (CogPractice) draws prompts and choices
+// with these same pieces.
+export { Prompt as ItemPrompt, Choice as ItemChoice }

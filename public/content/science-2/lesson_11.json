@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Our Star, the Sun",
+  "unit": "Earth and Space",
+  "skills": [
+    "sci.earth.sun"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## The Sun is a star\n\nThe Sun is a giant ball of very hot gas. It is the star closest to Earth. ☀️",
+      "say": "The Sun is a star. The Sun is a giant ball of very hot gas. It is the star closest to Earth."
+    },
+    {
+      "type": "text",
+      "md": "## Light and heat\n\nThe Sun gives Earth **light** so we can see, and **heat** to keep us warm. 🌞",
+      "say": "Light and heat. The Sun gives Earth light so we can see, and heat to keep us warm."
+    },
+    {
+      "type": "quiz",
+      "question": "What two things does the Sun give Earth?",
+      "choices": [
+        "rain and snow",
+        "light and heat",
+        "rocks and sand"
+      ],
+      "answer": 1,
+      "explain": "Sunlight lets us see and keeps Earth warm.",
+      "skill": "sci.earth.sun",
+      "say": "What two things does the Sun give Earth? rain and snow. light and heat. rocks and sand."
+    },
+    {
+      "type": "widget",
+      "widget": "label-diagram",
+      "md": "Tap each ? and pick its name.",
+      "props": {
+        "diagram": "sun-earth-moon"
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap a ? on the picture, then tap its name."
+      },
+      "say": "Tap each? and pick its name."
+    },
+    {
+      "type": "text",
+      "md": "## Day and night\n\nEarth spins all the way around once a day. 🌍 When our side faces the Sun, it is **day**. When our side turns away, it is **night**.",
+      "say": "Day and night. Earth spins all the way around once a day. When our side faces the Sun, it is day. When our side turns away, it is night."
+    },
+    {
+      "type": "quiz",
+      "question": "Why is it dark at night?",
+      "choices": [
+        "the Sun turns off",
+        "clouds hide the Sun all night",
+        "our side of Earth faces away from the Sun"
+      ],
+      "answer": 2,
+      "explain": "Earth spins. At night our side faces away from the Sun.",
+      "skill": "sci.earth.sun",
+      "say": "Why is it dark at night? the Sun turns off. clouds hide the Sun all night. our side of Earth faces away from the Sun."
+    },
+    {
+      "type": "text",
+      "md": "## Plants need the Sun\n\nPlants use sunlight to make their food. Without the Sun, plants could not grow. 🌻",
+      "say": "Plants need the Sun. Plants use sunlight to make their food. Without the Sun, plants could not grow."
+    },
+    {
+      "type": "quiz",
+      "question": "Which star is closest to Earth?",
+      "choices": [
+        "the Sun",
+        "the North Star",
+        "the Moon"
+      ],
+      "answer": 0,
+      "explain": "The Sun is our closest star. The Moon is not a star.",
+      "skill": "sci.earth.sun",
+      "say": "Which star is closest to Earth? the Sun. the North Star. the Moon."
+    },
+    {
+      "type": "text",
+      "md": "## Stay safe\n\n**Never** look straight at the Sun. It can hurt your eyes. Wear a hat and sunscreen when you play outside. 🧢",
+      "say": "Stay safe. Never look straight at the Sun. It can hurt your eyes. Wear a hat and sunscreen when you play outside."
+    },
+    {
+      "type": "quiz",
+      "question": "Is it safe to look straight at the Sun?",
+      "choices": [
+        "Yes, for a minute",
+        "No, never"
+      ],
+      "answer": 1,
+      "explain": "Looking at the Sun can hurt your eyes, even for a short time.",
+      "skill": "sci.earth.sun",
+      "say": "Is it safe to look straight at the Sun? Yes, for a minute. No, never."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nThe Sun is a star. It gives Earth light and heat, and it helps plants grow.",
+      "say": "You did it! The Sun is a star. It gives Earth light and heat, and it helps plants grow."
+    }
+  ],
+  "activity": {
+    "title": "Sun or Shade?",
+    "time": "5 minutes, then wait an hour",
+    "materials": [
+      "2 cups of water from the same tap",
+      "a sunny window or yard",
+      "a shady spot",
+      "a thermometer if you have one"
+    ],
+    "steps": [
+      "Fill both cups with water from the same tap.",
+      "Put one cup in the sun and one in the shade.",
+      "Wait one hour.",
+      "Feel each cup with a finger, or measure with the thermometer."
+    ],
+    "talk": "Which cup is warmer? What warmed it up?",
+    "safety": "Never look straight at the Sun."
+  }
+}

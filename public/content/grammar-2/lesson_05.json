@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Verbs: Past, Present, Future",
+  "icon": "⏰",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "will"
+    },
+    {
+      "es": "tomorrow"
+    },
+    {
+      "es": "yesterday"
+    },
+    {
+      "es": "sang"
+    },
+    {
+      "es": "drew"
+    },
+    {
+      "es": "blew"
+    },
+    {
+      "es": "ran"
+    },
+    {
+      "es": "build"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "gram.tense",
+      "prompt": "Past, present or future?",
+      "bins": [
+        "Past",
+        "Present",
+        "Future"
+      ],
+      "items": [
+        {
+          "word": "jumped",
+          "bin": "Past"
+        },
+        {
+          "word": "ate",
+          "bin": "Past"
+        },
+        {
+          "word": "jumps",
+          "bin": "Present"
+        },
+        {
+          "word": "eats",
+          "bin": "Present"
+        },
+        {
+          "word": "will jump",
+          "bin": "Future"
+        },
+        {
+          "word": "will eat",
+          "bin": "Future"
+        }
+      ],
+      "why": "Future verbs use will: it has not happened yet."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.tense",
+      "sentence": "Tomorrow we ___ to the beach.",
+      "choices": [
+        "will go",
+        "went",
+        "goes"
+      ],
+      "answer": 0,
+      "why": "Tomorrow has not happened yet, so we use the future: will go."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.tense",
+      "sentence": "Last week I ___ my cousin.",
+      "choices": [
+        "will visit",
+        "visited"
+      ],
+      "answer": 1,
+      "why": "Last week already happened, so we use the past: visited."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.tense",
+      "sentence": "Tomorrow we played soccer.",
+      "fixes": [
+        {
+          "word": "played",
+          "fix": "will play",
+          "choices": [
+            "will play",
+            "plays"
+          ]
+        }
+      ],
+      "why": "Tomorrow has not happened yet, so we use will play."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.tense",
+      "sentence": "Right now the baby ___.",
+      "choices": [
+        "is sleeping",
+        "slept",
+        "will sleep"
+      ],
+      "answer": 0,
+      "why": "Right now means it is happening now: is sleeping."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.tense",
+      "sentence": "Yesterday Ben runs a race.",
+      "fixes": [
+        {
+          "word": "runs",
+          "fix": "ran",
+          "choices": [
+            "ran",
+            "run"
+          ]
+        }
+      ],
+      "why": "Yesterday already happened. Run becomes ran in the past."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.tense",
+      "sentence": "Last night the wind ___ the leaves.",
+      "choices": [
+        "blows",
+        "will blow",
+        "blew"
+      ],
+      "answer": 2,
+      "why": "Last night already happened. Blow becomes blew in the past."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.tense",
+      "words": [
+        "We",
+        "will",
+        "build",
+        "a",
+        "fort",
+        "tomorrow."
+      ],
+      "prompt_en": "Tell what we will do tomorrow."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.tense",
+      "prompt": "Past or future?",
+      "bins": [
+        "Past",
+        "Future"
+      ],
+      "items": [
+        {
+          "word": "sang",
+          "bin": "Past"
+        },
+        {
+          "word": "drew",
+          "bin": "Past"
+        },
+        {
+          "word": "will sing",
+          "bin": "Future"
+        },
+        {
+          "word": "will draw",
+          "bin": "Future"
+        }
+      ]
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.tense",
+      "sentence": "Next summer we went to camp.",
+      "fixes": [
+        {
+          "word": "went",
+          "fix": "will go",
+          "choices": [
+            "will go",
+            "gone"
+          ]
+        }
+      ],
+      "why": "Next summer has not happened yet, so we use will go."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.tense",
+      "text": "Will go to the store.",
+      "answer": false,
+      "why": "It does not tell who will go."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.tense",
+      "sentence": "Next year I ___ eight years old.",
+      "choices": [
+        "was",
+        "will be"
+      ],
+      "answer": 1,
+      "why": "Next year has not happened yet: will be."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "type": "math_practice",
+  "title": "Multiply and Divide",
+  "operation": "mixed_muldiv",
+  "questions": 20,
+  "grid": "multiplication"
+}

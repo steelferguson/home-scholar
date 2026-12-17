@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Bigger Push, Bigger Change",
+  "unit": "Force, Motion and Sound",
+  "skills": [
+    "sci.force.strength"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Gentle or strong\n\nA gentle tap moves a ball a little. A strong kick sends it far! ⚽",
+      "say": "Gentle or strong. A gentle tap moves a ball a little. A strong kick sends it far!"
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Does it need a little force or a big force?",
+      "props": {
+        "bins": [
+          {
+            "id": "little",
+            "label": "Little force",
+            "emoji": "🪶"
+          },
+          {
+            "id": "big",
+            "label": "Big force",
+            "emoji": "💪"
+          }
+        ],
+        "cards": [
+          {
+            "label": "move a feather",
+            "emoji": "🪶",
+            "bin": "little"
+          },
+          {
+            "label": "push a car",
+            "emoji": "🚗",
+            "bin": "big"
+          },
+          {
+            "label": "roll a marble",
+            "emoji": "🔵",
+            "bin": "little"
+          },
+          {
+            "label": "move a couch",
+            "emoji": "🛋️",
+            "bin": "big"
+          },
+          {
+            "label": "turn a page",
+            "emoji": "📖",
+            "bin": "little"
+          },
+          {
+            "label": "push a piano",
+            "emoji": "🎹",
+            "bin": "big"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card. Is it heavy?"
+      },
+      "say": "Does it need a little force or a big force?"
+    },
+    {
+      "type": "text",
+      "md": "## Heavy things need more force\n\nIt takes a bigger push to move a full wagon than an empty one. 🛒",
+      "say": "Heavy things need more force. It takes a bigger push to move a full wagon than an empty one."
+    },
+    {
+      "type": "quiz",
+      "question": "Which needs the biggest push to move?",
+      "choices": [
+        "a car",
+        "a tennis ball",
+        "a leaf"
+      ],
+      "answer": 0,
+      "explain": "A car is very heavy, so it needs a big force.",
+      "skill": "sci.force.strength",
+      "say": "Which needs the biggest push to move? a car. a tennis ball. a leaf."
+    },
+    {
+      "type": "text",
+      "md": "## Same push, different things\n\nGive the same push to a beach ball and a bowling ball. 🏐 🎳 The light beach ball goes much farther.",
+      "say": "Same push, different things. Give the same push to a beach ball and a bowling ball. The light beach ball goes much farther."
+    },
+    {
+      "type": "quiz",
+      "question": "You give a toy car a small push, then a big push. The big push makes it go...",
+      "choices": [
+        "less far",
+        "farther",
+        "nowhere"
+      ],
+      "answer": 1,
+      "explain": "A bigger push makes a bigger change in motion.",
+      "skill": "sci.force.strength",
+      "say": "You give a toy car a small push, then a big push. The big push makes it go... less far. farther. nowhere."
+    },
+    {
+      "type": "text",
+      "md": "## Strength and direction\n\nA force has a **strength** (how hard) and a **direction** (which way). Push to the left and it goes left! ⬅️",
+      "say": "Strength and direction. A force has a strength (how hard) and a direction (which way). Push to the left and it goes left!"
+    },
+    {
+      "type": "quiz",
+      "question": "Mia pushes a box to the right. Which way does it move?",
+      "choices": [
+        "to the left",
+        "straight up",
+        "to the right"
+      ],
+      "answer": 2,
+      "explain": "Things move the way the force pushes them.",
+      "skill": "sci.force.strength",
+      "say": "Mia pushes a box to the right. Which way does it move? to the left. straight up. to the right."
+    },
+    {
+      "type": "quiz",
+      "question": "To make a swing go higher, give it a...",
+      "choices": [
+        "bigger push",
+        "smaller push",
+        "no push"
+      ],
+      "answer": 0,
+      "explain": "A bigger push makes a bigger change.",
+      "skill": "sci.force.strength",
+      "say": "To make a swing go higher, give it a... bigger push. smaller push. no push."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nA bigger push or pull makes a bigger change. Heavy things need more force to move.",
+      "say": "You did it! A bigger push or pull makes a bigger change. Heavy things need more force to move."
+    }
+  ],
+  "activity": {
+    "title": "Bottle Bowling",
+    "time": "15 minutes",
+    "materials": [
+      "6 empty plastic bottles",
+      "a soft ball",
+      "tape for a starting line"
+    ],
+    "steps": [
+      "Stand the bottles up like bowling pins.",
+      "Roll the ball very gently from the line. Count the bottles that fall.",
+      "Set them up again. Roll a little harder. Count again.",
+      "Try a really strong roll. What happens?"
+    ],
+    "talk": "How did the strength of your push change what happened?"
+  }
+}

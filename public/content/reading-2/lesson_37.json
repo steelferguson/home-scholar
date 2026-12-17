@@ -1,0 +1,109 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Pecos Bill Rides a Tornado",
+  "genre": "folktale",
+  "icon": "🤠",
+  "lexile_estimate": 515,
+  "word_count": 249,
+  "skills": [
+    "craft.figurative",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Folks in Texas say that Pecos Bill was the biggest, boldest cowboy who ever lived. When he was a baby, he bounced out of his family's wagon near the Pecos River. A family of coyotes found him and raised him. By the time he was ten, he could outrun a jackrabbit and out-howl the whole pack."
+    },
+    {
+      "id": "p2",
+      "text": "One summer, there was a terrible drought. The land was so dry that the cows gave powdered milk. The rivers were so low that the fish had to learn to walk. Everyone was hoping for rain."
+    },
+    {
+      "id": "p3",
+      "text": "Then one afternoon, a giant tornado came spinning across the plains. Bill did not run and hide. He grabbed his rope, which was as long as the Rio Grande. He threw a lasso around the tornado and jumped right onto its back."
+    },
+    {
+      "id": "p4",
+      "text": "That tornado bucked and twisted like a wild horse. It spun so fast that Bill's hat flew all the way to Oklahoma. But Bill held on, laughing like it was a pony ride. He rode it across Texas, from the mountains all the way to the sea."
+    },
+    {
+      "id": "p5",
+      "text": "At last, the tornado got so tired that it stopped spinning. It began to cry big, wet tears. The tears poured down as rain all over Texas. The rivers filled up, the grass turned green, and the fish went back to swimming."
+    },
+    {
+      "id": "p6",
+      "text": "Of course, this is a tall tale. A tall tale is a story that stretches the truth until it is much too big to be real."
+    }
+  ],
+  "glossary": {
+    "drought": "a long time with little or no rain",
+    "lasso": "a rope with a loop for catching animals",
+    "bucked": "jumped and kicked like a wild horse"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "craft.figurative",
+      "prompt": "A tall tale stretches the truth. Which sentence from the story stretches the truth the most?",
+      "choices": [
+        "The fish had to learn to walk.",
+        "Everyone was hoping for rain.",
+        "The grass turned green."
+      ],
+      "answer": 0,
+      "evidence": "p2.s3"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What made the rain fall at the end? Tap the sentence that tells you.",
+      "answer": "p5.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Pecos Bill found his hat after the ride.",
+      "answer": "not_said",
+      "evidence": "p4"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Which clue shows that Pecos Bill was not afraid of the tornado?",
+      "choices": [
+        "He hid behind a rock.",
+        "He called the coyotes for help.",
+        "He held on and laughed."
+      ],
+      "answer": 2,
+      "evidence": "p4.s3"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What is a \"drought\"?",
+      "word": "drought",
+      "choices": [
+        "a very strong wind storm",
+        "a long time with little rain",
+        "a big herd of cows"
+      ],
+      "answer": 1,
+      "evidence": "p2"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "craft.figurative",
+      "prompt": "Make up your own tall tale sentence about Pecos Bill. What else could he do?"
+    }
+  ]
+}

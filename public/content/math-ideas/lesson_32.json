@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Making an Amount Different Ways",
+  "skills": [
+    "money.count"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Many ways\n\nThe same amount can be made with different coins. 10¢ is 1 dime, or 2 nickels, or 10 pennies!",
+      "say": "Many ways. The same amount can be made with different coins. 10 cents is 1 dime, or 2 nickels, or 10 pennies!"
+    },
+    {
+      "type": "widget",
+      "widget": "coin-tray",
+      "md": "Make **30¢** any way you like.",
+      "props": {
+        "coins": [
+          10,
+          5,
+          1
+        ]
+      },
+      "goal": {
+        "type": "amount",
+        "value": 30,
+        "hint": "Try 3 dimes, or 2 dimes and 2 nickels."
+      },
+      "say": "Make 30 cents any way you like."
+    },
+    {
+      "type": "widget",
+      "widget": "coin-tray",
+      "md": "Now make **30¢** with the **fewest coins**.",
+      "props": {},
+      "goal": {
+        "type": "fewest",
+        "value": 30,
+        "hint": "Try a quarter and a nickel."
+      },
+      "say": "Now make 30 cents with the fewest coins."
+    },
+    {
+      "type": "number",
+      "question": "What is the fewest number of coins that make 30¢?",
+      "answer": 2,
+      "explain": "A quarter and a nickel.",
+      "skill": "money.count",
+      "say": "What is the fewest number of coins that make 30 cents?"
+    },
+    {
+      "type": "widget",
+      "widget": "coin-tray",
+      "md": "Make **35¢** with dimes and nickels.",
+      "props": {
+        "coins": [
+          10,
+          5
+        ]
+      },
+      "goal": {
+        "type": "amount",
+        "value": 35,
+        "hint": "3 dimes and 1 nickel works."
+      },
+      "say": "Make 35 cents with dimes and nickels."
+    },
+    {
+      "type": "quiz",
+      "question": "Which makes 50¢?",
+      "choices": [
+        "2 quarters",
+        "4 dimes",
+        "5 nickels"
+      ],
+      "answer": 0,
+      "explain": "25 + 25 = 50.",
+      "skill": "money.count",
+      "say": "Which makes 50 cents?"
+    },
+    {
+      "type": "widget",
+      "widget": "coin-tray",
+      "md": "Make **67¢** with the fewest coins.",
+      "props": {},
+      "goal": {
+        "type": "fewest",
+        "value": 67,
+        "hint": "2 quarters, 1 dime, 1 nickel, 2 pennies."
+      },
+      "say": "Make 67 cents with the fewest coins."
+    },
+    {
+      "type": "quiz",
+      "question": "Which does NOT make 25¢?",
+      "choices": [
+        "1 quarter",
+        "2 dimes and 1 nickel",
+        "2 dimes and 2 pennies"
+      ],
+      "answer": 2,
+      "explain": "2 dimes and 2 pennies is only 22 cents.",
+      "skill": "money.count",
+      "say": "Which does NOT make 25 cents?"
+    },
+    {
+      "type": "number",
+      "question": "How many dimes make 60¢?",
+      "answer": 6,
+      "explain": "Count by 10s to 60.",
+      "skill": "money.count",
+      "say": "How many dimes make 60 cents?"
+    },
+    {
+      "type": "text",
+      "md": "## Money maker!\n\nThere are lots of ways to make the same amount.",
+      "say": "Money maker!. There are lots of ways to make the same amount."
+    }
+  ]
+}

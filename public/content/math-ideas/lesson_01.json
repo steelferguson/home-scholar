@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "What Adding Means",
+  "skills": [
+    "facts.add.meaning"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Adding means putting together\n\nYou have some. You get some more. Now you have more!",
+      "say": "Adding means putting together. You have some. You get some more. Now you have more!"
+    },
+    {
+      "type": "widget",
+      "widget": "ten-frame",
+      "md": "Here are 3 orange counters. Tap empty squares to add **4 blue** ones.",
+      "props": {
+        "start": {
+          "a": 3
+        },
+        "add": "b"
+      },
+      "goal": {
+        "type": "counts",
+        "a": 3,
+        "b": 4,
+        "hint": "Tap 4 empty squares."
+      },
+      "say": "Here are 3 orange counters. Tap empty squares to add 4 blue ones."
+    },
+    {
+      "type": "text",
+      "md": "3 and 4 more make 7. The **+** sign means *add*. The **=** sign means *is the same as*.",
+      "big": "3 + 4 = 7",
+      "say": "3 and 4 more make 7. The + sign means add. The = sign means is the same as."
+    },
+    {
+      "type": "quiz",
+      "question": "What does + mean?",
+      "choices": [
+        "add",
+        "take away",
+        "is the same as"
+      ],
+      "answer": 0,
+      "explain": "+ means add. Put the groups together.",
+      "skill": "facts.add.meaning",
+      "say": "What does + mean?"
+    },
+    {
+      "type": "widget",
+      "widget": "number-bond",
+      "md": "5 and 2 go together. How many is that? Tap the number for the top circle.",
+      "props": {
+        "parts": [
+          5,
+          2
+        ],
+        "missing": "whole"
+      },
+      "goal": {
+        "type": "solved",
+        "hint": "Tap the number that goes in the top circle."
+      },
+      "say": "5 and 2 go together. How many is that? Tap the number for the top circle."
+    },
+    {
+      "type": "widget",
+      "widget": "ten-frame",
+      "md": "6 orange are here. Add **3 blue**.",
+      "props": {
+        "start": {
+          "a": 6
+        },
+        "add": "b"
+      },
+      "goal": {
+        "type": "counts",
+        "a": 6,
+        "b": 3,
+        "hint": "Tap 3 empty squares."
+      },
+      "say": "6 orange are here. Add 3 blue."
+    },
+    {
+      "type": "number",
+      "question": "6 + 3 = ?",
+      "answer": 9,
+      "explain": "6 and 3 more make 9.",
+      "skill": "facts.add.meaning",
+      "say": "6 + 3 = ?"
+    },
+    {
+      "type": "text",
+      "md": "## Order does not matter\n\n2 + 5 and 5 + 2 make the same number. You can add in any order!",
+      "big": "2 + 5 = 5 + 2",
+      "say": "Order does not matter. 2 + 5 and 5 + 2 make the same number. You can add in any order!"
+    },
+    {
+      "type": "quiz",
+      "question": "4 + 1 is the same as...",
+      "choices": [
+        "1 + 4",
+        "4 - 1",
+        "4 + 4"
+      ],
+      "answer": 0,
+      "explain": "You can switch the numbers when you add.",
+      "skill": "facts.add.meaning",
+      "say": "4 + 1 is the same as..."
+    },
+    {
+      "type": "number",
+      "question": "You have 4 apples. You get 4 more. How many apples now?",
+      "answer": 8,
+      "explain": "4 + 4 = 8. That is a double!",
+      "skill": "facts.add.meaning",
+      "say": "You have 4 apples. You get 4 more. How many apples now?"
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nAdding means putting groups together. The + sign tells you to add.",
+      "say": "You did it! Adding means putting groups together. The + sign tells you to add."
+    }
+  ]
+}

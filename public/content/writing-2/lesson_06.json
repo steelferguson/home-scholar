@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "If My Dog Could Drive",
+  "icon": "🐶",
+  "week": 3,
+  "genre": "story",
+  "skill": "write.story",
+  "prompt": "What if a dog could drive a car? Where would it go? What funny things would happen?",
+  "starter": "The dog grabbed the keys and",
+  "goal": "Write 4 to 6 sentences.",
+  "planner": [
+    {
+      "label": "First",
+      "hint": "What happens first?"
+    },
+    {
+      "label": "Next",
+      "hint": "What happens next?"
+    },
+    {
+      "label": "Last",
+      "hint": "How does it end?"
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "I read it again and it makes sense.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

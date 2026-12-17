@@ -1,0 +1,123 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Roly-Poly",
+  "genre": "poem",
+  "icon": "🐞",
+  "lexile_estimate": 540,
+  "word_count": 202,
+  "skills": [
+    "craft.figurative",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "I lifted up a rotten log,\nand there upon the ground,\na little gray roly-poly\nwas creeping all around."
+    },
+    {
+      "id": "p2",
+      "text": "It had fourteen tiny legs.\nI counted every pair.\nIt wiggled its antennae\nlike it was sniffing air."
+    },
+    {
+      "id": "p3",
+      "text": "Its back was made of little plates\nthat bent from front to back,\nso it could roll up tight and snug\nwithout a single crack."
+    },
+    {
+      "id": "p4",
+      "text": "I touched its shell so softly,\nas gently as a breeze.\nIt curled into a tiny ball,\nas round as garden peas."
+    },
+    {
+      "id": "p5",
+      "text": "\"That's how it stays safe,\" Mom says,\n\"when something comes too near.\nIt hides inside its armor\nuntil the coast is clear.\""
+    },
+    {
+      "id": "p6",
+      "text": "\"It's not an insect,\" Mom explains.\n\"Here's something you should know.\nIt's cousins with the crabs and shrimp\nthat in the ocean grow.\""
+    },
+    {
+      "id": "p7",
+      "text": "It likes the dark and damp and cool.\nIt munches on dead leaves.\nIt turns them back into the soil\nbeneath the garden trees."
+    },
+    {
+      "id": "p8",
+      "text": "So when it slowly opened up,\nI set it on the ground,\nthen put the log back where it was\nand did not make a sound."
+    },
+    {
+      "id": "p9",
+      "text": "Goodbye, my little roly-poly.\nGo munch and roll and creep.\nI'll leave you in your shady home\nand let you go to sleep."
+    }
+  ],
+  "glossary": {
+    "antennae": "the two feelers on the head of a bug or a roly-poly",
+    "armor": "a hard covering that keeps something safe",
+    "damp": "a little bit wet"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "craft.figurative",
+      "prompt": "What does \"until the coast is clear\" mean in the poem?",
+      "choices": [
+        "until it gets to the beach",
+        "until it is safe again",
+        "until the sky has no clouds"
+      ],
+      "answer": 1,
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How does a roly-poly help the soil? Tap the sentence that tells you.",
+      "answer": "p7.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A roly-poly is an insect.",
+      "answer": "no",
+      "evidence": "p6.s1"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The roly-poly pinched the child's finger.",
+      "answer": "not_said",
+      "evidence": "p3"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did the roly-poly curl into a ball?",
+      "choices": [
+        "It felt something come too near.",
+        "It wanted to roll down a hill.",
+        "It was getting ready to eat."
+      ],
+      "answer": 0,
+      "evidence": "p4"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"damp\" mean in the poem?",
+      "word": "damp",
+      "choices": [
+        "very hot and dry",
+        "bright and sunny",
+        "a little bit wet"
+      ],
+      "answer": 2,
+      "evidence": "p7"
+    }
+  ]
+}

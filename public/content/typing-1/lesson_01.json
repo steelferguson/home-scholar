@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "type": "typing_practice",
+  "title": "F and J",
+  "stage": "home_row",
+  "new_keys": [
+    "f",
+    "j"
+  ],
+  "lines": [
+    "fff jjj",
+    "fj fj fj",
+    "jf jf jf",
+    "ff jj ff jj",
+    "fjf jfj fjf",
+    "jjf ffj jfj"
+  ],
+  "goal_accuracy": 85
+}

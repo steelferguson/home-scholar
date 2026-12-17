@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Counting Past One Whole",
+  "skills": [
+    "frac.name"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Counting parts\n\nCount fourths: one fourth, two fourths, three fourths, **four fourths**. Four fourths is one whole!",
+      "say": "Counting parts. Count fourths: one fourth, two fourths, three fourths, four fourths. Four fourths is one whole!"
+    },
+    {
+      "type": "widget",
+      "widget": "fraction-cutter",
+      "md": "Color all **4 fourths**.",
+      "props": {
+        "shape": "circle",
+        "parts": 4,
+        "cutting": false
+      },
+      "goal": {
+        "type": "shaded",
+        "value": 4,
+        "parts": 4,
+        "hint": "Tap all 4 parts."
+      },
+      "say": "Color all 4 fourths."
+    },
+    {
+      "type": "quiz",
+      "question": "Four fourths make...",
+      "choices": [
+        "one whole",
+        "one fourth",
+        "four wholes"
+      ],
+      "answer": 0,
+      "explain": "All 4 of the 4 parts.",
+      "skill": "frac.name",
+      "say": "Four fourths make.."
+    },
+    {
+      "type": "widget",
+      "widget": "fraction-cutter",
+      "md": "Two pies cut into fourths. Color **five fourths**.",
+      "props": {
+        "shape": "circle",
+        "parts": 4,
+        "wholes": 2,
+        "cutting": false
+      },
+      "goal": {
+        "type": "shaded",
+        "value": 5,
+        "parts": 4,
+        "hint": "Color the whole first pie, then 1 more part."
+      },
+      "say": "Two pies cut into fourths. Color five fourths."
+    },
+    {
+      "type": "quiz",
+      "question": "Five fourths is...",
+      "choices": [
+        "one whole and one fourth",
+        "five wholes",
+        "one half"
+      ],
+      "answer": 0,
+      "explain": "4 fourths is one whole, plus one more fourth.",
+      "skill": "frac.name",
+      "say": "Five fourths is.."
+    },
+    {
+      "type": "widget",
+      "widget": "fraction-cutter",
+      "md": "Color **three halves**.",
+      "props": {
+        "shape": "rect",
+        "parts": 2,
+        "wholes": 2,
+        "cutting": false
+      },
+      "goal": {
+        "type": "shaded",
+        "value": 3,
+        "parts": 2,
+        "hint": "Color 3 halves: one whole and one more half."
+      },
+      "say": "Color three halves."
+    },
+    {
+      "type": "number",
+      "question": "How many halves are in 2 wholes?",
+      "answer": 4,
+      "explain": "2 halves in each whole.",
+      "skill": "frac.name",
+      "say": "How many halves are in 2 wholes?"
+    },
+    {
+      "type": "widget",
+      "widget": "fraction-cutter",
+      "md": "Color **ten eighths**.",
+      "props": {
+        "shape": "bar",
+        "parts": 8,
+        "wholes": 2,
+        "cutting": false
+      },
+      "goal": {
+        "type": "shaded",
+        "value": 10,
+        "parts": 8,
+        "hint": "Color all 8 of the first bar, then 2 more."
+      },
+      "say": "Color ten eighths."
+    },
+    {
+      "type": "quiz",
+      "question": "Ten eighths is...",
+      "choices": [
+        "one whole and two eighths",
+        "ten wholes",
+        "two eighths"
+      ],
+      "answer": 0,
+      "explain": "8 eighths is one whole, and 2 more.",
+      "skill": "frac.name",
+      "say": "Ten eighths is.."
+    },
+    {
+      "type": "number",
+      "question": "How many fourths make 2 wholes?",
+      "answer": 8,
+      "explain": "4 + 4 = 8.",
+      "skill": "frac.name",
+      "say": "How many fourths make 2 wholes?"
+    },
+    {
+      "type": "text",
+      "md": "## Past one whole!\n\nKeep counting parts after the first whole is full.",
+      "say": "Past one whole!. Keep counting parts after the first whole is full."
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Life Cycles",
+  "unit": "Living Things",
+  "skills": [
+    "sci.life.life-cycles"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Living things change as they grow\n\nA **life cycle** is how a living thing grows, changes, and then makes new living things like itself. 🔄",
+      "say": "Living things change as they grow. A life cycle is how a living thing grows, changes, and then makes new living things like itself."
+    },
+    {
+      "type": "widget",
+      "widget": "life-cycle",
+      "md": "Put the butterfly's life cycle in order. Tap what comes next.",
+      "props": {
+        "title": "Butterfly",
+        "stages": [
+          {
+            "label": "egg",
+            "pic": "butterfly-egg"
+          },
+          {
+            "label": "caterpillar",
+            "emoji": "🐛"
+          },
+          {
+            "label": "chrysalis",
+            "pic": "chrysalis"
+          },
+          {
+            "label": "butterfly",
+            "emoji": "🦋"
+          }
+        ]
+      },
+      "goal": {
+        "type": "ordered",
+        "hint": "Tap what comes next after the egg."
+      },
+      "say": "Put the butterfly's life cycle in order. Tap what comes next."
+    },
+    {
+      "type": "text",
+      "md": "## A big change\n\nA caterpillar eats and eats and grows. Then it makes a **chrysalis**. Inside, it changes into a butterfly! 🦋",
+      "say": "A big change. A caterpillar eats and eats and grows. Then it makes a chrysalis. Inside, it changes into a butterfly!"
+    },
+    {
+      "type": "quiz",
+      "question": "What comes out of a chrysalis?",
+      "choices": [
+        "a butterfly",
+        "a caterpillar",
+        "an egg"
+      ],
+      "answer": 0,
+      "explain": "A butterfly comes out of the chrysalis.",
+      "skill": "sci.life.life-cycles",
+      "say": "What comes out of a chrysalis? a butterfly. a caterpillar. an egg."
+    },
+    {
+      "type": "widget",
+      "widget": "life-cycle",
+      "md": "Now the frog. Tap what comes next.",
+      "props": {
+        "title": "Frog",
+        "stages": [
+          {
+            "label": "eggs",
+            "pic": "frog-eggs"
+          },
+          {
+            "label": "tadpole",
+            "pic": "tadpole"
+          },
+          {
+            "label": "froglet",
+            "pic": "froglet"
+          },
+          {
+            "label": "frog",
+            "emoji": "🐸"
+          }
+        ]
+      },
+      "goal": {
+        "type": "ordered",
+        "hint": "Tap what hatches from the eggs."
+      },
+      "say": "Now the frog. Tap what comes next."
+    },
+    {
+      "type": "quiz",
+      "question": "A tadpole lives under water. It breathes with...",
+      "choices": [
+        "wings",
+        "gills",
+        "a shell"
+      ],
+      "answer": 1,
+      "explain": "Tadpoles have gills, like fish. Grown frogs breathe with lungs.",
+      "skill": "sci.life.life-cycles",
+      "say": "A tadpole lives under water. It breathes with... wings. gills. a shell."
+    },
+    {
+      "type": "widget",
+      "widget": "life-cycle",
+      "md": "Plants have a life cycle too.",
+      "props": {
+        "title": "Sunflower",
+        "stages": [
+          {
+            "label": "seed",
+            "pic": "seed"
+          },
+          {
+            "label": "sprout",
+            "pic": "seedling"
+          },
+          {
+            "label": "young plant",
+            "emoji": "🌿"
+          },
+          {
+            "label": "flower",
+            "emoji": "🌻"
+          }
+        ]
+      },
+      "goal": {
+        "type": "ordered",
+        "hint": "Tap what grows from the seed."
+      },
+      "say": "Plants have a life cycle too."
+    },
+    {
+      "type": "quiz",
+      "question": "What does a sunflower make so new sunflowers can grow?",
+      "choices": [
+        "eggs",
+        "tadpoles",
+        "seeds"
+      ],
+      "answer": 2,
+      "explain": "The flower makes seeds, and the cycle starts again.",
+      "skill": "sci.life.life-cycles",
+      "say": "What does a sunflower make so new sunflowers can grow? eggs. tadpoles. seeds."
+    },
+    {
+      "type": "quiz",
+      "question": "Which is the right order for a frog?",
+      "choices": [
+        "eggs, tadpole, froglet, frog",
+        "eggs, froglet, tadpole, frog",
+        "eggs, frog, froglet, tadpole"
+      ],
+      "answer": 0,
+      "explain": "Eggs hatch into tadpoles, tadpoles grow legs and become froglets, then frogs.",
+      "skill": "sci.life.life-cycles",
+      "say": "Which is the right order for a frog? eggs, tadpole, froglet, frog. eggs, froglet, tadpole, frog. eggs, frog, froglet, tadpole."
+    },
+    {
+      "type": "text",
+      "md": "## You are growing too!\n\nPeople have a life cycle too: baby, child, teenager, grown-up. 👶 🧒 🧑",
+      "say": "You are growing too! People have a life cycle too: baby, child, teenager, grown-up."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nButterflies, frogs, plants and people all have life cycles. Each one starts again.",
+      "say": "You did it! Butterflies, frogs, plants and people all have life cycles. Each one starts again."
+    }
+  ],
+  "activity": {
+    "title": "Life Cycle Wheel",
+    "time": "20 minutes",
+    "materials": [
+      "2 paper plates",
+      "crayons",
+      "a brass paper fastener, or a pencil and tape"
+    ],
+    "steps": [
+      "Divide one plate into 4 parts like a pizza.",
+      "Draw a life cycle stage in each part, in order around the plate.",
+      "A grown-up cuts a pizza-slice window in the second plate.",
+      "Join the plates in the middle. Spin to show each stage."
+    ],
+    "talk": "What comes after the last stage? Why is it called a cycle?",
+    "safety": "A grown-up does the cutting."
+  }
+}

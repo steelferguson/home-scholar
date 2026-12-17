@@ -1,0 +1,107 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Mayor, Governor, and President",
+  "genre": "informational",
+  "icon": "🏛️",
+  "lexile_estimate": 570,
+  "word_count": 215,
+  "skills": [
+    "comp.inference",
+    "comp.evidence",
+    "vocab.context",
+    "info.central_idea"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Who is in charge of a city, a state, or a whole country? In the United States, people choose their leaders by voting. Citizens who are 18 or older can vote. The leaders they choose work for everyone."
+    },
+    {
+      "id": "p2",
+      "text": "A city is led by a mayor. The mayor works with a group called the city council. Together, they make decisions about city services, like parks, libraries, roads, and police and fire stations. If the swings at your park are broken, the city might be the one to fix them."
+    },
+    {
+      "id": "p3",
+      "text": "A state is led by a governor. The governor of Texas works in the Texas Capitol, a big pink granite building in Austin. The governor helps lead the whole state. When state lawmakers write a new law, the governor decides whether to sign it."
+    },
+    {
+      "id": "p4",
+      "text": "Our whole country is led by the president. The president lives and works in the White House in Washington, D.C. The president leads the national government and meets with leaders from other countries. A president serves for four years at a time and can be elected only two times."
+    },
+    {
+      "id": "p5",
+      "text": "A mayor, a governor, and a president lead different places, but they share the same big job. They work to keep people safe and to make life better for the people they serve."
+    }
+  ],
+  "glossary": {
+    "council": "a group of people chosen to make decisions for a town",
+    "granite": "a very hard kind of rock",
+    "national": "about the whole country"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "The street by Amir's house has a big hole in it. Who would most likely fix it?",
+      "choices": [
+        "the president",
+        "the city, led by the mayor",
+        "a leader from another country"
+      ],
+      "answer": 1,
+      "evidence": "p2.s3"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Where does the governor of Texas work? Tap the sentence that tells you.",
+      "answer": "p3.s2"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A president can be elected as many times as people want.",
+      "answer": "no",
+      "evidence": "p4.s4"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The mayor lives at city hall.",
+      "answer": "not_said",
+      "evidence": "p2"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"national\" mean in this article?",
+      "word": "national",
+      "choices": [
+        "about one small town",
+        "about the weather",
+        "about the whole country"
+      ],
+      "answer": 2,
+      "evidence": "p4"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is the big idea of the last paragraph?",
+      "choices": [
+        "All three leaders work to help people.",
+        "Mayors are more important than presidents.",
+        "Every leader works in Austin."
+      ],
+      "answer": 0,
+      "evidence": "p5"
+    }
+  ]
+}

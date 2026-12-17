@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Five-Minute Steps",
+  "skills": [
+    "time.read"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Count by 5s\n\nThe long hand moves from one number to the next in 5 minutes. Count by 5s around the clock: 5, 10, 15, 20.",
+      "say": "Count by 5s. The long hand moves from one number to the next in 5 minutes. Count by 5s around the clock: 5, 10, 15, 20."
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "Tap **+ 5 minutes** and count by 5s. Stop at **2:25**.",
+      "props": {
+        "hour": 2,
+        "minute": 0,
+        "buttons": [
+          "five"
+        ]
+      },
+      "goal": {
+        "type": "time",
+        "hour": 2,
+        "minute": 25,
+        "hint": "Tap + 5 minutes 5 times: 5, 10, 15, 20, 25."
+      },
+      "say": "Tap + 5 minutes and count by 5s. Stop at 2:25."
+    },
+    {
+      "type": "number",
+      "question": "The long hand points to 4. How many minutes past the hour?",
+      "answer": 20,
+      "explain": "Count by 5s: 5, 10, 15, 20.",
+      "skill": "time.read",
+      "say": "The long hand points to 4. How many minutes past the hour?"
+    },
+    {
+      "type": "number",
+      "question": "The long hand points to 8. How many minutes past the hour?",
+      "answer": 40,
+      "explain": "Count by 5s eight times: 40.",
+      "skill": "time.read",
+      "say": "The long hand points to 8. How many minutes past the hour?"
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "Set **9:35**.",
+      "props": {
+        "hour": 9,
+        "minute": 0,
+        "buttons": [
+          "hour",
+          "five"
+        ]
+      },
+      "goal": {
+        "type": "time",
+        "hour": 9,
+        "minute": 35,
+        "hint": "The long hand points to 7. Count by 5s to 35."
+      },
+      "say": "Set 9:35."
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "Read this clock.",
+      "props": {
+        "hour": 3,
+        "minute": 55,
+        "editable": false,
+        "showDigital": false,
+        "questions": [
+          {
+            "question": "What time is it?",
+            "choices": [
+              "4:11",
+              "3:55",
+              "11:20"
+            ],
+            "answer": 1
+          }
+        ]
+      },
+      "goal": {
+        "type": "answered",
+        "hint": "The short hand has not reached 4 yet. The long hand on 11 is 55 minutes."
+      },
+      "say": "Read this clock."
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "Set **6:50**.",
+      "props": {
+        "hour": 12,
+        "minute": 0
+      },
+      "goal": {
+        "type": "time",
+        "hour": 6,
+        "minute": 50,
+        "hint": "Short hand almost at 7, long hand on 10."
+      },
+      "say": "Set 6:50."
+    },
+    {
+      "type": "quiz",
+      "question": "Which time is 10 minutes after 1:45?",
+      "choices": [
+        "1:55",
+        "2:45",
+        "1:50"
+      ],
+      "answer": 0,
+      "explain": "45, 50, 55.",
+      "skill": "time.read",
+      "say": "Which time is 10 minutes after 1:45?"
+    },
+    {
+      "type": "number",
+      "question": "How many minutes are in one hour?",
+      "answer": 60,
+      "explain": "Twelve 5s: 5, 10, 15... 60.",
+      "skill": "time.read",
+      "say": "How many minutes are in one hour?"
+    },
+    {
+      "type": "text",
+      "md": "## High five!\n\nEach number on the clock is 5 more minutes.",
+      "say": "High five!. Each number on the clock is 5 more minutes."
+    }
+  ]
+}

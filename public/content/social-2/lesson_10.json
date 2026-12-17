@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Symbols, Pledges, and Voting",
+  "skills": [
+    "soc.civ.symbols",
+    "soc.civ.pledges",
+    "soc.civ.voting"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Symbols\n\nA **symbol** is a picture or thing that stands for something bigger. Our country and our state have special symbols.",
+      "say": "Symbols A symbol is a picture or thing that stands for something bigger. Our country and our state have special symbols."
+    },
+    {
+      "type": "widget",
+      "widget": "symbols",
+      "md": "Tap each card to turn it over. What does it stand for?",
+      "props": {
+        "cards": [
+          "us-flag",
+          "liberty-bell",
+          "statue-of-liberty",
+          "bald-eagle"
+        ]
+      },
+      "say": "Tap each card to turn it over. What does it stand for?",
+      "goal": {
+        "type": "all-flipped",
+        "hint": "Tap all 4 cards."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "What do the 50 stars on the United States flag stand for?",
+      "choices": [
+        "50 cities",
+        "50 states",
+        "50 presidents"
+      ],
+      "answer": 1,
+      "explain": "Each star stands for one state.",
+      "skill": "soc.civ.symbols",
+      "say": "What do the 50 stars on the United States flag stand for? 50 cities, 50 states, or 50 presidents?"
+    },
+    {
+      "type": "widget",
+      "widget": "symbols",
+      "md": "Now the symbols of Texas.",
+      "props": {
+        "cards": [
+          "texas-flag",
+          "alamo",
+          "bluebonnet",
+          "lone-star"
+        ]
+      },
+      "say": "Now the symbols of Texas.",
+      "goal": {
+        "type": "all-flipped",
+        "hint": "Tap all 4 cards."
+      }
+    },
+    {
+      "type": "text",
+      "md": "## Pledges\n\nA **pledge** is a promise. We say the **Pledge of Allegiance** to the United States flag. *Allegiance* means being loyal.",
+      "say": "Pledges A pledge is a promise. We say the Pledge of Allegiance to the United States flag. Allegiance means being loyal."
+    },
+    {
+      "type": "text",
+      "md": "*I pledge allegiance to the Flag of the United States of America, and to the Republic for which it stands, one Nation under God, indivisible, with liberty and justice for all.*",
+      "say": "I pledge allegiance to the Flag of the United States of America, and to the Republic for which it stands, one Nation under God, indivisible, with liberty and justice for all."
+    },
+    {
+      "type": "text",
+      "md": "Texas has a pledge too:\n\n*Honor the Texas flag; I pledge allegiance to thee, Texas, one state under God, one and indivisible.*",
+      "say": "Texas has a pledge too. Honor the Texas flag; I pledge allegiance to thee, Texas, one state under God, one and indivisible."
+    },
+    {
+      "type": "quiz",
+      "question": "What is a pledge?",
+      "choices": [
+        "A promise",
+        "A song about food",
+        "A map"
+      ],
+      "answer": 0,
+      "explain": "A pledge is a promise.",
+      "skill": "soc.civ.pledges",
+      "say": "What is a pledge? A promise, A song about food, or A map?"
+    },
+    {
+      "type": "text",
+      "md": "## Voting\n\nVoting is how citizens choose leaders and make choices together. Each vote counts the same. The choice with the most votes wins.",
+      "say": "Voting Voting is how citizens choose leaders and make choices together. Each vote counts the same. The choice with the most votes wins."
+    },
+    {
+      "type": "quiz",
+      "question": "A class votes on a pet name. Biscuit gets 9 votes. Rocket gets 6 votes. Which name wins?",
+      "choices": [
+        "Rocket",
+        "Biscuit",
+        "It is a tie"
+      ],
+      "answer": 1,
+      "explain": "9 is more than 6, so Biscuit wins.",
+      "skill": "soc.civ.voting",
+      "say": "A class votes on a pet name. Biscuit gets 9 votes. Rocket gets 6 votes. Which name wins? Rocket, Biscuit, or It is a tie?"
+    },
+    {
+      "type": "text",
+      "md": "## Proud to be a citizen!\n\nFlags, the Liberty Bell, the Statue of Liberty, the bald eagle, the Alamo, and the bluebonnet are symbols. Pledges are promises. Voting is how we choose.",
+      "say": "Proud to be a citizen! Flags, the Liberty Bell, the Statue of Liberty, the bald eagle, the Alamo, and the bluebonnet are symbols. Pledges are promises. Voting is how we choose."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nHold a family vote: choose a dinner, a game, or a movie. Everyone gets one vote, and the most votes wins. Then say both pledges together facing a flag.",
+      "say": "Try it at home. Hold a family vote: choose a dinner, a game, or a movie. Everyone gets one vote, and the most votes wins. Then say both pledges together facing a flag."
+    }
+  ]
+}

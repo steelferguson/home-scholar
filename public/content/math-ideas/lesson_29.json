@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "A.M. and P.M.",
+  "skills": [
+    "time.read"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Two times each day\n\nThe short hand goes around twice a day. **a.m.** is from midnight to noon: morning. **p.m.** is from noon to midnight: afternoon and night.",
+      "say": "Two times each day. The short hand goes around twice a day. a.m. is from midnight to noon: morning. p.m. is from noon to midnight: afternoon and night."
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "It is 7:00 in the morning. Tap the sun button to make it 7:00 at night.",
+      "props": {
+        "hour": 7,
+        "minute": 0,
+        "period": "am",
+        "ampm": true,
+        "buttons": []
+      },
+      "goal": {
+        "type": "time",
+        "hour": 7,
+        "minute": 0,
+        "period": "pm",
+        "hint": "Tap the sun button."
+      },
+      "say": "It is 7:00 in the morning. Tap the sun button to make it 7:00 at night."
+    },
+    {
+      "type": "quiz",
+      "question": "You eat breakfast at 7:30. Is that a.m. or p.m.?",
+      "choices": [
+        "a.m.",
+        "p.m."
+      ],
+      "answer": 0,
+      "explain": "Breakfast is in the morning.",
+      "skill": "time.read",
+      "say": "You eat breakfast at 7:30. Is that a.m. or p.m.?"
+    },
+    {
+      "type": "quiz",
+      "question": "You go to bed at 8:00 at night. Is that a.m. or p.m.?",
+      "choices": [
+        "a.m.",
+        "p.m."
+      ],
+      "answer": 1,
+      "explain": "Night is p.m.",
+      "skill": "time.read",
+      "say": "You go to bed at 8:00 at night. Is that a.m. or p.m.?"
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "It is 11 a.m. Tap **+ 1 hour**. Watch a.m. turn into p.m. at noon!",
+      "props": {
+        "hour": 11,
+        "minute": 0,
+        "period": "am",
+        "ampm": true,
+        "buttons": [
+          "hour"
+        ]
+      },
+      "goal": {
+        "type": "time",
+        "hour": 12,
+        "minute": 0,
+        "period": "pm",
+        "hint": "Tap + 1 hour one time."
+      },
+      "say": "It is 11 a.m. Tap + 1 hour. Watch a.m. turn into p.m. at noon!"
+    },
+    {
+      "type": "quiz",
+      "question": "Lunch at 12:15 in the afternoon is...",
+      "choices": [
+        "12:15 a.m.",
+        "12:15 p.m."
+      ],
+      "answer": 1,
+      "explain": "After noon is p.m.",
+      "skill": "time.read",
+      "say": "Lunch at 12:15 in the afternoon is.."
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "Set **3:30 p.m.**, after school.",
+      "props": {
+        "hour": 12,
+        "minute": 0,
+        "period": "am",
+        "ampm": true
+      },
+      "goal": {
+        "type": "time",
+        "hour": 3,
+        "minute": 30,
+        "period": "pm",
+        "hint": "Set 3:30, then tap the sun button for p.m."
+      },
+      "say": "Set 3:30 p.m., after school."
+    },
+    {
+      "type": "quiz",
+      "question": "Which is in the morning?",
+      "choices": [
+        "9:00 a.m.",
+        "9:00 p.m."
+      ],
+      "answer": 0,
+      "explain": "a.m. is the morning.",
+      "skill": "time.read",
+      "say": "Which is in the morning?"
+    },
+    {
+      "type": "number",
+      "question": "It is 2 p.m. How many hours until 5 p.m.?",
+      "answer": 3,
+      "explain": "3, 4, 5. Three hours.",
+      "skill": "time.read",
+      "say": "It is 2 p.m. How many hours until 5 p.m.?"
+    },
+    {
+      "type": "text",
+      "md": "## Morning or night?\n\na.m. is morning. p.m. is afternoon and night.",
+      "say": "Morning or night?. a.m. is morning. p.m. is afternoon and night."
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Beaks, Feet, and Tails",
+  "genre": "informational",
+  "icon": "🦆",
+  "lexile_estimate": 540,
+  "word_count": 266,
+  "skills": [
+    "info.central_idea",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Birds do not have hands. So how does a bird catch a fish, crack a seed, or climb a tree? It uses its body. A bird's beak, feet, and tail are shaped to help it get food and stay safe."
+    },
+    {
+      "id": "p2",
+      "text": "Look at a bird's beak, and you can often guess what it eats. A cardinal has a short, thick beak, like a strong pair of pliers. It can crack open hard seeds. A hummingbird has a long, thin beak, like a straw. It reaches deep inside flowers to sip a sweet juice called nectar. A roseate spoonbill lives along the Texas coast. Its flat beak is shaped like a spoon. It swings its beak from side to side in shallow water to catch shrimp and small fish."
+    },
+    {
+      "id": "p3",
+      "text": "Feet are shaped for different jobs, too. A duck has webbed feet, with skin between its toes. When it swims, its feet push the water like paddles. A hawk has sharp, curved claws called talons that grab and hold its food. Most woodpeckers have two toes that point forward and two that point back. These toes help them grip the side of a tree."
+    },
+    {
+      "id": "p4",
+      "text": "Even a tail can be a tool. When a woodpecker hammers on a tree, it leans back on its stiff tail feathers. The tail works like the third leg of a stool, so the bird does not tip over."
+    },
+    {
+      "id": "p5",
+      "text": "Every part of a bird's body helps it survive in its home. The next time you see a bird, look closely at its beak and feet. What clues do they give you about how it lives?"
+    }
+  ],
+  "glossary": {
+    "nectar": "a sweet juice inside flowers",
+    "webbed": "having skin between the toes",
+    "talons": "the sharp, curved claws of a bird that hunts",
+    "survive": "stay alive"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is this article mostly about?",
+      "choices": [
+        "how birds build their nests in trees",
+        "how birds' body parts help them live",
+        "why some birds fly south in winter"
+      ],
+      "answer": 1,
+      "evidence": "p1.s4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How does a hummingbird get its food? Tap the sentence that tells you.",
+      "answer": "p2.s5"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A cardinal has a long, thin beak.",
+      "answer": "no",
+      "evidence": "p2.s2"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Hummingbirds can fly backward.",
+      "answer": "not_said",
+      "evidence": "p2"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "You see a bird with a short, thick beak. What does this article help you guess?",
+      "choices": [
+        "It probably sips from flowers.",
+        "It probably scoops up shrimp.",
+        "It probably cracks open seeds."
+      ],
+      "answer": 2,
+      "evidence": "p2.s3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What are \"webbed\" feet?",
+      "word": "webbed",
+      "choices": [
+        "feet with skin between the toes",
+        "feet with long, sharp claws",
+        "feet covered in soft feathers"
+      ],
+      "answer": 0,
+      "evidence": "p3"
+    }
+  ]
+}

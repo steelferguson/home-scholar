@@ -1,0 +1,117 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Giant Turnip",
+  "genre": "folktale",
+  "icon": "🌱",
+  "lexile_estimate": 480,
+  "word_count": 191,
+  "skills": [
+    "lit.theme",
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Once upon a time, an old man planted a turnip seed in his garden. He watered it every morning and sang to it every night. The turnip grew and grew. Soon its green leaves were taller than the fence."
+    },
+    {
+      "id": "p2",
+      "text": "One day, the old man said, \"This turnip is ready to eat.\" He grabbed the leaves and pulled. He pulled and pulled with all his might, but the turnip did not move."
+    },
+    {
+      "id": "p3",
+      "text": "He called his wife. She held on to his waist, and they both pulled. The turnip did not move. Their granddaughter came running. She held on to the old woman, and they all pulled. Still, the turnip stayed stuck."
+    },
+    {
+      "id": "p4",
+      "text": "The granddaughter called the dog. The dog called the cat. They lined up and pulled as hard as they could. The turnip wiggled, but it did not come out."
+    },
+    {
+      "id": "p5",
+      "text": "At last, the cat called a tiny mouse. The mouse grabbed the cat's tail. \"One, two, three, PULL!\" shouted the old man. Pop! Out came the turnip, and everyone tumbled backward into a pile."
+    },
+    {
+      "id": "p6",
+      "text": "That night, they made a giant pot of turnip stew. There was enough for everyone, even the mouse."
+    }
+  ],
+  "glossary": {
+    "might": "strength or power",
+    "waist": "the middle of your body, just above your hips",
+    "tumbled": "fell and rolled over"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What lesson does this folktale teach?",
+      "choices": [
+        "Turnips grow best when you sing to them.",
+        "Working together gets big jobs done.",
+        "Mice are stronger than dogs."
+      ],
+      "answer": 1,
+      "evidence": "p5"
+    },
+    {
+      "id": "q2",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "The old man pulled by himself.",
+        "The old woman helped pull.",
+        "The dog and the cat helped pull.",
+        "The mouse grabbed the cat's tail.",
+        "Everyone tumbled into a pile."
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that shows the turnip almost came out before the mouse helped.",
+      "answer": "p4.s4"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did the turnip finally come out?",
+      "choices": [
+        "The mouse was the strongest one.",
+        "The dog dug around it first.",
+        "Every helper added more pull."
+      ],
+      "answer": 2,
+      "evidence": "p5"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"tumbled\" mean in this story?",
+      "word": "tumbled",
+      "choices": [
+        "fell and rolled over",
+        "stood very still",
+        "ran far away"
+      ],
+      "answer": 0,
+      "evidence": "p5"
+    },
+    {
+      "id": "q6",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The turnip was purple and white.",
+      "answer": "not_said",
+      "evidence": "p1"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "type": "word_work",
+  "title": "Two syllables: -le and -y endings",
+  "pattern": "words that end in -le and -y",
+  "week": 14,
+  "part": "learn",
+  "activities": [
+    {
+      "kind": "sort",
+      "skill": "phon.syllables",
+      "bins": [
+        {
+          "id": "le",
+          "label": "-le",
+          "hint": "like apple"
+        },
+        {
+          "id": "y",
+          "label": "-y",
+          "hint": "like sunny"
+        }
+      ],
+      "items": [
+        {
+          "word": "little",
+          "bin": "le"
+        },
+        {
+          "word": "purple",
+          "bin": "le"
+        },
+        {
+          "word": "turtle",
+          "bin": "le"
+        },
+        {
+          "word": "puzzle",
+          "bin": "le"
+        },
+        {
+          "word": "bubble",
+          "bin": "le"
+        },
+        {
+          "word": "happy",
+          "bin": "y"
+        },
+        {
+          "word": "funny",
+          "bin": "y"
+        },
+        {
+          "word": "candy",
+          "bin": "y"
+        },
+        {
+          "word": "story",
+          "bin": "y"
+        },
+        {
+          "word": "pony",
+          "bin": "y"
+        }
+      ],
+      "prompt": "Sort the words by how they end."
+    },
+    {
+      "kind": "build",
+      "skill": "phon.syllables",
+      "words": [
+        {
+          "word": "turtle",
+          "tiles": [
+            "tur",
+            "tle"
+          ],
+          "extra": [
+            "tel"
+          ],
+          "clue": "A slow animal with a shell."
+        },
+        {
+          "word": "bubble",
+          "tiles": [
+            "bub",
+            "ble"
+          ],
+          "extra": [
+            "bel"
+          ],
+          "clue": "A round ball of soap that pops."
+        },
+        {
+          "word": "candy",
+          "tiles": [
+            "can",
+            "dy"
+          ],
+          "extra": [
+            "dee"
+          ],
+          "clue": "A sweet treat."
+        },
+        {
+          "word": "puzzle",
+          "tiles": [
+            "puz",
+            "zle"
+          ],
+          "extra": [
+            "zel"
+          ],
+          "clue": "Pieces that fit together to make a picture."
+        }
+      ],
+      "prompt": "Tap the syllables to build the word."
+    },
+    {
+      "kind": "word_parts",
+      "skill": "vocab.suffix",
+      "items": [
+        {
+          "base": "happy",
+          "part": "-er",
+          "result": "happier",
+          "result_choices": [
+            "happier",
+            "happyer",
+            "happer"
+          ],
+          "meaning_choices": [
+            "more happy",
+            "not happy",
+            "the most happy"
+          ],
+          "meaning_answer": 0
+        },
+        {
+          "base": "funny",
+          "part": "-est",
+          "result": "funniest",
+          "result_choices": [
+            "funnyest",
+            "funniest",
+            "funest"
+          ],
+          "meaning_choices": [
+            "a little funny",
+            "the most funny of all",
+            "not funny"
+          ],
+          "meaning_answer": 1
+        },
+        {
+          "base": "story",
+          "part": "-s",
+          "result": "stories",
+          "result_choices": [
+            "storys",
+            "storyes",
+            "stories"
+          ],
+          "meaning_choices": [
+            "one story",
+            "a short story",
+            "more than one story"
+          ],
+          "meaning_answer": 2
+        },
+        {
+          "base": "pony",
+          "part": "-s",
+          "result": "ponies",
+          "result_choices": [
+            "ponies",
+            "ponys",
+            "poneys"
+          ],
+          "meaning_choices": [
+            "more than one pony",
+            "a baby pony",
+            "a fast pony"
+          ],
+          "meaning_answer": 0
+        }
+      ]
+    },
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "little",
+          "sentence": "A little mouse ran under the bed."
+        },
+        {
+          "word": "purple",
+          "sentence": "I picked a purple crayon."
+        },
+        {
+          "word": "turtle",
+          "sentence": "The turtle hid inside its shell."
+        },
+        {
+          "word": "puzzle",
+          "sentence": "We finished the puzzle together."
+        },
+        {
+          "word": "happy",
+          "sentence": "The happy dog wagged its tail."
+        },
+        {
+          "word": "funny",
+          "sentence": "Dad told a funny joke."
+        },
+        {
+          "word": "candy",
+          "sentence": "We got candy at the parade."
+        },
+        {
+          "word": "story",
+          "sentence": "Tell me a story before bed."
+        }
+      ],
+      "count": 6,
+      "prompt": "Listen, then spell the word. Use the pattern you just practiced."
+    }
+  ]
+}

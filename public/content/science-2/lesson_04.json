@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Cut, Fold and Sand",
+  "unit": "Matter",
+  "skills": [
+    "sci.matter.shape-change"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Change the shape\n\nYou can **cut**, **fold** or **sand** something. Its shape changes. But is it still the same stuff? ✂️",
+      "say": "Change the shape. You can cut, fold or sand something. Its shape changes. But is it still the same stuff?"
+    },
+    {
+      "type": "widget",
+      "widget": "change-matter",
+      "md": "Try cutting the paper and folding it.",
+      "props": {
+        "object": "paper",
+        "ask": [
+          "same",
+          "back"
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Try both: Cut it and Fold it. Answer each question."
+      },
+      "say": "Try cutting the paper and folding it."
+    },
+    {
+      "type": "text",
+      "md": "## Still paper!\n\nCut paper is still paper. Folded paper is still paper. Only the size and shape changed. 📄",
+      "say": "Still paper! Cut paper is still paper. Folded paper is still paper. Only the size and shape changed."
+    },
+    {
+      "type": "quiz",
+      "question": "You cut a paper heart out of a sheet of paper. The heart is made of...",
+      "choices": [
+        "paper",
+        "plastic",
+        "cloth"
+      ],
+      "answer": 0,
+      "explain": "Cutting changes the shape, not the stuff.",
+      "skill": "sci.matter.shape-change",
+      "say": "You cut a paper heart out of a sheet of paper. The heart is made of... paper. plastic. cloth."
+    },
+    {
+      "type": "widget",
+      "widget": "change-matter",
+      "md": "Now try the clay.",
+      "props": {
+        "object": "clay",
+        "ask": [
+          "same",
+          "back"
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Try Fold it and Cut it, then answer."
+      },
+      "say": "Now try the clay."
+    },
+    {
+      "type": "quiz",
+      "question": "You fold a ball of clay in half. What changed?",
+      "choices": [
+        "what it is made of",
+        "its shape",
+        "its color"
+      ],
+      "answer": 1,
+      "explain": "Folding changes the shape. It is still clay, and still the same color.",
+      "skill": "sci.matter.shape-change",
+      "say": "You fold a ball of clay in half. What changed? what it is made of. its shape. its color."
+    },
+    {
+      "type": "text",
+      "md": "## Sanding\n\n**Sandpaper** is rough. Rubbing it on wood wears away the rough bits and makes the wood smooth. 🪵",
+      "say": "Sanding. Sandpaper is rough. Rubbing it on wood wears away the rough bits and makes the wood smooth."
+    },
+    {
+      "type": "widget",
+      "widget": "change-matter",
+      "md": "Sand the rough wood.",
+      "props": {
+        "object": "wood",
+        "actions": [
+          "sand"
+        ],
+        "ask": [
+          "same",
+          "back"
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap Sand it, then answer the questions."
+      },
+      "say": "Sand the rough wood."
+    },
+    {
+      "type": "quiz",
+      "question": "After sanding, the block is...",
+      "choices": [
+        "now metal",
+        "now paper",
+        "still wood"
+      ],
+      "answer": 2,
+      "explain": "Sanding changes the texture. It is still wood.",
+      "skill": "sci.matter.shape-change",
+      "say": "After sanding, the block is... now metal. now paper. still wood."
+    },
+    {
+      "type": "quiz",
+      "question": "Which one can go back the way it was?",
+      "choices": [
+        "folded clay",
+        "sanded wood",
+        "apple slices"
+      ],
+      "answer": 0,
+      "explain": "You can roll clay back into a ball. You cannot unsand wood or unslice an apple.",
+      "skill": "sci.matter.shape-change",
+      "say": "Which one can go back the way it was? folded clay. sanded wood. apple slices."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nCutting, folding and sanding change the **shape**, not the **stuff**.",
+      "say": "You did it! Cutting, folding and sanding change the shape, not the stuff."
+    }
+  ],
+  "activity": {
+    "title": "Paper Snowflake",
+    "time": "15 minutes",
+    "materials": [
+      "a sheet of paper",
+      "child safety scissors"
+    ],
+    "steps": [
+      "Fold the paper in half, then in half again.",
+      "Cut small shapes along the folded edges.",
+      "Unfold it to see your snowflake.",
+      "Make a ball of the scraps and press them flat."
+    ],
+    "talk": "Is your snowflake still paper? Can you make it one whole sheet again?",
+    "safety": "Use child safety scissors with a grown-up nearby."
+  }
+}

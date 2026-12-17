@@ -1,0 +1,112 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Inventors Solve Problems",
+  "genre": "informational",
+  "icon": "💡",
+  "lexile_estimate": 608,
+  "word_count": 295,
+  "skills": [
+    "info.central_idea",
+    "info.cause_effect",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Every invention starts with a problem. An inventor is someone who notices a problem and thinks of a new way to solve it. Inventors try an idea, fail, and try again. Here are three inventions that each started with a problem."
+    },
+    {
+      "id": "p2",
+      "text": "Flying Like a Bird. For a long time, people dreamed of flying, but nobody could build a flying machine with an engine that a pilot could steer. Two brothers, Wilbur and Orville Wright, ran a bicycle shop in Dayton, Ohio. They studied how birds turn their wings, and they built and tested gliders for years. On December 17, 1903, near Kitty Hawk, North Carolina, Orville flew their airplane for twelve seconds. It was the first time an airplane with an engine carried a person and was steered through the air."
+    },
+    {
+      "id": "p3",
+      "text": "Reading With Fingertips. Louis Braille hurt his eye in an accident when he was three years old, and soon he could not see at all. At his school in France, the books for blind students had big raised letters that were slow to read. When Louis was fifteen, he invented a code of raised dots that fingers could feel quickly. Today, blind people all over the world read braille."
+    },
+    {
+      "id": "p4",
+      "text": "Sticky Burrs. In 1941, an engineer from Switzerland named George de Mestral went hiking with his dog. When they got home, both of them were covered with prickly burrs. George looked at a burr under a microscope and saw tiny hooks that caught on loops of fur and cloth. After years of work, he made a fastener with hooks on one strip and loops on the other. You might have this hook-and-loop fastener on your shoes."
+    },
+    {
+      "id": "p5",
+      "text": "You can be an inventor, too. Look for a problem around you. Then ask, \"How could I fix this?\""
+    }
+  ],
+  "glossary": {
+    "gliders": "aircraft with no engine that float on the air",
+    "burrs": "prickly seed cases that stick to fur and clothes",
+    "microscope": "a tool that makes tiny things look big",
+    "fastener": "something that holds two things together"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is the main idea of this article?",
+      "choices": [
+        "Inventors find new ways to fix problems.",
+        "The airplane is the best invention of all.",
+        "Most inventors own a bicycle shop in Ohio."
+      ],
+      "answer": 0,
+      "evidence": "p1.s1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "info.cause_effect",
+      "prompt": "What gave George de Mestral his idea? Tap the sentence that tells.",
+      "answer": [
+        "p4.s4",
+        "p4.s3"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Louis Braille invented his code when he was a grown man.",
+      "answer": "no",
+      "evidence": "p3.s4"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The Wright brothers had a sister.",
+      "answer": "not_said",
+      "evidence": "p2"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why do you think the Wright brothers studied how birds turn their wings?",
+      "choices": [
+        "To learn how to steer while flying",
+        "To find out how fast birds can go",
+        "To learn what birds like to eat"
+      ],
+      "answer": 0,
+      "evidence": "p2.s4"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What is a \"fastener\"?",
+      "word": "fastener",
+      "choices": [
+        "something that makes you run much faster",
+        "something that helps you see",
+        "something that holds things together"
+      ],
+      "answer": 2,
+      "evidence": "p4"
+    }
+  ]
+}

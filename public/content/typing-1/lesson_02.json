@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "type": "typing_practice",
+  "title": "D and K",
+  "stage": "home_row",
+  "new_keys": [
+    "d",
+    "k"
+  ],
+  "lines": [
+    "ddd kkk",
+    "dk dk dk",
+    "kd kd kd",
+    "fd jk fd jk",
+    "dfd kjk dfd",
+    "fdk jkd dkf"
+  ],
+  "goal_accuracy": 85
+}

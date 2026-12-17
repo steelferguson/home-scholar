@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Needs and Wants",
+  "skills": [
+    "soc.econ.needs-wants"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Needs\n\n**Needs** are things you must have to live: food, water, clothes, and a home.",
+      "say": "Needs Needs are things you must have to live: food, water, clothes, and a home."
+    },
+    {
+      "type": "text",
+      "md": "## Wants\n\n**Wants** are things that are nice to have, but you can live without them, like toys and treats.",
+      "say": "Wants Wants are things that are nice to have, but you can live without them, like toys and treats."
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is a need?",
+      "choices": [
+        "A video game",
+        "Water",
+        "A balloon"
+      ],
+      "answer": 1,
+      "explain": "You need water to live.",
+      "skill": "soc.econ.needs-wants",
+      "say": "Which one is a need? A video game, Water, or A balloon?"
+    },
+    {
+      "type": "widget",
+      "widget": "goods-services",
+      "md": "Need or want? Tap a bin.",
+      "props": {
+        "kind": "need-want"
+      },
+      "say": "Need or want? Tap a bin.",
+      "goal": {
+        "type": "sorted",
+        "hint": "Could you live without it? Then it is a want."
+      }
+    },
+    {
+      "type": "text",
+      "md": "Families take care of **needs first**. Then, if there is money left, they can buy some wants.",
+      "say": "Families take care of needs first. Then, if there is money left, they can buy some wants."
+    },
+    {
+      "type": "quiz",
+      "question": "A family has money for one thing. What should they buy first?",
+      "choices": [
+        "Candy",
+        "Food for dinner",
+        "A new toy"
+      ],
+      "answer": 1,
+      "explain": "Food is a need. Needs come first.",
+      "skill": "soc.econ.needs-wants",
+      "say": "A family has money for one thing. What should they buy first? Candy, Food for dinner, or A new toy?"
+    },
+    {
+      "type": "text",
+      "md": "You have a **wallet** in this app. The cents you earn can go toward a want someday, or you can save them!",
+      "say": "You have a wallet in this app. The cents you earn can go toward a want someday, or you can save them!"
+    },
+    {
+      "type": "quiz",
+      "question": "Is a new bike a need or a want?",
+      "choices": [
+        "A need",
+        "A want"
+      ],
+      "answer": 1,
+      "explain": "A bike is fun, but you can live without it. It is a want.",
+      "skill": "soc.econ.needs-wants",
+      "say": "Is a new bike a need or a want? A need or A want?"
+    },
+    {
+      "type": "text",
+      "md": "## Needs first!\n\nNeeds help us live. Wants are extra.",
+      "say": "Needs first! Needs help us live. Wants are extra."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nAt the grocery store, look at what goes in the cart. Sort each thing out loud: need or want?",
+      "say": "Try it at home. At the grocery store, look at what goes in the cart. Sort each thing out loud: need or want?"
+    }
+  ]
+}

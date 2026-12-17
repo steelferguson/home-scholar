@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "type": "typing_practice",
+  "title": "W, O, Q and P",
+  "stage": "top_row",
+  "new_keys": [
+    "w",
+    "o",
+    "q",
+    "p"
+  ],
+  "lines": [
+    "sws lol sws",
+    "aqa ;p; aqa",
+    "wo wo ow op",
+    "pop top stop",
+    "quit quiet",
+    "we draw a pup"
+  ],
+  "goal_accuracy": 90
+}

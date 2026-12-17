@@ -1,0 +1,126 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Last Day of Second Grade",
+  "genre": "realistic",
+  "icon": "🎓",
+  "lexile_estimate": 675,
+  "word_count": 341,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "craft.figurative",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "On the last day of second grade, Wyatt did not have to ride a bus or find his desk. His classroom was the kitchen table, and his teacher was his mom. This year, Wyatt had learned at home, and today was the very last school day before summer."
+    },
+    {
+      "id": "p2",
+      "text": "Mom had a surprise waiting. On the table sat a big folder with a gold star on the front. Inside were things Wyatt had made all year: his first wobbly cursive letters, a poster about armadillos, a bar graph of his family's favorite ice cream flavors, and a story about a robot who was afraid of the dark."
+    },
+    {
+      "id": "p3",
+      "text": "Wyatt flipped through the pages and laughed. \"My cursive used to look like spaghetti,\" he said. He held an old page next to a new one. The new letters were neat and smooth, and they all leaned the same way. \"Wow. I really did get better.\""
+    },
+    {
+      "id": "p4",
+      "text": "Next, Mom handed him a sheet of paper. \"Here is a challenge,\" she said. \"Read this page from a third-grade book.\" Wyatt swallowed hard. Third grade sounded big. But he took a deep breath and started reading. When he came to a long word, he broke it into parts and sounded it out: \"in-ter-est-ing.\" He read the whole page without stopping."
+    },
+    {
+      "id": "p5",
+      "text": "\"Next year, you will learn more multiplication,\" Mom said, \"and you will read longer chapter books.\" Wyatt felt a little nervous and a little excited, both at the same time, like riding up to the top of a roller coaster."
+    },
+    {
+      "id": "p6",
+      "text": "To celebrate, the whole family walked to the park for a picnic. Wyatt's little sister, Rosie, gave him a card she had made. It said \"HAPY SUMMR\" in purple crayon. Wyatt did not tell her about the missing letters. He just said, \"Thanks, Rosie. I love it.\""
+    },
+    {
+      "id": "p7",
+      "text": "That night, Wyatt wrote three goals for third grade. Number one was to learn all his times tables. Number two was to read a book with more than one hundred pages. Number three was to teach Rosie how to spell summer."
+    }
+  ],
+  "glossary": {
+    "cursive": "handwriting where the letters are joined together",
+    "challenge": "something hard that tests what you can do",
+    "nervous": "a little worried or scared",
+    "celebrate": "to do something fun for a special reason"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap a sentence that shows Wyatt's cursive got better this year.",
+      "answer": [
+        "p3.s4",
+        "p3.s6"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Wyatt could not read the third-grade page, so he gave up.",
+      "answer": "no",
+      "evidence": "p4.s8"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Math is Wyatt's favorite subject.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why didn't Wyatt tell Rosie about the missing letters?",
+      "choices": [
+        "He did not see the missing letters.",
+        "He did not want to hurt her feelings.",
+        "He thought her spelling was right."
+      ],
+      "answer": 1,
+      "evidence": "p6.s4"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "craft.figurative",
+      "prompt": "Wyatt felt \"like riding up to the top of a roller coaster.\" What does that mean?",
+      "choices": [
+        "He wanted to go to a fair soon.",
+        "He felt sick from riding a fast ride.",
+        "He felt worried and happy at once."
+      ],
+      "answer": 2,
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Mom says, \"Here is a challenge.\" What is a challenge?",
+      "word": "challenge",
+      "choices": [
+        "something hard to try",
+        "a fun prize you win",
+        "a story to read aloud"
+      ],
+      "answer": 0,
+      "evidence": "p4"
+    },
+    {
+      "id": "q7",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "Wyatt wrote three goals for third grade. What is one goal you have for third grade?"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "type": "typing_practice",
+  "title": "C, X, Z, Comma, Period",
+  "stage": "bottom_row",
+  "new_keys": [
+    "c",
+    "x",
+    "z",
+    ",",
+    "."
+  ],
+  "lines": [
+    "dcd sxs aza",
+    "k,k l.l k,k",
+    "cat, box, zoo.",
+    "six, ten, zip.",
+    "a fox can run.",
+    "mix, fix, wax."
+  ],
+  "goal_accuracy": 90
+}

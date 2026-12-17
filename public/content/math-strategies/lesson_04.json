@@ -1,0 +1,8 @@
+{
+  "type": "math_practice",
+  "title": "Make Ten",
+  "operation": "mixed",
+  "strategy": "make_ten",
+  "questions": 20,
+  "grid": "addition"
+}

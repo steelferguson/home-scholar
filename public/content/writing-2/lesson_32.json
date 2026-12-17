@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "How to Build Something Cool",
+  "icon": "🧱",
+  "week": 16,
+  "genre": "how-to",
+  "skill": "write.how_to",
+  "prompt": "Think of something you like to build, like a block tower, a fort or a sand castle. Write the steps so a friend could build it too.",
+  "goal": "Write 4 or more steps.",
+  "planner": [
+    {
+      "label": "First",
+      "hint": "The first step."
+    },
+    {
+      "label": "Next",
+      "hint": "The next step."
+    },
+    {
+      "label": "Then",
+      "hint": "Another step."
+    },
+    {
+      "label": "Last",
+      "hint": "The last step."
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "My steps are in the right order.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

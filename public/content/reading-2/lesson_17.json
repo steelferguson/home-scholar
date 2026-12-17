@@ -1,0 +1,117 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "How to Make a Map of Your Room",
+  "genre": "how_to",
+  "icon": "🗺️",
+  "lexile_estimate": 480,
+  "word_count": 205,
+  "skills": [
+    "craft.purpose",
+    "comp.evidence",
+    "info.order",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "A map is a drawing of a place as if you were looking down from above, like a bird. You can make a map of your own bedroom. All you need is paper, a pencil, and some crayons."
+    },
+    {
+      "id": "p2",
+      "text": "Step 1: Write a title at the top, such as \"Map of My Room.\" The title tells people what the map shows."
+    },
+    {
+      "id": "p3",
+      "text": "Step 2: Draw the shape of your room. Most rooms are shaped like a rectangle. Then draw the big things, like your bed, your dresser, and the door. Remember to draw them from above. From above, a bed looks like a long rectangle, not like a bed with legs."
+    },
+    {
+      "id": "p4",
+      "text": "Step 3: Use symbols for small things. A symbol is a little picture that stands for something real. You might draw a star for your lamp and a circle for your rug."
+    },
+    {
+      "id": "p5",
+      "text": "Step 4: Make a legend in the corner. A legend, or map key, tells what each symbol means. Without a legend, nobody would know that your star means lamp!"
+    },
+    {
+      "id": "p6",
+      "text": "Step 5: Add a compass rose. It shows north, south, east, and west. Ask a grown-up which way is north in your room. Now your map is ready to help someone find your missing sock!"
+    }
+  ],
+  "glossary": {
+    "symbols": "small pictures that stand for real things",
+    "legend": "a box on a map that tells what the symbols mean",
+    "compass rose": "a drawing that shows north, south, east and west"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "craft.purpose",
+      "prompt": "Why did the author write this?",
+      "choices": [
+        "to teach you to map your room",
+        "to tell a story about a lost sock",
+        "to show how birds see the world"
+      ],
+      "answer": 0,
+      "evidence": "p1.s2"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that tells what a compass rose shows.",
+      "answer": "p6.s2"
+    },
+    {
+      "id": "q3",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put the steps in order.",
+      "items": [
+        "Write a title.",
+        "Draw the shape of the room.",
+        "Draw symbols for small things.",
+        "Make a legend.",
+        "Add a compass rose."
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "You should draw your bed with its legs showing.",
+      "answer": "no",
+      "evidence": "p3.s5"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Lily drew a heart on her map. How can a friend find out what the heart stands for?",
+      "choices": [
+        "read the title",
+        "look at the compass rose",
+        "check the legend"
+      ],
+      "answer": 2,
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What is a \"symbol\" on a map?",
+      "word": "symbol",
+      "choices": [
+        "a loud brass plate in a band",
+        "a picture that stands for a thing",
+        "the words at the top of a map"
+      ],
+      "answer": 1,
+      "evidence": "p4"
+    }
+  ]
+}

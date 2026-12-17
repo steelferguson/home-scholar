@@ -1,0 +1,12 @@
+{
+  "type": "math_practice",
+  "title": "Mixed 2, 5 and 10",
+  "operation": "multiplication",
+  "tables": [
+    2,
+    5,
+    10
+  ],
+  "questions": 20,
+  "grid": "multiplication"
+}

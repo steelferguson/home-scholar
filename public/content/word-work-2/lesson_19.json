@@ -1,0 +1,247 @@
+{
+  "type": "word_work",
+  "title": "Endings: -s, -es, -ed, -ing, -er and -est",
+  "pattern": "endings -s, -es, -ed, -ing, -er, -est",
+  "week": 10,
+  "part": "learn",
+  "activities": [
+    {
+      "kind": "sort",
+      "skill": "phon.suffix",
+      "bins": [
+        {
+          "id": "s",
+          "label": "-s",
+          "hint": "most words"
+        },
+        {
+          "id": "es",
+          "label": "-es",
+          "hint": "after s, x, sh, ch"
+        }
+      ],
+      "items": [
+        {
+          "word": "cats",
+          "bin": "s"
+        },
+        {
+          "word": "dogs",
+          "bin": "s"
+        },
+        {
+          "word": "books",
+          "bin": "s"
+        },
+        {
+          "word": "cars",
+          "bin": "s"
+        },
+        {
+          "word": "hats",
+          "bin": "s"
+        },
+        {
+          "word": "boxes",
+          "bin": "es"
+        },
+        {
+          "word": "wishes",
+          "bin": "es"
+        },
+        {
+          "word": "dishes",
+          "bin": "es"
+        },
+        {
+          "word": "foxes",
+          "bin": "es"
+        },
+        {
+          "word": "lunches",
+          "bin": "es"
+        }
+      ],
+      "prompt": "Sort the words by their ending."
+    },
+    {
+      "kind": "build",
+      "skill": "phon.suffix",
+      "words": [
+        {
+          "word": "boxes",
+          "tiles": [
+            "box",
+            "es"
+          ],
+          "extra": [
+            "s"
+          ],
+          "clue": "More than one box."
+        },
+        {
+          "word": "hopped",
+          "tiles": [
+            "hop",
+            "p",
+            "ed"
+          ],
+          "extra": [
+            "ing"
+          ],
+          "clue": "The bunny already did this."
+        },
+        {
+          "word": "baking",
+          "tiles": [
+            "bak",
+            "ing"
+          ],
+          "extra": [
+            "e"
+          ],
+          "clue": "Making cookies in the oven right now."
+        },
+        {
+          "word": "running",
+          "tiles": [
+            "run",
+            "n",
+            "ing"
+          ],
+          "extra": [
+            "ed"
+          ],
+          "clue": "Going very fast on your feet right now."
+        }
+      ],
+      "prompt": "Tap the tiles to build the word with its ending."
+    },
+    {
+      "kind": "word_parts",
+      "skill": "vocab.suffix",
+      "items": [
+        {
+          "base": "hop",
+          "part": "-ing",
+          "result": "hopping",
+          "result_choices": [
+            "hopping",
+            "hoping",
+            "hoppeing"
+          ],
+          "meaning_choices": [
+            "hopping right now",
+            "hopped last week",
+            "never hops"
+          ],
+          "meaning_answer": 0
+        },
+        {
+          "base": "jump",
+          "part": "-ed",
+          "result": "jumped",
+          "result_choices": [
+            "jumpped",
+            "jumped",
+            "jumpt"
+          ],
+          "meaning_choices": [
+            "will jump later",
+            "jumped before now",
+            "is jumping now"
+          ],
+          "meaning_answer": 1
+        },
+        {
+          "base": "fast",
+          "part": "-er",
+          "result": "faster",
+          "result_choices": [
+            "fastter",
+            "fastor",
+            "faster"
+          ],
+          "meaning_choices": [
+            "the most fast of all",
+            "not fast",
+            "more fast"
+          ],
+          "meaning_answer": 2
+        },
+        {
+          "base": "big",
+          "part": "-est",
+          "result": "biggest",
+          "result_choices": [
+            "biggest",
+            "bigest",
+            "biggist"
+          ],
+          "meaning_choices": [
+            "the most big of all",
+            "more big",
+            "not big"
+          ],
+          "meaning_answer": 0
+        },
+        {
+          "base": "cry",
+          "part": "-ed",
+          "result": "cried",
+          "result_choices": [
+            "cryed",
+            "cried",
+            "cride"
+          ],
+          "meaning_choices": [
+            "will cry soon",
+            "cried before now",
+            "is crying now"
+          ],
+          "meaning_answer": 1
+        }
+      ]
+    },
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "jumped",
+          "sentence": "The cat jumped onto the couch."
+        },
+        {
+          "word": "boxes",
+          "sentence": "We packed our toys in boxes."
+        },
+        {
+          "word": "wishes",
+          "sentence": "She made three wishes."
+        },
+        {
+          "word": "running",
+          "sentence": "The kids are running in the race."
+        },
+        {
+          "word": "hopped",
+          "sentence": "The frog hopped into the pond."
+        },
+        {
+          "word": "baking",
+          "sentence": "Mom is baking bread today."
+        },
+        {
+          "word": "faster",
+          "sentence": "A cheetah is faster than a lion."
+        },
+        {
+          "word": "biggest",
+          "sentence": "That is the biggest pumpkin I have ever seen."
+        }
+      ],
+      "count": 6,
+      "prompt": "Listen, then spell the word. Use the pattern you just practiced."
+    }
+  ]
+}

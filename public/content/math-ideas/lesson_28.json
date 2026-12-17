@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Time to the Minute",
+  "skills": [
+    "time.read"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Little marks\n\nBetween the numbers are little marks. Each little mark is **1 minute**.",
+      "say": "Little marks. Between the numbers are little marks. Each little mark is 1 minute."
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "Count by 5s to 20, then 1, 2 more. It is 3:22.",
+      "props": {
+        "hour": 3,
+        "minute": 22,
+        "editable": false
+      },
+      "say": "Count by 5s to 20, then 1, 2 more. It is 3:22."
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "Set **4:13**.",
+      "props": {
+        "hour": 4,
+        "minute": 10,
+        "buttons": [
+          "five",
+          "minute"
+        ],
+        "snap": 1
+      },
+      "goal": {
+        "type": "time",
+        "hour": 4,
+        "minute": 13,
+        "hint": "Tap + 1 minute three times."
+      },
+      "say": "Set 4:13."
+    },
+    {
+      "type": "number",
+      "question": "The long hand is 2 marks past the 7. How many minutes?",
+      "answer": 37,
+      "explain": "The 7 is 35 minutes. 2 more is 37.",
+      "skill": "time.read",
+      "say": "The long hand is 2 marks past the 7. How many minutes?"
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "Set **8:48**.",
+      "props": {
+        "hour": 8,
+        "minute": 0,
+        "snap": 1
+      },
+      "goal": {
+        "type": "time",
+        "hour": 8,
+        "minute": 48,
+        "hint": "Long hand 3 marks past the 9. Use + 5 minutes, then + 1 minute."
+      },
+      "say": "Set 8:48."
+    },
+    {
+      "type": "quiz",
+      "question": "Which time is 1 minute before 6:00?",
+      "choices": [
+        "6:01",
+        "5:59",
+        "5:01"
+      ],
+      "answer": 1,
+      "explain": "59 minutes after 5.",
+      "skill": "time.read",
+      "say": "Which time is 1 minute before 6:00?"
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "Read this clock.",
+      "props": {
+        "hour": 7,
+        "minute": 18,
+        "editable": false,
+        "showDigital": false,
+        "questions": [
+          {
+            "question": "What time is it?",
+            "choices": [
+              "7:18",
+              "3:37",
+              "7:16"
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      "goal": {
+        "type": "answered",
+        "hint": "The long hand is 3 marks past the 3. 15 + 3 = 18."
+      },
+      "say": "Read this clock."
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "Set **11:27**.",
+      "props": {
+        "hour": 11,
+        "minute": 0,
+        "snap": 1
+      },
+      "goal": {
+        "type": "time",
+        "hour": 11,
+        "minute": 27,
+        "hint": "Long hand 2 marks past the 5."
+      },
+      "say": "Set 11:27."
+    },
+    {
+      "type": "quiz",
+      "question": "Which time is the latest?",
+      "choices": [
+        "2:38",
+        "2:29",
+        "2:35"
+      ],
+      "answer": 0,
+      "explain": "38 minutes is the most.",
+      "skill": "time.read",
+      "say": "Which time is the latest?"
+    },
+    {
+      "type": "text",
+      "md": "## To the minute!\n\nCount by 5s, then count the little marks.",
+      "say": "To the minute!. Count by 5s, then count the little marks."
+    }
+  ]
+}

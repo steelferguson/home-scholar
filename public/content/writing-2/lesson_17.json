@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "Write a Fable",
+  "icon": "🐢",
+  "week": 9,
+  "genre": "story",
+  "skill": "write.story",
+  "prompt": "A fable is a short story with animals that teaches a lesson. Pick two animals and a lesson, like \"Slow and steady wins the race.\" Write your fable and end with the lesson.",
+  "goal": "Write 5 to 7 sentences and the lesson.",
+  "planner": [
+    {
+      "label": "Animals",
+      "hint": "Which two animals?"
+    },
+    {
+      "label": "Problem",
+      "hint": "What goes wrong?"
+    },
+    {
+      "label": "What happens",
+      "hint": "How does it turn out?"
+    },
+    {
+      "label": "The lesson",
+      "hint": "What should we learn?"
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "I read it again and it makes sense.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

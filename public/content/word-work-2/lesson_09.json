@@ -1,0 +1,236 @@
+{
+  "type": "word_work",
+  "title": "Silent e makes the vowel say its name",
+  "pattern": "silent e",
+  "week": 5,
+  "part": "learn",
+  "activities": [
+    {
+      "kind": "sort",
+      "skill": "phon.silent_e",
+      "bins": [
+        {
+          "id": "short",
+          "label": "short vowel",
+          "hint": "like mad"
+        },
+        {
+          "id": "long",
+          "label": "silent e",
+          "hint": "like made"
+        }
+      ],
+      "items": [
+        {
+          "word": "cap",
+          "bin": "short"
+        },
+        {
+          "word": "kit",
+          "bin": "short"
+        },
+        {
+          "word": "hop",
+          "bin": "short"
+        },
+        {
+          "word": "cub",
+          "bin": "short"
+        },
+        {
+          "word": "tap",
+          "bin": "short"
+        },
+        {
+          "word": "cape",
+          "bin": "long"
+        },
+        {
+          "word": "kite",
+          "bin": "long"
+        },
+        {
+          "word": "hope",
+          "bin": "long"
+        },
+        {
+          "word": "cube",
+          "bin": "long"
+        },
+        {
+          "word": "tape",
+          "bin": "long"
+        }
+      ],
+      "prompt": "Sort the words. Does it end with a silent e?"
+    },
+    {
+      "kind": "build",
+      "skill": "phon.silent_e",
+      "words": [
+        {
+          "word": "snake",
+          "tiles": [
+            "sn",
+            "a",
+            "k",
+            "e"
+          ],
+          "extra": [
+            "ai"
+          ],
+          "clue": "A long animal with no legs."
+        },
+        {
+          "word": "bike",
+          "tiles": [
+            "b",
+            "i",
+            "k",
+            "e"
+          ],
+          "extra": [
+            "y"
+          ],
+          "clue": "It has two wheels and pedals."
+        },
+        {
+          "word": "rope",
+          "tiles": [
+            "r",
+            "o",
+            "p",
+            "e"
+          ],
+          "extra": [
+            "oa"
+          ],
+          "clue": "You can jump it or tie it."
+        },
+        {
+          "word": "cube",
+          "tiles": [
+            "c",
+            "u",
+            "b",
+            "e"
+          ],
+          "extra": [
+            "oo"
+          ],
+          "clue": "A box shape with six square sides."
+        }
+      ]
+    },
+    {
+      "kind": "word_parts",
+      "skill": "phon.suffix",
+      "items": [
+        {
+          "base": "smile",
+          "part": "-ed",
+          "result": "smiled",
+          "result_choices": [
+            "smiled",
+            "smileed",
+            "smild"
+          ],
+          "meaning_choices": [
+            "smiled before now",
+            "will smile later",
+            "never smiles"
+          ],
+          "meaning_answer": 0
+        },
+        {
+          "base": "bake",
+          "part": "-ing",
+          "result": "baking",
+          "result_choices": [
+            "bakeing",
+            "baking",
+            "bakking"
+          ],
+          "meaning_choices": [
+            "baked last year",
+            "making food in an oven right now",
+            "eating cake"
+          ],
+          "meaning_answer": 1
+        },
+        {
+          "base": "ride",
+          "part": "-ing",
+          "result": "riding",
+          "result_choices": [
+            "rideing",
+            "ridding",
+            "riding"
+          ],
+          "meaning_choices": [
+            "will ride tomorrow",
+            "a kind of bike",
+            "going on a bike or horse right now"
+          ],
+          "meaning_answer": 2
+        },
+        {
+          "base": "cute",
+          "part": "-est",
+          "result": "cutest",
+          "result_choices": [
+            "cutest",
+            "cuteest",
+            "cuttest"
+          ],
+          "meaning_choices": [
+            "the most cute of all",
+            "not cute",
+            "a little bit cute"
+          ],
+          "meaning_answer": 0
+        }
+      ]
+    },
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "cake",
+          "sentence": "Grandma baked a chocolate cake."
+        },
+        {
+          "word": "game",
+          "sentence": "We played a board game after dinner."
+        },
+        {
+          "word": "bike",
+          "sentence": "I ride my bike to the library."
+        },
+        {
+          "word": "smile",
+          "sentence": "Her smile was big and bright."
+        },
+        {
+          "word": "home",
+          "sentence": "We walked home after school."
+        },
+        {
+          "word": "stone",
+          "sentence": "I skipped a flat stone across the pond."
+        },
+        {
+          "word": "cute",
+          "sentence": "The baby goat was so cute."
+        },
+        {
+          "word": "tube",
+          "sentence": "Squeeze the tube of toothpaste from the bottom."
+        }
+      ],
+      "count": 6,
+      "prompt": "Listen, then spell the word. Use the pattern you just practiced."
+    }
+  ]
+}

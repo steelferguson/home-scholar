@@ -1,0 +1,9 @@
+{
+  "type": "math_practice",
+  "title": "Adding to 20",
+  "operation": "addition",
+  "max_sum": 20,
+  "min_sum": 10,
+  "questions": 20,
+  "grid": "addition"
+}

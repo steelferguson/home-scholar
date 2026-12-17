@@ -1,0 +1,100 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Stone Soup",
+  "genre": "folktale",
+  "icon": "🍲",
+  "lexile_estimate": 530,
+  "word_count": 197,
+  "skills": [
+    "lit.theme",
+    "lit.character",
+    "comp.evidence",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Long ago, a hungry traveler walked into a small village. He asked everyone for something to eat. But it had been a hard winter, and everyone said, \"Sorry, we have no food to share.\""
+    },
+    {
+      "id": "p2",
+      "text": "The traveler did not give up. He set a big pot in the middle of the village and filled it with water. Then he took a smooth gray stone out of his bag and dropped it in. \"What are you making?\" asked a curious girl. \"Stone soup,\" he said. \"It is delicious, but it would taste even better with a carrot.\""
+    },
+    {
+      "id": "p3",
+      "text": "The girl ran home and came back with a carrot. Soon a farmer brought two potatoes. A baker brought some onions. An old woman brought salt. Each person said, \"Well, I can spare a little.\""
+    },
+    {
+      "id": "p4",
+      "text": "Before long, the pot bubbled with thick, yummy soup. The whole village sat down together and ate until their bellies were full. Everyone agreed it was the best soup they had ever tasted."
+    },
+    {
+      "id": "p5",
+      "text": "The next morning, the traveler put the stone back in his bag. The girl smiled. She knew the secret was not the stone at all. It was what happens when everyone shares a little."
+    }
+  ],
+  "glossary": {
+    "traveler": "a person who is going on a trip",
+    "curious": "wanting to know or find out something",
+    "spare": "give some away because you have enough"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What is the big lesson of this folktale?",
+      "choices": [
+        "When everyone shares a little, there is enough for all.",
+        "A stone makes any soup taste better.",
+        "Always save extra food for the winter."
+      ],
+      "answer": 0,
+      "evidence": "p5.s4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "lit.character",
+      "prompt": "Tap the sentence that shows the traveler kept trying.",
+      "answer": "p2.s1"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The baker brought onions.",
+      "answer": "yes",
+      "evidence": "p3.s3"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The girl's name was Rosa.",
+      "answer": "not_said",
+      "evidence": "p2"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"curious\" mean in this story?",
+      "word": "curious",
+      "choices": [
+        "sleepy and bored with everything",
+        "angry and loud at everyone",
+        "wanting to find out something"
+      ],
+      "answer": 2,
+      "evidence": "p2"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "lit.theme",
+      "prompt": "Tell about a time you shared something so everyone could have some."
+    }
+  ]
+}

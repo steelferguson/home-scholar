@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "type": "typing_practice",
+  "title": "Capital Letters",
+  "stage": "sentences",
+  "new_keys": [
+    "shift"
+  ],
+  "lines": [
+    "I can run.",
+    "Sam has a dog.",
+    "We like cake.",
+    "Max sat on a box.",
+    "Jen can swim.",
+    "It is fun."
+  ],
+  "goal_accuracy": 90
+}

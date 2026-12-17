@@ -1,0 +1,140 @@
+/* Parent report (src/components/family/report). Plain CSS so it wins over
+   .family-panel button / input; everything is scoped to .parent-report, and
+   the print rules show only the report when one is on the page. */
+.parent-report { display: grid; gap: 14px; }
+.parent-report .rp-head h2 { font-size: 22px; font-weight: 650; }
+.parent-report .rp-head p { margin-top: 2px; }
+.parent-report h3.rp-weektitle { font-size: 18px; font-weight: 650; text-align: center; flex: 1; }
+.parent-report h4 { font-size: 16px; font-weight: 650; margin-bottom: 6px; }
+.parent-report h5 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #57595f; margin: 10px 0 4px; }
+.parent-report .rp-muted { color: #57595f; font-size: 14px; }
+.parent-report .rp-note { padding: 10px 12px; border-radius: 10px; background: #fff8e6; border: 1px solid #f0d58a; font-size: 14px; }
+.parent-report .rp-note code, .parent-report .rp-muted code { font-size: 13px; }
+.parent-report .rp-printonly { display: none; }
+.parent-report .rp-printonly-row { display: none; }
+
+/* Buttons, tabs and pills (override .family-panel button). */
+.parent-report .rp-tabs { display: flex; gap: 0; overflow-x: auto; border-bottom: 1px solid #d1d2d4; scrollbar-width: none; }
+.parent-report .rp-tab { flex: none; min-height: 44px; padding: 10px 6px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; font-size: 14px; font-weight: 600; color: #57595f; background: none; }
+.parent-report .rp-tab[aria-selected=true] { color: #222326; border-bottom-color: #222326; }
+.parent-report .rp-children { display: flex; flex-wrap: wrap; gap: 8px; }
+.parent-report .rp-pill { min-height: 40px; padding: 8px 16px; border: 1px solid #d1d2d4; border-radius: 999px; background: #ffffff; font-weight: 600; font-size: 15px; }
+.parent-report .rp-pill[aria-pressed=true] { background: #222326; border-color: #222326; color: #ffffff; }
+.parent-report .rp-btn { min-height: 40px; padding: 8px 14px; border: 1px solid #b5b8c0; border-radius: 8px; background: #ffffff; font-weight: 600; font-size: 15px; }
+.parent-report .rp-btn.is-primary { background: #222326; border-color: #222326; color: #ffffff; }
+.parent-report .rp-link { min-height: 0; padding: 0; border: 0; text-decoration: underline; font-weight: 600; background: none; }
+.parent-report .rp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+/* This week */
+.parent-report .rp-week { display: grid; gap: 16px; }
+.parent-report .rp-weeknav { display: flex; align-items: center; gap: 8px; }
+.parent-report .rp-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.parent-report .rp-tile { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid #d1d2d4; border-radius: 12px; background: #ffffff; }
+.parent-report .rp-tile-label { font-size: 13px; color: #57595f; font-weight: 600; }
+.parent-report .rp-tile-value { font-size: 24px; font-weight: 700; letter-spacing: -.5px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.parent-report .rp-tile-sub { font-size: 12px; color: #57595f; }
+.parent-report .rp-days { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.parent-report .rp-day { display: grid; justify-items: center; gap: 1px; padding: 8px 2px; border-radius: 10px; border: 1px solid #d1d2d4; background: #ffffff; font-variant-numeric: tabular-nums; }
+.parent-report .rp-day-name { font-weight: 700; font-size: 14px; }
+.parent-report .rp-day-date { font-size: 11px; color: #57595f; }
+.parent-report .rp-day-mark { font-size: 20px; line-height: 1.3; min-height: 26px; }
+.parent-report .rp-day-count { font-size: 12px; color: #3c3f45; min-height: 16px; }
+.parent-report .rp-day.is-done { background: #e8f5ea; border-color: #9fd0a8; }
+.parent-report .rp-day.is-done .rp-day-mark { color: #1a7f37; }
+.parent-report .rp-day.is-partial, .parent-report .rp-day.is-open { background: #fff8e6; border-color: #f0d58a; }
+.parent-report .rp-day.is-missed { background: #f6f6f6; color: #62656c; }
+.parent-report .rp-day.is-none { background: transparent; border-style: dashed; color: #62656c; }
+.parent-report .rp-day.is-today { box-shadow: inset 0 0 0 2px #222326; }
+.parent-report .rp-legend { font-size: 12px; color: #57595f; margin-top: -8px; }
+.parent-report .rp-block { padding: 12px; border: 1px solid #d1d2d4; border-radius: 12px; background: #ffffff; }
+.parent-report .rp-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.parent-report .rp-table th, .parent-report .rp-table td { text-align: left; padding: 6px 6px; border-bottom: 1px solid #ececee; vertical-align: top; }
+.parent-report .rp-table thead th { font-size: 12px; color: #57595f; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.parent-report .rp-table tbody th { font-weight: 600; }
+.parent-report .rp-table tr:last-child > * { border-bottom: 0; }
+.parent-report .rp-list { display: grid; gap: 10px; }
+.parent-report .rp-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.parent-report .rp-num { font-size: 14px; color: #b42318; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.parent-report .rp-stuck p { font-size: 14px; color: #3c3f45; margin-top: 2px; }
+.parent-report .rp-chips, .parent-report .rp-legendchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.parent-report .rp-chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid transparent; white-space: nowrap; }
+.parent-report .rp-chip.is-mastered { background: #e8f5ea; color: #14532d; border-color: #9fd0a8; }
+.parent-report .rp-chip.is-practicing { background: #e7f0fb; color: #1e3a8a; border-color: #a9c4ea; }
+.parent-report .rp-chip.is-learning { background: #fff3d6; color: #7a4b00; border-color: #f0d58a; }
+.parent-report .rp-chip.is-not_started { background: #ffffff; color: #3c3f45; border-color: #d1d2d4; }
+.parent-report .rp-chip.is-coming_soon { background: #f6f6f6; color: #62656c; border-color: #ececee; border-style: dashed; }
+.parent-report .rp-slipped { font-size: 14px; margin-top: 8px; color: #7a4b00; }
+.parent-report .rp-big { font-size: 18px; font-weight: 650; }
+.parent-report .rp-facts { display: grid; gap: 4px; margin-top: 8px; font-size: 14px; }
+.parent-report .rp-facts > div { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #ececee; padding-top: 4px; }
+.parent-report .rp-facts dt { color: #3c3f45; }
+.parent-report .rp-facts dd { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.parent-report .rp-daydetail { border-top: 1px solid #ececee; }
+.parent-report .rp-daydetail summary::after { content: '\203A'; color: #62656c; margin-left: 4px; }
+.parent-report .rp-daydetail[open] summary::after { content: '\2039'; }
+.parent-report .rp-daydetail summary { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; cursor: pointer; font-size: 14px; }
+.parent-report .rp-daydetail summary b { white-space: nowrap; }
+.parent-report .rp-daydetail summary span { text-align: right; }
+.parent-report .rp-daydetail ul { display: grid; gap: 2px; padding: 0 0 8px 8px; }
+.parent-report .rp-daydetail li { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+.parent-report .rp-daydetail li > span:last-child { white-space: nowrap; color: #3c3f45; }
+.parent-report .rp-daydetail li.is-faint { color: #62656c; }
+
+/* Coverage */
+.parent-report .rp-cov-summary { margin: 4px 0 6px; }
+.parent-report .rp-subject { border: 1px solid #d1d2d4; border-radius: 12px; background: #ffffff; padding: 0 12px; margin-top: 8px; }
+.parent-report .rp-subject > summary { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: baseline; padding: 12px 0; cursor: pointer; }
+.parent-report .rp-subject > summary .rp-muted { text-align: right; }
+.parent-report .rp-subject[open] > summary { border-bottom: 1px solid #ececee; }
+.parent-report .rp-bar { grid-column: 1 / -1; display: flex; height: 8px; border-radius: 999px; background: #ececee; overflow: hidden; margin-top: 4px; }
+.parent-report .rp-bar .is-mastered { background: #2f9e4f; }
+.parent-report .rp-bar .is-practicing { background: #5b8fd6; }
+.parent-report .rp-bar .is-learning { background: #e7b53c; }
+.parent-report .rp-strand { padding-bottom: 8px; }
+.parent-report .rp-skill { display: grid; grid-template-columns: 104px 1fr auto; align-items: center; gap: 8px; padding: 4px 0; font-size: 14px; border-top: 1px solid #f3f3f4; }
+.parent-report .rp-skill .rp-chip { text-align: center; font-size: 12px; }
+.parent-report .rp-teks { font-size: 12px; color: #57595f; font-variant-numeric: tabular-nums; }
+
+/* Facts, records, settings */
+.parent-report .rp-grid { display: flex; justify-content: center; margin-top: 8px; }
+.parent-report .rp-range { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.parent-report .rp-range label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; flex: 1 1 130px; }
+.parent-report .rp-range input { padding: 8px; min-height: 40px; }
+.parent-report .rp-scroll { overflow-x: auto; }
+.parent-report .rp-records td { font-size: 13px; }
+.parent-report .rp-nowrap { white-space: nowrap; }
+.parent-report .rp-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 6px; background: #ececee; font-size: 11px; font-weight: 600; color: #3c3f45; }
+.parent-report .rp-settings { display: grid; gap: 12px; }
+.parent-report .rp-setting { display: grid; gap: 6px; padding: 12px; border: 1px solid #d1d2d4; border-radius: 12px; background: #ffffff; }
+.parent-report .rp-setting > label { font-weight: 650; }
+.parent-report .rp-setting p { font-size: 14px; color: #57595f; }
+.parent-report .rp-setting select { width: 100%; padding: 10px; border: 1px solid #aaa; border-radius: 8px; background: #ffffff; }
+.parent-report .rp-check { display: flex; align-items: center; gap: 10px; min-height: 32px; }
+.parent-report .rp-check input[type=checkbox] { width: 22px; height: 22px; padding: 0; flex: none; accent-color: #222326; }
+
+@media screen and (max-width: 480px) {
+  .parent-report .rp-records th:nth-child(2), .parent-report .rp-records td:nth-child(2) { display: none; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  html:has(.parent-report), body:has(.parent-report) { background: #ffffff !important; }
+  body:has(.parent-report) .login-page, body:has(.parent-report) .login-content { background: #ffffff !important; box-shadow: none; }
+  body:has(.parent-report) .login-page { display: block; min-height: 0; padding: 0; background: #ffffff; }
+  body:has(.parent-report) .family-panel { display: block; max-width: none; }
+  body:has(.parent-report) .family-panel > :not(.parent-report) { display: none !important; }
+  .parent-report { gap: 10px; font-size: 12px; color: #000000; }
+  .parent-report .rp-noprint, .parent-report .rp-head { display: none !important; }
+  .parent-report .rp-printonly { display: inline; }
+  p.rp-printonly { display: block; }
+  .parent-report .rp-printonly-row { display: table-row; }
+  .parent-report h3.rp-weektitle { font-size: 18px; text-align: left; }
+  .parent-report .rp-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .parent-report .rp-block, .parent-report .rp-tile, .parent-report .rp-subject, .parent-report .rp-day { break-inside: avoid; box-shadow: none; }
+  .parent-report .rp-day.is-today { box-shadow: none; }
+  .parent-report .rp-subject > summary::marker, .parent-report .rp-subject > summary::-webkit-details-marker { display: none; content: ''; }
+  .parent-report .rp-subject:not([open]) { break-inside: avoid; }
+  .parent-report .rp-scroll { overflow: visible; }
+  .parent-report .rp-table thead { display: table-header-group; }
+  .parent-report * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

@@ -1,0 +1,120 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Crow and the Pitcher",
+  "genre": "fable",
+  "icon": "🐦",
+  "lexile_estimate": 500,
+  "word_count": 225,
+  "skills": [
+    "comp.evidence",
+    "comp.retell",
+    "comp.inference",
+    "vocab.context",
+    "lit.theme"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "It had not rained for many weeks. The ponds had dried up, and the creeks were only cracked mud. A crow flew from place to place, looking for something to drink. She was so thirsty that her wings felt heavy."
+    },
+    {
+      "id": "p2",
+      "text": "At last, she spotted a tall clay pitcher sitting in a garden. She flew down and peeked inside. There was water at the bottom! But the pitcher was tall and narrow, and the water was low. The crow pushed her beak in as far as it would go. She still could not reach the water."
+    },
+    {
+      "id": "p3",
+      "text": "She tried to tip the pitcher over, but it was too heavy. She pecked at its side, but the clay was too hard. The crow was tired and hot. She almost gave up and flew away."
+    },
+    {
+      "id": "p4",
+      "text": "Then she noticed some small pebbles on the garden path. The crow had an idea. She picked up a pebble in her beak and dropped it into the pitcher. Plunk! She dropped in another, and another. With each pebble, the water rose a tiny bit higher."
+    },
+    {
+      "id": "p5",
+      "text": "The crow kept working, one pebble at a time. It took a long time, but she did not stop. At last, the water was high enough. She dipped in her beak and drank until she was full."
+    },
+    {
+      "id": "p6",
+      "text": "The moral of the story: Little by little does the trick."
+    }
+  ],
+  "glossary": {
+    "pitcher": "a tall jug for holding and pouring water",
+    "narrow": "thin, not wide",
+    "pebbles": "small, smooth stones"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why could the crow not drink at first? Tap a sentence that tells you.",
+      "answer": [
+        "p2.s4",
+        "p2.s6"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The crow broke the pitcher with her beak.",
+      "answer": "no",
+      "evidence": "p3.s2"
+    },
+    {
+      "id": "q3",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "The crow flew around looking for water.",
+        "She found a pitcher in a garden.",
+        "She tried to tip the pitcher over.",
+        "She dropped pebbles into the pitcher.",
+        "She drank until she was full."
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did the water in the pitcher rise?",
+      "choices": [
+        "The pebbles took up space inside.",
+        "Rain had fallen into the top of it.",
+        "The crow tipped it on its side."
+      ],
+      "answer": 0,
+      "evidence": "p4.s6"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"narrow\" mean in this fable?",
+      "word": "narrow",
+      "choices": [
+        "very old and cracked",
+        "full to the top",
+        "thin, not wide"
+      ],
+      "answer": 2,
+      "evidence": "p2"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What lesson does this fable teach?",
+      "choices": [
+        "Never drink water from a pitcher.",
+        "Keep trying, one small step at a time.",
+        "Always fly away when a job is hard."
+      ],
+      "answer": 1,
+      "evidence": "p6"
+    }
+  ]
+}

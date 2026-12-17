@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "A Letter to Grandma or Grandpa",
+  "icon": "✉️",
+  "week": 13,
+  "genre": "letter",
+  "skill": "write.letter",
+  "prompt": "Write a real letter to a grandparent. Tell them two things you did this week, and ask them a question. Then mail it or hand it to them!",
+  "goal": "Write a greeting, 4 to 6 sentences and a closing.",
+  "planner": [
+    {
+      "label": "Greeting",
+      "hint": "Dear ...,"
+    },
+    {
+      "label": "News",
+      "hint": "Something you did."
+    },
+    {
+      "label": "More news",
+      "hint": "Something else you did."
+    },
+    {
+      "label": "Question",
+      "hint": "Ask them something."
+    },
+    {
+      "label": "Closing",
+      "hint": "Love, and your name."
+    }
+  ],
+  "checklist": [
+    "I started with a greeting and a comma (Dear Grandma,).",
+    "I ended with a closing and a comma (Love,), then my name.",
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

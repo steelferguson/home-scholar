@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Loud, Soft, High and Low",
+  "unit": "Force, Motion and Sound",
+  "skills": [
+    "sci.force.pitch-volume",
+    "sci.force.sound"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Loud and soft\n\nA big vibration makes a **loud** sound. A small vibration makes a **soft** sound. 📢 🤫",
+      "say": "Loud and soft. A big vibration makes a loud sound. A small vibration makes a soft sound."
+    },
+    {
+      "type": "quiz",
+      "question": "You hit a drum very hard. The sound is...",
+      "choices": [
+        "louder",
+        "softer",
+        "silent"
+      ],
+      "answer": 0,
+      "explain": "A hard hit makes a big vibration, so it is loud.",
+      "skill": "sci.force.pitch-volume",
+      "say": "You hit a drum very hard. The sound is... louder. softer. silent."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Is it a loud sound or a soft sound?",
+      "props": {
+        "bins": [
+          {
+            "id": "loud",
+            "label": "Loud",
+            "emoji": "📢"
+          },
+          {
+            "id": "soft",
+            "label": "Soft",
+            "emoji": "🤫"
+          }
+        ],
+        "cards": [
+          {
+            "label": "fire truck siren",
+            "emoji": "🚒",
+            "bin": "loud"
+          },
+          {
+            "label": "whisper",
+            "emoji": "🤫",
+            "bin": "soft"
+          },
+          {
+            "label": "thunder",
+            "emoji": "⛈️",
+            "bin": "loud"
+          },
+          {
+            "label": "cat purring",
+            "emoji": "🐈",
+            "bin": "soft"
+          },
+          {
+            "label": "airplane",
+            "emoji": "✈️",
+            "bin": "loud"
+          },
+          {
+            "label": "falling leaves",
+            "emoji": "🍂",
+            "bin": "soft"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card into Loud or Soft."
+      },
+      "say": "Is it a loud sound or a soft sound?"
+    },
+    {
+      "type": "text",
+      "md": "## High and low\n\n**Pitch** is how high or low a sound is. A little bird tweets high. 🐦 A lion roars low. 🦁",
+      "say": "High and low. Pitch is how high or low a sound is. A little bird tweets high. A lion roars low."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Is it a high sound or a low sound?",
+      "props": {
+        "bins": [
+          {
+            "id": "high",
+            "label": "High",
+            "emoji": "⬆️"
+          },
+          {
+            "id": "low",
+            "label": "Low",
+            "emoji": "⬇️"
+          }
+        ],
+        "cards": [
+          {
+            "label": "baby chick",
+            "emoji": "🐤",
+            "bin": "high"
+          },
+          {
+            "label": "cow mooing",
+            "emoji": "🐄",
+            "bin": "low"
+          },
+          {
+            "label": "mouse squeak",
+            "emoji": "🐭",
+            "bin": "high"
+          },
+          {
+            "label": "big drum",
+            "emoji": "🥁",
+            "bin": "low"
+          },
+          {
+            "label": "kitten mewing",
+            "emoji": "🐱",
+            "bin": "high"
+          },
+          {
+            "label": "lion roar",
+            "emoji": "🦁",
+            "bin": "low"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card into High or Low."
+      },
+      "say": "Is it a high sound or a low sound?"
+    },
+    {
+      "type": "text",
+      "md": "## Fast shakes, high sounds\n\nThings that vibrate **fast** make high sounds. Things that vibrate **slowly** make low sounds. A short, tight string sounds higher than a long, loose one.",
+      "say": "Fast shakes, high sounds. Things that vibrate fast make high sounds. Things that vibrate slowly make low sounds. A short, tight string sounds higher than a long, loose one."
+    },
+    {
+      "type": "quiz",
+      "question": "A short, tight string makes a...",
+      "choices": [
+        "lower sound",
+        "higher sound",
+        "no sound"
+      ],
+      "answer": 1,
+      "explain": "Short, tight strings vibrate fast, so the sound is high.",
+      "skill": "sci.force.pitch-volume",
+      "say": "A short, tight string makes a... lower sound. higher sound. no sound."
+    },
+    {
+      "type": "text",
+      "md": "## Design an instrument\n\nYou can make an instrument! Stretch rubber bands around a box and pluck them. Make a band tighter or looser to change its pitch. 📦",
+      "say": "Design an instrument. You can make an instrument! Stretch rubber bands around a box and pluck them. Make a band tighter or looser to change its pitch."
+    },
+    {
+      "type": "quiz",
+      "question": "To make your box guitar play a lower note, use a band that is...",
+      "choices": [
+        "tighter",
+        "shorter",
+        "looser"
+      ],
+      "answer": 2,
+      "explain": "A looser band vibrates more slowly, so the note is lower.",
+      "skill": "sci.force.pitch-volume",
+      "say": "To make your box guitar play a lower note, use a band that is... tighter. shorter. looser."
+    },
+    {
+      "type": "quiz",
+      "question": "Which is the softest sound?",
+      "choices": [
+        "a whisper",
+        "a fire truck siren",
+        "a dog barking"
+      ],
+      "answer": 0,
+      "explain": "A whisper makes only a small vibration.",
+      "skill": "sci.force.pitch-volume",
+      "say": "Which is the softest sound? a whisper. a fire truck siren. a dog barking."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nBig vibrations are loud. Fast vibrations are high. You can change both!",
+      "say": "You did it! Big vibrations are loud. Fast vibrations are high. You can change both!"
+    }
+  ],
+  "activity": {
+    "title": "Box Guitar",
+    "time": "20 minutes",
+    "materials": [
+      "an empty tissue box or small shoebox",
+      "4 rubber bands of different thickness",
+      "a pencil"
+    ],
+    "steps": [
+      "Stretch the rubber bands around the box so they cross the opening.",
+      "Slide the pencil under the bands at one end to lift them up.",
+      "Pluck each band. Put them in order from lowest sound to highest.",
+      "Pluck softly, then harder. Listen for loud and soft."
+    ],
+    "talk": "Which band was lowest? Was it thick or thin? Tight or loose?",
+    "safety": "Rubber bands can snap. Keep them away from eyes and faces."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "math_practice",
+  "title": "Near Doubles",
+  "operation": "mixed",
+  "strategy": "near_doubles",
+  "questions": 20,
+  "grid": "addition"
+}

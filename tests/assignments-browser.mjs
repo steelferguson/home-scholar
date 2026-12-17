@@ -16,10 +16,17 @@ try {
   await page.getByRole('link', { name: 'Parent', exact: true }).click()
   await page.getByRole('button', { name: /^Rush/ }).click()
   await page.getByRole('link', {name:'Start'}).waitFor()
-  assert.deepEqual(await page.locator('.lesson-row h2').allTextContents(), [
-    'Math Facts · Addition','Math Facts · Subtraction','Math Facts · Mixed','Math Facts · Mixed','Spanish Quest · A new beginning',
+  // Default plan: four paid Math Facts sets, the rotating Spanish slot, two
+  // off-screen cards; courses not in the fixture (checkups, math-ideas,
+  // reading-2, word work and the rest) are skipped.
+  assert.deepEqual(await page.locator('.plan-step h2').allTextContents(), [
+    'Addition','Subtraction','Mixed','Mixed','A new beginning','Read a real book for 20 minutes','Handwriting on paper',
   ])
-  assert.equal(await page.locator('.lesson-row a').count(),1)
+  assert.deepEqual(await page.locator('.plan-step-label').allTextContents(), [
+    'Math Facts 🪙','Math Facts 🪙','Math Facts 🪙','Math Facts 🪙','Spanish Quest','Reading time','Handwriting',
+  ])
+  assert.equal(await page.locator('.plan-step a').count(),1)
+  assert.equal(await page.getByTestId('plan-progress').innerText(), '0 of 7 done')
   for (const path of ['/course/harmony', '/course/math-facts/lesson/2', '/course/spanish-kids-1/lesson/1']) {
     await page.goto('http://127.0.0.1:5191' + path)
     await page.waitForURL('http://127.0.0.1:5191/')
@@ -47,5 +54,5 @@ try {
   await page.goto('http://127.0.0.1:5191/parent')
   await page.getByLabel('Parent password').waitFor()
   assert.deepEqual(errors, [])
-  console.log('PASS: Rush fixed daily plan, Zinc sees only his two assigned courses, direct links guarded; no page errors')
+  console.log('PASS: Rush default daily plan, Zinc sees only his two assigned courses, direct links guarded; no page errors')
 } finally { await browser.close() }

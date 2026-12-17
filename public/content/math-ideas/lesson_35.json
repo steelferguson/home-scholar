@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Inches and Feet",
+  "skills": [
+    "meas.length"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Measure with a ruler\n\nLine up one end with **0**. Read the number at the other end.",
+      "say": "Measure with a ruler. Line up one end with 0. Read the number at the other end."
+    },
+    {
+      "type": "widget",
+      "widget": "ruler-measure",
+      "md": "Slide the pencil so its end is at 0.",
+      "props": {
+        "unit": "in",
+        "max": 8,
+        "start": 2,
+        "object": {
+          "shape": "pencil",
+          "length": 5,
+          "color": "#facc15",
+          "name": "pencil"
+        }
+      },
+      "goal": {
+        "type": "aligned",
+        "hint": "Tap ◀ or drag the pencil until it starts at 0."
+      },
+      "say": "Slide the pencil so its end is at 0."
+    },
+    {
+      "type": "number",
+      "question": "How long is the pencil, in inches?",
+      "answer": 5,
+      "explain": "It starts at 0 and ends at 5.",
+      "skill": "meas.length",
+      "say": "How long is the pencil, in inches?"
+    },
+    {
+      "type": "widget",
+      "widget": "ruler-measure",
+      "md": "This time, slide the **ruler** under the crayon.",
+      "props": {
+        "unit": "in",
+        "max": 8,
+        "start": 4,
+        "mode": "slide-ruler",
+        "object": {
+          "shape": "crayon",
+          "length": 3,
+          "color": "#3b82f6",
+          "name": "crayon"
+        }
+      },
+      "goal": {
+        "type": "aligned",
+        "hint": "Drag the ruler, or tap the arrows, until 0 is at the end of the crayon."
+      },
+      "say": "This time, slide the ruler under the crayon."
+    },
+    {
+      "type": "number",
+      "question": "How many inches long is the crayon?",
+      "answer": 3,
+      "explain": "From 0 to 3 is 3 inches.",
+      "skill": "meas.length",
+      "say": "How many inches long is the crayon?"
+    },
+    {
+      "type": "text",
+      "md": "## Feet\n\n12 inches make **1 foot**. Many rulers are 1 foot long.",
+      "big": "12 inches = 1 foot",
+      "say": "Feet. 12 inches make 1 foot. Many rulers are 1 foot long."
+    },
+    {
+      "type": "widget",
+      "widget": "ruler-measure",
+      "md": "This ribbon is 12 inches long. That is 1 foot!",
+      "props": {
+        "unit": "in",
+        "max": 12,
+        "start": 0,
+        "editable": false,
+        "object": {
+          "shape": "ribbon",
+          "length": 12,
+          "color": "#ef4444",
+          "name": "ribbon"
+        }
+      },
+      "say": "This ribbon is 12 inches long. That is 1 foot!"
+    },
+    {
+      "type": "quiz",
+      "question": "Which is about 1 foot long?",
+      "choices": [
+        "a paper clip",
+        "a sheet of paper",
+        "a car"
+      ],
+      "answer": 1,
+      "explain": "A sheet of paper is about 11 inches.",
+      "skill": "meas.length",
+      "say": "Which is about 1 foot long?"
+    },
+    {
+      "type": "number",
+      "question": "How many inches are in 1 foot?",
+      "answer": 12,
+      "explain": "12 inches make 1 foot.",
+      "skill": "meas.length",
+      "say": "How many inches are in 1 foot?"
+    },
+    {
+      "type": "quiz",
+      "question": "A worm goes from 2 to 6 on a ruler. How long is it?",
+      "choices": [
+        "6 inches",
+        "4 inches",
+        "2 inches"
+      ],
+      "answer": 1,
+      "explain": "6 - 2 = 4.",
+      "skill": "meas.length",
+      "say": "A worm goes from 2 to 6 on a ruler. How long is it?"
+    },
+    {
+      "type": "text",
+      "md": "## Ruler ready!\n\nStart at 0, read the end. 12 inches is a foot.",
+      "say": "Ruler ready!. Start at 0, read the end. 12 inches is a foot."
+    }
+  ]
+}

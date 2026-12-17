@@ -1,0 +1,7393 @@
+{
+  "version": 1,
+  "grade": 2,
+  "title": "Second grade skill map",
+  "note": "Skill ids follow SECOND_GRADE_PLAN.md section 4. Units follow the 18-week sequence in section 5. Sources are linked from the lesson content by scripts/link_content_sources.mjs; content may use a skill id or any of its aliases.",
+  "subjects": [
+    {
+      "id": "math",
+      "name": "Math"
+    },
+    {
+      "id": "reading",
+      "name": "Reading"
+    },
+    {
+      "id": "words",
+      "name": "Words"
+    },
+    {
+      "id": "grammar",
+      "name": "Grammar"
+    },
+    {
+      "id": "writing",
+      "name": "Writing"
+    },
+    {
+      "id": "science",
+      "name": "Science"
+    },
+    {
+      "id": "social",
+      "name": "Social studies"
+    }
+  ],
+  "units": [
+    {
+      "id": "math-1",
+      "subject": "math",
+      "title": "Facts to 20",
+      "weeks": "1-2",
+      "skills": [
+        "facts.add.within10",
+        "facts.sub.within10",
+        "facts.strategy.plus0and1",
+        "facts.strategy.doubles",
+        "facts.strategy.near_doubles",
+        "facts.strategy.plus10",
+        "facts.strategy.make_ten",
+        "facts.strategy.plus9",
+        "facts.add.within20",
+        "facts.strategy.fact_family",
+        "facts.sub.within20"
+      ]
+    },
+    {
+      "id": "math-2",
+      "subject": "math",
+      "title": "Big numbers",
+      "weeks": "1-4",
+      "skills": [
+        "pv.read",
+        "pv.compare",
+        "pv.order",
+        "pv.more_less",
+        "pv.number_line"
+      ]
+    },
+    {
+      "id": "math-3",
+      "subject": "math",
+      "title": "Adding big numbers",
+      "weeks": "5-6",
+      "skills": [
+        "add2.no_regroup",
+        "add2.regroup"
+      ]
+    },
+    {
+      "id": "math-4",
+      "subject": "math",
+      "title": "Subtracting big numbers",
+      "weeks": "7-8",
+      "skills": [
+        "sub2.no_regroup",
+        "sub2.regroup",
+        "alg.missing",
+        "wp.add_sub"
+      ]
+    },
+    {
+      "id": "math-5",
+      "subject": "math",
+      "title": "Equal groups",
+      "weeks": "9-10",
+      "skills": [
+        "alg.even_odd",
+        "mult.concept.equal_groups",
+        "mult.concept.skip_count",
+        "alg.skip_count",
+        "mult.concept.arrays",
+        "wp.equal_groups"
+      ]
+    },
+    {
+      "id": "math-6",
+      "subject": "math",
+      "title": "Times and sharing",
+      "weeks": "11-12",
+      "skills": [
+        "facts.mult.2",
+        "facts.mult.10",
+        "facts.mult.5",
+        "div.concept.share",
+        "div.concept.group",
+        "div.concept.inverse",
+        "facts.div.2",
+        "facts.div.5",
+        "facts.div.10",
+        "wp.two_step"
+      ]
+    },
+    {
+      "id": "math-7",
+      "subject": "math",
+      "title": "Time and money",
+      "weeks": "13-14",
+      "skills": [
+        "time.read",
+        "money.count",
+        "money.notation",
+        "fin.earn",
+        "fin.save_spend",
+        "fin.bank",
+        "fin.borrow",
+        "fin.producers"
+      ]
+    },
+    {
+      "id": "math-8",
+      "subject": "math",
+      "title": "Measure and shapes",
+      "weeks": "15-16",
+      "skills": [
+        "meas.length",
+        "meas.estimate",
+        "meas.area",
+        "geo.shapes",
+        "geo.solids",
+        "geo.compose"
+      ]
+    },
+    {
+      "id": "math-9",
+      "subject": "math",
+      "title": "Fractions and graphs",
+      "weeks": "17-18",
+      "skills": [
+        "frac.name",
+        "frac.compare",
+        "data.graph",
+        "add2.multi"
+      ]
+    },
+    {
+      "id": "math-10",
+      "subject": "math",
+      "title": "More times tables",
+      "weeks": "17-18",
+      "skills": [
+        "facts.mult.3",
+        "facts.mult.4",
+        "facts.mult.6",
+        "facts.mult.7",
+        "facts.mult.8",
+        "facts.mult.9",
+        "facts.div.3",
+        "facts.div.4",
+        "facts.div.6",
+        "facts.div.7",
+        "facts.div.8",
+        "facts.div.9"
+      ]
+    },
+    {
+      "id": "reading-1",
+      "subject": "reading",
+      "title": "Story detectives",
+      "weeks": "1-2",
+      "skills": [
+        "comp.evidence",
+        "lit.character",
+        "lit.setting",
+        "lit.plot",
+        "vocab.context"
+      ]
+    },
+    {
+      "id": "reading-2",
+      "subject": "reading",
+      "title": "Retell it",
+      "weeks": "3-4",
+      "skills": [
+        "comp.key_details",
+        "comp.retell",
+        "comp.connect"
+      ]
+    },
+    {
+      "id": "reading-3",
+      "subject": "reading",
+      "title": "Fact finders",
+      "weeks": "5-6",
+      "skills": [
+        "info.central_idea",
+        "info.text_features",
+        "info.order",
+        "info.cause_effect"
+      ]
+    },
+    {
+      "id": "reading-4",
+      "subject": "reading",
+      "title": "Read between the lines",
+      "weeks": "7-8",
+      "skills": [
+        "comp.inference",
+        "comp.predict"
+      ]
+    },
+    {
+      "id": "reading-5",
+      "subject": "reading",
+      "title": "Fables and folktales",
+      "weeks": "9-10",
+      "skills": [
+        "lit.theme"
+      ]
+    },
+    {
+      "id": "reading-6",
+      "subject": "reading",
+      "title": "Poems and plays",
+      "weeks": "11-12",
+      "skills": [
+        "lit.poetry",
+        "lit.drama"
+      ]
+    },
+    {
+      "id": "reading-7",
+      "subject": "reading",
+      "title": "Why authors write",
+      "weeks": "13-14",
+      "skills": [
+        "craft.purpose",
+        "info.persuade",
+        "craft.point_of_view",
+        "craft.figurative"
+      ]
+    },
+    {
+      "id": "reading-8",
+      "subject": "reading",
+      "title": "Big reader",
+      "weeks": "15-18",
+      "skills": [
+        "comp.compare_texts",
+        "flu.rate"
+      ]
+    },
+    {
+      "id": "words-1",
+      "subject": "words",
+      "title": "Vowel teams",
+      "weeks": "1-2",
+      "skills": [
+        "phon.vowel_team",
+        "spell.hfw"
+      ]
+    },
+    {
+      "id": "words-2",
+      "subject": "words",
+      "title": "Bossy R",
+      "weeks": "3-4",
+      "skills": [
+        "phon.r_controlled",
+        "vocab.abc_order"
+      ]
+    },
+    {
+      "id": "words-3",
+      "subject": "words",
+      "title": "Silent e and syllables",
+      "weeks": "5-6",
+      "skills": [
+        "phon.silent_e",
+        "phon.syllables",
+        "spell.pattern"
+      ]
+    },
+    {
+      "id": "words-4",
+      "subject": "words",
+      "title": "Word building",
+      "weeks": "7-8",
+      "skills": [
+        "phon.compound",
+        "phon.contraction"
+      ]
+    },
+    {
+      "id": "words-5",
+      "subject": "words",
+      "title": "Word parts",
+      "weeks": "9-10",
+      "skills": [
+        "phon.prefix",
+        "phon.suffix",
+        "vocab.prefix",
+        "vocab.suffix"
+      ]
+    },
+    {
+      "id": "words-6",
+      "subject": "words",
+      "title": "Same and opposite",
+      "weeks": "11-12",
+      "skills": [
+        "vocab.synonym",
+        "vocab.antonym"
+      ]
+    },
+    {
+      "id": "words-7",
+      "subject": "words",
+      "title": "Long words",
+      "weeks": "13-14",
+      "skills": [
+        "phon.multisyllable"
+      ]
+    },
+    {
+      "id": "words-8",
+      "subject": "words",
+      "title": "Tricky words",
+      "weeks": "15-16",
+      "skills": [
+        "vocab.homograph",
+        "vocab.idiom"
+      ]
+    },
+    {
+      "id": "grammar-1",
+      "subject": "grammar",
+      "title": "Sentences",
+      "weeks": "1-2",
+      "skills": [
+        "gram.sentences",
+        "gram.end_marks"
+      ]
+    },
+    {
+      "id": "grammar-2",
+      "subject": "grammar",
+      "title": "Nouns and capitals",
+      "weeks": "3-4",
+      "skills": [
+        "gram.nouns",
+        "gram.proper_nouns",
+        "gram.plurals",
+        "gram.capitals"
+      ]
+    },
+    {
+      "id": "grammar-3",
+      "subject": "grammar",
+      "title": "Verbs and time",
+      "weeks": "5-6",
+      "skills": [
+        "gram.verbs",
+        "gram.tense",
+        "gram.agreement"
+      ]
+    },
+    {
+      "id": "grammar-4",
+      "subject": "grammar",
+      "title": "Marks that help",
+      "weeks": "7-8",
+      "skills": [
+        "gram.apostrophes"
+      ]
+    },
+    {
+      "id": "grammar-5",
+      "subject": "grammar",
+      "title": "Describing words",
+      "weeks": "9-10",
+      "skills": [
+        "gram.adjectives",
+        "gram.adverbs"
+      ]
+    },
+    {
+      "id": "grammar-6",
+      "subject": "grammar",
+      "title": "Commas",
+      "weeks": "11-12",
+      "skills": [
+        "gram.commas_series",
+        "gram.commas_dates_letters"
+      ]
+    },
+    {
+      "id": "grammar-7",
+      "subject": "grammar",
+      "title": "Little words",
+      "weeks": "13-16",
+      "skills": [
+        "gram.pronouns",
+        "gram.prepositions",
+        "gram.conjunctions"
+      ]
+    },
+    {
+      "id": "writing-1",
+      "subject": "writing",
+      "title": "Write sentences",
+      "weeks": "1-4",
+      "skills": [
+        "write.sentences",
+        "write.story"
+      ]
+    },
+    {
+      "id": "writing-2",
+      "subject": "writing",
+      "title": "Share what you know",
+      "weeks": "5-12",
+      "skills": [
+        "write.informational",
+        "write.opinion",
+        "write.how_to",
+        "write.revise"
+      ]
+    },
+    {
+      "id": "writing-3",
+      "subject": "writing",
+      "title": "Poems, letters and projects",
+      "weeks": "13-18",
+      "skills": [
+        "write.poem",
+        "write.letter",
+        "write.thank_you",
+        "write.research",
+        "write.reflection"
+      ]
+    },
+    {
+      "id": "science-1",
+      "subject": "science",
+      "title": "Matter",
+      "weeks": "1-2",
+      "skills": [
+        "sci.matter.properties",
+        "sci.matter.states",
+        "sci.matter.heat_cool",
+        "sci.matter.shape_change",
+        "sci.matter.combine"
+      ]
+    },
+    {
+      "id": "science-2",
+      "subject": "science",
+      "title": "Force, motion and sound",
+      "weeks": "5-6",
+      "skills": [
+        "sci.force.push_pull",
+        "sci.force.strength",
+        "sci.force.motion",
+        "sci.force.sound",
+        "sci.force.pitch_volume"
+      ]
+    },
+    {
+      "id": "science-3",
+      "subject": "science",
+      "title": "Earth and space",
+      "weeks": "9-10",
+      "skills": [
+        "sci.earth.sun",
+        "sci.earth.moon_stars",
+        "sci.earth.rocks",
+        "sci.earth.water_land",
+        "sci.earth.weather",
+        "sci.earth.resources"
+      ]
+    },
+    {
+      "id": "science-4",
+      "subject": "science",
+      "title": "Living things",
+      "weeks": "13-18",
+      "skills": [
+        "sci.life.needs",
+        "sci.life.seasons",
+        "sci.life.food_chains",
+        "sci.life.plant_parts",
+        "sci.life.animal_parts",
+        "sci.life.life_cycles"
+      ]
+    },
+    {
+      "id": "social-1",
+      "subject": "social",
+      "title": "Maps and places",
+      "weeks": "3-4",
+      "skills": [
+        "soc.geo.map_parts",
+        "soc.geo.map_use",
+        "soc.geo.directions",
+        "soc.geo.continents_oceans",
+        "soc.geo.landforms",
+        "soc.geo.where_we_live"
+      ]
+    },
+    {
+      "id": "social-2",
+      "subject": "social",
+      "title": "Citizens and government",
+      "weeks": "7-8",
+      "skills": [
+        "soc.civ.good_citizen",
+        "soc.civ.rules_laws",
+        "soc.civ.government",
+        "soc.civ.community_helpers",
+        "soc.civ.leaders",
+        "soc.civ.voting",
+        "soc.civ.symbols",
+        "soc.civ.pledges"
+      ]
+    },
+    {
+      "id": "social-3",
+      "subject": "social",
+      "title": "Long ago",
+      "weeks": "11-12",
+      "skills": [
+        "soc.hist.time_words",
+        "soc.hist.timelines",
+        "soc.hist.then_now",
+        "soc.hist.figures",
+        "soc.hist.holidays"
+      ]
+    },
+    {
+      "id": "social-4",
+      "subject": "social",
+      "title": "Money and work",
+      "weeks": "15-16",
+      "skills": [
+        "soc.econ.needs_wants",
+        "soc.econ.goods_services",
+        "soc.econ.producers_consumers",
+        "soc.econ.work_income",
+        "soc.econ.scarcity",
+        "soc.econ.saving"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "facts.add.within10",
+      "name": "Adding to 10",
+      "description": "Put two groups together and find how many in all.",
+      "subject": "math",
+      "strand": "facts",
+      "teks": "2.4A",
+      "prereqs": [],
+      "aliases": [
+        "facts.add.meaning"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 1,
+          "role": "concept"
+        },
+        {
+          "course": "math-facts",
+          "lesson_number": 1,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.sub.within10",
+      "name": "Taking away from 10",
+      "description": "Start with a number and take some away.",
+      "subject": "math",
+      "strand": "facts",
+      "teks": "2.4A",
+      "prereqs": [
+        "facts.add.within10"
+      ],
+      "aliases": [
+        "facts.sub.meaning",
+        "facts.sub.compare"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 6,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 8,
+          "role": "concept"
+        },
+        {
+          "course": "math-facts",
+          "lesson_number": 2,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.strategy.plus0and1",
+      "name": "Plus 0 and plus 1",
+      "description": "Adding 0 changes nothing. Adding 1 is the next number.",
+      "subject": "math",
+      "strand": "facts",
+      "teks": "2.4A",
+      "prereqs": [
+        "facts.add.within10"
+      ],
+      "sources": [
+        {
+          "course": "math-strategies",
+          "lesson_number": 1,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.strategy.doubles",
+      "name": "Doubles",
+      "description": "Same number twice, like 6 + 6.",
+      "subject": "math",
+      "strand": "facts",
+      "teks": "2.4A",
+      "prereqs": [
+        "facts.add.within10"
+      ],
+      "sources": [
+        {
+          "course": "math-strategies",
+          "lesson_number": 2,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.strategy.near_doubles",
+      "name": "Near doubles",
+      "description": "Use a double, then add one more.",
+      "subject": "math",
+      "strand": "facts",
+      "teks": "2.4A",
+      "prereqs": [
+        "facts.strategy.doubles"
+      ],
+      "sources": [
+        {
+          "course": "math-strategies",
+          "lesson_number": 3,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.strategy.plus10",
+      "name": "Plus 10",
+      "description": "Adding 10 makes a new ten.",
+      "subject": "math",
+      "strand": "facts",
+      "teks": "2.4A",
+      "prereqs": [
+        "facts.add.within10"
+      ],
+      "sources": [
+        {
+          "course": "math-strategies",
+          "lesson_number": 6,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.strategy.make_ten",
+      "name": "Make ten",
+      "description": "Fill a ten first, then add the rest.",
+      "subject": "math",
+      "strand": "facts",
+      "teks": "2.4A",
+      "prereqs": [
+        "facts.add.within10"
+      ],
+      "aliases": [
+        "facts.add.make10"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 2,
+          "role": "concept"
+        },
+        {
+          "course": "math-strategies",
+          "lesson_number": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.strategy.plus9",
+      "name": "Plus 9",
+      "description": "Add 10, then take 1 away.",
+      "subject": "math",
+      "strand": "facts",
+      "teks": "2.4A",
+      "prereqs": [
+        "facts.strategy.make_ten",
+        "facts.strategy.plus10"
+      ],
+      "sources": [
+        {
+          "course": "math-strategies",
+          "lesson_number": 5,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.add.within20",
+      "name": "Adding to 20",
+      "description": "Add facts with answers up to 20.",
+      "subject": "math",
+      "strand": "facts",
+      "teks": "2.4A",
+      "prereqs": [
+        "facts.add.within10",
+        "facts.strategy.make_ten"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 2,
+          "role": "concept"
+        },
+        {
+          "course": "math-facts",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-facts",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "math-facts",
+          "lesson_number": 6,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.strategy.fact_family",
+      "name": "Fact families",
+      "description": "Three numbers that make four facts.",
+      "subject": "math",
+      "strand": "facts",
+      "teks": "2.4A",
+      "prereqs": [
+        "facts.add.within10",
+        "facts.sub.within10"
+      ],
+      "aliases": [
+        "alg.fact-family"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 10,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 17,
+          "role": "concept"
+        },
+        {
+          "course": "math-strategies",
+          "lesson_number": 7,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.sub.within20",
+      "name": "Taking away from 20",
+      "description": "Subtract facts from numbers up to 20.",
+      "subject": "math",
+      "strand": "facts",
+      "teks": "2.4A",
+      "prereqs": [
+        "facts.sub.within10",
+        "facts.add.within20"
+      ],
+      "aliases": [
+        "facts.sub.count-up"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 9,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 7,
+          "role": "concept"
+        },
+        {
+          "course": "math-facts",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "math-facts",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "math-facts",
+          "lesson_number": 6,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "pv.read",
+      "name": "Hundreds, tens, ones",
+      "description": "Read and build numbers up to 1,200.",
+      "subject": "math",
+      "strand": "place value",
+      "teks": "2.2A",
+      "prereqs": [
+        "facts.add.within10"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 18,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 19,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 23,
+          "role": "concept"
+        },
+        {
+          "generator": "pv.read",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 1
+        },
+        {
+          "generator": "pv.read",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 2
+        },
+        {
+          "generator": "pv.read",
+          "level": 3,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 13
+        },
+        {
+          "generator": "pv.read",
+          "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 50,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "pv.compare",
+      "name": "Bigger or smaller",
+      "description": "Compare numbers with >, < and =.",
+      "subject": "math",
+      "strand": "place value",
+      "teks": "2.2D",
+      "prereqs": [
+        "pv.read"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 20,
+          "role": "concept"
+        },
+        {
+          "generator": "pv.compare",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 3
+        },
+        {
+          "generator": "pv.compare",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 14
+        },
+        {
+          "generator": "pv.compare",
+          "level": 3,
+          "role": "practice"
+        },
+        {
+          "generator": "pv.compare",
+          "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 50,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "pv.order",
+      "name": "Put numbers in order",
+      "description": "Line numbers up from least to greatest.",
+      "subject": "math",
+      "strand": "place value",
+      "teks": "2.2D",
+      "prereqs": [
+        "pv.compare"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 21,
+          "role": "concept"
+        },
+        {
+          "generator": "pv.order",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 25
+        },
+        {
+          "generator": "pv.order",
+          "level": 2,
+          "role": "practice"
+        },
+        {
+          "generator": "pv.order",
+          "level": 3,
+          "role": "practice"
+        },
+        {
+          "generator": "pv.order",
+          "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 49,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "pv.more_less",
+      "name": "10 and 100 more or less",
+      "description": "Find 10 more, 10 less, 100 more and 100 less.",
+      "subject": "math",
+      "strand": "place value",
+      "teks": "2.7B",
+      "prereqs": [
+        "pv.read"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 22,
+          "role": "concept"
+        },
+        {
+          "generator": "pv.more_less",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 15
+        },
+        {
+          "generator": "pv.more_less",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 43
+        },
+        {
+          "generator": "pv.more_less",
+          "level": 3,
+          "role": "practice"
+        },
+        {
+          "generator": "pv.more_less",
+          "level": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "pv.number_line",
+      "name": "Number line spots",
+      "description": "Find where a number goes on a number line.",
+      "subject": "math",
+      "strand": "place value",
+      "teks": "2.2E",
+      "prereqs": [
+        "pv.read"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 21,
+          "role": "concept"
+        },
+        {
+          "generator": "pv.number_line",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 4
+        },
+        {
+          "generator": "pv.number_line",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 26
+        },
+        {
+          "generator": "pv.number_line",
+          "level": 3,
+          "role": "practice"
+        },
+        {
+          "generator": "pv.number_line",
+          "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 50,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "add2.no_regroup",
+      "name": "Add tens and ones",
+      "description": "Add two-digit numbers, tens with tens and ones with ones.",
+      "subject": "math",
+      "strand": "add and subtract",
+      "teks": "2.4B",
+      "prereqs": [
+        "pv.read",
+        "facts.add.within10"
+      ],
+      "aliases": [
+        "add2.numberline",
+        "add2.place-value"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 4,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 3,
+          "role": "concept"
+        },
+        {
+          "generator": "add2.no_regroup",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 5
+        },
+        {
+          "generator": "add2.no_regroup",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 6
+        },
+        {
+          "generator": "add2.no_regroup",
+          "level": 3,
+          "role": "practice"
+        },
+        {
+          "generator": "add2.no_regroup",
+          "level": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "add2.regroup",
+      "name": "Add with a new ten",
+      "description": "Trade ten ones for a ten when you add.",
+      "subject": "math",
+      "strand": "add and subtract",
+      "teks": "2.4B",
+      "prereqs": [
+        "add2.no_regroup",
+        "facts.add.within20"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 5,
+          "role": "concept"
+        },
+        {
+          "generator": "add2.regroup",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 11
+        },
+        {
+          "generator": "add2.regroup",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 12
+        },
+        {
+          "generator": "add2.regroup",
+          "level": 3,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 41
+        },
+        {
+          "generator": "add2.regroup",
+          "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 49,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "sub2.no_regroup",
+      "name": "Subtract tens and ones",
+      "description": "Take away two-digit numbers, tens from tens and ones from ones.",
+      "subject": "math",
+      "strand": "add and subtract",
+      "teks": "2.4B",
+      "prereqs": [
+        "add2.no_regroup",
+        "facts.sub.within10"
+      ],
+      "aliases": [
+        "sub2.numberline"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 7,
+          "role": "concept"
+        },
+        {
+          "generator": "sub2.no_regroup",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 7
+        },
+        {
+          "generator": "sub2.no_regroup",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 8
+        },
+        {
+          "generator": "sub2.no_regroup",
+          "level": 3,
+          "role": "practice"
+        },
+        {
+          "generator": "sub2.no_regroup",
+          "level": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "sub2.regroup",
+      "name": "Subtract with a broken ten",
+      "description": "Break a ten into ones when you need more ones.",
+      "subject": "math",
+      "strand": "add and subtract",
+      "teks": "2.4B",
+      "prereqs": [
+        "sub2.no_regroup",
+        "facts.sub.within20"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 9,
+          "role": "concept"
+        },
+        {
+          "generator": "sub2.regroup",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 16
+        },
+        {
+          "generator": "sub2.regroup",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 17
+        },
+        {
+          "generator": "sub2.regroup",
+          "level": 3,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 42
+        },
+        {
+          "generator": "sub2.regroup",
+          "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 49,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "alg.missing",
+      "name": "Find the missing number",
+      "description": "Solve number sentences like 8 + __ = 15.",
+      "subject": "math",
+      "strand": "algebra",
+      "teks": "2.7C",
+      "prereqs": [
+        "facts.strategy.fact_family"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 10,
+          "role": "concept"
+        },
+        {
+          "generator": "alg.missing",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 18
+        },
+        {
+          "generator": "alg.missing",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 28
+        },
+        {
+          "generator": "alg.missing",
+          "level": 3,
+          "role": "practice"
+        },
+        {
+          "generator": "alg.missing",
+          "level": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "wp.add_sub",
+      "name": "Story problems",
+      "description": "Read a story and decide to add or subtract.",
+      "subject": "math",
+      "strand": "word problems",
+      "teks": "2.4C",
+      "prereqs": [
+        "add2.no_regroup",
+        "sub2.no_regroup"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 51,
+          "role": "concept"
+        },
+        {
+          "generator": "wp.add_sub",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 19
+        },
+        {
+          "generator": "wp.add_sub",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 27
+        },
+        {
+          "generator": "wp.add_sub",
+          "level": 3,
+          "role": "practice"
+        },
+        {
+          "generator": "wp.add_sub",
+          "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 40,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 49,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "alg.even_odd",
+      "name": "Even and odd",
+      "description": "Can it be shared into pairs with none left over?",
+      "subject": "math",
+      "strand": "algebra",
+      "teks": "2.7A",
+      "prereqs": [
+        "facts.strategy.doubles"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 24,
+          "role": "concept"
+        },
+        {
+          "generator": "alg.even_odd",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 9
+        },
+        {
+          "generator": "alg.even_odd",
+          "level": 2,
+          "role": "practice"
+        },
+        {
+          "generator": "alg.even_odd",
+          "level": 3,
+          "role": "practice"
+        },
+        {
+          "generator": "alg.even_odd",
+          "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 20,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "mult.concept.equal_groups",
+      "name": "Equal groups",
+      "description": "Groups with the same number in each one.",
+      "subject": "math",
+      "strand": "multiplication",
+      "teks": "2.6A",
+      "prereqs": [
+        "facts.add.within20"
+      ],
+      "aliases": [
+        "mult.concept.equal-groups"
+      ],
+      "credited_by": [
+        "wp.equal_groups"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 11,
+          "role": "concept"
+        },
+        {
+          "generator": "wp.equal_groups",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 38
+        },
+        {
+          "generator": "wp.equal_groups",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 39
+        },
+        {
+          "generator": "wp.equal_groups",
+          "level": 3,
+          "role": "practice"
+        },
+        {
+          "generator": "wp.equal_groups",
+          "level": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "mult.concept.skip_count",
+      "name": "Skip counting",
+      "description": "Count by 2s, 5s and 10s.",
+      "subject": "math",
+      "strand": "multiplication",
+      "teks": "2.6A",
+      "prereqs": [
+        "mult.concept.equal_groups"
+      ],
+      "aliases": [
+        "mult.concept.skip-count"
+      ],
+      "credited_by": [
+        "alg.skip_count"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 13,
+          "role": "concept"
+        },
+        {
+          "generator": "alg.skip_count",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 10
+        },
+        {
+          "generator": "alg.skip_count",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 29
+        },
+        {
+          "generator": "alg.skip_count",
+          "level": 3,
+          "role": "practice"
+        },
+        {
+          "generator": "alg.skip_count",
+          "level": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "alg.skip_count",
+      "name": "Skip count patterns",
+      "description": "Find the next numbers in a skip count.",
+      "subject": "math",
+      "strand": "algebra",
+      "prereqs": [
+        "mult.concept.skip_count"
+      ],
+      "sources": [
+        {
+          "generator": "alg.skip_count",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 10
+        },
+        {
+          "generator": "alg.skip_count",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 29
+        },
+        {
+          "generator": "alg.skip_count",
+          "level": 3,
+          "role": "practice"
+        },
+        {
+          "generator": "alg.skip_count",
+          "level": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "mult.concept.arrays",
+      "name": "Arrays",
+      "description": "Rows and columns that show equal groups.",
+      "subject": "math",
+      "strand": "multiplication",
+      "teks": "2.6A",
+      "prereqs": [
+        "mult.concept.equal_groups"
+      ],
+      "credited_by": [
+        "facts.mult.2",
+        "facts.mult.5",
+        "facts.mult.10"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 12,
+          "role": "concept"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "wp.equal_groups",
+      "name": "Equal group stories",
+      "description": "Story problems about equal groups.",
+      "subject": "math",
+      "strand": "word problems",
+      "teks": "2.6A",
+      "prereqs": [
+        "mult.concept.equal_groups"
+      ],
+      "sources": [
+        {
+          "generator": "wp.equal_groups",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 38
+        },
+        {
+          "generator": "wp.equal_groups",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 39
+        },
+        {
+          "generator": "wp.equal_groups",
+          "level": 3,
+          "role": "practice"
+        },
+        {
+          "generator": "wp.equal_groups",
+          "level": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.mult.2",
+      "name": "Times 2",
+      "description": "Multiply by 2: double it.",
+      "subject": "math",
+      "strand": "multiplication facts",
+      "teks": "3.4F",
+      "prereqs": [
+        "mult.concept.skip_count"
+      ],
+      "aliases": [
+        "facts.mult.2-5-10"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 14,
+          "role": "concept"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.mult.10",
+      "name": "Times 10",
+      "description": "Multiply by 10: that many tens.",
+      "subject": "math",
+      "strand": "multiplication facts",
+      "teks": "3.4F",
+      "prereqs": [
+        "mult.concept.skip_count"
+      ],
+      "aliases": [
+        "facts.mult.2-5-10"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 14,
+          "role": "concept"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.mult.5",
+      "name": "Times 5",
+      "description": "Multiply by 5: count by fives.",
+      "subject": "math",
+      "strand": "multiplication facts",
+      "teks": "3.4F",
+      "prereqs": [
+        "mult.concept.skip_count"
+      ],
+      "aliases": [
+        "facts.mult.2-5-10"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 14,
+          "role": "concept"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "div.concept.share",
+      "name": "Sharing fairly",
+      "description": "Share a group so everyone gets the same.",
+      "subject": "math",
+      "strand": "division",
+      "teks": "2.6B",
+      "prereqs": [
+        "mult.concept.equal_groups"
+      ],
+      "credited_by": [
+        "facts.div.2",
+        "facts.div.5",
+        "facts.div.10"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 15,
+          "role": "concept"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 12,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "div.concept.group",
+      "name": "Making groups",
+      "description": "How many groups of this size can you make?",
+      "subject": "math",
+      "strand": "division",
+      "teks": "2.6B",
+      "prereqs": [
+        "div.concept.share"
+      ],
+      "credited_by": [
+        "facts.div.2",
+        "facts.div.5",
+        "facts.div.10"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 16,
+          "role": "concept"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 12,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "div.concept.inverse",
+      "name": "Times and divide partners",
+      "description": "Use a times fact to solve a divide fact.",
+      "subject": "math",
+      "strand": "division",
+      "prereqs": [
+        "div.concept.group",
+        "facts.mult.2"
+      ],
+      "credited_by": [
+        "facts.div.2",
+        "facts.div.5",
+        "facts.div.10"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 17,
+          "role": "concept"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 14,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.div.2",
+      "name": "Divide by 2",
+      "description": "Split into 2 equal groups.",
+      "subject": "math",
+      "strand": "division facts",
+      "prereqs": [
+        "facts.mult.2",
+        "div.concept.share"
+      ],
+      "sources": [
+        {
+          "course": "times-tables",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 13,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.div.5",
+      "name": "Divide by 5",
+      "description": "Split into groups of 5.",
+      "subject": "math",
+      "strand": "division facts",
+      "prereqs": [
+        "facts.mult.5",
+        "div.concept.share"
+      ],
+      "sources": [
+        {
+          "course": "times-tables",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 13,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.div.10",
+      "name": "Divide by 10",
+      "description": "How many tens are in it?",
+      "subject": "math",
+      "strand": "division facts",
+      "prereqs": [
+        "facts.mult.10",
+        "div.concept.share"
+      ],
+      "sources": [
+        {
+          "course": "times-tables",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 13,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "wp.two_step",
+      "name": "Two-step stories",
+      "description": "Story problems with two steps to solve.",
+      "subject": "math",
+      "strand": "word problems",
+      "teks": "2.4C",
+      "prereqs": [
+        "wp.add_sub"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 52,
+          "role": "concept"
+        },
+        {
+          "generator": "wp.two_step",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 46
+        },
+        {
+          "generator": "wp.two_step",
+          "level": 2,
+          "role": "practice"
+        },
+        {
+          "generator": "wp.two_step",
+          "level": 3,
+          "role": "practice"
+        },
+        {
+          "generator": "wp.two_step",
+          "level": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "time.read",
+      "name": "Tell time",
+      "description": "Read clocks to the minute, a.m. and p.m.",
+      "subject": "math",
+      "strand": "time",
+      "teks": "2.9G",
+      "prereqs": [
+        "mult.concept.skip_count"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 25,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 26,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 27,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 28,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 29,
+          "role": "concept"
+        },
+        {
+          "generator": "time.read",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 23
+        },
+        {
+          "generator": "time.read",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 24
+        },
+        {
+          "generator": "time.read",
+          "level": 3,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 44
+        },
+        {
+          "generator": "time.read",
+          "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 40,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "money.count",
+      "name": "Count coins",
+      "description": "Find the value of coins up to one dollar.",
+      "subject": "math",
+      "strand": "money",
+      "teks": "2.5A",
+      "prereqs": [
+        "mult.concept.skip_count"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 30,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 31,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 32,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 33,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 34,
+          "role": "concept"
+        },
+        {
+          "generator": "money.count",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 21
+        },
+        {
+          "generator": "money.count",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 22
+        },
+        {
+          "generator": "money.count",
+          "level": 3,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 45
+        },
+        {
+          "generator": "money.count",
+          "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 40,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "money.notation",
+      "name": "Cents and dollars",
+      "description": "Write money with the cent sign, dollar sign and dot.",
+      "subject": "math",
+      "strand": "money",
+      "teks": "2.5B",
+      "prereqs": [
+        "money.count"
+      ],
+      "sources": []
+    },
+    {
+      "id": "fin.earn",
+      "name": "Earning money",
+      "description": "People earn money by doing work.",
+      "subject": "math",
+      "strand": "financial literacy",
+      "prereqs": [],
+      "aliases": [
+        "money.earn"
+      ],
+      "sources": [
+        {
+          "course": "money-smart",
+          "lesson_number": 1,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "fin.save_spend",
+      "name": "Saving and spending",
+      "description": "Choose when to save and when to spend.",
+      "subject": "math",
+      "strand": "financial literacy",
+      "teks": "2.11A",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "money-smart",
+          "lesson_number": 2,
+          "role": "concept"
+        },
+        {
+          "course": "money-smart",
+          "lesson_number": 3,
+          "role": "concept"
+        }
+      ],
+      "aliases": [
+        "money.save",
+        "money.spend"
+      ]
+    },
+    {
+      "id": "fin.bank",
+      "name": "Deposit and withdraw",
+      "description": "Put money in the bank and take it out.",
+      "subject": "math",
+      "strand": "financial literacy",
+      "teks": "2.11C",
+      "prereqs": [],
+      "aliases": [
+        "money.bank"
+      ],
+      "sources": [
+        {
+          "course": "money-smart",
+          "lesson_number": 4,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "fin.borrow",
+      "name": "Borrow and lend",
+      "description": "Borrowed money has to be paid back.",
+      "subject": "math",
+      "strand": "financial literacy",
+      "teks": "2.11D",
+      "prereqs": [],
+      "aliases": [
+        "money.borrow"
+      ],
+      "sources": [
+        {
+          "course": "money-smart",
+          "lesson_number": 5,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "fin.producers",
+      "name": "Makers and buyers",
+      "description": "Producers make things and consumers buy them.",
+      "subject": "math",
+      "strand": "financial literacy",
+      "teks": "2.11F",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "money-smart",
+          "lesson_number": 6,
+          "role": "concept"
+        }
+      ],
+      "aliases": [
+        "money.produce"
+      ]
+    },
+    {
+      "id": "meas.length",
+      "name": "Measure length",
+      "description": "Use a ruler to measure in inches, feet and centimeters.",
+      "subject": "math",
+      "strand": "measurement",
+      "teks": "2.9D",
+      "prereqs": [
+        "pv.read"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 35,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 36,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 37,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 38,
+          "role": "concept"
+        },
+        {
+          "generator": "meas.length",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 32
+        },
+        {
+          "generator": "meas.length",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 33
+        },
+        {
+          "generator": "meas.length",
+          "level": 3,
+          "role": "practice"
+        },
+        {
+          "generator": "meas.length",
+          "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 49,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "meas.estimate",
+      "name": "Guess the length",
+      "description": "Make a good guess, then measure.",
+      "subject": "math",
+      "strand": "measurement",
+      "teks": "2.9E",
+      "prereqs": [
+        "meas.length"
+      ],
+      "sources": []
+    },
+    {
+      "id": "meas.area",
+      "name": "Cover with squares",
+      "description": "Find area by covering a shape with squares.",
+      "subject": "math",
+      "strand": "measurement",
+      "teks": "2.9F",
+      "prereqs": [
+        "mult.concept.arrays"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 39,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "geo.shapes",
+      "name": "Flat shapes",
+      "description": "Name shapes by their sides and corners.",
+      "subject": "math",
+      "strand": "geometry",
+      "teks": "2.8C",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 40,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 41,
+          "role": "concept"
+        },
+        {
+          "generator": "geo.shapes",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 36
+        },
+        {
+          "generator": "geo.shapes",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 37
+        },
+        {
+          "generator": "geo.shapes",
+          "level": 3,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 47
+        },
+        {
+          "generator": "geo.shapes",
+          "level": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "geo.solids",
+      "name": "Solid shapes",
+      "description": "Spheres, cones, cylinders, cubes and prisms.",
+      "subject": "math",
+      "strand": "geometry",
+      "teks": "2.8B",
+      "prereqs": [
+        "geo.shapes"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 42,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "geo.compose",
+      "name": "Build with shapes",
+      "description": "Put shapes together and take them apart.",
+      "subject": "math",
+      "strand": "geometry",
+      "teks": "2.8D",
+      "prereqs": [
+        "geo.shapes"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 43,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "frac.name",
+      "name": "Halves, fourths, eighths",
+      "description": "Name equal parts of a whole.",
+      "subject": "math",
+      "strand": "fractions",
+      "teks": "2.3A",
+      "prereqs": [
+        "geo.shapes"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 44,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 45,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 46,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 47,
+          "role": "concept"
+        },
+        {
+          "generator": "frac.name",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 34
+        },
+        {
+          "generator": "frac.name",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 35
+        },
+        {
+          "generator": "frac.name",
+          "level": 3,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 48
+        },
+        {
+          "generator": "frac.name",
+          "level": 4,
+          "role": "practice"
+        }
+      ],
+      "aliases": [
+        "frac.equal_parts"
+      ]
+    },
+    {
+      "id": "frac.compare",
+      "name": "More parts, smaller parts",
+      "description": "More equal parts means each part is smaller.",
+      "subject": "math",
+      "strand": "fractions",
+      "teks": "2.3B",
+      "prereqs": [
+        "frac.name"
+      ],
+      "sources": []
+    },
+    {
+      "id": "data.graph",
+      "name": "Read a graph",
+      "description": "Answer questions from picture graphs and bar graphs.",
+      "subject": "math",
+      "strand": "data",
+      "teks": "2.10A",
+      "prereqs": [
+        "pv.compare"
+      ],
+      "sources": [
+        {
+          "course": "math-ideas",
+          "lesson_number": 48,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 49,
+          "role": "concept"
+        },
+        {
+          "course": "math-ideas",
+          "lesson_number": 50,
+          "role": "concept"
+        },
+        {
+          "generator": "data.graph",
+          "level": 1,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 30
+        },
+        {
+          "generator": "data.graph",
+          "level": 2,
+          "role": "practice",
+          "course": "math-practice",
+          "lesson_number": 31
+        },
+        {
+          "generator": "data.graph",
+          "level": 3,
+          "role": "practice"
+        },
+        {
+          "generator": "data.graph",
+          "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 40,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 49,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "add2.multi",
+      "name": "Add 3 or 4 numbers",
+      "description": "Add up to four two-digit numbers.",
+      "subject": "math",
+      "strand": "add and subtract",
+      "teks": "2.4B",
+      "prereqs": [
+        "add2.regroup"
+      ],
+      "sources": []
+    },
+    {
+      "id": "facts.mult.3",
+      "name": "Times 3",
+      "description": "Multiply by 3.",
+      "subject": "math",
+      "strand": "multiplication facts",
+      "teks": "3.4F",
+      "prereqs": [
+        "facts.mult.2",
+        "facts.mult.5",
+        "facts.mult.10"
+      ],
+      "sources": [
+        {
+          "course": "times-tables",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 11,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.mult.4",
+      "name": "Times 4",
+      "description": "Multiply by 4.",
+      "subject": "math",
+      "strand": "multiplication facts",
+      "teks": "3.4F",
+      "prereqs": [
+        "facts.mult.2",
+        "facts.mult.5",
+        "facts.mult.10"
+      ],
+      "sources": [
+        {
+          "course": "times-tables",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 11,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.mult.6",
+      "name": "Times 6",
+      "description": "Multiply by 6.",
+      "subject": "math",
+      "strand": "multiplication facts",
+      "teks": "3.4F",
+      "prereqs": [
+        "facts.mult.2",
+        "facts.mult.5",
+        "facts.mult.10"
+      ],
+      "sources": [
+        {
+          "course": "times-tables",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 11,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.mult.7",
+      "name": "Times 7",
+      "description": "Multiply by 7.",
+      "subject": "math",
+      "strand": "multiplication facts",
+      "teks": "3.4F",
+      "prereqs": [
+        "facts.mult.2",
+        "facts.mult.5",
+        "facts.mult.10"
+      ],
+      "sources": [
+        {
+          "course": "times-tables",
+          "lesson_number": 8,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 11,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.mult.8",
+      "name": "Times 8",
+      "description": "Multiply by 8.",
+      "subject": "math",
+      "strand": "multiplication facts",
+      "teks": "3.4F",
+      "prereqs": [
+        "facts.mult.2",
+        "facts.mult.5",
+        "facts.mult.10"
+      ],
+      "sources": [
+        {
+          "course": "times-tables",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 11,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.mult.9",
+      "name": "Times 9",
+      "description": "Multiply by 9.",
+      "subject": "math",
+      "strand": "multiplication facts",
+      "teks": "3.4F",
+      "prereqs": [
+        "facts.mult.2",
+        "facts.mult.5",
+        "facts.mult.10"
+      ],
+      "sources": [
+        {
+          "course": "times-tables",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 11,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.div.3",
+      "name": "Divide by 3",
+      "description": "Use the times 3 facts to divide.",
+      "subject": "math",
+      "strand": "division facts",
+      "prereqs": [
+        "facts.mult.3",
+        "div.concept.inverse"
+      ],
+      "sources": [
+        {
+          "course": "times-tables",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 14,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.div.4",
+      "name": "Divide by 4",
+      "description": "Use the times 4 facts to divide.",
+      "subject": "math",
+      "strand": "division facts",
+      "prereqs": [
+        "facts.mult.4",
+        "div.concept.inverse"
+      ],
+      "sources": [
+        {
+          "course": "times-tables",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 14,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.div.6",
+      "name": "Divide by 6",
+      "description": "Use the times 6 facts to divide.",
+      "subject": "math",
+      "strand": "division facts",
+      "prereqs": [
+        "facts.mult.6",
+        "div.concept.inverse"
+      ],
+      "sources": [
+        {
+          "course": "times-tables",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 14,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.div.7",
+      "name": "Divide by 7",
+      "description": "Use the times 7 facts to divide.",
+      "subject": "math",
+      "strand": "division facts",
+      "prereqs": [
+        "facts.mult.7",
+        "div.concept.inverse"
+      ],
+      "sources": [
+        {
+          "course": "times-tables",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 14,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.div.8",
+      "name": "Divide by 8",
+      "description": "Use the times 8 facts to divide.",
+      "subject": "math",
+      "strand": "division facts",
+      "prereqs": [
+        "facts.mult.8",
+        "div.concept.inverse"
+      ],
+      "sources": [
+        {
+          "course": "times-tables",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 14,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "facts.div.9",
+      "name": "Divide by 9",
+      "description": "Use the times 9 facts to divide.",
+      "subject": "math",
+      "strand": "division facts",
+      "prereqs": [
+        "facts.mult.9",
+        "div.concept.inverse"
+      ],
+      "sources": [
+        {
+          "course": "times-tables",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "times-tables",
+          "lesson_number": 14,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "comp.evidence",
+      "name": "Prove it",
+      "description": "Find the sentence in the text that shows the answer.",
+      "subject": "reading",
+      "strand": "comprehension",
+      "teks": "2.7C",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 8,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 15,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 18,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 19,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 23,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 25,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 26,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 27,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 28,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 29,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 31,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 32,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 33,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 34,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 35,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 36,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 37,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 38,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 39,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 40,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 41,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 42,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 43,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 44,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 45,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 46,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 47,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 48,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 49,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 50,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 51,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 52,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 53,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 54,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 55,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 56,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 57,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 58,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 59,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 60,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 61,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 62,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 63,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 64,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 65,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 66,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 67,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 68,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 69,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 70,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 71,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 74,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 78,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 79,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 80,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 81,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 82,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 83,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 84,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 85,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 86,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 87,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 88,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 89,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 90,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "lit.character",
+      "name": "Characters",
+      "description": "Who is in the story and what are they like?",
+      "subject": "reading",
+      "strand": "literary",
+      "teks": "2.8B",
+      "prereqs": [
+        "comp.evidence"
+      ],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 8,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 41,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 42,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 54,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 62,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 63,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 69,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 70,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 82,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 88,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "lit.setting",
+      "name": "Where and when",
+      "description": "Find where and when a story happens.",
+      "subject": "reading",
+      "strand": "literary",
+      "teks": "2.8D",
+      "prereqs": [
+        "comp.evidence"
+      ],
+      "sources": []
+    },
+    {
+      "id": "lit.plot",
+      "name": "Problem and fix",
+      "description": "Find the problem in a story and how it gets solved.",
+      "subject": "reading",
+      "strand": "literary",
+      "teks": "2.8C",
+      "prereqs": [
+        "lit.character"
+      ],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 33,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 54,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 59,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 79,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 82,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 86,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 88,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "vocab.context",
+      "name": "Word clues",
+      "description": "Use the words around a new word to find its meaning.",
+      "subject": "reading",
+      "strand": "vocabulary",
+      "teks": "2.3B",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 8,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 15,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 18,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 19,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 23,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 25,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 26,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 27,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 28,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 29,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 31,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 32,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 33,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 34,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 35,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 36,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 37,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 38,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 39,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 40,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 41,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 42,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 43,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 44,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 45,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 46,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 47,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 48,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 49,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 50,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 51,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 52,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 53,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 54,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 55,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 56,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 57,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 58,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 59,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 60,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 61,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 62,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 63,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 64,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 65,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 66,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 67,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 68,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 69,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 70,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 71,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 74,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 78,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 79,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 80,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 81,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 82,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 83,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 84,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 85,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 86,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 87,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 88,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 89,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 90,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 25,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 28,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 34,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "comp.key_details",
+      "name": "Key details",
+      "description": "Find the important facts the text tells you.",
+      "subject": "reading",
+      "strand": "comprehension",
+      "teks": "2.6G",
+      "prereqs": [
+        "comp.evidence"
+      ],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 38,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 44,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 82,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "comp.retell",
+      "name": "Retell in order",
+      "description": "Tell what happened first, next and last.",
+      "subject": "reading",
+      "strand": "comprehension",
+      "teks": "2.7D",
+      "prereqs": [
+        "comp.key_details"
+      ],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 19,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 25,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 27,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 31,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 33,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 34,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 40,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 51,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 80,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "comp.connect",
+      "name": "Make connections",
+      "description": "Link the text to your life or another book.",
+      "subject": "reading",
+      "strand": "comprehension",
+      "teks": "2.6E",
+      "prereqs": [
+        "comp.evidence"
+      ],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 18,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 29,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 35,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 39,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 43,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 45,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 52,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 67,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 71,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 80,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 85,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 90,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "info.central_idea",
+      "name": "Main idea",
+      "description": "What is this text mostly about?",
+      "subject": "reading",
+      "strand": "informational",
+      "teks": "2.9D",
+      "prereqs": [
+        "comp.key_details"
+      ],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 28,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 32,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 35,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 46,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 50,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 53,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 65,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 78,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 81,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 85,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "info.text_features",
+      "name": "Text features",
+      "description": "Use headings, captions and pictures to learn.",
+      "subject": "reading",
+      "strand": "informational",
+      "teks": "2.9D",
+      "prereqs": [
+        "info.central_idea"
+      ],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 60,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 83,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "info.order",
+      "name": "Steps in order",
+      "description": "Put the steps or events in order.",
+      "subject": "reading",
+      "strand": "informational",
+      "teks": "2.9D",
+      "prereqs": [
+        "comp.retell"
+      ],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 23,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 36,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 43,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 45,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 49,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 58,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 60,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 61,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 67,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 68,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 89,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "info.cause_effect",
+      "name": "Cause and effect",
+      "description": "What happened, and why did it happen?",
+      "subject": "reading",
+      "strand": "informational",
+      "teks": "2.9D",
+      "prereqs": [
+        "comp.evidence"
+      ],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 56,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 65,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 78,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 81,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "comp.inference",
+      "name": "Figure it out",
+      "description": "Use clues in the text to figure out what it does not say.",
+      "subject": "reading",
+      "strand": "comprehension",
+      "teks": "2.6F",
+      "prereqs": [
+        "comp.evidence"
+      ],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 15,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 18,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 19,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 23,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 25,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 26,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 27,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 28,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 29,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 31,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 32,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 33,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 34,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 35,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 36,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 37,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 38,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 39,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 40,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 41,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 42,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 43,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 44,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 45,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 46,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 47,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 48,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 49,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 50,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 51,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 52,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 53,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 55,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 56,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 57,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 58,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 59,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 60,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 61,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 63,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 64,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 65,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 66,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 67,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 68,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 69,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 70,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 71,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 74,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 78,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 79,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 80,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 81,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 82,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 83,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 84,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 85,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 86,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 87,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 88,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 89,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 90,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "comp.predict",
+      "name": "Predict",
+      "description": "Use clues to guess what happens next, then check.",
+      "subject": "reading",
+      "strand": "comprehension",
+      "teks": "2.6C",
+      "prereqs": [
+        "comp.inference"
+      ],
+      "sources": []
+    },
+    {
+      "id": "lit.theme",
+      "name": "The lesson",
+      "description": "What lesson does the story teach?",
+      "subject": "reading",
+      "strand": "literary",
+      "teks": "2.8A",
+      "prereqs": [
+        "lit.plot"
+      ],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 8,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 19,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 27,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 31,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 41,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 54,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 62,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 70,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 79,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 86,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "lit.poetry",
+      "name": "Poems",
+      "description": "Hear rhyme, rhythm and repeated words in poems.",
+      "subject": "reading",
+      "strand": "literary",
+      "teks": "2.9B",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 39,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 55,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 66,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 77,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "lit.drama",
+      "name": "Plays",
+      "description": "Read a play: characters, lines and stage directions.",
+      "subject": "reading",
+      "strand": "literary",
+      "teks": "2.9C",
+      "prereqs": [
+        "lit.character"
+      ],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 42,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 59,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 86,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "craft.purpose",
+      "name": "Why it was written",
+      "description": "Did the author want to tell, teach or persuade?",
+      "subject": "reading",
+      "strand": "author craft",
+      "teks": "2.10A",
+      "prereqs": [
+        "info.central_idea"
+      ],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 29,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 34,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 36,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 68,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "info.persuade",
+      "name": "Convince me",
+      "description": "What does the author want you to think or do?",
+      "subject": "reading",
+      "strand": "informational",
+      "teks": "2.9E",
+      "prereqs": [
+        "craft.purpose"
+      ],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 26,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 47,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 64,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 84,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 87,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "craft.point_of_view",
+      "name": "Who is telling",
+      "description": "Is it told by I or by someone outside the story?",
+      "subject": "reading",
+      "strand": "author craft",
+      "prereqs": [
+        "lit.character"
+      ],
+      "sources": []
+    },
+    {
+      "id": "comp.compare_texts",
+      "name": "Compare two texts",
+      "description": "How are two texts on one topic alike and different?",
+      "subject": "reading",
+      "strand": "comprehension",
+      "teks": "2.6H",
+      "prereqs": [
+        "info.central_idea",
+        "comp.key_details"
+      ],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 74,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 87,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "flu.rate",
+      "name": "Smooth reading",
+      "description": "Read a page smoothly at a good pace.",
+      "subject": "reading",
+      "strand": "fluency",
+      "prereqs": [],
+      "sources": []
+    },
+    {
+      "id": "phon.vowel_team",
+      "name": "Vowel teams",
+      "description": "Two vowels that work together, like ai, ee and oa.",
+      "subject": "words",
+      "strand": "phonics",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 3,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "spell.hfw",
+      "name": "Words to know",
+      "description": "Spell the words you see all the time.",
+      "subject": "words",
+      "strand": "spelling",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 8,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 18,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 26,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 28,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 32,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 34,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 36,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "phon.r_controlled",
+      "name": "Bossy R",
+      "description": "ar, er, ir, or and ur sounds.",
+      "subject": "words",
+      "strand": "phonics",
+      "prereqs": [
+        "phon.vowel_team"
+      ],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 7,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "vocab.abc_order",
+      "name": "ABC order",
+      "description": "Put words in alphabetical order.",
+      "subject": "words",
+      "strand": "vocabulary",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 8,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 26,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 34,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 36,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "phon.silent_e",
+      "name": "Silent e",
+      "description": "A silent e makes the vowel say its name.",
+      "subject": "words",
+      "strand": "phonics",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 9,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "phon.syllables",
+      "name": "Syllables",
+      "description": "Break words into beats.",
+      "subject": "words",
+      "strand": "phonics",
+      "prereqs": [
+        "phon.silent_e"
+      ],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 27,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "spell.pattern",
+      "name": "Spelling patterns",
+      "description": "Spell words with the patterns you learned.",
+      "subject": "words",
+      "strand": "spelling",
+      "prereqs": [
+        "phon.vowel_team"
+      ],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 8,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 15,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 18,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 19,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 23,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 25,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 26,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 27,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 28,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 29,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 31,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 32,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 33,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 34,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 35,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 36,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "phon.compound",
+      "name": "Compound words",
+      "description": "Two words that join to make one, like sunflower.",
+      "subject": "words",
+      "strand": "phonics",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 13,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "phon.contraction",
+      "name": "Contractions",
+      "description": "Short words with an apostrophe, like can't.",
+      "subject": "words",
+      "strand": "phonics",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 15,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 36,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "phon.prefix",
+      "name": "Word starts",
+      "description": "Read un-, re- and dis- at the start of words.",
+      "subject": "words",
+      "strand": "phonics",
+      "prereqs": [
+        "phon.syllables"
+      ],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 17,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "phon.suffix",
+      "name": "Word endings",
+      "description": "Read -s, -es, -ed, -ing, -er and -est.",
+      "subject": "words",
+      "strand": "phonics",
+      "prereqs": [
+        "phon.syllables"
+      ],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 19,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "vocab.prefix",
+      "name": "Prefix meanings",
+      "description": "un- means not, re- means again.",
+      "subject": "words",
+      "strand": "vocabulary",
+      "prereqs": [
+        "phon.prefix"
+      ],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 18,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 33,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "vocab.suffix",
+      "name": "Suffix meanings",
+      "description": "How endings change a word.",
+      "subject": "words",
+      "strand": "vocabulary",
+      "prereqs": [
+        "phon.suffix"
+      ],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 19,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 27,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 35,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "vocab.synonym",
+      "name": "Same meaning",
+      "description": "Words that mean almost the same.",
+      "subject": "words",
+      "strand": "vocabulary",
+      "teks": "2.3D",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 23,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "vocab.antonym",
+      "name": "Opposites",
+      "description": "Words that mean the opposite.",
+      "subject": "words",
+      "strand": "vocabulary",
+      "teks": "2.3D",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 23,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "phon.multisyllable",
+      "name": "Long words",
+      "description": "Read words with three or more syllables.",
+      "subject": "words",
+      "strand": "phonics",
+      "prereqs": [
+        "phon.syllables"
+      ],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 25,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "vocab.homograph",
+      "name": "Same spelling",
+      "description": "Words spelled the same with different meanings.",
+      "subject": "words",
+      "strand": "vocabulary",
+      "teks": "2.3D",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 29,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 31,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "vocab.idiom",
+      "name": "Sayings",
+      "description": "Phrases like \"raining cats and dogs\".",
+      "subject": "words",
+      "strand": "vocabulary",
+      "teks": "2.3D",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "word-work-2",
+          "lesson_number": 31,
+          "role": "practice"
+        },
+        {
+          "course": "word-work-2",
+          "lesson_number": 32,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.sentences",
+      "name": "Complete sentences",
+      "description": "A sentence tells who and what happened.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.end_marks",
+      "name": "End marks",
+      "description": "Periods, question marks and exclamation points.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.nouns",
+      "name": "Nouns",
+      "description": "People, places and things, one or many.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.sentences"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.proper_nouns",
+      "name": "Proper nouns",
+      "description": "Names of people, places, days and months.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.nouns"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.plurals",
+      "name": "Plural nouns",
+      "description": "One cat, two cats. One box, two boxes.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.nouns"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.capitals",
+      "name": "Capital letters",
+      "description": "Names, days, months and the start of a sentence.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.nouns"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 15,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.verbs",
+      "name": "Verbs",
+      "description": "Action words that tell what someone does.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.sentences"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 4,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.tense",
+      "name": "Past, present, future",
+      "description": "Verbs tell when: walked, walk, will walk.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.verbs"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.agreement",
+      "name": "Words that match",
+      "description": "The dog runs. The dogs run.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.verbs",
+        "gram.nouns"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.apostrophes",
+      "name": "Apostrophes",
+      "description": "In contractions like don't and it's.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.end_marks"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 8,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.adjectives",
+      "name": "Adjectives",
+      "description": "Words that describe a noun.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.nouns"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.adverbs",
+      "name": "Adverbs",
+      "description": "Words that tell how, when or where.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.verbs"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.commas_series",
+      "name": "Commas in a list",
+      "description": "Red, blue, and green: commas split a list.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.end_marks"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.commas_dates_letters",
+      "name": "Commas in dates and letters",
+      "description": "May 4, 2026 and Dear Grandma, need commas.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.end_marks"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 15,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.pronouns",
+      "name": "Pronouns",
+      "description": "He, she, it and they stand in for nouns.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.nouns"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.prepositions",
+      "name": "Where words",
+      "description": "In, on, under, behind and more.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 17,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "gram.conjunctions",
+      "name": "Joining words",
+      "description": "And, but and or join ideas.",
+      "subject": "grammar",
+      "strand": "conventions",
+      "prereqs": [
+        "gram.sentences"
+      ],
+      "sources": [
+        {
+          "course": "grammar-2",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "grammar-2",
+          "lesson_number": 18,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "write.sentences",
+      "name": "Write a sentence",
+      "description": "Write a complete sentence with a capital and an end mark.",
+      "subject": "writing",
+      "strand": "writing",
+      "prereqs": [],
+      "sources": []
+    },
+    {
+      "id": "write.story",
+      "name": "Write a story",
+      "description": "Beginning, middle and end.",
+      "subject": "writing",
+      "strand": "writing",
+      "prereqs": [
+        "write.sentences"
+      ],
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 8,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 15,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 19,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 20,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "write.informational",
+      "name": "Teach with writing",
+      "description": "Write facts about a topic you know.",
+      "subject": "writing",
+      "strand": "writing",
+      "prereqs": [
+        "write.sentences"
+      ],
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 18,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 29,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 31,
+          "role": "practice"
+        }
+      ],
+      "aliases": [
+        "write.info"
+      ]
+    },
+    {
+      "id": "write.opinion",
+      "name": "Share your opinion",
+      "description": "Say what you think and give reasons.",
+      "subject": "writing",
+      "strand": "writing",
+      "prereqs": [
+        "write.sentences"
+      ],
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 26,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "write.how_to",
+      "name": "How-to steps",
+      "description": "Teach how to do something, step by step.",
+      "subject": "writing",
+      "strand": "writing",
+      "prereqs": [
+        "write.sentences"
+      ],
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 32,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "write.revise",
+      "name": "Make it better",
+      "description": "Add details and fix mistakes.",
+      "subject": "writing",
+      "strand": "writing",
+      "prereqs": [
+        "write.story"
+      ],
+      "sources": []
+    },
+    {
+      "id": "write.poem",
+      "name": "Write a poem",
+      "description": "Play with rhyme, rhythm and sound.",
+      "subject": "writing",
+      "strand": "writing",
+      "prereqs": [
+        "write.sentences"
+      ],
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 23,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 36,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "write.letter",
+      "name": "Write a letter",
+      "description": "Greeting, message and closing.",
+      "subject": "writing",
+      "strand": "writing",
+      "prereqs": [
+        "write.sentences"
+      ],
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 25,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 28,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "write.thank_you",
+      "name": "Thank-you notes",
+      "description": "Say thank you and tell why.",
+      "subject": "writing",
+      "strand": "writing",
+      "prereqs": [
+        "write.sentences"
+      ],
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 27,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "write.research",
+      "name": "Little research project",
+      "description": "Ask a question, find facts and share them.",
+      "subject": "writing",
+      "strand": "writing",
+      "prereqs": [
+        "write.sentences"
+      ],
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 33,
+          "role": "practice"
+        },
+        {
+          "course": "writing-2",
+          "lesson_number": 34,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "write.reflection",
+      "name": "Look back and reflect",
+      "description": "Write about what you learned and how you grew.",
+      "subject": "writing",
+      "strand": "writing",
+      "prereqs": [
+        "write.sentences"
+      ],
+      "sources": [
+        {
+          "course": "writing-2",
+          "lesson_number": 35,
+          "role": "practice"
+        }
+      ]
+    },
+    {
+      "id": "sci.matter.properties",
+      "name": "What is it like?",
+      "description": "Sort things by color, shape, texture and more.",
+      "subject": "science",
+      "strand": "matter",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 1,
+          "role": "concept"
+        },
+        {
+          "course": "science-2",
+          "lesson_number": 5,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.matter.states",
+      "name": "Solids and liquids",
+      "description": "Solids keep their shape. Liquids take the shape of their container.",
+      "subject": "science",
+      "strand": "matter",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 2,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.matter.heat_cool",
+      "name": "Heating and cooling",
+      "description": "Heat can melt things and cold can freeze them.",
+      "subject": "science",
+      "strand": "matter",
+      "prereqs": [],
+      "aliases": [
+        "sci.matter.heat-cool"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 3,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.matter.shape_change",
+      "name": "Cut, fold and sand",
+      "description": "Cutting, folding and sanding change how things look.",
+      "subject": "science",
+      "strand": "matter",
+      "prereqs": [],
+      "aliases": [
+        "sci.matter.shape-change"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 4,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.matter.combine",
+      "name": "Build with materials",
+      "description": "Put materials together to make something new.",
+      "subject": "science",
+      "strand": "matter",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 5,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.force.push_pull",
+      "name": "Pushes and pulls",
+      "description": "A push or a pull makes things move.",
+      "subject": "science",
+      "strand": "force and motion",
+      "prereqs": [],
+      "aliases": [
+        "sci.force.push-pull"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 6,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.force.strength",
+      "name": "Bigger push, bigger change",
+      "description": "A stronger push moves things farther and faster.",
+      "subject": "science",
+      "strand": "force and motion",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 7,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.force.motion",
+      "name": "Ramps and rough roads",
+      "description": "Ramps and bumpy ground change how things roll.",
+      "subject": "science",
+      "strand": "force and motion",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 8,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.force.sound",
+      "name": "Sound is shaking",
+      "description": "Sound comes from things that vibrate.",
+      "subject": "science",
+      "strand": "force and motion",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 9,
+          "role": "concept"
+        },
+        {
+          "course": "science-2",
+          "lesson_number": 10,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.force.pitch_volume",
+      "name": "Loud, soft, high and low",
+      "description": "Sounds can be loud or soft, high or low.",
+      "subject": "science",
+      "strand": "force and motion",
+      "prereqs": [],
+      "aliases": [
+        "sci.force.pitch-volume"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 10,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.earth.sun",
+      "name": "Our star, the Sun",
+      "description": "The Sun gives us light and heat.",
+      "subject": "science",
+      "strand": "earth and space",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 11,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.earth.moon_stars",
+      "name": "The Moon and stars",
+      "description": "What we see in the sky at night.",
+      "subject": "science",
+      "strand": "earth and space",
+      "prereqs": [],
+      "aliases": [
+        "sci.earth.moon-stars"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 12,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.earth.rocks",
+      "name": "Rocks",
+      "description": "Sort rocks by size, texture and color.",
+      "subject": "science",
+      "strand": "earth and space",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 13,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.earth.water_land",
+      "name": "Water shapes the land",
+      "description": "Rivers, lakes and oceans, and how water and wind change the land.",
+      "subject": "science",
+      "strand": "earth and space",
+      "prereqs": [],
+      "aliases": [
+        "sci.earth.water-land"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 14,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.earth.weather",
+      "name": "Weather watchers",
+      "description": "Measure the weather and stay safe in storms.",
+      "subject": "science",
+      "strand": "earth and space",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 15,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.earth.resources",
+      "name": "Taking care of Earth",
+      "description": "Natural resources and how to save them.",
+      "subject": "science",
+      "strand": "earth and space",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 5,
+          "role": "concept"
+        },
+        {
+          "course": "science-2",
+          "lesson_number": 13,
+          "role": "concept"
+        },
+        {
+          "course": "science-2",
+          "lesson_number": 14,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.life.needs",
+      "name": "What living things need",
+      "description": "Food, water, air and shelter.",
+      "subject": "science",
+      "strand": "organisms",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 16,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.life.seasons",
+      "name": "Seasons and living things",
+      "description": "How weather and seasons change what plants and animals do.",
+      "subject": "science",
+      "strand": "organisms",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 16,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.life.food_chains",
+      "name": "Food chains",
+      "description": "Who eats what in nature.",
+      "subject": "science",
+      "strand": "organisms",
+      "prereqs": [],
+      "aliases": [
+        "sci.life.food-chains"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 17,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.life.plant_parts",
+      "name": "Plant parts",
+      "description": "Roots, stems, leaves and flowers help plants live.",
+      "subject": "science",
+      "strand": "organisms",
+      "prereqs": [],
+      "aliases": [
+        "sci.life.plant-parts"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 18,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.life.animal_parts",
+      "name": "Body parts that help",
+      "description": "How animal body parts help them live.",
+      "subject": "science",
+      "strand": "organisms",
+      "prereqs": [],
+      "aliases": [
+        "sci.life.animal-parts"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 19,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "sci.life.life_cycles",
+      "name": "Life cycles",
+      "description": "How living things grow and change.",
+      "subject": "science",
+      "strand": "organisms",
+      "prereqs": [],
+      "aliases": [
+        "sci.life.life-cycles"
+      ],
+      "sources": [
+        {
+          "course": "science-2",
+          "lesson_number": 20,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.geo.map_parts",
+      "name": "Map parts",
+      "description": "Title, compass rose and map key.",
+      "subject": "social",
+      "strand": "geography",
+      "prereqs": [],
+      "aliases": [
+        "soc.geo.map-parts"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 1,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.geo.map_use",
+      "name": "Use a map",
+      "description": "Find places and plan a trip on a map.",
+      "subject": "social",
+      "strand": "geography",
+      "prereqs": [],
+      "aliases": [
+        "soc.geo.map-use"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 1,
+          "role": "concept"
+        },
+        {
+          "course": "social-2",
+          "lesson_number": 2,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.geo.directions",
+      "name": "North, south, east, west",
+      "description": "Use directions to find your way.",
+      "subject": "social",
+      "strand": "geography",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 2,
+          "role": "concept"
+        },
+        {
+          "course": "social-2",
+          "lesson_number": 5,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.geo.continents_oceans",
+      "name": "Continents and oceans",
+      "description": "Name the big land and water on Earth.",
+      "subject": "social",
+      "strand": "geography",
+      "prereqs": [],
+      "aliases": [
+        "soc.geo.continents-oceans"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 3,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.geo.landforms",
+      "name": "Landforms and water",
+      "description": "Mountains, rivers, plains and islands.",
+      "subject": "social",
+      "strand": "geography",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 4,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.geo.where_we_live",
+      "name": "Where we live",
+      "description": "Find Texas, the United States, Canada and Mexico.",
+      "subject": "social",
+      "strand": "geography",
+      "prereqs": [],
+      "aliases": [
+        "soc.geo.where-we-live"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 5,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.civ.good_citizen",
+      "name": "Good citizens",
+      "description": "Help others, tell the truth and follow rules.",
+      "subject": "social",
+      "strand": "citizenship",
+      "prereqs": [],
+      "aliases": [
+        "soc.civ.good-citizen"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 6,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.civ.rules_laws",
+      "name": "Rules and laws",
+      "description": "Rules and laws keep us safe and fair.",
+      "subject": "social",
+      "strand": "government",
+      "prereqs": [],
+      "aliases": [
+        "soc.civ.rules-laws"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 7,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.civ.government",
+      "name": "What government does",
+      "description": "Government makes laws and runs services for everyone.",
+      "subject": "social",
+      "strand": "government",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 8,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.civ.community_helpers",
+      "name": "Community helpers",
+      "description": "Firefighters, teachers and others who serve us.",
+      "subject": "social",
+      "strand": "government",
+      "prereqs": [],
+      "aliases": [
+        "soc.civ.community-helpers"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 8,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.civ.leaders",
+      "name": "Mayor, governor, president",
+      "description": "Leaders of a city, a state and a country.",
+      "subject": "social",
+      "strand": "government",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 9,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.civ.voting",
+      "name": "Voting",
+      "description": "Voting is how a group makes a fair choice.",
+      "subject": "social",
+      "strand": "citizenship",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 9,
+          "role": "concept"
+        },
+        {
+          "course": "social-2",
+          "lesson_number": 10,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.civ.symbols",
+      "name": "Symbols",
+      "description": "Flags, the Alamo, the Liberty Bell and more.",
+      "subject": "social",
+      "strand": "citizenship",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 10,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.civ.pledges",
+      "name": "Pledges",
+      "description": "The pledges to the United States and Texas flags.",
+      "subject": "social",
+      "strand": "citizenship",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 10,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.hist.time_words",
+      "name": "Past, present, future",
+      "description": "Words for long ago, now and later.",
+      "subject": "social",
+      "strand": "history",
+      "prereqs": [],
+      "aliases": [
+        "soc.hist.time-words"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 11,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.hist.timelines",
+      "name": "Timelines",
+      "description": "Put events in order on a timeline.",
+      "subject": "social",
+      "strand": "history",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 12,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.hist.then_now",
+      "name": "Long ago and today",
+      "description": "How life then is like and unlike life now.",
+      "subject": "social",
+      "strand": "history",
+      "prereqs": [],
+      "aliases": [
+        "soc.hist.then-now"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 13,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.hist.figures",
+      "name": "People who made a difference",
+      "description": "People in history and what they did.",
+      "subject": "social",
+      "strand": "history",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 14,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.hist.holidays",
+      "name": "Holidays",
+      "description": "Holidays and why we celebrate them.",
+      "subject": "social",
+      "strand": "history",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 15,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.econ.needs_wants",
+      "name": "Needs and wants",
+      "description": "What we must have and what we would like.",
+      "subject": "social",
+      "strand": "economics",
+      "prereqs": [],
+      "aliases": [
+        "soc.econ.needs-wants"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 16,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.econ.goods_services",
+      "name": "Goods and services",
+      "description": "Things we buy and work people do for us.",
+      "subject": "social",
+      "strand": "economics",
+      "prereqs": [],
+      "aliases": [
+        "soc.econ.goods-services"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 17,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.econ.producers_consumers",
+      "name": "Producers and consumers",
+      "description": "Makers make things and buyers use them.",
+      "subject": "social",
+      "strand": "economics",
+      "prereqs": [],
+      "aliases": [
+        "soc.econ.producers-consumers"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 18,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.econ.work_income",
+      "name": "Work and income",
+      "description": "People work to earn money.",
+      "subject": "social",
+      "strand": "economics",
+      "prereqs": [],
+      "aliases": [
+        "soc.econ.work-income"
+      ],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 19,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.econ.scarcity",
+      "name": "Not enough for all",
+      "description": "When there is not enough, we must choose.",
+      "subject": "social",
+      "strand": "economics",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 20,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "soc.econ.saving",
+      "name": "Saving",
+      "description": "Save a little at a time for something you want.",
+      "subject": "social",
+      "strand": "economics",
+      "prereqs": [],
+      "sources": [
+        {
+          "course": "social-2",
+          "lesson_number": 20,
+          "role": "concept"
+        }
+      ]
+    },
+    {
+      "id": "craft.figurative",
+      "name": "Word pictures",
+      "description": "Spot words that paint a picture, like \"as quiet as a mouse\".",
+      "subject": "reading",
+      "strand": "author craft",
+      "prereqs": [
+        "craft.purpose"
+      ],
+      "sources": [
+        {
+          "course": "reading-2",
+          "lesson_number": 37,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 48,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 63,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 89,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 90,
+          "role": "practice"
+        }
+      ]
+    }
+  ]
+}

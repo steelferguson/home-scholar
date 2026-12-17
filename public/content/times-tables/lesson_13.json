@@ -1,0 +1,7 @@
+{
+  "type": "math_practice",
+  "title": "All Division",
+  "operation": "division",
+  "questions": 20,
+  "grid": "division"
+}

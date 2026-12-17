@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "type": "typing_practice",
+  "title": "G and H",
+  "stage": "home_row",
+  "new_keys": [
+    "g",
+    "h"
+  ],
+  "lines": [
+    "fff ggg fgf",
+    "jjj hhh jhj",
+    "gh gh hg hg",
+    "had has ash",
+    "glad flags",
+    "half a dash"
+  ],
+  "goal_accuracy": 90
+}

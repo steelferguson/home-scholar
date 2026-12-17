@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Commas in a List",
+  "icon": "🧺",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "comma"
+    },
+    {
+      "es": "list"
+    },
+    {
+      "es": "socks"
+    },
+    {
+      "es": "hats"
+    },
+    {
+      "es": "lions"
+    },
+    {
+      "es": "tigers"
+    },
+    {
+      "es": "bears"
+    },
+    {
+      "es": "run"
+    }
+  ],
+  "questions": [
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_series",
+      "sentence": "We saw lions tigers, and bears at the zoo.",
+      "fixes": [
+        {
+          "word": "lions",
+          "fix": "lions,",
+          "choices": [
+            "lions,",
+            "lions."
+          ]
+        }
+      ],
+      "why": "Put a comma after each thing in a list, before the and."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.commas_series",
+      "sentence": "I need a pencil___ a ruler, and glue.",
+      "choices": [
+        ".",
+        ","
+      ],
+      "answer": 1,
+      "why": "A comma comes after each thing in a list."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_series",
+      "sentence": "My favorite colors are red blue, and green.",
+      "fixes": [
+        {
+          "word": "red",
+          "fix": "red,",
+          "choices": [
+            "red,",
+            "red."
+          ]
+        }
+      ],
+      "why": "Put a comma after each thing in a list."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.commas_series",
+      "text": "Apples, bananas, and grapes.",
+      "answer": false,
+      "why": "It is a list, but it does not tell what happened."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_series",
+      "sentence": "Max Ava, and Leo played soccer.",
+      "fixes": [
+        {
+          "word": "Max",
+          "fix": "Max,",
+          "choices": [
+            "Max.",
+            "Max,"
+          ]
+        }
+      ],
+      "why": "Max, Ava, and Leo is a list of names. Each one gets a comma."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.commas_series",
+      "sentence": "We packed hats, sunscreen___ and towels.",
+      "choices": [
+        ",",
+        "?"
+      ],
+      "answer": 0,
+      "why": "A comma comes after each thing in a list."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.sentences",
+      "words": [
+        "Dad",
+        "fixed",
+        "the",
+        "sink."
+      ],
+      "prompt_en": "Tell what Dad did."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.commas_series",
+      "sentence": "At the farm we fed pigs, goats___ and chickens.",
+      "choices": [
+        ".",
+        ","
+      ],
+      "answer": 1,
+      "why": "A comma comes after each thing in a list."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_series",
+      "sentence": "I like to run jump, and climb.",
+      "fixes": [
+        {
+          "word": "run",
+          "fix": "run,",
+          "choices": [
+            "run,",
+            "run!"
+          ]
+        }
+      ],
+      "why": "Run, jump, and climb is a list. Each one gets a comma."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.commas_series",
+      "text": "We ate pizza, salad, and grapes.",
+      "answer": true,
+      "why": "It tells who (we) and what we did (ate), and the list has commas."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_series",
+      "sentence": "Mom bought eggs milk, and bread.",
+      "fixes": [
+        {
+          "word": "eggs",
+          "fix": "eggs,",
+          "choices": [
+            "eggs.",
+            "eggs,"
+          ]
+        }
+      ],
+      "why": "Eggs, milk, and bread is a list. Each one gets a comma."
+    }
+  ]
+}

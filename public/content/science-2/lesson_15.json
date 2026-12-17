@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Weather Watchers",
+  "unit": "Earth and Space",
+  "skills": [
+    "sci.earth.weather"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## What is weather?\n\nWeather is what the air outside is like: hot or cold, sunny or cloudy, windy or still, wet or dry. 🌦️",
+      "say": "What is weather? Weather is what the air outside is like: hot or cold, sunny or cloudy, windy or still, wet or dry."
+    },
+    {
+      "type": "text",
+      "md": "## Weather tools\n\nA **thermometer** measures how hot or cold it is. A **rain gauge** catches rain to measure it. A **wind vane** points to where the wind is coming from.",
+      "say": "Weather tools. A thermometer measures how hot or cold it is. A rain gauge catches rain to measure it. A wind vane points to where the wind is coming from."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "What does each tool measure?",
+      "props": {
+        "bins": [
+          {
+            "id": "temp",
+            "label": "Hot or cold"
+          },
+          {
+            "id": "rain",
+            "label": "Rain"
+          },
+          {
+            "id": "wind",
+            "label": "Wind"
+          }
+        ],
+        "cards": [
+          {
+            "label": "thermometer",
+            "pic": "thermometer",
+            "bin": "temp"
+          },
+          {
+            "label": "rain gauge",
+            "pic": "rain-gauge",
+            "bin": "rain"
+          },
+          {
+            "label": "wind vane",
+            "pic": "wind-vane",
+            "bin": "wind"
+          },
+          {
+            "label": "wind chime",
+            "emoji": "🎐",
+            "bin": "wind"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every tool."
+      },
+      "say": "What does each tool measure?"
+    },
+    {
+      "type": "widget",
+      "widget": "weather-chart",
+      "md": "This is one week of weather. Tap every day to count it in the chart.",
+      "props": {
+        "days": [
+          {
+            "day": "Mon",
+            "weather": "sunny",
+            "temp": 75
+          },
+          {
+            "day": "Tue",
+            "weather": "sunny",
+            "temp": 80
+          },
+          {
+            "day": "Wed",
+            "weather": "cloudy",
+            "temp": 70
+          },
+          {
+            "day": "Thu",
+            "weather": "rainy",
+            "temp": 60
+          },
+          {
+            "day": "Fri",
+            "weather": "rainy",
+            "temp": 65
+          },
+          {
+            "day": "Sat",
+            "weather": "sunny",
+            "temp": 85
+          },
+          {
+            "day": "Sun",
+            "weather": "cloudy",
+            "temp": 70
+          }
+        ],
+        "mode": "tally"
+      },
+      "goal": {
+        "type": "tallied",
+        "hint": "Tap every day once."
+      },
+      "say": "This is one week of weather. Tap every day to count it in the chart."
+    },
+    {
+      "type": "quiz",
+      "question": "How many sunny days were there?",
+      "choices": [
+        "2",
+        "4",
+        "3"
+      ],
+      "answer": 2,
+      "explain": "Monday, Tuesday and Saturday were sunny.",
+      "skill": "sci.earth.weather",
+      "say": "How many sunny days were there? 2. 4. 3."
+    },
+    {
+      "type": "widget",
+      "widget": "weather-chart",
+      "md": "Tap a day to see its thermometer. Find the warmest day.",
+      "props": {
+        "days": [
+          {
+            "day": "Mon",
+            "weather": "sunny",
+            "temp": 75
+          },
+          {
+            "day": "Tue",
+            "weather": "sunny",
+            "temp": 80
+          },
+          {
+            "day": "Wed",
+            "weather": "cloudy",
+            "temp": 70
+          },
+          {
+            "day": "Thu",
+            "weather": "rainy",
+            "temp": 60
+          },
+          {
+            "day": "Fri",
+            "weather": "rainy",
+            "temp": 65
+          },
+          {
+            "day": "Sat",
+            "weather": "sunny",
+            "temp": 85
+          },
+          {
+            "day": "Sun",
+            "weather": "cloudy",
+            "temp": 70
+          }
+        ],
+        "mode": "read"
+      },
+      "goal": {
+        "type": "warmest",
+        "hint": "Tap the day where the red line goes highest."
+      },
+      "say": "Tap a day to see its thermometer. Find the warmest day."
+    },
+    {
+      "type": "quiz",
+      "question": "Which day was the warmest?",
+      "choices": [
+        "Saturday",
+        "Thursday",
+        "Monday"
+      ],
+      "answer": 0,
+      "explain": "Saturday was 85 degrees, the highest this week.",
+      "skill": "sci.earth.weather",
+      "say": "Which day was the warmest? Saturday. Thursday. Monday."
+    },
+    {
+      "type": "text",
+      "md": "## Severe weather\n\nSometimes weather gets strong: thunderstorms ⛈️, tornadoes 🌪️, hurricanes and floods. Grown-ups watch the weather news so everyone can get ready.",
+      "say": "Severe weather. Sometimes weather gets strong: thunderstorms, tornadoes, hurricanes and floods. Grown-ups watch the weather news so everyone can get ready."
+    },
+    {
+      "type": "text",
+      "md": "## Staying safe\n\nWhen thunder roars, go indoors. 🏠 In a tornado warning, go to a small room in the middle of the house, away from windows. Stay with your grown-up and follow your family plan.",
+      "say": "Staying safe. When thunder roars, go indoors. In a tornado warning, go to a small room in the middle of the house, away from windows. Stay with your grown-up and follow your family plan."
+    },
+    {
+      "type": "quiz",
+      "question": "You hear thunder while you play outside. What should you do?",
+      "choices": [
+        "climb a tree",
+        "go inside",
+        "stay in the pool"
+      ],
+      "answer": 1,
+      "explain": "When thunder roars, go indoors.",
+      "skill": "sci.earth.weather",
+      "say": "You hear thunder while you play outside. What should you do? climb a tree. go inside. stay in the pool."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nScientists use tools to measure weather every day and record what they find.",
+      "say": "You did it! Scientists use tools to measure weather every day and record what they find."
+    }
+  ],
+  "activity": {
+    "title": "Backyard Weather Station",
+    "time": "10 minutes to set up, 2 minutes a day",
+    "materials": [
+      "a clear straight-sided jar and a ruler (rain gauge)",
+      "a ribbon tied to a stick (wind)",
+      "a thermometer if you have one",
+      "paper for a chart"
+    ],
+    "steps": [
+      "Put the jar outside in an open spot, away from the roof.",
+      "Push the stick into the ground. The ribbon shows the wind.",
+      "Each day at the same time, record: sunny, cloudy or rainy; the temperature; is the ribbon still or flapping?",
+      "After a week, count the sunny, cloudy and rainy days."
+    ],
+    "talk": "What weather did you have most? Did it match the weather report?",
+    "safety": "Do not go out to check the station when there is thunder or lightning."
+  }
+}

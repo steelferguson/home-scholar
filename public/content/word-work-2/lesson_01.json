@@ -1,0 +1,213 @@
+{
+  "type": "word_work",
+  "title": "Vowel teams: ai and ay",
+  "pattern": "ai and ay",
+  "week": 1,
+  "part": "learn",
+  "activities": [
+    {
+      "kind": "sort",
+      "skill": "phon.vowel_team",
+      "bins": [
+        {
+          "id": "ai",
+          "label": "ai",
+          "hint": "in the middle"
+        },
+        {
+          "id": "ay",
+          "label": "ay",
+          "hint": "at the end"
+        }
+      ],
+      "items": [
+        {
+          "word": "rain",
+          "bin": "ai"
+        },
+        {
+          "word": "tail",
+          "bin": "ai"
+        },
+        {
+          "word": "mail",
+          "bin": "ai"
+        },
+        {
+          "word": "wait",
+          "bin": "ai"
+        },
+        {
+          "word": "paint",
+          "bin": "ai"
+        },
+        {
+          "word": "day",
+          "bin": "ay"
+        },
+        {
+          "word": "stay",
+          "bin": "ay"
+        },
+        {
+          "word": "gray",
+          "bin": "ay"
+        },
+        {
+          "word": "away",
+          "bin": "ay"
+        },
+        {
+          "word": "today",
+          "bin": "ay"
+        }
+      ]
+    },
+    {
+      "kind": "build",
+      "skill": "phon.vowel_team",
+      "words": [
+        {
+          "word": "train",
+          "tiles": [
+            "tr",
+            "ai",
+            "n"
+          ],
+          "extra": [
+            "ay"
+          ],
+          "clue": "It rides on a track and goes choo choo."
+        },
+        {
+          "word": "play",
+          "tiles": [
+            "pl",
+            "ay"
+          ],
+          "extra": [
+            "ai"
+          ],
+          "clue": "What you do with your friends at recess."
+        },
+        {
+          "word": "snail",
+          "tiles": [
+            "sn",
+            "ai",
+            "l"
+          ],
+          "extra": [
+            "ay"
+          ],
+          "clue": "A slow animal that carries its shell."
+        },
+        {
+          "word": "stay",
+          "tiles": [
+            "st",
+            "ay"
+          ],
+          "extra": [
+            "ai"
+          ],
+          "clue": "Do not go. Please ____."
+        }
+      ]
+    },
+    {
+      "kind": "word_parts",
+      "skill": "phon.suffix",
+      "items": [
+        {
+          "base": "play",
+          "part": "-ing",
+          "result": "playing",
+          "result_choices": [
+            "playing",
+            "plaing",
+            "playying"
+          ],
+          "meaning_choices": [
+            "playing right now",
+            "played last week",
+            "will never play"
+          ],
+          "meaning_answer": 0
+        },
+        {
+          "base": "rain",
+          "part": "-ed",
+          "result": "rained",
+          "result_choices": [
+            "raind",
+            "rained",
+            "rainned"
+          ],
+          "meaning_choices": [
+            "it will rain later",
+            "it rained before now",
+            "it never rains"
+          ],
+          "meaning_answer": 1
+        },
+        {
+          "base": "paint",
+          "part": "-er",
+          "result": "painter",
+          "result_choices": [
+            "paintor",
+            "paintter",
+            "painter"
+          ],
+          "meaning_choices": [
+            "a kind of brush",
+            "a can of paint",
+            "a person who paints"
+          ],
+          "meaning_answer": 2
+        }
+      ]
+    },
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "rain",
+          "sentence": "The rain fell on our tent all night."
+        },
+        {
+          "word": "wait",
+          "sentence": "Please wait for me at the gate."
+        },
+        {
+          "word": "paint",
+          "sentence": "We used red paint on the fence."
+        },
+        {
+          "word": "train",
+          "sentence": "The train went into the long tunnel."
+        },
+        {
+          "word": "play",
+          "sentence": "Can you come out and play?"
+        },
+        {
+          "word": "stay",
+          "sentence": "The dog will stay on his bed."
+        },
+        {
+          "word": "gray",
+          "sentence": "A gray cloud covered the sun."
+        },
+        {
+          "word": "today",
+          "sentence": "Today is my sister's birthday."
+        }
+      ],
+      "count": 6,
+      "prompt": "Listen, then spell the word. Use the pattern you just practiced."
+    }
+  ]
+}

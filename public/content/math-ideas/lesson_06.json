@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "What Subtracting Means",
+  "skills": [
+    "facts.sub.meaning"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Subtracting means taking away\n\nYou have some. Some go away. How many are left?",
+      "say": "Subtracting means taking away. You have some. Some go away. How many are left?"
+    },
+    {
+      "type": "widget",
+      "widget": "counters",
+      "md": "8 apples. A hungry horse eats 3! Tap 3 apples to cross them out.",
+      "props": {
+        "mode": "take-away",
+        "total": 8,
+        "shape": "apple"
+      },
+      "goal": {
+        "type": "taken",
+        "value": 3,
+        "hint": "Tap 3 apples."
+      },
+      "say": "8 apples. A hungry horse eats 3! Tap 3 apples to cross them out."
+    },
+    {
+      "type": "text",
+      "md": "8 take away 3 leaves 5. The **-** sign means *take away*.",
+      "big": "8 - 3 = 5",
+      "say": "8 take away 3 leaves 5. The - sign means take away."
+    },
+    {
+      "type": "quiz",
+      "question": "What does - mean?",
+      "choices": [
+        "add",
+        "take away",
+        "is the same as"
+      ],
+      "answer": 1,
+      "explain": "- means take away.",
+      "skill": "facts.sub.meaning",
+      "say": "What does - mean?"
+    },
+    {
+      "type": "widget",
+      "widget": "counters",
+      "md": "10 fish. 4 swim away. Cross out 4.",
+      "props": {
+        "mode": "take-away",
+        "total": 10,
+        "shape": "fish"
+      },
+      "goal": {
+        "type": "taken",
+        "value": 4,
+        "hint": "Tap 4 fish."
+      },
+      "say": "10 fish. 4 swim away. Cross out 4."
+    },
+    {
+      "type": "number",
+      "question": "10 - 4 = ?",
+      "answer": 6,
+      "explain": "6 fish are left.",
+      "skill": "facts.sub.meaning",
+      "say": "10 - 4 = ?"
+    },
+    {
+      "type": "widget",
+      "widget": "ten-frame",
+      "md": "9 counters. Tap 5 of them to take them away.",
+      "props": {
+        "start": {
+          "a": 9
+        },
+        "fixed": false,
+        "add": "a"
+      },
+      "goal": {
+        "type": "total",
+        "value": 4,
+        "hint": "Take away 5 counters."
+      },
+      "say": "9 counters. Tap 5 of them to take them away."
+    },
+    {
+      "type": "number",
+      "question": "9 - 5 = ?",
+      "answer": 4,
+      "explain": "4 are left.",
+      "skill": "facts.sub.meaning",
+      "say": "9 - 5 = ?"
+    },
+    {
+      "type": "widget",
+      "widget": "number-bond",
+      "md": "7 is the whole. Take away 3. What part is left?",
+      "props": {
+        "whole": 7,
+        "parts": [
+          3,
+          4
+        ],
+        "missing": 1
+      },
+      "goal": {
+        "type": "solved",
+        "hint": "Tap the number for the empty circle."
+      },
+      "say": "7 is the whole. Take away 3. What part is left?"
+    },
+    {
+      "type": "quiz",
+      "question": "Mia has 6 stickers. She gives away all 6. How many are left?",
+      "choices": [
+        "6",
+        "12",
+        "0"
+      ],
+      "answer": 2,
+      "explain": "Take away all of them and 0 are left.",
+      "skill": "facts.sub.meaning",
+      "say": "Mia has 6 stickers. She gives away all 6. How many are left?"
+    },
+    {
+      "type": "text",
+      "md": "## Well done!\n\nSubtracting means taking away. The - sign tells you to subtract.",
+      "say": "Well done! Subtracting means taking away. The - sign tells you to subtract."
+    }
+  ]
+}

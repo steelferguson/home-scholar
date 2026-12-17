@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Build With Materials",
+  "unit": "Matter",
+  "skills": [
+    "sci.matter.combine",
+    "sci.matter.properties",
+    "sci.earth.resources"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Things are made of materials\n\nA **material** is what something is made of: wood, plastic, metal, glass, cloth. Many things use more than one! A pencil has wood, a dark middle for writing, and a rubber eraser. ✏️",
+      "say": "Things are made of materials. A material is what something is made of: wood, plastic, metal, glass, cloth. Many things use more than one! A pencil has wood, a dark middle for writing, and a rubber eraser."
+    },
+    {
+      "type": "text",
+      "md": "## Pick the right material\n\nWe choose materials for their properties. A window is glass so you can see through it. 🪟 A rain boot is rubber so water stays out. 🥾",
+      "say": "Pick the right material. We choose materials for their properties. A window is glass so you can see through it. A rain boot is rubber so water stays out."
+    },
+    {
+      "type": "quiz",
+      "question": "Why are windows made of glass?",
+      "choices": [
+        "glass is soft",
+        "you can see through glass",
+        "glass is bendy"
+      ],
+      "answer": 1,
+      "explain": "Glass lets light through, so you can see out.",
+      "skill": "sci.matter.properties",
+      "say": "Why are windows made of glass? glass is soft. you can see through glass. glass is bendy."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Which keep water out? Which soak it up?",
+      "props": {
+        "bins": [
+          {
+            "id": "out",
+            "label": "Keeps water out",
+            "emoji": "☂️"
+          },
+          {
+            "id": "soak",
+            "label": "Soaks it up",
+            "emoji": "🧽"
+          }
+        ],
+        "cards": [
+          {
+            "label": "umbrella",
+            "emoji": "☂️",
+            "bin": "out"
+          },
+          {
+            "label": "sponge",
+            "emoji": "🧽",
+            "bin": "soak"
+          },
+          {
+            "label": "rain boot",
+            "emoji": "🥾",
+            "bin": "out"
+          },
+          {
+            "label": "paper towel",
+            "emoji": "🧻",
+            "bin": "soak"
+          },
+          {
+            "label": "balloon",
+            "emoji": "🎈",
+            "bin": "out"
+          },
+          {
+            "label": "sock",
+            "emoji": "🧦",
+            "bin": "soak"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card. Would water soak in?"
+      },
+      "say": "Which keep water out? Which soak it up?"
+    },
+    {
+      "type": "text",
+      "md": "## Combine materials\n\nTo build something, put materials together. Craft sticks are **rigid**. Tape is **sticky**. Together they can make a bridge! 🌉",
+      "say": "Combine materials. To build something, put materials together. Craft sticks are rigid. Tape is sticky. Together they can make a bridge!"
+    },
+    {
+      "type": "widget",
+      "widget": "change-matter",
+      "md": "Mix beads and buttons together. Are they still the same stuff?",
+      "props": {
+        "object": "beads",
+        "ask": [
+          "same",
+          "back"
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap Mix it, then answer the questions."
+      },
+      "say": "Mix beads and buttons together. Are they still the same stuff?"
+    },
+    {
+      "type": "quiz",
+      "question": "You want a toy boat that floats and keeps water out. Which is best?",
+      "choices": [
+        "a paper towel",
+        "a sock",
+        "a plastic tub"
+      ],
+      "answer": 2,
+      "explain": "Plastic keeps water out. Paper towels and socks soak it up.",
+      "skill": "sci.matter.combine",
+      "say": "You want a toy boat that floats and keeps water out. Which is best? a paper towel. a sock. a plastic tub."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Some materials come from nature. Some are made by people.",
+      "props": {
+        "bins": [
+          {
+            "id": "nature",
+            "label": "From nature",
+            "emoji": "🌳"
+          },
+          {
+            "id": "made",
+            "label": "Made by people",
+            "emoji": "🏭"
+          }
+        ],
+        "cards": [
+          {
+            "label": "wood",
+            "emoji": "🪵",
+            "bin": "nature"
+          },
+          {
+            "label": "plastic cup",
+            "emoji": "🥤",
+            "bin": "made"
+          },
+          {
+            "label": "rock",
+            "emoji": "🪨",
+            "bin": "nature"
+          },
+          {
+            "label": "brick",
+            "emoji": "🧱",
+            "bin": "made"
+          },
+          {
+            "label": "seashell",
+            "emoji": "🐚",
+            "bin": "nature"
+          },
+          {
+            "label": "glass jar",
+            "emoji": "🫙",
+            "bin": "made"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card. Did people make it?"
+      },
+      "say": "Some materials come from nature. Some are made by people."
+    },
+    {
+      "type": "quiz",
+      "question": "Which material comes from trees?",
+      "choices": [
+        "wood",
+        "plastic",
+        "glass"
+      ],
+      "answer": 0,
+      "explain": "Wood comes from trees. It is a natural resource.",
+      "skill": "sci.earth.resources",
+      "say": "Which material comes from trees? wood. plastic. glass."
+    },
+    {
+      "type": "quiz",
+      "question": "A wall is made of bricks stuck together with cement. That is...",
+      "choices": [
+        "melting materials",
+        "combining materials",
+        "freezing materials"
+      ],
+      "answer": 1,
+      "explain": "Putting materials together to build something is combining them.",
+      "skill": "sci.matter.combine",
+      "say": "A wall is made of bricks stuck together with cement. That is... melting materials. combining materials. freezing materials."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nBuilders pick materials by their properties, then combine them to make something new.",
+      "say": "You did it! Builders pick materials by their properties, then combine them to make something new."
+    }
+  ],
+  "activity": {
+    "title": "Build a Bridge",
+    "time": "20 minutes",
+    "materials": [
+      "craft sticks or straws",
+      "tape",
+      "paper",
+      "two books the same size",
+      "pennies or small toys for weight"
+    ],
+    "steps": [
+      "Stand the books a hand apart. That is the river!",
+      "Build a bridge across with sticks, paper and tape.",
+      "Add pennies one at a time. How many before it sags?",
+      "Change your design and test it again."
+    ],
+    "talk": "Which material made your bridge stronger? Why do you think so?",
+    "safety": "Keep pennies away from babies and toddlers."
+  }
+}

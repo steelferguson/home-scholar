@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Breaking a Ten to Subtract",
+  "skills": [
+    "sub2.regroup"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Not enough ones?\n\n42 - 17. You need to take 7 ones, but there are only 2! Break a ten into 10 ones.",
+      "say": "Not enough ones. 42 - 17. You need to take 7 ones, but there are only 2! Break a ten into 10 ones."
+    },
+    {
+      "type": "widget",
+      "widget": "base-ten-blocks",
+      "md": "Tap **Break a ten**, then tap a ten.",
+      "props": {
+        "mode": "subtract",
+        "start": {
+          "tens": 4,
+          "ones": 2
+        }
+      },
+      "goal": {
+        "type": "breaks",
+        "value": 1,
+        "hint": "Tap Break a ten, then tap a rod."
+      },
+      "say": "Tap Break a ten, then tap a ten."
+    },
+    {
+      "type": "number",
+      "question": "Now there are 3 tens and how many ones?",
+      "answer": 12,
+      "explain": "2 ones and 10 more ones make 12 ones.",
+      "skill": "sub2.regroup",
+      "say": "Now there are 3 tens and how many ones?"
+    },
+    {
+      "type": "text",
+      "md": "## The number did not change\n\n4 tens and 2 ones is 42. 3 tens and 12 ones is 42 too!",
+      "big": "42 = 30 + 12",
+      "say": "The number did not change. 4 tens and 2 ones is 42. 3 tens and 12 ones is 42 too!"
+    },
+    {
+      "type": "widget",
+      "widget": "base-ten-blocks",
+      "md": "Now take away 17. That is 1 ten and 7 ones. Break a ten first.",
+      "props": {
+        "mode": "subtract",
+        "start": {
+          "tens": 4,
+          "ones": 2
+        }
+      },
+      "goal": {
+        "type": "taken",
+        "value": 17,
+        "hint": "Take away 1 ten and 7 ones."
+      },
+      "say": "Now take away 17. That is 1 ten and 7 ones. Break a ten first."
+    },
+    {
+      "type": "number",
+      "question": "42 - 17 = ?",
+      "answer": 25,
+      "explain": "2 tens and 5 ones are left. That is 25.",
+      "skill": "sub2.regroup",
+      "say": "42 - 17 = ?"
+    },
+    {
+      "type": "widget",
+      "widget": "base-ten-blocks",
+      "md": "Your turn: 53 - 28.",
+      "props": {
+        "mode": "subtract",
+        "start": {
+          "tens": 5,
+          "ones": 3
+        }
+      },
+      "goal": {
+        "type": "taken",
+        "value": 28,
+        "hint": "Break a ten. Then take away 2 tens and 8 ones."
+      },
+      "say": "Your turn: 53 - 28."
+    },
+    {
+      "type": "number",
+      "question": "53 - 28 = ?",
+      "answer": 25,
+      "explain": "53 - 28 = 25.",
+      "skill": "sub2.regroup",
+      "say": "53 - 28 = ?"
+    },
+    {
+      "type": "quiz",
+      "question": "For 36 - 14, do you need to break a ten?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "answer": 1,
+      "explain": "6 ones is enough to take away 4.",
+      "skill": "sub2.regroup",
+      "say": "For 36 - 14, do you need to break a ten?"
+    },
+    {
+      "type": "widget",
+      "widget": "base-ten-blocks",
+      "md": "30 - 6. There are zero ones! Break a ten.",
+      "props": {
+        "mode": "subtract",
+        "start": {
+          "tens": 3,
+          "ones": 0
+        }
+      },
+      "goal": {
+        "type": "taken",
+        "value": 6,
+        "hint": "Break a ten. Then take away 6 ones."
+      },
+      "say": "30 - 6. There are zero ones! Break a ten."
+    },
+    {
+      "type": "number",
+      "question": "30 - 6 = ?",
+      "answer": 24,
+      "explain": "2 tens and 4 ones are left.",
+      "skill": "sub2.regroup",
+      "say": "30 - 6 = ?"
+    },
+    {
+      "type": "text",
+      "md": "## Awesome!\n\nWhen there are not enough ones, break a ten into 10 ones.",
+      "say": "Awesome! When there are not enough ones, break a ten into 10 ones."
+    }
+  ]
+}

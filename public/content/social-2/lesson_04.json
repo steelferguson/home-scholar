@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Landforms and Water",
+  "skills": [
+    "soc.geo.landforms"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Landforms\n\nA **landform** is a shape of the land. Mountains, hills, valleys, plains, and islands are all landforms.",
+      "say": "Landforms A landform is a shape of the land. Mountains, hills, valleys, plains, and islands are all landforms."
+    },
+    {
+      "type": "text",
+      "md": "A **mountain** is very tall land. A **hill** is like a small mountain. A **plain** is wide, flat land. A **valley** is low land between hills or mountains.",
+      "say": "A mountain is very tall land. A hill is like a small mountain. A plain is wide, flat land. A valley is low land between hills or mountains."
+    },
+    {
+      "type": "text",
+      "md": "An **island** is land with water all around it.",
+      "say": "An island is land with water all around it."
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is a landform?",
+      "choices": [
+        "A lake",
+        "A mountain",
+        "A river"
+      ],
+      "answer": 1,
+      "explain": "A mountain is a shape of the land.",
+      "skill": "soc.geo.landforms",
+      "say": "Which one is a landform? A lake, A mountain, or A river?"
+    },
+    {
+      "type": "text",
+      "md": "## Bodies of water\n\nAn **ocean** is huge salt water. A **lake** is water with land all around it. A **river** is water that flows across the land.",
+      "say": "Bodies of water An ocean is huge salt water. A lake is water with land all around it. A river is water that flows across the land."
+    },
+    {
+      "type": "text",
+      "md": "A **gulf** is a big part of an ocean that goes into the land. Texas has a long coast on a gulf, with beaches!",
+      "say": "A gulf is a big part of an ocean that goes into the land. Texas has a long coast on a gulf, with beaches!"
+    },
+    {
+      "type": "widget",
+      "widget": "social-sort",
+      "md": "Is it land or water? Tap the right bin.",
+      "props": {
+        "bins": [
+          {
+            "id": "land",
+            "label": "Land",
+            "emoji": "⛰️"
+          },
+          {
+            "id": "water",
+            "label": "Water",
+            "emoji": "🌊"
+          }
+        ],
+        "items": [
+          {
+            "label": "Mountain",
+            "emoji": "🏔️",
+            "bin": "land"
+          },
+          {
+            "label": "Lake",
+            "emoji": "🛶",
+            "bin": "water"
+          },
+          {
+            "label": "Island",
+            "emoji": "🏝️",
+            "bin": "land",
+            "why": "An island is land with water all around it."
+          },
+          {
+            "label": "River",
+            "emoji": "🏞️",
+            "bin": "water"
+          },
+          {
+            "label": "Plain",
+            "emoji": "🌾",
+            "bin": "land",
+            "why": "A plain is wide, flat land."
+          },
+          {
+            "label": "Ocean",
+            "emoji": "🐳",
+            "bin": "water"
+          },
+          {
+            "label": "Hill",
+            "emoji": "⛰️",
+            "bin": "land"
+          }
+        ]
+      },
+      "say": "Is it land or water? Tap the right bin.",
+      "goal": {
+        "type": "sorted",
+        "hint": "Is it land or water? Tap a bin."
+      }
+    },
+    {
+      "type": "widget",
+      "widget": "map-explorer",
+      "md": "Find the land and water on Star Ranch.",
+      "props": {
+        "map": "ranch",
+        "tasks": [
+          {
+            "prompt": "Tap the hill.",
+            "target": "hill"
+          },
+          {
+            "prompt": "Tap the creek. A creek is a small river.",
+            "target": "creek"
+          },
+          {
+            "prompt": "Tap the stock pond. A pond is a small lake.",
+            "target": "pond"
+          }
+        ]
+      },
+      "say": "Find the land and water on Star Ranch.",
+      "goal": {
+        "type": "done",
+        "hint": "The legend shows each symbol."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Water with land all around it is a...",
+      "choices": [
+        "lake",
+        "gulf",
+        "river"
+      ],
+      "answer": 0,
+      "explain": "A lake has land all around it.",
+      "skill": "soc.geo.landforms",
+      "say": "Water with land all around it is a... lake, gulf, or river?"
+    },
+    {
+      "type": "quiz",
+      "question": "Land with water all around it is an...",
+      "choices": [
+        "ocean",
+        "island",
+        "valley"
+      ],
+      "answer": 1,
+      "explain": "An island has water all around it.",
+      "skill": "soc.geo.landforms",
+      "say": "Land with water all around it is an... ocean, island, or valley?"
+    },
+    {
+      "type": "text",
+      "md": "## Super!\n\nLandforms are shapes of land. Oceans, lakes, rivers, and gulfs are bodies of water.",
+      "say": "Super! Landforms are shapes of land. Oceans, lakes, rivers, and gulfs are bodies of water."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nBuild landforms with play dough or sand: a mountain, a hill, a valley, and an island in a pan of water. Name each one.",
+      "say": "Try it at home. Build landforms with play dough or sand: a mountain, a hill, a valley, and an island in a pan of water. Name each one."
+    }
+  ]
+}

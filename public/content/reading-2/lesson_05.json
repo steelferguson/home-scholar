@@ -1,0 +1,106 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Where Does Rain Come From?",
+  "genre": "informational",
+  "icon": "🌧️",
+  "lexile_estimate": 540,
+  "word_count": 177,
+  "skills": [
+    "info.cause_effect",
+    "comp.evidence",
+    "info.order",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Have you ever wondered where rain comes from? The answer starts with the sun. The water on Earth is always moving in a big circle called the water cycle."
+    },
+    {
+      "id": "p2",
+      "text": "First, the sun warms up water in oceans, lakes, and even puddles. The warm water slowly turns into a gas called water vapor. You cannot see water vapor, but it floats up into the sky. This step is called evaporation."
+    },
+    {
+      "id": "p3",
+      "text": "High in the sky, the air is cold. The cold air cools the water vapor, and it turns back into tiny drops of water. Millions of these drops crowd together to make a cloud. This step is called condensation."
+    },
+    {
+      "id": "p4",
+      "text": "The drops in a cloud bump into each other and join to make bigger drops. When the drops get too heavy to float, they fall to the ground as rain. This step is called precipitation."
+    },
+    {
+      "id": "p5",
+      "text": "The rain fills up the oceans, lakes, and puddles again. Then the sun warms the water, and the cycle starts over. The water in your glass might have been inside a cloud last week!"
+    }
+  ],
+  "glossary": {
+    "evaporation": "when warm water turns into a gas and floats up",
+    "condensation": "when water vapor cools and turns back into drops",
+    "precipitation": "water that falls from clouds, like rain or snow"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.cause_effect",
+      "prompt": "What makes the drops in a cloud fall as rain?",
+      "choices": [
+        "The wind blows them all down.",
+        "They get too heavy to float.",
+        "The hot sun pushes them down."
+      ],
+      "answer": 1,
+      "evidence": "p4.s2"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that tells how a cloud is made.",
+      "answer": "p3.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "You can see water vapor floating up.",
+      "answer": "no",
+      "evidence": "p2.s3"
+    },
+    {
+      "id": "q4",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put the steps of the water cycle in order.",
+      "items": [
+        "The sun warms the water.",
+        "Water vapor floats up into the sky.",
+        "Tiny drops crowd together to make a cloud.",
+        "Heavy drops fall as rain."
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What is \"evaporation\"?",
+      "word": "evaporation",
+      "choices": [
+        "warm water turning into a gas and floating up",
+        "rain falling down from a cloud",
+        "water freezing into ice"
+      ],
+      "answer": 0,
+      "evidence": "p2"
+    },
+    {
+      "id": "q6",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Rain clouds are always gray.",
+      "answer": "not_said",
+      "evidence": "p3"
+    }
+  ]
+}

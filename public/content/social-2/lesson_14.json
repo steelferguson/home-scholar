@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "People Who Made a Difference",
+  "skills": [
+    "soc.hist.figures"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Heroes of history\n\nSome people in history did brave and important things. Their work still helps us today.",
+      "say": "Heroes of history Some people in history did brave and important things. Their work still helps us today."
+    },
+    {
+      "type": "widget",
+      "widget": "symbols",
+      "md": "Tap each card to learn about a person.",
+      "props": {
+        "cards": [
+          {
+            "name": "George Washington",
+            "emoji": "🎖️",
+            "meaning": "He led the army in the American Revolution and was the first President of the United States."
+          },
+          {
+            "name": "Abraham Lincoln",
+            "emoji": "🎩",
+            "meaning": "The 16th President. He kept the country together during the Civil War and worked to end slavery."
+          },
+          {
+            "name": "Sam Houston",
+            "emoji": "⭐",
+            "meaning": "He led the Texas army to win independence in 1836. He was president of the Republic of Texas and later governor of Texas."
+          },
+          {
+            "name": "Martin Luther King Jr.",
+            "emoji": "🕊️",
+            "meaning": "He worked in peaceful ways so that all people would be treated fairly and equally."
+          }
+        ]
+      },
+      "say": "Tap each card to learn about a person.",
+      "goal": {
+        "type": "all-flipped",
+        "hint": "Tap all 4 cards."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Who was the first President of the United States?",
+      "choices": [
+        "Abraham Lincoln",
+        "George Washington",
+        "Sam Houston"
+      ],
+      "answer": 1,
+      "explain": "George Washington was the first President.",
+      "skill": "soc.hist.figures",
+      "say": "Who was the first President of the United States? Abraham Lincoln, George Washington, or Sam Houston?"
+    },
+    {
+      "type": "text",
+      "md": "The city of **Houston** is named after Sam Houston!",
+      "say": "The city of Houston is named after Sam Houston!"
+    },
+    {
+      "type": "widget",
+      "widget": "symbols",
+      "md": "Meet two more people who made a difference.",
+      "props": {
+        "cards": [
+          {
+            "name": "Amelia Earhart",
+            "emoji": "✈️",
+            "meaning": "A pilot. In 1932 she became the first woman to fly alone across the Atlantic Ocean."
+          },
+          {
+            "name": "Thurgood Marshall",
+            "emoji": "⚖️",
+            "meaning": "A lawyer who fought for fair laws. He became the first African American judge on the United States Supreme Court."
+          }
+        ]
+      },
+      "say": "Meet two more people who made a difference.",
+      "goal": {
+        "type": "all-flipped",
+        "hint": "Tap both cards."
+      }
+    },
+    {
+      "type": "widget",
+      "widget": "who-does-it",
+      "md": "Match each person to what they did.",
+      "props": {
+        "leftTitle": "Person",
+        "rightTitle": "What they did",
+        "pairs": [
+          {
+            "left": {
+              "label": "George Washington",
+              "emoji": "🎖️"
+            },
+            "right": {
+              "label": "First President"
+            }
+          },
+          {
+            "left": {
+              "label": "Sam Houston",
+              "emoji": "⭐"
+            },
+            "right": {
+              "label": "Led Texas to independence"
+            }
+          },
+          {
+            "left": {
+              "label": "Amelia Earhart",
+              "emoji": "✈️"
+            },
+            "right": {
+              "label": "Flew alone across an ocean"
+            }
+          },
+          {
+            "left": {
+              "label": "Martin Luther King Jr.",
+              "emoji": "🕊️"
+            },
+            "right": {
+              "label": "Worked peacefully for fair treatment"
+            }
+          }
+        ]
+      },
+      "say": "Match each person to what they did.",
+      "goal": {
+        "type": "matched",
+        "hint": "Tap a person, then tap what they did."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Martin Luther King Jr. wanted all people to be treated...",
+      "choices": [
+        "fairly and equally",
+        "like kings",
+        "the same as robots"
+      ],
+      "answer": 0,
+      "explain": "He worked for fair and equal treatment for everyone.",
+      "skill": "soc.hist.figures",
+      "say": "Martin Luther King Jr. wanted all people to be treated... fairly and equally, like kings, or the same as robots?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which person helped Texas win its independence?",
+      "choices": [
+        "Amelia Earhart",
+        "Thurgood Marshall",
+        "Sam Houston"
+      ],
+      "answer": 2,
+      "explain": "Sam Houston led the Texas army in 1836.",
+      "skill": "soc.hist.figures",
+      "say": "Which person helped Texas win its independence? Amelia Earhart, Thurgood Marshall, or Sam Houston?"
+    },
+    {
+      "type": "text",
+      "md": "## You can make a difference too!\n\nThese people were brave, worked hard, and helped others.",
+      "say": "You can make a difference too! These people were brave, worked hard, and helped others."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nPick one of these people and find a library book about them. Talk about it: what was brave about what they did?",
+      "say": "Try it at home. Pick one of these people and find a library book about them. Talk about it: what was brave about what they did?"
+    }
+  ]
+}

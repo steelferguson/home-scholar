@@ -1,0 +1,124 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Saturday at the Farmers Market",
+  "genre": "poem",
+  "icon": "🍑",
+  "lexile_estimate": 590,
+  "word_count": 223,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "lit.poetry",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "On Saturday, we take a bag\nand walk down to the square,\nwhere farmers park their dusty trucks\nand set up tables there."
+    },
+    {
+      "id": "p2",
+      "text": "A lady sells her honey jars,\nall golden in the sun.\nHer bees made every drop, she says.\nShe lets me taste just one."
+    },
+    {
+      "id": "p3",
+      "text": "A farmer stacks his peaches high,\nall fuzzy, sweet, and round.\nHe grew them in the Hill Country.\nThey're the best for miles around."
+    },
+    {
+      "id": "p4",
+      "text": "A baker with flour on his nose\nsells loaves of crusty bread.\nA girl sells eggs her hens have laid.\n(One hen rides on her head!)"
+    },
+    {
+      "id": "p5",
+      "text": "A fiddler plays a toe-tap tune.\nHe has no goods to sell.\nHis music is a service, though,\nso Mom drops in a dime as well."
+    },
+    {
+      "id": "p6",
+      "text": "Then comes the hardest part of all.\nMy dollar's in my fist.\nI want the honey, bread, and peach,\nand more things on my list."
+    },
+    {
+      "id": "p7",
+      "text": "My dollar will not stretch that far.\nIt cannot buy it all.\nSo I must choose just one of them.\nIt is a tricky call."
+    },
+    {
+      "id": "p8",
+      "text": "I think and think. I walk around.\nI sniff the bread once more.\nAnd then I buy a peach so ripe,\nthe juice drips to the floor."
+    },
+    {
+      "id": "p9",
+      "text": "I eat it slowly, bite by bite,\nand lick my sticky chin.\nNext Saturday, I'll pick the bread,\nand then we'll come again!"
+    }
+  ],
+  "glossary": {
+    "crusty": "having a hard, crunchy outside",
+    "fiddler": "a person who plays the fiddle, or violin",
+    "ripe": "ready to eat",
+    "Hill Country": "a hilly part of central Texas"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Which sentence tells you the fiddler gives a service, not goods? Tap it.",
+      "answer": "p5.s3"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The child buys a jar of honey.",
+      "answer": "no",
+      "evidence": "p8.s4"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The market is also open on Sundays.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why does the child have to choose just one thing?",
+      "choices": [
+        "Mom says kids may buy only one thing.",
+        "One dollar is not enough for everything.",
+        "The farmers have only one of each thing."
+      ],
+      "answer": 1,
+      "evidence": "p7.s1"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "lit.poetry",
+      "prompt": "Which two words rhyme in the poem?",
+      "choices": [
+        "bread and head",
+        "honey and jars",
+        "peach and floor"
+      ],
+      "answer": 0,
+      "evidence": "p4"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The baker sells \"crusty\" bread. What does crusty mean?",
+      "word": "crusty",
+      "choices": [
+        "soft and squishy all the way through",
+        "old and full of holes",
+        "hard and crunchy on the outside"
+      ],
+      "answer": 2,
+      "evidence": "p4"
+    }
+  ]
+}

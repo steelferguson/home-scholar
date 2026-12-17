@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Plant Parts",
+  "unit": "Living Things",
+  "skills": [
+    "sci.life.plant-parts"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Plants have parts\n\nEach part of a plant has a job that helps the plant live and grow. 🌷",
+      "say": "Plants have parts. Each part of a plant has a job that helps the plant live and grow."
+    },
+    {
+      "type": "widget",
+      "widget": "label-diagram",
+      "md": "Tap each ? and pick its name.",
+      "props": {
+        "diagram": "plant"
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap a ? on the plant, then tap its name."
+      },
+      "say": "Tap each? and pick its name."
+    },
+    {
+      "type": "quiz",
+      "question": "Which part takes in water from the soil?",
+      "choices": [
+        "the flower",
+        "the roots",
+        "the leaf"
+      ],
+      "answer": 1,
+      "explain": "Roots hold the plant in the soil and take in water.",
+      "skill": "sci.life.plant-parts",
+      "say": "Which part takes in water from the soil? the flower. the roots. the leaf."
+    },
+    {
+      "type": "text",
+      "md": "## Leaves make food\n\nLeaves catch sunlight. They use it with air and water to make food for the plant. 🍃",
+      "say": "Leaves make food. Leaves catch sunlight. They use it with air and water to make food for the plant."
+    },
+    {
+      "type": "quiz",
+      "question": "Which part makes food for the plant?",
+      "choices": [
+        "the roots",
+        "the seeds",
+        "the leaves"
+      ],
+      "answer": 2,
+      "explain": "Leaves use sunlight to make food.",
+      "skill": "sci.life.plant-parts",
+      "say": "Which part makes food for the plant? the roots. the seeds. the leaves."
+    },
+    {
+      "type": "text",
+      "md": "## Stems carry water\n\nThe stem holds the plant up. It carries water from the roots up to the leaves, like a straw. 🥤",
+      "say": "Stems carry water. The stem holds the plant up. It carries water from the roots up to the leaves, like a straw."
+    },
+    {
+      "type": "widget",
+      "widget": "label-diagram",
+      "md": "Find each part on the plant.",
+      "props": {
+        "diagram": "plant",
+        "mode": "find",
+        "parts": [
+          "stem",
+          "flower",
+          "roots",
+          "leaf"
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap the part the words ask for."
+      },
+      "say": "Find each part on the plant."
+    },
+    {
+      "type": "text",
+      "md": "## Flowers make seeds\n\nFlowers make **seeds**. A seed can grow into a new plant. 🌻 Many plants keep their seeds inside a fruit, like an apple! 🍎",
+      "say": "Flowers make seeds. Flowers make seeds. A seed can grow into a new plant. Many plants keep their seeds inside a fruit, like an apple!"
+    },
+    {
+      "type": "quiz",
+      "question": "Where do a plant's seeds come from?",
+      "choices": [
+        "its flowers",
+        "its roots",
+        "the rocks"
+      ],
+      "answer": 0,
+      "explain": "Flowers make seeds.",
+      "skill": "sci.life.plant-parts",
+      "say": "Where do a plant's seeds come from? its flowers. its roots. the rocks."
+    },
+    {
+      "type": "quiz",
+      "question": "A cactus has a thick stem that stores water. That helps it live in a...",
+      "choices": [
+        "snowy forest",
+        "dry desert",
+        "deep ocean"
+      ],
+      "answer": 1,
+      "explain": "Stored water helps a cactus live where it rarely rains.",
+      "skill": "sci.life.plant-parts",
+      "say": "A cactus has a thick stem that stores water. That helps it live in a... snowy forest. dry desert. deep ocean."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nRoots, stem, leaves and flowers each have a job.",
+      "say": "You did it! Roots, stem, leaves and flowers each have a job."
+    }
+  ],
+  "activity": {
+    "title": "Colorful Celery",
+    "time": "5 minutes, then wait a day",
+    "materials": [
+      "a stalk of celery with leaves",
+      "a clear glass of water",
+      "food coloring"
+    ],
+    "steps": [
+      "Add several drops of food coloring to the water.",
+      "A grown-up trims the bottom of the celery. Stand it in the glass.",
+      "Wait one day. Look at the leaves.",
+      "A grown-up cuts the stalk across. Look for colored dots."
+    ],
+    "talk": "How did the color get all the way up to the leaves? Which plant part did that?",
+    "safety": "A grown-up does the cutting. Food coloring can stain clothes."
+  }
+}

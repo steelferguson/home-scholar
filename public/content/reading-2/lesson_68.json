@@ -1,0 +1,129 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "A Food Chain in the Gulf",
+  "genre": "informational",
+  "icon": "🦈",
+  "lexile_estimate": 625,
+  "word_count": 300,
+  "skills": [
+    "info.order",
+    "comp.evidence",
+    "vocab.context",
+    "comp.inference",
+    "craft.purpose"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Along the coast of Texas lies a huge body of salt water called the Gulf. It is home to dolphins, crabs, sea turtles, and more than a thousand kinds of fish. Like every place where living things are found, the Gulf has food chains."
+    },
+    {
+      "id": "p2",
+      "text": "A food chain in the sea starts with something you can hardly see. The water is full of tiny living things called plankton. Some plankton are like plants. They use sunlight to make their own food, so they are producers. Millions of them could fit in one bucket of seawater."
+    },
+    {
+      "id": "p3",
+      "text": "Small, silvery fish called menhaden swim with their mouths open. As water flows through, they strain out the plankton and swallow it. Menhaden swim in a big group called a school, and one school can have thousands of fish."
+    },
+    {
+      "id": "p4",
+      "text": "Next comes a hungry brown pelican. It flies over the water until it spots a school of menhaden. Then it tucks in its wings and dives straight down. Splash! It scoops up fish in the stretchy pouch under its beak, drains out the water, and swallows the fish whole."
+    },
+    {
+      "id": "p5",
+      "text": "So the chain goes like this. The Sun gives energy to the plankton. The plankton feed the menhaden. Then the menhaden feed the pelican. Energy passes from one link to the next."
+    },
+    {
+      "id": "p6",
+      "text": "Here is a surprise. The biggest fish in the world, the whale shark, also eats plankton! Whale sharks swim in the Gulf, too. A whale shark can be as long as a school bus, but it eats some of the tiniest living things in the sea. It gulps huge mouthfuls of water and filters out its food."
+    },
+    {
+      "id": "p7",
+      "text": "Trash in the water can harm the living things in a food chain. Keeping beaches and water clean helps every link, from the tiniest plankton to the biggest shark."
+    }
+  ],
+  "glossary": {
+    "plankton": "tiny living things that float in water",
+    "strain": "catch the solid bits and let the water pass through",
+    "school": "a big group of fish swimming together",
+    "pouch": "a stretchy bag of skin"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put the food chain in order, starting with the Sun.",
+      "items": [
+        "The Sun shines on the water.",
+        "Plankton make their own food.",
+        "Menhaden eat the plankton.",
+        "A pelican eats the menhaden."
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why are some plankton called producers? Tap the sentence that tells you.",
+      "answer": "p2.s4"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The whale shark is the smallest fish in the world.",
+      "answer": "no",
+      "evidence": "p6.s2"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Brown pelicans build their nests on islands.",
+      "answer": "not_said",
+      "evidence": "p4"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What is a \"school\" of menhaden?",
+      "word": "school",
+      "choices": [
+        "a big group of fish swimming together",
+        "a building where young fish go to learn",
+        "a kind of tiny plant in the sea"
+      ],
+      "answer": 0,
+      "evidence": "p3"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "What might happen to the pelicans if there were far fewer menhaden?",
+      "choices": [
+        "They would start eating plankton.",
+        "They would have less food to eat.",
+        "They would grow bigger pouches."
+      ],
+      "answer": 1,
+      "evidence": "p5.s4"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "craft.purpose",
+      "prompt": "Why did the author write the last paragraph?",
+      "choices": [
+        "to explain how a pelican dives",
+        "to tell a funny story about sharks",
+        "to ask people to keep the Gulf clean"
+      ],
+      "answer": 2,
+      "evidence": "p7"
+    }
+  ]
+}

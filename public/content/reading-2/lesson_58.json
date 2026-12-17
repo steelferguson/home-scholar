@@ -1,0 +1,117 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Coins in Your Pocket",
+  "genre": "informational",
+  "icon": "🪙",
+  "lexile_estimate": 565,
+  "word_count": 273,
+  "skills": [
+    "comp.evidence",
+    "info.order",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Shake a piggy bank, and you will probably hear coins. In the United States, the four coins people use most are the penny, the nickel, the dime, and the quarter. Each one is worth a different amount. Each one also has a famous president on the front."
+    },
+    {
+      "id": "p2",
+      "text": "The penny is worth one cent. It is the only one of the four coins that is a copper color. Abraham Lincoln, the sixteenth president, is on the front."
+    },
+    {
+      "id": "p3",
+      "text": "The nickel is worth five cents. That means five pennies are worth the same as one nickel. Thomas Jefferson, the third president, is on the front of the nickel."
+    },
+    {
+      "id": "p4",
+      "text": "The dime is worth ten cents. Here is a surprise: the dime is the smallest of the four coins, even though it is worth more than a penny or a nickel. You cannot tell what a coin is worth just by its size! Franklin D. Roosevelt, the thirty-second president, is on the dime."
+    },
+    {
+      "id": "p5",
+      "text": "The quarter is worth twenty-five cents. It is the biggest of the four coins. George Washington, the first president, is on the front. Four quarters are worth one dollar."
+    },
+    {
+      "id": "p6",
+      "text": "You can write an amount of money in cents with the cent sign, like this: 25¢. You can also write it with a dollar sign and a dot called a decimal point, like this: $0.25. One dollar is the same as 100 cents, so you write it as $1.00."
+    },
+    {
+      "id": "p7",
+      "text": "To count a pile of coins, start with the coins worth the most. Say you have one quarter, one dime, and two pennies. Count 25, then 35, then 36, then 37. That is 37 cents!"
+    }
+  ],
+  "glossary": {
+    "worth": "equal to an amount of money",
+    "copper": "a shiny, reddish-brown metal",
+    "decimal point": "a dot used when writing dollars and cents"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Find the sentence that tells you a coin's size does not show what it is worth. Tap it.",
+      "answer": [
+        "p4.s3",
+        "p4.s2"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "George Washington is on the front of the nickel.",
+      "answer": "no",
+      "evidence": "p3.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Pennies were first made more than 200 years ago.",
+      "answer": "not_said",
+      "evidence": "p2"
+    },
+    {
+      "id": "q4",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put the coins in order from the one worth the least to the one worth the most.",
+      "items": [
+        "penny",
+        "nickel",
+        "dime",
+        "quarter"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Ana has two dimes and one nickel. How much money does she have?",
+      "choices": [
+        "25 cents",
+        "3 cents",
+        "21 cents"
+      ],
+      "answer": 0,
+      "evidence": "p4.s1"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Each coin is \"worth\" a different amount. What does worth mean here?",
+      "word": "worth",
+      "choices": [
+        "made out of shiny metal",
+        "very heavy to carry",
+        "equal to an amount of money"
+      ],
+      "answer": 2,
+      "evidence": "p1"
+    }
+  ]
+}

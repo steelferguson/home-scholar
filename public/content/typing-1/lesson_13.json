@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "type": "typing_practice",
+  "title": "Short Words",
+  "stage": "words",
+  "new_keys": [],
+  "lines": [
+    "cat dog sun",
+    "hat map bug",
+    "red big wet",
+    "jam pig fox",
+    "cup net box",
+    "run hop sit"
+  ],
+  "goal_accuracy": 90
+}

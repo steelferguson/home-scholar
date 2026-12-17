@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Names, Days and Months",
+  "icon": "📅",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "Monday"
+    },
+    {
+      "es": "Friday"
+    },
+    {
+      "es": "June"
+    },
+    {
+      "es": "Texas"
+    },
+    {
+      "es": "Austin"
+    },
+    {
+      "es": "Sam"
+    },
+    {
+      "es": "Rover"
+    },
+    {
+      "es": "October"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "gram.proper_nouns",
+      "prompt": "Common or proper? A proper noun is a special name. It starts with a capital.",
+      "bins": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "items": [
+        {
+          "word": "city",
+          "bin": "Common noun"
+        },
+        {
+          "word": "dog",
+          "bin": "Common noun"
+        },
+        {
+          "word": "day",
+          "bin": "Common noun"
+        },
+        {
+          "word": "river",
+          "bin": "Common noun"
+        },
+        {
+          "word": "Austin",
+          "bin": "Proper noun"
+        },
+        {
+          "word": "Rover",
+          "bin": "Proper noun"
+        },
+        {
+          "word": "Monday",
+          "bin": "Proper noun"
+        },
+        {
+          "word": "Texas",
+          "bin": "Proper noun"
+        }
+      ]
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.proper_nouns",
+      "sentence": "We go to the zoo on saturday.",
+      "fixes": [
+        {
+          "word": "saturday.",
+          "fix": "Saturday.",
+          "choices": [
+            "SATURDAY.",
+            "Saturday."
+          ]
+        }
+      ],
+      "why": "Days of the week are proper nouns. They start with a capital letter."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.proper_nouns",
+      "sentence": "We swim every ___ in the summer.",
+      "choices": [
+        "Friday",
+        "friday"
+      ],
+      "answer": 0,
+      "why": "Days of the week start with a capital letter."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.proper_nouns",
+      "sentence": "My birthday is in june.",
+      "fixes": [
+        {
+          "word": "june.",
+          "fix": "June.",
+          "choices": [
+            "june!",
+            "June."
+          ]
+        }
+      ],
+      "why": "Months are proper nouns. They start with a capital letter."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.proper_nouns",
+      "sentence": "Our dog ___ loves to dig.",
+      "choices": [
+        "Biscuit",
+        "biscuit"
+      ],
+      "answer": 0,
+      "why": "A pet’s name is a proper noun. It starts with a capital letter."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.proper_nouns",
+      "prompt": "Sort the days and the months.",
+      "bins": [
+        "Day",
+        "Month"
+      ],
+      "items": [
+        {
+          "word": "Monday",
+          "bin": "Day"
+        },
+        {
+          "word": "Tuesday",
+          "bin": "Day"
+        },
+        {
+          "word": "Friday",
+          "bin": "Day"
+        },
+        {
+          "word": "March",
+          "bin": "Month"
+        },
+        {
+          "word": "July",
+          "bin": "Month"
+        },
+        {
+          "word": "October",
+          "bin": "Month"
+        }
+      ]
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.proper_nouns",
+      "sentence": "My friend sam lives in austin.",
+      "fixes": [
+        {
+          "word": "sam",
+          "fix": "Sam",
+          "choices": [
+            "SAM",
+            "Sam"
+          ]
+        },
+        {
+          "word": "austin.",
+          "fix": "Austin.",
+          "choices": [
+            "Austin.",
+            "austin!"
+          ]
+        }
+      ],
+      "why": "Names of people and cities are proper nouns. They start with capital letters."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.proper_nouns",
+      "sentence": "School starts again in ___.",
+      "choices": [
+        "january",
+        "January"
+      ],
+      "answer": 1,
+      "why": "Months start with a capital letter."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.proper_nouns",
+      "words": [
+        "We",
+        "visited",
+        "Grandma",
+        "on",
+        "Sunday."
+      ],
+      "prompt_en": "Tell who we visited and when."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.proper_nouns",
+      "sentence": "Halloween is in october.",
+      "fixes": [
+        {
+          "word": "october.",
+          "fix": "October.",
+          "choices": [
+            "October.",
+            "OCTOBER."
+          ]
+        }
+      ],
+      "why": "Months start with a capital letter."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.proper_nouns",
+      "text": "On Monday morning.",
+      "answer": false,
+      "why": "It tells when, but not who or what happened."
+    }
+  ]
+}

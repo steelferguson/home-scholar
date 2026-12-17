@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Making a Graph",
+  "skills": [
+    "data.graph"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Make a graph\n\nFirst count the data. Then build a bar for each group. Then ask questions!",
+      "say": "Make a graph. First count the data. Then build a bar for each group. Then ask questions!"
+    },
+    {
+      "type": "widget",
+      "widget": "graph-builder",
+      "md": "Kids at the park. Tap each one to put it on the graph.",
+      "props": {
+        "kind": "bar",
+        "title": "At the park",
+        "max": 8,
+        "categories": [
+          {
+            "label": "Swing",
+            "emoji": "🛝"
+          },
+          {
+            "label": "Slide",
+            "emoji": "🏃"
+          },
+          {
+            "label": "Sand",
+            "emoji": "🏖️"
+          }
+        ],
+        "story": [
+          "Swing",
+          "Slide",
+          "Swing",
+          "Sand",
+          "Swing",
+          "Slide",
+          "Swing",
+          "Sand",
+          "Swing",
+          "Slide"
+        ],
+        "questions": [
+          {
+            "question": "How many more on the swings than the slide?",
+            "choices": [
+              "2",
+              "3",
+              "5"
+            ],
+            "answer": 0
+          },
+          {
+            "question": "How many fewer in the sand than on the swings?",
+            "choices": [
+              "2",
+              "5",
+              "3"
+            ],
+            "answer": 2
+          }
+        ]
+      },
+      "goal": {
+        "type": "answered",
+        "hint": "Tap every kid, then answer."
+      },
+      "say": "Kids at the park. Tap each one to put it on the graph."
+    },
+    {
+      "type": "widget",
+      "widget": "graph-builder",
+      "md": "Make the bars: Pizza 4, Tacos 6, Salad 2, Soup 5.",
+      "props": {
+        "kind": "bar",
+        "title": "Favorite lunch",
+        "max": 8,
+        "categories": [
+          {
+            "label": "Pizza",
+            "emoji": "🍕"
+          },
+          {
+            "label": "Tacos",
+            "emoji": "🌮"
+          },
+          {
+            "label": "Salad",
+            "emoji": "🥗"
+          },
+          {
+            "label": "Soup",
+            "emoji": "🍲"
+          }
+        ]
+      },
+      "goal": {
+        "type": "values",
+        "values": [
+          4,
+          6,
+          2,
+          5
+        ],
+        "hint": "Use + under each lunch: Pizza 4, Tacos 6, Salad 2, Soup 5."
+      },
+      "say": "Make the bars: Pizza 4, Tacos 6, Salad 2, Soup 5."
+    },
+    {
+      "type": "number",
+      "question": "From the lunch graph: how many more chose tacos than salad?",
+      "answer": 4,
+      "explain": "6 - 2 = 4.",
+      "skill": "data.graph",
+      "say": "From the lunch graph: how many more chose tacos than salad?"
+    },
+    {
+      "type": "number",
+      "question": "How many kids chose pizza or soup?",
+      "answer": 9,
+      "explain": "4 + 5 = 9.",
+      "skill": "data.graph",
+      "say": "How many kids chose pizza or soup?"
+    },
+    {
+      "type": "widget",
+      "widget": "graph-builder",
+      "md": "Make a pictograph of pets: Dogs 3, Cats 5, Fish 1.",
+      "props": {
+        "kind": "picture",
+        "title": "Pets on our street",
+        "max": 8,
+        "categories": [
+          {
+            "label": "Dogs",
+            "emoji": "🐶"
+          },
+          {
+            "label": "Cats",
+            "emoji": "🐱"
+          },
+          {
+            "label": "Fish",
+            "emoji": "🐟"
+          }
+        ]
+      },
+      "goal": {
+        "type": "values",
+        "values": [
+          3,
+          5,
+          1
+        ],
+        "hint": "Dogs 3, Cats 5, Fish 1."
+      },
+      "say": "Make a pictograph of pets: Dogs 3, Cats 5, Fish 1."
+    },
+    {
+      "type": "quiz",
+      "question": "Which pet is the most on our street?",
+      "choices": [
+        "Dogs",
+        "Cats",
+        "Fish"
+      ],
+      "answer": 1,
+      "explain": "Cats have 5.",
+      "skill": "data.graph",
+      "say": "Which pet is the most on our street?"
+    },
+    {
+      "type": "number",
+      "question": "How many pets in all?",
+      "answer": 9,
+      "explain": "3 + 5 + 1 = 9.",
+      "skill": "data.graph",
+      "say": "How many pets in all?"
+    },
+    {
+      "type": "text",
+      "md": "## Graph maker!\n\nCount, build, and compare.",
+      "say": "Graph maker!. Count, build, and compare."
+    }
+  ]
+}

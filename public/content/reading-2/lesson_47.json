@@ -1,0 +1,110 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Bats Make Great Neighbors",
+  "genre": "persuasive",
+  "icon": "🦇",
+  "lexile_estimate": 585,
+  "word_count": 265,
+  "skills": [
+    "info.persuade",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Some people think bats are creepy. I think bats are some of the best neighbors a town can have. I hope you will agree with me by the end of this article."
+    },
+    {
+      "id": "p2",
+      "text": "First, bats are amazing bug catchers. One bat can eat hundreds of insects in a single night, including pesky mosquitoes and moths. Some of those moths lay eggs that hatch into caterpillars, and the caterpillars eat farmers' crops, like corn and cotton. When bats eat the moths, farmers can grow more food."
+    },
+    {
+      "id": "p3",
+      "text": "Second, bats help Texas in a fun way. On summer evenings, as many as one and a half million Mexican free-tailed bats fly out from under the Congress Avenue Bridge in Austin. It is the biggest bat colony in any city in North America. Crowds of people come to watch the bats swirl into the sky like a long ribbon of smoke. Those visitors eat at restaurants and stay in hotels, and that helps the city."
+    },
+    {
+      "id": "p4",
+      "text": "Third, bats are not out to get you. Bats are not blind, and they do not want to get tangled in your hair. Most bats just want to eat bugs and stay away from people."
+    },
+    {
+      "id": "p5",
+      "text": "Of course, you should never touch a bat, just like you should never touch any wild animal. But you can still help bats. You can ask your family to put up a bat house, or you can tell your friends the truth about bats."
+    },
+    {
+      "id": "p6",
+      "text": "Bats eat pesky bugs, help farmers, and bring visitors to Texas. That is why I believe every town should be glad to have bats as neighbors."
+    }
+  ],
+  "glossary": {
+    "pesky": "bothersome and annoying",
+    "crops": "plants that farmers grow for food or to sell",
+    "colony": "a big group of animals that live together",
+    "tangled": "twisted up and stuck"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.persuade",
+      "prompt": "What does the author want you to believe?",
+      "choices": [
+        "Bats should live inside people's houses.",
+        "Bats are good to have around.",
+        "Bats are scarier than snakes."
+      ],
+      "answer": 1,
+      "evidence": "p1.s2"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Where do the Austin bats live? Tap the sentence that tells you.",
+      "answer": "p3.s2"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Bats are blind.",
+      "answer": "no",
+      "evidence": "p4.s2"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why might a farmer be glad to have bats nearby?",
+      "choices": [
+        "Bats help water the corn.",
+        "Bats scare away hungry crows.",
+        "Bats eat moths that harm crops."
+      ],
+      "answer": 2,
+      "evidence": "p2.s4"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What is a \"colony\" in this article?",
+      "word": "colony",
+      "choices": [
+        "a big group of animals living together",
+        "a bridge over a river",
+        "a crowd of people at a show"
+      ],
+      "answer": 0,
+      "evidence": "p3"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "info.persuade",
+      "prompt": "Do you agree with the author about bats? Give one reason from the article."
+    }
+  ]
+}

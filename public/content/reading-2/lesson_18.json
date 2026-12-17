@@ -1,0 +1,101 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Seven Continents, Five Oceans",
+  "genre": "informational",
+  "icon": "🌍",
+  "lexile_estimate": 500,
+  "word_count": 182,
+  "skills": [
+    "comp.inference",
+    "comp.evidence",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "If you could look at Earth from space, you would see lots of blue and some patches of green, brown, and white. The blue is water. Most of Earth is covered by oceans. The big pieces of land are called continents."
+    },
+    {
+      "id": "p2",
+      "text": "Earth has seven continents. They are Africa, Antarctica, Asia, Australia, Europe, North America, and South America. Asia is the biggest. Australia is the smallest. Antarctica is the coldest. It is covered in thick ice, and penguins live along its coasts."
+    },
+    {
+      "id": "p3",
+      "text": "We live on the continent of North America. Three big countries share most of it: Canada, the United States, and Mexico. Texas is in the southern part of the United States, right next to Mexico."
+    },
+    {
+      "id": "p4",
+      "text": "Earth also has five oceans. They are the Pacific, Atlantic, Indian, Arctic, and Southern Oceans. The Pacific is the biggest and deepest of all. All five oceans are connected, so a whale could swim from one ocean to another."
+    },
+    {
+      "id": "p5",
+      "text": "A globe is a round model of Earth. It shows the continents and oceans in their real places. Spin one and see how many you can find!"
+    }
+  ],
+  "glossary": {
+    "continents": "the seven giant pieces of land on Earth",
+    "coasts": "the land right next to the ocean",
+    "globe": "a round model of Earth"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Mia wants to see wild penguins. Which continent from the article could she visit?",
+      "choices": [
+        "Europe",
+        "Asia",
+        "North America",
+        "Antarctica"
+      ],
+      "answer": 3,
+      "evidence": "p2.s6"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that tells which ocean is the biggest.",
+      "answer": "p4.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Australia is the biggest continent.",
+      "answer": "no",
+      "evidence": "p2.s4"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Penguins in Antarctica eat fish.",
+      "answer": "not_said",
+      "evidence": "p2"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "In this article, what is a \"globe\"?",
+      "word": "globe",
+      "choices": [
+        "a round model of Earth",
+        "a flat paper map of a town",
+        "a round light bulb"
+      ],
+      "answer": 0,
+      "evidence": "p5"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "If you could visit any continent, which one would you pick? Why?"
+    }
+  ]
+}

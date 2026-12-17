@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Quarter Past and Quarter To",
+  "skills": [
+    "time.read"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Quarters\n\nCut the clock into 4 equal parts. Each part is 15 minutes: a **quarter** hour.",
+      "say": "Quarters. Cut the clock into 4 equal parts. Each part is 15 minutes: a quarter hour."
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "The long hand on 3 is 15 minutes: **quarter past 3**.",
+      "props": {
+        "hour": 3,
+        "minute": 15,
+        "editable": false,
+        "showWords": true
+      },
+      "say": "The long hand on 3 is 15 minutes: quarter past 3."
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "The long hand on 9 is 45 minutes: **quarter to 4**. Only 15 minutes until 4!",
+      "props": {
+        "hour": 3,
+        "minute": 45,
+        "editable": false,
+        "showWords": true
+      },
+      "say": "The long hand on 9 is 45 minutes: quarter to 4. Only 15 minutes until 4!"
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "Set **quarter past 5**.",
+      "props": {
+        "hour": 5,
+        "minute": 0,
+        "buttons": [
+          "hour",
+          "five"
+        ],
+        "snap": 15,
+        "showWords": true
+      },
+      "goal": {
+        "type": "time",
+        "hour": 5,
+        "minute": 15,
+        "hint": "Quarter past 5 is 5:15. The long hand points to 3."
+      },
+      "say": "Set quarter past 5."
+    },
+    {
+      "type": "quiz",
+      "question": "Quarter past 9 is...",
+      "choices": [
+        "9:15",
+        "9:45",
+        "3:09"
+      ],
+      "answer": 0,
+      "explain": "Quarter past means 15 minutes after.",
+      "skill": "time.read",
+      "say": "Quarter past 9 is.."
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "Set **quarter to 8**.",
+      "props": {
+        "hour": 7,
+        "minute": 0,
+        "buttons": [
+          "hour",
+          "five"
+        ],
+        "snap": 15,
+        "showWords": true
+      },
+      "goal": {
+        "type": "time",
+        "hour": 7,
+        "minute": 45,
+        "hint": "Quarter to 8 is 7:45. The long hand points to 9."
+      },
+      "say": "Set quarter to 8."
+    },
+    {
+      "type": "quiz",
+      "question": "7:45 is also called...",
+      "choices": [
+        "quarter past 7",
+        "quarter to 8",
+        "half past 7"
+      ],
+      "answer": 1,
+      "explain": "15 more minutes and it is 8.",
+      "skill": "time.read",
+      "say": "7:45 is also called.."
+    },
+    {
+      "type": "number",
+      "question": "How many minutes are in a quarter hour?",
+      "answer": 15,
+      "explain": "60 minutes in 4 equal parts is 15 each.",
+      "skill": "time.read",
+      "say": "How many minutes are in a quarter hour?"
+    },
+    {
+      "type": "widget",
+      "widget": "clock-set",
+      "md": "Read this clock.",
+      "props": {
+        "hour": 11,
+        "minute": 45,
+        "editable": false,
+        "showDigital": false,
+        "questions": [
+          {
+            "question": "What time is it?",
+            "choices": [
+              "quarter past 11",
+              "quarter to 12",
+              "quarter to 11"
+            ],
+            "answer": 1
+          }
+        ]
+      },
+      "goal": {
+        "type": "answered",
+        "hint": "The long hand is on 9. 15 minutes to the next hour."
+      },
+      "say": "Read this clock."
+    },
+    {
+      "type": "number",
+      "question": "It is 4:45. How many minutes until 5:00?",
+      "answer": 15,
+      "explain": "From 9 to 12 on the clock is 15 minutes.",
+      "skill": "time.read",
+      "say": "It is 4:45. How many minutes until 5:00?"
+    },
+    {
+      "type": "text",
+      "md": "## Quarter hour hero!\n\nQuarter past: long hand on 3. Quarter to: long hand on 9.",
+      "say": "Quarter hour hero!. Quarter past: long hand on 3. Quarter to: long hand on 9."
+    }
+  ]
+}

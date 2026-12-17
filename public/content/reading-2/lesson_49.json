@@ -1,0 +1,111 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Who Eats What? Food Chains",
+  "genre": "informational",
+  "icon": "🦎",
+  "lexile_estimate": 600,
+  "word_count": 227,
+  "skills": [
+    "info.order",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Every living thing needs energy to grow and move. Plants and animals get their energy in different ways. A food chain shows how energy passes from one living thing to the next."
+    },
+    {
+      "id": "p2",
+      "text": "Most food chains start with the Sun. Plants use sunlight, air, and water to make their own food. Because plants make food, they are called producers."
+    },
+    {
+      "id": "p3",
+      "text": "Animals cannot make their own food, so they must eat. That is why animals are called consumers. Here is a food chain you might find in a Texas field. A grasshopper munches on the grass. Then a lizard snaps up the grasshopper. Later, a roadrunner races by and gobbles up the lizard. Energy from the Sun moved from the grass, to the grasshopper, to the lizard, and then to the roadrunner."
+    },
+    {
+      "id": "p4",
+      "text": "Some animals, like rabbits, eat only plants. Others, like hawks, eat only other animals. Some animals, like raccoons and people, eat both plants and animals."
+    },
+    {
+      "id": "p5",
+      "text": "When plants and animals die, the food chain does not stop. Worms, mushrooms, and tiny living things called bacteria break down the dead plants and animals. They turn them into nutrients in the soil. Then new plants use those nutrients to grow, and the chain starts again."
+    },
+    {
+      "id": "p6",
+      "text": "Every link in a food chain matters. If all the grasshoppers disappeared, the lizards would have less food. Then the roadrunners would have less food, too."
+    }
+  ],
+  "glossary": {
+    "energy": "the power living things need to grow and move",
+    "producers": "living things that make their own food",
+    "consumers": "living things that must eat other things for food",
+    "nutrients": "things in the soil that help plants grow"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put the Texas field food chain in order, starting with the Sun.",
+      "items": [
+        "The Sun shines on the grass.",
+        "A grasshopper eats the grass.",
+        "A lizard eats the grasshopper.",
+        "A roadrunner eats the lizard."
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What do plants use to make their food? Tap the sentence that tells you.",
+      "answer": "p2.s2"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Rabbits eat other animals.",
+      "answer": "no",
+      "evidence": "p4.s1"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Roadrunners also eat snakes.",
+      "answer": "not_said",
+      "evidence": "p3"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Which living thing in the Texas field food chain is a producer?",
+      "choices": [
+        "the grasshopper",
+        "the roadrunner",
+        "the grass"
+      ],
+      "answer": 2,
+      "evidence": "p2.s3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What are \"nutrients\" in this article?",
+      "word": "nutrients",
+      "choices": [
+        "tiny bugs that live under rocks",
+        "things in the soil that help plants grow",
+        "drops of rain that soak the ground"
+      ],
+      "answer": 1,
+      "evidence": "p5"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Pancake Surprise",
+  "genre": "realistic",
+  "icon": "🥞",
+  "lexile_estimate": 430,
+  "word_count": 182,
+  "skills": [
+    "comp.inference",
+    "comp.evidence",
+    "comp.retell",
+    "vocab.context",
+    "lit.character"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Saturday was Mom's birthday. Sam woke up early with a big idea. He would make pancakes and bring them to her in bed. Dad said he would help, but only if Sam did the stirring."
+    },
+    {
+      "id": "p2",
+      "text": "They tiptoed into the kitchen. Sam poured flour into a bowl. Then he added milk, two eggs, and a spoon of sugar. He stirred so fast that a puff of flour flew up and landed on Biscuit, their dog. Biscuit sneezed and looked like a little ghost."
+    },
+    {
+      "id": "p3",
+      "text": "Dad cooked the pancakes in a hot pan. Sam was not allowed to touch the stove, so he set the tray. He added a napkin, a fork, and a flower from the yard."
+    },
+    {
+      "id": "p4",
+      "text": "The first pancake was burned on one side. \"We can't give her that one,\" Sam said. Dad laughed and gave it to Biscuit. The next pancakes came out golden and fluffy."
+    },
+    {
+      "id": "p5",
+      "text": "Sam carried the tray up the stairs very slowly. Mom opened her eyes and smiled. \"This is the best birthday surprise ever,\" she said. Then she saw the white dog behind Sam and started to giggle."
+    }
+  ],
+  "glossary": {
+    "tiptoed": "walked very quietly on the tips of your toes",
+    "golden": "a warm yellow color, like toast",
+    "giggle": "to laugh in a small, silly way"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Biscuit look like a little ghost?",
+      "choices": [
+        "He was hiding under a white sheet.",
+        "He was covered in flour.",
+        "He was scared of the hot stove."
+      ],
+      "answer": 1,
+      "evidence": "p2.s4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did Dad cook the pancakes instead of Sam? Tap the sentence that tells you.",
+      "answer": "p3.s2"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mom's birthday cake was chocolate.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q4",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "Sam poured flour into a bowl.",
+        "Biscuit got covered in flour.",
+        "The first pancake burned.",
+        "Sam carried the tray upstairs."
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"tiptoed\" mean in this story?",
+      "word": "tiptoed",
+      "choices": [
+        "ran as fast as they could go",
+        "jumped up and down on one foot",
+        "walked quietly on their toes"
+      ],
+      "answer": 2,
+      "evidence": "p2"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "lit.character",
+      "prompt": "How do you think Sam felt when Mom smiled? Why?"
+    }
+  ]
+}

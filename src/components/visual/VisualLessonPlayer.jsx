@@ -1,17 +1,32 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useLessonContent } from '../../hooks/useLessonContent'
 import StepRenderer from './StepRenderer'
+import KidLessonPlayer from './KidLessonPlayer'
+import { lessonSteps } from './activity'
+import { useFamily } from '../../hooks/useFamily'
 
-export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onSaveStep, onMarkComplete }) {
+// Kid lessons report quiz results to the skill map (docs/SKILLS.md). Loaded on
+// demand so /preview.html (no family, no Supabase settings) never loads the client.
+function reportSkills(profileId, lessonId, results) {
+  if (!profileId || !results?.length) return
+  import('../../lib/recordSkills').then(m => m.recordSkillResults(profileId, lessonId, results)).catch(() => {})
+}
+
+export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onSaveStep, onMarkComplete, onExit }) {
   const { content, error } = useLessonContent(lesson.content_url)
+  const profileId = useFamily()?.active?.id
   const [stepIndex, setStepIndex] = useState(0)
   const restoredRef = useRef(false)
   const saveTimerRef = useRef(null)
   const saveRef = useRef({ onSaveStep, pending: null })
   saveRef.current.onSaveStep = onSaveStep
 
-  const steps = Array.isArray(content?.steps) ? content.steps : null
+  // Kid lessons with an "activity" get a last "Try it at home" step (activity.js).
+  const steps = useMemo(() => lessonSteps(content), [content])
   const badContent = content && (!steps || steps.length === 0)
+  // Content "theme": "kid" switches to the full-screen kid presentation.
+  // Adult lessons (no theme) render exactly as before.
+  const kid = content?.theme === 'kid'
 
   // Resume from saved step. Progress and content load independently, so keep
   // trying until the user navigates on their own.
@@ -48,8 +63,9 @@ export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onS
     scheduleSave(i)
   }, [stepCount])
 
-  // Keyboard navigation
+  // Keyboard navigation (adult theme only: kid steps can hold Next until done)
   useEffect(() => {
+    if (kid) return
     const onKey = (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return
       if (e.key === 'ArrowRight') goTo(stepIndex + 1)
@@ -57,7 +73,7 @@ export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onS
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [stepIndex, goTo])
+  }, [stepIndex, goTo, kid])
 
   if (error || badContent) {
     return (
@@ -78,6 +94,21 @@ export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onS
   // Clamp defensively: content re-published with fewer steps must not crash
   const current = Math.min(stepIndex, steps.length - 1)
   const isLast = current === steps.length - 1
+
+  if (kid) {
+    return (
+      <KidLessonPlayer
+        title={content.title}
+        steps={steps}
+        current={current}
+        goTo={goTo}
+        isCompleted={isCompleted}
+        onMarkComplete={onMarkComplete}
+        onExit={onExit}
+        onSkillResults={results => reportSkills(profileId, lesson.id, results)}
+      />
+    )
+  }
 
   return (
     <div>

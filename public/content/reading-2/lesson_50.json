@@ -1,0 +1,112 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Built for the Desert",
+  "genre": "informational",
+  "icon": "🌵",
+  "lexile_estimate": 615,
+  "word_count": 274,
+  "skills": [
+    "info.central_idea",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Far out in West Texas is the Chihuahuan Desert. Summer days there can be very hot, and very little rain falls. Yet many plants and animals live there. They have special body parts and ways of acting that help them survive. These are called adaptations."
+    },
+    {
+      "id": "p2",
+      "text": "The prickly pear cactus is the state plant of Texas, and it is a desert expert. Its thick, flat pads store water like a sponge, so the plant can last a long time without rain. A waxy coating on the pads keeps the water from drying up. Sharp spines help protect it from hungry animals."
+    },
+    {
+      "id": "p3",
+      "text": "The black-tailed jackrabbit has very long ears. Its ears do more than hear. Blood flowing through those big ears gives off heat, which helps the jackrabbit cool down. During the hottest part of the day, it rests in the shade."
+    },
+    {
+      "id": "p4",
+      "text": "The kangaroo rat almost never drinks water. It gets the water it needs from the seeds it eats. It stays in its cool burrow during the day and comes out at night, when the desert is cooler. Many desert animals are nocturnal, which means they are active at night."
+    },
+    {
+      "id": "p5",
+      "text": "The Texas horned lizard has a different trick. When it is in danger, it can puff up its body and stay very still, so it blends in with the sand and rocks. If that does not work, it can squirt a little blood from its eyes! The blood tastes bad to coyotes and dogs, so they leave the lizard alone."
+    },
+    {
+      "id": "p6",
+      "text": "Each of these living things has its own way to survive in a hard place. In the desert, the right adaptations make all the difference."
+    }
+  ],
+  "glossary": {
+    "survive": "to stay alive",
+    "adaptations": "body parts or ways of acting that help a living thing survive",
+    "spines": "sharp, pointy parts on a cactus",
+    "nocturnal": "awake and busy at night"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is the main idea of this article?",
+      "choices": [
+        "Desert plants and animals have ways to live there.",
+        "The desert is much too hot for anything to live.",
+        "Jackrabbits are the fastest animals in all of Texas."
+      ],
+      "answer": 0,
+      "evidence": "p1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How does the kangaroo rat get water? Tap the sentence that tells you.",
+      "answer": "p4.s2"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A jackrabbit's big ears help it cool down.",
+      "answer": "yes",
+      "evidence": "p3.s3"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The prickly pear cactus has no water inside it.",
+      "answer": "no",
+      "evidence": "p2.s2"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why do you think so many desert animals are nocturnal?",
+      "choices": [
+        "Nights are cooler than days.",
+        "They cannot see in the daytime.",
+        "The plants only grow at night."
+      ],
+      "answer": 0,
+      "evidence": "p4.s3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What are \"adaptations\"?",
+      "word": "adaptations",
+      "choices": [
+        "places where desert animals go to hide",
+        "kinds of food that animals like to eat",
+        "ways that help living things survive"
+      ],
+      "answer": 2,
+      "evidence": "p1"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Heating and Cooling",
+  "unit": "Matter",
+  "skills": [
+    "sci.matter.heat-cool"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Heat can change things\n\nWhen something gets warm enough, it can **melt**. Ice melts into water. 🧊 ➡️ 💧",
+      "say": "Heat can change things. When something gets warm enough, it can melt. Ice melts into water."
+    },
+    {
+      "type": "widget",
+      "widget": "change-matter",
+      "md": "Heat the ice cube. Then answer the questions.",
+      "props": {
+        "object": "ice",
+        "ask": [
+          "same",
+          "back"
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap Heat it, then answer the questions."
+      },
+      "say": "Heat the ice cube. Then answer the questions."
+    },
+    {
+      "type": "text",
+      "md": "## Cooling can change things\n\nWhen water gets very cold, it **freezes** into ice. ❄️ Freezing is the opposite of melting.",
+      "say": "Cooling can change things. When water gets very cold, it freezes into ice. Freezing is the opposite of melting."
+    },
+    {
+      "type": "widget",
+      "widget": "change-matter",
+      "md": "Cool the cup of water. What happens?",
+      "props": {
+        "object": "water",
+        "ask": [
+          "same",
+          "back"
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap Cool it, then answer the questions."
+      },
+      "say": "Cool the cup of water. What happens?"
+    },
+    {
+      "type": "quiz",
+      "question": "An ice pop left out in the hot sun will...",
+      "choices": [
+        "freeze",
+        "grow",
+        "melt"
+      ],
+      "answer": 2,
+      "explain": "Heat from the sun melts it.",
+      "skill": "sci.matter.heat-cool",
+      "say": "An ice pop left out in the hot sun will... freeze. grow. melt."
+    },
+    {
+      "type": "quiz",
+      "question": "What turns water into ice?",
+      "choices": [
+        "cooling it",
+        "heating it",
+        "stirring it"
+      ],
+      "answer": 0,
+      "explain": "Water freezes when it gets very cold.",
+      "skill": "sci.matter.heat-cool",
+      "say": "What turns water into ice? cooling it. heating it. stirring it."
+    },
+    {
+      "type": "widget",
+      "widget": "change-matter",
+      "md": "Now heat the chocolate.",
+      "props": {
+        "object": "chocolate",
+        "ask": [
+          "same",
+          "back"
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap Heat it, then answer the questions."
+      },
+      "say": "Now heat the chocolate."
+    },
+    {
+      "type": "quiz",
+      "question": "Melted chocolate is still...",
+      "choices": [
+        "water",
+        "chocolate",
+        "milk"
+      ],
+      "answer": 1,
+      "explain": "Melting changes how it looks and feels. It is still chocolate.",
+      "skill": "sci.matter.heat-cool",
+      "say": "Melted chocolate is still... water. chocolate. milk."
+    },
+    {
+      "type": "text",
+      "md": "## Butter melts too\n\nButter in a warm pan melts into a liquid. 🧈 Put it in the fridge and it gets firm again.",
+      "say": "Butter melts too. Butter in a warm pan melts into a liquid. Put it in the fridge and it gets firm again."
+    },
+    {
+      "type": "text",
+      "md": "## Grown-ups handle heat\n\nStoves, ovens and hot pans can burn you. Only grown-ups use them. 🔥",
+      "say": "Grown-ups handle heat. Stoves, ovens and hot pans can burn you. Only grown-ups use them."
+    },
+    {
+      "type": "quiz",
+      "question": "Which one can make butter melt?",
+      "choices": [
+        "freezing it",
+        "folding it",
+        "heating it"
+      ],
+      "answer": 2,
+      "explain": "Heat melts butter.",
+      "skill": "sci.matter.heat-cool",
+      "say": "Which one can make butter melt? freezing it. folding it. heating it."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nHeating can melt things. Cooling can freeze things. Melted or frozen, it is still the same stuff.",
+      "say": "You did it! Heating can melt things. Cooling can freeze things. Melted or frozen, it is still the same stuff."
+    }
+  ],
+  "activity": {
+    "title": "Melt Race",
+    "time": "10 minutes to set up, then check every 10 minutes",
+    "materials": [
+      "3 ice cubes",
+      "3 small plates",
+      "a sunny window",
+      "a shady spot",
+      "the fridge (not the freezer)"
+    ],
+    "steps": [
+      "Put one ice cube on each plate.",
+      "Put one plate in the sun, one in the shade, and one in the fridge.",
+      "Guess which one will melt first.",
+      "Check every 10 minutes. Which one is a puddle first?"
+    ],
+    "talk": "Why did one melt faster than the others? What could turn the water back into ice?"
+  }
+}

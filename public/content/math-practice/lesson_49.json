@@ -1,0 +1,31 @@
+{
+  "type": "skill_practice",
+  "title": "Review: Big Mix",
+  "skills": [
+    {
+      "skill": "add2.regroup",
+      "level": 3
+    },
+    {
+      "skill": "sub2.regroup",
+      "level": 3
+    },
+    {
+      "skill": "pv.order",
+      "level": 2
+    },
+    {
+      "skill": "wp.add_sub",
+      "level": 3
+    },
+    {
+      "skill": "meas.length",
+      "level": 3
+    },
+    {
+      "skill": "data.graph",
+      "level": 3
+    }
+  ],
+  "questions": 12
+}

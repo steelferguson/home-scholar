@@ -1,0 +1,104 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "What Is Matter?",
+  "genre": "informational",
+  "icon": "🧱",
+  "lexile_estimate": 440,
+  "word_count": 173,
+  "skills": [
+    "info.central_idea",
+    "comp.evidence",
+    "vocab.context",
+    "comp.inference"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Look around you. Your chair, your shoes, the water in your cup, and even the air you breathe are all made of matter. Matter is anything that takes up space. Some matter is big, like a mountain. Some matter is so tiny that you cannot see it."
+    },
+    {
+      "id": "p2",
+      "text": "Scientists sort matter by its properties. A property is something you can notice about an object with your senses. You can look at its color, shape, and size. You can touch it to find out if it feels rough or smooth, hard or soft."
+    },
+    {
+      "id": "p3",
+      "text": "Some objects can bend without breaking. A rubber band can stretch and then snap back. Other objects break if you bend them, like a dry cracker. Some objects float in water, like a cork. Others sink, like a rock."
+    },
+    {
+      "id": "p4",
+      "text": "You can test properties yourself. Get a spoon, a sock, a leaf, and a toy block. Which ones are hard? Which ones bend? Which ones float in a bowl of water? Write down what you find. Now you are thinking like a scientist!"
+    }
+  ],
+  "glossary": {
+    "matter": "anything that takes up space",
+    "properties": "things you can notice about an object, like its color or shape",
+    "senses": "seeing, hearing, touching, tasting and smelling"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is this article mostly about?",
+      "choices": [
+        "how to build a toy out of blocks",
+        "why rocks are heavier than corks",
+        "how scientists find new rocks and gems",
+        "what matter is and how we sort it"
+      ],
+      "answer": 3,
+      "evidence": "p2"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Air is made of matter.",
+      "answer": "yes",
+      "evidence": "p1.s2"
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that tells what a property is.",
+      "answer": "p2.s2"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A cork sinks in water.",
+      "answer": "no",
+      "evidence": "p3.s4"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "In this article, what are \"properties\"?",
+      "word": "properties",
+      "choices": [
+        "things you own, like your toys and books",
+        "the names of famous scientists",
+        "things you can notice about an object"
+      ],
+      "answer": 2,
+      "evidence": "p2"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why does the author tell about a rubber band and a dry cracker?",
+      "choices": [
+        "to show that some things bend and some break",
+        "to tell you which snack is best",
+        "to show that both of them float"
+      ],
+      "answer": 0,
+      "evidence": "p3.s3"
+    }
+  ]
+}

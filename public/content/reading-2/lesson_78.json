@@ -1,0 +1,121 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Why Do We Have Seasons?",
+  "genre": "informational",
+  "icon": "🌍",
+  "lexile_estimate": 590,
+  "word_count": 287,
+  "skills": [
+    "info.central_idea",
+    "comp.evidence",
+    "info.cause_effect",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Why is July so hot in Texas, while January is cool? Many people guess that Earth moves closer to the Sun in summer. That sounds sensible, but it is not true! The real reason for the seasons is a tilt."
+    },
+    {
+      "id": "p2",
+      "text": "Earth travels in a giant loop around the Sun. One whole trip takes about 365 days, which is one year. As Earth travels, it also spins like a top. But Earth does not spin straight up and down. It leans to one side, and it keeps leaning the same way all year long."
+    },
+    {
+      "id": "p3",
+      "text": "Because of this lean, the part of Earth where Texas is tips toward the Sun for part of the year. Then sunlight shines down on us more directly, like a flashlight pointed straight at the floor. The light is strong, and the days are long. In much of Texas, a day in June has about fourteen hours of daylight. That is summer."
+    },
+    {
+      "id": "p4",
+      "text": "Half a year later, Earth is on the other side of the Sun. Now our part of Earth tips away from the Sun. Sunlight hits us at a slant, so it spreads out and feels weaker, like a flashlight shining sideways across the floor. The days are shorter, with only about ten hours of daylight. That is winter. Spring and fall come in between, as Earth moves from one side of the Sun to the other."
+    },
+    {
+      "id": "p5",
+      "text": "Here is a surprising fact. When it is summer in Texas, it is winter in Australia! Australia is on the bottom half of Earth. When the top half of Earth tips toward the Sun, the bottom half tips away. So in December, while you wear a jacket, kids in Australia might be swimming at the beach."
+    }
+  ],
+  "glossary": {
+    "tilt": "a lean to one side",
+    "directly": "straight at something, not from the side",
+    "slant": "a line that leans instead of going straight"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is this article mostly about?",
+      "choices": [
+        "How hot Texas summers get",
+        "Why Earth has seasons",
+        "Why kids in Australia swim"
+      ],
+      "answer": 1,
+      "evidence": "p1"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Summer is hot because Earth moves closer to the Sun.",
+      "answer": "no",
+      "evidence": "p1.s3"
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "info.cause_effect",
+      "prompt": "Tap the sentence that tells the real reason for the seasons.",
+      "answer": "p1.s4"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "info.cause_effect",
+      "prompt": "Why does sunlight feel weaker in winter?",
+      "choices": [
+        "The Sun gets smaller in the winter.",
+        "Clouds cover the Sun every winter day.",
+        "It hits at a slant and spreads out."
+      ],
+      "answer": 2,
+      "evidence": "p4.s3"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "It is July in Texas. What season is it in Australia?",
+      "choices": [
+        "Winter",
+        "Summer",
+        "Spring"
+      ],
+      "answer": 0,
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q6",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Some places near the middle of Earth are warm all year.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q7",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"slant\" mean in this article?",
+      "word": "slant",
+      "choices": [
+        "a bright spot of light",
+        "a line that leans",
+        "a loud, sudden noise"
+      ],
+      "answer": 1,
+      "evidence": "p4"
+    }
+  ]
+}

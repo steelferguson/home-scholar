@@ -1,0 +1,106 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Snow in Texas",
+  "genre": "poem",
+  "icon": "⛄",
+  "lexile_estimate": 410,
+  "word_count": 125,
+  "skills": [
+    "lit.poetry",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "I opened up my eyes and blinked.\nThe yard was white and bright!\nIt almost never snows in Texas,\nbut it snowed on us last night."
+    },
+    {
+      "id": "p2",
+      "text": "My dog ran out to sniff the snow.\nHe sneezed and shook his ears.\nHe had not seen a snowy day\nin all his doggy years."
+    },
+    {
+      "id": "p3",
+      "text": "We rolled a snowman, short and round,\nwith buttons made of stone.\nI gave him Dad's old cowboy hat\nso he would feel at home."
+    },
+    {
+      "id": "p4",
+      "text": "By lunch the sun came out to play.\nIt warmed the yard and street.\nOur snowman started drooping down\nuntil he had no feet."
+    },
+    {
+      "id": "p5",
+      "text": "Now all that's left is one wet hat\nand puddles by the door.\nTomorrow I will check again.\nI hope it snows some more!"
+    }
+  ],
+  "glossary": {
+    "blinked": "closed and opened your eyes very quickly",
+    "drooping": "bending and sinking down"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.poetry",
+      "prompt": "Which word rhymes with \"bright\" in the poem?",
+      "choices": [
+        "yard",
+        "night",
+        "Texas"
+      ],
+      "answer": 1,
+      "evidence": "p1.s3"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did the snowman wear a cowboy hat? Tap the sentence that tells you.",
+      "answer": "p3.s2"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The dog had seen snow many times before.",
+      "answer": "no",
+      "evidence": "p2.s3"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "What happened to the snowman?",
+      "choices": [
+        "The dog knocked it over.",
+        "The wind blew it away.",
+        "It melted in the sun."
+      ],
+      "answer": 2,
+      "evidence": "p4"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The snowman wore a red scarf.",
+      "answer": "not_said",
+      "evidence": "p3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"drooping\" mean in the poem?",
+      "word": "drooping",
+      "choices": [
+        "standing up tall",
+        "bending and sinking down",
+        "jumping all around"
+      ],
+      "answer": 1,
+      "evidence": "p4"
+    }
+  ]
+}

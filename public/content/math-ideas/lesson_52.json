@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Two-Step Problems",
+  "skills": [
+    "wp.two_step"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Two steps\n\nSome stories need two steps. Solve the first part. Then use that answer for the second part.",
+      "say": "Two steps. Some stories need two steps. Solve the first part. Then use that answer for the second part."
+    },
+    {
+      "type": "text",
+      "md": "**Jay has 7 red marbles and 6 blue marbles. He gives 4 away. How many are left?**",
+      "say": "Jay has 7 red marbles and 6 blue marbles. He gives 4 away. How many are left?"
+    },
+    {
+      "type": "widget",
+      "widget": "number-bond",
+      "md": "Step 1: how many marbles in all?",
+      "props": {
+        "parts": [
+          7,
+          6
+        ],
+        "missing": "whole"
+      },
+      "goal": {
+        "type": "solved",
+        "hint": "7 + 6 = ?"
+      },
+      "say": "Step 1: how many marbles in all?"
+    },
+    {
+      "type": "widget",
+      "widget": "counters",
+      "md": "Step 2: he gives 4 away. Tap 4 marbles to take them away.",
+      "props": {
+        "total": 13,
+        "perRow": 5
+      },
+      "goal": {
+        "type": "taken",
+        "value": 4,
+        "hint": "Tap 4 counters."
+      },
+      "say": "Step 2: he gives 4 away. Tap 4 marbles to take them away."
+    },
+    {
+      "type": "number",
+      "question": "How many marbles are left?",
+      "answer": 9,
+      "explain": "13 - 4 = 9.",
+      "skill": "wp.two_step",
+      "say": "How many marbles are left?"
+    },
+    {
+      "type": "text",
+      "md": "**A box has 20 crayons. Kim takes out 8 broken ones. Then she puts in 5 new ones. How many crayons are in the box now?**",
+      "say": "A box has 20 crayons. Kim takes out 8 broken ones. Then she puts in 5 new ones. How many crayons are in the box now?"
+    },
+    {
+      "type": "number",
+      "question": "Step 1: 20 - 8 = ?",
+      "answer": 12,
+      "explain": "20 take away 8 is 12.",
+      "skill": "wp.two_step",
+      "say": "Step 1: 20 - 8 = ?"
+    },
+    {
+      "type": "number",
+      "question": "Step 2: 12 + 5 = ?",
+      "answer": 17,
+      "explain": "12 and 5 more is 17.",
+      "skill": "wp.two_step",
+      "say": "Step 2: 12 + 5 = ?"
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "Ben reads 10 pages on Monday and 10 pages on Tuesday. Hop to show how many he read.",
+      "props": {
+        "min": 0,
+        "max": 40,
+        "start": 0,
+        "jumps": [
+          10
+        ],
+        "tickEvery": 1,
+        "labelEvery": 5
+      },
+      "goal": {
+        "type": "land-on",
+        "value": 20,
+        "hint": "Tap +10 two times."
+      },
+      "say": "Ben reads 10 pages on Monday and 10 pages on Tuesday. Hop to show how many he read."
+    },
+    {
+      "type": "number",
+      "question": "The book has 35 pages. Ben read 20. How many pages are left?",
+      "answer": 15,
+      "explain": "35 - 20 = 15.",
+      "skill": "wp.two_step",
+      "say": "The book has 35 pages. Ben read 20. How many pages are left?"
+    },
+    {
+      "type": "quiz",
+      "question": "Ana has 9 apples. She buys 6 more. Then she eats 2. How many are left?",
+      "choices": [
+        "13",
+        "15",
+        "17"
+      ],
+      "answer": 0,
+      "explain": "9 + 6 = 15. 15 - 2 = 13.",
+      "skill": "wp.two_step",
+      "say": "Ana has 9 apples. She buys 6 more. Then she eats 2. How many are left?"
+    },
+    {
+      "type": "text",
+      "md": "## Two-step star!\n\nFirst step, then second step. Use the first answer!",
+      "say": "Two-step star!. First step, then second step. Use the first answer!"
+    }
+  ]
+}

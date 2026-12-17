@@ -5,6 +5,8 @@ import { usePlayerState } from '../../hooks/usePlayerState'
 import { useLessonContent } from '../../hooks/useLessonContent'
 import { useFamily } from '../../hooks/useFamily'
 import { useWallet } from '../../hooks/useWallet'
+import { recordSkillResults } from '../../lib/recordSkills'
+import { quizSkillResults } from '../../lib/skillResults'
 import EarnedBanner from '../wallet/EarnedBanner'
 import RewardBar from './RewardBar'
 import QuestionRound from './QuestionRound'
@@ -25,6 +27,7 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
   const wallet = useWallet()
   const freeFinish = useFreeChoiceFinish()
   const attempt = useRef(null)
+  const skillsSent = useRef(false) // the first finished round only: a replay asks the same questions
   const finishRound = () => {
     attempt.current ??= crypto.randomUUID()
     if (freeFinish) return freeFinish(lesson.id, attempt.current)
@@ -37,7 +40,9 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
   const arcadeCost = content?.arcade_cost ?? DEFAULT_ARCADE_COST
   const arcadeSeconds = content?.arcade_seconds ?? DEFAULT_ARCADE_SECONDS
 
-  const handleRoundEnd = async (correct, total, coinsEarned) => {
+  const handleRoundEnd = async (correct, total, coinsEarned, answers) => {
+    // Grammar questions carry a skill; rounds without any report nothing.
+    if (answers && !skillsSent.current) { skillsSent.current = true; void recordSkillResults(active?.id, lesson.id, quizSkillResults(answers)) }
     // Replays are practice: results still celebrate, but coins bank only once
     const banked = !coinsBanked
     setRoundResult({ correct, total, coinsEarned, banked })
@@ -123,6 +128,7 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
         <QuestionRound
           questions={content.questions}
           coinPerCorrect={content.coin_per_correct ?? DEFAULT_COIN_PER_CORRECT}
+          lang={content.lang}
           onRoundEnd={handleRoundEnd}
         />
       )}

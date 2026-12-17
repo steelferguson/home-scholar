@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Adding on a Number Line",
+  "skills": [
+    "add2.numberline"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Meet Hoppy the frog\n\nHoppy lives on a number line. To add, Hoppy hops to the right.",
+      "say": "Meet Hoppy the frog. Hoppy lives on a number line. To add, Hoppy hops to the right."
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "Hoppy is on 5. Add 3. Tap **+1** three times.",
+      "props": {
+        "min": 0,
+        "max": 20,
+        "start": 5,
+        "jumps": [
+          1
+        ]
+      },
+      "goal": {
+        "type": "land-on",
+        "value": 8,
+        "hint": "Tap +1 three times."
+      },
+      "say": "Hoppy is on 5. Add 3. Tap +1 three times."
+    },
+    {
+      "type": "number",
+      "question": "5 + 3 = ?",
+      "answer": 8,
+      "explain": "Hoppy landed on 8.",
+      "skill": "add2.numberline",
+      "say": "5 + 3 = ?"
+    },
+    {
+      "type": "text",
+      "md": "## Big hops\n\nYou can hop more than 1 at a time. You can also tap a number on the line to jump right to it!",
+      "say": "Big hops. You can hop more than 1 at a time. You can also tap a number on the line to jump right to it!"
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "Start at 8. Add 6. Use any hops you like.",
+      "props": {
+        "min": 0,
+        "max": 20,
+        "start": 8,
+        "jumps": [
+          1,
+          2,
+          5
+        ]
+      },
+      "goal": {
+        "type": "land-on",
+        "value": 14,
+        "hint": "Add 6 to 8. Try +5 and then +1."
+      },
+      "say": "Start at 8. Add 6. Use any hops you like."
+    },
+    {
+      "type": "quiz",
+      "question": "Hoppy is on 10 and hops 4 to the right. Where does Hoppy land?",
+      "choices": [
+        "14",
+        "6",
+        "13"
+      ],
+      "answer": 0,
+      "explain": "10 + 4 = 14.",
+      "skill": "add2.numberline",
+      "say": "Hoppy is on 10 and hops 4 to the right. Where does Hoppy land?"
+    },
+    {
+      "type": "text",
+      "md": "## Hop by tens\n\nOn a long number line, hop 10 at a time. It is fast!",
+      "say": "Hop by tens. On a long number line, hop 10 at a time. It is fast!"
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "Start at 23. Add 22: two hops of 10, then two hops of 1.",
+      "props": {
+        "min": 0,
+        "max": 100,
+        "start": 23,
+        "jumps": [
+          10,
+          1
+        ],
+        "labelEvery": 10
+      },
+      "goal": {
+        "type": "land-on",
+        "value": 45,
+        "hint": "Tap +10, +10, +1, +1."
+      },
+      "say": "Start at 23. Add 22: two hops of 10, then two hops of 1."
+    },
+    {
+      "type": "number",
+      "question": "23 + 22 = ?",
+      "answer": 45,
+      "explain": "23, 33, 43, 44, 45.",
+      "skill": "add2.numberline",
+      "say": "23 + 22 = ?"
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "Your turn: 36 + 23. Hop the tens first, then the ones.",
+      "props": {
+        "min": 0,
+        "max": 100,
+        "start": 36,
+        "jumps": [
+          10,
+          1
+        ],
+        "labelEvery": 10
+      },
+      "goal": {
+        "type": "land-on",
+        "value": 59,
+        "hint": "2 hops of 10, then 3 hops of 1."
+      },
+      "say": "Your turn: 36 + 23. Hop the tens first, then the ones."
+    },
+    {
+      "type": "number",
+      "question": "36 + 23 = ?",
+      "answer": 59,
+      "explain": "36, 46, 56, 57, 58, 59.",
+      "skill": "add2.numberline",
+      "say": "36 + 23 = ?"
+    },
+    {
+      "type": "text",
+      "md": "## Hop, hop, hooray!\n\nTo add on a number line, hop to the right. Hop tens first, then ones.",
+      "say": "Hop, hop, hooray! To add on a number line, hop to the right. Hop tens first, then ones."
+    }
+  ]
+}

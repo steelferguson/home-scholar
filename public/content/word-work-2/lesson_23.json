@@ -1,0 +1,167 @@
+{
+  "type": "word_work",
+  "title": "Opposites and word clues",
+  "pattern": "more synonyms, antonyms and context clues",
+  "week": 12,
+  "part": "learn",
+  "activities": [
+    {
+      "kind": "sort",
+      "skill": "vocab.synonym",
+      "bins": [
+        {
+          "id": "big",
+          "label": "means big"
+        },
+        {
+          "id": "small",
+          "label": "means small"
+        }
+      ],
+      "items": [
+        {
+          "word": "huge",
+          "bin": "big"
+        },
+        {
+          "word": "giant",
+          "bin": "big"
+        },
+        {
+          "word": "large",
+          "bin": "big"
+        },
+        {
+          "word": "enormous",
+          "bin": "big"
+        },
+        {
+          "word": "tiny",
+          "bin": "small"
+        },
+        {
+          "word": "little",
+          "bin": "small"
+        },
+        {
+          "word": "teeny",
+          "bin": "small"
+        },
+        {
+          "word": "mini",
+          "bin": "small"
+        }
+      ]
+    },
+    {
+      "kind": "build",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "brave",
+          "tiles": [
+            "br",
+            "a",
+            "v",
+            "e"
+          ],
+          "extra": [
+            "ai"
+          ],
+          "clue": "Not afraid."
+        },
+        {
+          "word": "huge",
+          "tiles": [
+            "h",
+            "u",
+            "g",
+            "e"
+          ],
+          "extra": [
+            "j"
+          ],
+          "clue": "Very, very big."
+        },
+        {
+          "word": "empty",
+          "tiles": [
+            "emp",
+            "ty"
+          ],
+          "extra": [
+            "tee"
+          ],
+          "clue": "Nothing inside."
+        }
+      ]
+    },
+    {
+      "kind": "match",
+      "skill": "vocab.antonym",
+      "relation": "antonym",
+      "pairs": [
+        [
+          "brave",
+          "afraid"
+        ],
+        [
+          "early",
+          "late"
+        ],
+        [
+          "empty",
+          "full"
+        ],
+        [
+          "tiny",
+          "huge"
+        ],
+        [
+          "smile",
+          "frown"
+        ]
+      ]
+    },
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "tiny",
+          "sentence": "A tiny ant carried a crumb."
+        },
+        {
+          "word": "huge",
+          "sentence": "A huge wave crashed on the shore."
+        },
+        {
+          "word": "brave",
+          "sentence": "The brave firefighter climbed the ladder."
+        },
+        {
+          "word": "afraid",
+          "sentence": "My little brother is afraid of the dark."
+        },
+        {
+          "word": "early",
+          "sentence": "We woke up early to see the sunrise."
+        },
+        {
+          "word": "late",
+          "sentence": "Hurry, or we will be late for the show."
+        },
+        {
+          "word": "empty",
+          "sentence": "The cookie jar is empty."
+        },
+        {
+          "word": "full",
+          "sentence": "My cup is full of lemonade."
+        }
+      ],
+      "count": 6,
+      "prompt": "Listen, then spell the word. Use the pattern you just practiced."
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Pushes and Pulls",
+  "unit": "Force, Motion and Sound",
+  "skills": [
+    "sci.force.push-pull"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## A force is a push or a pull\n\nWhen you kick a ball, that is a **push**. ⚽ When you open a drawer, that is a **pull**.",
+      "say": "A force is a push or a pull. When you kick a ball, that is a push. When you open a drawer, that is a pull."
+    },
+    {
+      "type": "text",
+      "md": "## Which way?\n\nA push moves something **away** from you. A pull moves something **toward** you. 👐",
+      "say": "Which way? A push moves something away from you. A pull moves something toward you."
+    },
+    {
+      "type": "quiz",
+      "question": "You open a door by tugging the handle toward you. Is that a push or a pull?",
+      "choices": [
+        "a pull",
+        "a push"
+      ],
+      "answer": 0,
+      "explain": "It moved toward you, so it is a pull.",
+      "skill": "sci.force.push-pull",
+      "say": "You open a door by tugging the handle toward you. Is that a push or a pull? a pull. a push."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Is it a push or a pull? Tap a card, then a box.",
+      "props": {
+        "bins": [
+          {
+            "id": "push",
+            "label": "Push",
+            "emoji": "👉"
+          },
+          {
+            "id": "pull",
+            "label": "Pull",
+            "emoji": "👈"
+          }
+        ],
+        "cards": [
+          {
+            "label": "kick a ball",
+            "emoji": "⚽",
+            "bin": "push"
+          },
+          {
+            "label": "pull a sled",
+            "emoji": "🛷",
+            "bin": "pull"
+          },
+          {
+            "label": "push a cart",
+            "emoji": "🛒",
+            "bin": "push"
+          },
+          {
+            "label": "tug a rope",
+            "emoji": "🪢",
+            "bin": "pull"
+          },
+          {
+            "label": "ring a doorbell",
+            "emoji": "🔔",
+            "bin": "push"
+          },
+          {
+            "label": "pick an apple",
+            "emoji": "🍎",
+            "bin": "pull"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card. Away from you is a push."
+      },
+      "say": "Is it a push or a pull? Tap a card, then a box."
+    },
+    {
+      "type": "text",
+      "md": "## Forces change motion\n\nA push or a pull can make something **start**, **stop**, **speed up**, **slow down** or **turn**. 🛑",
+      "say": "Forces change motion. A push or a pull can make something start, stop, speed up, slow down or turn."
+    },
+    {
+      "type": "quiz",
+      "question": "A goalie catches a rolling ball. The force makes the ball...",
+      "choices": [
+        "stop",
+        "speed up",
+        "get bigger"
+      ],
+      "answer": 0,
+      "explain": "The goalie pushes against the ball and it stops.",
+      "skill": "sci.force.push-pull",
+      "say": "A goalie catches a rolling ball. The force makes the ball... stop. speed up. get bigger."
+    },
+    {
+      "type": "text",
+      "md": "## Magnets pull without touching\n\nA magnet can pull some metal things, like paper clips, without even touching them! 🧲",
+      "say": "Magnets pull without touching. A magnet can pull some metal things, like paper clips, without even touching them!"
+    },
+    {
+      "type": "quiz",
+      "question": "A magnet pulls a paper clip toward it. Is that a push or a pull?",
+      "choices": [
+        "a pull",
+        "a push"
+      ],
+      "answer": 0,
+      "explain": "The clip moves toward the magnet, so it is a pull.",
+      "skill": "sci.force.push-pull",
+      "say": "A magnet pulls a paper clip toward it. Is that a push or a pull? a pull. a push."
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is a push?",
+      "choices": [
+        "pulling a wagon",
+        "tugging a rope",
+        "pressing a button"
+      ],
+      "answer": 2,
+      "explain": "You press a button away from you. That is a push.",
+      "skill": "sci.force.push-pull",
+      "say": "Which one is a push? pulling a wagon. tugging a rope. pressing a button."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nA force is a push or a pull. Forces make things start, stop and change direction.",
+      "say": "You did it! A force is a push or a pull. Forces make things start, stop and change direction."
+    }
+  ],
+  "activity": {
+    "title": "Push and Pull Hunt",
+    "time": "10 minutes",
+    "materials": [
+      "paper and a pencil for a tally chart"
+    ],
+    "steps": [
+      "Make two columns on the paper: Push and Pull.",
+      "Walk around the house. Open doors, drawers and the fridge. Flip a light switch. Zip a jacket.",
+      "Act out each one and decide: push or pull? Make a tally mark.",
+      "Count which column has more."
+    ],
+    "talk": "Did you find anything that needs a push AND a pull?"
+  }
+}

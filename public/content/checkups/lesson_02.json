@@ -1,0 +1,198 @@
+{
+  "type": "checkpoint",
+  "schema_version": 1,
+  "title": "Week 6 Check-up",
+  "intro": "Six weeks of learning! Show what you know now.",
+  "part_minutes": 10,
+  "sections": [
+    {
+      "id": "about_you",
+      "kind": "survey",
+      "title": "All about you",
+      "questions": [
+        {
+          "id": "favorite",
+          "prompt": "What was the most fun to learn?",
+          "report": "Most fun lately",
+          "multi": true,
+          "choices": [
+            {
+              "id": "math",
+              "label": "Math",
+              "icon": "🔢"
+            },
+            {
+              "id": "reading",
+              "label": "Reading",
+              "icon": "📖"
+            },
+            {
+              "id": "science",
+              "label": "Science",
+              "icon": "🔬"
+            },
+            {
+              "id": "social",
+              "label": "Maps and history",
+              "icon": "🗺️"
+            },
+            {
+              "id": "spanish",
+              "label": "Spanish",
+              "icon": "🌮"
+            },
+            {
+              "id": "writing",
+              "label": "Writing",
+              "icon": "✏️"
+            }
+          ]
+        },
+        {
+          "id": "tricky",
+          "prompt": "What feels tricky right now?",
+          "report": "Feels tricky right now",
+          "multi": true,
+          "choices": [
+            {
+              "id": "facts",
+              "label": "Math facts",
+              "icon": "⚡"
+            },
+            {
+              "id": "big_numbers",
+              "label": "Big numbers",
+              "icon": "🧱"
+            },
+            {
+              "id": "stories",
+              "label": "Story problems",
+              "icon": "📖"
+            },
+            {
+              "id": "reading",
+              "label": "Reading questions",
+              "icon": "🔎"
+            },
+            {
+              "id": "spelling",
+              "label": "Spelling",
+              "icon": "🔤"
+            },
+            {
+              "id": "nothing",
+              "label": "Nothing!",
+              "icon": "😎"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "add10",
+      "kind": "facts",
+      "title": "Adding facts",
+      "skill": "facts.add.within10",
+      "operation": "addition",
+      "max_sum": 10,
+      "questions": 8
+    },
+    {
+      "id": "sub10",
+      "kind": "facts",
+      "title": "Taking away facts",
+      "skill": "facts.sub.within10",
+      "operation": "subtraction",
+      "max_sum": 10,
+      "questions": 8
+    },
+    {
+      "id": "add20",
+      "kind": "facts",
+      "title": "Bigger adding facts",
+      "skill": "facts.add.within20",
+      "operation": "addition",
+      "max": 9,
+      "min_sum": 11,
+      "questions": 8
+    },
+    {
+      "id": "sub20",
+      "kind": "facts",
+      "title": "Bigger taking away facts",
+      "skill": "facts.sub.within20",
+      "operation": "subtraction",
+      "max": 9,
+      "min_sum": 11,
+      "questions": 8
+    },
+    {
+      "id": "reading",
+      "kind": "reading_ladder",
+      "title": "Read and answer",
+      "course": "reading-2",
+      "rungs": [
+        {
+          "id": "low",
+          "lesson": 38,
+          "start_lesson": 31
+        },
+        {
+          "id": "mid",
+          "lesson": 50,
+          "start_lesson": 41
+        },
+        {
+          "id": "high",
+          "lesson": 69,
+          "start_lesson": 51
+        }
+      ],
+      "start_rung": "mid",
+      "max_passages": 3,
+      "floor_start": 1
+    },
+    {
+      "id": "pv_read",
+      "kind": "skill_ladder",
+      "title": "Big numbers",
+      "skill": "pv.read"
+    },
+    {
+      "id": "pv_compare",
+      "kind": "skill_ladder",
+      "title": "Greater or less",
+      "skill": "pv.compare"
+    },
+    {
+      "id": "pv_more_less",
+      "kind": "skill_ladder",
+      "title": "10 more, 100 more",
+      "skill": "pv.more_less"
+    },
+    {
+      "id": "pv_order",
+      "kind": "skill_ladder",
+      "title": "Put numbers in order",
+      "skill": "pv.order"
+    },
+    {
+      "id": "add2_no_regroup",
+      "kind": "skill_ladder",
+      "title": "Adding big numbers",
+      "skill": "add2.no_regroup"
+    },
+    {
+      "id": "add2_regroup",
+      "kind": "skill_ladder",
+      "title": "Adding with regrouping",
+      "skill": "add2.regroup"
+    },
+    {
+      "id": "sub2_no_regroup",
+      "kind": "skill_ladder",
+      "title": "Taking away big numbers",
+      "skill": "sub2.no_regroup"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Anansi and the Pot of Wisdom",
+  "genre": "folktale",
+  "icon": "🕷️",
+  "lexile_estimate": 540,
+  "word_count": 247,
+  "skills": [
+    "lit.theme",
+    "lit.character",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "This is a tale from the Ashanti people of Ghana, in West Africa. Long ago, Anansi the spider wanted to be the smartest creature in the whole world. So he went around and collected every bit of wisdom he could find. He put all of it into a big clay pot."
+    },
+    {
+      "id": "p2",
+      "text": "Anansi did not want to share. \"I will hide this pot at the very top of the tallest tree,\" he said. \"Then no one else can have any wisdom but me.\""
+    },
+    {
+      "id": "p3",
+      "text": "He tied the pot to his front with a rope and began to climb. But the pot was big and round. It bumped against the tree trunk every time he moved. Anansi slipped down again and again. He grumbled and puffed, but he could not climb very high."
+    },
+    {
+      "id": "p4",
+      "text": "Anansi's young son, Ntikuma, was watching from below. \"Father,\" he called, \"why don't you tie the pot on your back? Then you could hold on to the tree.\""
+    },
+    {
+      "id": "p5",
+      "text": "Anansi stopped. His son was right! Anansi felt very foolish. \"I have all the wisdom in the world,\" he cried, \"and my little boy still knew something I did not!\" He was so upset that he let go of the pot. It fell down, down, down and cracked open on a rock."
+    },
+    {
+      "id": "p6",
+      "text": "The wind picked up the wisdom and blew it all over the land. Little pieces of it landed everywhere. And that, the Ashanti say, is why everyone in the world has a little bit of wisdom today."
+    }
+  ],
+  "glossary": {
+    "wisdom": "knowing a lot and making good choices",
+    "grumbled": "complained in a low, grumpy voice",
+    "foolish": "silly, not wise",
+    "Ntikuma": "the name of Anansi's son"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What lesson can you learn from this tale?",
+      "choices": [
+        "Anyone can have a good idea, even a child.",
+        "Spiders are the best climbers of all.",
+        "Never carry a clay pot up a tree."
+      ],
+      "answer": 0,
+      "evidence": "p5.s4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "lit.character",
+      "prompt": "Tap the sentence that shows Anansi was selfish at the start.",
+      "answer": "p2.s1"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Anansi tied the pot to his back first.",
+      "answer": "no",
+      "evidence": "p3.s1"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Anansi said thank you to his son.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why could Anansi not climb the tree?",
+      "choices": [
+        "The pot kept getting in his way.",
+        "The tree bark was too slippery.",
+        "He was too tired from his trip."
+      ],
+      "answer": 0,
+      "evidence": "p3.s3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"grumbled\" mean in this tale?",
+      "word": "grumbled",
+      "choices": [
+        "sang a happy little song",
+        "laughed out loud at a joke",
+        "complained in a grumpy voice"
+      ],
+      "answer": 2,
+      "evidence": "p3"
+    }
+  ]
+}

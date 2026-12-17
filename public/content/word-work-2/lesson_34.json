@@ -1,0 +1,115 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: review: vowel teams, bossy r, silent e",
+  "pattern": "review: vowel teams, bossy r, silent e",
+  "week": 17,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "snail",
+          "sentence": "The snail left a shiny trail."
+        },
+        {
+          "word": "peach",
+          "sentence": "This peach is soft and sweet."
+        },
+        {
+          "word": "float",
+          "sentence": "Leaves float down the creek."
+        },
+        {
+          "word": "shark",
+          "sentence": "The shark swam near the boat."
+        },
+        {
+          "word": "third",
+          "sentence": "I came in third in the race."
+        },
+        {
+          "word": "stripe",
+          "sentence": "My shirt has a red stripe."
+        },
+        {
+          "word": "globe",
+          "sentence": "Find Texas on the globe."
+        },
+        {
+          "word": "porch",
+          "sentence": "We ate ice pops on the porch."
+        },
+        {
+          "word": "together",
+          "sentence": "We cleaned the room together.",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "great",
+          "sentence": "You did a great job!",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "abc_order",
+      "skill": "vocab.abc_order",
+      "sets": [
+        {
+          "words": [
+            "purple",
+            "peach",
+            "porch"
+          ],
+          "answer": [
+            "peach",
+            "porch",
+            "purple"
+          ]
+        },
+        {
+          "words": [
+            "stripe",
+            "snail",
+            "shark",
+            "smile"
+          ],
+          "answer": [
+            "shark",
+            "smile",
+            "snail",
+            "stripe"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "context",
+      "skill": "vocab.context",
+      "items": [
+        {
+          "sentence": "The globe in our classroom spins on a stand.",
+          "word": "globe",
+          "choices": [
+            "a round map of the Earth",
+            "a kind of ball game",
+            "a big flat table"
+          ],
+          "answer": 0
+        },
+        {
+          "sentence": "The sailboat began to drift away from the dock.",
+          "word": "drift",
+          "choices": [
+            "sink to the bottom",
+            "move slowly with the water",
+            "stop very fast"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

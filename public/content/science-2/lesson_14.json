@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Water Shapes the Land",
+  "unit": "Earth and Space",
+  "skills": [
+    "sci.earth.water-land",
+    "sci.earth.resources"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Water on Earth\n\nMost of Earth is covered by water! 🌊 Oceans are salty. Most rivers, lakes and ponds have fresh water.",
+      "say": "Water on Earth. Most of Earth is covered by water! Oceans are salty. Most rivers, lakes and ponds have fresh water."
+    },
+    {
+      "type": "widget",
+      "widget": "label-diagram",
+      "md": "Tap each ? and pick its name.",
+      "props": {
+        "diagram": "land-water"
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap a ? on the picture, then tap its name."
+      },
+      "say": "Tap each? and pick its name."
+    },
+    {
+      "type": "quiz",
+      "question": "Which body of water is salty?",
+      "choices": [
+        "a river",
+        "the ocean",
+        "a pond"
+      ],
+      "answer": 1,
+      "explain": "Ocean water is salty.",
+      "skill": "sci.earth.water-land",
+      "say": "Which body of water is salty? a river. the ocean. a pond."
+    },
+    {
+      "type": "text",
+      "md": "## Water moves land\n\nRushing rivers carry away dirt and tiny rocks. Over a very, very long time, a river can carve a deep **canyon**. 🏜️",
+      "say": "Water moves land. Rushing rivers carry away dirt and tiny rocks. Over a very, very long time, a river can carve a deep canyon."
+    },
+    {
+      "type": "quiz",
+      "question": "What can carve a canyon over a very long time?",
+      "choices": [
+        "a cloud",
+        "the Moon",
+        "a river"
+      ],
+      "answer": 2,
+      "explain": "Moving water slowly wears away rock and carries it off.",
+      "skill": "sci.earth.water-land",
+      "say": "What can carve a canyon over a very long time? a cloud. the Moon. a river."
+    },
+    {
+      "type": "text",
+      "md": "## Wind moves land\n\nStrong wind blows sand into big hills called **dunes**. Waves wash sand up and down the beach. 🏖️",
+      "say": "Wind moves land. Strong wind blows sand into big hills called dunes. Waves wash sand up and down the beach."
+    },
+    {
+      "type": "quiz",
+      "question": "What piles sand into dunes?",
+      "choices": [
+        "wind",
+        "snow",
+        "bugs"
+      ],
+      "answer": 0,
+      "explain": "Wind blows sand into hills called dunes.",
+      "skill": "sci.earth.water-land",
+      "say": "What piles sand into dunes? wind. snow. bugs."
+    },
+    {
+      "type": "text",
+      "md": "## Where does rain come from?\n\nThe Sun warms water in lakes and oceans. The water rises into the air, makes clouds, and falls back down as rain. Then it does it all again! 🌧️",
+      "say": "Where does rain come from? The Sun warms water in lakes and oceans. The water rises into the air, makes clouds, and falls back down as rain. Then it does it all again!"
+    },
+    {
+      "type": "widget",
+      "widget": "label-diagram",
+      "md": "Follow the path of rain. Tap each ? and pick its name.",
+      "props": {
+        "diagram": "water-cycle"
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap a ? on the picture, then tap its name."
+      },
+      "say": "Follow the path of rain. Tap each? and pick its name."
+    },
+    {
+      "type": "text",
+      "md": "## Save fresh water\n\nFresh water is a natural resource that we drink and use every day. Turn off the faucet while you brush your teeth! 🚰",
+      "say": "Save fresh water. Fresh water is a natural resource that we drink and use every day. Turn off the faucet while you brush your teeth!"
+    },
+    {
+      "type": "quiz",
+      "question": "Which one saves water?",
+      "choices": [
+        "leaving the hose running",
+        "turning off the faucet while you brush",
+        "taking a very long shower"
+      ],
+      "answer": 1,
+      "explain": "Turning off the faucet saves fresh water.",
+      "skill": "sci.earth.resources",
+      "say": "Which one saves water? leaving the hose running. turning off the faucet while you brush. taking a very long shower."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nEarth has oceans, rivers and lakes. Water and wind slowly change the shape of the land.",
+      "say": "You did it! Earth has oceans, rivers and lakes. Water and wind slowly change the shape of the land."
+    }
+  ],
+  "activity": {
+    "title": "Make a Mini Canyon",
+    "time": "20 minutes",
+    "materials": [
+      "a baking pan",
+      "sand or dirt",
+      "a cup of water",
+      "a book to tilt the pan"
+    ],
+    "steps": [
+      "Pile the sand at one end of the pan. Pat it flat.",
+      "Put the book under that end to tilt the pan.",
+      "Pour water slowly at the top of the sand.",
+      "Pour again and again. Watch a path form."
+    ],
+    "talk": "Where did the sand go? How is this like a real river making a canyon?",
+    "safety": "Do this outside or in a sink. It gets messy!"
+  }
+}

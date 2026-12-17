@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Even and Odd",
+  "skills": [
+    "alg.even_odd"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Partners\n\nIf every one has a partner, the number is **even**. If one is left over, it is **odd**.",
+      "say": "Partners. If every one has a partner, the number is even. If one is left over, it is odd."
+    },
+    {
+      "type": "widget",
+      "widget": "even-odd-pairs",
+      "md": "Pair up these 8.",
+      "props": {
+        "count": 8
+      },
+      "goal": {
+        "type": "paired",
+        "hint": "Tap Make a pair until all have partners."
+      },
+      "say": "Pair up these 8."
+    },
+    {
+      "type": "quiz",
+      "question": "Is 8 even or odd?",
+      "choices": [
+        "even",
+        "odd"
+      ],
+      "answer": 0,
+      "explain": "4 pairs and none left over.",
+      "skill": "alg.even_odd",
+      "say": "Is 8 even or odd?"
+    },
+    {
+      "type": "widget",
+      "widget": "even-odd-pairs",
+      "md": "Pair up these 13.",
+      "props": {
+        "count": 13,
+        "shape": "star"
+      },
+      "goal": {
+        "type": "paired",
+        "hint": "Tap Make a pair, or Pair them all."
+      },
+      "say": "Pair up these 13."
+    },
+    {
+      "type": "quiz",
+      "question": "Is 13 even or odd?",
+      "choices": [
+        "even",
+        "odd"
+      ],
+      "answer": 1,
+      "explain": "6 pairs and 1 left over.",
+      "skill": "alg.even_odd",
+      "say": "Is 13 even or odd?"
+    },
+    {
+      "type": "widget",
+      "widget": "even-odd-pairs",
+      "md": "Make **17**, then pair them up.",
+      "props": {
+        "count": 10,
+        "editable": true,
+        "max": 40
+      },
+      "goal": {
+        "type": "paired",
+        "count": 17,
+        "hint": "Use + to get to 17, then make pairs."
+      },
+      "say": "Make 17, then pair them up."
+    },
+    {
+      "type": "text",
+      "md": "## The ones digit tells\n\nEven numbers end in 0, 2, 4, 6 or 8. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "big": "24 even · 37 odd",
+      "say": "The ones digit tells. Even numbers end in 0, 2, 4, 6 or 8. Odd numbers end in 1, 3, 5, 7 or 9. 24 is even. 37 is odd."
+    },
+    {
+      "type": "quiz",
+      "question": "Which number is odd?",
+      "choices": [
+        "26",
+        "30",
+        "35",
+        "18"
+      ],
+      "answer": 2,
+      "explain": "35 ends in 5.",
+      "skill": "alg.even_odd",
+      "say": "Which number is odd?"
+    },
+    {
+      "type": "quiz",
+      "question": "Is 40 even or odd?",
+      "choices": [
+        "even",
+        "odd"
+      ],
+      "answer": 0,
+      "explain": "40 ends in 0. 20 pairs!",
+      "skill": "alg.even_odd",
+      "say": "Is 40 even or odd?"
+    },
+    {
+      "type": "number",
+      "question": "What is the next even number after 28?",
+      "answer": 30,
+      "explain": "28, 29, 30. 29 is odd.",
+      "skill": "alg.even_odd",
+      "say": "What is the next even number after 28?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which pile of socks pairs up with none left over?",
+      "choices": [
+        "11 socks",
+        "16 socks",
+        "19 socks"
+      ],
+      "answer": 1,
+      "explain": "16 is even: 8 pairs.",
+      "skill": "alg.even_odd",
+      "say": "Which pile of socks pairs up with none left over?"
+    },
+    {
+      "type": "text",
+      "md": "## Even or odd? You know!\n\nPair them up, or look at the ones digit.",
+      "say": "Even or odd? You know!. Pair them up, or look at the ones digit."
+    }
+  ]
+}

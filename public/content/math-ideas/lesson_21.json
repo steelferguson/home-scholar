@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Ordering Numbers and the Open Number Line",
+  "skills": [
+    "pv.order",
+    "pv.number_line"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Put them in order\n\nTo order numbers, compare two at a time. Smallest first is called **least to greatest**.",
+      "say": "Put them in order. To order numbers, compare two at a time. Smallest first is called least to greatest."
+    },
+    {
+      "type": "quiz",
+      "question": "Least to greatest: 315, 153, 351",
+      "choices": [
+        "153, 315, 351",
+        "315, 153, 351",
+        "351, 315, 153"
+      ],
+      "answer": 0,
+      "explain": "153 has the fewest hundreds. Then 315 and 351.",
+      "skill": "pv.order",
+      "say": "Least to greatest: 315, 153, 351"
+    },
+    {
+      "type": "quiz",
+      "question": "Greatest to least: 208, 280, 82",
+      "choices": [
+        "82, 208, 280",
+        "280, 208, 82",
+        "208, 280, 82"
+      ],
+      "answer": 1,
+      "explain": "280 has 8 tens, 208 has 0 tens, and 82 has no hundreds.",
+      "skill": "pv.order",
+      "say": "Greatest to least: 208, 280, 82"
+    },
+    {
+      "type": "text",
+      "md": "## The open number line\n\nA number line can start anywhere. Bigger numbers sit to the right.",
+      "say": "The open number line. A number line can start anywhere. Bigger numbers sit to the right."
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "Hop by 10s from 300 to **370**.",
+      "props": {
+        "min": 300,
+        "max": 400,
+        "start": 300,
+        "jumps": [
+          10
+        ],
+        "tickEvery": 10,
+        "labelEvery": 10
+      },
+      "goal": {
+        "type": "land-on",
+        "value": 370,
+        "hint": "Tap +10 and count: 310, 320, 330..."
+      },
+      "say": "Hop by 10s from 300 to 370."
+    },
+    {
+      "type": "quiz",
+      "question": "On a line from 300 to 400, where is 350?",
+      "choices": [
+        "near 300",
+        "in the middle",
+        "near 400"
+      ],
+      "answer": 1,
+      "explain": "350 is half way from 300 to 400.",
+      "skill": "pv.number_line",
+      "say": "On a line from 300 to 400, where is 350?"
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "Hop by 100s to **600**.",
+      "props": {
+        "min": 0,
+        "max": 1000,
+        "start": 0,
+        "jumps": [
+          100
+        ],
+        "tickEvery": 100,
+        "labelEvery": 100
+      },
+      "goal": {
+        "type": "land-on",
+        "value": 600,
+        "hint": "Tap +100 six times."
+      },
+      "say": "Hop by 100s to 600."
+    },
+    {
+      "type": "quiz",
+      "question": "Which number is between 470 and 490?",
+      "choices": [
+        "460",
+        "495",
+        "482"
+      ],
+      "answer": 2,
+      "explain": "482 is more than 470 and less than 490.",
+      "skill": "pv.number_line",
+      "say": "Which number is between 470 and 490?"
+    },
+    {
+      "type": "number",
+      "question": "What number is half way between 40 and 60?",
+      "answer": 50,
+      "explain": "40, 50, 60. 50 is in the middle.",
+      "skill": "pv.number_line",
+      "say": "What number is half way between 40 and 60?"
+    },
+    {
+      "type": "quiz",
+      "question": "Least to greatest: 1,005, 950, 1,050",
+      "choices": [
+        "950, 1,005, 1,050",
+        "1,005, 950, 1,050",
+        "950, 1,050, 1,005"
+      ],
+      "answer": 0,
+      "explain": "950 has no thousand. 1,005 has no tens, 1,050 has 5 tens.",
+      "skill": "pv.order",
+      "say": "Least to greatest: 1,005, 950, 1,050"
+    },
+    {
+      "type": "text",
+      "md": "## In order!\n\nCompare two at a time, and picture where they sit on the line.",
+      "say": "In order!. Compare two at a time, and picture where they sit on the line."
+    }
+  ]
+}

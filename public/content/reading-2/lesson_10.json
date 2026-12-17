@@ -1,0 +1,109 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Wiggly Tooth",
+  "genre": "realistic",
+  "icon": "🦷",
+  "lexile_estimate": 450,
+  "word_count": 179,
+  "skills": [
+    "comp.key_details",
+    "comp.evidence",
+    "comp.retell",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Maya's front tooth had been wiggly for a whole week. She wiggled it with her tongue at breakfast. She wiggled it with her finger during reading time. But it just would not come out."
+    },
+    {
+      "id": "p2",
+      "text": "\"Try eating an apple,\" said her big brother, Leo. Maya took a huge bite. The apple was crunchy and sweet, but the tooth stayed right where it was. \"Maybe it likes it in there,\" Leo joked."
+    },
+    {
+      "id": "p3",
+      "text": "That afternoon, Maya went to soccer practice. She was so busy chasing the ball that she forgot all about her tooth. Then she kicked the ball, ran, and tripped over her own shoelace. She landed in the soft grass, laughing."
+    },
+    {
+      "id": "p4",
+      "text": "When she sat up, something felt different. She poked her tongue into a brand new gap. The tooth was gone! Maya and her coach searched the grass for a long time. At last, Maya spotted something small and white next to her shoe."
+    },
+    {
+      "id": "p5",
+      "text": "That night, she put the tooth in a tiny envelope under her pillow. She also wrote a note that said, \"Sorry it got a little muddy.\""
+    }
+  ],
+  "glossary": {
+    "wiggly": "loose and moving back and forth",
+    "gap": "an empty space",
+    "spotted": "saw or found with your eyes"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "comp.key_details",
+      "prompt": "What did Leo tell Maya to try?",
+      "choices": [
+        "eating an apple",
+        "pulling it with a string",
+        "brushing her teeth harder"
+      ],
+      "answer": 0,
+      "evidence": "p2.s1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How did Maya know her tooth was gone? Tap the sentence that tells you.",
+      "answer": [
+        "p4.s2",
+        "p4.s3"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Maya's tooth came out when she bit the apple.",
+      "answer": "no",
+      "evidence": "p2.s3"
+    },
+    {
+      "id": "q4",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "Maya bit into an apple.",
+        "Maya tripped over her shoelace.",
+        "Maya found her tooth in the grass.",
+        "Maya put the tooth under her pillow."
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The tooth fairy left Maya a dollar.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"spotted\" mean in this story?",
+      "word": "spotted",
+      "choices": [
+        "lost",
+        "saw",
+        "painted"
+      ],
+      "answer": 1,
+      "evidence": "p4"
+    }
+  ]
+}

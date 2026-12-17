@@ -1,5 +1,5 @@
 // Offline browser check for Spanish Quest on a touch iPad: play a round (the
-// first finish pays 10 cents), buy the arcade with the coins, and prove the
+// plan step is unpaid now; only Math Facts pays), buy the arcade with the coins, and prove the
 // on-screen Run and Jump buttons move the player. Steel's iPad showed no way
 // to move because the controls were hidden on screens 640px and wider.
 // Usage: node tests/profiles-serve.mjs & node tests/arcade-browser.mjs [/abs/path/package.json with playwright]
@@ -33,7 +33,7 @@ try {
   }
   await page.getByText('2 / 2 first try').waitFor()
   await page.getByTestId('earned').waitFor()
-  assert.equal(await page.getByTestId('earned').innerText(), '+10¢ 💵', 'first Spanish finish pays 10 cents')
+  assert.equal(await page.getByTestId('earned').innerText(), 'Done! ✅', 'Spanish plan steps are unpaid (Steel, 2026-12-17)')
   await page.getByRole('button', { name: /Play Arcade/ }).click()
   await page.getByTestId('arcade-touch-controls').waitFor()
   const layout = await page.evaluate(() => ({ stage: document.querySelector('[data-testid=arcade-stage]').getBoundingClientRect().toJSON(), controls: document.querySelector('[data-testid=arcade-touch-controls]').getBoundingClientRect().toJSON(), inner: innerHeight }))
@@ -59,6 +59,15 @@ try {
   assert.ok(air.y < rest.y - 10, `player jumped: ${rest.y} -> ${air.y}`)
   assert.equal(await page.getByText('space to jump').count(), 0, 'keyboard hint hidden on touch devices')
   await page.goto('http://127.0.0.1:5191/')
+  // Step 6 is the reading card (it opens the reading log), step 7 a plain tick.
+  await page.getByRole('button', { name: 'Log my book' }).click()
+  const sheet = page.getByTestId('reading-log-sheet')
+  await sheet.getByLabel('What book did you read?').fill('The Wild Robot')
+  await sheet.getByRole('radio', { name: '4 stars' }).click()
+  await sheet.getByRole('button', { name: 'Save my book' }).click()
+  await page.getByText('6 of 7 done').waitFor()
+  await page.getByRole('button', { name: 'I did it' }).click()
+  await page.getByText('7 of 7 done').waitFor()
   await page.getByRole('heading',{name:'Daily plan complete!'}).waitFor()
   await page.getByRole('link',{name:'Practice Spanish'}).click()
   await page.locator('a.lesson-row').first().click()
@@ -68,9 +77,9 @@ try {
     await page.waitForTimeout(1300)
   }
   await page.getByTestId('earned').waitFor()
-  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('fixture:wallet_entries')).length),1,'extra rounds leave the wallet unchanged')
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('fixture:wallet_entries') || '[]').length),0,'unpaid steps and extra rounds leave the wallet unchanged')
   assert.deepEqual(errors, [])
-  console.log('PASS: Spanish round pays 10 cents, arcade opens, touch Run and Jump controls show at iPad width and move the player; no page errors')
+  console.log('PASS: Spanish plan round is unpaid, arcade opens, touch Run and Jump controls show at iPad width and move the player; no page errors')
 } catch (error) {
   console.log('page errors:', errors.join(' || '))
   throw error

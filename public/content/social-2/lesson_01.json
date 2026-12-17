@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "What Is a Map?",
+  "skills": [
+    "soc.geo.map-parts",
+    "soc.geo.map-use"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## A map is a picture of a place\n\nA map shows a place from **above**, like a bird flying high in the sky looks down.",
+      "say": "A map is a picture of a place A map shows a place from above, like a bird flying high in the sky looks down."
+    },
+    {
+      "type": "text",
+      "md": "Maps help us find our way. A map can show a room, a town, a park, or the whole world!",
+      "say": "Maps help us find our way. A map can show a room, a town, a park, or the whole world!"
+    },
+    {
+      "type": "text",
+      "md": "## Three map parts\n\n- The **title** tells what the map shows.\n- The **compass rose** shows directions.\n- The **legend** tells what each little picture means.",
+      "say": "Three map parts, The title tells what the map shows., The compass rose shows directions., The legend tells what each little picture means."
+    },
+    {
+      "type": "widget",
+      "widget": "map-explorer",
+      "md": "Find the three parts of this map.",
+      "props": {
+        "map": "town",
+        "tasks": [
+          {
+            "prompt": "Tap the title.",
+            "target": "title"
+          },
+          {
+            "prompt": "Tap the compass rose.",
+            "target": "compass"
+          },
+          {
+            "prompt": "Tap the word Legend.",
+            "target": "legend"
+          }
+        ]
+      },
+      "say": "Find the three parts of this map.",
+      "goal": {
+        "type": "done",
+        "hint": "Do each thing the map asks."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "What does the title of a map tell you?",
+      "choices": [
+        "What the map shows",
+        "Which way is north",
+        "What the symbols mean"
+      ],
+      "answer": 0,
+      "explain": "The title tells what the map is about.",
+      "skill": "soc.geo.map-parts",
+      "say": "What does the title of a map tell you? What the map shows, Which way is north, or What the symbols mean?"
+    },
+    {
+      "type": "text",
+      "md": "The little pictures on a map are called **symbols**. A symbol stands for a real thing, like a school or a bridge.",
+      "say": "The little pictures on a map are called symbols. A symbol stands for a real thing, like a school or a bridge."
+    },
+    {
+      "type": "widget",
+      "widget": "map-explorer",
+      "md": "Use the legend to find each place on the map.",
+      "props": {
+        "map": "town",
+        "tasks": [
+          {
+            "prompt": "Find the hospital on the map.",
+            "target": "hospital"
+          },
+          {
+            "prompt": "Find the library on the map.",
+            "target": "library"
+          },
+          {
+            "prompt": "Find the bridge on the map.",
+            "target": "kind:bridge"
+          }
+        ]
+      },
+      "say": "Use the legend to find each place on the map.",
+      "goal": {
+        "type": "done",
+        "hint": "Look at the legend. Then tap the same picture on the map."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which map part shows north, south, east, and west?",
+      "choices": [
+        "The title",
+        "The legend",
+        "The compass rose"
+      ],
+      "answer": 2,
+      "explain": "The compass rose shows the directions.",
+      "skill": "soc.geo.map-parts",
+      "say": "Which map part shows north, south, east, and west? The title, The legend, or The compass rose?"
+    },
+    {
+      "type": "quiz",
+      "question": "Another name for the legend is the...",
+      "choices": [
+        "map key",
+        "map door",
+        "map title"
+      ],
+      "answer": 0,
+      "explain": "The legend is also called the map key. It unlocks what the symbols mean!",
+      "skill": "soc.geo.map-parts",
+      "say": "Another name for the legend is the... map key, map door, or map title?"
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nA map has a **title**, a **compass rose**, and a **legend**. Symbols stand for real things.",
+      "say": "You did it! A map has a title, a compass rose, and a legend. Symbols stand for real things."
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nDraw a map of your bedroom from above. Give it a **title**, draw a **compass rose**, and make a **legend** with a symbol for your bed, your door, and your window.",
+      "say": "Try it at home. Draw a map of your bedroom from above. Give it a title, draw a compass rose, and make a legend with a symbol for your bed, your door, and your window."
+    }
+  ]
+}

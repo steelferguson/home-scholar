@@ -1,0 +1,107 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Sun, the Moon, and the Stars",
+  "genre": "informational",
+  "icon": "🌙",
+  "lexile_estimate": 485,
+  "word_count": 223,
+  "skills": [
+    "info.central_idea",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Look up on a clear day, and you will see the brightest thing in our sky. It is the Sun. The Sun is a star! It is a giant ball of hot, glowing gas. It gives Earth light and heat. Never look right at the Sun, because it can hurt your eyes."
+    },
+    {
+      "id": "p2",
+      "text": "The Sun looks small because it is very far away. It is really so big that more than one million Earths could fit inside it."
+    },
+    {
+      "id": "p3",
+      "text": "At night, you can see many other stars. They are suns, too, but they are much, much farther away than our Sun. That is why they look like tiny dots of light. The stars are in the sky during the day, too. We cannot see them because the Sun's light is so bright."
+    },
+    {
+      "id": "p4",
+      "text": "The Moon is the brightest thing in the night sky, but it does not make its own light. Sunlight shines on the Moon and reflects, or bounces, off of it. The Moon travels all the way around Earth about once a month. As it moves, we see different amounts of its sunny side. That is why the Moon seems to change shape. Some nights it looks like a full circle. Other nights it looks like a thin slice, called a crescent."
+    },
+    {
+      "id": "p5",
+      "text": "Tonight, look up. Can you find the Moon? What shape is it?"
+    }
+  ],
+  "glossary": {
+    "glowing": "giving off light",
+    "reflects": "bounces light back",
+    "crescent": "a thin, curved shape, like a slice of melon"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is this article mostly about?",
+      "choices": [
+        "how astronauts walked on the Moon",
+        "how to build a telescope at home",
+        "what we see in the sky and why"
+      ],
+      "answer": 2,
+      "evidence": "p1"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The Moon makes its own light.",
+      "answer": "no",
+      "evidence": "p4.s1"
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why can we not see the other stars during the day? Tap the sentence that tells you.",
+      "answer": "p3.s5"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Maria says the stars go away in the daytime. What would this article tell her?",
+      "choices": [
+        "You are right. They leave every morning.",
+        "They are there, but sunlight hides them.",
+        "They hide behind the Moon all day."
+      ],
+      "answer": 1,
+      "evidence": "p3.s4"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Some stars are blue or red.",
+      "answer": "not_said",
+      "evidence": "p3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What is a \"crescent\" Moon?",
+      "word": "crescent",
+      "choices": [
+        "a thin, curved slice",
+        "a big, round full circle",
+        "a group of bright stars"
+      ],
+      "answer": 0,
+      "evidence": "p4"
+    }
+  ]
+}

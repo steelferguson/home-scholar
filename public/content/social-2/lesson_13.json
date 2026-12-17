@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Long Ago and Today",
+  "skills": [
+    "soc.hist.then-now"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Life long ago\n\nLong ago, life was very different. Many things we use today had not been invented yet.",
+      "say": "Life long ago Long ago, life was very different. Many things we use today had not been invented yet."
+    },
+    {
+      "type": "text",
+      "md": "**Homes:** Long ago, many homes had no electric lights. People used candles and oil lamps. Many families cooked over a fire.",
+      "say": "Homes: Long ago, many homes had no electric lights. People used candles and oil lamps. Many families cooked over a fire."
+    },
+    {
+      "type": "text",
+      "md": "**School:** Some children went to a one room schoolhouse. Kids of all ages learned together and wrote on small chalk boards called slates.",
+      "say": "School: Some children went to a one room schoolhouse. Kids of all ages learned together and wrote on small chalk boards called slates."
+    },
+    {
+      "type": "text",
+      "md": "**Travel:** People walked, rode horses, or rode in wagons. A long trip could take weeks! Today we have cars and airplanes.",
+      "say": "Travel: People walked, rode horses, or rode in wagons. A long trip could take weeks! Today we have cars and airplanes."
+    },
+    {
+      "type": "text",
+      "md": "**Talking far away:** People wrote letters that took a long time to arrive. Today we can call or video chat in a second.",
+      "say": "Talking far away: People wrote letters that took a long time to arrive. Today we can call or video chat in a second."
+    },
+    {
+      "type": "widget",
+      "widget": "social-sort",
+      "md": "Long ago or today? Tap a bin.",
+      "props": {
+        "bins": [
+          {
+            "id": "then",
+            "label": "Long ago",
+            "emoji": "🕰️"
+          },
+          {
+            "id": "now",
+            "label": "Today",
+            "emoji": "📱"
+          }
+        ],
+        "items": [
+          {
+            "label": "Candle for light",
+            "emoji": "🕯️",
+            "bin": "then"
+          },
+          {
+            "label": "Electric light",
+            "emoji": "💡",
+            "bin": "now"
+          },
+          {
+            "label": "Horse and wagon",
+            "emoji": "🐎",
+            "bin": "then"
+          },
+          {
+            "label": "Airplane",
+            "emoji": "✈️",
+            "bin": "now"
+          },
+          {
+            "label": "Writing on a slate",
+            "emoji": "🪨",
+            "bin": "then"
+          },
+          {
+            "label": "Video call",
+            "emoji": "📱",
+            "bin": "now"
+          }
+        ]
+      },
+      "say": "Long ago or today? Tap a bin.",
+      "goal": {
+        "type": "sorted",
+        "hint": "Is it from long ago, or do we use it today?"
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Long ago, how did many people light their homes at night?",
+      "choices": [
+        "Candles and oil lamps",
+        "Light bulbs",
+        "Flashlights"
+      ],
+      "answer": 0,
+      "explain": "Before electric lights, people used candles and oil lamps.",
+      "skill": "soc.hist.then-now",
+      "say": "Long ago, how did many people light their homes at night? Candles and oil lamps, Light bulbs, or Flashlights?"
+    },
+    {
+      "type": "quiz",
+      "question": "What is a one room schoolhouse?",
+      "choices": [
+        "A school with one big room for all ages",
+        "A school for one kid",
+        "A room in a castle"
+      ],
+      "answer": 0,
+      "explain": "Kids of all ages learned together in one room.",
+      "skill": "soc.hist.then-now",
+      "say": "What is a one room schoolhouse? A school with one big room for all ages, A school for one kid, or A room in a castle?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is the fastest way to talk to someone far away today?",
+      "choices": [
+        "Send a letter by horse",
+        "Make a phone call",
+        "Walk to their house"
+      ],
+      "answer": 1,
+      "explain": "A phone call reaches them right away.",
+      "skill": "soc.hist.then-now",
+      "say": "Which one is the fastest way to talk to someone far away today? Send a letter by horse, Make a phone call, or Walk to their house?"
+    },
+    {
+      "type": "text",
+      "md": "## Then and now\n\nSome things change, like how we travel and talk. Some things stay the same: families, friends, and learning!",
+      "say": "Then and now Some things change, like how we travel and talk. Some things stay the same: families, friends, and learning!"
+    },
+    {
+      "type": "text",
+      "md": "## Try it at home\n\nAsk a grandparent or an older friend: What was different when you were 7? What games did you play? How did you call your friends?",
+      "say": "Try it at home. Ask a grandparent or an older friend: What was different when you were 7? What games did you play? How did you call your friends?"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "What Is It Like?",
+  "unit": "Matter",
+  "skills": [
+    "sci.matter.properties"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Everything is made of matter\n\nA rock, your shoe, a glass of milk, even the air. All of it is **matter**. 🪨 👟 🥛",
+      "say": "Everything is made of matter. A rock, your shoe, a glass of milk, even the air. All of it is matter."
+    },
+    {
+      "type": "text",
+      "md": "## Properties\n\nWe tell about matter by its **properties**: its color, its shape, its size, and how it feels. 🔴 🔵 🟡",
+      "say": "Properties. We tell about matter by its properties: its color, its shape, its size, and how it feels."
+    },
+    {
+      "type": "text",
+      "md": "## Hard or soft?\n\nA rock is **hard**. You cannot squish it. 🪨\n\nA teddy bear is **soft**. It squishes when you squeeze it. 🧸",
+      "say": "Hard or soft? A rock is hard. You cannot squish it. A teddy bear is soft. It squishes when you squeeze it."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Tap a card, then tap the box it goes in.",
+      "props": {
+        "bins": [
+          {
+            "id": "hard",
+            "label": "Hard",
+            "emoji": "🪨"
+          },
+          {
+            "id": "soft",
+            "label": "Soft",
+            "emoji": "🧸"
+          }
+        ],
+        "cards": [
+          {
+            "label": "key",
+            "emoji": "🔑",
+            "bin": "hard"
+          },
+          {
+            "label": "pillow",
+            "emoji": "🛏️",
+            "bin": "soft"
+          },
+          {
+            "label": "spoon",
+            "emoji": "🥄",
+            "bin": "hard"
+          },
+          {
+            "label": "sponge",
+            "emoji": "🧽",
+            "bin": "soft"
+          },
+          {
+            "label": "brick",
+            "emoji": "🧱",
+            "bin": "hard"
+          },
+          {
+            "label": "yarn",
+            "emoji": "🧶",
+            "bin": "soft"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card into Hard or Soft."
+      },
+      "say": "Tap a card, then tap the box it goes in."
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is soft?",
+      "choices": [
+        "a pillow",
+        "a rock",
+        "a spoon"
+      ],
+      "answer": 0,
+      "explain": "A pillow squishes when you press it.",
+      "skill": "sci.matter.properties",
+      "say": "Which one is soft? a pillow. a rock. a spoon."
+    },
+    {
+      "type": "text",
+      "md": "## Bendy or stiff?\n\nSomething **flexible** bends without breaking, like a sock. 🧦\n\nSomething **rigid** stays stiff, like a pencil. ✏️",
+      "say": "Bendy or stiff? Something flexible bends without breaking, like a sock. Something rigid stays stiff, like a pencil."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Does it bend, or does it stay stiff?",
+      "props": {
+        "bins": [
+          {
+            "id": "flexible",
+            "label": "Flexible"
+          },
+          {
+            "id": "rigid",
+            "label": "Rigid"
+          }
+        ],
+        "cards": [
+          {
+            "label": "sock",
+            "emoji": "🧦",
+            "bin": "flexible"
+          },
+          {
+            "label": "pencil",
+            "emoji": "✏️",
+            "bin": "rigid"
+          },
+          {
+            "label": "scarf",
+            "emoji": "🧣",
+            "bin": "flexible"
+          },
+          {
+            "label": "plate",
+            "emoji": "🍽️",
+            "bin": "rigid"
+          },
+          {
+            "label": "thread",
+            "emoji": "🧵",
+            "bin": "flexible"
+          },
+          {
+            "label": "key",
+            "emoji": "🔑",
+            "bin": "rigid"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card. Does it bend?"
+      },
+      "say": "Does it bend, or does it stay stiff?"
+    },
+    {
+      "type": "text",
+      "md": "## Rough or smooth?\n\n**Texture** is how something feels when you touch it. Tree bark is **rough**. A glass window is **smooth**. 🌳 🪟",
+      "say": "Rough or smooth? Texture is how something feels when you touch it. Tree bark is rough. A glass window is smooth."
+    },
+    {
+      "type": "quiz",
+      "question": "Which word tells about texture?",
+      "choices": [
+        "red",
+        "rough",
+        "round"
+      ],
+      "answer": 1,
+      "explain": "Rough tells how it feels. Red is a color and round is a shape.",
+      "skill": "sci.matter.properties",
+      "say": "Which word tells about texture? red. rough. round."
+    },
+    {
+      "type": "quiz",
+      "question": "Sam has a ball that is red, hard and round. Which word tells its color?",
+      "choices": [
+        "hard",
+        "round",
+        "red"
+      ],
+      "answer": 2,
+      "explain": "Red is the color. Hard tells how it feels. Round tells its shape.",
+      "skill": "sci.matter.properties",
+      "say": "Sam has a ball that is red, hard and round. Which word tells its color? hard. round. red."
+    },
+    {
+      "type": "text",
+      "md": "## Scientists use their senses\n\nLook, touch and compare. Then use words like **hard**, **soft**, **rough**, **smooth** and **flexible** to tell about it.",
+      "say": "Scientists use their senses. Look, touch and compare. Then use words like hard, soft, rough, smooth and flexible to tell about it."
+    }
+  ],
+  "activity": {
+    "title": "Mystery Sock",
+    "time": "10 minutes",
+    "materials": [
+      "an old sock",
+      "5 small things: a spoon, a cotton ball, a toy block, a leaf, a hair tie"
+    ],
+    "steps": [
+      "A grown-up hides one thing in the sock while the child looks away.",
+      "The child feels it through the sock without peeking.",
+      "Say two property words about it, like hard and smooth, or soft and flexible.",
+      "Guess what it is, then pull it out to check. Take turns!"
+    ],
+    "talk": "Which property words helped you guess the best?",
+    "safety": "Nothing sharp goes in the sock."
+  }
+}

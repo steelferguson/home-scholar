@@ -1,0 +1,126 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Shapes That Hold Up Buildings",
+  "genre": "informational",
+  "icon": "🏗️",
+  "lexile_estimate": 610,
+  "word_count": 286,
+  "skills": [
+    "info.central_idea",
+    "comp.evidence",
+    "comp.inference",
+    "info.cause_effect",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Take a walk through any town, and you will see shapes everywhere. Doors and windows are rectangles. Some roofs come to a point like a triangle. Builders and engineers do not choose these shapes just because they look nice. Each shape has a job."
+    },
+    {
+      "id": "p2",
+      "text": "Triangles are some of the strongest shapes a builder can use. Try this: Tape four craft sticks together at the corners to make a square. Push gently on one corner, and the square leans over into a slanted shape. Now tape three sticks into a triangle. Push on it, and it keeps its shape. That is why you can see triangles in bridges, towers, and the wooden frames inside roofs."
+    },
+    {
+      "id": "p3",
+      "text": "Rectangles are useful for a different reason. Bricks and blocks are shaped like rectangular prisms, so they stack neatly with no gaps. Walls built from them are flat and sturdy. Doors and windows shaped like rectangles fit neatly into those walls."
+    },
+    {
+      "id": "p4",
+      "text": "Some buildings use curved shapes. A dome is like half of a ball turned upside down. It spreads its weight out evenly in every direction, so it can cover a large room without posts in the middle. The Texas State Capitol in Austin has a tall dome on top. The whole building is even taller than the United States Capitol in Washington, D.C."
+    },
+    {
+      "id": "p5",
+      "text": "Cylinders are good at holding things. On farms, tall cylinders called silos store grain. Many towns also have water towers. Their big tanks hold water high in the air, so it can flow down through pipes to homes."
+    },
+    {
+      "id": "p6",
+      "text": "The next time you pass a building, look closely. Can you find a triangle, a rectangle, a dome, or a cylinder? Every shape you spot is doing important work."
+    }
+  ],
+  "glossary": {
+    "engineers": "people who plan how to build things",
+    "sturdy": "strong and hard to knock down",
+    "evenly": "in the same amount everywhere",
+    "silos": "tall, round buildings on farms that store grain"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is the main idea of this article?",
+      "choices": [
+        "Most Texas buildings have domes.",
+        "Builders pick shapes that do a job.",
+        "Triangles are the only strong shape."
+      ],
+      "answer": 1,
+      "evidence": "p1.s5"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What happens when you push on a triangle made of sticks? Tap the sentence that tells you.",
+      "answer": "p2.s5"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Bricks stack with big gaps between them.",
+      "answer": "no",
+      "evidence": "p3.s2"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The Texas State Capitol was finished in 1888.",
+      "answer": "not_said",
+      "evidence": "p4"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "A farmer needs to store lots of corn. Which shape would this article tell the farmer to use?",
+      "choices": [
+        "a tall cylinder, like a silo",
+        "a flat triangle, like a roof",
+        "a thin rectangle, like a door"
+      ],
+      "answer": 0,
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "info.cause_effect",
+      "prompt": "Why can a dome cover a big room without posts in the middle?",
+      "choices": [
+        "It is made of very light paper.",
+        "It has a big hole at the top.",
+        "It spreads its weight out evenly."
+      ],
+      "answer": 2,
+      "evidence": "p4.s3"
+    },
+    {
+      "id": "q7",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Walls made of bricks are \"sturdy.\" What does sturdy mean?",
+      "word": "sturdy",
+      "choices": [
+        "bumpy and rough when you touch it",
+        "strong and hard to knock down",
+        "thin and easy to see through"
+      ],
+      "answer": 1,
+      "evidence": "p3"
+    }
+  ]
+}

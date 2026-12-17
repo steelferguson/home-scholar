@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "Goods and Services",
+  "icon": "🧑‍🔧",
+  "week": 15,
+  "genre": "informational",
+  "skill": "write.informational",
+  "prompt": "Pick a worker, like a baker, a builder or a doctor. Does that worker make goods (things you can hold) or give services (help)? Write what they do and why people need them.",
+  "goal": "Write 5 to 7 sentences.",
+  "planner": [
+    {
+      "label": "Topic",
+      "hint": "What is it about?"
+    },
+    {
+      "label": "Fact",
+      "hint": "One true fact."
+    },
+    {
+      "label": "Fact 2",
+      "hint": "Another true fact."
+    },
+    {
+      "label": "Closing",
+      "hint": "A last sentence to wrap it up."
+    }
+  ],
+  "checklist": [
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "Every fact is true. I did not make any up.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

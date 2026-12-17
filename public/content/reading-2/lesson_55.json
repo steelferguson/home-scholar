@@ -1,0 +1,131 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "What the Barn Owl Has",
+  "genre": "poem",
+  "icon": "🦉",
+  "lexile_estimate": 530,
+  "word_count": 242,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "lit.poetry",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "The sun goes down. The crickets sing.\nThe first few stars appear.\nA barn owl wakes inside the barn.\nHer hunting time is here."
+    },
+    {
+      "id": "p2",
+      "text": "She spreads her wings, so wide and pale,\nand floats into the night.\nShe hunts by sound as much as sight.\nHer ears are tuned just right."
+    },
+    {
+      "id": "p3",
+      "text": "She has a face shaped like a heart,\nas white as winter snow.\nIt gathers every tiny sound\nfrom in the grass below."
+    },
+    {
+      "id": "p4",
+      "text": "Her eyes are big and dark and round,\nbut they stay fixed in place.\nTo look around, she turns her head\nand swivels her whole face."
+    },
+    {
+      "id": "p5",
+      "text": "Her feathers have a fuzzy edge,\nas soft as you could wish.\nThey let her fly so quietly,\nthere's not a flap or swish."
+    },
+    {
+      "id": "p6",
+      "text": "A field mouse nibbles on a seed.\nIt doesn't hear a thing.\nThe owl swoops down without a sound\non soft and silent wing."
+    },
+    {
+      "id": "p7",
+      "text": "Her feet have sharp and curving claws.\nHer talons grab, and then\nshe flaps up high with her supper\nand glides back home again."
+    },
+    {
+      "id": "p8",
+      "text": "She swallows supper all in one,\nthe fur and bones and all.\nThen later, she coughs up a lump,\na pellet, gray and small."
+    },
+    {
+      "id": "p9",
+      "text": "Some kids take pellets all apart\nto study at their school.\nThey find the tiny bones inside.\nI think that's pretty cool!"
+    },
+    {
+      "id": "p10",
+      "text": "So if you hear a screech one night\n(a barn owl doesn't hoot),\nshe's flying past with heart-shaped face\nand talons on each foot."
+    }
+  ],
+  "glossary": {
+    "gathers": "collects, or brings together",
+    "swoops": "dives down quickly through the air",
+    "talons": "the sharp, curved claws of a bird that hunts",
+    "pellet": "a small lump of fur and bones an owl coughs up"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why can the owl fly so quietly? Tap a sentence that tells you.",
+      "answer": [
+        "p5.s1",
+        "p5.s2"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Barn owls hoot.",
+      "answer": "no",
+      "evidence": "p10.s1"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Barn owls also eat rats.",
+      "answer": "not_said",
+      "evidence": "p6"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did the mouse not run away from the owl?",
+      "choices": [
+        "It was fast asleep in its nest.",
+        "It did not hear the owl coming.",
+        "It was not afraid of owls."
+      ],
+      "answer": 1,
+      "evidence": "p6.s2"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "lit.poetry",
+      "prompt": "Which two words rhyme in the poem?",
+      "choices": [
+        "heart and face",
+        "eyes and round",
+        "snow and below"
+      ],
+      "answer": 2,
+      "evidence": "p2"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What is a \"pellet\" in this poem?",
+      "word": "pellet",
+      "choices": [
+        "a small lump of fur and bones",
+        "a soft feather from a wing",
+        "a seed that a mouse eats"
+      ],
+      "answer": 0,
+      "evidence": "p8"
+    }
+  ]
+}

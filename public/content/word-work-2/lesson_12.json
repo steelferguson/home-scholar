@@ -1,0 +1,101 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: syllables: closed, open and -le",
+  "pattern": "syllables: closed, open and -le",
+  "week": 6,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "rabbit",
+          "sentence": "The rabbit hopped under the fence."
+        },
+        {
+          "word": "napkin",
+          "sentence": "Put a napkin on your lap."
+        },
+        {
+          "word": "basket",
+          "sentence": "We put the apples in a basket."
+        },
+        {
+          "word": "tiger",
+          "sentence": "The tiger has orange and black stripes."
+        },
+        {
+          "word": "baby",
+          "sentence": "The baby giggled at the puppy."
+        },
+        {
+          "word": "robot",
+          "sentence": "My robot can walk and talk."
+        },
+        {
+          "word": "table",
+          "sentence": "Please set the table for dinner."
+        },
+        {
+          "word": "apple",
+          "sentence": "I packed an apple for lunch."
+        },
+        {
+          "word": "write",
+          "sentence": "I will write a note to my grandpa.",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "wash",
+          "sentence": "Wash your hands before you eat.",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "abc_order",
+      "skill": "vocab.abc_order",
+      "sets": [
+        {
+          "words": [
+            "robot",
+            "rabbit",
+            "ribbon"
+          ],
+          "answer": [
+            "rabbit",
+            "ribbon",
+            "robot"
+          ]
+        },
+        {
+          "words": [
+            "table",
+            "tiger",
+            "basket",
+            "baby"
+          ],
+          "answer": [
+            "baby",
+            "basket",
+            "table",
+            "tiger"
+          ]
+        },
+        {
+          "words": [
+            "napkin",
+            "apple",
+            "music"
+          ],
+          "answer": [
+            "apple",
+            "music",
+            "napkin"
+          ]
+        }
+      ]
+    }
+  ]
+}

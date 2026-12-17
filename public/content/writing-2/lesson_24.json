@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "My Name Poem",
+  "icon": "🔤",
+  "week": 12,
+  "genre": "poem",
+  "skill": "write.poem",
+  "prompt": "Write your name down the side of the page, one letter on each line. Start each line with that letter, and tell something about you.",
+  "goal": "One line for each letter of your name.",
+  "planner": [
+    {
+      "label": "My name",
+      "hint": "Write your name."
+    },
+    {
+      "label": "Words about me",
+      "hint": "Good words that start with my letters."
+    }
+  ],
+  "checklist": [
+    "My poem has a title.",
+    "I read it out loud to hear how it sounds.",
+    "I used strong, fun words.",
+    "I used my best handwriting (or neat typing)."
+  ]
+}

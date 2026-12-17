@@ -1,0 +1,114 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Saving Jar, Part 1",
+  "genre": "realistic",
+  "icon": "🫙",
+  "lexile_estimate": 520,
+  "word_count": 290,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "comp.retell",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Wes wanted a fishing rod more than anything. At Hill's Hardware Store, he had found the perfect one. It was green, with a shiny silver reel that clicked when he turned the handle. The tag said 18 dollars. Wes had 5 dollars."
+    },
+    {
+      "id": "p2",
+      "text": "\"I need 13 more dollars,\" Wes told his mom at dinner. \"That will take forever.\" Mom said she would pay the tax, the little bit of extra money that gets added at the store. But Wes had to save the 18 dollars himself. Then she handed him an empty pickle jar. \"Let's start forever today,\" she said. \"Every dollar you save goes in here.\""
+    },
+    {
+      "id": "p3",
+      "text": "Wes wrote FISHING ROD on a piece of tape and stuck it on the jar. He dropped in his 5 dollars. Then he went looking for work. Mrs. Ortiz next door was going on a trip, so she paid him 4 dollars to water her tomato plants for a week. Dad paid him 3 dollars to wash the mud off the truck. Wes even scrubbed the hubcaps."
+    },
+    {
+      "id": "p4",
+      "text": "By Saturday, the jar held 12 dollars. That afternoon, Wes went to the grocery store with Dad. Near the checkout, he saw a tub of glow-in-the-dark slime. It cost 4 dollars. Wes picked it up and squished it. It was very squishy."
+    },
+    {
+      "id": "p5",
+      "text": "\"You can use your jar money if you want,\" Dad said. \"It's your choice.\""
+    },
+    {
+      "id": "p6",
+      "text": "Wes thought hard. If he bought the slime, he would have only 8 dollars left. Then he would need 10 more dollars instead of 6. He pictured the silver reel clicking. He set the slime back on the shelf."
+    },
+    {
+      "id": "p7",
+      "text": "That night, he counted the money in his jar again. Twelve dollars. \"Only six more,\" he whispered, and he fell asleep smiling."
+    }
+  ],
+  "glossary": {
+    "reel": "the round part of a fishing rod that winds up the line",
+    "hubcaps": "round metal covers on the wheels of a car or truck",
+    "checkout": "the place in a store where you pay"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How did Wes earn money from Mrs. Ortiz? Tap the sentence that tells you.",
+      "answer": "p3.s4"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Wes bought the glow-in-the-dark slime.",
+      "answer": "no",
+      "evidence": "p6.s5"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Wes wanted to catch catfish with his new rod.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Wes put the slime back?",
+      "choices": [
+        "He wanted to save for the rod.",
+        "It was not squishy enough.",
+        "Dad told him he could not have it."
+      ],
+      "answer": 0,
+      "evidence": "p6"
+    },
+    {
+      "id": "q5",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "Wes found the rod at the hardware store.",
+        "Mom gave Wes an empty pickle jar.",
+        "Wes saw slime near the checkout.",
+        "Wes counted his money and fell asleep."
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What is a \"reel\" in this story?",
+      "word": "reel",
+      "choices": [
+        "a sharp metal hook that catches the fish",
+        "the part of a rod that winds the line",
+        "the price tag on something"
+      ],
+      "answer": 1,
+      "evidence": "p1"
+    }
+  ]
+}
