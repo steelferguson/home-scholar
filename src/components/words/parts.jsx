@@ -39,7 +39,7 @@ export function Choices({ choices, right = null, missed = null, locked, onPick }
         className={`text-left rounded-2xl px-5 py-4 text-xl sm:text-2xl font-bold shadow-md transition ${
           isRight ? 'bg-green-300 text-green-950 ring-4 ring-green-100 animate-pop' :
           isMissed ? 'bg-stone-200 text-stone-500 line-through animate-shake' :
-          'bg-white text-stone-900 hover:bg-yellow-50 active:scale-[0.98]'} disabled:cursor-default`}>{choice}</button>
+          'bg-white text-stone-900 hover:bg-yellow-50 active:scale-[0.98]'} disabled:cursor-default disabled:opacity-100!`}>{choice}</button>
     })}
   </div>
 }
