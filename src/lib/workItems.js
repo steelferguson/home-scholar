@@ -53,6 +53,7 @@ export function mergeQueue(workItems = [], responses = [], prompts = {}) {
       key: `w:${w.id}`, source: 'work_item', id: w.id, profileId: w.profile_id, lessonId: w.lesson_id,
       kind: w.kind, mode: w.mode, title: w.title || 'Writing', prompt: w.prompt || '', body: w.body || '',
       planner: Array.isArray(w.planner) ? w.planner : [], checklist: Array.isArray(w.checklist) ? w.checklist : [],
+      details: w.planner && typeof w.planner === 'object' && !Array.isArray(w.planner) ? w.planner : null, // reading_log: { minutes, stars }
       createdAt: w.created_at, reviewedAt: w.reviewed_at || null, sticker: w.sticker || null, note: w.parent_note || '',
     })
   }

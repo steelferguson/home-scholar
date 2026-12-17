@@ -3,6 +3,7 @@ import { supabase as coursesBackend } from './fixtures/supabase'
 import { awardCents, chicagoDate } from '../src/lib/wallet'
 import { planRpc } from './fixtures/daily-plan'
 import { skillRpc } from './fixtures/skills'
+import { engagementRpc, workItemsFrom } from './fixtures/engagement'
 const user = { id: 'family', email: 'parent@example.test' }
 const initial = [{ id: 'zinc', free_choice_profiles: { profile_id: 'zinc' }, user_id: 'family', name: 'Zinc', role: 'child' }, { id: 'rush', user_id: 'family', name: 'Rush', role: 'child' }, { id: 'parent', user_id: 'family', name: 'Parent', role: 'parent' }]
 const listeners = new Set()
@@ -37,6 +38,9 @@ export const supabase = {
       const profiles = JSON.parse(localStorage.getItem('fixture:profiles') || 'null') || initial
       return { data: profiles.filter(p => p.role === 'child').map(p => ({ profile_id: p.id, balance: rows.filter(r => r.profile_id === p.id).reduce((sum, r) => sum + r.cents, 0), earned_today: today(p.id), cap: 50 })) }
     }
+    // Engagement RPCs mirror scripts/setup_engagement.sql (tests/fixtures/engagement.js).
+    const engaged = engagementRpc(name, args)
+    if (engaged) return engaged
     // Skill RPCs mirror scripts/setup_skills.sql (tests/fixtures/skills.js).
     const skilled = skillRpc(name, args)
     if (skilled) return skilled
@@ -54,6 +58,7 @@ export const supabase = {
     return { error: { message: `fixture: unknown rpc ${name}` } }
   },
   from(table) {
+    if (table === 'work_items') return workItemsFrom()
     if (!['profiles','user_progress','player_state','quiz_results','course_assignments','flashcard_decks','flashcard_progress','wallet_entries'].includes(table)) return coursesBackend.from(table)
     const key = `fixture:${table}`
     let rows = JSON.parse(localStorage.getItem(key) || 'null') || (table === 'profiles' ? initial : table === 'flashcard_decks' ? [{ id: 'deck-math', slug: 'math-facts' }] : [])
