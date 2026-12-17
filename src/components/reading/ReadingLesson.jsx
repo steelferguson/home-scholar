@@ -4,6 +4,8 @@ import { useLessonContent } from '../../hooks/useLessonContent'
 import { useFamily } from '../../hooks/useFamily'
 import { useWallet } from '../../hooks/useWallet'
 import { supabase } from '../../supabaseClient'
+import { recordSkillResults } from '../../lib/recordSkills'
+import { readingSkillResults } from '../../lib/skills'
 import ReadingPassage from './ReadingPassage'
 
 const shell = 'min-h-screen bg-gradient-to-b from-violet-500 to-purple-800 text-white flex flex-col items-center justify-center gap-4'
@@ -32,6 +34,7 @@ export default function ReadingLesson({ lesson, onExit, onComplete, finishPlan, 
   const freeFinish = useFreeChoiceFinish()
   const attempt = useRef(null)
   const savedFor = useRef(null)
+  const skillsSent = useRef(false) // skills count the first finish only: a replay re-reads a known passage
 
   const onFinish = async summary => {
     attempt.current ??= crypto.randomUUID()
@@ -39,6 +42,7 @@ export default function ReadingLesson({ lesson, onExit, onComplete, finishPlan, 
     if (savedFor.current !== attempt.current) {
       savedFor.current = attempt.current
       await saveReadingResults(active, lesson.id, attempt.current, summary)
+      if (!skillsSent.current) { skillsSent.current = true; void recordSkillResults(active?.id, lesson.id, readingSkillResults(summary)) }
     }
     let earned
     if (freeFinish) earned = await freeFinish(lesson.id, attempt.current)

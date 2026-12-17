@@ -200,3 +200,16 @@ test('dates', () => {
   assert.equal(addDays('2026-12-31', 1), '2027-01-01')
   assert.equal(chicagoDate(new Date('2027-01-05T05:30:00Z')), '2027-01-04', 'before Chicago midnight')
 })
+
+test('generator sources link to skill_practice lessons', async () => {
+  const { linkGeneratorSources } = await import('../src/lib/skills.js')
+  const { map: linked, linked: count } = linkGeneratorSources(map, [
+    { course: 'math-practice', lesson_number: 7, content: { type: 'skill_practice', skill: 'pv.read', level: 2, questions: 10 } },
+    { course: 'math-practice', lesson_number: 8, content: { type: 'math_practice' } },
+  ])
+  assert.equal(count, 1)
+  const source = linked.skills.find(s => s.id === 'pv.read').sources.find(s => s.level === 2)
+  assert.deepEqual(source, { generator: 'pv.read', level: 2, role: 'practice', course: 'math-practice', lesson_number: 7 })
+  assert.deepEqual(validateSkillMap(linked), [])
+  assert.equal(linkGeneratorSources(linked, [{ course: 'math-practice', lesson_number: 7, content: { type: 'skill_practice', skill: 'pv.read', level: 2 } }]).linked, 0)
+})

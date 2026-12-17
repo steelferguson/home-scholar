@@ -325,3 +325,25 @@ export function factSkillResults(content, summary) {
   if (content?.strategy && SKILL_ID.test(`facts.strategy.${content.strategy}`)) for (const [, entry] of entries) add(`facts.strategy.${content.strategy}`, entry.correct)
   return [...totals.values()]
 }
+
+// Generator sources ({generator, level}) become playable once a skill_practice
+// lesson exists for them. lessons: [{ course, lesson_number, content }] with
+// content {type: "skill_practice", skill, level}. Returns a new map whose
+// matching sources carry course and lesson_number (scripts/link_skill_sources.mjs).
+export function linkGeneratorSources(map, lessons) {
+  const byKey = new Map()
+  for (const lesson of lessons) {
+    const c = lesson.content
+    if (c?.type !== 'skill_practice' || typeof c.skill !== 'string' || !Number.isInteger(c.level)) continue
+    const key = `${c.skill}:${c.level}`
+    if (!byKey.has(key)) byKey.set(key, lesson)
+  }
+  let linked = 0
+  const skills = map.skills.map(skill => ({ ...skill, sources: skill.sources.map(source => {
+    const lesson = source.generator && byKey.get(`${source.generator}:${source.level}`)
+    if (!lesson || (source.course === lesson.course && source.lesson_number === lesson.lesson_number)) return source
+    linked++
+    return { ...source, course: lesson.course, lesson_number: lesson.lesson_number }
+  }) }))
+  return { map: { ...map, skills }, linked }
+}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { chicagoDate } from '../lib/wallet'
 import { planState, canStart, stepHref, stepForLesson, practiceCourses } from '../lib/dailyPlan'
 import { supabase } from '../supabaseClient'
@@ -18,6 +18,8 @@ export default function ChildPlan({ user }) {
   const { active, assignments } = useFamily()
   const wallet = useWallet()
   const { slug, number } = useParams()
+  const [search] = useSearchParams()
+  const fromPath = search.get('from') === 'path'
   const [day, setDay] = useState(chicagoDate)
   const [ticking, setTicking] = useState(null)
   const [tickError, setTickError] = useState(null)
@@ -30,7 +32,7 @@ export default function ChildPlan({ user }) {
   const load = useCallback(async () => {
     const [steps, courses] = await Promise.all([
       queryData(supabase.rpc('daily_plan', { p_profile_id: active.id })),
-      queryData(supabase.from('courses').select('id,slug,title').order('sort_order')),
+      queryData(supabase.from('courses').select('id,slug,title,audience').order('sort_order')),
     ])
     return { steps: steps || [], courses: courses || [] }
   }, [active.id])
@@ -41,12 +43,20 @@ export default function ChildPlan({ user }) {
   const practice = steps ? practiceCourses(steps, plan.data.courses, assignments[active.id] || []) : []
 
   if (slug && steps) {
+    // From the path (/path): today's next step still counts as that step;
+    // any other kids lesson is unpaid extra practice that leaves the plan,
+    // its order and the wallet alone.
+    const planStep = number && stepForLesson(steps, slug, number)
+    if (fromPath && number && !planStep) {
+      if (!plan.data.courses.some(course => course.slug === slug && course.audience === 'kids')) return <Navigate to="/path" replace />
+      return <Lesson key={`${day}/${slug}/${number}/path`} user={user} finishPlan={async () => ({ cents: 0, extra: true })} extraPractice exitTo="/path" />
+    }
     if (state.complete) {
       if (!practice.some(course => course.slug === slug)) return <Navigate to="/" replace />
       if (!number) return <Course user={user} extraPractice />
       return <Lesson key={`${day}/${slug}/${number}/extra`} user={user} finishPlan={async () => ({ cents: 0, extra: true })} extraPractice />
     }
-    const step = number && stepForLesson(steps, slug, number)
+    const step = planStep
     if (!step) return <Navigate to="/" replace />
     const finish = async lessonId => {
       const [receipt] = await queryData(supabase.rpc('finish_daily_step', {
@@ -69,6 +79,7 @@ export default function ChildPlan({ user }) {
 
   return <div className="app-page"><AppHeader user={user} /><main className="dashboard-main plan-main">
     <h1 className="plan-heading">Today’s learning plan</h1>
+    <Link to="/path" className="path-link"><span aria-hidden="true">🗺️</span> My path</Link>
     {plan.loading || plan.error ? <LoadState loading={plan.loading} message={plan.loading ? 'Loading your plan…' : 'Couldn’t load your daily plan.'} onRetry={plan.retry} />
       : steps.length === 0 ? <section className="state-card"><h2>No plan today</h2><p>Ask a grown-up to set up your plan.</p></section> : <>
       <div className="plan-progress" aria-live="polite">

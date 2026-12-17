@@ -17,8 +17,9 @@ const now = () => (typeof performance !== 'undefined' ? performance.now() : Date
 //   finishRound(attemptId) -> earned banner data (wallet or plan step)
 //   waitsForSave: the results screen holds until finishRound answers
 //   completes: call onComplete after saving; canReplay: show Play again
+//   onResults(summary, content): optional, called once when a set is finished
 //   factGrid: false hides the fact grid even when content asks for it
-export default function MathSet({ lesson, stats, finishRound, waitsForSave, completes = true, canReplay = true, onExit, onComplete, factGrid = true }) {
+export default function MathSet({ lesson, stats, finishRound, waitsForSave, completes = true, canReplay = true, onExit, onComplete, factGrid = true, onResults }) {
   const { content, error } = useLessonContent(lesson.content_url)
   const attempt = useRef(null)
   const shownAt = useRef(0) // when the current question appeared; feeds the quiet speed measure
@@ -46,6 +47,7 @@ export default function MathSet({ lesson, stats, finishRound, waitsForSave, comp
     const result = session.summary()
     setSummary(result); setScreen('results'); setEarned(null); setEarnError(null)
     confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } })
+    onResults?.(result, content) // once per set (skill progress); saving below may be retried
     await saveResult(result)
   }
   const saveResult = async result => {

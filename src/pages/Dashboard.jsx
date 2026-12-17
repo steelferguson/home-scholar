@@ -27,6 +27,7 @@ export default function Dashboard({ user, onSignOut }) {
       <AppHeader user={user} onSignOut={onSignOut} />
       <main className="dashboard-main">
         <WalletCard profile={active} />
+        {child && <Link to="/path" className="path-link"><span aria-hidden="true">🗺️</span> My path</Link>}
         <div className="dashboard-heading">
           <h1>Your courses</h1>
           {data && <span>{courses.length} {courses.length === 1 ? 'course' : 'courses'}</span>}

@@ -2,6 +2,7 @@
 import { supabase as coursesBackend } from './fixtures/supabase'
 import { awardCents, chicagoDate } from '../src/lib/wallet'
 import { planRpc } from './fixtures/daily-plan'
+import { skillRpc } from './fixtures/skills'
 const user = { id: 'family', email: 'parent@example.test' }
 const initial = [{ id: 'zinc', free_choice_profiles: { profile_id: 'zinc' }, user_id: 'family', name: 'Zinc', role: 'child' }, { id: 'rush', user_id: 'family', name: 'Rush', role: 'child' }, { id: 'parent', user_id: 'family', name: 'Parent', role: 'parent' }]
 const listeners = new Set()
@@ -36,6 +37,9 @@ export const supabase = {
       const profiles = JSON.parse(localStorage.getItem('fixture:profiles') || 'null') || initial
       return { data: profiles.filter(p => p.role === 'child').map(p => ({ profile_id: p.id, balance: rows.filter(r => r.profile_id === p.id).reduce((sum, r) => sum + r.cents, 0), earned_today: today(p.id), cap: 50 })) }
     }
+    // Skill RPCs mirror scripts/setup_skills.sql (tests/fixtures/skills.js).
+    const skilled = skillRpc(name, args)
+    if (skilled) return skilled
     // Daily plan RPCs mirror scripts/daily_plan_v2.sql (tests/fixtures/daily-plan.js).
     const planned = await planRpc(name, args, kind => kind
       ? supabase.rpc('award_wallet', { p_profile_id: args.p_profile_id, p_lesson_id: args.p_lesson_id, p_kind: kind })
