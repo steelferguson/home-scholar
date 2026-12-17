@@ -8,7 +8,8 @@ import {
 } from '../../lib/reading'
 
 const shell = 'min-h-screen bg-gradient-to-b from-violet-500 to-purple-800 text-white flex flex-col'
-const GENRE_ICON = { realistic: '🏡', fable: '🦊', folktale: '🌳', informational: '🔎', poem: '🎵', how_to: '🛠️', play: '🎭', persuasive: '📣', paired: '📚' }
+const GENRE_ICON = { realistic: '🏡', fable: '🦊', folktale: '🌳', informational: '🔎', poem: '🎵', how_to: '🛠️', play: '🎭', drama: '🎭', persuasive: '📣', letter: '✉️', biography: '🧑', paired: '📚' }
+const GENRE_NOUN = { poem: 'poem', informational: 'article', how_to: 'article', persuasive: 'article', biography: 'article', play: 'play', drama: 'play', letter: 'letter' }
 
 // Full-screen reading lesson: read the passage (the button unlocks after a few
 // seconds) -> questions one at a time with the passage one tap away -> stars.
@@ -165,7 +166,7 @@ function ReadScreen({ content, words, glossary, exitButton, onDone }) {
   return <div className={shell}>
     <div className="flex items-center gap-3 px-4 py-3">
       {exitButton}
-      <span className="text-lg font-bold opacity-90">Read the {content.genre === 'poem' ? 'poem' : content.genre === 'informational' || content.genre === 'how_to' ? 'article' : 'story'}</span>
+      <span className="text-lg font-bold opacity-90">Read the {GENRE_NOUN[content.genre] || 'story'}</span>
     </div>
     <main className="flex-1 w-full max-w-2xl mx-auto px-4 pb-32">
       <article className="rounded-3xl bg-amber-50 p-6 sm:p-10 shadow-2xl">
