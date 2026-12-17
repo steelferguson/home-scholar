@@ -1,0 +1,123 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Bessie Coleman Takes to the Sky",
+  "genre": "biography",
+  "icon": "✈️",
+  "lexile_estimate": 615,
+  "word_count": 309,
+  "skills": [
+    "info.order",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Bessie Coleman was born in 1892 in Atlanta, Texas. She was one of thirteen children. When she was little, her family moved to Waxahachie, Texas. They did not have much money. Bessie helped her mother pick cotton and wash other people's laundry."
+    },
+    {
+      "id": "p2",
+      "text": "Bessie walked about four miles each day to a one-room school. She loved to read, and she was very good at math. She dreamed of doing something important with her life."
+    },
+    {
+      "id": "p3",
+      "text": "When she was twenty-three, Bessie moved to Chicago. One of her brothers had been a soldier in France during World War I. He teased her. He said that women in France flew airplanes, but Bessie never would. That only made Bessie more determined. She decided she would learn to fly."
+    },
+    {
+      "id": "p4",
+      "text": "But no flying school in the United States would teach her, because she was Black and because she was a woman. Bessie did not give up. She took French lessons and saved her money. With help from friends who believed in her, she sailed to France in 1920. A flying school there agreed to teach her."
+    },
+    {
+      "id": "p5",
+      "text": "In 1921, Bessie earned her pilot's license. She was the first African American woman to earn one. Back in America, she became famous for her daring air shows. She flew loops and figure eights high above the crowds. People called her \"Queen Bess.\""
+    },
+    {
+      "id": "p6",
+      "text": "Bessie wanted other Black Americans to fly, too. She gave talks at schools and churches, and she dreamed of opening a flying school. Once, in Waxahachie, the town where she grew up, she would not fly until Black and white people could come in through the same gate."
+    },
+    {
+      "id": "p7",
+      "text": "Bessie Coleman died in 1926, when she was only thirty-four. She never got to open her flying school. But her courage opened the sky for many pilots who came after her. Today, streets and a postage stamp honor her."
+    }
+  ],
+  "glossary": {
+    "determined": "not willing to give up",
+    "license": "a card or paper that says you are allowed to do something",
+    "daring": "brave and willing to take chances",
+    "courage": "being brave when something is hard or scary"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put these events from Bessie's life in order.",
+      "items": [
+        "Bessie was born in Atlanta, Texas.",
+        "Bessie moved to Chicago.",
+        "Bessie sailed to France.",
+        "Bessie earned her pilot's license.",
+        "Bessie flew in air shows in America."
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did Bessie go to France to learn to fly? Tap the sentence that tells you.",
+      "answer": "p4.s1"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Bessie Coleman was born in Chicago.",
+      "answer": "no",
+      "evidence": "p1.s1"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Bessie's mother went to watch her air shows.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "How did her brother's teasing change Bessie?",
+      "choices": [
+        "It made her want to stay home.",
+        "It made her want to be a soldier.",
+        "It made her want to fly even more."
+      ],
+      "answer": 2,
+      "evidence": "p3.s5"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Bessie was \"determined.\" What does determined mean?",
+      "word": "determined",
+      "choices": [
+        "not willing to give up",
+        "tired and ready to rest",
+        "happy to stay at home"
+      ],
+      "answer": 0,
+      "evidence": "p3"
+    },
+    {
+      "id": "q7",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "Bessie did not give up. Tell about a time you kept trying at something hard."
+    }
+  ]
+}

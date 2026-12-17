@@ -1,0 +1,115 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Pizza Timer",
+  "genre": "realistic",
+  "icon": "🍕",
+  "lexile_estimate": 550,
+  "word_count": 281,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Mateo and Grandpa were making pizza for supper. Mateo spread the red sauce in a big circle. Grandpa sprinkled the cheese. Then Mateo put pepperoni slices on top in the shape of a smiley face."
+    },
+    {
+      "id": "p2",
+      "text": "Grandpa slid the pizza into the oven. He looked at the clock on the kitchen wall. \"It is six o'clock now,\" he said. \"The pizza will be ready at 6:15.\""
+    },
+    {
+      "id": "p3",
+      "text": "Mateo looked at the clock, too. It had a short hand and a long hand. The short hand pointed at the 6. The long hand pointed straight up at the 12. \"How will I know when it's 6:15?\" he asked."
+    },
+    {
+      "id": "p4",
+      "text": "\"Watch the long hand,\" Grandpa said. \"Each time it moves from one number to the next, five minutes pass. When it gets to the 3, count by fives: 5, 10, 15. That will be 6:15.\""
+    },
+    {
+      "id": "p5",
+      "text": "Mateo pulled a chair up to the oven and waited. He waited and waited. The long hand crept to the 1. Then it crept to the 2. Mateo's stomach growled like a bear. At last, the long hand reached the 3. \"5, 10, 15!\" Mateo shouted. \"Pizza time!\""
+    },
+    {
+      "id": "p6",
+      "text": "Grandpa opened the oven door. The pizza looked exactly the same as before. The cheese was not melted at all. Grandpa held his hand near the oven. It was cold! \"Oh no,\" he groaned. \"I never turned the oven on.\""
+    },
+    {
+      "id": "p7",
+      "text": "Mateo and Grandpa laughed so hard that Grandpa had to sit down. Then Grandpa turned on the oven, and they waited fifteen more minutes. This time, Mateo watched the long hand all the way to the 6. \"It's 6:30,\" he said proudly. And this time, the cheese was bubbling."
+    }
+  ],
+  "glossary": {
+    "pepperoni": "a spicy kind of sausage cut into round slices",
+    "crept": "moved very slowly",
+    "groaned": "made a low, unhappy sound",
+    "proudly": "feeling good about something you did"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why was the pizza not cooked at 6:15? Tap the sentence that tells you.",
+      "answer": "p6.s7"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mateo sprinkled the cheese on the pizza.",
+      "answer": "no",
+      "evidence": "p1.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The pizza had mushrooms on it.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "How did Grandpa first know that something was wrong?",
+      "choices": [
+        "The pizza smelled burned.",
+        "The cheese had not melted.",
+        "The oven timer never beeped."
+      ],
+      "answer": 1,
+      "evidence": "p6.s3"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Use what Grandpa taught Mateo. If the long hand points at the 4, how many minutes is it after six o'clock?",
+      "choices": [
+        "4 minutes",
+        "15 minutes",
+        "20 minutes"
+      ],
+      "answer": 2,
+      "evidence": "p4.s2"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The long hand \"crept\" to the 1. What does crept mean?",
+      "word": "crept",
+      "choices": [
+        "moved very slowly",
+        "jumped very fast",
+        "fell off the clock"
+      ],
+      "answer": 0,
+      "evidence": "p5"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Saving Jar, Part 2",
+  "genre": "realistic",
+  "icon": "🎣",
+  "lexile_estimate": 525,
+  "word_count": 316,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Wes had been saving for two weeks. His pickle jar, with FISHING ROD written on the tape, held 12 dollars. He needed 6 more dollars for the green rod at Hill's Hardware Store."
+    },
+    {
+      "id": "p2",
+      "text": "On Sunday, Wes had an idea. He made a sign that said DOG WALKING, 1 DOLLAR A WALK. Mom said he could walk dogs on their street if she came along. They taped the sign to the mailbox."
+    },
+    {
+      "id": "p3",
+      "text": "The next day, Mr. Bell knocked on the door. He had a fat brown dog named Biscuit. Biscuit did not like to walk. Biscuit liked to sit. Wes pulled, and Mom laughed, and Biscuit sat. At last, Wes held a dog treat in front of Biscuit's nose, and Biscuit waddled all the way around the block. Mr. Bell paid Wes 1 dollar for every walk. By Friday, Wes had walked Biscuit five times."
+    },
+    {
+      "id": "p4",
+      "text": "On Saturday morning, Wes helped Grandpa pull weeds and earned 1 more dollar. He dumped the jar onto his bed and counted. Eighteen dollars! It was exactly enough."
+    },
+    {
+      "id": "p5",
+      "text": "At the hardware store, Wes ran to the back wall. The green rod was gone! Only an empty hook was left where it had hung. Wes felt his stomach drop."
+    },
+    {
+      "id": "p6",
+      "text": "\"Can I help you?\" asked the man at the counter. Wes told him about the green rod. The man smiled and pulled a long box out from under the counter. \"Your mom told me you were saving up,\" he said. \"So I set this one aside for you.\""
+    },
+    {
+      "id": "p7",
+      "text": "Wes paid with his own 18 dollars, and Mom paid the tax. That evening, he went to the pond with Grandpa. The silver reel clicked just the way he remembered. Wes did not catch a fish, but he did catch a stick, a clump of weeds, and Grandpa's hat. \"Worth every dollar,\" he said. He was glad he had not spent his money on that slime."
+    }
+  ],
+  "glossary": {
+    "waddled": "walked with short steps, rocking from side to side",
+    "exactly": "not one bit more or less",
+    "aside": "away, to keep for later",
+    "tax": "a little extra money added when you buy something"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How did Wes get Biscuit to walk? Tap the sentence that tells you.",
+      "answer": "p3.s6"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Biscuit loved to go on long walks.",
+      "answer": "no",
+      "evidence": "p3.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Grandpa caught a fish at the pond.",
+      "answer": "not_said",
+      "evidence": "p7"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Wes feel his stomach drop at the store?",
+      "choices": [
+        "He had forgotten to bring his jar money.",
+        "He ate too much lunch that day.",
+        "He thought the rod had been sold."
+      ],
+      "answer": 2,
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"waddled\" mean in this story?",
+      "word": "waddled",
+      "choices": [
+        "walked slowly, rocking side to side",
+        "ran very fast and barked",
+        "sat down and would not move"
+      ],
+      "answer": 0,
+      "evidence": "p3"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "In Part 1, Wes put the slime back. How did that choice help him in Part 2?"
+    }
+  ]
+}

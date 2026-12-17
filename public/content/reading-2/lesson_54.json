@@ -1,0 +1,122 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Elves and the Shoemaker",
+  "genre": "folktale",
+  "icon": "👞",
+  "lexile_estimate": 535,
+  "word_count": 314,
+  "skills": [
+    "lit.plot",
+    "comp.evidence",
+    "lit.character",
+    "vocab.context",
+    "lit.theme"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Long ago, there lived a shoemaker and his wife. The shoemaker worked hard, but times were tough. One evening, he had only enough leather left to make one pair of shoes. He cut out the pieces and laid them on his workbench. \"I will sew them in the morning,\" he said, and he went to bed."
+    },
+    {
+      "id": "p2",
+      "text": "When he woke up, he could not believe his eyes. On the workbench stood a finished pair of shoes. Every stitch was tiny and neat. That day, a woman came into the shop and loved the shoes so much that she paid extra for them. With the money, the shoemaker bought enough leather for two pairs."
+    },
+    {
+      "id": "p3",
+      "text": "Again he cut out the pieces at night. Again he found finished shoes in the morning. This went on for many weeks. Soon the shop was full of fine shoes, and people came from far away to buy them."
+    },
+    {
+      "id": "p4",
+      "text": "\"Who is helping us?\" the wife wondered. So one night, the two of them hid behind a curtain. At midnight, two tiny elves climbed onto the workbench. Their clothes were thin and full of holes. They stitched and hammered so fast that their hands were a blur. Before the sun came up, they hopped down and ran off."
+    },
+    {
+      "id": "p5",
+      "text": "\"Those little elves have helped us so much,\" said the wife. \"But they must be so cold. Let's make them something.\" She sewed two tiny shirts, two pairs of pants, and two warm coats. The shoemaker made two pairs of shoes no bigger than his thumb."
+    },
+    {
+      "id": "p6",
+      "text": "That night, they left the gifts on the bench and hid again. When the elves saw the clothes, they laughed and danced. They put everything on and skipped right out the door. The elves never came back, but the shoemaker and his wife never forgot them. From then on, they always shared what they had with anyone in need."
+    }
+  ],
+  "glossary": {
+    "leather": "a strong material made from animal skin",
+    "workbench": "a strong table for doing work",
+    "stitch": "one loop of thread made when sewing",
+    "blur": "something moving so fast you cannot see it clearly"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "sequence",
+      "skill": "lit.plot",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "The shoemaker cut leather for one pair.",
+        "A woman paid extra for the shoes.",
+        "The shoemaker and his wife hid behind a curtain.",
+        "The wife sewed tiny clothes.",
+        "The elves danced out the door."
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did the wife want to make the elves clothes? Tap a sentence that tells you.",
+      "answer": [
+        "p5.s2",
+        "p4.s4"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The elves wore warm coats when they first came.",
+      "answer": "no",
+      "evidence": "p4.s4"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The woman bought the shoes for her son.",
+      "answer": "not_said",
+      "evidence": "p2"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "lit.character",
+      "prompt": "How did the shoemaker and his wife feel about the elves?",
+      "choices": [
+        "jealous",
+        "thankful",
+        "disappointed"
+      ],
+      "answer": 1,
+      "evidence": "p5.s1"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The elves worked so fast that their hands were a \"blur.\" What is a blur?",
+      "word": "blur",
+      "choices": [
+        "a quick motion too fast to see",
+        "a tiny tool used for sewing shoes",
+        "a loud tapping noise at night"
+      ],
+      "answer": 0,
+      "evidence": "p4"
+    },
+    {
+      "id": "q7",
+      "type": "short_response",
+      "skill": "lit.theme",
+      "prompt": "What lesson does this story teach? Use something from the story."
+    }
+  ]
+}

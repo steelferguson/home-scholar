@@ -1,0 +1,123 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Lizard in the Laundry",
+  "genre": "realistic",
+  "icon": "🦎",
+  "lexile_estimate": 610,
+  "word_count": 319,
+  "skills": [
+    "comp.evidence",
+    "lit.character",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Every Saturday, Kofi's job was to fold the towels. He did not love this job. Towels were boring. But this Saturday, when he pulled a green towel out of the basket, something on the towel blinked at him."
+    },
+    {
+      "id": "p2",
+      "text": "Kofi froze. Sitting on the towel was a small green lizard, no longer than his hand. It had a pointed nose and a long, skinny tail. \"Mom!\" Kofi whispered as loudly as he could. \"There's a lizard in the laundry!\""
+    },
+    {
+      "id": "p3",
+      "text": "Mom hurried in, with Kofi's little sister, June, right behind her. \"That's a green anole,\" Mom said. \"They live in many parts of Texas. It must have slipped in through the back door.\""
+    },
+    {
+      "id": "p4",
+      "text": "Just then, the lizard scampered up the wall. June gasped. \"How does it do that?\" Mom explained that anoles have special toe pads covered in tiny hairs. The pads help them cling to walls, windows, and even smooth leaves."
+    },
+    {
+      "id": "p5",
+      "text": "Then something even stranger happened. The lizard started to turn brown! In a few minutes, it went from bright green to the color of a paper bag. \"Is it sick?\" Kofi asked. \"No,\" said Mom. \"Anoles can change color. They often turn brown when they feel cold or scared. It's probably scared of us.\""
+    },
+    {
+      "id": "p6",
+      "text": "Suddenly, a pink flap of skin popped out under the lizard's chin. It puffed out and folded back, again and again. June giggled. \"It's blowing a bubble!\" Mom laughed. \"That's called a dewlap. Boy anoles flash it to say, 'This is my space!'\""
+    },
+    {
+      "id": "p7",
+      "text": "Kofi got a plastic cup and a piece of cardboard. Gently, he set the cup over the lizard and slid the cardboard underneath. Then the whole family went outside, and Kofi let the anole go on the fence by the roses. It sat still for a moment. Then it darted under a leaf."
+    },
+    {
+      "id": "p8",
+      "text": "Kofi went back inside and finished folding. \"Mom,\" he said, \"can I check the laundry for lizards every Saturday?\""
+    }
+  ],
+  "glossary": {
+    "anole": "a small lizard that can change from green to brown",
+    "scampered": "ran with quick, light steps",
+    "cling": "hold on tight",
+    "dewlap": "a flap of skin under the chin"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How can an anole climb up a wall? Tap the sentence that tells you.",
+      "answer": [
+        "p4.s5",
+        "p4.s4"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Kofi kept the anole as a pet.",
+      "answer": "no",
+      "evidence": "p7.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Anoles eat crickets and flies.",
+      "answer": "not_said",
+      "evidence": "p4"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "lit.character",
+      "prompt": "How did Kofi feel about folding laundry by the end of the story?",
+      "choices": [
+        "He was still bored with it.",
+        "He was too scared to do it.",
+        "He was excited to do it again."
+      ],
+      "answer": 2,
+      "evidence": "p8.s2"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did June think the lizard was \"blowing a bubble\"?",
+      "choices": [
+        "A pink flap puffed out under its chin.",
+        "It was sitting in a puddle of soapy water.",
+        "It was breathing very hard."
+      ],
+      "answer": 0,
+      "evidence": "p6.s1"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Toe pads help anoles \"cling\" to walls. What does cling mean?",
+      "word": "cling",
+      "choices": [
+        "slide down fast",
+        "hold on tight",
+        "change color"
+      ],
+      "answer": 1,
+      "evidence": "p4"
+    }
+  ]
+}

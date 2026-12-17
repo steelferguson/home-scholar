@@ -1,0 +1,111 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Who Made My Breakfast?",
+  "genre": "informational",
+  "icon": "🥛",
+  "lexile_estimate": 580,
+  "word_count": 287,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "info.order",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Think about the last breakfast you ate. Maybe it was a bowl of cereal with milk, or toast with peanut butter. Did you ever wonder how all that food got to your table? Many people worked to bring it to you."
+    },
+    {
+      "id": "p2",
+      "text": "Take a glass of milk. First, a dairy farmer took care of the cows and milked them. Next, a truck driver drove the milk to a plant. Workers there heated the milk to kill germs and poured it into jugs. Then another driver brought the jugs to a grocery store. A worker put them in the cooler, and a cashier helped your family pay."
+    },
+    {
+      "id": "p3",
+      "text": "Things that people make or grow, like milk, bread, and shoes, are called goods. Jobs that people do for others are called services. The truck driver, the cashier, a doctor, and a barber all provide services. People who make goods or provide services are called producers."
+    },
+    {
+      "id": "p4",
+      "text": "People who buy and use goods and services are called consumers. When you drink the milk, you are a consumer. When you get a haircut, you are a consumer, too. Everyone is a consumer. Most grown-ups are also producers, because they have jobs."
+    },
+    {
+      "id": "p5",
+      "text": "Producers and consumers need each other. The dairy farmer needs people to buy milk, so the farm can earn money. Then the farmer uses that money to buy goods and services, like a new tractor tire or a visit to the dentist. So the farmer is a consumer, too!"
+    },
+    {
+      "id": "p6",
+      "text": "Here is a word puzzle. In science, a plant is called a producer because it makes its own food. In a town, a person is a producer when he or she makes goods or provides services. It is the same word with two meanings!"
+    }
+  ],
+  "glossary": {
+    "dairy": "having to do with milk and the cows that make it",
+    "cashier": "a worker who takes money when people pay at a store",
+    "goods": "things people make or grow",
+    "services": "jobs people do for others"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What are services? Tap the sentence that tells you.",
+      "answer": "p3.s2"
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Which of these is a service?",
+      "choices": [
+        "a loaf of bread",
+        "a jug of milk",
+        "a barber cutting hair"
+      ],
+      "answer": 2,
+      "evidence": "p3.s2"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A dairy farmer is never a consumer.",
+      "answer": "no",
+      "evidence": "p5.s4"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Some dairy farms have hundreds of cows.",
+      "answer": "not_said",
+      "evidence": "p2"
+    },
+    {
+      "id": "q5",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put the milk's trip in order.",
+      "items": [
+        "A farmer milks the cows.",
+        "A truck takes the milk to a plant.",
+        "Workers pour the milk into jugs.",
+        "A cashier helps your family pay."
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"dairy\" mean in \"a dairy farmer\"?",
+      "word": "dairy",
+      "choices": [
+        "having to do with milk and cows",
+        "having to do with corn and wheat",
+        "working every single day"
+      ],
+      "answer": 0,
+      "evidence": "p2"
+    }
+  ]
+}
