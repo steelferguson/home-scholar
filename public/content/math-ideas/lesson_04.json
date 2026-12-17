@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Adding Tens and Ones",
+  "skills": [
+    "add2.place-value"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Tens and ones\n\nA long rod is **1 ten**. A little cube is **1 one**. 10 ones make 1 ten.",
+      "say": "Tens and ones. A long rod is 1 ten. A little cube is 1 one. 10 ones make 1 ten."
+    },
+    {
+      "type": "widget",
+      "widget": "base-ten-blocks",
+      "md": "This is 3 tens and 4 ones. That makes 34.",
+      "props": {
+        "mode": "show",
+        "start": {
+          "tens": 3,
+          "ones": 4
+        }
+      },
+      "say": "This is 3 tens and 4 ones. That makes 34."
+    },
+    {
+      "type": "widget",
+      "widget": "base-ten-blocks",
+      "md": "Build **26**. Tap **+ ten** and **+ one**. Tap a block to take it off.",
+      "props": {
+        "mode": "build"
+      },
+      "goal": {
+        "type": "value",
+        "value": 26,
+        "hint": "26 is 2 tens and 6 ones."
+      },
+      "say": "Build 26. Tap + ten and + one. Tap a block to take it off."
+    },
+    {
+      "type": "quiz",
+      "question": "What number is 5 tens and 2 ones?",
+      "choices": [
+        "52",
+        "25",
+        "7"
+      ],
+      "answer": 0,
+      "explain": "5 tens is 50. 50 and 2 is 52.",
+      "skill": "add2.place-value",
+      "say": "What number is 5 tens and 2 ones?"
+    },
+    {
+      "type": "text",
+      "md": "## Add tens to tens and ones to ones\n\nKeep the tens together and the ones together.",
+      "big": "21 + 34",
+      "say": "Add tens to tens and ones to ones. Keep the tens together and the ones together."
+    },
+    {
+      "type": "widget",
+      "widget": "base-ten-blocks",
+      "md": "Here are 21 and 34. Tap **Put them together**.",
+      "props": {
+        "mode": "add",
+        "groups": [
+          {
+            "tens": 2,
+            "ones": 1
+          },
+          {
+            "tens": 3,
+            "ones": 4
+          }
+        ]
+      },
+      "goal": {
+        "type": "merged",
+        "hint": "Tap Put them together."
+      },
+      "say": "Here are 21 and 34. Tap Put them together."
+    },
+    {
+      "type": "number",
+      "question": "2 tens and 3 tens. How many tens now?",
+      "answer": 5,
+      "explain": "2 tens + 3 tens = 5 tens.",
+      "skill": "add2.place-value",
+      "say": "2 tens and 3 tens. How many tens now?"
+    },
+    {
+      "type": "number",
+      "question": "21 + 34 = ?",
+      "answer": 55,
+      "explain": "5 tens and 5 ones is 55.",
+      "skill": "add2.place-value",
+      "say": "21 + 34 = ?"
+    },
+    {
+      "type": "widget",
+      "widget": "base-ten-blocks",
+      "md": "Try 43 + 25. Put them together.",
+      "props": {
+        "mode": "add",
+        "groups": [
+          {
+            "tens": 4,
+            "ones": 3
+          },
+          {
+            "tens": 2,
+            "ones": 5
+          }
+        ]
+      },
+      "goal": {
+        "type": "merged",
+        "hint": "Tap Put them together."
+      },
+      "say": "Try 43 + 25. Put them together."
+    },
+    {
+      "type": "number",
+      "question": "43 + 25 = ?",
+      "answer": 68,
+      "explain": "6 tens and 8 ones is 68.",
+      "skill": "add2.place-value",
+      "say": "43 + 25 = ?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which is the same as 40 + 30?",
+      "choices": [
+        "7",
+        "70",
+        "430"
+      ],
+      "answer": 1,
+      "explain": "4 tens and 3 tens make 7 tens. That is 70.",
+      "skill": "add2.place-value",
+      "say": "Which is the same as 40 + 30?"
+    },
+    {
+      "type": "text",
+      "md": "## Nice building!\n\nAdd the tens. Add the ones. Put them together.",
+      "say": "Nice building! Add the tens. Add the ones. Put them together."
+    }
+  ]
+}

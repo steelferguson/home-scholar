@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Equal Groups",
+  "skills": [
+    "mult.concept.equal-groups"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Equal means the same\n\nEqual groups have the same number in each group.",
+      "say": "Equal means the same. Equal groups have the same number in each group."
+    },
+    {
+      "type": "widget",
+      "widget": "equal-groups",
+      "md": "3 plates. 2 apples on each plate.",
+      "props": {
+        "groups": 3,
+        "each": 2,
+        "editable": false,
+        "shape": "apple",
+        "showMultiplication": false
+      },
+      "say": "3 plates. 2 apples on each plate."
+    },
+    {
+      "type": "number",
+      "question": "How many apples in all?",
+      "answer": 6,
+      "explain": "2 + 2 + 2 = 6.",
+      "skill": "mult.concept.equal-groups",
+      "say": "How many apples in all?",
+      "big": "2 + 2 + 2"
+    },
+    {
+      "type": "widget",
+      "widget": "equal-groups",
+      "md": "Each plate has 4 stars. Add plates until there are **5 plates**.",
+      "props": {
+        "groups": 2,
+        "each": 4,
+        "max": 6,
+        "shape": "star",
+        "showMultiplication": false
+      },
+      "goal": {
+        "type": "groups",
+        "value": 5,
+        "hint": "Tap Add a plate."
+      },
+      "say": "Each plate has 4 stars. Add plates until there are 5 plates."
+    },
+    {
+      "type": "number",
+      "question": "4 + 4 + 4 + 4 + 4 = ?",
+      "answer": 20,
+      "explain": "5 groups of 4 is 20.",
+      "skill": "mult.concept.equal-groups",
+      "say": "4 + 4 + 4 + 4 + 4 = ?"
+    },
+    {
+      "type": "text",
+      "md": "## A shortcut: times\n\n5 groups of 4 is written 5 × 4. The **×** sign means *groups of*.",
+      "big": "5 × 4 = 20",
+      "say": "A shortcut: times. 5 groups of 4 is written 5 × 4. The × sign means groups of."
+    },
+    {
+      "type": "widget",
+      "widget": "equal-groups",
+      "md": "Make **4 groups** of 5 fish.",
+      "props": {
+        "groups": 3,
+        "each": 5,
+        "shape": "fish"
+      },
+      "goal": {
+        "type": "groups",
+        "value": 4,
+        "hint": "Tap Add a plate."
+      },
+      "say": "Make 4 groups of 5 fish."
+    },
+    {
+      "type": "number",
+      "question": "4 × 5 = ?",
+      "answer": 20,
+      "explain": "4 groups of 5 is 20.",
+      "skill": "mult.concept.equal-groups",
+      "say": "4 × 5 = ?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which plates are equal groups?",
+      "choices": [
+        "2, 4, 3",
+        "5, 1, 3",
+        "3, 3, 3"
+      ],
+      "answer": 2,
+      "explain": "Every plate has 3. They are equal.",
+      "skill": "mult.concept.equal-groups",
+      "say": "Which plates are equal groups?"
+    },
+    {
+      "type": "quiz",
+      "question": "What does 3 × 2 mean?",
+      "choices": [
+        "3 + 2",
+        "3 groups of 2",
+        "3 take away 2"
+      ],
+      "answer": 1,
+      "explain": "× means groups of.",
+      "skill": "mult.concept.equal-groups",
+      "say": "What does 3 × 2 mean?"
+    },
+    {
+      "type": "widget",
+      "widget": "equal-groups",
+      "md": "Make **12** any way you like. Change the plates and the number on each plate.",
+      "props": {
+        "groups": 2,
+        "each": 3,
+        "max": 6,
+        "editEach": true,
+        "eachMax": 6
+      },
+      "goal": {
+        "type": "total",
+        "value": 12,
+        "hint": "Try 3 plates of 4, or 2 plates of 6."
+      },
+      "say": "Make 12 any way you like. Change the plates and the number on each plate."
+    },
+    {
+      "type": "text",
+      "md": "## Groups galore!\n\nEqual groups have the same number in each. × means groups of.",
+      "say": "Groups galore! Equal groups have the same number in each. × means groups of."
+    }
+  ]
+}

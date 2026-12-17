@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Fact Families",
+  "skills": [
+    "alg.fact-family"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Numbers that belong together\n\n3, 5 and 8 are a family. Together they make 4 facts.",
+      "say": "Numbers that belong together. 3, 5 and 8 are a family. Together they make 4 facts."
+    },
+    {
+      "type": "widget",
+      "widget": "fact-family",
+      "md": "Tap each card to see a fact.",
+      "props": {
+        "numbers": [
+          3,
+          5
+        ],
+        "op": "add"
+      },
+      "goal": {
+        "type": "all-revealed",
+        "hint": "Tap all the cards."
+      },
+      "say": "Tap each card to see a fact."
+    },
+    {
+      "type": "quiz",
+      "question": "Which fact is in the 3, 5, 8 family?",
+      "choices": [
+        "5 - 3 = 2",
+        "8 - 5 = 3",
+        "8 + 3 = 11"
+      ],
+      "answer": 1,
+      "explain": "8 - 5 = 3 uses 3, 5 and 8.",
+      "skill": "alg.fact-family",
+      "say": "Which fact is in the 3, 5, 8 family?"
+    },
+    {
+      "type": "widget",
+      "widget": "number-bond",
+      "md": "12 is the whole. 5 is one part. What is the other part?",
+      "props": {
+        "whole": 12,
+        "parts": [
+          7,
+          5
+        ],
+        "missing": 0
+      },
+      "goal": {
+        "type": "solved",
+        "hint": "Tap the number for the empty circle."
+      },
+      "say": "12 is the whole. 5 is one part. What is the other part?"
+    },
+    {
+      "type": "widget",
+      "widget": "fact-family",
+      "md": "Here is the 7, 5, 12 family. Tap to see the facts.",
+      "props": {
+        "numbers": [
+          7,
+          5
+        ],
+        "op": "add"
+      },
+      "goal": {
+        "type": "all-revealed",
+        "hint": "Tap all the cards."
+      },
+      "say": "Here is the 7, 5, 12 family. Tap to see the facts."
+    },
+    {
+      "type": "number",
+      "question": "7 + 5 = 12. So 12 - 7 = ?",
+      "answer": 5,
+      "explain": "Same family! 12 - 7 = 5.",
+      "skill": "alg.fact-family",
+      "say": "7 + 5 = 12. So 12 - 7 = ?"
+    },
+    {
+      "type": "text",
+      "md": "## Subtract by thinking add\n\nFor 14 - 6, think: 6 + what = 14?",
+      "big": "6 + 8 = 14, so 14 - 6 = 8",
+      "say": "Subtract by thinking add. For 14 - 6, think: 6 + what = 14?"
+    },
+    {
+      "type": "number",
+      "question": "13 - 9 = ? Think: 9 + what = 13.",
+      "answer": 4,
+      "explain": "9 + 4 = 13, so 13 - 9 = 4.",
+      "skill": "alg.fact-family",
+      "say": "13 - 9 = ? Think: 9 + what = 13."
+    },
+    {
+      "type": "widget",
+      "widget": "fact-family",
+      "md": "Doubles make a small family. Only 2 facts!",
+      "props": {
+        "numbers": [
+          6,
+          6
+        ],
+        "op": "add"
+      },
+      "goal": {
+        "type": "all-revealed",
+        "hint": "Tap all the cards."
+      },
+      "say": "Doubles make a small family. Only 2 facts!"
+    },
+    {
+      "type": "quiz",
+      "question": "Which number is missing? 9 + __ = 15",
+      "choices": [
+        "5",
+        "6",
+        "24"
+      ],
+      "answer": 1,
+      "explain": "9 + 6 = 15.",
+      "skill": "alg.fact-family",
+      "say": "Which number is missing? 9 + __ = 15"
+    },
+    {
+      "type": "text",
+      "md": "## Family fun!\n\nAdding and subtracting facts come in families. Know one, know them all.",
+      "say": "Family fun! Adding and subtracting facts come in families. Know one, know them all."
+    }
+  ]
+}

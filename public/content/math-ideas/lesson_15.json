@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Sharing Fairly",
+  "skills": [
+    "div.concept.share"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Sharing fairly\n\nFair means everyone gets the same. Dividing is sharing fairly.",
+      "say": "Sharing fairly. Fair means everyone gets the same. Dividing is sharing fairly."
+    },
+    {
+      "type": "widget",
+      "widget": "fair-share",
+      "md": "12 apples, 3 friends. Give one apple to each plate, round and round.",
+      "props": {
+        "mode": "share",
+        "total": 12,
+        "plates": 3,
+        "shape": "apple"
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Keep tapping Give one."
+      },
+      "say": "12 apples, 3 friends. Give one apple to each plate, round and round."
+    },
+    {
+      "type": "number",
+      "question": "How many apples does each friend get?",
+      "answer": 4,
+      "explain": "Each plate has 4.",
+      "skill": "div.concept.share",
+      "say": "How many apples does each friend get?"
+    },
+    {
+      "type": "text",
+      "md": "## The division sign\n\n12 shared by 3 is 4. We write it with the **÷** sign.",
+      "big": "12 ÷ 3 = 4",
+      "say": "The division sign. 12 shared by 3 is 4. We write it with the ÷ sign."
+    },
+    {
+      "type": "widget",
+      "widget": "fair-share",
+      "md": "10 stars for 2 kids. Share them.",
+      "props": {
+        "mode": "share",
+        "total": 10,
+        "plates": 2,
+        "shape": "star"
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Keep tapping Give one."
+      },
+      "say": "10 stars for 2 kids. Share them."
+    },
+    {
+      "type": "number",
+      "question": "10 ÷ 2 = ?",
+      "answer": 5,
+      "explain": "Each kid gets 5 stars.",
+      "skill": "div.concept.share",
+      "say": "10 ÷ 2 = ?"
+    },
+    {
+      "type": "widget",
+      "widget": "fair-share",
+      "md": "8 fish, 4 bowls. Share them.",
+      "props": {
+        "mode": "share",
+        "total": 8,
+        "plates": 4,
+        "shape": "fish"
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Keep tapping Give one."
+      },
+      "say": "8 fish, 4 bowls. Share them."
+    },
+    {
+      "type": "number",
+      "question": "8 ÷ 4 = ?",
+      "answer": 2,
+      "explain": "Each bowl gets 2 fish.",
+      "skill": "div.concept.share",
+      "say": "8 ÷ 4 = ?"
+    },
+    {
+      "type": "quiz",
+      "question": "Ana gets 3 grapes. Ben gets 5. Is that fair?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "answer": 1,
+      "explain": "Fair shares are the same size.",
+      "skill": "div.concept.share",
+      "say": "Ana gets 3 grapes. Ben gets 5. Is that fair?"
+    },
+    {
+      "type": "widget",
+      "widget": "fair-share",
+      "md": "13 cookies, 3 plates. What happens to the extra one?",
+      "props": {
+        "mode": "share",
+        "total": 13,
+        "plates": 3,
+        "shape": "circle"
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Keep tapping Give one."
+      },
+      "say": "13 cookies, 3 plates. What happens to the extra one?"
+    },
+    {
+      "type": "quiz",
+      "question": "13 cookies shared by 3. Each gets 4 and...",
+      "choices": [
+        "3 are left over",
+        "0 are left over",
+        "1 is left over"
+      ],
+      "answer": 2,
+      "explain": "4 + 4 + 4 = 12. 1 cookie is left over.",
+      "skill": "div.concept.share",
+      "say": "13 cookies shared by 3. Each gets 4 and..."
+    },
+    {
+      "type": "text",
+      "md": "## Fair and square!\n\nDividing means sharing so everyone gets the same.",
+      "say": "Fair and square! Dividing means sharing so everyone gets the same."
+    }
+  ]
+}

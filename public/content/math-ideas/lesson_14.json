@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Multiplying by 2, 5 and 10",
+  "skills": [
+    "facts.mult.2-5-10"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Times tables are skip counting\n\n3 × 5 means 3 jumps of 5: 5, 10, 15.",
+      "say": "Times tables are skip counting. 3 × 5 means 3 jumps of 5: 5, 10, 15."
+    },
+    {
+      "type": "widget",
+      "widget": "number-line",
+      "md": "Show 3 × 5. Hop by 5, three times.",
+      "props": {
+        "mode": "skip",
+        "min": 0,
+        "max": 50,
+        "start": 0,
+        "step": 5,
+        "tickEvery": 5,
+        "labelEvery": 5
+      },
+      "goal": {
+        "type": "hops",
+        "value": 3,
+        "hint": "Tap +5 three times."
+      },
+      "say": "Show 3 × 5. Hop by 5, three times."
+    },
+    {
+      "type": "number",
+      "question": "3 × 5 = ?",
+      "answer": 15,
+      "explain": "5, 10, 15.",
+      "skill": "facts.mult.2-5-10",
+      "say": "3 × 5 = ?"
+    },
+    {
+      "type": "widget",
+      "widget": "array-grid",
+      "md": "Here is 4 × 2. Count the rows by 2s: 2, 4, 6, 8. Then turn it!",
+      "props": {
+        "rows": 4,
+        "cols": 2,
+        "editable": false
+      },
+      "goal": {
+        "type": "rotated",
+        "hint": "Tap Turn it."
+      },
+      "say": "Here is 4 × 2. Count the rows by 2s: 2, 4, 6, 8. Then turn it!"
+    },
+    {
+      "type": "number",
+      "question": "4 × 2 = ?",
+      "answer": 8,
+      "explain": "2, 4, 6, 8.",
+      "skill": "facts.mult.2-5-10",
+      "say": "4 × 2 = ?"
+    },
+    {
+      "type": "text",
+      "md": "## Times 10 is easy\n\nTo multiply by 10, count by 10s.",
+      "big": "6 × 10 = 60",
+      "say": "Times 10 is easy. To multiply by 10, count by 10s."
+    },
+    {
+      "type": "widget",
+      "widget": "equal-groups",
+      "md": "Each plate has 10. Make **7 plates**.",
+      "props": {
+        "groups": 2,
+        "each": 10,
+        "max": 7,
+        "shape": "circle"
+      },
+      "goal": {
+        "type": "groups",
+        "value": 7,
+        "hint": "Tap Add a plate."
+      },
+      "say": "Each plate has 10. Make 7 plates."
+    },
+    {
+      "type": "number",
+      "question": "7 × 10 = ?",
+      "answer": 70,
+      "explain": "10, 20, 30, 40, 50, 60, 70.",
+      "skill": "facts.mult.2-5-10",
+      "say": "7 × 10 = ?"
+    },
+    {
+      "type": "quiz",
+      "question": "5 × 4 = ?",
+      "choices": [
+        "9",
+        "20",
+        "45"
+      ],
+      "answer": 1,
+      "explain": "5, 10, 15, 20.",
+      "skill": "facts.mult.2-5-10",
+      "say": "5 × 4 = ?"
+    },
+    {
+      "type": "number",
+      "question": "2 × 9 = ?",
+      "answer": 18,
+      "explain": "Times 2 is a double. 9 + 9 = 18.",
+      "skill": "facts.mult.2-5-10",
+      "say": "2 × 9 = ?",
+      "hint": "Times 2 means double it."
+    },
+    {
+      "type": "number",
+      "question": "10 × 3 = ?",
+      "answer": 30,
+      "explain": "10, 20, 30.",
+      "skill": "facts.mult.2-5-10",
+      "say": "10 × 3 = ?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which is the same as 2 × 6?",
+      "choices": [
+        "6 + 6",
+        "2 + 6",
+        "6 - 2"
+      ],
+      "answer": 0,
+      "explain": "2 groups of 6 is 6 + 6.",
+      "skill": "facts.mult.2-5-10",
+      "say": "Which is the same as 2 × 6?"
+    },
+    {
+      "type": "text",
+      "md": "## Times table hero!\n\nTimes 2 doubles. Times 5 counts by 5s. Times 10 counts by 10s.",
+      "say": "Times table hero! Times 2 doubles. Times 5 counts by 5s. Times 10 counts by 10s."
+    }
+  ]
+}
