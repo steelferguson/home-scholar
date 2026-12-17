@@ -167,7 +167,7 @@ function ReadScreen({ content, words, glossary, exitButton, onDone }) {
       {exitButton}
       <span className="text-lg font-bold opacity-90">Read the {content.genre === 'poem' ? 'poem' : content.genre === 'informational' || content.genre === 'how_to' ? 'article' : 'story'}</span>
     </div>
-    <main className="flex-1 w-full max-w-2xl mx-auto px-4 pb-36">
+    <main className="flex-1 w-full max-w-2xl mx-auto px-4 pb-32">
       <article className="rounded-3xl bg-amber-50 p-6 sm:p-10 shadow-2xl">
         <p className="text-5xl mb-2" aria-hidden="true">{content.icon || GENRE_ICON[content.genre] || '📖'}</p>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-purple-900 mb-5 leading-tight">{content.title}</h1>
@@ -175,10 +175,10 @@ function ReadScreen({ content, words, glossary, exitButton, onDone }) {
         {hasGlossary && <p className="mt-6 text-base text-stone-600">Tap an <span className="underline decoration-violet-500 decoration-[3px] underline-offset-4 font-semibold text-violet-900">underlined word</span> to hear it.</p>}
       </article>
     </main>
-    <div className="fixed bottom-0 inset-x-0 px-4 pb-5 pt-8 bg-gradient-to-t from-purple-800 via-purple-800/90 to-transparent flex justify-center">
+    <div className="fixed bottom-0 inset-x-0 px-4 py-4 bg-purple-800 border-t border-white/15 shadow-[0_-8px_24px_rgba(0,0,0,0.25)] flex justify-center">
       <button type="button" disabled={!ready} onClick={onDone}
-        className="relative overflow-hidden w-full max-w-md bg-yellow-300 text-purple-950 text-2xl font-extrabold rounded-full px-8 py-4 shadow-xl disabled:opacity-100 disabled:bg-white/30 disabled:text-white">
-        {!ready && <span className="absolute inset-y-0 left-0 bg-yellow-300/50 transition-[width] duration-200" style={{ width: `${share * 100}%` }} aria-hidden="true" />}
+        className="relative overflow-hidden w-full max-w-md bg-yellow-300 text-purple-950 text-2xl font-extrabold rounded-full px-8 py-4 shadow-xl disabled:opacity-100! disabled:bg-white/15 disabled:text-white/90 disabled:shadow-none">
+        {!ready && <span className="absolute inset-y-0 left-0 bg-yellow-300/35 transition-[width] duration-200" style={{ width: `${share * 100}%` }} aria-hidden="true" />}
         <span className="relative">I finished reading</span>
       </button>
     </div>
@@ -194,9 +194,10 @@ function EvidencePicker({ passage, glossary, state, missed, highlight, reveal, o
     <PassageText passage={passage} glossary={glossary} mode="select" selected={locked ? null : pick} wrong={missed}
       highlight={state === 'retry' ? highlight : null} reveal={shownReveal} scrollToHighlight={state !== 'answering'}
       onSelect={id => { if (!locked && !missed.includes(id)) setPick(id) }} />
-    {!locked && <div className="sticky bottom-3 pt-4 text-center">
+    {!locked && <div className="sticky bottom-3 pt-4 flex flex-col items-center gap-2">
+      {state === 'retry' && <p role="status" className="rounded-full bg-yellow-300 text-purple-950 font-bold text-lg px-4 py-2 shadow-md text-center">Not quite. Look in the yellow part and try once more.</p>}
       <button type="button" disabled={!pick || missed.includes(pick)} onClick={() => onCheck(pick)}
-        className="w-full sm:w-auto sm:min-w-64 bg-yellow-300 text-purple-950 text-2xl font-extrabold rounded-full px-10 py-4 shadow-lg disabled:opacity-40 disabled:bg-stone-300">Check</button>
+        className="w-full sm:w-auto sm:min-w-64 bg-yellow-300 text-purple-950 text-2xl font-extrabold rounded-full px-10 py-4 shadow-lg disabled:opacity-100! disabled:bg-stone-300 disabled:text-stone-500 disabled:shadow-none">Check</button>
     </div>}
   </>
 }
@@ -210,12 +211,13 @@ function answerText(question) {
 function Feedback({ question, state, passage, revealSentence, onLook, onNext }) {
   if (state === 'answering') return null
   const next = <button type="button" onClick={onNext} autoFocus className="bg-yellow-300 text-purple-950 text-2xl font-extrabold rounded-full px-12 py-4 shadow-lg">Next</button>
-  if (state === 'correct') return <div className="flex flex-col items-center gap-4 pt-2" role="status">
+  // Pinned to the bottom of the screen so it shows even below a long passage.
+  if (state === 'correct') return <div className="sticky bottom-3 z-10 flex flex-col items-center gap-3 rounded-2xl bg-purple-700/95 py-4 shadow-xl" role="status">
     <p className="text-3xl font-extrabold text-yellow-200">Yes! 🎉</p>{next}
   </div>
   if (state === 'retry') {
-    const where = question.type === 'find_evidence' ? 'Look in the yellow part and try once more.'
-      : evidenceParagraph(question) ? 'Look back at the yellow part of the text, then try once more.'
+    if (question.type === 'find_evidence') return null // the picker shows its own hint
+    const where = evidenceParagraph(question) ? 'Look back at the yellow part of the text, then try once more.'
       : 'Look back at the text, then try once more.'
     return <div className="rounded-2xl bg-white/15 p-4 flex flex-col sm:flex-row items-center gap-3" role="status">
       <p className="text-xl font-bold flex-1 text-center sm:text-left">Not quite. {where}</p>
@@ -224,7 +226,7 @@ function Feedback({ question, state, passage, revealSentence, onLook, onNext }) 
   }
   const proof = revealSentence ? sentenceText(passage, revealSentence) : null
   const answer = answerText(question)
-  return <div className="rounded-2xl bg-white text-stone-900 p-5 flex flex-col gap-3 shadow-lg" role="status">
+  return <div className="sticky bottom-3 z-10 rounded-2xl bg-white text-stone-900 p-5 flex flex-col gap-3 shadow-xl" role="status">
     {question.type === 'find_evidence' ? <p className="text-xl font-bold">This is the sentence that proves it. It is green in the text.</p>
       : question.type === 'sequence' ? <p className="text-xl font-bold">Here is the right order.</p>
       : <p className="text-xl font-bold">The answer is: <span className="text-green-800">{answer}</span></p>}

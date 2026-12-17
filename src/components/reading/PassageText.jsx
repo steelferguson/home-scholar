@@ -24,7 +24,7 @@ export default function PassageText({ passage, glossary, mode = 'read', highligh
   }
 
   return (
-    <div className="space-y-5 text-xl sm:text-2xl leading-relaxed sm:leading-loose text-stone-900">
+    <div className={`space-y-5 text-xl sm:text-2xl text-stone-900 ${mode === 'select' ? 'leading-loose' : 'leading-relaxed sm:leading-loose'}`}>
       {map.map(paragraph => {
         const lit = highlight === paragraph.id
         const holdsReveal = reveal && reveal.startsWith(`${paragraph.id}.`)
@@ -38,15 +38,19 @@ export default function PassageText({ passage, glossary, mode = 'read', highligh
                 const isSelected = selected === sentence.id
                 const isWrong = wrong?.includes(sentence.id)
                 const isReveal = reveal === sentence.id
+                // A span, not a button: a button cannot wrap mid-line, so
+                // every sentence would start on its own line.
                 return <span key={sentence.id}>
-                  <button type="button" data-sentence={sentence.id} onClick={() => onSelect?.(sentence.id)}
-                    className={`inline text-left rounded-lg px-0.5 -mx-0.5 box-decoration-clone transition-colors ${
+                  <span role="button" tabIndex={0} aria-pressed={isSelected} data-sentence={sentence.id}
+                    onClick={() => onSelect?.(sentence.id)}
+                    onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelect?.(sentence.id) } }}
+                    className={`cursor-pointer rounded-md py-0.5 box-decoration-clone transition-colors ${
                       isReveal ? 'bg-green-300 ring-2 ring-green-500' :
                       isSelected ? 'bg-sky-200 ring-2 ring-sky-500' :
-                      isWrong ? 'bg-stone-200 line-through decoration-stone-400' :
+                      isWrong ? 'bg-stone-200 text-stone-500 line-through decoration-stone-400' :
                       'hover:bg-sky-100 active:bg-sky-100'}`}>
                     {sentence.text}
-                  </button>{space}
+                  </span>{space}
                 </span>
               }
               const isReveal = reveal === sentence.id

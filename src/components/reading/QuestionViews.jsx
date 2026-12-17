@@ -6,11 +6,11 @@ import { sequenceOrder, sentenceMap, IN_TEXT_OPTIONS } from '../../lib/reading'
 // A pick is made first and then checked, so tapping at random is slower than reading.
 
 const bigButton = 'w-full rounded-2xl px-5 py-4 text-left text-xl font-bold shadow-md transition active:scale-[0.98]'
-const checkButton = 'w-full sm:w-auto sm:min-w-64 bg-yellow-300 text-purple-950 text-2xl font-extrabold rounded-full px-10 py-4 shadow-lg disabled:opacity-40'
+const checkButton = 'w-full sm:w-auto sm:min-w-64 bg-yellow-300 text-purple-950 text-2xl font-extrabold rounded-full px-10 py-4 shadow-lg disabled:opacity-100! disabled:bg-white/20 disabled:text-white/60 disabled:shadow-none'
 
 function choiceClass(i, pick, state, answer, missed) {
   if ((state === 'correct' || state === 'reveal') && i === answer) return 'bg-green-300 text-green-950 ring-4 ring-green-500'
-  if (missed.includes(i)) return 'bg-stone-200 text-stone-500 line-through'
+  if (missed.includes(i)) return 'bg-white/40 text-purple-950/70 line-through'
   if (pick === i) return 'bg-sky-200 text-sky-950 ring-4 ring-sky-500'
   return 'bg-white text-stone-900 hover:bg-violet-50'
 }
@@ -22,7 +22,7 @@ export function ChoiceAnswer({ question, state, missed, onCheck }) {
   return <div className="flex flex-col gap-3">
     {question.choices.map((choice, i) => (
       <button key={i} type="button" disabled={locked || missed.includes(i)} onClick={() => setPick(i)}
-        className={`${bigButton} ${choiceClass(i, pick, state, question.answer, missed)} disabled:opacity-100`}>
+        className={`${bigButton} ${choiceClass(i, pick, state, question.answer, missed)} disabled:opacity-100!`}>
         {choice}
       </button>
     ))}
@@ -52,7 +52,7 @@ export function InTextAnswer({ question, state, missed, onCheck }) {
       const right = locked && option.value === question.answer
       const out = missed.includes(option.value)
       return <button key={option.value} type="button" disabled={locked || out} onClick={() => setPick(option.value)}
-        className={`${bigButton} disabled:opacity-100 flex items-center gap-4 ${right ? 'bg-green-300 text-green-950 ring-4 ring-green-500' : out ? 'bg-stone-200 text-stone-500' : pick === option.value ? 'bg-sky-200 text-sky-950 ring-4 ring-sky-500' : 'bg-white text-stone-900 hover:bg-violet-50'}`}>
+        className={`${bigButton} disabled:opacity-100! flex items-center gap-4 ${right ? 'bg-green-300 text-green-950 ring-4 ring-green-500' : out ? 'bg-white/40 text-purple-950/70' : pick === option.value ? 'bg-sky-200 text-sky-950 ring-4 ring-sky-500' : 'bg-white text-stone-900 hover:bg-violet-50'}`}>
         <span className="text-3xl" aria-hidden="true">{option.icon}</span>
         <span className="flex flex-col">
           <span className={out ? 'line-through' : ''}>{option.label}</span>
@@ -81,7 +81,7 @@ export function SequenceAnswer({ question, state, onCheck }) {
         const filled = item !== undefined
         return <li key={slot}>
           <button type="button" disabled={locked || !filled} onClick={() => setPlaced(p => p.filter(x => x !== item))}
-            className={`w-full min-h-16 flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-lg sm:text-xl font-bold disabled:opacity-100 ${
+            className={`w-full min-h-16 flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-lg sm:text-xl font-bold disabled:opacity-100! ${
               filled ? (locked ? 'bg-green-300 text-green-950' : 'bg-white text-stone-900 shadow-md') : 'border-4 border-dashed border-white/50 text-white/70'}`}>
             <span className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-xl font-black ${filled ? 'bg-purple-700 text-white' : 'bg-white/20 text-white'}`}>{slot + 1}</span>
             <span>{filled ? question.items[item] : ''}</span>
