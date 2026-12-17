@@ -9,6 +9,10 @@ import { useWallet } from '../hooks/useWallet'
 import WalletCard from '../components/wallet/WalletCard'
 import LoadState from '../components/LoadState'
 import AppHeader from '../components/AppHeader'
+import EngagementStrip from '../components/kid/EngagementStrip'
+import MyBooks, { LogBookStepButton } from '../components/kid/MyBooks'
+import ReviewNotes from '../components/family/ReviewNotes'
+import { stepForm } from '../lib/engagement'
 import Lesson from './Lesson'
 import Course from './Course'
 
@@ -80,6 +84,8 @@ export default function ChildPlan({ user }) {
   return <div className="app-page"><AppHeader user={user} /><main className="dashboard-main plan-main">
     <h1 className="plan-heading">Today’s learning plan</h1>
     <Link to="/path" className="path-link"><span aria-hidden="true">🗺️</span> My path</Link>
+    <MyBooks client={supabase} profile={active} />
+    <EngagementStrip client={supabase} profile={active} refresh={`${day}/${state.done}`} />
     {plan.loading || plan.error ? <LoadState loading={plan.loading} message={plan.loading ? 'Loading your plan…' : 'Couldn’t load your daily plan.'} onRetry={plan.retry} />
       : steps.length === 0 ? <section className="state-card"><h2>No plan today</h2><p>Ask a grown-up to set up your plan.</p></section> : <>
       <div className="plan-progress" aria-live="polite">
@@ -112,6 +118,7 @@ export default function ChildPlan({ user }) {
             {step.completed ? <span className="plan-status">Done</span>
               : step.skipped ? <span className="plan-status">Skipped today</span>
               : !startable ? <span className="plan-status">Up next</span>
+              : stepForm(step) === 'reading_log' ? <LogBookStepButton client={supabase} profile={active} disabled={ticking != null} busy={ticking === step.slot} onDone={() => tick(step)} />
               : step.kind === 'offline' ? <button className="plan-tick" disabled={ticking != null} onClick={() => tick(step)}>{ticking === step.slot ? 'Saving…' : 'I did it'}</button>
               : href ? <Link className={isNext ? 'plan-start' : 'plan-start is-secondary'} to={href}>Start</Link>
               : <span className="plan-status">Not ready</span>}
@@ -119,6 +126,7 @@ export default function ChildPlan({ user }) {
         </li>
       })}</ol>
     </>}
+    <div className="mb-6"><ReviewNotes client={supabase} profile={active} /></div>
     <WalletCard profile={active} />
   </main></div>
 }

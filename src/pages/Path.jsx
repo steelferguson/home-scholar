@@ -9,6 +9,8 @@ import {
 } from '../lib/skills'
 import AppHeader from '../components/AppHeader'
 import LoadState from '../components/LoadState'
+import EngagementStrip from '../components/kid/EngagementStrip'
+import { supabase } from '../supabaseClient'
 
 // The kid path (SECOND_GRADE_PLAN.md 6.2): one winding path of skill nodes per
 // subject, grouped by unit, in the order of the 18-week sequence. Lessons open
@@ -91,7 +93,7 @@ export default function Path({ user }) {
   return <div className={`app-page path-page path-${subject || 'math'}`}>
     <AppHeader user={user} backTo="/" backLabel={planned ? 'Today’s plan' : 'My courses'} />
     <main className="path-main">
-      <h1 className="path-title">My path</h1>
+      <div className="flex items-center justify-between gap-3 flex-wrap"><h1 className="path-title">My path</h1>{planned && <EngagementStrip client={supabase} profile={active} compact />}</div>
       {skills.loading || skills.error ? <LoadState loading={skills.loading} message={skills.loading ? 'Loading your path…' : 'Couldn’t load your path.'} onRetry={skills.retry} />
         : subjects.length === 0 ? <section className="state-card"><h2>Your path is on its way</h2><p>Ask a grown-up to add your lessons.</p></section>
         : <>

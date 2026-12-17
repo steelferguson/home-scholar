@@ -76,7 +76,8 @@ function ReviewCard({ item, client, onDone }) {
     </div>
     <h3 className="text-lg font-semibold leading-snug">{item.title}</h3>
     {item.prompt && <p className="text-sm text-stone-600 whitespace-pre-line">{item.prompt}</p>}
-    {item.mode === 'paper'
+    {item.kind === 'reading_log' && <p className="text-[17px]" data-testid="log-details">📖 {Number(item.details?.minutes) || '?'} minutes · <span className="text-amber-600" aria-label={`${Number(item.details?.stars) || 0} of 5 stars`}>{'★'.repeat(Math.min(5, Number(item.details?.stars) || 0))}</span>{!item.body && <span className="text-stone-500"> · no sentence</span>}</p>}
+    {item.kind === 'reading_log' && !item.body ? null : item.mode === 'paper'
       ? <div className="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2">
           <p className="font-semibold">📝 Written on paper. Ask to see it.</p>
           {item.planner.length > 0 && <ul className="mt-1 text-sm list-disc pl-5">{item.planner.map((b, i) => <li key={i}><b>{b.label}:</b> {b.text}</li>)}</ul>}
