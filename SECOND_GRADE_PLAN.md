@@ -1,6 +1,6 @@
 # Second Grade Homeschool Plan
 
-_Written 2026-12-17. Status: proposed, waiting on Steel's review of section 12._
+_Written 2026-12-17. Status: approved by Steel 2026-12-17, build in progress._
 
 A build plan for turning Home Scholar into the daily backbone of a Texas second
 grader's homeschool, spring semester 2027 (January to May). Any session can pick
@@ -361,8 +361,12 @@ Behavior:
 - Passage first, on its own screen, with a "I finished reading" button that is
   disabled for a few seconds so it cannot be skipped. The passage stays one tap
   away during questions (the standard asks kids to look back for evidence).
-- Tap any word to hear it; glossary words are underlined. No full read-aloud by
-  default for him, since the goal is his own reading (parent setting).
+- No read-aloud. Only glossary (hard) words are underlined and tappable; a tap
+  plays that word and shows its short meaning.
+- Because he tends to imagine facts, every passage has at least one
+  `find_evidence` question and one `in_text` question ("Does the text say
+  this? Yes / No / It does not say"), and wrong choices include things that
+  sound true but are not in the passage.
 - A wrong choice does not just reveal the answer: it highlights the paragraph
   holding the evidence and lets him try again once.
 - `short_response` is typed or spoken, saved, and sent to the parent review
@@ -530,26 +534,33 @@ the daily plan template stand in for the path.
    and reports, and does not give the visuals Steel asked for. A printed math
    or phonics workbook alongside the app is still a fine idea.
 
-## 12. Decisions for Steel
+## 12. Decisions
 
-These change what gets built. Each has a default the sessions will use until he
-says otherwise.
+Steel's answers (2026-12-17):
 
-1. **Daily cap and awards.** With six or seven app slots, keep 50 cents a day
-   and 10 cents a slot (later slots earn nothing), or change the amounts?
-   Default: no change to the wallet rules; the plan template marks five slots
-   as paid.
-2. **App time per day.** Default: target 45 to 60 minutes.
-3. **Read-aloud.** Default: tap a word to hear it; no full passage read-aloud.
-4. **Timers on facts.** Default: hidden timing, no visible countdown.
-5. **Multiplication pace.** Default: concepts in weeks 9 to 10, facts for 2, 5
-   and 10 by week 12, the rest introduced but not expected to be fast by May.
-6. **Typed or paper writing.** Default: paper first, marked done in the app.
-7. **His starting point and interests.** Anything known from his teacher or
-   report card (reading level, weak spots) and the topics he loves would shape
-   the first passages and the placement. Default: placement in week 1 decides.
-8. **Who sees content first.** Default: a parent skims each content batch in
-   the PR before merge.
+1. **Wallet.** No change to the rules (10 cents new, 5 replay, 50 a day). For
+   now only the Math Facts slots of the daily plan pay. Every other slot is
+   unpaid. The plan template carries a `paid` flag per slot so this can change.
+2. **Reading starting point.** About on grade level. His known weak spot: he
+   sometimes imagines facts instead of finding them in the text. So passages
+   lean hard on evidence: "tap the sentence that proves it", "is this in the
+   text, or not in the text?", and wrong choices that sound sensible but are
+   not in the passage. A wrong answer sends him back to the text.
+3. **No read-aloud, ever.** He does the reading. Only words marked as hard in a
+   passage's glossary are tappable, and tapping one plays the word and shows a
+   short meaning. Nothing else in a passage speaks. (Instructions in non-reading
+   subjects, such as math word problems, may still have tap-to-hear.)
+4. **Build all of it.** Every workstream in section 9.
+
+Defaults in use until Steel says otherwise:
+
+- App time target 45 to 60 minutes a day.
+- Hidden timing on facts, no visible countdown.
+- Multiplication: concepts in weeks 9 to 10, facts for 2, 5, 10 by week 12,
+  the rest introduced but not expected to be fast by May.
+- Writing is on paper first, marked done in the app.
+- A parent skims each content batch before it ships.
+- The daily plan keeps its four paid Math Facts sets, then adds unpaid slots.
 
 ## 13. For sessions building from this plan
 
