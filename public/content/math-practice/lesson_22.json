@@ -1,0 +1,7 @@
+{
+  "type": "skill_practice",
+  "title": "Coins with Quarters",
+  "skill": "money.count",
+  "level": 2,
+  "questions": 10
+}

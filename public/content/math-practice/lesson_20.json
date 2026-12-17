@@ -1,0 +1,23 @@
+{
+  "type": "skill_practice",
+  "title": "Review: Add, Subtract, Compare",
+  "skills": [
+    {
+      "skill": "add2.regroup",
+      "level": 2
+    },
+    {
+      "skill": "sub2.regroup",
+      "level": 2
+    },
+    {
+      "skill": "pv.compare",
+      "level": 2
+    },
+    {
+      "skill": "alg.even_odd",
+      "level": 2
+    }
+  ],
+  "questions": 12
+}
