@@ -593,6 +593,16 @@
           "course": "math-facts",
           "lesson_number": 1,
           "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 2,
+          "role": "practice"
         }
       ]
     },
@@ -623,6 +633,16 @@
         },
         {
           "course": "math-facts",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
           "lesson_number": 2,
           "role": "practice"
         }
@@ -776,6 +796,26 @@
           "course": "math-facts",
           "lesson_number": 6,
           "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 4,
+          "role": "practice"
         }
       ]
     },
@@ -850,6 +890,26 @@
           "course": "math-facts",
           "lesson_number": 6,
           "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 4,
+          "role": "practice"
         }
       ]
     },
@@ -909,6 +969,16 @@
           "course": "math-practice",
           "lesson_number": 50,
           "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 2,
+          "role": "practice"
         }
       ]
     },
@@ -961,6 +1031,21 @@
           "course": "math-practice",
           "lesson_number": 50,
           "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 3,
+          "role": "practice"
         }
       ]
     },
@@ -1006,6 +1091,11 @@
           "course": "math-practice",
           "lesson_number": 49,
           "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 2,
+          "role": "practice"
         }
       ]
     },
@@ -1047,6 +1137,16 @@
         {
           "generator": "pv.more_less",
           "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 3,
           "role": "practice"
         }
       ]
@@ -1147,6 +1247,16 @@
           "generator": "add2.no_regroup",
           "level": 4,
           "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 2,
+          "role": "practice"
         }
       ]
     },
@@ -1202,6 +1312,26 @@
           "course": "math-practice",
           "lesson_number": 49,
           "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 4,
+          "role": "practice"
         }
       ]
     },
@@ -1247,6 +1377,21 @@
         {
           "generator": "sub2.no_regroup",
           "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 3,
           "role": "practice"
         }
       ]
@@ -1303,6 +1448,21 @@
           "course": "math-practice",
           "lesson_number": 49,
           "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 4,
+          "role": "practice"
         }
       ]
     },
@@ -1344,6 +1504,21 @@
         {
           "generator": "alg.missing",
           "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 4,
           "role": "practice"
         }
       ]
@@ -1398,6 +1573,16 @@
           "course": "math-practice",
           "lesson_number": 49,
           "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 3,
+          "role": "practice"
         }
       ]
     },
@@ -1442,6 +1627,11 @@
         {
           "course": "math-practice",
           "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 3,
           "role": "practice"
         }
       ]
@@ -1640,6 +1830,16 @@
           "generator": "wp.equal_groups",
           "level": 4,
           "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 4,
+          "role": "practice"
         }
       ]
     },
@@ -1669,6 +1869,16 @@
         },
         {
           "course": "times-tables",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
           "lesson_number": 4,
           "role": "practice"
         }
@@ -1702,6 +1912,16 @@
           "course": "times-tables",
           "lesson_number": 4,
           "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 4,
+          "role": "practice"
         }
       ]
     },
@@ -1731,6 +1951,16 @@
         },
         {
           "course": "times-tables",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
           "lesson_number": 4,
           "role": "practice"
         }
@@ -1926,6 +2156,16 @@
           "generator": "wp.two_step",
           "level": 4,
           "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 4,
+          "role": "practice"
         }
       ]
     },
@@ -1995,6 +2235,16 @@
           "course": "math-practice",
           "lesson_number": 40,
           "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 4,
+          "role": "practice"
         }
       ]
     },
@@ -2063,6 +2313,16 @@
         {
           "course": "math-practice",
           "lesson_number": 40,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 4,
           "role": "practice"
         }
       ]
@@ -2238,6 +2498,11 @@
           "course": "math-practice",
           "lesson_number": 49,
           "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 4,
+          "role": "practice"
         }
       ]
     },
@@ -2314,6 +2579,11 @@
         {
           "generator": "geo.shapes",
           "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 4,
           "role": "practice"
         }
       ]
@@ -2410,6 +2680,11 @@
           "generator": "frac.name",
           "level": 4,
           "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 4,
+          "role": "practice"
         }
       ],
       "aliases": [
@@ -2486,6 +2761,11 @@
         {
           "course": "math-practice",
           "lesson_number": 49,
+          "role": "practice"
+        },
+        {
+          "course": "checkups",
+          "lesson_number": 4,
           "role": "practice"
         }
       ]
