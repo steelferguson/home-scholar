@@ -30,7 +30,7 @@ export default function ChooseWord({ question, onDone }) {
       {question.choices.map((choice, i) => {
         const isWrong = wrong.includes(i)
         const isRight = answered && i === question.answer
-        return <button key={choice} type="button" onClick={() => pick(i)} disabled={answered || isWrong}
+        return <button key={choice} type="button" onClick={() => pick(i)} disabled={isWrong} aria-disabled={answered}
           className={`sm:min-w-36 rounded-3xl px-6 py-4 text-3xl font-black shadow-lg transition ${
             isRight ? 'bg-green-300 text-green-900' :
             shaking === i ? 'bg-red-200 text-indigo-900 animate-shake' :
@@ -42,6 +42,6 @@ export default function ChooseWord({ question, onDone }) {
     </div>
 
     {!answered && <Hint>{wrong.length ? 'Read the whole sentence with that word. Try another.' : null}</Hint>}
-    {answered && <Explain good={wrong.length === 0} answer={fillBlank(question, question.answer)} why={question.why} onNext={() => onDone(wrong.length === 0)} />}
+    {answered && <Explain good answer={fillBlank(question, question.answer)} why={question.why} onNext={() => onDone(wrong.length === 0)} />}
   </div>
 }

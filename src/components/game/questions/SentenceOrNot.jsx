@@ -27,7 +27,7 @@ export default function SentenceOrNot({ question, onDone }) {
       {options.map(option => {
         const isAnswer = answered && option.value === question.answer
         const isMiss = answered && option.value === pick && !good
-        return <button key={String(option.value)} type="button" onClick={() => choose(option.value)} disabled={answered}
+        return <button key={String(option.value)} type="button" onClick={() => choose(option.value)} aria-disabled={answered}
           className={`rounded-3xl px-3 py-5 shadow-lg text-2xl sm:text-3xl font-black flex flex-col items-center gap-1 transition ${
             isAnswer ? 'bg-green-300 text-green-900 animate-pop' :
             isMiss ? 'bg-red-200 text-indigo-900 animate-shake' :

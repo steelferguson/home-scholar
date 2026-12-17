@@ -41,10 +41,10 @@ export default function SortWords({ question, onDone }) {
     <div className={`grid gap-3 ${bins.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
       {bins.map((bin, i) => {
         const words = order.filter(item => item.bin === bin && placed.includes(item.word))
-        return <button key={bin} type="button" onClick={() => drop(bin)} disabled={finished}
+        return <button key={bin} type="button" onClick={() => drop(bin)} aria-disabled={finished}
           className={`rounded-3xl border-4 p-3 min-h-40 flex flex-col items-center gap-2 shadow-lg transition text-left ${BIN_COLORS[i % 3]} ${
             shaking === bin ? 'animate-shake' : finished ? '' : 'active:scale-95 hover:scale-[1.02]'}`}>
-          <span className="text-xl sm:text-2xl font-black text-stone-800 text-center">{bin}</span>
+          <span className={`${bins.length === 3 ? 'text-lg' : 'text-xl'} sm:text-2xl font-black text-stone-800 text-center leading-tight`}>{bin}</span>
           <span className="flex flex-wrap justify-center gap-1.5">
             {words.map(item => <span key={item.word} className="rounded-xl bg-white px-2.5 py-1 text-lg font-bold text-stone-800 shadow-sm animate-pop">{item.word}</span>)}
           </span>
@@ -53,7 +53,7 @@ export default function SortWords({ question, onDone }) {
     </div>
 
     {!finished && <Hint>{hint}</Hint>}
-    {finished && <Explain good={mistakes === 0} why={question.why || (mistakes === 0 ? 'Every word is in the right box.' : 'Every word is in the right box now.')} onNext={() => onDone(mistakes === 0)} />}
+    {finished && <Explain good why={question.why || (mistakes === 0 ? 'Every word is in the right box.' : 'Every word is in the right box now.')} onNext={() => onDone(mistakes === 0)} />}
   </div>
 }
 

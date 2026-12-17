@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { tokenize, tapFix, isRightFix, fixedSentence, promptFor } from '../../../lib/grammar'
+import { tokenize, fixIndexes, tapFix, isRightFix, fixedSentence, promptFor } from '../../../lib/grammar'
 import { smallBurst, useShake } from './helpers'
 import { Prompt, Explain, Hint } from './shared'
 
@@ -21,6 +21,7 @@ export default function FixSentence({ question, onDone }) {
 
   const tapToken = index => {
     if (finished) return
+    if (done.some(fixNo => fixIndexes(question)[fixNo] === index)) return // already fixed
     const fixNo = tapFix(question, index, done)
     if (fixNo >= 0) { setOpen(fixNo); setWrongChoices([]); setHint(null); return }
     shake(`t${index}`)
@@ -61,7 +62,7 @@ export default function FixSentence({ question, onDone }) {
         const isFixed = fixNo >= 0 && done.includes(fixNo)
         const isOpen = fixNo >= 0 && fixNo === open
         const glowing = glow && fixNo >= 0 && !isFixed && !isOpen
-        return <button key={index} type="button" onClick={() => tapToken(index)} disabled={finished || isFixed}
+        return <button key={index} type="button" onClick={() => tapToken(index)} aria-disabled={finished || isFixed}
           className={`min-h-14 min-w-12 rounded-2xl px-3 py-2 text-2xl sm:text-3xl font-bold transition border-4 ${
             isFixed ? 'bg-green-200 border-green-500 text-green-900 animate-pop' :
             isOpen ? 'bg-indigo-600 border-indigo-600 text-white scale-105' :
