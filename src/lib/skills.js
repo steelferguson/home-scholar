@@ -399,6 +399,8 @@ export function linkContentSources(map, lessons) {
     for (const id of contentSkillIds(content)) {
       const targets = owners.get(id)
       if (!targets) { unknown.push({ id, course, lesson_number }); continue }
+      // A check-up measures skills; it is never a place to practise one.
+      if (content?.type === 'checkpoint') continue
       for (const target of targets) {
         const skill = byId.get(target)
         if (skill.sources.some(s => s.course === course && s.lesson_number === lesson_number)) continue
