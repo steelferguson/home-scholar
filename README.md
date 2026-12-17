@@ -4,7 +4,7 @@ A web app for self-paced audio learning — language courses, music theory, and 
 
 ## Status
 
-_Last updated: 2026-12-07_
+_Last updated: 2026-12-17_
 
 **Live** (database migrated + seeded on the production Supabase project):
 - **Jett's courses** (age 5, free choice): `easy-math` (addition 0-5, ten
@@ -102,6 +102,9 @@ _Last updated: 2026-12-07_
 
 
 **Next up** (see CLAUDE.md for details):
+- Second grade homeschool plan (spring 2027): `SECOND_GRADE_PLAN.md`. Proposed,
+  not yet built. First four workstreams: reading passages, math facts to 20
+  with strategies, kid math visuals, configurable daily plan
 - Verify background audio on a physical device; iOS TestFlight build; create a
   Play Console app record so Android can move from sideloaded APK to internal testing
 - Offline lesson downloads and Google sign-in in the shell (`expo-auth-session`)

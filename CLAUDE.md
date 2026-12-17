@@ -78,6 +78,10 @@ All three have been run on the production project (July 2026).
 
 ## Known follow-ups (not yet built)
 
+- Second grade homeschool build-out (reading passages, math visuals,
+  multiplication, configurable daily plan, skill map): see
+  `SECOND_GRADE_PLAN.md` and take a workstream from its section 9
+
 - Pre-generated Spanish TTS MP3s wired into question `audio_url`
 - Atomic coin increment RPC for arcade coins (wallet awards already go through `award_wallet()`)
 - More ML lessons/widgets (backprop, evaluation metrics, transformers e2e)
