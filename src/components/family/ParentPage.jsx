@@ -10,6 +10,7 @@ import { formatCents, entryLabel } from '../../lib/wallet'
 import { hasFreeChoice } from '../../lib/courseAccess'
 import PlanEditor from './PlanEditor'
 import ReviewQueue from './ReviewQueue'
+import ParentReport from './report/ParentReport'
 
 export default function ParentPage({ user, onSignOut }) {
   const { profiles, active, unlocked, loading, error: loadError, store } = useFamily()
@@ -88,6 +89,7 @@ export default function ParentPage({ user, onSignOut }) {
         {planned.map(child => <PlanEditor key={child.id} child={child} courses={courses} />)}
       </section>}
       {children.length > 0 && <ReviewQueue client={supabase} profiles={children} />}
+      {planned.length > 0 && <ParentReport client={supabase} profiles={planned} />}
       <button className="quiet-button" onClick={() => { stop(); store.lock() }}>Lock parent controls</button>
       <button className="quiet-button" disabled={busy} onClick={() => run(async () => { if (!store.getSnapshot().unlocked) throw new Error('Parent sign-in required.'); await onSignOut() })}>Sign out of family account</button>
     </>}
