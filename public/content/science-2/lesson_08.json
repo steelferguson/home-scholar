@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Ramps and Rough Roads",
+  "unit": "Force, Motion and Sound",
+  "skills": [
+    "sci.force.motion"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Ramps\n\nA ball on a flat floor stays put. Put it at the top of a **ramp** and it rolls down! 🛝 A steeper ramp makes it go faster.",
+      "say": "Ramps. A ball on a flat floor stays put. Put it at the top of a ramp and it rolls down! A steeper ramp makes it go faster."
+    },
+    {
+      "type": "quiz",
+      "question": "Which makes a toy car go fastest?",
+      "choices": [
+        "a flat board",
+        "a steep ramp",
+        "a low ramp"
+      ],
+      "answer": 1,
+      "explain": "The steeper the ramp, the faster it rolls.",
+      "skill": "sci.force.motion",
+      "say": "Which makes a toy car go fastest? a flat board. a steep ramp. a low ramp."
+    },
+    {
+      "type": "text",
+      "md": "## Rubbing slows things down\n\nWhen two things rub, it slows them down. This rubbing force is called **friction**. Rough ground has more friction than smooth ground.",
+      "say": "Rubbing slows things down. When two things rub, it slows them down. This rubbing force is called friction. Rough ground has more friction than smooth ground."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "A ball rolls on each one. Where does it go far? Where does it slow down fast?",
+      "props": {
+        "bins": [
+          {
+            "id": "far",
+            "label": "Smooth: goes far",
+            "emoji": "⛸️"
+          },
+          {
+            "id": "stop",
+            "label": "Rough: slows fast",
+            "emoji": "🪨"
+          }
+        ],
+        "cards": [
+          {
+            "label": "ice",
+            "emoji": "🧊",
+            "bin": "far"
+          },
+          {
+            "label": "sand",
+            "emoji": "🏖️",
+            "bin": "stop"
+          },
+          {
+            "label": "slide",
+            "emoji": "🛝",
+            "bin": "far"
+          },
+          {
+            "label": "grass",
+            "emoji": "🌱",
+            "bin": "stop"
+          },
+          {
+            "label": "wet tile floor",
+            "emoji": "💧",
+            "bin": "far"
+          },
+          {
+            "label": "shaggy rug",
+            "emoji": "🧶",
+            "bin": "stop"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card. Is it smooth or rough?"
+      },
+      "say": "A ball rolls on each one. Where does it go far? Where does it slow down fast?"
+    },
+    {
+      "type": "quiz",
+      "question": "Why do sneakers have bumpy bottoms?",
+      "choices": [
+        "to make them heavy",
+        "to help them slide",
+        "more friction so you do not slip"
+      ],
+      "answer": 2,
+      "explain": "Bumps grip the ground. More friction means less slipping.",
+      "skill": "sci.force.motion",
+      "say": "Why do sneakers have bumpy bottoms? to make them heavy. to help them slide. more friction so you do not slip."
+    },
+    {
+      "type": "text",
+      "md": "## Things that change motion\n\nA wall can stop a ball. A bat can change a ball's direction. Wind can push a sailboat. ⛵",
+      "say": "Things that change motion. A wall can stop a ball. A bat can change a ball's direction. Wind can push a sailboat."
+    },
+    {
+      "type": "quiz",
+      "question": "What pushes a sailboat across the water?",
+      "choices": [
+        "the wind",
+        "the sand",
+        "the Moon"
+      ],
+      "answer": 0,
+      "explain": "Wind pushes on the sail.",
+      "skill": "sci.force.motion",
+      "say": "What pushes a sailboat across the water? the wind. the sand. the Moon."
+    },
+    {
+      "type": "text",
+      "md": "## Gravity pulls down\n\nWhen you drop something, it falls. **Gravity** pulls things toward the ground. 🍎",
+      "say": "Gravity pulls down. When you drop something, it falls. Gravity pulls things toward the ground."
+    },
+    {
+      "type": "quiz",
+      "question": "You let go of a ball. Why does it fall down?",
+      "choices": [
+        "the wind pushes it",
+        "gravity pulls it",
+        "it is tired"
+      ],
+      "answer": 1,
+      "explain": "Gravity pulls everything down toward the ground.",
+      "skill": "sci.force.motion",
+      "say": "You let go of a ball. Why does it fall down? the wind pushes it. gravity pulls it. it is tired."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nRamps can speed things up. Friction slows things down. Gravity pulls things down.",
+      "say": "You did it! Ramps can speed things up. Friction slows things down. Gravity pulls things down."
+    }
+  ],
+  "activity": {
+    "title": "Ramp Races",
+    "time": "20 minutes",
+    "materials": [
+      "a long book or board",
+      "a stack of books",
+      "a toy car",
+      "a bath towel",
+      "tape to mark the floor"
+    ],
+    "steps": [
+      "Lean the board on one book to make a low ramp. Let the car roll. Mark where it stops.",
+      "Add two more books to make it steeper. Roll and mark again.",
+      "Lay the towel at the bottom of the ramp. Roll and mark again."
+    ],
+    "talk": "What made the car go farther? What slowed it down? Why?"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Body Parts That Help Animals",
+  "unit": "Living Things",
+  "skills": [
+    "sci.life.animal-parts"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Body parts help animals survive\n\nAnimals have body parts that help them move, find food and stay safe. 🦒",
+      "say": "Body parts help animals survive. Animals have body parts that help them move, find food and stay safe."
+    },
+    {
+      "type": "widget",
+      "widget": "label-diagram",
+      "md": "Tap each ? and name the bird's parts.",
+      "props": {
+        "diagram": "bird"
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap a ? on the bird, then tap its name."
+      },
+      "say": "Tap each? and name the bird's parts."
+    },
+    {
+      "type": "quiz",
+      "question": "What helps a bird stay warm and dry?",
+      "choices": [
+        "its beak",
+        "its feet",
+        "feathers"
+      ],
+      "answer": 2,
+      "explain": "Feathers trap warm air and shed water.",
+      "skill": "sci.life.animal-parts",
+      "say": "What helps a bird stay warm and dry? its beak. its feet. feathers."
+    },
+    {
+      "type": "widget",
+      "widget": "label-diagram",
+      "md": "Now name the fish's parts.",
+      "props": {
+        "diagram": "fish"
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap a ? on the fish, then tap its name."
+      },
+      "say": "Now name the fish's parts."
+    },
+    {
+      "type": "quiz",
+      "question": "What lets a fish breathe under water?",
+      "choices": [
+        "gills",
+        "fins",
+        "scales"
+      ],
+      "answer": 0,
+      "explain": "Gills take in air that is mixed in the water.",
+      "skill": "sci.life.animal-parts",
+      "say": "What lets a fish breathe under water? gills. fins. scales."
+    },
+    {
+      "type": "text",
+      "md": "## Beaks fit food\n\nA hummingbird has a long, thin beak to sip nectar from flowers. An eagle has a sharp, hooked beak to tear meat. 🦅",
+      "say": "Beaks fit food. A hummingbird has a long, thin beak to sip nectar from flowers. An eagle has a sharp, hooked beak to tear meat."
+    },
+    {
+      "type": "quiz",
+      "question": "A giraffe's long neck helps it...",
+      "choices": [
+        "swim fast",
+        "reach leaves high in trees",
+        "dig holes"
+      ],
+      "answer": 1,
+      "explain": "A long neck reaches food other animals cannot.",
+      "skill": "sci.life.animal-parts",
+      "say": "A giraffe's long neck helps it... swim fast. reach leaves high in trees. dig holes."
+    },
+    {
+      "type": "text",
+      "md": "## Staying safe\n\nA turtle has a hard shell. 🐢 A hedgehog rolls into a spiky ball. 🦔 Some animals are colored like their home so they can hide.",
+      "say": "Staying safe. A turtle has a hard shell. A hedgehog rolls into a spiky ball. Some animals are colored like their home so they can hide."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "What does each body part help with?",
+      "props": {
+        "bins": [
+          {
+            "id": "move",
+            "label": "Moving",
+            "emoji": "🏃"
+          },
+          {
+            "id": "eat",
+            "label": "Eating",
+            "emoji": "🍽️"
+          },
+          {
+            "id": "safe",
+            "label": "Staying safe",
+            "emoji": "🛡️"
+          }
+        ],
+        "cards": [
+          {
+            "label": "duck's webbed feet",
+            "emoji": "🦆",
+            "bin": "move"
+          },
+          {
+            "label": "eagle's hooked beak",
+            "emoji": "🦅",
+            "bin": "eat"
+          },
+          {
+            "label": "turtle's shell",
+            "emoji": "🐢",
+            "bin": "safe"
+          },
+          {
+            "label": "kangaroo's strong legs",
+            "emoji": "🦘",
+            "bin": "move"
+          },
+          {
+            "label": "elephant's trunk",
+            "emoji": "🐘",
+            "bin": "eat"
+          },
+          {
+            "label": "hedgehog's spikes",
+            "emoji": "🦔",
+            "bin": "safe"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      },
+      "say": "What does each body part help with?"
+    },
+    {
+      "type": "quiz",
+      "question": "How does a turtle's shell help it?",
+      "choices": [
+        "it helps it fly",
+        "it keeps it warm like a coat",
+        "it protects its body"
+      ],
+      "answer": 2,
+      "explain": "A hard shell keeps the turtle safe.",
+      "skill": "sci.life.animal-parts",
+      "say": "How does a turtle's shell help it? it helps it fly. it keeps it warm like a coat. it protects its body."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nWings, gills, beaks and shells are body parts that help animals survive.",
+      "say": "You did it! Wings, gills, beaks and shells are body parts that help animals survive."
+    }
+  ],
+  "activity": {
+    "title": "Beak Buffet",
+    "time": "15 minutes",
+    "materials": [
+      "tongs or tweezers",
+      "a spoon",
+      "a clothespin",
+      "a pair of chopsticks",
+      "dry cereal",
+      "dry beans",
+      "a cup of water",
+      "4 bowls"
+    ],
+    "steps": [
+      "Each tool is a bird beak. Put each kind of food in its own bowl.",
+      "Pick one beak. Count how many bits of cereal you move in 30 seconds.",
+      "Try the same beak with beans, then with water.",
+      "Repeat with each beak."
+    ],
+    "talk": "Which beak was best for which food? Why do birds have different beaks?",
+    "safety": "Keep small beans and cereal away from babies and toddlers."
+  }
+}
