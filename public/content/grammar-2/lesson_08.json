@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Apostrophes in Contractions",
+  "icon": "✂️",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "can't"
+    },
+    {
+      "es": "don't"
+    },
+    {
+      "es": "it's"
+    },
+    {
+      "es": "we're"
+    },
+    {
+      "es": "I'm"
+    },
+    {
+      "es": "won't"
+    },
+    {
+      "es": "apostrophe"
+    },
+    {
+      "es": "short"
+    }
+  ],
+  "questions": [
+    {
+      "type": "choose-word",
+      "skill": "gram.apostrophes",
+      "sentence": "I ___ find my hat.",
+      "choices": [
+        "cant",
+        "ca'nt",
+        "can't"
+      ],
+      "answer": 2,
+      "why": "Can't is short for can not. The apostrophe takes the place of the missing letters."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.apostrophes",
+      "sentence": "We dont have school today.",
+      "fixes": [
+        {
+          "word": "dont",
+          "fix": "don't",
+          "choices": [
+            "do'nt",
+            "don't"
+          ]
+        }
+      ],
+      "why": "Don't is short for do not. The apostrophe goes where the o was."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.apostrophes",
+      "sentence": "___ going to the game.",
+      "choices": [
+        "Were",
+        "We're",
+        "Wer'e"
+      ],
+      "answer": 1,
+      "why": "We're is short for we are."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.apostrophes",
+      "sentence": "Its time for bed.",
+      "fixes": [
+        {
+          "word": "Its",
+          "fix": "It's",
+          "choices": [
+            "Its'",
+            "It's"
+          ]
+        }
+      ],
+      "why": "It's is short for it is."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.apostrophes",
+      "prompt": "Is the apostrophe in the right place?",
+      "bins": [
+        "Right",
+        "Not right"
+      ],
+      "items": [
+        {
+          "word": "didn't",
+          "bin": "Right"
+        },
+        {
+          "word": "you're",
+          "bin": "Right"
+        },
+        {
+          "word": "he's",
+          "bin": "Right"
+        },
+        {
+          "word": "did'nt",
+          "bin": "Not right"
+        },
+        {
+          "word": "your'e",
+          "bin": "Not right"
+        },
+        {
+          "word": "hes'",
+          "bin": "Not right"
+        }
+      ],
+      "why": "The apostrophe goes where letters were taken out."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.apostrophes",
+      "sentence": "She ___ like spiders.",
+      "choices": [
+        "doesn't",
+        "does'nt",
+        "doesnt"
+      ],
+      "answer": 0,
+      "why": "Doesn't is short for does not."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.apostrophes",
+      "sentence": "Im so happy to see you!",
+      "fixes": [
+        {
+          "word": "Im",
+          "fix": "I'm",
+          "choices": [
+            "Im'",
+            "I'm"
+          ]
+        }
+      ],
+      "why": "I'm is short for I am."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.apostrophes",
+      "words": [
+        "We",
+        "can't",
+        "wait",
+        "for",
+        "recess."
+      ],
+      "prompt_en": "Tell how we feel about recess."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.apostrophes",
+      "sentence": "They wont be late.",
+      "fixes": [
+        {
+          "word": "wont",
+          "fix": "won't",
+          "choices": [
+            "won't",
+            "wo'nt"
+          ]
+        }
+      ],
+      "why": "Won't is short for will not. It is a tricky one!"
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.apostrophes",
+      "sentence": "___ my turn to bat!",
+      "choices": [
+        "Its",
+        "It's"
+      ],
+      "answer": 1,
+      "why": "It's is short for it is: it is my turn."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.apostrophes",
+      "sentence": "I ___ want to stop playing.",
+      "choices": [
+        "don't",
+        "dont'"
+      ],
+      "answer": 0,
+      "why": "Don't is short for do not."
+    }
+  ]
+}

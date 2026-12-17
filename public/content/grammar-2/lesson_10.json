@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Adverbs",
+  "icon": "🐢",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "slowly"
+    },
+    {
+      "es": "quietly"
+    },
+    {
+      "es": "fast"
+    },
+    {
+      "es": "happily"
+    },
+    {
+      "es": "loudly"
+    },
+    {
+      "es": "today"
+    },
+    {
+      "es": "outside"
+    },
+    {
+      "es": "gently"
+    }
+  ],
+  "questions": [
+    {
+      "type": "choose-word",
+      "skill": "gram.adverbs",
+      "sentence": "The turtle walked ___.",
+      "choices": [
+        "slowly",
+        "slow"
+      ],
+      "answer": 0,
+      "why": "Slowly tells how the turtle walked. Many adverbs end in -ly."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.adverbs",
+      "prompt": "Adverb or adjective? An adverb tells how something is done.",
+      "bins": [
+        "Adverb",
+        "Adjective"
+      ],
+      "items": [
+        {
+          "word": "quickly",
+          "bin": "Adverb"
+        },
+        {
+          "word": "loudly",
+          "bin": "Adverb"
+        },
+        {
+          "word": "gently",
+          "bin": "Adverb"
+        },
+        {
+          "word": "happily",
+          "bin": "Adverb"
+        },
+        {
+          "word": "quick",
+          "bin": "Adjective"
+        },
+        {
+          "word": "loud",
+          "bin": "Adjective"
+        },
+        {
+          "word": "gentle",
+          "bin": "Adjective"
+        },
+        {
+          "word": "happy",
+          "bin": "Adjective"
+        }
+      ]
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adverbs",
+      "sentence": "Please talk ___ in the library.",
+      "choices": [
+        "quiet",
+        "quietly"
+      ],
+      "answer": 1,
+      "why": "Quietly tells how to talk."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.adverbs",
+      "sentence": "The baby slept peaceful.",
+      "fixes": [
+        {
+          "word": "peaceful.",
+          "fix": "peacefully.",
+          "choices": [
+            "peacefully.",
+            "peacefuly."
+          ]
+        }
+      ],
+      "why": "Peacefully tells how the baby slept."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adverbs",
+      "sentence": "The cheetah runs very ___.",
+      "choices": [
+        "fastly",
+        "fast"
+      ],
+      "answer": 1,
+      "why": "Fast is a tricky adverb. It does not add -ly."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.adverbs",
+      "prompt": "What does each adverb tell?",
+      "bins": [
+        "How",
+        "When",
+        "Where"
+      ],
+      "items": [
+        {
+          "word": "softly",
+          "bin": "How"
+        },
+        {
+          "word": "loudly",
+          "bin": "How"
+        },
+        {
+          "word": "today",
+          "bin": "When"
+        },
+        {
+          "word": "later",
+          "bin": "When"
+        },
+        {
+          "word": "outside",
+          "bin": "Where"
+        },
+        {
+          "word": "upstairs",
+          "bin": "Where"
+        }
+      ]
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adverbs",
+      "sentence": "We will go to the pool ___.",
+      "choices": [
+        "tomorrow",
+        "yesterday"
+      ],
+      "answer": 0,
+      "why": "Tomorrow tells when. It fits will go."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.adverbs",
+      "sentence": "She sang beautiful at the show.",
+      "fixes": [
+        {
+          "word": "beautiful",
+          "fix": "beautifully",
+          "choices": [
+            "beautifuly",
+            "beautifully"
+          ]
+        }
+      ],
+      "why": "Beautifully tells how she sang."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.adverbs",
+      "words": [
+        "The",
+        "dog",
+        "barked",
+        "loudly."
+      ],
+      "prompt_en": "Tell how the dog barked."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.adverbs",
+      "text": "Ran quickly to the bus.",
+      "answer": false,
+      "why": "It tells how, but not who ran."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adverbs",
+      "sentence": "The puppy ___ licked my face.",
+      "choices": [
+        "happily",
+        "happy"
+      ],
+      "answer": 0,
+      "why": "Happily tells how the puppy licked."
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Prepositions",
+  "icon": "📦",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "under"
+    },
+    {
+      "es": "over"
+    },
+    {
+      "es": "in"
+    },
+    {
+      "es": "on"
+    },
+    {
+      "es": "behind"
+    },
+    {
+      "es": "through"
+    },
+    {
+      "es": "above"
+    },
+    {
+      "es": "between"
+    }
+  ],
+  "questions": [
+    {
+      "type": "choose-word",
+      "skill": "gram.prepositions",
+      "sentence": "The bird flew ___ the clouds, higher than all of them.",
+      "choices": [
+        "above",
+        "under"
+      ],
+      "answer": 0,
+      "why": "Higher than the clouds means above them."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.prepositions",
+      "sentence": "Tim hid ___ the bed, where it was dark and dusty.",
+      "choices": [
+        "on",
+        "under"
+      ],
+      "answer": 1,
+      "why": "It is dark and dusty under the bed."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.prepositions",
+      "prompt": "Is it a preposition? A preposition tells where something is.",
+      "bins": [
+        "Preposition",
+        "Not a preposition"
+      ],
+      "items": [
+        {
+          "word": "under",
+          "bin": "Preposition"
+        },
+        {
+          "word": "over",
+          "bin": "Preposition"
+        },
+        {
+          "word": "behind",
+          "bin": "Preposition"
+        },
+        {
+          "word": "between",
+          "bin": "Preposition"
+        },
+        {
+          "word": "jump",
+          "bin": "Not a preposition"
+        },
+        {
+          "word": "purple",
+          "bin": "Not a preposition"
+        },
+        {
+          "word": "rabbit",
+          "bin": "Not a preposition"
+        },
+        {
+          "word": "quickly",
+          "bin": "Not a preposition"
+        }
+      ]
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.prepositions",
+      "sentence": "Put the milk ___ the fridge so it stays cold.",
+      "choices": [
+        "in",
+        "on"
+      ],
+      "answer": 0,
+      "why": "Milk stays cold in the fridge."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.prepositions",
+      "sentence": "The car went ___ the long, dark tunnel and came out the other side.",
+      "choices": [
+        "over",
+        "through"
+      ],
+      "answer": 1,
+      "why": "Through means in one side and out the other."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.prepositions",
+      "sentence": "We eat lunch ___ noon.",
+      "choices": [
+        "at",
+        "on"
+      ],
+      "answer": 0,
+      "why": "We use at with a time: at noon."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.prepositions",
+      "sentence": "My birthday is ___ May.",
+      "choices": [
+        "at",
+        "in"
+      ],
+      "answer": 1,
+      "why": "We use in with a month: in May."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.prepositions",
+      "sentence": "The puppy jumped of the couch.",
+      "fixes": [
+        {
+          "word": "of",
+          "fix": "off",
+          "choices": [
+            "off",
+            "if"
+          ]
+        }
+      ],
+      "why": "Off tells that the puppy left the couch."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.prepositions",
+      "words": [
+        "The",
+        "frog",
+        "sat",
+        "on",
+        "a",
+        "lily",
+        "pad."
+      ],
+      "prompt_en": "Tell where the frog sat."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.prepositions",
+      "text": "Under the old bridge.",
+      "answer": false,
+      "why": "It tells where, but not who or what happened."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.prepositions",
+      "sentence": "The game is ___ Saturday.",
+      "choices": [
+        "in",
+        "on"
+      ],
+      "answer": 1,
+      "why": "We use on with a day: on Saturday."
+    }
+  ]
+}

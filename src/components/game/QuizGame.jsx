@@ -123,6 +123,7 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
         <QuestionRound
           questions={content.questions}
           coinPerCorrect={content.coin_per_correct ?? DEFAULT_COIN_PER_CORRECT}
+          lang={content.lang}
           onRoundEnd={handleRoundEnd}
         />
       )}

@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Plural Nouns",
+  "icon": "🐭",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "cats"
+    },
+    {
+      "es": "boxes"
+    },
+    {
+      "es": "mice"
+    },
+    {
+      "es": "children"
+    },
+    {
+      "es": "teeth"
+    },
+    {
+      "es": "foxes"
+    },
+    {
+      "es": "babies"
+    },
+    {
+      "es": "shelves"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "gram.plurals",
+      "prompt": "One or more than one?",
+      "bins": [
+        "One",
+        "More than one"
+      ],
+      "items": [
+        {
+          "word": "cat",
+          "bin": "One"
+        },
+        {
+          "word": "box",
+          "bin": "One"
+        },
+        {
+          "word": "mouse",
+          "bin": "One"
+        },
+        {
+          "word": "child",
+          "bin": "One"
+        },
+        {
+          "word": "cats",
+          "bin": "More than one"
+        },
+        {
+          "word": "boxes",
+          "bin": "More than one"
+        },
+        {
+          "word": "mice",
+          "bin": "More than one"
+        },
+        {
+          "word": "children",
+          "bin": "More than one"
+        }
+      ]
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.plurals",
+      "sentence": "I have two ___.",
+      "choices": [
+        "boxes",
+        "boxs"
+      ],
+      "answer": 0,
+      "why": "Words that end in x add -es."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.plurals",
+      "sentence": "Three ___ ran across the floor.",
+      "choices": [
+        "mouses",
+        "mice"
+      ],
+      "answer": 1,
+      "why": "Mouse is tricky. More than one mouse is mice."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.plurals",
+      "sentence": "We picked five apple.",
+      "fixes": [
+        {
+          "word": "apple.",
+          "fix": "apples.",
+          "choices": [
+            "apples.",
+            "applees."
+          ]
+        }
+      ],
+      "why": "Five means more than one, so add -s: apples."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.plurals",
+      "prompt": "Add -s or add -es?",
+      "bins": [
+        "add -s",
+        "add -es"
+      ],
+      "items": [
+        {
+          "word": "dog",
+          "bin": "add -s"
+        },
+        {
+          "word": "book",
+          "bin": "add -s"
+        },
+        {
+          "word": "tree",
+          "bin": "add -s"
+        },
+        {
+          "word": "bus",
+          "bin": "add -es"
+        },
+        {
+          "word": "dish",
+          "bin": "add -es"
+        },
+        {
+          "word": "lunch",
+          "bin": "add -es"
+        }
+      ],
+      "why": "Words that end in s, sh, ch or x add -es."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.plurals",
+      "sentence": "Two fox ran into the woods.",
+      "fixes": [
+        {
+          "word": "fox",
+          "fix": "foxes",
+          "choices": [
+            "foxs",
+            "foxes"
+          ]
+        }
+      ],
+      "why": "Fox ends in x, so add -es: foxes."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.plurals",
+      "sentence": "The ___ played on the swings.",
+      "choices": [
+        "children",
+        "childs"
+      ],
+      "answer": 0,
+      "why": "Child is tricky. More than one child is children."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.plurals",
+      "sentence": "I lost both of my front ___.",
+      "choices": [
+        "tooths",
+        "teeth"
+      ],
+      "answer": 1,
+      "why": "Tooth is tricky. More than one tooth is teeth."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.plurals",
+      "words": [
+        "The",
+        "babies",
+        "are",
+        "sleeping."
+      ],
+      "prompt_en": "Tell what the babies are doing."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.plurals",
+      "sentence": "The ___ are full of books.",
+      "choices": [
+        "shelves",
+        "shelfs"
+      ],
+      "answer": 0,
+      "why": "Shelf is tricky. More than one shelf is shelves."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.plurals",
+      "sentence": "There are three bench in the park.",
+      "fixes": [
+        {
+          "word": "bench",
+          "fix": "benches",
+          "choices": [
+            "benchs",
+            "benches"
+          ]
+        }
+      ],
+      "why": "Bench ends in ch, so add -es: benches."
+    }
+  ]
+}

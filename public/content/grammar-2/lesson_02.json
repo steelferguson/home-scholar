@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Nouns and Capitals",
+  "icon": "🏷️",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "noun"
+    },
+    {
+      "es": "person"
+    },
+    {
+      "es": "place"
+    },
+    {
+      "es": "thing"
+    },
+    {
+      "es": "coach"
+    },
+    {
+      "es": "park"
+    },
+    {
+      "es": "kite"
+    },
+    {
+      "es": "hammer"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "gram.nouns",
+      "prompt": "Is it a noun? A noun names a person, place or thing.",
+      "bins": [
+        "Noun",
+        "Not a noun"
+      ],
+      "items": [
+        {
+          "word": "dog",
+          "bin": "Noun"
+        },
+        {
+          "word": "school",
+          "bin": "Noun"
+        },
+        {
+          "word": "teacher",
+          "bin": "Noun"
+        },
+        {
+          "word": "ball",
+          "bin": "Noun"
+        },
+        {
+          "word": "run",
+          "bin": "Not a noun"
+        },
+        {
+          "word": "happy",
+          "bin": "Not a noun"
+        },
+        {
+          "word": "jump",
+          "bin": "Not a noun"
+        },
+        {
+          "word": "soft",
+          "bin": "Not a noun"
+        }
+      ]
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.nouns",
+      "sentence": "The ___ swam in the lake.",
+      "choices": [
+        "swim",
+        "duck",
+        "happy"
+      ],
+      "answer": 1,
+      "why": "Duck is a noun. It names the animal that swam."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.capitals",
+      "sentence": "my dad drives a truck.",
+      "fixes": [
+        {
+          "word": "my",
+          "fix": "My",
+          "choices": [
+            "My",
+            "MY"
+          ]
+        }
+      ],
+      "why": "Every sentence starts with a capital letter."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.nouns",
+      "prompt": "Sort the nouns.",
+      "bins": [
+        "Person",
+        "Place",
+        "Thing"
+      ],
+      "items": [
+        {
+          "word": "mom",
+          "bin": "Person"
+        },
+        {
+          "word": "coach",
+          "bin": "Person"
+        },
+        {
+          "word": "park",
+          "bin": "Place"
+        },
+        {
+          "word": "kitchen",
+          "bin": "Place"
+        },
+        {
+          "word": "hammer",
+          "bin": "Thing"
+        },
+        {
+          "word": "kite",
+          "bin": "Thing"
+        }
+      ]
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.capitals",
+      "sentence": "Yesterday i saw a snake.",
+      "fixes": [
+        {
+          "word": "i",
+          "fix": "I",
+          "choices": [
+            "Eye",
+            "I"
+          ]
+        }
+      ],
+      "why": "The word I is always a capital letter."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.nouns",
+      "sentence": "We ate lunch at the ___.",
+      "choices": [
+        "eat",
+        "table",
+        "under"
+      ],
+      "answer": 1,
+      "why": "Table is a noun. It names a thing."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.capitals",
+      "sentence": "the lion has a big mane",
+      "fixes": [
+        {
+          "word": "the",
+          "fix": "The",
+          "choices": [
+            "THE",
+            "The"
+          ]
+        },
+        {
+          "word": "mane",
+          "fix": "mane.",
+          "choices": [
+            "mane.",
+            "mane,"
+          ]
+        }
+      ],
+      "why": "Start with a capital letter. End a telling sentence with a period."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.capitals",
+      "sentence": "___ cat is named Pickles.",
+      "choices": [
+        "our",
+        "Our"
+      ],
+      "answer": 1,
+      "why": "The first word of a sentence starts with a capital letter."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.nouns",
+      "words": [
+        "The",
+        "teacher",
+        "read",
+        "us",
+        "a",
+        "book."
+      ],
+      "prompt_en": "Tell what the teacher did."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.nouns",
+      "text": "The bus.",
+      "answer": false,
+      "why": "It names a thing, but it does not tell what the bus did."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.capitals",
+      "sentence": "Can you and ___ play today?",
+      "choices": [
+        "I",
+        "i"
+      ],
+      "answer": 0,
+      "why": "I is always a capital letter, even in the middle of a sentence."
+    }
+  ]
+}

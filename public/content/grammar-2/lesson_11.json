@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Pronouns",
+  "icon": "🙋",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "he"
+    },
+    {
+      "es": "she"
+    },
+    {
+      "es": "they"
+    },
+    {
+      "es": "we"
+    },
+    {
+      "es": "me"
+    },
+    {
+      "es": "his"
+    },
+    {
+      "es": "her"
+    },
+    {
+      "es": "mine"
+    }
+  ],
+  "questions": [
+    {
+      "type": "choose-word",
+      "skill": "gram.pronouns",
+      "sentence": "Sam has a dog. ___ walks it every day.",
+      "choices": [
+        "Him",
+        "He",
+        "His"
+      ],
+      "answer": 1,
+      "why": "He takes the place of Sam."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.pronouns",
+      "sentence": "Lily and Rosa are twins. ___ like to dance.",
+      "choices": [
+        "Them",
+        "Their",
+        "They"
+      ],
+      "answer": 2,
+      "why": "They takes the place of Lily and Rosa."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.pronouns",
+      "sentence": "Him is my best friend.",
+      "fixes": [
+        {
+          "word": "Him",
+          "fix": "He",
+          "choices": [
+            "His",
+            "He"
+          ]
+        }
+      ],
+      "why": "He is the one doing something, so we use He."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.pronouns",
+      "sentence": "Mom made tacos for Ava and ___.",
+      "choices": [
+        "me",
+        "I"
+      ],
+      "answer": 0,
+      "why": "Take away Ava and it says: Mom made tacos for me."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.pronouns",
+      "prompt": "Pronoun or noun? A pronoun takes the place of a noun.",
+      "bins": [
+        "Pronoun",
+        "Noun"
+      ],
+      "items": [
+        {
+          "word": "she",
+          "bin": "Pronoun"
+        },
+        {
+          "word": "they",
+          "bin": "Pronoun"
+        },
+        {
+          "word": "we",
+          "bin": "Pronoun"
+        },
+        {
+          "word": "it",
+          "bin": "Pronoun"
+        },
+        {
+          "word": "teacher",
+          "bin": "Noun"
+        },
+        {
+          "word": "Max",
+          "bin": "Noun"
+        },
+        {
+          "word": "house",
+          "bin": "Noun"
+        },
+        {
+          "word": "puppy",
+          "bin": "Noun"
+        }
+      ]
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.pronouns",
+      "sentence": "The cat licked it paw.",
+      "fixes": [
+        {
+          "word": "it",
+          "fix": "its",
+          "choices": [
+            "it's",
+            "its"
+          ]
+        }
+      ],
+      "why": "Its shows the paw belongs to the cat. It's means it is."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.pronouns",
+      "sentence": "The bike is ___.",
+      "choices": [
+        "mine",
+        "my",
+        "me"
+      ],
+      "answer": 0,
+      "why": "Mine shows the bike belongs to me."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.pronouns",
+      "sentence": "Give the ball to ___, please.",
+      "choices": [
+        "she",
+        "her"
+      ],
+      "answer": 1,
+      "why": "Give it to her."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.pronouns",
+      "words": [
+        "She",
+        "gave",
+        "me",
+        "a",
+        "big",
+        "hug."
+      ],
+      "prompt_en": "Tell what she did."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.pronouns",
+      "sentence": "Grandpa lost ___ glasses.",
+      "choices": [
+        "him",
+        "he",
+        "his"
+      ],
+      "answer": 2,
+      "why": "His shows the glasses belong to Grandpa."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.pronouns",
+      "sentence": "Us went to the fair.",
+      "fixes": [
+        {
+          "word": "Us",
+          "fix": "We",
+          "choices": [
+            "Our",
+            "We"
+          ]
+        }
+      ],
+      "why": "We are the ones who went, so we use We."
+    }
+  ]
+}

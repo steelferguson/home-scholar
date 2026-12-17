@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Adjectives",
+  "icon": "🎨",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "big"
+    },
+    {
+      "es": "fluffy"
+    },
+    {
+      "es": "red"
+    },
+    {
+      "es": "tiny"
+    },
+    {
+      "es": "huge"
+    },
+    {
+      "es": "yellow"
+    },
+    {
+      "es": "taller"
+    },
+    {
+      "es": "tallest"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "gram.adjectives",
+      "prompt": "Adjective or noun? An adjective describes a noun.",
+      "bins": [
+        "Adjective",
+        "Noun"
+      ],
+      "items": [
+        {
+          "word": "big",
+          "bin": "Adjective"
+        },
+        {
+          "word": "fluffy",
+          "bin": "Adjective"
+        },
+        {
+          "word": "red",
+          "bin": "Adjective"
+        },
+        {
+          "word": "tiny",
+          "bin": "Adjective"
+        },
+        {
+          "word": "dog",
+          "bin": "Noun"
+        },
+        {
+          "word": "rock",
+          "bin": "Noun"
+        },
+        {
+          "word": "truck",
+          "bin": "Noun"
+        },
+        {
+          "word": "cloud",
+          "bin": "Noun"
+        }
+      ]
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adjectives",
+      "sentence": "The ___ elephant splashed in the mud.",
+      "choices": [
+        "ran",
+        "quickly",
+        "huge"
+      ],
+      "answer": 2,
+      "why": "Huge is an adjective. It describes the elephant."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adjectives",
+      "sentence": "I wore my ___ boots in the rain.",
+      "choices": [
+        "yellow",
+        "jump",
+        "slowly"
+      ],
+      "answer": 0,
+      "why": "Yellow is an adjective. It describes the boots."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.adjectives",
+      "prompt": "What does each adjective tell?",
+      "bins": [
+        "Color",
+        "Size",
+        "Feeling"
+      ],
+      "items": [
+        {
+          "word": "green",
+          "bin": "Color"
+        },
+        {
+          "word": "purple",
+          "bin": "Color"
+        },
+        {
+          "word": "tiny",
+          "bin": "Size"
+        },
+        {
+          "word": "giant",
+          "bin": "Size"
+        },
+        {
+          "word": "happy",
+          "bin": "Feeling"
+        },
+        {
+          "word": "grumpy",
+          "bin": "Feeling"
+        }
+      ]
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adjectives",
+      "sentence": "My kite is ___ than your kite.",
+      "choices": [
+        "highest",
+        "higher"
+      ],
+      "answer": 1,
+      "why": "Use -er to compare two things."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.adjectives",
+      "sentence": "My tower is tall than yours.",
+      "fixes": [
+        {
+          "word": "tall",
+          "fix": "taller",
+          "choices": [
+            "taller",
+            "tallest"
+          ]
+        }
+      ],
+      "why": "Use -er to compare two things: taller."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adjectives",
+      "sentence": "Of all the kids, Sam is the ___.",
+      "choices": [
+        "taller",
+        "tallest"
+      ],
+      "answer": 1,
+      "why": "Use -est to compare more than two."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.adjectives",
+      "text": "The fuzzy, brown bear.",
+      "answer": false,
+      "why": "It describes a bear, but it does not tell what the bear did."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.adjectives",
+      "words": [
+        "A",
+        "hungry",
+        "fox",
+        "ran",
+        "away."
+      ],
+      "prompt_en": "Tell what the fox did."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adjectives",
+      "sentence": "The soup was too ___ to eat.",
+      "choices": [
+        "sing",
+        "hot",
+        "under"
+      ],
+      "answer": 1,
+      "why": "Hot is an adjective. It describes the soup."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adjectives",
+      "sentence": "That is the ___ dog on our street.",
+      "choices": [
+        "bigger",
+        "biggest"
+      ],
+      "answer": 1,
+      "why": "Use -est to compare more than two."
+    }
+  ]
+}
