@@ -9,7 +9,7 @@ import {
 
 const shell = 'min-h-screen bg-gradient-to-b from-violet-500 to-purple-800 text-white flex flex-col'
 const GENRE_ICON = { realistic: '🏡', fable: '🦊', folktale: '🌳', informational: '🔎', poem: '🎵', how_to: '🛠️', play: '🎭', drama: '🎭', persuasive: '📣', letter: '✉️', biography: '🧑', paired: '📚' }
-const GENRE_NOUN = { poem: 'poem', informational: 'article', how_to: 'article', persuasive: 'article', biography: 'article', play: 'play', drama: 'play', letter: 'letter' }
+const GENRE_NOUN = { poem: 'poem', informational: 'article', how_to: 'article', persuasive: 'article', biography: 'article', play: 'play', drama: 'play', letter: 'letter', paired: 'two texts' }
 
 // Full-screen reading lesson: read the passage (the button unlocks after a few
 // seconds) -> questions one at a time with the passage one tap away -> stars.
