@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { chicagoDate } from '../lib/wallet'
+import { planState, canStart, stepHref, stepForLesson, practiceCourses } from '../lib/dailyPlan'
 import { supabase } from '../supabaseClient'
 import { useQuery, queryData } from '../hooks/useQuery'
 import { useFamily } from '../hooks/useFamily'
@@ -11,50 +12,101 @@ import AppHeader from '../components/AppHeader'
 import Lesson from './Lesson'
 import Course from './Course'
 
-
-const subjects = ['math-facts', 'spanish-kids-1']
-
+// Today's plan comes from daily_plan() (scripts/daily_plan_v2.sql): the
+// subjects, titles and order are data, fixed when first opened that day.
 export default function ChildPlan({ user }) {
-  const { active } = useFamily()
+  const { active, assignments } = useFamily()
   const wallet = useWallet()
   const { slug, number } = useParams()
   const [day, setDay] = useState(chicagoDate)
+  const [ticking, setTicking] = useState(null)
+  const [tickError, setTickError] = useState(null)
   useEffect(() => {
     const check = () => setDay(chicagoDate())
     const timer = setInterval(check, 15000)
     window.addEventListener('focus', check)
     return () => { clearInterval(timer); window.removeEventListener('focus', check) }
   }, [])
-  const load = useCallback(() => queryData(supabase.rpc('daily_plan', { p_profile_id: active.id })), [active.id])
-  const plan = useQuery([active.id, day, slug, number].join('/'), load)
-  const steps = plan.data
-  const next = steps?.find(step => !step.completed)
-  const complete = steps?.length === 5 && !next
+  const load = useCallback(async () => {
+    const [steps, courses] = await Promise.all([
+      queryData(supabase.rpc('daily_plan', { p_profile_id: active.id })),
+      queryData(supabase.from('courses').select('id,slug,title').order('sort_order')),
+    ])
+    return { steps: steps || [], courses: courses || [] }
+  }, [active.id])
+  const [reload, setReload] = useState(0)
+  const plan = useQuery([active.id, day, slug, number, reload].join('/'), load)
+  const steps = plan.data?.steps
+  const state = planState(steps)
+  const practice = steps ? practiceCourses(steps, plan.data.courses, assignments[active.id] || []) : []
+
   if (slug && steps) {
-    if (!subjects.includes(slug)) return <Navigate to="/" replace />
-    if (!number) return complete ? <Course user={user} extraPractice /> : <Navigate to="/" replace />
-    if (!complete && (next?.slug !== slug || next.lesson_number !== Number(number))) return <Navigate to="/" replace />
+    if (state.complete) {
+      if (!practice.some(course => course.slug === slug)) return <Navigate to="/" replace />
+      if (!number) return <Course user={user} extraPractice />
+      return <Lesson key={`${day}/${slug}/${number}/extra`} user={user} finishPlan={async () => ({ cents: 0, extra: true })} extraPractice />
+    }
+    const step = number && stepForLesson(steps, slug, number)
+    if (!step) return <Navigate to="/" replace />
     const finish = async lessonId => {
-      if (!next) return { cents: 0, extra: true }
       const [receipt] = await queryData(supabase.rpc('finish_daily_step', {
-        p_profile_id: active.id, p_day: next.school_day, p_slot: next.slot, p_lesson_id: lessonId,
+        p_profile_id: active.id, p_day: step.school_day, p_slot: step.slot, p_lesson_id: lessonId,
       }))
-      void wallet.retry().catch(() => {})
+      if (receipt?.cents > 0) void wallet?.retry().catch(() => {})
       return receipt
     }
-    return <Lesson key={steps[0].school_day + '/' + slug + '/' + number} user={user} finishPlan={finish} extraPractice={complete} />
+    return <Lesson key={`${step.school_day}/${step.slot}/${slug}/${number}`} user={user} finishPlan={finish} />
   }
-  return <div className="app-page"><AppHeader user={user} /><main className="dashboard-main">
-    <h1>Today’s learning plan</h1>
-    {plan.loading || plan.error ? <LoadState loading={plan.loading} message={plan.loading ? 'Loading your plan…' : 'Couldn’t load your daily plan.'} onRetry={plan.retry} /> : <>
-      <ol className="lesson-list">{steps.map(step => <li className="lesson-row" key={step.slot}>
-        <span className="lesson-number">{step.slot}</span>
-        <div className="lesson-row-text"><h2>{step.slot < 5 ? 'Math Facts' : 'Spanish Quest'} · {step.title}</h2>
-        {step.completed ? 'Complete' : step === next ? <Link className="primary-button" to={`/course/${step.slug}/lesson/${step.lesson_number}`}>Start</Link> : 'Up next'}</div>
-      </li>)}</ol>
-      {complete && <section className="state-card"><h2>Daily plan complete!</h2><p>Extra practice earns no more money today.</p>
-        <Link className="quiet-button" to="/course/math-facts">Practice math</Link> <Link className="quiet-button" to="/course/spanish-kids-1">Practice Spanish</Link>
+
+  const tick = async step => {
+    setTicking(step.slot); setTickError(null)
+    try {
+      await queryData(supabase.rpc('finish_daily_step', { p_profile_id: active.id, p_day: step.school_day, p_slot: step.slot, p_lesson_id: null }))
+      setReload(value => value + 1)
+    } catch { setTickError('Couldn’t save that. Try again.') }
+    finally { setTicking(null) }
+  }
+
+  return <div className="app-page"><AppHeader user={user} /><main className="dashboard-main plan-main">
+    <h1 className="plan-heading">Today’s learning plan</h1>
+    {plan.loading || plan.error ? <LoadState loading={plan.loading} message={plan.loading ? 'Loading your plan…' : 'Couldn’t load your daily plan.'} onRetry={plan.retry} />
+      : steps.length === 0 ? <section className="state-card"><h2>No plan today</h2><p>Ask a grown-up to set up your plan.</p></section> : <>
+      <div className="plan-progress" aria-live="polite">
+        <span data-testid="plan-progress">{state.done} of {state.total} done</span>
+        <div className="plan-progress-bar" role="progressbar" aria-label="Today’s plan" aria-valuenow={state.done} aria-valuemin={0} aria-valuemax={state.total}>
+          <span style={{ width: `${state.total ? state.done / state.total * 100 : 0}%` }} />
+        </div>
+      </div>
+      {state.complete && <section className="plan-complete" aria-labelledby="plan-complete-heading">
+        <p className="plan-complete-star" aria-hidden="true">🌟</p>
+        <h2 id="plan-complete-heading">Daily plan complete!</h2>
+        <p>Great work today. Extra practice is just for fun and earns no money.</p>
+        {practice.length > 0 && <div className="plan-practice">{practice.map(course =>
+          <Link key={course.slug} className="plan-practice-link" to={`/course/${course.slug}`}>Practice {course.title}</Link>)}</div>}
       </section>}
+      {tickError && <p role="alert" className="inline-notice">{tickError}</p>}
+      <ol className="plan-list">{steps.map((step, i) => {
+        const startable = canStart(step, state)
+        const isNext = startable && (!state.anyOrder || step === state.next)
+        const href = stepHref(step)
+        const status = step.completed ? 'is-done' : step.skipped ? 'is-skipped' : startable ? 'is-open' : 'is-locked'
+        return <li className={`plan-step ${status} ${isNext ? 'is-next' : ''}`} key={step.slot}>
+          <span className="plan-step-mark" aria-hidden="true">{step.completed ? '✓' : step.kind === 'offline' ? '✎' : i + 1}</span>
+          <div className="plan-step-text">
+            <span className="plan-step-label">{step.label}{step.paid && <span className="plan-coin" title="Earns money" aria-label="Earns money"> 🪙</span>}</span>
+            <h2>{step.title}</h2>
+            {step.note && !step.completed && <p className="plan-step-note">{step.note}</p>}
+          </div>
+          <div className="plan-step-action">
+            {step.completed ? <span className="plan-status">Done</span>
+              : step.skipped ? <span className="plan-status">Skipped today</span>
+              : !startable ? <span className="plan-status">Up next</span>
+              : step.kind === 'offline' ? <button className="plan-tick" disabled={ticking != null} onClick={() => tick(step)}>{ticking === step.slot ? 'Saving…' : 'I did it'}</button>
+              : href ? <Link className={isNext ? 'plan-start' : 'plan-start is-secondary'} to={href}>Start</Link>
+              : <span className="plan-status">Not ready</span>}
+          </div>
+        </li>
+      })}</ol>
     </>}
     <WalletCard profile={active} />
   </main></div>

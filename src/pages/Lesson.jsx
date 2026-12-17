@@ -76,6 +76,12 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice }) {
         const earned = await freeFinish(lesson.id, id)
         setReceipt({ ...earned, lessonId: lesson.id })
         setFinishError(false)
+      } else if (finishPlan) {
+        // A plan step: the plan decides payment; progress still records the lesson.
+        if (!isCompleted) await markComplete(lesson.id)
+        const earned = await finishPlan(lesson.id)
+        setReceipt({ ...earned, lessonId: lesson.id })
+        setFinishError(false)
       } else await markComplete(lesson.id)
     } catch { setFinishError(true) }
     finally { setSaving(false) }
@@ -127,7 +133,7 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice }) {
 
   return (
     <div className="app-page">
-      <AppHeader user={user} onSignOut={onSignOut} backTo={`/course/${slug}`} backLabel={course.title} />
+      <AppHeader user={user} onSignOut={onSignOut} backTo={finishPlan && !extraPractice ? '/' : `/course/${slug}`} backLabel={finishPlan && !extraPractice ? 'Today’s plan' : course.title} />
       <main className="lesson-main">
         <p className="eyebrow mb-3">LESSON {lesson.lesson_number}</p>
         {saved.error && <div className="inline-notice" role="alert">{saved.error} <button onClick={saved.retry}>Try again</button></div>}
@@ -149,7 +155,7 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice }) {
                 key={lesson.id}
                 lesson={lesson}
                 savedStep={isCompleted ? 0 : progress[lesson.id]?.last_position_seconds || 0}
-                isCompleted={freeFinish ? receipt?.lessonId === lesson.id : isCompleted}
+                isCompleted={freeFinish || finishPlan ? receipt?.lessonId === lesson.id : isCompleted}
                 onSaveStep={(i) => { if (!isCompleted) savePosition(lesson.id, i).catch(() => {}) }}
                 onMarkComplete={handleMarkComplete}
               />
@@ -177,7 +183,7 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice }) {
               progressReady={!saved.loading && !saved.error} completed={isCompleted}
               onRestart={beginAttempt} onSave={savePosition} onComplete={handleMarkComplete} />
           )}
-          {(!isCompleted || (freeFinish && receipt?.lessonId !== lesson.id)) && (
+          {(!isCompleted || ((freeFinish || finishPlan) && receipt?.lessonId !== lesson.id)) && (
             <div className="flex justify-end mt-4">
               <button
                 onClick={handleMarkComplete}
@@ -191,8 +197,8 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice }) {
         </div>
         )}
 
-        {/* Navigation */}
-        <div className="flex justify-between mb-8">
+        {/* Navigation (not inside a plan step: the plan picks the lesson) */}
+        {!finishPlan && <div className="flex justify-between mb-8">
           {prevLesson ? (
             <Link
               to={`/course/${slug}/lesson/${prevLesson.lesson_number}`}
@@ -209,7 +215,7 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice }) {
               Lesson {nextLesson.lesson_number} &rarr;
             </Link>
           ) : <span />}
-        </div>
+        </div>}
 
         {/* Vocabulary */}
         {vocabContent && (

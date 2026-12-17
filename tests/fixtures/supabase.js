@@ -1,5 +1,5 @@
 // Local-only fixture backend. No credentials, external requests, or production writes.
-const courses = [
+export const courses = [
   { id: 'spanish', slug: 'spanish', title: 'Spanish — Unit 1', description: 'Find your voice in Spanish. Build everyday conversation skills, one listening session at a time.' },
   { id: 'harmony', slug: 'harmony', title: 'Harmony & Music Theory', description: 'Hear how music works. Explore rhythm, chords, and the ideas that bring a song to life.' },
   { id: 'ai', slug: 'ai', title: 'AI Systems Design', description: 'Big ideas, made practical. Step through how modern AI systems fit together.' },
@@ -9,7 +9,7 @@ const courses = [
   { id: 'math', slug: 'math-facts', title: 'Math Facts', description: 'Addition and subtraction facts, 20 quick questions at a time.', audience: 'kids' },
 ]
 const mathLessons = ['Addition', 'Subtraction', 'Mixed'].map((title, i) => ({ id: `math-${i + 1}`, course_id: 'math', lesson_number: i + 1, title, lesson_type: 'math_practice', content_url: `/content/math-facts/lesson_0${i + 1}.json` }))
-const lessons = mathLessons.concat(courses.filter(course => course.id !== 'math').flatMap(course => Array.from({ length: 4 }, (_, i) => ({
+export const lessons = mathLessons.concat(courses.filter(course => course.id !== 'math').flatMap(course => Array.from({ length: 4 }, (_, i) => ({
   id: `${course.id}-${i + 1}`, course_id: course.id, lesson_number: i + 1,
   title: ['A new beginning', 'The building blocks', 'Putting it into practice', 'Your next step'][i],
   lesson_type: ['ai', 'python'].includes(course.id) ? 'visual' : course.id === 'kids' ? 'quiz_game' : 'audio',
