@@ -1,0 +1,121 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Campfire Stars",
+  "genre": "poem",
+  "icon": "🏕️",
+  "lexile_estimate": 500,
+  "word_count": 190,
+  "skills": [
+    "lit.poetry",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "The tent is up, the fire is low,\nthe s'mores are eaten up.\nDad pours some cocoa, warm and sweet,\ninto my camping cup."
+    },
+    {
+      "id": "p2",
+      "text": "We lie back on a scratchy quilt\nand look up at the night.\nA thousand stars are winking down,\nso tiny and so bright."
+    },
+    {
+      "id": "p3",
+      "text": "Dad finds the Big Dipper first,\nseven stars that make a spoon.\nThe bowl is four, the handle three,\nhigh up above the moon."
+    },
+    {
+      "id": "p4",
+      "text": "Two stars along the bowl's far side\npoint out across the night\nto one called the North Star.\nIt shines with steady light."
+    },
+    {
+      "id": "p5",
+      "text": "\"Long ago,\" Dad tells me then,\n\"before a map or phone,\nthe sailors used that star to steer\nand find their way back home.\""
+    },
+    {
+      "id": "p6",
+      "text": "An owl hoots in the cedar tree.\nThe crickets chirp a tune.\nFar off, a lonely coyote yips\na song up to the moon."
+    },
+    {
+      "id": "p7",
+      "text": "My eyes get heavy, then they close.\nI'm sleepy as can be.\nDad carries me inside the tent\nand zips it up for me."
+    },
+    {
+      "id": "p8",
+      "text": "I dream I sail a little boat\nbeneath that steady star.\nIt points me home across the waves,\nno matter where we are."
+    }
+  ],
+  "glossary": {
+    "dipper": "a cup with a long handle, for scooping water",
+    "steer": "to make a boat go the way you want",
+    "coyote": "a wild animal that looks like a small, thin dog"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.poetry",
+      "prompt": "In the first part of the poem, which word rhymes with \"cup\"?",
+      "choices": [
+        "low",
+        "up",
+        "sweet"
+      ],
+      "answer": 1,
+      "evidence": "p1.s1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How many stars make the Big Dipper? Tap the sentence that tells you.",
+      "answer": [
+        "p3.s1",
+        "p3.s2"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Sailors used the North Star to find their way home.",
+      "answer": "yes",
+      "evidence": "p5"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Where was the child when they fell asleep?",
+      "choices": [
+        "on the quilt outside",
+        "inside the tent in a sleeping bag",
+        "in the car on the way home"
+      ],
+      "answer": 0,
+      "evidence": "p7"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"steer\" mean in the poem?",
+      "word": "steer",
+      "choices": [
+        "sing a song to the stars",
+        "tie a rope onto a boat",
+        "make a boat go the right way"
+      ],
+      "answer": 2,
+      "evidence": "p5"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "If you could lie under the night sky tonight, what would you hope to see? Why?"
+    }
+  ]
+}

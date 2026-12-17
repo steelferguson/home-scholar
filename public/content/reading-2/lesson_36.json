@@ -1,0 +1,121 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "How to Make a Rain Gauge",
+  "genre": "how_to",
+  "icon": "🌧️",
+  "lexile_estimate": 505,
+  "word_count": 244,
+  "skills": [
+    "craft.purpose",
+    "comp.evidence",
+    "info.order",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "How much rain fell last night? Weather scientists use many tools to learn about the weather. A thermometer measures how hot or cold the air is. A wind vane shows which way the wind is blowing. A rain gauge measures how much rain falls. You can make your own rain gauge at home."
+    },
+    {
+      "id": "p2",
+      "text": "You will need a clear plastic bottle with straight sides, a ruler, tape, a marker, and a grown-up helper with scissors."
+    },
+    {
+      "id": "p3",
+      "text": "Step 1: Ask your grown-up to cut off the top of the bottle, just where it starts to get narrow. Save the top part."
+    },
+    {
+      "id": "p4",
+      "text": "Step 2: Turn the top part upside down and set it inside the bottle like a funnel. Tape the edges together. The funnel catches the rain and keeps leaves and bugs out."
+    },
+    {
+      "id": "p5",
+      "text": "Step 3: Pour in a little water until the bumpy bottom is just covered. Draw a line at the top of the water and write 0. Then hold a ruler next to the bottle and mark a line for every inch above the 0."
+    },
+    {
+      "id": "p6",
+      "text": "Step 4: Set your gauge outside in an open spot, away from trees and roofs. Rain from leaves or a roof could drip in and make the water too high."
+    },
+    {
+      "id": "p7",
+      "text": "Step 5: After it rains, check how high the water is. Write the number and the date in a notebook. Then pour out water until it is back at the 0 line, so it is ready for the next storm."
+    }
+  ],
+  "glossary": {
+    "thermometer": "a tool that tells how hot or cold something is",
+    "gauge": "a tool that measures how much of something there is",
+    "funnel": "a cone that helps pour things into a small opening"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "craft.purpose",
+      "prompt": "Why did the author write this?",
+      "choices": [
+        "to tell a funny story about a rainy day",
+        "to make you want to play in the rain",
+        "to teach you how to build a weather tool"
+      ],
+      "answer": 2,
+      "evidence": "p1.s6"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why does the rain gauge need a funnel? Tap the sentence that tells you.",
+      "answer": "p4.s3"
+    },
+    {
+      "id": "q3",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put the steps in order.",
+      "items": [
+        "Cut the top off the bottle.",
+        "Set the top inside like a funnel.",
+        "Mark a line for every inch.",
+        "Put the gauge in an open spot.",
+        "Check the water after it rains."
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A rain gauge shows which way the wind is blowing.",
+      "answer": "no",
+      "evidence": "p1.s4"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "What could happen if you set the gauge under a tree?",
+      "choices": [
+        "It would not catch any rain at all.",
+        "It might show more rain than really fell.",
+        "It would blow away in a strong wind."
+      ],
+      "answer": 1,
+      "evidence": "p6.s2"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What is a \"funnel\"?",
+      "word": "funnel",
+      "choices": [
+        "a cone that helps pour into a small opening",
+        "a tool that tells how hot it is",
+        "a lid that keeps all the rain out"
+      ],
+      "answer": 0,
+      "evidence": "p4"
+    }
+  ]
+}

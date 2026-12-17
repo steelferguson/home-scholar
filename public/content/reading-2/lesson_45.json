@@ -1,0 +1,105 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "George Washington Carver, the Plant Doctor",
+  "genre": "biography",
+  "icon": "🥜",
+  "lexile_estimate": 570,
+  "word_count": 258,
+  "skills": [
+    "comp.evidence",
+    "info.order",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "George Washington Carver was born on a farm in Missouri around 1864. He was born into slavery, which meant he was not free. No one wrote down his birthday, so nobody knows the exact date. After slavery ended, George and his brother were raised by Moses and Susan Carver on their farm."
+    },
+    {
+      "id": "p2",
+      "text": "George was often sick as a child, so he could not do hard farm work. Instead, he spent hours in the woods looking at plants. He grew a secret garden and learned how to help sick plants get well. Neighbors began to call him \"the plant doctor.\""
+    },
+    {
+      "id": "p3",
+      "text": "George loved to learn, but the school near his home would not let Black children go there. So when he was still a boy, he left home to go to a school in another town. He worked many jobs to pay his way. Years later, he became the first Black student at Iowa State, a college where he studied plants and farming."
+    },
+    {
+      "id": "p4",
+      "text": "In 1896, George went to teach at Tuskegee Institute in Alabama. Many farmers there grew cotton year after year, and it wore out their soil. George taught them to take turns planting cotton and peanuts. Peanut plants helped put goodness back into the tired soil."
+    },
+    {
+      "id": "p5",
+      "text": "Soon farmers had lots of peanuts, so George found hundreds of ways to use them. Many people think he invented peanut butter, but he did not. People were making it before his work. George Washington Carver died in 1943. We remember him as a scientist who helped farmers and never stopped learning."
+    }
+  ],
+  "glossary": {
+    "slavery": "when people are owned by other people and are not free",
+    "institute": "a kind of school",
+    "soil": "the dirt that plants grow in"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did people call George \"the plant doctor\"? Tap the sentence that tells you.",
+      "answer": "p2.s3"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "George Washington Carver invented peanut butter.",
+      "answer": "no",
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q3",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put these events from George's life in order.",
+      "items": [
+        "George was born in Missouri.",
+        "Neighbors called him the plant doctor.",
+        "He went to college at Iowa State.",
+        "He began teaching at Tuskegee."
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did George tell farmers to plant peanuts?",
+      "choices": [
+        "because peanuts were his favorite snack",
+        "to help their tired soil",
+        "so they could sell peanut butter"
+      ],
+      "answer": 1,
+      "evidence": "p4.s4"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What is \"soil\"?",
+      "word": "soil",
+      "choices": [
+        "the dirt that plants grow in",
+        "a kind of seed",
+        "the water in a river"
+      ],
+      "answer": 0,
+      "evidence": "p4"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "George loved to learn about plants. What do you love to learn about? Why?"
+    }
+  ]
+}

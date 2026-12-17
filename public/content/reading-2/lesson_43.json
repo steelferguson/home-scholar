@@ -1,0 +1,111 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Nana June's Timeline",
+  "genre": "realistic",
+  "icon": "📸",
+  "lexile_estimate": 550,
+  "word_count": 262,
+  "skills": [
+    "info.order",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "For his history project, Eli had to make a timeline. A timeline shows events in the order they happened. Eli decided to make one about his grandma, Nana June, because she had lived a long time and had lots of stories."
+    },
+    {
+      "id": "p2",
+      "text": "Nana June pulled out a shoebox full of old photos. The first one showed a baby in a white dress. \"That's me in 1955,\" she said. \"Our family did not have a color TV yet. Our TV only showed pictures in black and white.\""
+    },
+    {
+      "id": "p3",
+      "text": "The next photo showed a girl on a bike with a basket. \"This was 1963. I was eight,\" Nana said. \"Nobody had cell phones back then. If I wanted to talk to my best friend, I rode my bike to her house.\" Eli laughed. He could not imagine a world without phones in people's pockets."
+    },
+    {
+      "id": "p4",
+      "text": "In another photo, Nana was wearing a cap and gown. \"That was 1977, when I finished college and became a teacher,\" she said. Then there was a picture of her wedding, and one of Eli's mom as a baby in 1985."
+    },
+    {
+      "id": "p5",
+      "text": "Eli drew a long line across a big sheet of paper. He wrote the years in order from left to right: 1955, 1963, 1977, 1985. Under each year, he glued a copy of a photo. At the far right end, he wrote \"Today\" and drew Nana June hugging him."
+    },
+    {
+      "id": "p6",
+      "text": "\"Your timeline is missing something,\" Nana said with a smile. She picked up the marker and wrote one more event just before \"Today.\" It said, \"2018: Eli is born. Best day ever!\""
+    }
+  ],
+  "glossary": {
+    "timeline": "a line that shows events in the order they happened",
+    "events": "things that happen",
+    "imagine": "to picture something in your mind",
+    "gown": "a long, loose robe or dress"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put these events from Nana June's life in order.",
+      "items": [
+        "Nana June was a baby.",
+        "Nana rode her bike to see her best friend.",
+        "Nana became a teacher.",
+        "Eli's mom was born.",
+        "Eli was born."
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How did Nana talk to her best friend when she was a girl? Tap the sentence that tells you.",
+      "answer": "p3.s5"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Nana June got married in 1980.",
+      "answer": "not_said",
+      "evidence": "p4"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Nana add one more event to the timeline?",
+      "choices": [
+        "Eli had left out his own birth.",
+        "She wanted to add her wedding year.",
+        "Eli wrote one of the years wrong."
+      ],
+      "answer": 0,
+      "evidence": "p6.s3"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"imagine\" mean in this story?",
+      "word": "imagine",
+      "choices": [
+        "remember something that happened",
+        "picture something in your mind",
+        "draw something on a sheet of paper"
+      ],
+      "answer": 1,
+      "evidence": "p3"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "What is one thing that is different now from when your grandparents were little?"
+    }
+  ]
+}

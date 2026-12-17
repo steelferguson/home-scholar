@@ -1,0 +1,108 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Gifts from the Earth",
+  "genre": "informational",
+  "icon": "🌎",
+  "lexile_estimate": 575,
+  "word_count": 225,
+  "skills": [
+    "info.central_idea",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Look around you. The water you drink, the air you breathe, and the wood in your table all came from nature. Things from nature that people use are called natural resources."
+    },
+    {
+      "id": "p2",
+      "text": "Some natural resources can be replaced. When we cut down a tree, we can plant a new one. Sunlight and wind will never run out. In fact, Texas makes more electricity from wind than any other state. Giant wind turbines spin across the plains of West Texas."
+    },
+    {
+      "id": "p3",
+      "text": "Other natural resources cannot be replaced, at least not for millions of years. Oil, coal, and natural gas formed deep underground over a very long time. Texas has a lot of oil, and people use it to make gasoline for cars. Once we use it up, it is gone."
+    },
+    {
+      "id": "p4",
+      "text": "Water is one of the most important natural resources of all. People, plants, and animals all need it to live. Some places in Texas get very little rain, so saving water there is a big deal."
+    },
+    {
+      "id": "p5",
+      "text": "Taking care of natural resources is called conservation. Even kids can help! Turn off the water while you brush your teeth. Turn off the lights when you leave a room. Recycle cans, bottles, and paper so they can be made into new things. When we use less, there is more left for everyone, including the people who will live long after us."
+    }
+  ],
+  "glossary": {
+    "resources": "things that people can use",
+    "turbines": "machines with blades that spin to make electricity",
+    "conservation": "taking care of nature and not wasting it",
+    "recycle": "to make used things into new things"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is the main idea of this article?",
+      "choices": [
+        "We use things from nature and should take care of them.",
+        "Texas has more oil than any other place in the whole world.",
+        "Wind turbines are the very best way to make electricity."
+      ],
+      "answer": 0,
+      "evidence": "p5"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that tells one way a kid can save water.",
+      "answer": "p5.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Oil can be replaced as fast as we use it.",
+      "answer": "no",
+      "evidence": "p3.s4"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Texas makes more electricity from wind than any other state.",
+      "answer": "yes",
+      "evidence": "p2.s4"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Sam plants a new tree for every tree his family cuts down. What kind of resource is he helping?",
+      "choices": [
+        "one that is gone forever",
+        "one that is made in a factory",
+        "one that can be replaced"
+      ],
+      "answer": 2,
+      "evidence": "p2.s2"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"conservation\" mean?",
+      "word": "conservation",
+      "choices": [
+        "building a big wind turbine",
+        "taking care of nature",
+        "digging deep for oil and coal"
+      ],
+      "answer": 1,
+      "evidence": "p5"
+    }
+  ]
+}

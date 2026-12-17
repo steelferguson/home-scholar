@@ -1,0 +1,110 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Hurricanes and Tornadoes",
+  "genre": "informational",
+  "icon": "🌀",
+  "lexile_estimate": 520,
+  "word_count": 233,
+  "skills": [
+    "comp.key_details",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Most days, the weather in Texas is calm. But sometimes big storms come. Two kinds of strong storms are hurricanes and tornadoes. They are very different, and weather scientists work hard to help people stay safe from both."
+    },
+    {
+      "id": "p2",
+      "text": "A hurricane is a huge storm that forms over warm ocean water. It has strong winds that spin in a giant circle, and it brings lots of rain. A hurricane can be hundreds of miles wide. In Texas, hurricanes can reach towns near the coast, mostly in late summer and early fall."
+    },
+    {
+      "id": "p3",
+      "text": "A tornado is a spinning tube of wind that reaches down from a thunderstorm to the ground. Tornadoes are much smaller than hurricanes, and most last only a few minutes."
+    },
+    {
+      "id": "p4",
+      "text": "Scientists who study weather are called meteorologists. They use radar and satellites to watch storms. Hurricanes can be seen days before they reach land, so families have time to get ready. Some families pack up and drive to a safer place. Tornadoes form much faster, so meteorologists send out warnings as soon as they see that one may be coming."
+    },
+    {
+      "id": "p5",
+      "text": "If there is a tornado warning, go to the lowest floor of your home. Pick a small room in the middle, with no windows, like a closet or a bathroom. Many families practice their plan ahead of time, just like a fire drill. Knowing what to do helps everyone stay calm and safe."
+    }
+  ],
+  "glossary": {
+    "meteorologists": "scientists who study the weather",
+    "radar": "a tool that uses radio waves to find storms",
+    "satellites": "machines that circle high above Earth in space"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "comp.key_details",
+      "prompt": "How is a hurricane different from a tornado?",
+      "choices": [
+        "A hurricane lasts only a few minutes.",
+        "A hurricane is much bigger.",
+        "A hurricane forms over dry land."
+      ],
+      "answer": 1,
+      "evidence": "p3.s2"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Where should you go during a tornado warning? Tap a sentence that tells you.",
+      "answer": [
+        "p5.s1",
+        "p5.s2"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Hurricanes usually come to Texas in the winter.",
+      "answer": "no",
+      "evidence": "p2.s4"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Every town in Texas has a loud tornado siren.",
+      "answer": "not_said",
+      "evidence": "p4"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why do families have more time to get ready for a hurricane than for a tornado?",
+      "choices": [
+        "Tornadoes only come late at night.",
+        "You can hear a hurricane from far away.",
+        "Hurricanes can be seen days ahead."
+      ],
+      "answer": 2,
+      "evidence": "p4.s3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Who are \"meteorologists\"?",
+      "word": "meteorologists",
+      "choices": [
+        "scientists who study weather",
+        "workers who fix broken roofs",
+        "pilots who fly into big storms"
+      ],
+      "answer": 0,
+      "evidence": "p4"
+    }
+  ]
+}
