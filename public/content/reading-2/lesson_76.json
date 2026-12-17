@@ -77,9 +77,9 @@
       "id": "q3",
       "type": "in_text",
       "skill": "comp.evidence",
-      "statement": "Daisy got the most votes the first time.",
-      "answer": "no",
-      "evidence": "p5.s3"
+      "statement": "Biscuit and Pepper got the same number of votes the first time.",
+      "answer": "yes",
+      "evidence": "p5.s2"
     },
     {
       "id": "q4",

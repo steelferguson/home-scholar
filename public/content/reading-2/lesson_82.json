@@ -79,9 +79,9 @@
       "id": "q3",
       "type": "in_text",
       "skill": "comp.evidence",
-      "statement": "Diego caught the bass and took it home.",
-      "answer": "no",
-      "evidence": "p6.s4"
+      "statement": "The fish Diego hooked was a bass.",
+      "answer": "yes",
+      "evidence": "p7.s4"
     },
     {
       "id": "q4",

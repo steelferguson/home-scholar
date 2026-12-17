@@ -70,9 +70,9 @@
       "id": "q3",
       "type": "in_text",
       "skill": "comp.evidence",
-      "statement": "Every community helper gets paid for the work.",
-      "answer": "no",
-      "evidence": "p5.s2"
+      "statement": "In some towns, the firefighters are volunteers.",
+      "answer": "yes",
+      "evidence": "p5.s6"
     },
     {
       "id": "q4",

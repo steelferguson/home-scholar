@@ -24,7 +24,7 @@ JOIN (VALUES
   (76, 'The Puppy Name Vote', '/content/reading-2/lesson_76.json'),
   (77, 'Four Seasons on Our Street', '/content/reading-2/lesson_77.json'),
   (78, 'Why Do We Have Seasons?', '/content/reading-2/lesson_78.json'),
-  (79, 'The Elves and the Shoemaker', '/content/reading-2/lesson_79.json'),
+  (79, 'The Boy Who Cried Wolf', '/content/reading-2/lesson_79.json'),
   (80, 'Mae Jemison, Doctor in Space', '/content/reading-2/lesson_80.json'),
   (81, 'Inventors Solve Problems', '/content/reading-2/lesson_81.json'),
   (82, 'The One That Got Away', '/content/reading-2/lesson_82.json'),
