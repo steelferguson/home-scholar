@@ -115,7 +115,7 @@ test('no em dash in the lessons, the widgets, the kid player, the docs or the se
   const kidDir = new URL('../src/components/visual/widgets/kids/', import.meta.url)
   const texts = [
     ...lessons.map(l => [l.file, l.raw]),
-    ...readdirSync(kidDir).map(f => [f, readFileSync(new URL(f, kidDir), 'utf8')]),
+    ...readdirSync(kidDir, { withFileTypes: true }).filter(d => d.isFile()).map(d => d.name).map(f => [f, readFileSync(new URL(f, kidDir), 'utf8')]),
     ...['../src/components/visual/KidStep.jsx', '../src/components/visual/KidLessonPlayer.jsx', '../docs/KID_WIDGETS.md', '../scripts/seed_math_ideas.sql', './kid-widgets.test.js']
       .map(f => [f, readFileSync(new URL(f, import.meta.url), 'utf8')]),
   ]

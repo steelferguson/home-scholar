@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import MathBlock from './MathBlock'
 import Keypad from '../math/Keypad'
+import ActivityCard from './ActivityCard'
 import { WIDGETS } from './widgets'
 import { canSpeak, speakEnglish } from '../../lib/speech'
 
@@ -62,6 +63,9 @@ export default function KidStep({ step, onState, onSolved }) {
           : <p className="rounded-2xl border-2 border-dashed border-slate-300 p-6 text-center text-lg text-slate-500">This activity needs a newer version of the app. Tap Next to keep going.</p>}
       </div>
     }
+
+    case 'activity':
+      return <ActivityCard activity={step.activity} />
 
     default:
       return <p className="rounded-2xl border-2 border-dashed border-slate-300 p-6 text-center text-lg text-slate-500">This page needs a newer version of the app. Tap Next to keep going.</p>

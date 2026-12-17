@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "What Living Things Need",
+  "unit": "Living Things",
+  "skills": [
+    "sci.life.needs",
+    "sci.life.seasons"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Living things\n\nPlants and animals are **living things**. They grow, they need food and water, and they make more of their own kind. 🌱 🐶",
+      "say": "Living things. Plants and animals are living things. They grow, they need food and water, and they make more of their own kind."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Is it living or nonliving?",
+      "props": {
+        "bins": [
+          {
+            "id": "living",
+            "label": "Living",
+            "emoji": "🌱"
+          },
+          {
+            "id": "non",
+            "label": "Nonliving",
+            "emoji": "🪨"
+          }
+        ],
+        "cards": [
+          {
+            "label": "dog",
+            "emoji": "🐶",
+            "bin": "living"
+          },
+          {
+            "label": "rock",
+            "emoji": "🪨",
+            "bin": "non"
+          },
+          {
+            "label": "tree",
+            "emoji": "🌳",
+            "bin": "living"
+          },
+          {
+            "label": "car",
+            "emoji": "🚗",
+            "bin": "non"
+          },
+          {
+            "label": "fish",
+            "emoji": "🐟",
+            "bin": "living"
+          },
+          {
+            "label": "cloud",
+            "emoji": "☁️",
+            "bin": "non"
+          },
+          {
+            "label": "tulip",
+            "emoji": "🌷",
+            "bin": "living"
+          },
+          {
+            "label": "chair",
+            "emoji": "🪑",
+            "bin": "non"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card. Does it grow and need food?"
+      },
+      "say": "Is it living or nonliving?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is living?",
+      "choices": [
+        "a rock",
+        "a bike",
+        "a mushroom"
+      ],
+      "answer": 2,
+      "explain": "A mushroom grows and makes more mushrooms. It is living.",
+      "skill": "sci.life.needs",
+      "say": "Which one is living? a rock. a bike. a mushroom."
+    },
+    {
+      "type": "text",
+      "md": "## What they need\n\nAnimals need food, water, air and shelter. 🏠 Plants need sunlight, water, air and space to grow. ☀️ 💧",
+      "say": "What they need. Animals need food, water, air and shelter. Plants need sunlight, water, air and space to grow."
+    },
+    {
+      "type": "quiz",
+      "question": "What does a plant need to make its own food?",
+      "choices": [
+        "sunlight",
+        "candy",
+        "a blanket"
+      ],
+      "answer": 0,
+      "explain": "Plants use sunlight, water and air to make food.",
+      "skill": "sci.life.needs",
+      "say": "What does a plant need to make its own food? sunlight. candy. a blanket."
+    },
+    {
+      "type": "text",
+      "md": "## Seasons change things\n\nIn **spring**, new leaves grow and baby animals are born. In **summer**, days are long and hot. In **fall**, many trees drop their leaves. 🍂 In **winter**, it gets cold.",
+      "say": "Seasons change things. In spring, new leaves grow and baby animals are born. In summer, days are long and hot. In fall, many trees drop their leaves. In winter, it gets cold."
+    },
+    {
+      "type": "text",
+      "md": "## Getting ready for winter\n\nSome animals sleep through the cold winter. That is **hibernation**. 🐻 Some birds fly to warmer places. That is **migration**. 🐦",
+      "say": "Getting ready for winter. Some animals sleep through the cold winter. That is hibernation. Some birds fly to warmer places. That is migration."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Which season is it?",
+      "props": {
+        "bins": [
+          {
+            "id": "spring",
+            "label": "Spring",
+            "emoji": "🌷"
+          },
+          {
+            "id": "summer",
+            "label": "Summer",
+            "emoji": "☀️"
+          },
+          {
+            "id": "fall",
+            "label": "Fall",
+            "emoji": "🍂"
+          },
+          {
+            "id": "winter",
+            "label": "Winter",
+            "emoji": "⛄"
+          }
+        ],
+        "cards": [
+          {
+            "label": "baby birds hatch",
+            "emoji": "🐣",
+            "bin": "spring"
+          },
+          {
+            "label": "leaves fall",
+            "emoji": "🍂",
+            "bin": "fall"
+          },
+          {
+            "label": "bear hibernates",
+            "emoji": "🐻",
+            "bin": "winter"
+          },
+          {
+            "label": "ripe watermelons",
+            "emoji": "🍉",
+            "bin": "summer"
+          },
+          {
+            "label": "squirrel stores nuts",
+            "emoji": "🐿️",
+            "bin": "fall"
+          },
+          {
+            "label": "new flowers bloom",
+            "emoji": "🌼",
+            "bin": "spring"
+          },
+          {
+            "label": "long, hot days",
+            "emoji": "😎",
+            "bin": "summer"
+          },
+          {
+            "label": "snow falls",
+            "emoji": "❄️",
+            "bin": "winter"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card into a season."
+      },
+      "say": "Which season is it?"
+    },
+    {
+      "type": "quiz",
+      "question": "A bear sleeps through the cold winter. This is called...",
+      "choices": [
+        "migration",
+        "hibernation",
+        "a shadow"
+      ],
+      "answer": 1,
+      "explain": "Hibernation is a long winter sleep.",
+      "skill": "sci.life.seasons",
+      "say": "A bear sleeps through the cold winter. This is called... migration. hibernation. a shadow."
+    },
+    {
+      "type": "quiz",
+      "question": "Why do many birds fly south in the fall?",
+      "choices": [
+        "to visit the Moon",
+        "because they are lost",
+        "to find warmer weather and food"
+      ],
+      "answer": 2,
+      "explain": "Birds migrate to places with warmer weather and more food.",
+      "skill": "sci.life.seasons",
+      "say": "Why do many birds fly south in the fall? to visit the Moon. because they are lost. to find warmer weather and food."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nLiving things need food, water and air. Seasons change what plants and animals do.",
+      "say": "You did it! Living things need food, water and air. Seasons change what plants and animals do."
+    }
+  ],
+  "activity": {
+    "title": "Seeds in a Bag",
+    "time": "10 minutes, then a look each day",
+    "materials": [
+      "a zip bag",
+      "a damp paper towel",
+      "3 dry beans",
+      "tape",
+      "a sunny window"
+    ],
+    "steps": [
+      "Fold the damp paper towel and put it in the bag.",
+      "Put the beans on the towel and zip the bag.",
+      "Tape the bag to a sunny window.",
+      "Look every day for a week. Keep the towel damp."
+    ],
+    "talk": "What did the seeds need to start growing? What would happen without water?",
+    "safety": "Do not eat the dry beans."
+  }
+}

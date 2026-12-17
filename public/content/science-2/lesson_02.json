@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Solids and Liquids",
+  "unit": "Matter",
+  "skills": [
+    "sci.matter.states"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Solids keep their shape\n\nA block is a **solid**. 🧱 Put it in a cup or a bowl. It stays the same shape.",
+      "say": "Solids keep their shape. A block is a solid. Put it in a cup or a bowl. It stays the same shape."
+    },
+    {
+      "type": "text",
+      "md": "## Liquids flow\n\nWater is a **liquid**. 💧 Pour it in a tall glass and it takes the shape of the glass. Pour it in a bowl and it takes the shape of the bowl.",
+      "say": "Liquids flow. Water is a liquid. Pour it in a tall glass and it takes the shape of the glass. Pour it in a bowl and it takes the shape of the bowl."
+    },
+    {
+      "type": "quiz",
+      "question": "Juice in a glass takes the shape of the...",
+      "choices": [
+        "glass",
+        "table",
+        "straw"
+      ],
+      "answer": 0,
+      "explain": "A liquid takes the shape of the container it is in.",
+      "skill": "sci.matter.states",
+      "say": "Juice in a glass takes the shape of the... glass. table. straw."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Is it a solid or a liquid? Tap a card, then a box.",
+      "props": {
+        "bins": [
+          {
+            "id": "solid",
+            "label": "Solid",
+            "emoji": "🧱"
+          },
+          {
+            "id": "liquid",
+            "label": "Liquid",
+            "emoji": "💧"
+          }
+        ],
+        "cards": [
+          {
+            "label": "rock",
+            "emoji": "🪨",
+            "bin": "solid"
+          },
+          {
+            "label": "milk",
+            "emoji": "🥛",
+            "bin": "liquid"
+          },
+          {
+            "label": "apple",
+            "emoji": "🍎",
+            "bin": "solid"
+          },
+          {
+            "label": "honey",
+            "emoji": "🍯",
+            "bin": "liquid"
+          },
+          {
+            "label": "ice cube",
+            "emoji": "🧊",
+            "bin": "solid"
+          },
+          {
+            "label": "water",
+            "emoji": "💧",
+            "bin": "liquid"
+          },
+          {
+            "label": "spoon",
+            "emoji": "🥄",
+            "bin": "solid"
+          },
+          {
+            "label": "orange juice",
+            "emoji": "🍊",
+            "bin": "liquid"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card into Solid or Liquid."
+      },
+      "say": "Is it a solid or a liquid? Tap a card, then a box."
+    },
+    {
+      "type": "text",
+      "md": "## What about sand?\n\nYou can pour sand! 🏖️ But look closely. Each tiny grain is hard and keeps its own shape. So sand is a **solid**.",
+      "say": "What about sand? You can pour sand! But look closely. Each tiny grain is hard and keeps its own shape. So sand is a solid."
+    },
+    {
+      "type": "quiz",
+      "question": "Sand can be poured. Is sand a solid or a liquid?",
+      "choices": [
+        "a solid",
+        "a liquid"
+      ],
+      "answer": 0,
+      "explain": "Each grain of sand keeps its own shape, so sand is a solid.",
+      "skill": "sci.matter.states",
+      "say": "Sand can be poured. Is sand a solid or a liquid? a solid. a liquid."
+    },
+    {
+      "type": "text",
+      "md": "## Some liquids are thick\n\nHoney and syrup are liquids too. 🍯 They flow slowly, but they still take the shape of their jar.",
+      "say": "Some liquids are thick. Honey and syrup are liquids too. They flow slowly, but they still take the shape of their jar."
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is a liquid?",
+      "choices": [
+        "a crayon",
+        "a coin",
+        "syrup"
+      ],
+      "answer": 2,
+      "explain": "Syrup flows and takes the shape of its bottle.",
+      "skill": "sci.matter.states",
+      "say": "Which one is a liquid? a crayon. a coin. syrup."
+    },
+    {
+      "type": "quiz",
+      "question": "A solid...",
+      "choices": [
+        "keeps its own shape",
+        "always flows",
+        "takes the shape of its cup"
+      ],
+      "answer": 0,
+      "explain": "A solid keeps its shape. A liquid flows.",
+      "skill": "sci.matter.states",
+      "say": "A solid... keeps its own shape. always flows. takes the shape of its cup."
+    },
+    {
+      "type": "text",
+      "md": "## Air is matter too\n\nAir is a **gas**. You cannot see it, but it takes up space. Blow into a balloon and the air fills it up! 🎈",
+      "say": "Air is matter too. Air is a gas. You cannot see it, but it takes up space. Blow into a balloon and the air fills it up!"
+    },
+    {
+      "type": "quiz",
+      "question": "When you blow up a balloon, what fills it?",
+      "choices": [
+        "sand",
+        "air",
+        "milk"
+      ],
+      "answer": 1,
+      "explain": "Air is a gas. It spreads out to fill the balloon.",
+      "skill": "sci.matter.states",
+      "say": "When you blow up a balloon, what fills it? sand. air. milk."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nSolids keep their shape. Liquids flow and take the shape of their container.",
+      "say": "You did it! Solids keep their shape. Liquids flow and take the shape of their container."
+    }
+  ],
+  "activity": {
+    "title": "Shape Shifter Water",
+    "time": "10 minutes",
+    "materials": [
+      "a cup of water",
+      "3 clear containers with different shapes (a tall glass, a bowl, a jar)",
+      "a toy block"
+    ],
+    "steps": [
+      "Pour the water into the tall glass. What shape is it?",
+      "Pour the same water into the bowl, then the jar. Watch the shape change.",
+      "Now put the block in each container. Does the block change shape?"
+    ],
+    "talk": "What changed shape and what stayed the same? Which one is the liquid?",
+    "safety": "Wipe up spills so no one slips."
+  }
+}

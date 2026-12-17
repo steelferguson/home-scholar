@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "The Moon and the Night Sky",
+  "unit": "Earth and Space",
+  "skills": [
+    "sci.earth.moon-stars"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## The Moon goes around Earth\n\nThe Moon travels around and around Earth. One trip takes about a month. 🌙",
+      "say": "The Moon goes around Earth. The Moon travels around and around Earth. One trip takes about a month."
+    },
+    {
+      "type": "text",
+      "md": "## Moonlight is sunlight\n\nThe Moon does not make its own light. Sunlight bounces off the Moon. That is the moonlight we see! 🌕",
+      "say": "Moonlight is sunlight. The Moon does not make its own light. Sunlight bounces off the Moon. That is the moonlight we see!"
+    },
+    {
+      "type": "quiz",
+      "question": "Where does moonlight come from?",
+      "choices": [
+        "the Moon makes it",
+        "streetlights",
+        "the Sun"
+      ],
+      "answer": 2,
+      "explain": "Moonlight is sunlight bouncing off the Moon.",
+      "skill": "sci.earth.moon-stars",
+      "say": "Where does moonlight come from? the Moon makes it. streetlights. the Sun."
+    },
+    {
+      "type": "widget",
+      "widget": "label-diagram",
+      "md": "Find each one on the picture.",
+      "props": {
+        "diagram": "sun-earth-moon",
+        "mode": "find",
+        "parts": [
+          "moon",
+          "earth",
+          "sun"
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap the part the words ask for."
+      },
+      "say": "Find each one on the picture."
+    },
+    {
+      "type": "text",
+      "md": "## Does the Moon change shape?\n\nThe Moon can look round 🌕, like half a circle 🌓, or like a thin smile 🌙. The Moon is always round. We just see different amounts of its sunny side.",
+      "say": "Does the Moon change shape? The Moon can look round, like half a circle, or like a thin smile. The Moon is always round. We just see different amounts of its sunny side."
+    },
+    {
+      "type": "quiz",
+      "question": "The whole Moon looks round and bright. That is a...",
+      "choices": [
+        "full moon",
+        "new moon",
+        "half moon"
+      ],
+      "answer": 0,
+      "explain": "When we see all of its sunny side, it is a full moon.",
+      "skill": "sci.earth.moon-stars",
+      "say": "The whole Moon looks round and bright. That is a... full moon. new moon. half moon."
+    },
+    {
+      "type": "text",
+      "md": "## Stars\n\nStars are suns that are very, very far away. ✨ They look tiny because they are so far.",
+      "say": "Stars. Stars are suns that are very, very far away. They look tiny because they are so far."
+    },
+    {
+      "type": "quiz",
+      "question": "Why do stars look so small?",
+      "choices": [
+        "they are tiny like ants",
+        "they are very far away",
+        "they are made of glitter"
+      ],
+      "answer": 1,
+      "explain": "Stars are huge, but they are so far away that they look small.",
+      "skill": "sci.earth.moon-stars",
+      "say": "Why do stars look so small? they are tiny like ants. they are very far away. they are made of glitter."
+    },
+    {
+      "type": "text",
+      "md": "## Stars in the daytime?\n\nThe stars are still in the sky during the day! The Sun is so bright that we cannot see them.",
+      "say": "Stars in the daytime? The stars are still in the sky during the day! The Sun is so bright that we cannot see them."
+    },
+    {
+      "type": "quiz",
+      "question": "Are there stars in the sky during the day?",
+      "choices": [
+        "No, they go away",
+        "Yes, but the Sun is too bright to see them"
+      ],
+      "answer": 1,
+      "explain": "They are still there. Sunlight is too bright for us to see them.",
+      "skill": "sci.earth.moon-stars",
+      "say": "Are there stars in the sky during the day? No, they go away. Yes, but the Sun is too bright to see them."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nThe Moon goes around Earth and shines with sunlight. Stars are faraway suns.",
+      "say": "You did it! The Moon goes around Earth and shines with sunlight. Stars are faraway suns."
+    }
+  ],
+  "activity": {
+    "title": "Moon Journal",
+    "time": "5 minutes a night for a week",
+    "materials": [
+      "paper folded into 7 boxes",
+      "a pencil"
+    ],
+    "steps": [
+      "Each evening, look for the Moon with a grown-up.",
+      "Draw the shape you see in one box and write the day.",
+      "If you cannot see it, draw clouds or write not seen.",
+      "At the end of the week, look at all your drawings."
+    ],
+    "talk": "Did the Moon look the same every night? How did it change?",
+    "safety": "Stay with a grown-up when you are outside at night."
+  }
+}

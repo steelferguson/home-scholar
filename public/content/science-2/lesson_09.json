@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Sound Is Shaking",
+  "unit": "Force, Motion and Sound",
+  "skills": [
+    "sci.force.sound"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Sound comes from vibrations\n\nWhen something shakes back and forth very fast, it **vibrates**. Vibrations make sound! 🔔",
+      "say": "Sound comes from vibrations. When something shakes back and forth very fast, it vibrates. Vibrations make sound!"
+    },
+    {
+      "type": "text",
+      "md": "## Feel it\n\nPut your fingers on your throat and hum. Feel the buzz? That is your voice box vibrating. 🗣️",
+      "say": "Feel it. Put your fingers on your throat and hum. Feel the buzz? That is your voice box vibrating."
+    },
+    {
+      "type": "quiz",
+      "question": "What makes sound?",
+      "choices": [
+        "colors",
+        "shadows",
+        "vibrations"
+      ],
+      "answer": 2,
+      "explain": "Sound comes from things vibrating.",
+      "skill": "sci.force.sound",
+      "say": "What makes sound? colors. shadows. vibrations."
+    },
+    {
+      "type": "text",
+      "md": "## Pluck a string\n\nPluck a guitar string. 🎸 You can see it wiggle as it makes a sound. When it stops wiggling, the sound stops.",
+      "say": "Pluck a string. Pluck a guitar string. You can see it wiggle as it makes a sound. When it stops wiggling, the sound stops."
+    },
+    {
+      "type": "quiz",
+      "question": "A guitar string stops vibrating. What happens to the sound?",
+      "choices": [
+        "it stops",
+        "it gets louder",
+        "it gets higher"
+      ],
+      "answer": 0,
+      "explain": "No vibration, no sound.",
+      "skill": "sci.force.sound",
+      "say": "A guitar string stops vibrating. What happens to the sound? it stops. it gets louder. it gets higher."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "How do you make each one vibrate?",
+      "props": {
+        "bins": [
+          {
+            "id": "hit",
+            "label": "Hit it",
+            "emoji": "🥢"
+          },
+          {
+            "id": "pluck",
+            "label": "Pluck it",
+            "emoji": "🤏"
+          },
+          {
+            "id": "blow",
+            "label": "Blow in it",
+            "emoji": "🌬️"
+          }
+        ],
+        "cards": [
+          {
+            "label": "drum",
+            "emoji": "🥁",
+            "bin": "hit"
+          },
+          {
+            "label": "guitar",
+            "emoji": "🎸",
+            "bin": "pluck"
+          },
+          {
+            "label": "trumpet",
+            "emoji": "🎺",
+            "bin": "blow"
+          },
+          {
+            "label": "bell",
+            "emoji": "🔔",
+            "bin": "hit"
+          },
+          {
+            "label": "banjo",
+            "emoji": "🪕",
+            "bin": "pluck"
+          },
+          {
+            "label": "saxophone",
+            "emoji": "🎷",
+            "bin": "blow"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every instrument."
+      },
+      "say": "How do you make each one vibrate?"
+    },
+    {
+      "type": "text",
+      "md": "## Sound travels\n\nVibrations travel through the air to your ears. That is how you hear! 👂",
+      "say": "Sound travels. Vibrations travel through the air to your ears. That is how you hear!"
+    },
+    {
+      "type": "quiz",
+      "question": "How does the sound of a drum get to your ears?",
+      "choices": [
+        "it rides on light",
+        "it travels through the air",
+        "it stays in the drum"
+      ],
+      "answer": 1,
+      "explain": "The vibrations move through the air to your ears.",
+      "skill": "sci.force.sound",
+      "say": "How does the sound of a drum get to your ears? it rides on light. it travels through the air. it stays in the drum."
+    },
+    {
+      "type": "quiz",
+      "question": "Which one do you blow into?",
+      "choices": [
+        "a drum",
+        "a bell",
+        "a trumpet"
+      ],
+      "answer": 2,
+      "explain": "Your breath makes the air in a trumpet vibrate.",
+      "skill": "sci.force.sound",
+      "say": "Which one do you blow into? a drum. a bell. a trumpet."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nSound is made by vibrations, and it travels to your ears through the air.",
+      "say": "You did it! Sound is made by vibrations, and it travels to your ears through the air."
+    }
+  ],
+  "activity": {
+    "title": "Dancing Rice",
+    "time": "10 minutes",
+    "materials": [
+      "a bowl",
+      "plastic wrap",
+      "a rubber band",
+      "a pinch of dry rice",
+      "a metal pot and a spoon"
+    ],
+    "steps": [
+      "Stretch plastic wrap tight over the bowl. Hold it with the rubber band.",
+      "Sprinkle a little rice on top.",
+      "Hold the pot near the bowl and bang it with the spoon.",
+      "Watch the rice jump!"
+    ],
+    "talk": "Nothing touched the rice. What made it dance?",
+    "safety": "Bang gently and cover your ears if it is too loud."
+  }
+}

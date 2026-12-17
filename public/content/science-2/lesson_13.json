@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Rocks Rock",
+  "unit": "Earth and Space",
+  "skills": [
+    "sci.earth.rocks",
+    "sci.earth.resources"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Rocks come in many sizes\n\nFrom biggest to smallest: a **boulder** can be bigger than you, a **pebble** fits in your hand, and **sand** is tiny grains of rock.",
+      "say": "Rocks come in many sizes. From biggest to smallest: a boulder can be bigger than you, a pebble fits in your hand, and sand is tiny grains of rock."
+    },
+    {
+      "type": "quiz",
+      "question": "Which is the smallest?",
+      "choices": [
+        "a grain of sand",
+        "a pebble",
+        "a boulder"
+      ],
+      "answer": 0,
+      "explain": "Sand is made of tiny bits of rock.",
+      "skill": "sci.earth.rocks",
+      "say": "Which is the smallest? a grain of sand. a pebble. a boulder."
+    },
+    {
+      "type": "text",
+      "md": "## Rough or smooth\n\nSome rocks are **rough** with sharp edges. Rocks in rivers get bumped and rubbed by moving water until they are **smooth**. 🏞️",
+      "say": "Rough or smooth. Some rocks are rough with sharp edges. Rocks in rivers get bumped and rubbed by moving water until they are smooth."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Is the rock rough or smooth?",
+      "props": {
+        "bins": [
+          {
+            "id": "rough",
+            "label": "Rough"
+          },
+          {
+            "id": "smooth",
+            "label": "Smooth"
+          }
+        ],
+        "cards": [
+          {
+            "label": "jagged rock",
+            "pic": "rock-rough",
+            "bin": "rough"
+          },
+          {
+            "label": "river stone",
+            "pic": "rock-smooth",
+            "bin": "smooth"
+          },
+          {
+            "label": "cliff chunk",
+            "pic": "rock-rough",
+            "bin": "rough"
+          },
+          {
+            "label": "beach pebbles",
+            "pic": "pebble",
+            "bin": "smooth"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every rock. Look at its edges."
+      },
+      "say": "Is the rock rough or smooth?"
+    },
+    {
+      "type": "quiz",
+      "question": "Why are river rocks smooth?",
+      "choices": [
+        "someone painted them",
+        "moving water rubbed off the rough edges",
+        "they grew that way"
+      ],
+      "answer": 1,
+      "explain": "Water and sand rub rocks smooth over a long time.",
+      "skill": "sci.earth.rocks",
+      "say": "Why are river rocks smooth? someone painted them. moving water rubbed off the rough edges. they grew that way."
+    },
+    {
+      "type": "text",
+      "md": "## Colors\n\nRocks can be gray, black, white, pink or red. Some even sparkle! ✨ Scientists sort rocks by **size**, **texture** and **color**.",
+      "say": "Colors. Rocks can be gray, black, white, pink or red. Some even sparkle! Scientists sort rocks by size, texture and color."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Sort these rocks by size.",
+      "props": {
+        "bins": [
+          {
+            "id": "big",
+            "label": "Bigger than you"
+          },
+          {
+            "id": "hand",
+            "label": "Fits in a hand"
+          },
+          {
+            "id": "tiny",
+            "label": "Tiny grains"
+          }
+        ],
+        "cards": [
+          {
+            "label": "boulder",
+            "pic": "boulder",
+            "bin": "big"
+          },
+          {
+            "label": "pebble",
+            "pic": "pebble",
+            "bin": "hand"
+          },
+          {
+            "label": "sand",
+            "pic": "sand",
+            "bin": "tiny"
+          },
+          {
+            "label": "river stone",
+            "pic": "rock-smooth",
+            "bin": "hand"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card by size."
+      },
+      "say": "Sort these rocks by size."
+    },
+    {
+      "type": "quiz",
+      "question": "Which is NOT a way scientists sort rocks?",
+      "choices": [
+        "by color",
+        "by size",
+        "by how they taste"
+      ],
+      "answer": 2,
+      "explain": "Sort by size, texture and color. Never taste rocks!",
+      "skill": "sci.earth.rocks",
+      "say": "Which is NOT a way scientists sort rocks? by color. by size. by how they taste."
+    },
+    {
+      "type": "text",
+      "md": "## Rocks are useful\n\nPeople use rocks to build walls, roads and houses. 🧱 Rocks are a **natural resource**: something from nature that people use.",
+      "say": "Rocks are useful. People use rocks to build walls, roads and houses. Rocks are a natural resource: something from nature that people use."
+    },
+    {
+      "type": "quiz",
+      "question": "A natural resource is something...",
+      "choices": [
+        "from nature that people use",
+        "made in a factory",
+        "found only on the Moon"
+      ],
+      "answer": 0,
+      "explain": "Rocks, water, soil and trees are natural resources.",
+      "skill": "sci.earth.resources",
+      "say": "A natural resource is something... from nature that people use. made in a factory. found only on the Moon."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nRocks come in different sizes, textures and colors. Moving water can make them smooth.",
+      "say": "You did it! Rocks come in different sizes, textures and colors. Moving water can make them smooth."
+    }
+  ],
+  "activity": {
+    "title": "Rock Sort",
+    "time": "20 minutes",
+    "materials": [
+      "8 to 10 rocks from your yard",
+      "an egg carton",
+      "a magnifying glass if you have one",
+      "a bowl of water"
+    ],
+    "steps": [
+      "Wash and dry the rocks. Look at each one closely.",
+      "Sort them by size, smallest to biggest.",
+      "Mix them up. Now sort by texture: rough or smooth.",
+      "Mix again and sort by color. Put your favorite groups in the egg carton."
+    ],
+    "talk": "Which sorting rule was easiest? Which rock was hardest to sort?",
+    "safety": "Only collect rocks where it is allowed. Wash your hands after."
+  }
+}

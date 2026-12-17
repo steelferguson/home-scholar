@@ -337,3 +337,193 @@ supported, has a hint and can be reached, quiz answers are in range,
 keypad answers are 0 to 99, every question has a skill id, and there is no
 em dash anywhere. Run it with
 `node --test tests/kid-widgets.test.js tests/math-ideas-content.test.js`.
+
+## Science
+
+Kid science widgets for the `science-2` course (20 lessons in
+`public/content/science-2/`, seeded by `scripts/seed_science.sql`). Code lives
+in `src/components/visual/widgets/kids/science/`:
+
+| File | What it is |
+|---|---|
+| `index.js` | `SCIENCE_WIDGETS`, the component registry spread into `widgets/index.js` |
+| `logic.js` | `SCIENCE_LOGIC`, the pure logic modules spread into `goals.js` |
+| `SortBins.jsx` + `sortBins.js` (and so on) | Component + pure logic for each widget |
+| `order.js` | Shared "put these in order" logic (food chain, life cycle) |
+| `diagrams.js` | The label-diagram drawing library (data only) |
+| `Pics.jsx` + `pics.js` | Small drawn pictures for things with no emoji (`pic` on a card) |
+| `MatterArt.jsx` | Before and after drawings for change-matter |
+
+Tests: `tests/science-widgets.test.js` (logic) and
+`tests/science-content.test.js` (every lesson, including a simulated perfect
+run of each widget step so no goal can lock a child out).
+
+Cards (sort-bins cards, food-chain links, life-cycle stages) are
+`{ "label": "...", "emoji": "🪨" }` or `{ "label": "...", "pic": "tadpole" }`.
+Pics: `frog-eggs`, `tadpole`, `froglet`, `chrysalis`, `butterfly-egg`,
+`seed`, `seedling`, `magnet`, `rock-rough`, `rock-smooth`, `pebble`,
+`boulder`, `sand`, `thermometer`, `rain-gauge`, `wind-vane`, `drum`,
+`rubber-band`.
+
+Widgets that need numbers the state does not hold (food chain, life cycle,
+label diagram: `n`; weather chart: `days`; change matter: `allDone`,
+`doneCount`) put them on the state they report, as counters does.
+
+### The Try it at home card
+
+A kid lesson may have a top-level `activity`:
+
+```json
+"activity": { "title": "Melt Race", "time": "10 minutes",
+  "materials": ["3 ice cubes", "3 small plates"],
+  "steps": ["Put one ice cube on each plate.", "..."],
+  "talk": "Why did one melt faster?", "safety": "optional" }
+```
+
+`VisualLessonPlayer` runs the content through `lessonSteps()`
+(`components/visual/activity.js`), which appends one last step
+`{ "type": "activity" }` for kid-theme lessons with a valid activity, and
+`KidStep` renders it with `ActivityCard`. It never locks Next. Adult lessons
+and lessons without an activity are unchanged; an older app simply ignores the
+field.
+
+### `sort-bins`
+
+Tap a card, then tap the bin it belongs in (no dragging). A wrong bin wiggles
+and the card stays picked; tapping another card switches. A card's optional
+`why` shows when it lands. With three bins the sorted cards show as pictures
+only on a phone.
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `bins` | required | 2 to 4 `{ "id", "label", "emoji"? }` |
+| `cards` | required | 2 to 12 cards, each with `bin` (a bin id) and optional `why` |
+
+Goals: `all-sorted`, `sorted {value}` (at least that many sorted).
+
+```json
+{ "type": "widget", "widget": "sort-bins",
+  "props": { "bins": [{ "id": "solid", "label": "Solid" }, { "id": "liquid", "label": "Liquid" }],
+    "cards": [{ "label": "rock", "emoji": "🪨", "bin": "solid" }, { "label": "milk", "emoji": "🥛", "bin": "liquid" }] },
+  "goal": { "type": "all-sorted", "hint": "Sort every card." } }
+```
+
+### `food-chain`
+
+Links in order, food first. Tap who comes next; only the right one goes in.
+Arrows read "light for" (from the Sun) and "eaten by". Once the chain is in
+order the widget asks, link by link, Producer or Consumer. The chain runs top
+to bottom so five links fit on any screen.
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `chain` | required | 3 to 5 cards in order, each with `role`: `sun` (first only), `producer` or `consumer` |
+| `given` | 0 | 1 places the first link for the child |
+| `labelRoles` | `true` | ask Producer or Consumer after ordering |
+
+Goals: `ordered`, `labeled` (ordered and every producer and consumer named).
+
+```json
+{ "type": "widget", "widget": "food-chain",
+  "props": { "chain": [{ "label": "Sun", "emoji": "☀️", "role": "sun" }, { "label": "grass", "emoji": "🌱", "role": "producer" },
+    { "label": "grasshopper", "emoji": "🦗", "role": "consumer" }, { "label": "frog", "emoji": "🐸", "role": "consumer" }] },
+  "goal": { "type": "labeled", "hint": "Finish the chain, then label each one." } }
+```
+
+### `life-cycle`
+
+Stages around a circle with arrows, the last leading back to the first. The
+first stage is placed; tap what comes next.
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `stages` | required | 3 to 5 cards in order |
+| `given` | 1 | 0 or 1 stages placed at the start |
+| `title` | `""` | word in the middle of the circle (keep it short, like `Frog`) |
+
+Goal: `ordered`.
+
+```json
+{ "type": "widget", "widget": "life-cycle",
+  "props": { "title": "Frog", "stages": [{ "label": "eggs", "pic": "frog-eggs" }, { "label": "tadpole", "pic": "tadpole" },
+    { "label": "froglet", "pic": "froglet" }, { "label": "frog", "emoji": "🐸" }] },
+  "goal": { "type": "ordered", "hint": "Tap what hatches from the eggs." } }
+```
+
+### `weather-chart`
+
+A row of days (emoji, day, temperature), a thermometer for the tapped day
+(ticks every 5 degrees, numbers every 10) and a bar chart of the week's
+weather kinds. In `tally` mode each tapped day is counted into the chart once.
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `days` | required | 3 to 7 `{ "day": "Mon", "weather", "temp" }`; weather is `sunny`, `cloudy`, `rainy`, `windy`, `snowy` or `stormy`; temp a multiple of 5 |
+| `mode` | `"tally"` | `tally` (chart fills as days are tapped) or `read` (chart full) |
+| `showTemps` | `true` | false hides the numbers so the child reads the thermometer |
+| `unit` | `"F"` | label on the thermometer |
+
+Goals: `tallied` (every day counted), `picked {day}`, `warmest`, `coldest`
+(the tapped day is that one).
+
+```json
+{ "type": "widget", "widget": "weather-chart",
+  "props": { "mode": "read", "days": [{ "day": "Mon", "weather": "sunny", "temp": 75 }, { "day": "Tue", "weather": "rainy", "temp": 60 },
+    { "day": "Wed", "weather": "cloudy", "temp": 70 }] },
+  "goal": { "type": "warmest", "hint": "Tap the day where the red line goes highest." } }
+```
+
+### `label-diagram`
+
+A simple drawing from `diagrams.js`. `label` mode: tap a `?`, then its name;
+a right name puts a label pill on the drawing and shows a one-line fact.
+`find` mode: the widget names a part and the child taps it (no markers).
+
+Diagrams and their parts: `plant` (flower, leaf, stem, roots), `bird` (beak,
+wings, feet, feathers), `fish` (gills, fins, tail, scales), `water-cycle`
+(sun, up, cloud, rain, lake), `sun-earth-moon` (sun, light, earth, moon),
+`land-water` (mountain, hill, river, lake, ocean, island).
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `diagram` | required | one of the ids above |
+| `mode` | `"label"` | `label` or `find` |
+| `parts` | every part | spot ids in play, in the order find mode asks for them |
+| `distractors` | none | extra wrong names for label mode |
+
+Goals: `done` (every part in play), `count {value}`.
+
+```json
+{ "type": "widget", "widget": "label-diagram",
+  "props": { "diagram": "plant", "mode": "find", "parts": ["stem", "flower", "roots"] },
+  "goal": { "type": "done", "hint": "Tap the part the words ask for." } }
+```
+
+To add a diagram: add shapes and spots to `diagrams.js` (the test checks every
+spot and label pill sits inside the drawing).
+
+### `change-matter`
+
+An object, the things you can do to it, and a before and after picture. For
+each action the child answers "Is it still the same stuff?" and, when `ask`
+includes `back` and the answer is clear, "Can it go back the way it was?".
+Every change in the table keeps the same stuff (melting, freezing, cutting,
+folding, sanding, mixing), so `back` is the question that tells them apart.
+
+Objects and actions: `ice` (heat), `water` (cool), `chocolate` (heat),
+`butter` (heat), `clay` (fold, cut), `paper` (cut, fold), `wood` (sand, cut),
+`apple` (cut), `beads` (mix).
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `object` | required | one of the objects above |
+| `actions` | all of the object's | which action buttons to show |
+| `ask` | `["same"]` | `same` and/or `back` |
+
+Goals: `done` (every action shown and its questions answered), `tried {value}`.
+
+```json
+{ "type": "widget", "widget": "change-matter",
+  "props": { "object": "paper", "ask": ["same", "back"] },
+  "goal": { "type": "done", "hint": "Try both: Cut it and Fold it." } }
+```

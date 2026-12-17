@@ -1,7 +1,8 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useLessonContent } from '../../hooks/useLessonContent'
 import StepRenderer from './StepRenderer'
 import KidLessonPlayer from './KidLessonPlayer'
+import { lessonSteps } from './activity'
 
 export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onSaveStep, onMarkComplete, onExit }) {
   const { content, error } = useLessonContent(lesson.content_url)
@@ -11,7 +12,8 @@ export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onS
   const saveRef = useRef({ onSaveStep, pending: null })
   saveRef.current.onSaveStep = onSaveStep
 
-  const steps = Array.isArray(content?.steps) ? content.steps : null
+  // Kid lessons with an "activity" get a last "Try it at home" step (activity.js).
+  const steps = useMemo(() => lessonSteps(content), [content])
   const badContent = content && (!steps || steps.length === 0)
   // Content "theme": "kid" switches to the full-screen kid presentation.
   // Adult lessons (no theme) render exactly as before.

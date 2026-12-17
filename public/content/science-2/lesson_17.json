@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Food Chains",
+  "unit": "Living Things",
+  "skills": [
+    "sci.life.food-chains"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Everything needs energy\n\nLiving things need energy to grow and move. That energy starts with the **Sun**. ☀️",
+      "say": "Everything needs energy. Living things need energy to grow and move. That energy starts with the Sun."
+    },
+    {
+      "type": "text",
+      "md": "## Producers\n\nPlants are **producers**. They use sunlight to make their own food. 🌿",
+      "say": "Producers. Plants are producers. They use sunlight to make their own food."
+    },
+    {
+      "type": "text",
+      "md": "## Consumers\n\nAnimals are **consumers**. They get energy by eating plants or other animals. 🐇",
+      "say": "Consumers. Animals are consumers. They get energy by eating plants or other animals."
+    },
+    {
+      "type": "quiz",
+      "question": "Grass makes its own food from sunlight. Grass is a...",
+      "choices": [
+        "consumer",
+        "producer"
+      ],
+      "answer": 1,
+      "explain": "Plants make their own food, so they are producers.",
+      "skill": "sci.life.food-chains",
+      "say": "Grass makes its own food from sunlight. Grass is a... consumer. producer."
+    },
+    {
+      "type": "widget",
+      "widget": "food-chain",
+      "md": "Build the food chain. Tap who comes next.",
+      "props": {
+        "chain": [
+          {
+            "label": "Sun",
+            "emoji": "☀️",
+            "role": "sun"
+          },
+          {
+            "label": "grass",
+            "emoji": "🌱",
+            "role": "producer"
+          },
+          {
+            "label": "grasshopper",
+            "emoji": "🦗",
+            "role": "consumer"
+          },
+          {
+            "label": "frog",
+            "emoji": "🐸",
+            "role": "consumer"
+          },
+          {
+            "label": "hawk",
+            "emoji": "🦅",
+            "role": "consumer"
+          }
+        ]
+      },
+      "goal": {
+        "type": "labeled",
+        "hint": "Finish the chain, then tap Producer or Consumer for each one."
+      },
+      "say": "Build the food chain. Tap who comes next."
+    },
+    {
+      "type": "text",
+      "md": "## Read the arrows\n\nIn a food chain, the arrow points from the food to the one that eats it. Grass → rabbit means the rabbit eats the grass.",
+      "say": "Read the arrows. In a food chain, the arrow points from the food to the one that eats it. Grass arrow rabbit means the rabbit eats the grass."
+    },
+    {
+      "type": "quiz",
+      "question": "In grass → rabbit → fox, who eats the rabbit?",
+      "choices": [
+        "the grass",
+        "the fox",
+        "the Sun"
+      ],
+      "answer": 1,
+      "explain": "The arrow points from the rabbit to the fox, so the fox eats the rabbit.",
+      "skill": "sci.life.food-chains",
+      "say": "In grass arrow rabbit arrow fox, who eats the rabbit? the grass. the fox. the Sun."
+    },
+    {
+      "type": "widget",
+      "widget": "food-chain",
+      "md": "Here is a food chain in the ocean.",
+      "props": {
+        "chain": [
+          {
+            "label": "Sun",
+            "emoji": "☀️",
+            "role": "sun"
+          },
+          {
+            "label": "seaweed",
+            "emoji": "🌿",
+            "role": "producer"
+          },
+          {
+            "label": "small fish",
+            "emoji": "🐟",
+            "role": "consumer"
+          },
+          {
+            "label": "shark",
+            "emoji": "🦈",
+            "role": "consumer"
+          }
+        ]
+      },
+      "goal": {
+        "type": "labeled",
+        "hint": "Finish the chain, then label each one."
+      },
+      "say": "Here is a food chain in the ocean."
+    },
+    {
+      "type": "quiz",
+      "question": "If all the grass disappeared, what would happen to the grasshoppers?",
+      "choices": [
+        "they would grow bigger",
+        "nothing would happen",
+        "they would not have food"
+      ],
+      "answer": 2,
+      "explain": "Grasshoppers eat grass. Every link needs the one before it.",
+      "skill": "sci.life.food-chains",
+      "say": "If all the grass disappeared, what would happen to the grasshoppers? they would grow bigger. nothing would happen. they would not have food."
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is a producer?",
+      "choices": [
+        "an apple tree",
+        "a hawk",
+        "a frog"
+      ],
+      "answer": 0,
+      "explain": "A tree makes its own food from sunlight.",
+      "skill": "sci.life.food-chains",
+      "say": "Which one is a producer? an apple tree. a hawk. a frog."
+    },
+    {
+      "type": "text",
+      "md": "## You did it!\n\nEnergy goes from the Sun to producers, then to consumers.",
+      "say": "You did it! Energy goes from the Sun to producers, then to consumers."
+    }
+  ],
+  "activity": {
+    "title": "Paper Food Chain",
+    "time": "15 minutes",
+    "materials": [
+      "paper strips",
+      "crayons",
+      "tape or glue"
+    ],
+    "steps": [
+      "Draw the Sun on one strip, a plant on the next, a plant eater next, and an animal that eats it last.",
+      "Write each name on its strip.",
+      "Loop the Sun strip into a ring and tape it. Link each strip through the one before it, in order.",
+      "Hang up your chain!"
+    ],
+    "talk": "What would happen to the chain if one link broke?"
+  }
+}
