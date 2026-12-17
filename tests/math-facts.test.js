@@ -246,3 +246,28 @@ test('grid cells map to the fact keys each table uses', () => {
   assert.equal(gridKindFor({ operation: 'division', grid: true }), 'division')
   assert.equal(gridKindFor({ operation: 'addition', grid: 'multiplication' }), 'multiplication')
 })
+
+test('every content_url in seed_math_facts_2.sql loads and builds a full set', async () => {
+  const { readFileSync } = await import('node:fs')
+  const seed = readFileSync(new URL('../scripts/seed_math_facts_2.sql', import.meta.url), 'utf8')
+  const urls = [...seed.matchAll(/'\/content\/([\w-]+)\/(lesson_\d+\.json)'/g)]
+  assert.equal(urls.length, 3 + 7 + 14)
+  for (const [, course, file] of urls) {
+    const content = JSON.parse(readFileSync(new URL(`../public/content/${course}/${file}`, import.meta.url)))
+    assert.equal(content.type, 'math_practice')
+    if (content.strategy) assert.ok(STRATEGIES.includes(content.strategy), file)
+    const facts = factsFor(content)
+    const set = content.strategy === 'fact_family' ? buildFamilySet(facts, {}, content.questions) : buildSet(facts, {}, content.questions)
+    assert.equal(set.length, content.questions, `${course}/${file}`)
+    for (const fact of set) {
+      const q = toQuestion(fact, content.form)
+      assert.ok(checkAnswer(q, q.answer))
+      assert.ok(String(q.answer).length <= answerDigits(facts, content.form), `${course}/${file} ${q.key}`)
+      if (content.strategy) assert.ok(strategyHint(fact, content.strategy), `${course}/${file} ${fact.key} has a hint`)
+    }
+  }
+  for (const n of [1, 2, 3]) {
+    const old = JSON.parse(readFileSync(new URL(`../public/content/math-facts/lesson_0${n}.json`, import.meta.url)))
+    assert.deepEqual(Object.keys(old).sort(), ['operation', 'questions', 'type'], 'daily plan lessons stay plain')
+  }
+})

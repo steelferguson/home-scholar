@@ -7,6 +7,7 @@ import { isAssigned } from '../lib/courseAccess'
 import { useQuery, queryData } from '../hooks/useQuery'
 import AppHeader from '../components/AppHeader'
 import LoadState from '../components/LoadState'
+import CourseFactGrid from '../components/math/CourseFactGrid'
 
 export default function Course({ user, onSignOut, extraPractice = false }) {
   const { slug } = useParams()
@@ -34,6 +35,7 @@ export default function Course({ user, onSignOut, extraPractice = false }) {
           <div className="course-summary"><span>{saved.loading ? 'Loading progress…' : saved.error ? 'Progress unavailable' : `${completed} of ${data.lessons.length} complete`}</span>
             {next && !saved.loading && !saved.error && <Link className="primary-button" to={`/course/${slug}/lesson/${next.lesson_number}`}>{completed || saved.progress[next.id] ? 'Continue' : 'Start learning'} →</Link>}
           </div>
+          <CourseFactGrid slug={slug} />
           {data.lessons.length === 0 ? <div className="state-card"><p>Lessons are on their way. Check back soon.</p></div> :
             <div className="lesson-list">{data.lessons.map(lesson => {
               const status = saved.progress[lesson.id]?.status

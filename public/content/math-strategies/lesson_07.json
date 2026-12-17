@@ -1,0 +1,8 @@
+{
+  "type": "math_practice",
+  "title": "Fact Families",
+  "operation": "mixed",
+  "strategy": "fact_family",
+  "questions": 20,
+  "grid": "addition"
+}
