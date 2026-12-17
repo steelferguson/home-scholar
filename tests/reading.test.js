@@ -156,6 +156,7 @@ test('validatePassage reports each kind of problem', () => {
   has(edit(c => { c.type = 'visual' }), /type must be/)
   has(edit(c => { c.schema_version = 2 }), /schema_version/)
   has(edit(c => { c.genre = 'scifi' }), /genre/)
+  for (const genre of ['play', 'drama', 'persuasive', 'letter']) assert.deepEqual(validatePassage(edit(c => { c.genre = genre })), [], genre)
   has(edit(c => { c.title += ' \u2014 part 1' }), /em dash/)
   has(edit(c => { c.passage[1].id = 'p7' }), /must have id "p2"/)
   has(goodContent(), /words, outside 150 to 200/, { wordBand: [150, 200] })

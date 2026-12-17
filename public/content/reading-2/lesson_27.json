@@ -1,0 +1,113 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Wind and the Sun",
+  "genre": "fable",
+  "icon": "☀️",
+  "lexile_estimate": 540,
+  "word_count": 208,
+  "skills": [
+    "lit.theme",
+    "comp.evidence",
+    "comp.retell",
+    "vocab.context",
+    "comp.inference"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "One morning, the North Wind and the Sun began to argue. \"I am stronger than you,\" the Wind boasted. \"I can bend trees and push boats across the sea.\" The Sun smiled. \"Let's have a contest to find out,\" she said."
+    },
+    {
+      "id": "p2",
+      "text": "Just then, a man came walking down the road. He wore a long, warm coat. \"Whoever can get that coat off him is the strongest,\" said the Sun. \"You may go first.\""
+    },
+    {
+      "id": "p3",
+      "text": "The Wind took a deep breath and blew. He blew so hard that leaves flew off the trees and dust spun in circles. But the harder he pushed, the tighter the man held his coat. The man buttoned every button and pulled up his collar. At last, the Wind ran out of breath, and he had to stop."
+    },
+    {
+      "id": "p4",
+      "text": "Then it was the Sun's turn. She did not push or shout. She simply came out from behind a cloud and shone warmly on the road. The man unbuttoned his coat. The Sun shone a little brighter. Soon the man was so warm that he took off his coat, sat under a tree, and fanned his face with his hat."
+    },
+    {
+      "id": "p5",
+      "text": "The Wind had to admit that he had lost. Being gentle had worked better than being rough."
+    }
+  ],
+  "glossary": {
+    "boasted": "bragged; said proudly how great you are",
+    "contest": "a game to see who wins",
+    "admit": "say something is true, even if you do not like it"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What lesson does this fable teach?",
+      "choices": [
+        "Always wear a coat on a trip.",
+        "The Wind is stronger than the Sun.",
+        "Being gentle can beat being rough."
+      ],
+      "answer": 2,
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that shows the Wind's pushing made the man hold on tighter.",
+      "answer": "p3.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The Sun went first in the contest.",
+      "answer": "no",
+      "evidence": "p2.s4"
+    },
+    {
+      "id": "q4",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "The Wind and the Sun argued.",
+        "A man came down the road.",
+        "The Wind blew hard.",
+        "The Sun shone warmly.",
+        "The man took off his coat."
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"boasted\" mean in this fable?",
+      "word": "boasted",
+      "choices": [
+        "whispered softly",
+        "asked his friends for help",
+        "bragged about himself"
+      ],
+      "answer": 2,
+      "evidence": "p1"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did the man take off his coat?",
+      "choices": [
+        "He got too warm in the sun.",
+        "The Wind blew it right off him.",
+        "The Sun asked him to."
+      ],
+      "answer": 0,
+      "evidence": "p4.s6"
+    }
+  ]
+}

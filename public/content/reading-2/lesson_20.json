@@ -1,0 +1,107 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Pushes and Pulls",
+  "genre": "informational",
+  "icon": "⚽",
+  "lexile_estimate": 510,
+  "word_count": 187,
+  "skills": [
+    "info.central_idea",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "When something starts to move, a push or a pull made it move. When you kick a ball, you push it. When you open a drawer, you pull it. Scientists call a push or a pull a force."
+    },
+    {
+      "id": "p2",
+      "text": "Forces can start things moving. A soccer ball sits still on the grass until someone kicks it. Forces can also stop things. When the goalie catches the ball, her hands push against it and stop it."
+    },
+    {
+      "id": "p3",
+      "text": "Forces can change the way something is going, too. If a ball rolls toward you and you kick it to the side, you change its direction."
+    },
+    {
+      "id": "p4",
+      "text": "The strength of a push or pull matters. A gentle tap makes a ball roll a short way. A hard kick sends it flying across the field. Heavy things need a bigger force to move. It is easy to pull an empty wagon, but it takes a lot more force to pull a wagon full of rocks."
+    },
+    {
+      "id": "p5",
+      "text": "There is one pull that never stops. It is called gravity. Gravity pulls everything down toward the ground. That is why a ball you throw up always comes back down."
+    }
+  ],
+  "glossary": {
+    "force": "a push or a pull",
+    "direction": "the way something is going",
+    "gravity": "the pull that makes things fall to the ground"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is this article mostly about?",
+      "choices": [
+        "how pushes and pulls move things",
+        "how to win a soccer game every time",
+        "why wagons have four wheels"
+      ],
+      "answer": 0,
+      "evidence": "p1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why does a ball you throw up come back down? Tap the sentence that tells you.",
+      "answer": "p5.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Opening a drawer is a pull.",
+      "answer": "yes",
+      "evidence": "p1.s3"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The goalie stops the ball with her feet.",
+      "answer": "no",
+      "evidence": "p2.s4"
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Jo pulls a wagon with one box in it. Then she adds five more boxes. What will she need now?",
+      "choices": [
+        "a smaller pull",
+        "a bigger pull",
+        "no pull at all"
+      ],
+      "answer": 1,
+      "evidence": "p4.s4"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"direction\" mean in this article?",
+      "word": "direction",
+      "choices": [
+        "how heavy something is",
+        "how loud something is",
+        "the way something is going"
+      ],
+      "answer": 2,
+      "evidence": "p3"
+    }
+  ]
+}

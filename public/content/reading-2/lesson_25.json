@@ -1,0 +1,109 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Ollie at Bat",
+  "genre": "realistic",
+  "icon": "⚾",
+  "lexile_estimate": 520,
+  "word_count": 220,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "comp.retell",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Ollie loved baseball, but baseball did not seem to love him back. In the first three games of the season, he struck out every single time. Each time he walked back to the dugout, he stared at his shoes."
+    },
+    {
+      "id": "p2",
+      "text": "After the third game, his big sister, Hana, found him sitting on the porch steps. \"You are swinging too early,\" she said. \"You start before the ball even gets close. Watch the ball all the way to the bat.\""
+    },
+    {
+      "id": "p3",
+      "text": "Every evening that week, Hana tossed soft plastic balls to Ollie in the backyard. At first, he missed most of them. One ball bonked him right on the helmet, and they both laughed so hard they had to sit down. By Thursday, he was hitting almost every one."
+    },
+    {
+      "id": "p4",
+      "text": "On Saturday, Ollie stepped up to the plate. The first pitch zoomed by. \"Strike one!\" called the umpire. Ollie took a deep breath and remembered what Hana said. On the next pitch, he waited and watched. Crack! The ball flew past the second baseman and rolled into the outfield."
+    },
+    {
+      "id": "p5",
+      "text": "Ollie ran to first base as fast as his legs could go. He was safe! He looked up at the stands. Hana was jumping up and down and waving her cap. Ollie grinned. It was just one hit, but it felt like a home run."
+    }
+  ],
+  "glossary": {
+    "dugout": "the bench area where a baseball team waits for a turn",
+    "umpire": "the person who makes the calls in a game",
+    "outfield": "the grassy part of a baseball field far from home plate"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What advice did Hana give Ollie? Tap a sentence that tells you.",
+      "answer": [
+        "p2.s4",
+        "p2.s2"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "How did Ollie feel after striking out in the first games?",
+      "choices": [
+        "proud of himself",
+        "bored with baseball",
+        "sad and let down"
+      ],
+      "answer": 2,
+      "evidence": "p1.s3"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Ollie hit a home run on Saturday.",
+      "answer": "no",
+      "evidence": "p5.s6"
+    },
+    {
+      "id": "q4",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "Ollie struck out in three games.",
+        "Hana said he swung too early.",
+        "Ollie practiced in the backyard.",
+        "Ollie hit the ball into the outfield."
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Who is the \"umpire\" in this story?",
+      "word": "umpire",
+      "choices": [
+        "the person who makes the calls",
+        "the person who throws the ball",
+        "a player who catches fly balls"
+      ],
+      "answer": 0,
+      "evidence": "p4"
+    },
+    {
+      "id": "q6",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Ollie's team won the game on Saturday.",
+      "answer": "not_said",
+      "evidence": "p5"
+    }
+  ]
+}

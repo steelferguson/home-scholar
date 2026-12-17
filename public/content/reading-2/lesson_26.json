@@ -1,0 +1,106 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Every Kid Needs a Library Card",
+  "genre": "persuasive",
+  "icon": "📚",
+  "lexile_estimate": 540,
+  "word_count": 217,
+  "skills": [
+    "info.persuade",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "If you could carry only one card in your pocket, which card should it be? I think every kid should have a library card. Here are three reasons why."
+    },
+    {
+      "id": "p2",
+      "text": "First, a library card is free in most towns. With it, you can borrow books, movies, and even audiobooks. You take them home, enjoy them, and bring them back. Then you can borrow more! Buying a whole room full of books would cost a lot of money, but a library card lets you share them with your whole town."
+    },
+    {
+      "id": "p3",
+      "text": "Second, the library has a book about almost anything you care about. Do you like sharks? There are shelves of shark books. Do you want to build a rocket, draw a dragon, or learn magic tricks? A librarian can help you find just the right book."
+    },
+    {
+      "id": "p4",
+      "text": "Third, libraries have more than books. Many libraries have story times, summer reading challenges, puzzles, and computers you can use. Some even have building clubs or chess clubs. It is a great place to spend a hot Texas afternoon."
+    },
+    {
+      "id": "p5",
+      "text": "Getting a card is easy. Ask a grown-up to take you to your library and fill out a form with you. Then carry your card with pride. You are not just a kid anymore. You are a reader with a whole library behind you!"
+    }
+  ],
+  "glossary": {
+    "borrow": "take something and give it back later",
+    "librarian": "a person who works in a library and helps you find books",
+    "challenges": "hard things you try to do"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.persuade",
+      "prompt": "What does the author want you to do?",
+      "choices": [
+        "buy more books at a store",
+        "start a chess club",
+        "read only shark books",
+        "get a library card"
+      ],
+      "answer": 3,
+      "evidence": "p1.s2"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that tells how a librarian can help you.",
+      "answer": "p3.s5"
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why does the author talk about a hot Texas afternoon?",
+      "choices": [
+        "to say the library is closed in summer",
+        "to show the library is a nice place to go",
+        "to tell you that books can melt in the sun"
+      ],
+      "answer": 1,
+      "evidence": "p4.s4"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "You can keep library books forever.",
+      "answer": "no",
+      "evidence": "p2.s3"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"borrow\" mean in this article?",
+      "word": "borrow",
+      "choices": [
+        "buy something with your own money",
+        "throw something away",
+        "take it and give it back later"
+      ],
+      "answer": 2,
+      "evidence": "p2"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "info.persuade",
+      "prompt": "Which of the three reasons do you think is the best one? Why?"
+    }
+  ]
+}

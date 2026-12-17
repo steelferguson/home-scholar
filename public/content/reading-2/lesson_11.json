@@ -1,0 +1,109 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Birdhouse",
+  "genre": "realistic",
+  "icon": "🐦",
+  "lexile_estimate": 430,
+  "word_count": 203,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "comp.retell",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Eli and his grandma were building a birdhouse in the garage. Grandma had cut the wood into six pieces the night before. \"Now we put them together,\" she said. She handed Eli a hammer and a little box of nails."
+    },
+    {
+      "id": "p2",
+      "text": "Eli held a nail between his fingers. He hit it, and it went in crooked. \"Oops,\" he said. Grandma showed him a trick. \"Hold the nail with a clothespin,\" she said. \"Then your fingers stay safe.\" The next nail went in nice and straight."
+    },
+    {
+      "id": "p3",
+      "text": "Soon the box had four walls and a floor. Eli and Grandma nailed the roof on top. Then Grandma drilled a round hole in the front. \"That is the door,\" she said. \"It is just big enough for a small bird, but too small for a big, bossy one.\""
+    },
+    {
+      "id": "p4",
+      "text": "Eli painted the birdhouse bright yellow. He painted a red heart over the door. When it was dry, they hung it in the oak tree by the kitchen window."
+    },
+    {
+      "id": "p5",
+      "text": "Eli checked the birdhouse every morning for a week. Nothing happened. Then, on Saturday, he saw a tiny brown bird carrying a piece of grass inside. \"We have neighbors!\" Eli shouted. Grandma smiled and put a bird book on the table."
+    }
+  ],
+  "glossary": {
+    "crooked": "bent, not straight",
+    "drilled": "made a hole with a tool that spins",
+    "bossy": "always telling others what to do"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How did Grandma help Eli keep his fingers safe? Tap the sentence that tells you.",
+      "answer": [
+        "p2.s5",
+        "p2.s6"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Eli painted the birdhouse blue.",
+      "answer": "no",
+      "evidence": "p4.s1"
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Grandma make the round hole small?",
+      "choices": [
+        "so rain could not get in",
+        "so only small birds fit inside",
+        "so the yellow paint would dry faster"
+      ],
+      "answer": 1,
+      "evidence": "p3.s5"
+    },
+    {
+      "id": "q4",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "Eli hit a nail in crooked.",
+        "Eli and Grandma nailed on the roof.",
+        "Eli painted the birdhouse.",
+        "A little brown bird moved in."
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"crooked\" mean in this story?",
+      "word": "crooked",
+      "choices": [
+        "bent, not straight",
+        "shiny and new",
+        "too short to use"
+      ],
+      "answer": 0,
+      "evidence": "p2"
+    },
+    {
+      "id": "q6",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Grandma had built many birdhouses before.",
+      "answer": "not_said",
+      "evidence": "p1"
+    }
+  ]
+}

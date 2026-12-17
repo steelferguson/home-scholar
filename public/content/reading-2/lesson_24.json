@@ -1,0 +1,117 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Messy Park",
+  "genre": "play",
+  "icon": "🎭",
+  "lexile_estimate": 500,
+  "word_count": 227,
+  "skills": [
+    "lit.character",
+    "comp.evidence",
+    "lit.drama",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Characters: JADA, her brother THEO, and their neighbor NANA BEA.\nSetting: A small park on a Saturday morning. Trash is blowing around the slide."
+    },
+    {
+      "id": "p2",
+      "text": "JADA: (stopping on the path) Oh no. Look at our park!\nTHEO: There are cups and wrappers everywhere. The trash can is tipped over, and the lid is broken. Yuck!\nJADA: Who left all this trash here?"
+    },
+    {
+      "id": "p3",
+      "text": "THEO: It is not our trash. Let's just go play on the swings.\nJADA: But it is our park. Everybody shares it. If nobody cleans it up, it will just get worse."
+    },
+    {
+      "id": "p4",
+      "text": "NANA BEA: (walking over with a big bag) Good morning, you two! I heard what you said, Jada. I agree with you.\nTHEO: But there is so much. We can't pick it all up."
+    },
+    {
+      "id": "p5",
+      "text": "NANA BEA: Not alone. But what if we each do a little?\nJADA: I can get gloves from home!\nTHEO: (slowly) I guess I can hold the bag."
+    },
+    {
+      "id": "p6",
+      "text": "(The three of them pick up trash. A squirrel watches from a tree.)\nTHEO: Hey, I found a lost ball under the bench! It still bounces!\nNANA BEA: See? Helping out has surprises."
+    },
+    {
+      "id": "p7",
+      "text": "JADA: Let's make a sign that says, \"Please use the trash can.\"\nTHEO: And let's tell the city that the trash can is broken. I'll help write the letter!\nNANA BEA: Now you two sound like real good citizens."
+    }
+  ],
+  "glossary": {
+    "wrappers": "paper or plastic that covers food",
+    "setting": "when and where a story or play happens",
+    "citizens": "people who belong to a town, state or country"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.character",
+      "prompt": "How did Theo feel about cleaning up at the start?",
+      "choices": [
+        "He did not want to do it.",
+        "He was excited to start.",
+        "He was scared of the squirrel."
+      ],
+      "answer": 0,
+      "evidence": "p3.s1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap a sentence where Jada gives a reason to clean up the park.",
+      "answer": [
+        "p3.s3",
+        "p3.s4",
+        "p3.s5"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Theo found a lost ball under the slide.",
+      "answer": "no",
+      "evidence": "p6.s3"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "lit.drama",
+      "prompt": "In a play, the words inside ( ) are not said out loud. What do they tell you?",
+      "choices": [
+        "who wrote the play",
+        "what a character is doing",
+        "when to stop and take a break"
+      ],
+      "answer": 1,
+      "evidence": "p2"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What are \"citizens\" in this play?",
+      "word": "citizens",
+      "choices": [
+        "kids who play in a park",
+        "people who belong to a town",
+        "workers who pick up trash for the city"
+      ],
+      "answer": 1,
+      "evidence": "p7"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "lit.character",
+      "prompt": "How was Theo different at the end of the play? What changed his mind?"
+    }
+  ]
+}
