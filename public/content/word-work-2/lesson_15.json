@@ -1,0 +1,186 @@
+{
+  "type": "word_work",
+  "title": "Contractions: two words made short",
+  "pattern": "contractions",
+  "week": 8,
+  "part": "learn",
+  "activities": [
+    {
+      "kind": "sort",
+      "skill": "phon.contraction",
+      "bins": [
+        {
+          "id": "not",
+          "label": "n't",
+          "hint": "means not"
+        },
+        {
+          "id": "other",
+          "label": "'s or 're",
+          "hint": "is, us or are"
+        }
+      ],
+      "items": [
+        {
+          "word": "can't",
+          "bin": "not"
+        },
+        {
+          "word": "don't",
+          "bin": "not"
+        },
+        {
+          "word": "isn't",
+          "bin": "not"
+        },
+        {
+          "word": "didn't",
+          "bin": "not"
+        },
+        {
+          "word": "wasn't",
+          "bin": "not"
+        },
+        {
+          "word": "it's",
+          "bin": "other"
+        },
+        {
+          "word": "she's",
+          "bin": "other"
+        },
+        {
+          "word": "he's",
+          "bin": "other"
+        },
+        {
+          "word": "we're",
+          "bin": "other"
+        },
+        {
+          "word": "let's",
+          "bin": "other"
+        }
+      ],
+      "prompt": "Sort the contractions by how they end."
+    },
+    {
+      "kind": "build",
+      "skill": "phon.contraction",
+      "words": [
+        {
+          "word": "isn't",
+          "tiles": [
+            "is",
+            "n't"
+          ],
+          "extra": [
+            "not"
+          ],
+          "clue": "is not, made short"
+        },
+        {
+          "word": "we're",
+          "tiles": [
+            "we",
+            "'re"
+          ],
+          "extra": [
+            "are"
+          ],
+          "clue": "we are, made short"
+        },
+        {
+          "word": "it's",
+          "tiles": [
+            "it",
+            "'s"
+          ],
+          "extra": [
+            "is"
+          ],
+          "clue": "it is, made short"
+        },
+        {
+          "word": "didn't",
+          "tiles": [
+            "did",
+            "n't"
+          ],
+          "extra": [
+            "not"
+          ],
+          "clue": "did not, made short"
+        }
+      ],
+      "prompt": "Build the contraction. The apostrophe takes the place of letters."
+    },
+    {
+      "kind": "match",
+      "skill": "phon.contraction",
+      "relation": "contraction",
+      "pairs": [
+        [
+          "can't",
+          "cannot"
+        ],
+        [
+          "don't",
+          "do not"
+        ],
+        [
+          "isn't",
+          "is not"
+        ],
+        [
+          "we're",
+          "we are"
+        ],
+        [
+          "let's",
+          "let us"
+        ]
+      ]
+    },
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "can't",
+          "sentence": "I can't reach the top shelf."
+        },
+        {
+          "word": "don't",
+          "sentence": "Don't forget your hat."
+        },
+        {
+          "word": "isn't",
+          "sentence": "The milk isn't cold yet."
+        },
+        {
+          "word": "didn't",
+          "sentence": "We didn't see the bus."
+        },
+        {
+          "word": "it's",
+          "sentence": "It's time for lunch."
+        },
+        {
+          "word": "we're",
+          "sentence": "We're going to the zoo on Saturday."
+        },
+        {
+          "word": "let's",
+          "sentence": "Let's build a fort with the pillows."
+        },
+        {
+          "word": "she's",
+          "sentence": "She's my best friend."
+        }
+      ],
+      "count": 6,
+      "prompt": "Listen, then spell the word. Use the pattern you just practiced."
+    }
+  ]
+}

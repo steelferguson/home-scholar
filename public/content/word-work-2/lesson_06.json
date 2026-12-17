@@ -1,0 +1,93 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: ar and or",
+  "pattern": "ar and or",
+  "week": 3,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "car",
+          "sentence": "Mom parked the car in the garage."
+        },
+        {
+          "word": "star",
+          "sentence": "I made a wish on a star."
+        },
+        {
+          "word": "park",
+          "sentence": "We played on the slide at the park."
+        },
+        {
+          "word": "farm",
+          "sentence": "The farm has cows, pigs and hens."
+        },
+        {
+          "word": "corn",
+          "sentence": "We ate corn on the cob for dinner."
+        },
+        {
+          "word": "storm",
+          "sentence": "The storm made the lights flicker."
+        },
+        {
+          "word": "horse",
+          "sentence": "The horse ran across the field."
+        },
+        {
+          "word": "short",
+          "sentence": "My pencil is too short to use."
+        },
+        {
+          "word": "does",
+          "sentence": "Does your cat like to play?",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "goes",
+          "sentence": "The bus goes past my house.",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "context",
+      "skill": "vocab.context",
+      "items": [
+        {
+          "sentence": "The storm knocked down a big branch.",
+          "word": "storm",
+          "choices": [
+            "a lot of wind and rain",
+            "a sunny day",
+            "a quiet night"
+          ],
+          "answer": 0
+        },
+        {
+          "sentence": "Dad will park the car next to the store.",
+          "word": "park",
+          "choices": [
+            "a place with swings and grass",
+            "stop a car and leave it there",
+            "wash a car"
+          ],
+          "answer": 1
+        },
+        {
+          "sentence": "My uncle grows apples on his farm.",
+          "word": "farm",
+          "choices": [
+            "a big city",
+            "a kind of truck",
+            "land for growing food and raising animals"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ]
+}

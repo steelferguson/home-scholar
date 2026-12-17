@@ -1,0 +1,182 @@
+{
+  "type": "word_work",
+  "title": "Syllables: closed, open and -le",
+  "pattern": "syllables: closed, open and -le",
+  "week": 6,
+  "part": "learn",
+  "activities": [
+    {
+      "kind": "sort",
+      "skill": "phon.syllables",
+      "bins": [
+        {
+          "id": "closed",
+          "label": "closed",
+          "hint": "cac | tus"
+        },
+        {
+          "id": "open",
+          "label": "open",
+          "hint": "ze | ro"
+        }
+      ],
+      "items": [
+        {
+          "word": "rabbit",
+          "bin": "closed"
+        },
+        {
+          "word": "napkin",
+          "bin": "closed"
+        },
+        {
+          "word": "basket",
+          "bin": "closed"
+        },
+        {
+          "word": "kitten",
+          "bin": "closed"
+        },
+        {
+          "word": "muffin",
+          "bin": "closed"
+        },
+        {
+          "word": "tiger",
+          "bin": "open"
+        },
+        {
+          "word": "baby",
+          "bin": "open"
+        },
+        {
+          "word": "robot",
+          "bin": "open"
+        },
+        {
+          "word": "music",
+          "bin": "open"
+        },
+        {
+          "word": "paper",
+          "bin": "open"
+        }
+      ],
+      "prompt": "Does the first part end with a consonant (closed) or a vowel (open)?"
+    },
+    {
+      "kind": "build",
+      "skill": "phon.syllables",
+      "words": [
+        {
+          "word": "rabbit",
+          "tiles": [
+            "rab",
+            "bit"
+          ],
+          "extra": [
+            "ra"
+          ],
+          "clue": "A furry animal with long ears."
+        },
+        {
+          "word": "tiger",
+          "tiles": [
+            "ti",
+            "ger"
+          ],
+          "extra": [
+            "tig"
+          ],
+          "clue": "A big wild cat with stripes."
+        },
+        {
+          "word": "table",
+          "tiles": [
+            "ta",
+            "ble"
+          ],
+          "extra": [
+            "tab"
+          ],
+          "clue": "You eat dinner at it."
+        },
+        {
+          "word": "napkin",
+          "tiles": [
+            "nap",
+            "kin"
+          ],
+          "extra": [
+            "kit"
+          ],
+          "clue": "You wipe your mouth with it."
+        }
+      ],
+      "prompt": "Tap the syllables to build the word."
+    },
+    {
+      "kind": "match",
+      "skill": "vocab.context",
+      "relation": "meaning",
+      "pairs": [
+        [
+          "table",
+          "you eat at it"
+        ],
+        [
+          "napkin",
+          "wipes your mouth"
+        ],
+        [
+          "basket",
+          "you carry things in it"
+        ],
+        [
+          "robot",
+          "a machine that moves"
+        ]
+      ]
+    },
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "rabbit",
+          "sentence": "The rabbit hopped under the fence."
+        },
+        {
+          "word": "napkin",
+          "sentence": "Put a napkin on your lap."
+        },
+        {
+          "word": "basket",
+          "sentence": "We put the apples in a basket."
+        },
+        {
+          "word": "tiger",
+          "sentence": "The tiger has orange and black stripes."
+        },
+        {
+          "word": "baby",
+          "sentence": "The baby giggled at the puppy."
+        },
+        {
+          "word": "robot",
+          "sentence": "My robot can walk and talk."
+        },
+        {
+          "word": "table",
+          "sentence": "Please set the table for dinner."
+        },
+        {
+          "word": "apple",
+          "sentence": "I packed an apple for lunch."
+        }
+      ],
+      "count": 6,
+      "prompt": "Listen, then spell the word. Use the pattern you just practiced."
+    }
+  ]
+}

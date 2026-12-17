@@ -1,0 +1,101 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: endings -s, -es, -ed, -ing, -er, -est",
+  "pattern": "endings -s, -es, -ed, -ing, -er, -est",
+  "week": 10,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "jumped",
+          "sentence": "The cat jumped onto the couch."
+        },
+        {
+          "word": "boxes",
+          "sentence": "We packed our toys in boxes."
+        },
+        {
+          "word": "wishes",
+          "sentence": "She made three wishes."
+        },
+        {
+          "word": "running",
+          "sentence": "The kids are running in the race."
+        },
+        {
+          "word": "hopped",
+          "sentence": "The frog hopped into the pond."
+        },
+        {
+          "word": "baking",
+          "sentence": "Mom is baking bread today."
+        },
+        {
+          "word": "faster",
+          "sentence": "A cheetah is faster than a lion."
+        },
+        {
+          "word": "biggest",
+          "sentence": "That is the biggest pumpkin I have ever seen."
+        },
+        {
+          "word": "these",
+          "sentence": "These shoes are too small for me.",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "those",
+          "sentence": "Can I have one of those grapes?",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "abc_order",
+      "skill": "vocab.abc_order",
+      "sets": [
+        {
+          "words": [
+            "jumped",
+            "hopped",
+            "faster"
+          ],
+          "answer": [
+            "faster",
+            "hopped",
+            "jumped"
+          ]
+        },
+        {
+          "words": [
+            "those",
+            "these",
+            "three"
+          ],
+          "answer": [
+            "these",
+            "those",
+            "three"
+          ]
+        },
+        {
+          "words": [
+            "boxes",
+            "bus",
+            "baking",
+            "biggest"
+          ],
+          "answer": [
+            "baking",
+            "biggest",
+            "boxes",
+            "bus"
+          ]
+        }
+      ]
+    }
+  ]
+}

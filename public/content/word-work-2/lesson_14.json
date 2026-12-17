@@ -1,0 +1,93 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: compound words",
+  "pattern": "compound words",
+  "week": 7,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "sunset",
+          "sentence": "The sky turned pink at sunset."
+        },
+        {
+          "word": "rainbow",
+          "sentence": "A rainbow came out after the rain."
+        },
+        {
+          "word": "cupcake",
+          "sentence": "I put sprinkles on my cupcake."
+        },
+        {
+          "word": "football",
+          "sentence": "We tossed the football in the yard."
+        },
+        {
+          "word": "backpack",
+          "sentence": "My lunch is in my backpack."
+        },
+        {
+          "word": "bedroom",
+          "sentence": "My bedroom has blue walls."
+        },
+        {
+          "word": "snowman",
+          "sentence": "We gave our snowman a carrot nose."
+        },
+        {
+          "word": "popcorn",
+          "sentence": "We ate popcorn at the movie."
+        },
+        {
+          "word": "always",
+          "sentence": "I always feed the fish in the morning.",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "around",
+          "sentence": "The dog ran around the tree.",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "context",
+      "skill": "vocab.context",
+      "items": [
+        {
+          "sentence": "We sat on the porch to watch the sunset.",
+          "word": "sunset",
+          "choices": [
+            "when the sun comes up",
+            "when the sun goes down",
+            "a very hot day"
+          ],
+          "answer": 1
+        },
+        {
+          "sentence": "After the storm, a rainbow stretched across the sky.",
+          "word": "rainbow",
+          "choices": [
+            "an arc of colors in the sky",
+            "a big gray cloud",
+            "a loud boom of thunder"
+          ],
+          "answer": 0
+        },
+        {
+          "sentence": "I keep my books in my backpack.",
+          "word": "backpack",
+          "choices": [
+            "a seat in the back of a car",
+            "a bag you carry on your back",
+            "a box under the bed"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

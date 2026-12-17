@@ -1,0 +1,101 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: er, ir and ur",
+  "pattern": "er, ir and ur",
+  "week": 4,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "bird",
+          "sentence": "A bird built a nest in our tree."
+        },
+        {
+          "word": "girl",
+          "sentence": "The girl kicked the ball into the goal."
+        },
+        {
+          "word": "shirt",
+          "sentence": "I spilled juice on my shirt."
+        },
+        {
+          "word": "dirt",
+          "sentence": "The worm wiggled in the dirt."
+        },
+        {
+          "word": "turn",
+          "sentence": "It is your turn to roll the dice."
+        },
+        {
+          "word": "hurt",
+          "sentence": "I hurt my knee when I fell."
+        },
+        {
+          "word": "nurse",
+          "sentence": "The nurse gave me a sticker."
+        },
+        {
+          "word": "her",
+          "sentence": "Ana gave her dog a bath."
+        },
+        {
+          "word": "been",
+          "sentence": "I have been to the zoo two times.",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "many",
+          "sentence": "How many cookies are in the jar?",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "abc_order",
+      "skill": "vocab.abc_order",
+      "sets": [
+        {
+          "words": [
+            "girl",
+            "dirt",
+            "bird"
+          ],
+          "answer": [
+            "bird",
+            "dirt",
+            "girl"
+          ]
+        },
+        {
+          "words": [
+            "turn",
+            "shirt",
+            "nurse",
+            "hurt"
+          ],
+          "answer": [
+            "hurt",
+            "nurse",
+            "shirt",
+            "turn"
+          ]
+        },
+        {
+          "words": [
+            "hurt",
+            "her",
+            "help"
+          ],
+          "answer": [
+            "help",
+            "her",
+            "hurt"
+          ]
+        }
+      ]
+    }
+  ]
+}

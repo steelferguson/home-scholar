@@ -1,0 +1,183 @@
+{
+  "type": "word_work",
+  "title": "Clap the syllables",
+  "pattern": "two-syllable words",
+  "week": 13,
+  "part": "learn",
+  "activities": [
+    {
+      "kind": "sort",
+      "skill": "phon.multisyllable",
+      "bins": [
+        {
+          "id": "one",
+          "label": "1 clap",
+          "hint": "dog"
+        },
+        {
+          "id": "two",
+          "label": "2 claps",
+          "hint": "mon | key"
+        },
+        {
+          "id": "three",
+          "label": "3 claps",
+          "hint": "to | ma | to"
+        }
+      ],
+      "items": [
+        {
+          "word": "jump",
+          "bin": "one"
+        },
+        {
+          "word": "frog",
+          "bin": "one"
+        },
+        {
+          "word": "cake",
+          "bin": "one"
+        },
+        {
+          "word": "picnic",
+          "bin": "two"
+        },
+        {
+          "word": "winter",
+          "bin": "two"
+        },
+        {
+          "word": "pencil",
+          "bin": "two"
+        },
+        {
+          "word": "banana",
+          "bin": "three"
+        },
+        {
+          "word": "elephant",
+          "bin": "three"
+        },
+        {
+          "word": "dinosaur",
+          "bin": "three"
+        }
+      ],
+      "prompt": "Clap each word. How many syllables does it have?"
+    },
+    {
+      "kind": "build",
+      "skill": "phon.multisyllable",
+      "words": [
+        {
+          "word": "picnic",
+          "tiles": [
+            "pic",
+            "nic"
+          ],
+          "extra": [
+            "nick"
+          ],
+          "clue": "Lunch on a blanket outside."
+        },
+        {
+          "word": "pencil",
+          "tiles": [
+            "pen",
+            "cil"
+          ],
+          "extra": [
+            "sil"
+          ],
+          "clue": "You write with it."
+        },
+        {
+          "word": "garden",
+          "tiles": [
+            "gar",
+            "den"
+          ],
+          "extra": [
+            "din"
+          ],
+          "clue": "A place where plants grow."
+        },
+        {
+          "word": "winter",
+          "tiles": [
+            "win",
+            "ter"
+          ],
+          "extra": [
+            "tur"
+          ],
+          "clue": "The coldest season."
+        }
+      ],
+      "prompt": "Tap the syllables to build the word."
+    },
+    {
+      "kind": "match",
+      "skill": "vocab.context",
+      "relation": "meaning",
+      "pairs": [
+        [
+          "doctor",
+          "helps you get well"
+        ],
+        [
+          "garden",
+          "where plants grow"
+        ],
+        [
+          "winter",
+          "the cold season"
+        ],
+        [
+          "button",
+          "holds a shirt closed"
+        ]
+      ]
+    },
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "picnic",
+          "sentence": "We had a picnic under the oak tree."
+        },
+        {
+          "word": "pencil",
+          "sentence": "My pencil needs a sharp point."
+        },
+        {
+          "word": "garden",
+          "sentence": "We grow beans in our garden."
+        },
+        {
+          "word": "number",
+          "sentence": "Seven is my lucky number."
+        },
+        {
+          "word": "winter",
+          "sentence": "It snows here in the winter."
+        },
+        {
+          "word": "doctor",
+          "sentence": "The doctor listened to my heart."
+        },
+        {
+          "word": "sister",
+          "sentence": "My sister can do a cartwheel."
+        },
+        {
+          "word": "button",
+          "sentence": "A button fell off my coat."
+        }
+      ],
+      "count": 6,
+      "prompt": "Listen, then spell the word. Use the pattern you just practiced."
+    }
+  ]
+}

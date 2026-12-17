@@ -1,0 +1,104 @@
+{
+  "type": "word_work",
+  "title": "Spelling check: homographs",
+  "pattern": "homographs",
+  "week": 15,
+  "part": "check",
+  "activities": [
+    {
+      "kind": "spell",
+      "skill": "spell.pattern",
+      "words": [
+        {
+          "word": "bark",
+          "sentence": "The bark on the old tree was rough."
+        },
+        {
+          "word": "fly",
+          "sentence": "A fly buzzed around my sandwich."
+        },
+        {
+          "word": "ring",
+          "sentence": "Mom wears a gold ring."
+        },
+        {
+          "word": "light",
+          "sentence": "Turn on the light, please."
+        },
+        {
+          "word": "watch",
+          "sentence": "Let us watch the fireworks from the hill."
+        },
+        {
+          "word": "rock",
+          "sentence": "I found a smooth rock by the river."
+        },
+        {
+          "word": "trunk",
+          "sentence": "The elephant sprayed water with its trunk."
+        },
+        {
+          "word": "kind",
+          "sentence": "What kind of ice cream do you like?"
+        },
+        {
+          "word": "friend",
+          "sentence": "My friend lives next door.",
+          "skill": "spell.hfw"
+        },
+        {
+          "word": "school",
+          "sentence": "We walk to school together.",
+          "skill": "spell.hfw"
+        }
+      ]
+    },
+    {
+      "kind": "context",
+      "skill": "vocab.homograph",
+      "items": [
+        {
+          "sentence": "The bat flew out of the cave at night.",
+          "word": "bat",
+          "choices": [
+            "a stick for hitting a ball",
+            "a small flying animal",
+            "a hat for your head"
+          ],
+          "answer": 1
+        },
+        {
+          "sentence": "Please watch the baby while I cook.",
+          "word": "watch",
+          "choices": [
+            "look at closely",
+            "a clock on your wrist",
+            "wash with soap"
+          ],
+          "answer": 0
+        },
+        {
+          "sentence": "The box is light, so I can carry it.",
+          "word": "light",
+          "choices": [
+            "something that helps you see",
+            "very bright",
+            "not heavy"
+          ],
+          "answer": 2
+        },
+        {
+          "sentence": "We packed our bags into the trunk of the car.",
+          "word": "trunk",
+          "choices": [
+            "an elephant's nose",
+            "a space in the back of a car",
+            "the middle of a tree"
+          ],
+          "answer": 1
+        }
+      ],
+      "prompt": "Read the sentence. Which meaning fits here?"
+    }
+  ]
+}
