@@ -1,0 +1,102 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "How to Plant a Bean Seed",
+  "genre": "how_to",
+  "icon": "🌱",
+  "lexile_estimate": 490,
+  "word_count": 186,
+  "skills": [
+    "craft.purpose",
+    "comp.evidence",
+    "info.order",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Do you want to watch a plant grow right before your eyes? A bean seed is a great place to start. Beans grow fast, and they are easy to care for. Here is how to plant one."
+    },
+    {
+      "id": "p2",
+      "text": "What you need: a paper cup, some soil, two or three dry beans, and water. Ask a grown-up to poke a small hole in the bottom of the cup. The hole lets extra water drain out, so the roots do not get soggy."
+    },
+    {
+      "id": "p3",
+      "text": "Step 1: Fill the cup with soil almost to the top. Step 2: Use your finger to make a hole about as deep as your first knuckle. Step 3: Drop a bean into the hole and cover it with soil. Step 4: Water the soil until it is damp, but not muddy."
+    },
+    {
+      "id": "p4",
+      "text": "Put your cup in a sunny window. Check the soil every day. If it feels dry, add a little water. In about a week, a tiny green sprout will push up through the soil. Be patient! Some beans are slower than others, just like some people are slow to wake up in the morning."
+    }
+  ],
+  "glossary": {
+    "soggy": "very wet and soft",
+    "damp": "a little bit wet",
+    "sprout": "a brand new little plant"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "craft.purpose",
+      "prompt": "Why did the author write this?",
+      "choices": [
+        "to tell a funny story about a bean",
+        "to teach you how to plant a bean seed",
+        "to tell you why beans taste good"
+      ],
+      "answer": 1,
+      "evidence": "p1.s4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why does the cup need a hole in the bottom? Tap the sentence that tells you.",
+      "answer": "p2.s3"
+    },
+    {
+      "id": "q3",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put the steps in order.",
+      "items": [
+        "Fill the cup with soil.",
+        "Make a hole with your finger.",
+        "Drop in a bean and cover it.",
+        "Water the soil."
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "You should water the bean until the soil is muddy.",
+      "answer": "no",
+      "evidence": "p3.s4"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "You must give the bean plant food every day.",
+      "answer": "not_said",
+      "evidence": "p4"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "In Step 4, what does \"damp\" mean?",
+      "word": "damp",
+      "choices": [
+        "a little bit wet",
+        "dry like sand at the beach",
+        "very hot from the sun"
+      ],
+      "answer": 0,
+      "evidence": "p3.s4"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "How a Bike Moves",
+  "genre": "informational",
+  "icon": "🚲",
+  "lexile_estimate": 550,
+  "word_count": 184,
+  "skills": [
+    "info.cause_effect",
+    "comp.evidence",
+    "vocab.context",
+    "craft.purpose"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "A bike can carry you down the street faster than you can run. But how does it work? A bike turns the push of your legs into spinning wheels."
+    },
+    {
+      "id": "p2",
+      "text": "When you ride, your feet push on the pedals. The pedals are connected to a wheel with teeth, called a gear. The gear turns a loop of metal links called a chain. The chain wraps around a smaller gear on the back wheel. So when you pedal, the chain pulls the back wheel around, and the bike rolls forward."
+    },
+    {
+      "id": "p3",
+      "text": "The front wheel does not get pulled by the chain. Instead, it helps you steer. When you turn the handlebars, the front wheel turns, and the bike goes left or right."
+    },
+    {
+      "id": "p4",
+      "text": "To stop, you squeeze the brakes. The brakes press rubber pads against the wheels. This rubbing slows the wheels down until the bike stops. That is why it is smart to check your brakes before every ride."
+    },
+    {
+      "id": "p5",
+      "text": "Riding a bike is good exercise and lots of fun. Just remember to wear a helmet, because your head is much harder to fix than a flat tire!"
+    }
+  ],
+  "glossary": {
+    "gear": "a wheel with teeth around the edge",
+    "steer": "make something go the way you want",
+    "squeeze": "press together hard"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.cause_effect",
+      "prompt": "What makes the back wheel turn?",
+      "choices": [
+        "the handlebars turning left and right",
+        "the brakes rubbing on the wheels",
+        "the chain pulling it around"
+      ],
+      "answer": 2,
+      "evidence": "p2.s5"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What does the front wheel do? Tap the sentence that tells you.",
+      "answer": "p3.s2"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The brakes use rubber pads.",
+      "answer": "yes",
+      "evidence": "p4.s2"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A bike chain is made of plastic.",
+      "answer": "no",
+      "evidence": "p2.s3"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"steer\" mean in this article?",
+      "word": "steer",
+      "choices": [
+        "make it go much faster",
+        "make it go left or right",
+        "make it stop all at once"
+      ],
+      "answer": 1,
+      "evidence": "p3"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "craft.purpose",
+      "prompt": "Why does the author say your head is harder to fix than a flat tire?",
+      "choices": [
+        "to make you smile and remind you to wear a helmet",
+        "to teach you how to fix a flat tire",
+        "to say that tires break more than heads"
+      ],
+      "answer": 0,
+      "evidence": "p5.s2"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Blanket Fort",
+  "genre": "realistic",
+  "icon": "⛺",
+  "lexile_estimate": 440,
+  "word_count": 186,
+  "skills": [
+    "lit.plot",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "It rained all day on Saturday, so Nora and her little brother Ben could not go to the park. Ben flopped on the couch. \"There is nothing to do,\" he groaned."
+    },
+    {
+      "id": "p2",
+      "text": "Nora had an idea. She pulled the cushions off the couch and stood them up like walls. Then she draped a big blue blanket over two chairs to make a roof. Ben brought pillows, a flashlight, and his stuffed turtle, Mr. Shell."
+    },
+    {
+      "id": "p3",
+      "text": "Inside the fort, it was dark and cozy. Nora turned on the flashlight and made shadow animals on the blanket. She made a rabbit, a bird, and a wobbly dog. Ben laughed so hard that he bumped a chair, and the roof fell down on their heads."
+    },
+    {
+      "id": "p4",
+      "text": "For a moment, nobody said anything. Then Ben poked his head out from under the blanket. \"Can we build it again?\" he asked. This time, they used clothespins to hold the blanket in place. It did not fall down once."
+    },
+    {
+      "id": "p5",
+      "text": "When Mom came home, she found two sleepy builders and one turtle inside the fort. \"It looks like you had a great rainy day,\" she whispered."
+    }
+  ],
+  "glossary": {
+    "draped": "laid something loosely over the top",
+    "cozy": "warm, snug and comfortable",
+    "wobbly": "shaky and not steady"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.plot",
+      "prompt": "What was the problem at the start of the story?",
+      "choices": [
+        "Ben lost his stuffed turtle.",
+        "The rain kept them inside.",
+        "The fort was too small."
+      ],
+      "answer": 1,
+      "evidence": "p1.s1"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Nora made a shadow cat on the blanket.",
+      "answer": "no",
+      "evidence": "p3.s3"
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How did they keep the roof up the second time? Tap the sentence that tells you.",
+      "answer": "p4.s4"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "How were Nora and Ben feeling at the end of the story?",
+      "choices": [
+        "sleepy and happy",
+        "bored and grumpy",
+        "scared of the dark"
+      ],
+      "answer": 0,
+      "evidence": "p5.s1"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"cozy\" mean in this story?",
+      "word": "cozy",
+      "choices": [
+        "cold and wet and dripping",
+        "loud and busy and crowded",
+        "warm and comfortable"
+      ],
+      "answer": 2,
+      "evidence": "p3"
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "What would you bring inside a blanket fort? Why?"
+    }
+  ]
+}

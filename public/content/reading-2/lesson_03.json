@@ -1,0 +1,107 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Lion and the Mouse",
+  "genre": "fable",
+  "icon": "🦁",
+  "lexile_estimate": 470,
+  "word_count": 191,
+  "skills": [
+    "lit.theme",
+    "lit.character",
+    "comp.evidence",
+    "comp.retell",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "A big lion was taking a nap under a shady tree. A tiny mouse was in a hurry to get home, and she ran right across the lion's nose. The lion woke up with a roar. He trapped the mouse under one giant paw."
+    },
+    {
+      "id": "p2",
+      "text": "\"Please let me go,\" squeaked the mouse. \"If you do, I will help you someday.\" The lion laughed so hard that his whiskers shook. \"How could a little thing like you ever help a king like me?\" he asked. Still, he lifted his paw, and the mouse scurried away."
+    },
+    {
+      "id": "p3",
+      "text": "A few days later, the lion was walking through the tall grass. Suddenly, a hunter's rope net dropped over him. The lion pulled and twisted, but the ropes only got tighter. He roared for help."
+    },
+    {
+      "id": "p4",
+      "text": "The mouse heard the roar and came running. She began to chew the thick ropes with her sharp teeth. Chew, chew, chew! One rope snapped, and then another. Soon there was a hole big enough for the lion to climb out."
+    },
+    {
+      "id": "p5",
+      "text": "The lion looked down at his small friend. \"You were right,\" he said. \"Even a little friend can be a big help.\""
+    }
+  ],
+  "glossary": {
+    "shady": "cool and out of the sun",
+    "scurried": "ran with quick, short steps",
+    "snapped": "broke with a quick, sharp sound"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What lesson does this fable teach?",
+      "choices": [
+        "Lions are the strongest animals.",
+        "Always take your nap in the shade.",
+        "Even a small friend can be a big help."
+      ],
+      "answer": 2,
+      "evidence": "p5.s3"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "lit.character",
+      "prompt": "Tap the sentence that shows the lion did not think the mouse could help him.",
+      "answer": "p2.s4"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The mouse used her teeth to chew the ropes.",
+      "answer": "yes",
+      "evidence": "p4.s2"
+    },
+    {
+      "id": "q4",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in the order they happened.",
+      "items": [
+        "The mouse ran across the lion's nose.",
+        "The lion let the mouse go.",
+        "The lion got caught in a net.",
+        "The mouse chewed a hole in the net."
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What does \"scurried\" mean in this fable?",
+      "word": "scurried",
+      "choices": [
+        "walked very slowly and carefully",
+        "ran with quick little steps",
+        "climbed up into a tall tree"
+      ],
+      "answer": 1,
+      "evidence": "p2"
+    },
+    {
+      "id": "q6",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The lion and the mouse had a party after he got out.",
+      "answer": "not_said",
+      "evidence": "p5"
+    }
+  ]
+}
