@@ -59,7 +59,15 @@ try {
   assert.ok(air.y < rest.y - 10, `player jumped: ${rest.y} -> ${air.y}`)
   assert.equal(await page.getByText('space to jump').count(), 0, 'keyboard hint hidden on touch devices')
   await page.goto('http://127.0.0.1:5191/')
-  for (let i = 0; i < 2; i++) { await page.getByRole('button',{name:'I did it'}).click(); await page.getByText(`${6 + i} of 7 done`).waitFor() }
+  // Step 6 is the reading card (it opens the reading log), step 7 a plain tick.
+  await page.getByRole('button', { name: 'Log my book' }).click()
+  const sheet = page.getByTestId('reading-log-sheet')
+  await sheet.getByLabel('What book did you read?').fill('The Wild Robot')
+  await sheet.getByRole('radio', { name: '4 stars' }).click()
+  await sheet.getByRole('button', { name: 'Save my book' }).click()
+  await page.getByText('6 of 7 done').waitFor()
+  await page.getByRole('button', { name: 'I did it' }).click()
+  await page.getByText('7 of 7 done').waitFor()
   await page.getByRole('heading',{name:'Daily plan complete!'}).waitFor()
   await page.getByRole('link',{name:'Practice Spanish'}).click()
   await page.locator('a.lesson-row').first().click()
