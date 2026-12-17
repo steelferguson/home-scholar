@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "The Coins",
+  "skills": [
+    "money.count"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Meet the coins\n\nPenny: 1 cent. Nickel: 5 cents. Dime: 10 cents. Quarter: 25 cents. The dime is small, but it is worth more than a nickel!",
+      "say": "Meet the coins. Penny: 1 cent. Nickel: 5 cents. Dime: 10 cents. Quarter: 25 cents. The dime is small, but it is worth more than a nickel!"
+    },
+    {
+      "type": "widget",
+      "widget": "coin-tray",
+      "md": "Tap each coin **one time** to put it in the tray.",
+      "props": {},
+      "goal": {
+        "type": "amount",
+        "value": 41,
+        "hint": "Tap the quarter, dime, nickel and penny once each."
+      },
+      "say": "Tap each coin one time to put it in the tray."
+    },
+    {
+      "type": "quiz",
+      "question": "Which coin is worth 10 cents?",
+      "choices": [
+        "nickel",
+        "dime",
+        "penny"
+      ],
+      "answer": 1,
+      "explain": "The dime is 10 cents.",
+      "skill": "money.count",
+      "say": "Which coin is worth 10 cents?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which coin is worth the most?",
+      "choices": [
+        "dime",
+        "nickel",
+        "quarter"
+      ],
+      "answer": 2,
+      "explain": "A quarter is 25 cents.",
+      "skill": "money.count",
+      "say": "Which coin is worth the most?"
+    },
+    {
+      "type": "number",
+      "question": "How many pennies make a nickel?",
+      "answer": 5,
+      "explain": "A nickel is 5 cents.",
+      "skill": "money.count",
+      "say": "How many pennies make a nickel?"
+    },
+    {
+      "type": "number",
+      "question": "How many nickels make a dime?",
+      "answer": 2,
+      "explain": "5 + 5 = 10.",
+      "skill": "money.count",
+      "say": "How many nickels make a dime?"
+    },
+    {
+      "type": "widget",
+      "widget": "coin-tray",
+      "md": "Make **25¢** with nickels only. Count by 5s!",
+      "props": {
+        "coins": [
+          5
+        ]
+      },
+      "goal": {
+        "type": "amount",
+        "value": 25,
+        "hint": "Tap the nickel five times: 5, 10, 15, 20, 25."
+      },
+      "say": "Make 25 cents with nickels only. Count by 5s!"
+    },
+    {
+      "type": "number",
+      "question": "How many nickels make a quarter?",
+      "answer": 5,
+      "explain": "5, 10, 15, 20, 25.",
+      "skill": "money.count",
+      "say": "How many nickels make a quarter?"
+    },
+    {
+      "type": "widget",
+      "widget": "coin-tray",
+      "md": "Make **50¢** with dimes. Count by 10s.",
+      "props": {
+        "coins": [
+          10
+        ]
+      },
+      "goal": {
+        "type": "amount",
+        "value": 50,
+        "hint": "Tap the dime five times."
+      },
+      "say": "Make 50 cents with dimes. Count by 10s."
+    },
+    {
+      "type": "quiz",
+      "question": "A nickel is bigger than a dime. Which is worth more?",
+      "choices": [
+        "the nickel",
+        "the dime"
+      ],
+      "answer": 1,
+      "explain": "Size does not tell the value. A dime is 10 cents.",
+      "skill": "money.count",
+      "say": "A nickel is bigger than a dime. Which is worth more?"
+    },
+    {
+      "type": "text",
+      "md": "## Coin expert!\n\n1, 5, 10, 25. Now you know every coin.",
+      "say": "Coin expert!. 1, 5, 10, 25. Now you know every coin."
+    }
+  ]
+}

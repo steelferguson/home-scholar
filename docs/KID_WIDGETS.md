@@ -527,3 +527,295 @@ Goals: `done` (every action shown and its questions answered), `tried {value}`.
   "props": { "object": "paper", "ask": ["same", "back"] },
   "goal": { "type": "done", "hint": "Try both: Cut it and Fold it." } }
 ```
+## More math
+
+Widgets for the rest of second grade math (workstream J): place value,
+comparing, time, money, length, area, shapes, fractions, graphs, even and odd.
+They follow the same contract as the widgets above (JSON props, `onState`,
+goals, touch first). Code lives in `src/components/visual/widgets/kids/strands/`:
+
+| File | What it is |
+|---|---|
+| `index.js` | `STRAND_WIDGETS`, spread into `widgets/index.js` |
+| `logic.js` | `STRAND_LOGIC`, spread into `KID_WIDGET_LOGIC` in `goals.js` |
+| `PlaceValueChart.jsx` + `placeValue.js` (and so on) | component + pure logic; each logic module also exports `goalReachable(goal, props)` for the content tests |
+| `Ask.jsx` + `ask.js` | questions a widget asks about its own picture (graph, clock) |
+
+Logic tests: `tests/strand-widgets.test.js`. Lesson checks for lessons 18 on:
+`tests/strand-content.test.js`.
+
+Pictures are shared with the practice sets so a clock or a coin looks the same
+in a lesson and in practice: the clock face (`skill/displays/Clock`), coins
+(`Coins`), base-ten blocks (`BaseTen`), ruler (`Ruler`), polygons and solids
+(`Shapes`), bar graph and pictograph (`Graphs`).
+
+### Widget questions (`questions` prop)
+
+`graph-builder` and `clock-set` can ask questions under the picture, one at
+a time, so the graph or clock stays on screen. A wrong tap dims that choice;
+the right one moves on. Goal: `answered` (all right). In story mode the
+questions appear once every picture is on the graph.
+
+```json
+"questions": [{ "question": "How many cats?", "choices": ["2", "3", "4"], "answer": 1 }]
+```
+
+### `place-value-chart`
+
+Hundreds, tens and ones columns, each with a big + and - (a digit stays 0 to
+9, the number never passes `max`). The thousands column shows when `max` is
+1,000 or more. Under it: the matching base-ten picture (a thousand cube, then
+flats, rods, cubes) and the number in standard, expanded and word form, live.
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `start` | 0 | starting number |
+| `max` | 999 | up to 1,200 |
+| `editable` | `true` | the + and - buttons |
+| `showBlocks` | `true` | base-ten picture |
+| `showStandard`, `showExpanded`, `showWord` | `true` | the three forms |
+
+Goals: `value {value}` (make a number), `expanded {parts}` (make the number
+for `[500, 20, 8]`), `digits {thousands?, hundreds?, tens?, ones?}`.
+
+```json
+{ "type": "widget", "widget": "place-value-chart", "props": { "start": 0 },
+  "goal": { "type": "expanded", "parts": [500, 20, 8], "hint": "5 hundreds, 2 tens, 8 ones." } }
+```
+
+### `compare-numbers`
+
+Two numbers with each digit colored by place, a `?` between them, and three
+big buttons: `<` is less than, `=` is equal to, `>` is greater than (drawn
+as plain wedges that open toward the bigger number). A wrong tap dims that
+button and rings the first place, from the left, where the digits differ.
+Under them, the base-ten picture of each number (numbers under 1,000).
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `a`, `b` | required | 0 to 1,200 |
+| `showBlocks` | `true` | pictures of both numbers |
+| `highlight` | `"after"` | `after` (ring the deciding place after a tap) or `always` |
+
+Goal: `solved`.
+
+```json
+{ "type": "widget", "widget": "compare-numbers", "props": { "a": 345, "b": 354 },
+  "goal": { "type": "solved", "hint": "Look at the tens: 4 tens and 5 tens." } }
+```
+
+### `clock-set`
+
+The practice clock face with hands he can drag, plus big - and + buttons
+for 1 hour, 5 minutes and 1 minute, so it works without precise dragging.
+The hour hand moves with the minutes. Dragging the minute hand past 12
+carries into the next hour; dragging the short hand moves the whole time.
+Digital readout under it; an optional a.m./p.m. button (sun or moon), and
+11:59 a.m. plus a minute is 12:00 p.m.
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `hour`, `minute`, `period` | 12, 0, `"am"` | starting time |
+| `editable` | `true` | drag and buttons (false: a clock to read) |
+| `buttons` | `["hour", "five", "minute"]` | which button rows show |
+| `snap` | 5 | minutes a drag snaps to (1 for to-the-minute) |
+| `ampm` | `false` | the a.m./p.m. button and label |
+| `showDigital`, `showLegend` | `true` | readout; "short red hand: hour" line |
+| `showWords` | `false` | "quarter past 3", "half past 4", "quarter to 8" |
+| `questions` | none | see Widget questions |
+
+Goals: `time {hour, minute, period?}` (period only checked when given, and
+then `ampm` must be on), `answered`.
+
+```json
+{ "type": "widget", "widget": "clock-set", "props": { "hour": 7, "minute": 0, "showWords": true },
+  "goal": { "type": "time", "hour": 7, "minute": 45, "hint": "Quarter to 8 is 7:45." } }
+```
+
+### `coin-tray`
+
+Coins drawn like the practice coins (penny, nickel, dime, quarter). `make`:
+tap a coin in the bank to drop it in the tray, tap a tray coin to take it
+out. `count`: the tray is set; he taps each coin to count it and it moves to
+a counted row (a tip shows if he does not count the biggest coins first). Running totals
+show under the coins as they are added (25, 35, 40, 41).
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `mode` | `"make"` | `make` or `count` |
+| `coins` | `[25, 10, 5, 1]` | coins in the bank |
+| `start` | `[]` | coins already in the tray (required in count) |
+| `max` | 20 | most coins in the tray |
+| `showTotal` | `true` | the total, `41¢` |
+| `skipCount` | `true` | running totals under the coins |
+| `showDollars` | `false` | also `$0.41` (always shown from 100¢) |
+
+Goals: `amount {value}`, `fewest {value, kinds?}` (that amount with the
+fewest coins), `counted` (count mode, every coin).
+
+```json
+{ "type": "widget", "widget": "coin-tray", "props": {},
+  "goal": { "type": "fewest", "value": 30, "hint": "Try a quarter and a nickel." } }
+```
+
+### `ruler-measure`
+
+The practice ruler with an object above it. `slide-object`: drag the object
+(or tap the arrows) until its end is at 0; `slide-ruler`: the object stays
+put and the ruler slides under it. Drops snap to whole units. When the end
+is at 0 the length shows (`5 inches`). `units`: the same object (given in
+inches) over an inch ruler and a centimeter ruler at the same scale; a Count
+button on each lights up the units one by one: 5 inches, about 13 centimeters.
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `mode` | `"slide-object"` | `slide-object`, `slide-ruler` or `units` |
+| `unit` | `"in"` | `in` (ruler up to 12) or `cm` (up to 30) |
+| `max` | 8 in, 15 cm | ruler length |
+| `object` | required | `{ "shape": "pencil", "length": 5, "color": "#facc15", "name": "pencil" }`; shapes `pencil`, `crayon`, `worm`, `block`, `ribbon`; whole units, up to 8 inches in units mode |
+| `start` | 2 | where the object's end starts on the ruler |
+| `editable` | `true` | arrows and dragging |
+| `showReading` | `true` | the length once lined up |
+
+Goals: `aligned` (end at 0), `counted` (units mode, both rulers counted).
+
+```json
+{ "type": "widget", "widget": "ruler-measure",
+  "props": { "unit": "in", "max": 8, "start": 2, "object": { "shape": "pencil", "length": 5 } },
+  "goal": { "type": "aligned", "hint": "Slide the pencil until it starts at 0." } }
+```
+
+### `area-tiles`
+
+A rectangle to cover with square tiles: tap a square to lay a tile (it shows
+its count), tap again to lift it, or tap Fill a row. When it is covered,
+each row's count shows and the repeated addition: `4 + 4 + 4 = 12`.
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `rows`, `cols` | 3, 4 | 1 to 8 each |
+| `mode` | `"tap"` | `tap` or `show` (already covered) |
+| `rowButton` | `true` | Fill a row |
+| `showCount`, `showRows` | `true` | count; rows and repeated addition |
+
+Goals: `full`, `tiles {value}`.
+
+```json
+{ "type": "widget", "widget": "area-tiles", "props": { "rows": 3, "cols": 4 },
+  "goal": { "type": "full", "hint": "Tap Fill a row three times." } }
+```
+
+### `shape-builder`
+
+Four modes. `build`: a dot grid; tap dots to make corners and tap the first
+dot (green ring) to close the shape. It counts sides and vertices (a dot in
+the middle of a straight side is not a corner) and names it (triangle,
+square, rectangle, quadrilateral, pentagon ... dodecagon); sides that cross
+are refused. `polygons`: named regular polygons to tap; the tapped one shows
+big with its name, sides and vertices. `solids`: sphere, cone, cylinder,
+cube, rectangular prism, triangular prism; tap one, then Count its parts for
+flat faces, edges, vertices and whether it rolls. `compose`: fill an outline
+with smaller shapes (Add a triangle), then Take it apart and put it back.
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `mode` | `"build"` | `build`, `polygons`, `solids`, `compose` |
+| `cols`, `rows` | 5, 5 | build: dots (3 to 7) |
+| `sides` | `[3, 4, 5, 6, 8, 10, 12]` | polygons: which to show (3 to 12) |
+| `solids` | all six | `sphere`, `cone`, `cylinder`, `cube`, `rect_prism`, `tri_prism` |
+| `figure` | `"square-2-triangles"` | compose: `square-2-triangles`, `square-4-triangles`, `rectangle-2-squares`, `rectangle-3-squares`, `hexagon-6-triangles`, `hexagon-3-rhombuses`, `hexagon-2-trapezoids`, `trapezoid-3-triangles` |
+
+Goals: `sides {value}`, `closed` (build); `seen {value}` (polygons tapped);
+`explored {value}` (solids counted); `filled`, `apart` (compose).
+
+```json
+{ "type": "widget", "widget": "shape-builder", "props": { "mode": "compose", "figure": "hexagon-6-triangles" },
+  "goal": { "type": "filled", "hint": "Keep tapping Add a triangle." } }
+```
+
+### `fraction-cutter`
+
+`cut`: a circle, rectangle, square or bar (or two, to count past one whole)
+with cut buttons for 2, 4 and 8 equal parts; tap parts to color them. Words
+under it: `three fourths`, `four fourths: one whole`, `five fourths: one
+whole and one fourth`. Cutting again starts fresh. `equal`: shapes one at a
+time, some with equal parts and some almost equal; he taps Equal parts or
+Not equal. `sizes`: one half, one fourth and one eighth of the same bar.
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `mode` | `"cut"` | `cut`, `equal`, `sizes` |
+| `shape` | `"circle"` | `circle`, `rect`, `square`, `bar` |
+| `parts` | 1 | starting parts (1, 2, 4, 8) |
+| `wholes` | 1 | 1 or 2 |
+| `shaded` | 0 | parts colored at the start |
+| `cuts` | `[2, 4, 8]` | cut buttons |
+| `cutting`, `shading` | `true` | cut buttons; tapping parts |
+| `items` | required in equal | `[{ "shape": "rect", "parts": 4 }, { "shape": "circle", "sizes": [0.65, 0.35] }]`: `sizes` are shares of the whole (add up to 1) |
+| `rows` | `[2, 4, 8]` | sizes: which bars |
+
+Goals: `parts {value}`, `cut` (any cut), `shaded {value, parts?}`, `sorted`
+(equal mode, all right).
+
+```json
+{ "type": "widget", "widget": "fraction-cutter", "props": { "shape": "circle", "parts": 4, "wholes": 2, "cutting": false },
+  "goal": { "type": "shaded", "value": 5, "parts": 4, "hint": "Color the first pie, then 1 more part." } }
+```
+
+### `graph-builder`
+
+The practice bar graph or pictograph (up to four categories, interval of
+one). With a `story` (a row of pictures, each a category label), he taps each
+picture to put it on the graph, with Undo. Without one, each category has
+big - and + buttons. Questions (see above) can follow.
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `kind` | `"bar"` | `bar` or `picture` |
+| `title` | `""` | graph title |
+| `categories` | required | 2 to 4 `{ "label": "Cats", "emoji": "🐱", "start": 3 }` |
+| `story` | none | list of category labels, up to 30 |
+| `max` | 10 | top of the scale (1 to 10) |
+| `editable` | `true` | + and - buttons (no story) |
+| `questions` | none | see Widget questions |
+
+Goals: `values {values}`, `complete` (every story picture placed), `answered`.
+
+```json
+{ "type": "widget", "widget": "graph-builder",
+  "props": { "kind": "picture", "title": "Fruit", "categories": [{ "label": "Apples", "emoji": "🍎" }, { "label": "Grapes", "emoji": "🍇" }],
+    "story": ["Apples", "Grapes", "Apples"],
+    "questions": [{ "question": "Which fruit is the most?", "choices": ["Apples", "Grapes"], "answer": 0 }] },
+  "goal": { "type": "answered", "hint": "Tap every fruit, then answer." } }
+```
+
+### `even-odd-pairs`
+
+Things stand in pairs of two (ten pairs to a row, up to 40). Make a pair
+boxes up the next two in green; after two pairs, Pair them all finishes.
+A leftover one gets a dashed yellow box and the line reads `13 is odd: 6
+pairs and 1 left over.` An optional stepper changes how many (and starts the
+pairing over).
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `count` | 8 | 1 to 40 |
+| `editable` | `false` | the how many stepper |
+| `min`, `max` | 1, 40 | stepper limits |
+| `shape` | `"circle"` | as for counters |
+
+Goals: `paired {count?}` (all paired, at that count), `count {value}`.
+
+```json
+{ "type": "widget", "widget": "even-odd-pairs", "props": { "count": 10, "editable": true },
+  "goal": { "type": "paired", "count": 17, "hint": "Use + to get to 17, then make pairs." } }
+```
+
+### Lessons 18 on
+
+Math Ideas lessons 18 to 52 use these widgets (seed:
+`scripts/seed_math_ideas_2.sql`, run after `seed_math_ideas.sql`). Place value
+18 to 23, even and odd 24, time 25 to 29, money 30 to 34, length 35 to 38,
+area 39, shapes 40 to 43, fractions 44 to 47, graphs 48 to 50, word problems
+51 and 52. Keypad answers stay 0 to 99, so bigger numbers are asked as
+multiple choice or built on a widget.

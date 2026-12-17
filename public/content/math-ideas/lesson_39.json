@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Area with Square Tiles",
+  "skills": [
+    "meas.area"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Cover it up\n\n**Area** is how many squares it takes to cover a shape, with no gaps and no overlaps.",
+      "say": "Cover it up. Area is how many squares it takes to cover a shape, with no gaps and no overlaps."
+    },
+    {
+      "type": "widget",
+      "widget": "area-tiles",
+      "md": "Tap every square to cover the rectangle.",
+      "props": {
+        "rows": 2,
+        "cols": 3,
+        "rowButton": false
+      },
+      "goal": {
+        "type": "full",
+        "hint": "Tap each empty square."
+      },
+      "say": "Tap every square to cover the rectangle."
+    },
+    {
+      "type": "number",
+      "question": "How many squares cover it?",
+      "answer": 6,
+      "explain": "2 rows of 3: 3 + 3 = 6.",
+      "skill": "meas.area",
+      "say": "How many squares cover it?"
+    },
+    {
+      "type": "widget",
+      "widget": "area-tiles",
+      "md": "Cover this one. You can tap **Fill a row**.",
+      "props": {
+        "rows": 3,
+        "cols": 4
+      },
+      "goal": {
+        "type": "full",
+        "hint": "Tap Fill a row three times."
+      },
+      "say": "Cover this one. You can tap Fill a row."
+    },
+    {
+      "type": "number",
+      "question": "3 rows of 4. How many squares?",
+      "answer": 12,
+      "explain": "4 + 4 + 4 = 12.",
+      "skill": "meas.area",
+      "say": "3 rows of 4. How many squares?"
+    },
+    {
+      "type": "text",
+      "md": "## Rows help you count\n\nSame number in each row? Add the rows.",
+      "big": "4 + 4 + 4 = 12",
+      "say": "Rows help you count. Same number in each row? Add the rows."
+    },
+    {
+      "type": "widget",
+      "widget": "area-tiles",
+      "md": "Cover a rectangle with 4 rows of 5.",
+      "props": {
+        "rows": 4,
+        "cols": 5
+      },
+      "goal": {
+        "type": "full",
+        "hint": "Fill every row."
+      },
+      "say": "Cover a rectangle with 4 rows of 5."
+    },
+    {
+      "type": "number",
+      "question": "4 rows of 5 squares. What is the area?",
+      "answer": 20,
+      "explain": "5 + 5 + 5 + 5 = 20.",
+      "skill": "meas.area",
+      "say": "4 rows of 5 squares. What is the area?"
+    },
+    {
+      "type": "widget",
+      "widget": "area-tiles",
+      "md": "A rectangle 2 rows tall and 6 squares long.",
+      "props": {
+        "rows": 2,
+        "cols": 6,
+        "mode": "show"
+      },
+      "say": "A rectangle 2 rows tall and 6 squares long."
+    },
+    {
+      "type": "quiz",
+      "question": "Which rectangle has more area?",
+      "choices": [
+        "2 rows of 6",
+        "3 rows of 3"
+      ],
+      "answer": 0,
+      "explain": "12 squares is more than 9.",
+      "skill": "meas.area",
+      "say": "Which rectangle has more area?"
+    },
+    {
+      "type": "number",
+      "question": "5 rows of 2 squares. What is the area?",
+      "answer": 10,
+      "explain": "2 + 2 + 2 + 2 + 2 = 10.",
+      "skill": "meas.area",
+      "say": "5 rows of 2 squares. What is the area?"
+    },
+    {
+      "type": "text",
+      "md": "## Area ace!\n\nCount the squares, or add the rows.",
+      "say": "Area ace!. Count the squares, or add the rows."
+    }
+  ]
+}

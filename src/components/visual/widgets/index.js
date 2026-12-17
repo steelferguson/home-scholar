@@ -18,6 +18,7 @@ import FairShare from './kids/FairShare'
 import FactFamily from './kids/FactFamily'
 import HundredChart from './kids/HundredChart'
 import { SCIENCE_WIDGETS } from './kids/science'
+import { STRAND_WIDGETS } from './kids/strands'
 
 // Registry: lesson JSON references widgets by id, so content stays code-free.
 // Adding a new visualization = add a component here; old app versions render
@@ -45,4 +46,5 @@ export const WIDGETS = {
   'fact-family': FactFamily,
   'hundred-chart': HundredChart,
   ...SCIENCE_WIDGETS,
+  ...STRAND_WIDGETS,
 }

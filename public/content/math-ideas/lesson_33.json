@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Cents, Dollars and the Decimal Point",
+  "skills": [
+    "money.count"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Two ways to write money\n\n35¢ uses the **cent sign**. $0.35 uses the **dollar sign** and a **decimal point**. They are the same amount!",
+      "big": "35¢ = $0.35",
+      "say": "Two ways to write money. 35 cents can use the cent sign. Or the dollar sign and a decimal point: zero dollars and 35 cents. They are the same amount!"
+    },
+    {
+      "type": "text",
+      "md": "## The decimal point\n\nDollars go on the left of the point. Cents go on the right.",
+      "big": "$0.75",
+      "say": "The decimal point. Dollars go on the left of the point. Cents go on the right. Zero dollars and 75 cents."
+    },
+    {
+      "type": "widget",
+      "widget": "coin-tray",
+      "md": "Make **$0.45**.",
+      "props": {
+        "showDollars": true
+      },
+      "goal": {
+        "type": "amount",
+        "value": 45,
+        "hint": "$0.45 is 45 cents. Try a quarter and 2 dimes."
+      },
+      "say": "Make zero dollars and 45 cents."
+    },
+    {
+      "type": "quiz",
+      "question": "Which is the same as 60¢?",
+      "choices": [
+        "$6.00",
+        "$0.60",
+        "$0.06"
+      ],
+      "answer": 1,
+      "explain": "60 cents goes right of the point.",
+      "skill": "money.count",
+      "say": "Which is the same as 60 cents? 6 dollars. 60 cents written with a dollar sign. Or 6 cents written with a dollar sign."
+    },
+    {
+      "type": "quiz",
+      "question": "How do you write 8 cents with a dollar sign?",
+      "choices": [
+        "$0.08",
+        "$0.80",
+        "$8.00"
+      ],
+      "answer": 0,
+      "explain": "Cents use two places: 08.",
+      "skill": "money.count",
+      "say": "How do you write 8 cents with a dollar sign?"
+    },
+    {
+      "type": "widget",
+      "widget": "coin-tray",
+      "md": "Make **$0.99**. That is 1 cent less than a dollar!",
+      "props": {
+        "showDollars": true
+      },
+      "goal": {
+        "type": "amount",
+        "value": 99,
+        "hint": "3 quarters, 2 dimes and 4 pennies make 99 cents."
+      },
+      "say": "Make 99 cents. That is 1 cent less than a dollar!"
+    },
+    {
+      "type": "number",
+      "question": "$0.25 is how many cents?",
+      "answer": 25,
+      "explain": "The 25 after the point is cents.",
+      "skill": "money.count",
+      "say": "Zero dollars and 25 cents is how many cents?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which shows 50 cents?",
+      "choices": [
+        "$50",
+        "$0.50",
+        "5¢"
+      ],
+      "answer": 1,
+      "explain": "$0.50 is 50 cents.",
+      "skill": "money.count",
+      "say": "Which shows 50 cents?"
+    },
+    {
+      "type": "number",
+      "question": "$0.70 is how many dimes?",
+      "answer": 7,
+      "explain": "70 cents is 7 tens.",
+      "skill": "money.count",
+      "say": "70 cents is how many dimes?"
+    },
+    {
+      "type": "text",
+      "md": "## Money writer!\n\nCent sign, or dollar sign and a decimal point.",
+      "say": "Money writer!. Cent sign, or dollar sign and a decimal point."
+    }
+  ]
+}

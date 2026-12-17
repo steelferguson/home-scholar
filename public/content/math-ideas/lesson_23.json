@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Numbers Past 1,000",
+  "skills": [
+    "pv.read"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Ten hundreds\n\nTen hundreds make one **thousand**. We write it 1,000.",
+      "big": "1,000",
+      "say": "Ten hundreds. Ten hundreds make one thousand. We write it 1,000."
+    },
+    {
+      "type": "widget",
+      "widget": "place-value-chart",
+      "md": "Tap + under **Thousands** to make 1,000.",
+      "props": {
+        "start": 0,
+        "max": 1200,
+        "showExpanded": false
+      },
+      "goal": {
+        "type": "value",
+        "value": 1000,
+        "hint": "Tap + under Thousands."
+      },
+      "say": "Tap + under Thousands to make 1,000."
+    },
+    {
+      "type": "quiz",
+      "question": "How many hundreds make one thousand?",
+      "choices": [
+        "10",
+        "100",
+        "1,000"
+      ],
+      "answer": 0,
+      "explain": "10 hundreds make 1,000.",
+      "skill": "pv.read",
+      "say": "How many hundreds make one thousand?"
+    },
+    {
+      "type": "widget",
+      "widget": "place-value-chart",
+      "md": "Make **1,152**.",
+      "props": {
+        "start": 0,
+        "max": 1200
+      },
+      "goal": {
+        "type": "value",
+        "value": 1152,
+        "hint": "1 thousand, 1 hundred, 5 tens, 2 ones."
+      },
+      "say": "Make 1,152."
+    },
+    {
+      "type": "quiz",
+      "question": "What is 1,000 + 100 + 7?",
+      "choices": [
+        "1,170",
+        "1,107",
+        "1,017"
+      ],
+      "answer": 1,
+      "explain": "1 thousand, 1 hundred, 0 tens, 7 ones.",
+      "skill": "pv.read",
+      "big": "1,000 + 100 + 7",
+      "say": "What is 1,000 + 100 + 7?"
+    },
+    {
+      "type": "widget",
+      "widget": "place-value-chart",
+      "md": "Make **one thousand forty**.",
+      "props": {
+        "start": 1000,
+        "max": 1200
+      },
+      "goal": {
+        "type": "value",
+        "value": 1040,
+        "hint": "Forty is 4 tens. No hundreds, no ones."
+      },
+      "say": "Make one thousand forty."
+    },
+    {
+      "type": "quiz",
+      "question": "Which is one thousand two hundred?",
+      "choices": [
+        "1,020",
+        "120",
+        "1,200"
+      ],
+      "answer": 2,
+      "explain": "Two hundred is 2 in the hundreds place.",
+      "skill": "pv.read",
+      "say": "Which is one thousand two hundred?"
+    },
+    {
+      "type": "number",
+      "question": "In 1,086, how many tens?",
+      "answer": 8,
+      "explain": "The 8 is in the tens place.",
+      "skill": "pv.read",
+      "big": "1,086",
+      "say": "In 1,086, how many tens?"
+    },
+    {
+      "type": "quiz",
+      "question": "What comes right after 1,099?",
+      "choices": [
+        "1,100",
+        "2,000",
+        "1,010"
+      ],
+      "answer": 0,
+      "explain": "99 and 1 more is 100, so 1,100.",
+      "skill": "pv.read",
+      "say": "What comes right after 1,099?"
+    },
+    {
+      "type": "text",
+      "md": "## Thousands!\n\nNow you can read numbers all the way past 1,000.",
+      "say": "Thousands!. Now you can read numbers all the way past 1,000."
+    }
+  ]
+}

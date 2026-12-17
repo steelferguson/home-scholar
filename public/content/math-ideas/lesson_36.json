@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Centimeters and Meters",
+  "skills": [
+    "meas.length"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Centimeters\n\nA **centimeter** is a small unit. It is about as wide as your pinky finger.",
+      "say": "Centimeters. A centimeter is a small unit. It is about as wide as your pinky finger."
+    },
+    {
+      "type": "widget",
+      "widget": "ruler-measure",
+      "md": "Slide the pencil to 0.",
+      "props": {
+        "unit": "cm",
+        "max": 15,
+        "start": 3,
+        "object": {
+          "shape": "pencil",
+          "length": 9,
+          "color": "#22c55e",
+          "name": "pencil"
+        }
+      },
+      "goal": {
+        "type": "aligned",
+        "hint": "Tap ◀ until the pencil starts at 0."
+      },
+      "say": "Slide the pencil to 0."
+    },
+    {
+      "type": "number",
+      "question": "How many centimeters long is the pencil?",
+      "answer": 9,
+      "explain": "0 to 9.",
+      "skill": "meas.length",
+      "say": "How many centimeters long is the pencil?"
+    },
+    {
+      "type": "widget",
+      "widget": "ruler-measure",
+      "md": "Slide the ruler under the worm.",
+      "props": {
+        "unit": "cm",
+        "max": 15,
+        "start": 5,
+        "mode": "slide-ruler",
+        "object": {
+          "shape": "worm",
+          "length": 6,
+          "color": "#f9a8d4",
+          "name": "worm"
+        }
+      },
+      "goal": {
+        "type": "aligned",
+        "hint": "Move the ruler until 0 is at the worm's tail."
+      },
+      "say": "Slide the ruler under the worm."
+    },
+    {
+      "type": "number",
+      "question": "How long is the worm, in centimeters?",
+      "answer": 6,
+      "explain": "0 to 6.",
+      "skill": "meas.length",
+      "say": "How long is the worm, in centimeters?"
+    },
+    {
+      "type": "text",
+      "md": "## Meters\n\n100 centimeters make **1 meter**. A meter stick is a little longer than a yardstick.",
+      "big": "100 cm = 1 meter",
+      "say": "Meters. 100 centimeters make 1 meter. A meter stick is a little longer than a yardstick."
+    },
+    {
+      "type": "quiz",
+      "question": "Which is about 1 meter long?",
+      "choices": [
+        "a crayon",
+        "a guitar",
+        "a school bus"
+      ],
+      "answer": 1,
+      "explain": "A guitar is about 1 meter.",
+      "skill": "meas.length",
+      "say": "Which is about 1 meter long?"
+    },
+    {
+      "type": "quiz",
+      "question": "Would you measure a playground in centimeters or meters?",
+      "choices": [
+        "centimeters",
+        "meters"
+      ],
+      "answer": 1,
+      "explain": "Big things use big units.",
+      "skill": "meas.length",
+      "say": "Would you measure a playground in centimeters or meters?"
+    },
+    {
+      "type": "quiz",
+      "question": "1 meter = ? centimeters",
+      "choices": [
+        "10",
+        "100",
+        "1,000"
+      ],
+      "answer": 1,
+      "explain": "100 centimeters make a meter.",
+      "skill": "meas.length",
+      "say": "1 meter is how many centimeters?"
+    },
+    {
+      "type": "number",
+      "question": "A crayon goes from 3 to 11 on a centimeter ruler. How long is it?",
+      "answer": 8,
+      "explain": "11 - 3 = 8.",
+      "skill": "meas.length",
+      "say": "A crayon goes from 3 to 11 on a centimeter ruler. How long is it?"
+    },
+    {
+      "type": "text",
+      "md": "## Metric master!\n\nCentimeters for small things. Meters for big things.",
+      "say": "Metric master!. Centimeters for small things. Meters for big things."
+    }
+  ]
+}

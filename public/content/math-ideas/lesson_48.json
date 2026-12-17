@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Reading a Pictograph",
+  "skills": [
+    "data.graph"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Picture graphs\n\nA **pictograph** uses pictures to show how many. Here each picture means 1.",
+      "say": "Picture graphs. A pictograph uses pictures to show how many. Here each picture means 1."
+    },
+    {
+      "type": "widget",
+      "widget": "graph-builder",
+      "md": "Look at the pets graph and answer.",
+      "props": {
+        "kind": "picture",
+        "title": "Our pets",
+        "categories": [
+          {
+            "label": "Dogs",
+            "emoji": "🐶",
+            "start": 5
+          },
+          {
+            "label": "Cats",
+            "emoji": "🐱",
+            "start": 3
+          },
+          {
+            "label": "Fish",
+            "emoji": "🐟",
+            "start": 4
+          },
+          {
+            "label": "Birds",
+            "emoji": "🐦",
+            "start": 2
+          }
+        ],
+        "editable": false,
+        "questions": [
+          {
+            "question": "How many dogs?",
+            "choices": [
+              "4",
+              "5",
+              "6"
+            ],
+            "answer": 1
+          },
+          {
+            "question": "Which pet is the fewest?",
+            "choices": [
+              "Cats",
+              "Birds",
+              "Fish"
+            ],
+            "answer": 1
+          },
+          {
+            "question": "How many more dogs than cats?",
+            "choices": [
+              "2",
+              "3",
+              "8"
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      "goal": {
+        "type": "answered",
+        "hint": "Count the pictures in each row."
+      },
+      "say": "Look at the pets graph and answer."
+    },
+    {
+      "type": "text",
+      "md": "## Make your own\n\nEach fruit in the basket goes on the graph.",
+      "say": "Make your own. Each fruit in the basket goes on the graph."
+    },
+    {
+      "type": "widget",
+      "widget": "graph-builder",
+      "md": "Tap each fruit to put it on the graph.",
+      "props": {
+        "kind": "picture",
+        "title": "Fruit in the basket",
+        "categories": [
+          {
+            "label": "Apples",
+            "emoji": "🍎"
+          },
+          {
+            "label": "Bananas",
+            "emoji": "🍌"
+          },
+          {
+            "label": "Grapes",
+            "emoji": "🍇"
+          }
+        ],
+        "story": [
+          "Apples",
+          "Bananas",
+          "Apples",
+          "Grapes",
+          "Apples",
+          "Bananas",
+          "Apples",
+          "Grapes",
+          "Apples"
+        ],
+        "questions": [
+          {
+            "question": "Which fruit is the most?",
+            "choices": [
+              "Apples",
+              "Bananas",
+              "Grapes"
+            ],
+            "answer": 0
+          },
+          {
+            "question": "How many fruits in all?",
+            "choices": [
+              "8",
+              "9",
+              "10"
+            ],
+            "answer": 1
+          }
+        ]
+      },
+      "goal": {
+        "type": "answered",
+        "hint": "Tap every fruit, then answer."
+      },
+      "say": "Tap each fruit to put it on the graph."
+    },
+    {
+      "type": "quiz",
+      "question": "Each picture means 1. A row has 6 pictures. How many is that?",
+      "choices": [
+        "6",
+        "1",
+        "60"
+      ],
+      "answer": 0,
+      "explain": "Each picture is 1, so count them.",
+      "skill": "data.graph",
+      "say": "Each picture means 1. A row has 6 pictures. How many is that?"
+    },
+    {
+      "type": "widget",
+      "widget": "graph-builder",
+      "md": "A weather graph for two weeks.",
+      "props": {
+        "kind": "picture",
+        "title": "Weather",
+        "editable": false,
+        "categories": [
+          {
+            "label": "Sunny",
+            "emoji": "☀️",
+            "start": 7
+          },
+          {
+            "label": "Rainy",
+            "emoji": "🌧️",
+            "start": 3
+          },
+          {
+            "label": "Cloudy",
+            "emoji": "☁️",
+            "start": 4
+          }
+        ],
+        "questions": [
+          {
+            "question": "How many more sunny days than rainy days?",
+            "choices": [
+              "4",
+              "3",
+              "10"
+            ],
+            "answer": 0
+          },
+          {
+            "question": "How many days in all?",
+            "choices": [
+              "12",
+              "14",
+              "7"
+            ],
+            "answer": 1
+          }
+        ]
+      },
+      "goal": {
+        "type": "answered",
+        "hint": "Count each row. Then compare."
+      },
+      "say": "A weather graph for two weeks."
+    },
+    {
+      "type": "number",
+      "question": "A row has 7 pictures. Another row has 3. How many more in the first row?",
+      "answer": 4,
+      "explain": "7 - 3 = 4.",
+      "skill": "data.graph",
+      "say": "A row has 7 pictures. Another row has 3. How many more in the first row?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which row on a pictograph has the most?",
+      "choices": [
+        "the longest row",
+        "the shortest row",
+        "the top row"
+      ],
+      "answer": 0,
+      "explain": "More pictures make a longer row.",
+      "skill": "data.graph",
+      "say": "Which row on a pictograph has the most?"
+    },
+    {
+      "type": "text",
+      "md": "## Graph reader!\n\nCount the pictures. Compare the rows.",
+      "say": "Graph reader!. Count the pictures. Compare the rows."
+    }
+  ]
+}

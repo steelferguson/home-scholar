@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Counting Mixed Coins",
+  "skills": [
+    "money.count"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Biggest first\n\nTo count coins, start with the coin worth the most. Then count on.",
+      "say": "Biggest first. To count coins, start with the coin worth the most. Then count on."
+    },
+    {
+      "type": "widget",
+      "widget": "coin-tray",
+      "md": "Tap the quarter first, then the dime, the nickel and the penny.",
+      "props": {
+        "mode": "count",
+        "start": [
+          5,
+          25,
+          1,
+          10
+        ]
+      },
+      "goal": {
+        "type": "counted",
+        "hint": "Tap every coin in the tray."
+      },
+      "say": "Tap the quarter first, then the dime, the nickel and the penny."
+    },
+    {
+      "type": "number",
+      "question": "A quarter, a dime, a nickel and a penny. How many cents?",
+      "answer": 41,
+      "explain": "25, 35, 40, 41.",
+      "skill": "money.count",
+      "say": "A quarter, a dime, a nickel and a penny. How many cents?"
+    },
+    {
+      "type": "widget",
+      "widget": "coin-tray",
+      "md": "Count these. Biggest first!",
+      "props": {
+        "mode": "count",
+        "start": [
+          10,
+          1,
+          10,
+          25,
+          5,
+          1
+        ]
+      },
+      "goal": {
+        "type": "counted",
+        "hint": "Start with the quarter, then the dimes."
+      },
+      "say": "Count these. Biggest first!"
+    },
+    {
+      "type": "number",
+      "question": "25¢ + 10¢ + 10¢ + 5¢ + 1¢ + 1¢ = ?",
+      "answer": 52,
+      "explain": "25, 35, 45, 50, 51, 52.",
+      "skill": "money.count",
+      "big": "25¢ + 10¢ + 10¢ + 5¢ + 1¢ + 1¢",
+      "say": "25 cents + 10 cents + 10 cents + 5 cents + 1 cents + 1 cents = ?"
+    },
+    {
+      "type": "quiz",
+      "question": "2 dimes and 3 pennies make...",
+      "choices": [
+        "23¢",
+        "32¢",
+        "5¢"
+      ],
+      "answer": 0,
+      "explain": "10, 20, then 21, 22, 23.",
+      "skill": "money.count",
+      "say": "2 dimes and 3 pennies make.."
+    },
+    {
+      "type": "widget",
+      "widget": "coin-tray",
+      "md": "Count these coins.",
+      "props": {
+        "mode": "count",
+        "start": [
+          5,
+          25,
+          1,
+          10,
+          25,
+          5
+        ]
+      },
+      "goal": {
+        "type": "counted",
+        "hint": "Quarters first: 25, 50."
+      },
+      "say": "Count these coins."
+    },
+    {
+      "type": "number",
+      "question": "2 quarters, 1 dime, 2 nickels and 1 penny. How many cents?",
+      "answer": 71,
+      "explain": "25, 50, 60, 65, 70, 71.",
+      "skill": "money.count",
+      "say": "2 quarters, 1 dime, 2 nickels and 1 penny. How many cents?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which is the most money?",
+      "choices": [
+        "3 dimes",
+        "1 quarter",
+        "4 nickels"
+      ],
+      "answer": 0,
+      "explain": "3 dimes is 30 cents.",
+      "skill": "money.count",
+      "say": "Which is the most money?"
+    },
+    {
+      "type": "number",
+      "question": "1 quarter and 3 nickels. How many cents?",
+      "answer": 40,
+      "explain": "25, 30, 35, 40.",
+      "skill": "money.count",
+      "say": "1 quarter and 3 nickels. How many cents?"
+    },
+    {
+      "type": "text",
+      "md": "## Coin counter!\n\nBiggest first, then count on.",
+      "say": "Coin counter!. Biggest first, then count on."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "More Parts, Smaller Parts",
+  "skills": [
+    "frac.name"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## More parts, smaller parts\n\nCut the same thing into more parts, and each part gets **smaller**.",
+      "say": "More parts, smaller parts. Cut the same thing into more parts, and each part gets smaller."
+    },
+    {
+      "type": "widget",
+      "widget": "fraction-cutter",
+      "md": "One half, one fourth and one eighth of the same bar.",
+      "props": {
+        "mode": "sizes"
+      },
+      "say": "One half, one fourth and one eighth of the same bar."
+    },
+    {
+      "type": "quiz",
+      "question": "Which part is the biggest?",
+      "choices": [
+        "one half",
+        "one fourth",
+        "one eighth"
+      ],
+      "answer": 0,
+      "explain": "Fewer parts, bigger parts.",
+      "skill": "frac.name",
+      "say": "Which part is the biggest?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which part is the smallest?",
+      "choices": [
+        "one half",
+        "one fourth",
+        "one eighth"
+      ],
+      "answer": 2,
+      "explain": "8 parts are the smallest.",
+      "skill": "frac.name",
+      "say": "Which part is the smallest?"
+    },
+    {
+      "type": "widget",
+      "widget": "fraction-cutter",
+      "md": "Cut into 2, then 4, then 8 parts. Watch them shrink.",
+      "props": {
+        "shape": "rect",
+        "shading": false
+      },
+      "goal": {
+        "type": "parts",
+        "value": 8,
+        "hint": "End with 8 parts."
+      },
+      "say": "Cut into 2, then 4, then 8 parts. Watch them shrink."
+    },
+    {
+      "type": "quiz",
+      "question": "Would you rather have one half or one eighth of a cookie?",
+      "choices": [
+        "one half",
+        "one eighth"
+      ],
+      "answer": 0,
+      "explain": "One half is bigger.",
+      "skill": "frac.name",
+      "say": "Would you rather have one half or one eighth of a cookie?"
+    },
+    {
+      "type": "quiz",
+      "question": "Two pizzas are the same size. One is cut into 8 slices, the other into 4. Which has bigger slices?",
+      "choices": [
+        "the one cut into 8",
+        "the one cut into 4"
+      ],
+      "answer": 1,
+      "explain": "Fewer slices, bigger slices.",
+      "skill": "frac.name",
+      "say": "Two pizzas are the same size. One is cut into 8 slices, the other into 4. Which has bigger slices?"
+    },
+    {
+      "type": "number",
+      "question": "One half is the same as how many fourths?",
+      "answer": 2,
+      "explain": "Look at the bars: 2 fourths fit in a half.",
+      "skill": "frac.name",
+      "say": "One half is the same as how many fourths?"
+    },
+    {
+      "type": "number",
+      "question": "One fourth is the same as how many eighths?",
+      "answer": 2,
+      "explain": "2 eighths fit in a fourth.",
+      "skill": "frac.name",
+      "say": "One fourth is the same as how many eighths?"
+    },
+    {
+      "type": "text",
+      "md": "## Part pro!\n\nMore parts means smaller parts.",
+      "say": "Part pro!. More parts means smaller parts."
+    }
+  ]
+}

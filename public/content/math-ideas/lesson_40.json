@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Sides and Vertices",
+  "skills": [
+    "geo.shapes"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Sides and corners\n\nA **side** is a straight line. A **vertex** is a corner where two sides meet. More than one vertex are **vertices**.",
+      "say": "Sides and corners. A side is a straight line. A vertex is a corner where two sides meet. More than one vertex are vertices."
+    },
+    {
+      "type": "widget",
+      "widget": "shape-builder",
+      "md": "Tap 3 dots, then tap the first dot again to close it.",
+      "props": {
+        "mode": "build"
+      },
+      "goal": {
+        "type": "sides",
+        "value": 3,
+        "hint": "Tap 3 dots, then the first dot again."
+      },
+      "say": "Tap 3 dots, then tap the first dot again to close it."
+    },
+    {
+      "type": "number",
+      "question": "How many vertices does a triangle have?",
+      "answer": 3,
+      "explain": "3 sides, 3 corners.",
+      "skill": "geo.shapes",
+      "say": "How many vertices does a triangle have?"
+    },
+    {
+      "type": "widget",
+      "widget": "shape-builder",
+      "md": "Make a shape with **4 sides**.",
+      "props": {
+        "mode": "build"
+      },
+      "goal": {
+        "type": "sides",
+        "value": 4,
+        "hint": "Tap 4 corner dots, then the first dot."
+      },
+      "say": "Make a shape with 4 sides."
+    },
+    {
+      "type": "quiz",
+      "question": "A shape with 4 sides and 4 vertices is a...",
+      "choices": [
+        "triangle",
+        "quadrilateral",
+        "pentagon"
+      ],
+      "answer": 1,
+      "explain": "Quad means 4.",
+      "skill": "geo.shapes",
+      "say": "A shape with 4 sides and 4 vertices is a.."
+    },
+    {
+      "type": "widget",
+      "widget": "shape-builder",
+      "md": "Make a shape with **5 sides**.",
+      "props": {
+        "mode": "build"
+      },
+      "goal": {
+        "type": "sides",
+        "value": 5,
+        "hint": "Five corner dots, then tap the first dot. Try a house shape!"
+      },
+      "say": "Make a shape with 5 sides."
+    },
+    {
+      "type": "number",
+      "question": "A pentagon has how many sides?",
+      "answer": 5,
+      "explain": "Penta means 5.",
+      "skill": "geo.shapes",
+      "say": "A pentagon has how many sides?"
+    },
+    {
+      "type": "quiz",
+      "question": "In a polygon, the number of sides and the number of vertices are...",
+      "choices": [
+        "always the same",
+        "always different"
+      ],
+      "answer": 0,
+      "explain": "Each side ends at a vertex.",
+      "skill": "geo.shapes",
+      "say": "In a polygon, the number of sides and the number of vertices are.."
+    },
+    {
+      "type": "widget",
+      "widget": "shape-builder",
+      "md": "Make a **hexagon**: 6 sides.",
+      "props": {
+        "mode": "build"
+      },
+      "goal": {
+        "type": "sides",
+        "value": 6,
+        "hint": "Six corners. Go around in a ring and close it."
+      },
+      "say": "Make a hexagon: 6 sides."
+    },
+    {
+      "type": "quiz",
+      "question": "Which shape has 6 vertices?",
+      "choices": [
+        "hexagon",
+        "pentagon",
+        "square"
+      ],
+      "answer": 0,
+      "explain": "Hexa means 6.",
+      "skill": "geo.shapes",
+      "say": "Which shape has 6 vertices?"
+    },
+    {
+      "type": "text",
+      "md": "## Shape builder!\n\nCount the sides. Count the vertices. They match!",
+      "say": "Shape builder!. Count the sides. Count the vertices. They match!"
+    }
+  ]
+}
