@@ -2,9 +2,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { chunk, rowsOf, paginateRows, CONTENT_HEIGHT, parseSeed, newSeed } from '../src/lib/printables/pages.js'
-import { mathSheet, mathProblems, problemSize, keyAnswer, paperPrompt, MAX_PROBLEMS } from '../src/lib/printables/math.js'
+import { mathSheet, mathProblems, problemSize, keyAnswer, paperPrompt, pictureWords, MAX_PROBLEMS } from '../src/lib/printables/math.js'
 import { factSheet, factGrid, factPool, pickFacts, MAD_MINUTE } from '../src/lib/printables/facts.js'
-import { spellingWeek, spellingLessons, handwritingRows, handwritingPages, wrapWords, charsPerLine, paperQuestions, questionPages, questionHeight, SPELLING_WEEKS, READING_PASSAGES, lessonFile } from '../src/lib/printables/literacy.js'
+import { spellingWeek, spellingLessons, handwritingRows, handwritingPages, wrapWords, charsPerLine, paperQuestions, questionPages, questionHeight, passagePages, paragraphHeight, SPELLING_WEEKS, READING_PASSAGES, lessonFile } from '../src/lib/printables/literacy.js'
 import { planWeek, personalEntries } from '../src/lib/printables/plan.js'
 import { IMPLEMENTED, generateItem } from '../src/lib/mathgen/index.js'
 import { checkAnswer } from '../src/lib/mathgen/item.js'
@@ -42,6 +42,46 @@ test('every skill and level fits a page, with a key answer that grades right', (
     assert.ok(key && !key.includes('undefined') && !key.includes(emDash), `${item.id} key ${key}`)
     assert.ok(!paperPrompt(item).includes(emDash))
   }
+})
+
+test('newer displays get their own paper size and picture choices are named in the key', () => {
+  const seen = new Set()
+  for (const skill of IMPLEMENTED) for (const level of [1, 2, 3, 4]) for (let seed = 0; seed < 40; seed++) {
+    const item = generateItem(skill, level, seed)
+    const kind = item.display?.kind
+    if (['area', 'compose', 'estimate'].includes(kind)) {
+      seen.add(kind)
+      assert.ok(problemSize(item).height >= 2.4, `${item.id} ${kind} has room for its picture`)
+    }
+    if (item.answerType === 'choice' && item.choices.some(c => c.display)) {
+      seen.add('picture choices')
+      for (const c of item.choices) if (c.display) assert.ok(pictureWords(c.display), `${item.id} names a ${c.display.kind} choice`)
+      assert.match(keyAnswer(item), /^[a-f]\) \S/, `${item.id} key ${keyAnswer(item)}`)
+    }
+  }
+  assert.deepEqual([...seen].sort(), ['area', 'compose', 'estimate', 'picture choices'])
+  assert.equal(pictureWords({ kind: 'solid', solid: 'rect_prism' }), 'rectangular prism')
+  assert.equal(pictureWords({ kind: 'fraction', parts: 8, shaded: 0, unequal: true }), '8 unequal parts')
+})
+
+test('every newer skill fills a sheet at every level without wasting paper', () => {
+  const NEW = ['money.notation', 'add2.multi', 'meas.estimate', 'meas.area', 'geo.solids', 'geo.compose', 'frac.compare', 'fin.earn', 'fin.save_spend', 'fin.bank', 'fin.borrow', 'fin.producers']
+  for (const skill of NEW) {
+    assert.ok(IMPLEMENTED.includes(skill), skill)
+    for (const level of [1, 2, 3, 4]) {
+      // A scene is only a label, so its problems still differ by their choices.
+      const sheet = mathSheet([{ skill, level }], 12, 77)
+      assert.equal(sheet.items.length, 12, `${skill} L${level}`)
+      for (const page of sheet.pages) assert.ok(page.reduce((sum, row) => sum + row.height, 0) <= CONTENT_HEIGHT + 1e-9)
+      sheet.items.forEach((item, i) => assert.ok(sheet.keyPages.flat()[i].answer.trim(), `${skill} L${level} key ${i + 1}`))
+    }
+  }
+  // Short word choices under a half-width picture keep it half width.
+  const cut = generateItem('geo.compose', 3, 1)
+  if (cut.answerType === 'choice') assert.equal(problemSize(cut).span, 1)
+  // Four numbers stacked to add: three rows of them on a page.
+  const four = mathSheet([{ skill: 'add2.multi', level: 4 }], 12, 77)
+  assert.ok(four.pages[0].length >= 3, `add2.multi L4 rows on page 1: ${four.pages[0].length}`)
 })
 
 test('a math sheet is a pure function of its settings and seed', () => {
@@ -155,6 +195,9 @@ test('every reading passage prints its questions with an answer for each', () =>
     const content = json(lessonFile('reading-2', n))
     const qs = paperQuestions(content)
     assert.equal(qs.length, content.questions.length, `passage ${n}`)
+    const parts = passagePages(content.passage, CONTENT_HEIGHT, 'words to know')
+    assert.deepEqual(parts.flat(), content.passage, `passage ${n} keeps every paragraph in order`)
+    for (const part of parts) assert.ok(part.length === 1 || part.reduce((sum, p) => sum + paragraphHeight(p.text), 0) <= CONTENT_HEIGHT, `passage ${n} part fits`)
     const pages = questionPages(qs, CONTENT_HEIGHT)
     assert.deepEqual(pages.flat(), qs, `passage ${n} keeps every question in order`)
     for (const page of pages) assert.ok(page.reduce((sum, q) => sum + questionHeight(q), 0) <= CONTENT_HEIGHT, `passage ${n} page fits`)

@@ -40,6 +40,14 @@ try {
   assert.equal(await page.locator('.print-sheets').innerText(), first, 'the same sheet number prints the same sheet')
   await page.getByRole('button', { name: 'New problems' }).click()
   await page.waitForFunction(() => !document.querySelector('.print-sheets').innerText.includes('Sheet 4821'))
+  // Newer skills: area, composed shapes, estimates, picture choices of solids and fractions.
+  for (const level of [1, 2, 3, 4]) {
+    for (const skill of ['meas.area', 'geo.compose', 'meas.estimate', 'frac.compare', 'geo.solids', 'money.notation', 'add2.multi', 'fin.earn', 'fin.bank']) await open(`skills=${skill}&level=${level}&n=8&seed=77`)
+  }
+  await open('skills=geo.solids&level=1&n=6&seed=2')
+  assert.match(await pages().last().innerText(), /\b[a-c]\) (cube|rectangular prism|cylinder|cone|sphere|triangular prism|pyramid)/)
+  await open('skills=meas.area&level=1&n=6&seed=2')
+  assert.equal(await page.locator('.ps-pic [data-testid=area]').count(), 6)
   assert.equal(await open('sheet=facts&set=times&tables=2,5&layout=mad&seed=8'), 2)
   assert.equal(await open('sheet=facts&set=add20&n=40&seed=3'), 3)
   assert.equal(await open('sheet=grid&kind=addition&fill=some&seed=3'), 2)
@@ -51,6 +59,7 @@ try {
   assert.equal(await open('sheet=handwriting&source=blank&pages=2'), 2)
   assert.ok(await open('sheet=passage&passage=1') >= 3)
   assert.match(await pages().last().innerText(), /Answer key: The Pancake Surprise/)
+  for (const n of [91, 105, 120]) assert.ok(await open(`sheet=passage&passage=${n}`) >= 3, `passage ${n}`)
   assert.equal(await open('sheet=log&start=2027-01-06'), 1)
   assert.match(await pages().first().innerText(), /week of Jan 4/)
   assert.equal(await open('sheet=report'), 1)
