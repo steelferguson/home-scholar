@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Money Words",
+  "icon": "🔤",
+  "lang": "en",
+  "unit": "Money and Work",
+  "kind": "words",
+  "skills": [
+    "soc.econ.needs-wants",
+    "soc.econ.goods-services",
+    "soc.econ.producers-consumers",
+    "soc.econ.work-income",
+    "soc.econ.scarcity",
+    "soc.econ.saving"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "need"
+    },
+    {
+      "es": "goods"
+    },
+    {
+      "es": "producer"
+    },
+    {
+      "es": "income"
+    },
+    {
+      "es": "scarcity"
+    },
+    {
+      "es": "deposit"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "soc.econ.needs-wants",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "need"
+          },
+          "right": {
+            "emoji": "💧",
+            "label": "must have to live"
+          }
+        },
+        {
+          "left": {
+            "label": "want"
+          },
+          "right": {
+            "emoji": "🎈",
+            "label": "nice to have"
+          }
+        },
+        {
+          "left": {
+            "label": "choice"
+          },
+          "right": {
+            "emoji": "🤔",
+            "label": "picking one thing"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.econ.goods-services",
+      "prompt": "Match each word to an example.",
+      "pairs": [
+        {
+          "left": {
+            "label": "goods"
+          },
+          "right": {
+            "emoji": "🍎",
+            "label": "apples and books"
+          }
+        },
+        {
+          "left": {
+            "label": "service"
+          },
+          "right": {
+            "emoji": "💇",
+            "label": "a haircut"
+          }
+        },
+        {
+          "left": {
+            "label": "store"
+          },
+          "right": {
+            "emoji": "🛒",
+            "label": "where goods are sold"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.econ.producers-consumers",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "producer"
+          },
+          "right": {
+            "emoji": "🧑‍🌾",
+            "label": "makes or grows things"
+          }
+        },
+        {
+          "left": {
+            "label": "consumer"
+          },
+          "right": {
+            "emoji": "🛍️",
+            "label": "buys and uses things"
+          }
+        },
+        {
+          "left": {
+            "label": "market"
+          },
+          "right": {
+            "emoji": "🏪",
+            "label": "where people buy and sell"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.econ.saving",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "deposit"
+          },
+          "right": {
+            "emoji": "⬇️",
+            "label": "put money in"
+          }
+        },
+        {
+          "left": {
+            "label": "withdrawal"
+          },
+          "right": {
+            "emoji": "⬆️",
+            "label": "take money out"
+          }
+        },
+        {
+          "left": {
+            "label": "bank"
+          },
+          "right": {
+            "emoji": "🏦",
+            "label": "keeps money safe"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.econ.work-income",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "income"
+          },
+          "right": {
+            "emoji": "💵",
+            "label": "money earned from work"
+          }
+        },
+        {
+          "left": {
+            "label": "job"
+          },
+          "right": {
+            "emoji": "💼",
+            "label": "work people do"
+          }
+        },
+        {
+          "left": {
+            "label": "earn"
+          },
+          "right": {
+            "emoji": "🪙",
+            "label": "get money for work"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.scarcity",
+      "prompt": "What does scarcity mean?",
+      "choices": [
+        {
+          "emoji": "🎉",
+          "label": "more than enough"
+        },
+        {
+          "emoji": "😴",
+          "label": "too tired to play"
+        },
+        {
+          "emoji": "🤏",
+          "label": "not enough for everyone"
+        }
+      ],
+      "answer": 2,
+      "why": "Scarcity means we must choose."
+    }
+  ]
+}

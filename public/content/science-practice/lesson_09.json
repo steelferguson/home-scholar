@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Push or Pull?",
+  "icon": "🛒",
+  "lang": "en",
+  "unit": "Force, Motion and Sound",
+  "kind": "practice",
+  "skills": [
+    "sci.force.push-pull",
+    "sci.force.strength"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "push"
+    },
+    {
+      "es": "pull"
+    },
+    {
+      "es": "force"
+    },
+    {
+      "es": "kick"
+    },
+    {
+      "es": "tug"
+    },
+    {
+      "es": "move"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "sci.force.push-pull",
+      "prompt": "Sort them. Push or pull?",
+      "bins": [
+        "Push",
+        "Pull"
+      ],
+      "items": [
+        {
+          "word": "⚽ kick a ball",
+          "bin": "Push"
+        },
+        {
+          "word": "🛒 move a cart away",
+          "bin": "Push"
+        },
+        {
+          "word": "🎯 throw a ball",
+          "bin": "Push"
+        },
+        {
+          "word": "🧺 drag a basket close",
+          "bin": "Pull"
+        },
+        {
+          "word": "🪢 tug a rope",
+          "bin": "Pull"
+        },
+        {
+          "word": "🧊 open the fridge door",
+          "bin": "Pull"
+        }
+      ],
+      "why": "A push moves things away. A pull moves things closer."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.push-pull",
+      "prompt": "You zip up your coat. Is that a push or a pull?",
+      "picture": "🧥",
+      "choices": [
+        {
+          "label": "a pull"
+        },
+        {
+          "label": "a push"
+        }
+      ],
+      "answer": 0,
+      "why": "You pull the zipper up toward you."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.force.push-pull",
+      "text": "A force can make a rolling ball stop.",
+      "picture": "⚽",
+      "answer": true,
+      "why": "Forces can start, stop, speed up, slow down or turn things."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.push-pull",
+      "prompt": "What is a force?",
+      "choices": [
+        {
+          "emoji": "🌈",
+          "label": "a color"
+        },
+        {
+          "emoji": "👐",
+          "label": "a push or a pull"
+        },
+        {
+          "emoji": "🎵",
+          "label": "a song"
+        }
+      ],
+      "answer": 1,
+      "why": "Every force is a push or a pull."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.force.push-pull",
+      "prompt": "Pick the word that fits.",
+      "sentence": "A magnet can ___ a paper clip without touching it.",
+      "choices": [
+        "pull",
+        "melt",
+        "paint"
+      ],
+      "answer": 0,
+      "why": "Magnets pull some metal things toward them."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.strength",
+      "prompt": "You kick a ball softly, then hard. Which one goes farther?",
+      "choices": [
+        {
+          "emoji": "💥",
+          "label": "the hard kick"
+        },
+        {
+          "emoji": "🪶",
+          "label": "the soft kick"
+        },
+        {
+          "emoji": "🤷",
+          "label": "they go the same"
+        }
+      ],
+      "answer": 0,
+      "why": "A stronger push makes a bigger change."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.force.strength",
+      "text": "An empty wagon needs a bigger pull than a wagon full of rocks.",
+      "answer": false,
+      "why": "Heavy things need more force. The full wagon needs the bigger pull."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.strength",
+      "prompt": "Which is hardest to push across the floor?",
+      "choices": [
+        {
+          "emoji": "🛋️",
+          "label": "a big couch"
+        },
+        {
+          "emoji": "🧸",
+          "label": "a teddy bear"
+        },
+        {
+          "emoji": "📄",
+          "label": "a sheet of paper"
+        }
+      ],
+      "answer": 0,
+      "why": "Heavy things need a bigger push to move."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.strength",
+      "prompt": "You push a toy car to the left. Which way does it go?",
+      "choices": [
+        {
+          "emoji": "➡️",
+          "label": "right"
+        },
+        {
+          "emoji": "⬆️",
+          "label": "up"
+        },
+        {
+          "emoji": "⬅️",
+          "label": "left"
+        }
+      ],
+      "answer": 2,
+      "why": "Things move the way they are pushed."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.force.strength",
+      "prompt": "Pick the word that fits.",
+      "sentence": "A gentle tap moves a ball a ___ bit.",
+      "choices": [
+        "huge",
+        "heavy",
+        "little"
+      ],
+      "answer": 2,
+      "why": "A small push makes a small change."
+    }
+  ]
+}

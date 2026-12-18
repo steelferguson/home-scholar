@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Weather Wise",
+  "icon": "🌦️",
+  "lang": "en",
+  "unit": "Earth and Space",
+  "kind": "practice",
+  "skills": [
+    "sci.earth.weather",
+    "sci.earth.resources"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "weather"
+    },
+    {
+      "es": "thermometer"
+    },
+    {
+      "es": "storm"
+    },
+    {
+      "es": "rain"
+    },
+    {
+      "es": "reuse"
+    },
+    {
+      "es": "recycle"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.weather",
+      "prompt": "What tool tells how hot or cold it is?",
+      "choices": [
+        {
+          "emoji": "🧭",
+          "label": "a wind vane"
+        },
+        {
+          "emoji": "🔍",
+          "label": "a magnifying glass"
+        },
+        {
+          "emoji": "🌡️",
+          "label": "a thermometer"
+        }
+      ],
+      "answer": 2,
+      "why": "A thermometer measures temperature."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.weather",
+      "text": "A rain gauge catches rain so we can measure it.",
+      "picture": "🌧️",
+      "answer": true,
+      "why": "You can see how much rain fell."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.weather",
+      "prompt": "It is hot and sunny. Which is the best plan?",
+      "picture": "☀️",
+      "choices": [
+        {
+          "emoji": "🧣",
+          "label": "a scarf and mittens"
+        },
+        {
+          "emoji": "🧢",
+          "label": "a hat and water"
+        },
+        {
+          "emoji": "☔",
+          "label": "boots and a raincoat"
+        }
+      ],
+      "answer": 1,
+      "why": "Hot weather needs shade, a hat and lots of water."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.earth.weather",
+      "prompt": "Put them in order: a storm comes.",
+      "items": [
+        {
+          "emoji": "☁️",
+          "label": "dark clouds roll in"
+        },
+        {
+          "emoji": "⚡",
+          "label": "thunder and lightning"
+        },
+        {
+          "emoji": "🌧️",
+          "label": "heavy rain"
+        },
+        {
+          "emoji": "🌈",
+          "label": "the sky clears"
+        }
+      ],
+      "why": "Storms come and go."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.earth.weather",
+      "prompt": "Sort them. What would you wear?",
+      "bins": [
+        "Rainy day",
+        "Sunny day"
+      ],
+      "items": [
+        {
+          "word": "☔ umbrella",
+          "bin": "Rainy day"
+        },
+        {
+          "word": "🥾 rain boots",
+          "bin": "Rainy day"
+        },
+        {
+          "word": "🕶️ sunglasses",
+          "bin": "Sunny day"
+        },
+        {
+          "word": "🧢 sun hat",
+          "bin": "Sunny day"
+        }
+      ],
+      "why": "Weather helps us pick our clothes."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.earth.weather",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Grown-ups watch the weather ___ to get ready for storms.",
+      "choices": [
+        "candy",
+        "shoes",
+        "news"
+      ],
+      "answer": 2,
+      "why": "Weather reports warn us about severe weather."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.resources",
+      "prompt": "Which is reusing?",
+      "choices": [
+        {
+          "emoji": "🗑️",
+          "label": "throwing the jar away"
+        },
+        {
+          "emoji": "🔨",
+          "label": "smashing the jar"
+        },
+        {
+          "emoji": "🫙",
+          "label": "using a jar again to hold crayons"
+        }
+      ],
+      "answer": 2,
+      "why": "Reusing means using something again."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.resources",
+      "text": "Turning off lights when you leave a room helps take care of Earth.",
+      "picture": "💡",
+      "answer": true,
+      "why": "Using less saves resources."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.resources",
+      "prompt": "Which natural resource do we breathe?",
+      "choices": [
+        {
+          "emoji": "🪨",
+          "label": "rock"
+        },
+        {
+          "emoji": "🌳",
+          "label": "wood"
+        },
+        {
+          "emoji": "💨",
+          "label": "air"
+        }
+      ],
+      "answer": 2,
+      "why": "Clean air is a natural resource."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.earth.resources",
+      "prompt": "Sort them. Helps Earth or hurts Earth?",
+      "bins": [
+        "Helps",
+        "Hurts"
+      ],
+      "items": [
+        {
+          "word": "♻️ recycle cans",
+          "bin": "Helps"
+        },
+        {
+          "word": "🌳 plant a tree",
+          "bin": "Helps"
+        },
+        {
+          "word": "🚯 litter in a park",
+          "bin": "Hurts"
+        },
+        {
+          "word": "🚰 leave water running",
+          "bin": "Hurts"
+        }
+      ],
+      "why": "Small choices help take care of Earth."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.resources",
+      "prompt": "What is a house made of wood made from?",
+      "choices": [
+        {
+          "emoji": "🌳",
+          "label": "trees"
+        },
+        {
+          "emoji": "🐟",
+          "label": "fish"
+        },
+        {
+          "emoji": "☁️",
+          "label": "clouds"
+        }
+      ],
+      "answer": 0,
+      "why": "Wood comes from trees, a natural resource."
+    }
+  ]
+}

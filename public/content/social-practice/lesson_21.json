@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Heroes on a Timeline",
+  "icon": "🎖️",
+  "lang": "en",
+  "unit": "Long Ago",
+  "kind": "practice",
+  "skills": [
+    "soc.hist.figures",
+    "soc.hist.timelines"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "Washington"
+    },
+    {
+      "es": "Lincoln"
+    },
+    {
+      "es": "Houston"
+    },
+    {
+      "es": "Earhart"
+    },
+    {
+      "es": "King"
+    },
+    {
+      "es": "Marshall"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "soc.hist.figures",
+      "prompt": "Match each person to what they did.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "🎖️",
+            "label": "George Washington"
+          },
+          "right": {
+            "label": "first President"
+          }
+        },
+        {
+          "left": {
+            "emoji": "⭐",
+            "label": "Sam Houston"
+          },
+          "right": {
+            "label": "led Texas to independence"
+          }
+        },
+        {
+          "left": {
+            "emoji": "✈️",
+            "label": "Amelia Earhart"
+          },
+          "right": {
+            "label": "flew alone across an ocean"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.figures",
+      "prompt": "Which President kept the country together during the Civil War and worked to end slavery?",
+      "choices": [
+        {
+          "emoji": "🎩",
+          "label": "Abraham Lincoln"
+        },
+        {
+          "emoji": "🎖️",
+          "label": "George Washington"
+        },
+        {
+          "emoji": "⭐",
+          "label": "Sam Houston"
+        }
+      ],
+      "answer": 0,
+      "why": "Abraham Lincoln was the 16th President."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.hist.figures",
+      "text": "Martin Luther King Jr. gave speeches about fairness and peace.",
+      "picture": "🕊️",
+      "answer": true,
+      "why": "He worked in peaceful ways so all people would be treated fairly."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.figures",
+      "prompt": "Who became the first African American judge on the Supreme Court?",
+      "choices": [
+        {
+          "emoji": "✈️",
+          "label": "Amelia Earhart"
+        },
+        {
+          "emoji": "🎩",
+          "label": "Abraham Lincoln"
+        },
+        {
+          "emoji": "⚖️",
+          "label": "Thurgood Marshall"
+        }
+      ],
+      "answer": 2,
+      "why": "Thurgood Marshall fought for fair laws."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.figures",
+      "prompt": "Which Texas city is named after Sam Houston?",
+      "choices": [
+        {
+          "emoji": "🌆",
+          "label": "Houston"
+        },
+        {
+          "emoji": "🏛️",
+          "label": "Austin"
+        },
+        {
+          "emoji": "🏰",
+          "label": "San Antonio"
+        }
+      ],
+      "answer": 0,
+      "why": "The city of Houston is named for him."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "soc.hist.timelines",
+      "prompt": "Put these in order, first to last.",
+      "items": [
+        {
+          "emoji": "📜",
+          "label": "the United States says it is free (1776)"
+        },
+        {
+          "emoji": "⭐",
+          "label": "Texas wins independence (1836)"
+        },
+        {
+          "emoji": "✈️",
+          "label": "the first airplane flight (1903)"
+        }
+      ],
+      "why": "Smaller year numbers happened first."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.timelines",
+      "prompt": "Amelia Earhart flew across the Atlantic in 1932. People walked on the Moon in 1969. Which came first?",
+      "choices": [
+        {
+          "emoji": "✈️",
+          "label": "Earhart's flight"
+        },
+        {
+          "emoji": "🌕",
+          "label": "the Moon walk"
+        }
+      ],
+      "answer": 0,
+      "why": "1932 is a smaller number than 1969, so it came first."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.timelines",
+      "prompt": "Which comes first on a timeline of one day?",
+      "choices": [
+        {
+          "emoji": "🌅",
+          "label": "morning"
+        },
+        {
+          "emoji": "🌙",
+          "label": "night"
+        },
+        {
+          "emoji": "🌇",
+          "label": "evening"
+        }
+      ],
+      "answer": 0,
+      "why": "Morning comes first, then evening, then night."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.timelines",
+      "prompt": "A timeline of your life starts with...",
+      "choices": [
+        {
+          "emoji": "👶",
+          "label": "when you were born"
+        },
+        {
+          "emoji": "🧑",
+          "label": "when you grow up"
+        },
+        {
+          "emoji": "🎒",
+          "label": "today"
+        }
+      ],
+      "answer": 0,
+      "why": "The first thing in your life goes first."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "soc.hist.timelines",
+      "prompt": "Put your week in order.",
+      "items": [
+        {
+          "label": "Sunday"
+        },
+        {
+          "label": "Monday"
+        },
+        {
+          "label": "Tuesday"
+        },
+        {
+          "label": "Wednesday"
+        }
+      ],
+      "why": "The days of the week come in order."
+    }
+  ]
+}

@@ -14,7 +14,8 @@ const DEFAULT_HINT = 'Do the activity first, then tap Next.'
 // onSkillResults(results) is called once, on the first Finish of this visit,
 // with the first answer on each quiz and number step that carries a skill
 // (kidLessonSkillResults). "Look again" and a second Finish do not repeat it.
-export default function KidLessonPlayer({ title, steps, current, goTo, isCompleted, onMarkComplete, onExit, onSkillResults }) {
+// log is passed to the activity card's science log (InvestigationLog).
+export default function KidLessonPlayer({ title, steps, current, goTo, isCompleted, onMarkComplete, onExit, onSkillResults, log }) {
   const [met, setMet] = useState(() => new Set())
   const [nudge, setNudge] = useState(0) // bumps when a locked Next is tapped
   const [finished, setFinished] = useState(false)
@@ -79,7 +80,7 @@ export default function KidLessonPlayer({ title, steps, current, goTo, isComplet
           <SayButton text={step.say} />
         </div>}
         <div className="flex-1" key={current}>
-          <KidStep step={step} onState={onState} onSolved={() => markMet(current)}
+          <KidStep step={step} onState={onState} onSolved={() => markMet(current)} log={log}
             onAnswer={correct => { if (!(current in firstTries.current)) firstTries.current[current] = correct }} />
         </div>
       </main>

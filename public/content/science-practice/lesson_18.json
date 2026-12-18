@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Water Moves the Land",
+  "icon": "🏞️",
+  "lang": "en",
+  "unit": "Earth and Space",
+  "kind": "practice",
+  "skills": [
+    "sci.earth.water-land",
+    "sci.earth.moon-stars"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "river"
+    },
+    {
+      "es": "ocean"
+    },
+    {
+      "es": "lake"
+    },
+    {
+      "es": "canyon"
+    },
+    {
+      "es": "dune"
+    },
+    {
+      "es": "rain"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "sci.earth.water-land",
+      "prompt": "Sort them. Salty or fresh water?",
+      "bins": [
+        "Salty",
+        "Fresh"
+      ],
+      "items": [
+        {
+          "word": "🌊 ocean",
+          "bin": "Salty"
+        },
+        {
+          "word": "🏞️ river",
+          "bin": "Fresh"
+        },
+        {
+          "word": "🛶 lake",
+          "bin": "Fresh"
+        },
+        {
+          "word": "🐸 pond",
+          "bin": "Fresh"
+        }
+      ],
+      "why": "Oceans are salty. Most rivers, lakes and ponds are fresh."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.earth.water-land",
+      "prompt": "Put them in order: how a canyon forms.",
+      "items": [
+        {
+          "emoji": "🏞️",
+          "label": "a river flows over the land"
+        },
+        {
+          "emoji": "🪨",
+          "label": "the water carries away bits of rock"
+        },
+        {
+          "emoji": "🏜️",
+          "label": "a deep canyon, after a very long time"
+        }
+      ],
+      "why": "Moving water wears the land away, bit by bit."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.water-land",
+      "text": "Waves can wash sand away from a beach.",
+      "picture": "🏖️",
+      "answer": true,
+      "why": "Moving water moves sand."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.earth.water-land",
+      "prompt": "Put them in order: where rain comes from.",
+      "items": [
+        {
+          "emoji": "☀️",
+          "label": "the Sun warms water"
+        },
+        {
+          "emoji": "⬆️",
+          "label": "water rises into the air"
+        },
+        {
+          "emoji": "☁️",
+          "label": "clouds form"
+        },
+        {
+          "emoji": "🌧️",
+          "label": "rain falls"
+        }
+      ],
+      "why": "Then it all happens again!"
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.water-land",
+      "prompt": "Waves wash up and down the beach. What do they move?",
+      "choices": [
+        {
+          "emoji": "🌳",
+          "label": "trees"
+        },
+        {
+          "emoji": "🏠",
+          "label": "houses"
+        },
+        {
+          "emoji": "🏖️",
+          "label": "sand"
+        }
+      ],
+      "answer": 2,
+      "why": "Waves carry sand up and down the shore."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.earth.water-land",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Most of Earth is covered by ___.",
+      "choices": [
+        "water",
+        "sand",
+        "ice cream"
+      ],
+      "answer": 0,
+      "why": "Oceans cover most of Earth."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.moon-stars",
+      "prompt": "Which one makes its own light?",
+      "choices": [
+        {
+          "emoji": "🌙",
+          "label": "the Moon"
+        },
+        {
+          "emoji": "🪞",
+          "label": "a mirror"
+        },
+        {
+          "emoji": "☀️",
+          "label": "the Sun"
+        }
+      ],
+      "answer": 2,
+      "why": "The Moon and a mirror only bounce light. The Sun makes it."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.moon-stars",
+      "text": "We see stars best at night.",
+      "picture": "⭐",
+      "answer": true,
+      "why": "In the day, the bright Sun hides them."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.moon-stars",
+      "prompt": "Which Moon shape is a crescent?",
+      "choices": [
+        {
+          "emoji": "🌙",
+          "label": "thin and curved"
+        },
+        {
+          "emoji": "🌕",
+          "label": "a whole circle"
+        },
+        {
+          "emoji": "🌓",
+          "label": "half a circle"
+        }
+      ],
+      "answer": 0,
+      "why": "A crescent looks like a thin smile."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.moon-stars",
+      "prompt": "What are stars?",
+      "choices": [
+        {
+          "emoji": "💡",
+          "label": "lights on poles"
+        },
+        {
+          "emoji": "🪨",
+          "label": "rocks on the Moon"
+        },
+        {
+          "emoji": "☀️",
+          "label": "suns very far away"
+        }
+      ],
+      "answer": 2,
+      "why": "Stars are suns, like our Sun, but far away."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.earth.moon-stars",
+      "prompt": "Pick the word that fits.",
+      "sentence": "One trip of the Moon around Earth takes about a ___.",
+      "choices": [
+        "minute",
+        "month",
+        "year"
+      ],
+      "answer": 1,
+      "why": "It takes about a month to go around."
+    }
+  ]
+}

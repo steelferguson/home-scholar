@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Sound Lab",
+  "icon": "🔊",
+  "lang": "en",
+  "unit": "Force, Motion and Sound",
+  "kind": "practice",
+  "skills": [
+    "sci.force.pitch-volume",
+    "sci.force.sound"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "sound"
+    },
+    {
+      "es": "pitch"
+    },
+    {
+      "es": "vibration"
+    },
+    {
+      "es": "loud"
+    },
+    {
+      "es": "soft"
+    },
+    {
+      "es": "drum"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "sci.force.pitch-volume",
+      "prompt": "You tap a drum very gently. The sound is...",
+      "picture": "🥁",
+      "choices": [
+        {
+          "emoji": "📢",
+          "label": "loud"
+        },
+        {
+          "emoji": "🔇",
+          "label": "silent forever"
+        },
+        {
+          "emoji": "🤫",
+          "label": "soft"
+        }
+      ],
+      "answer": 2,
+      "why": "A gentle tap makes a small vibration and a soft sound."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.force.pitch-volume",
+      "text": "A long, loose string sounds higher than a short, tight one.",
+      "picture": "🎻",
+      "answer": false,
+      "why": "Short, tight strings sound higher. Long, loose strings sound lower."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.force.pitch-volume",
+      "prompt": "Sort the sounds. High or low?",
+      "bins": [
+        "High",
+        "Low"
+      ],
+      "items": [
+        {
+          "word": "🐭 mouse squeak",
+          "bin": "High"
+        },
+        {
+          "word": "🐦 bird tweet",
+          "bin": "High"
+        },
+        {
+          "word": "🔔 tiny bell",
+          "bin": "High"
+        },
+        {
+          "word": "🐻 bear growl",
+          "bin": "Low"
+        },
+        {
+          "word": "🚢 ship horn",
+          "bin": "Low"
+        },
+        {
+          "word": "🐘 elephant rumble",
+          "bin": "Low"
+        }
+      ],
+      "why": "High sounds are squeaky. Low sounds are deep."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.force.pitch-volume",
+      "prompt": "Pick the word that fits.",
+      "sentence": "To make a band play higher, make it ___.",
+      "choices": [
+        "looser",
+        "tighter",
+        "longer"
+      ],
+      "answer": 1,
+      "why": "Tighter bands vibrate faster and sound higher."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.pitch-volume",
+      "prompt": "Which sound is the loudest?",
+      "choices": [
+        {
+          "emoji": "🎆",
+          "label": "fireworks"
+        },
+        {
+          "emoji": "🐈",
+          "label": "a cat purring"
+        },
+        {
+          "emoji": "🕰️",
+          "label": "a clock ticking"
+        }
+      ],
+      "answer": 0,
+      "why": "Fireworks make big vibrations."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.sound",
+      "prompt": "What makes the sound when you pluck a rubber band?",
+      "choices": [
+        {
+          "emoji": "〰️",
+          "label": "the band vibrating"
+        },
+        {
+          "emoji": "🎨",
+          "label": "the band's color"
+        },
+        {
+          "emoji": "📏",
+          "label": "the band's length only"
+        }
+      ],
+      "answer": 0,
+      "why": "The band shakes back and forth and makes sound."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.force.sound",
+      "text": "You can make sound without anything vibrating.",
+      "answer": false,
+      "why": "Every sound comes from something vibrating."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.sound",
+      "prompt": "Rice on a drum jumps when you bang a pot nearby. Why?",
+      "picture": "🍚",
+      "choices": [
+        {
+          "emoji": "〰️",
+          "label": "sound vibrations shake the drum"
+        },
+        {
+          "emoji": "🌬️",
+          "label": "a breeze"
+        },
+        {
+          "emoji": "🧲",
+          "label": "a magnet"
+        }
+      ],
+      "answer": 0,
+      "why": "Sound travels through the air and makes the drum skin shake."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.force.sound",
+      "prompt": "Pick the word that fits.",
+      "sentence": "We hear sounds with our ___.",
+      "choices": [
+        "elbows",
+        "knees",
+        "ears"
+      ],
+      "answer": 2,
+      "why": "Sound travels to your ears."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.force.sound",
+      "prompt": "Sort them. Does it make sound by vibrating?",
+      "bins": [
+        "Makes sound",
+        "No sound"
+      ],
+      "items": [
+        {
+          "word": "🔔 a ringing bell",
+          "bin": "Makes sound"
+        },
+        {
+          "word": "🎸 a plucked string",
+          "bin": "Makes sound"
+        },
+        {
+          "word": "🗣️ talking",
+          "bin": "Makes sound"
+        },
+        {
+          "word": "🪨 a still rock",
+          "bin": "No sound"
+        },
+        {
+          "word": "📕 a closed book on a shelf",
+          "bin": "No sound"
+        }
+      ],
+      "why": "Things make sound when they vibrate."
+    }
+  ]
+}

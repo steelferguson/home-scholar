@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Melt and Freeze",
+  "icon": "🍦",
+  "lang": "en",
+  "unit": "Matter",
+  "kind": "practice",
+  "skills": [
+    "sci.matter.heat-cool",
+    "sci.matter.states"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "melt"
+    },
+    {
+      "es": "freeze"
+    },
+    {
+      "es": "heat"
+    },
+    {
+      "es": "cool"
+    },
+    {
+      "es": "ice"
+    },
+    {
+      "es": "water"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.heat-cool",
+      "prompt": "You leave a snowman out on a warm, sunny day. What happens?",
+      "picture": "⛄",
+      "choices": [
+        {
+          "emoji": "💧",
+          "label": "it melts"
+        },
+        {
+          "emoji": "❄️",
+          "label": "it gets bigger"
+        },
+        {
+          "emoji": "🪨",
+          "label": "it turns to rock"
+        }
+      ],
+      "answer": 0,
+      "why": "Heat from the Sun melts the snow into water."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.matter.heat-cool",
+      "prompt": "Put them in order: ice in a warm room.",
+      "items": [
+        {
+          "emoji": "🧊",
+          "label": "hard ice cube"
+        },
+        {
+          "emoji": "💦",
+          "label": "ice getting wet"
+        },
+        {
+          "emoji": "💧",
+          "label": "a puddle of water"
+        }
+      ],
+      "why": "Heat melts the ice a little at a time until it is all water."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.heat-cool",
+      "text": "Melted ice is still water.",
+      "picture": "💧",
+      "answer": true,
+      "why": "Melting changes it from solid to liquid. It is the same stuff."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.heat-cool",
+      "prompt": "Where should you put juice to make a juice pop?",
+      "choices": [
+        {
+          "emoji": "❄️",
+          "label": "the freezer"
+        },
+        {
+          "emoji": "🔥",
+          "label": "the oven"
+        },
+        {
+          "emoji": "☀️",
+          "label": "a sunny window"
+        }
+      ],
+      "answer": 0,
+      "why": "Cooling in the freezer turns the juice into a solid pop."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.matter.heat-cool",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Freezing is the opposite of ___.",
+      "choices": [
+        "folding",
+        "melting",
+        "cutting"
+      ],
+      "answer": 1,
+      "why": "Melting turns a solid into a liquid. Freezing turns a liquid into a solid."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.heat-cool",
+      "prompt": "Melted butter goes in the fridge. What happens?",
+      "choices": [
+        {
+          "emoji": "🧈",
+          "label": "it gets firm again"
+        },
+        {
+          "emoji": "🔥",
+          "label": "it gets hotter"
+        },
+        {
+          "emoji": "🎈",
+          "label": "it floats away"
+        }
+      ],
+      "answer": 0,
+      "why": "Cooling makes the butter firm again."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.states",
+      "prompt": "Water in the freezer turns into ice. Ice is a...",
+      "picture": "🧊",
+      "choices": [
+        {
+          "label": "solid"
+        },
+        {
+          "label": "liquid"
+        },
+        {
+          "label": "gas"
+        }
+      ],
+      "answer": 0,
+      "why": "Ice keeps its own shape, so it is a solid."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.matter.states",
+      "prompt": "Sort them. Solid, liquid or gas?",
+      "bins": [
+        "Solid",
+        "Liquid",
+        "Gas"
+      ],
+      "items": [
+        {
+          "word": "🧊 ice",
+          "bin": "Solid"
+        },
+        {
+          "word": "💧 water",
+          "bin": "Liquid"
+        },
+        {
+          "word": "🌬️ wind",
+          "bin": "Gas"
+        },
+        {
+          "word": "🪨 rock",
+          "bin": "Solid"
+        },
+        {
+          "word": "🥤 soda",
+          "bin": "Liquid"
+        },
+        {
+          "word": "🎈 air",
+          "bin": "Gas"
+        }
+      ],
+      "why": "Solids keep their shape. Liquids flow. Gases spread out to fill space."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.states",
+      "text": "Sand can be poured, so sand is a liquid.",
+      "picture": "🏖️",
+      "answer": false,
+      "why": "Each grain of sand keeps its shape. Sand is a solid."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.states",
+      "prompt": "Which one takes the shape of any cup you pour it in?",
+      "choices": [
+        {
+          "emoji": "🧃",
+          "label": "juice"
+        },
+        {
+          "emoji": "🪀",
+          "label": "a yo-yo"
+        },
+        {
+          "emoji": "🖍️",
+          "label": "a crayon"
+        }
+      ],
+      "answer": 0,
+      "why": "Juice is a liquid. Liquids take the shape of their cup."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.states",
+      "text": "Wind is moving air.",
+      "picture": "🌬️",
+      "answer": true,
+      "why": "Air is a gas. When it moves, we feel wind."
+    }
+  ]
+}

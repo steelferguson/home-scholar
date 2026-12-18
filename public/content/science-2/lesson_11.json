@@ -118,6 +118,7 @@
       "Wait one hour.",
       "Feel each cup with a finger, or measure with the thermometer."
     ],
+    "predict": "Which cup of water will be warmer, the one in the sun or the one in the shade?",
     "talk": "Which cup is warmer? What warmed it up?",
     "safety": "Never look straight at the Sun."
   }

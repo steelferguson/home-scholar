@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Matter Review",
+  "icon": "⭐",
+  "lang": "en",
+  "unit": "Matter",
+  "kind": "review",
+  "skills": [
+    "sci.matter.properties",
+    "sci.matter.states",
+    "sci.matter.heat-cool",
+    "sci.matter.shape-change",
+    "sci.matter.combine"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "matter"
+    },
+    {
+      "es": "solid"
+    },
+    {
+      "es": "liquid"
+    },
+    {
+      "es": "melt"
+    },
+    {
+      "es": "freeze"
+    },
+    {
+      "es": "build"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.properties",
+      "prompt": "Which word tells how something feels when you touch it?",
+      "choices": [
+        {
+          "label": "tall"
+        },
+        {
+          "label": "bumpy"
+        },
+        {
+          "label": "green"
+        }
+      ],
+      "answer": 1,
+      "why": "That is texture. Bumpy is a texture."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.properties",
+      "text": "Matter is anything that takes up space, even air.",
+      "answer": true,
+      "why": "Rocks, milk and air are all matter."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.states",
+      "prompt": "Which one flows when you tip its cup?",
+      "choices": [
+        {
+          "emoji": "🧀",
+          "label": "cheese"
+        },
+        {
+          "emoji": "🫗",
+          "label": "orange juice"
+        },
+        {
+          "emoji": "🥨",
+          "label": "a pretzel"
+        }
+      ],
+      "answer": 1,
+      "why": "Juice is a liquid. It flows and takes the shape of its glass."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.matter.states",
+      "prompt": "Sort them. Solid or liquid?",
+      "bins": [
+        "Solid",
+        "Liquid"
+      ],
+      "items": [
+        {
+          "word": "🪙 coin",
+          "bin": "Solid"
+        },
+        {
+          "word": "🧱 brick",
+          "bin": "Solid"
+        },
+        {
+          "word": "🍯 syrup",
+          "bin": "Liquid"
+        },
+        {
+          "word": "🥛 milk",
+          "bin": "Liquid"
+        }
+      ],
+      "why": "Solids keep their shape. Liquids flow."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.heat-cool",
+      "prompt": "What turns a puddle into ice?",
+      "choices": [
+        {
+          "emoji": "☀️",
+          "label": "a hot day"
+        },
+        {
+          "emoji": "❄️",
+          "label": "very cold weather"
+        },
+        {
+          "emoji": "🌬️",
+          "label": "a soft wind"
+        }
+      ],
+      "answer": 1,
+      "why": "Cold weather freezes water into ice."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.heat-cool",
+      "text": "Ice cream melts faster on a hot day.",
+      "picture": "🍦",
+      "answer": true,
+      "why": "More heat means faster melting."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.shape-change",
+      "prompt": "You cut a sandwich into triangles. What is it now?",
+      "choices": [
+        {
+          "emoji": "🍕",
+          "label": "a pizza"
+        },
+        {
+          "emoji": "🥪",
+          "label": "still a sandwich"
+        },
+        {
+          "emoji": "🍪",
+          "label": "a cookie"
+        }
+      ],
+      "answer": 1,
+      "why": "Cutting changes the shape, not what it is."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.matter.shape-change",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Rubbing wood with sandpaper makes it ___.",
+      "choices": [
+        "melt",
+        "frozen",
+        "smooth"
+      ],
+      "answer": 2,
+      "why": "Sanding wears the rough bits away."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.combine",
+      "prompt": "Which material is best for a strong bridge for toy cars?",
+      "choices": [
+        {
+          "emoji": "🧻",
+          "label": "tissue paper"
+        },
+        {
+          "emoji": "🪵",
+          "label": "wooden sticks"
+        },
+        {
+          "emoji": "🍦",
+          "label": "ice cream"
+        }
+      ],
+      "answer": 1,
+      "why": "Wood is stiff and strong."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.combine",
+      "text": "Tape and craft sticks together can build something neither could build alone.",
+      "answer": true,
+      "why": "Combining materials lets you build new things."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.matter.heat-cool",
+      "prompt": "Put them in order: a candle that warms up.",
+      "items": [
+        {
+          "emoji": "🕯️",
+          "label": "hard wax"
+        },
+        {
+          "emoji": "💧",
+          "label": "soft, melting wax"
+        },
+        {
+          "emoji": "🫗",
+          "label": "runny wax"
+        }
+      ],
+      "why": "Heat melts the solid wax into a liquid."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.states",
+      "prompt": "When you blow bubbles, what is inside each bubble?",
+      "picture": "🫧",
+      "choices": [
+        {
+          "emoji": "💨",
+          "label": "air"
+        },
+        {
+          "emoji": "💧",
+          "label": "milk"
+        },
+        {
+          "emoji": "🪨",
+          "label": "sand"
+        }
+      ],
+      "answer": 0,
+      "why": "Bubbles are filled with air, a gas."
+    }
+  ]
+}

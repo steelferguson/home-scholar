@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { STICKERS, MAX_NOTE, RATINGS, loadReviewQueue, groupByChild, reviewItem, rateItem, ratingSkill } from '../../lib/workItems'
 import { loadSkillMap } from '../../lib/skillMap'
 
-const KIND_LABEL = { writing: 'Writing', short_response: 'Reading answer', reading_log: 'Reading log' }
+const KIND_LABEL = { writing: 'Writing', short_response: 'Reading answer', reading_log: 'Reading log', investigation: 'Science log' }
 const ratingOf = id => RATINGS.find(r => r.id === id)
 const skillName = (map, id) => (map?.skills || []).find(s => s.id === id)?.name || id
 const when = iso => {
@@ -42,7 +42,7 @@ export default function ReviewQueue({ client, profiles, fetchJson }) {
   if (!profiles.length) return null
   return <section className="grid gap-3.5" aria-labelledby="review-heading" data-testid="review-queue">
     <h2 id="review-heading" className="text-[22px] font-semibold">To review {waitingTotal > 0 && <span className="ml-1 inline-block rounded-full bg-amber-300 px-2.5 text-base align-middle">{waitingTotal}</span>}</h2>
-    <p>Writing and typed reading answers land here. Leave a sticker or a short note; your child sees the latest ones. Rate a piece on its skill (Got it, Getting there, Needs help) and it counts toward that skill on the path; rating it again replaces the first rating.</p>
+    <p>Writing, typed reading answers and science logs land here. Leave a sticker or a short note; your child sees the latest ones. Rate a piece on its skill (Got it, Getting there, Needs help) and it counts toward that skill on the path; rating it again replaces the first rating.</p>
     {state.loading && <p role="status">Loading the review queue…</p>}
     {state.error && <p role="alert">{state.error} <button onClick={() => { setState(s => ({ ...s, loading: true })); setReload(n => n + 1) }}>Try again</button></p>}
     {state.missing && <p className="text-sm text-stone-600">Writing pieces will appear here once <code>scripts/setup_review.sql</code> has been run.</p>}
@@ -134,7 +134,9 @@ function ReviewCard({ item, client, map, onDone }) {
         </div>
       : <blockquote className="rounded-lg bg-stone-50 border-l-4 border-stone-300 px-3 py-2 text-[17px] leading-relaxed whitespace-pre-wrap break-words">{item.body}</blockquote>}
     {item.mode !== 'paper' && item.planner.length > 0 && <details className="text-sm"><summary className="cursor-pointer">Plan</summary><ul className="list-disc pl-5">{item.planner.map((b, i) => <li key={i}><b>{b.label}:</b> {b.text}</li>)}</ul></details>}
-    {item.checklist.length > 0 && <p className="text-sm text-stone-600">Self-check: {ticked} of {item.checklist.length} ticked</p>}
+    {item.checklist.length > 0 && (item.kind === 'investigation'
+      ? <p className="text-sm text-stone-600">{ticked ? '✏️ Drew it on paper. Ask to see it.' : 'No drawing.'}</p>
+      : <p className="text-sm text-stone-600">Self-check: {ticked} of {item.checklist.length} ticked</p>)}
     <div className="flex flex-wrap gap-1.5" role="group" aria-label="Sticker">
       {STICKERS.map(s => <button key={s} type="button" aria-pressed={sticker === s} onClick={() => setSticker(sticker === s ? null : s)}
         className={`text-2xl w-12 ${sticker === s ? 'bg-amber-200' : 'bg-white'}`}

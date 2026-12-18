@@ -213,6 +213,7 @@
       "Pluck each band. Put them in order from lowest sound to highest.",
       "Pluck softly, then harder. Listen for loud and soft."
     ],
+    "predict": "Which rubber band will sound the lowest?",
     "talk": "Which band was lowest? Was it thick or thin? Tight or loose?",
     "safety": "Rubber bands can snap. Keep them away from eyes and faces."
   }

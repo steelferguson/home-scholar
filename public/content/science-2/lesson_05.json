@@ -228,6 +228,7 @@
       "Add pennies one at a time. How many before it sags?",
       "Change your design and test it again."
     ],
+    "predict": "How many pennies will your bridge hold before it sags?",
     "talk": "Which material made your bridge stronger? Why do you think so?",
     "safety": "Keep pennies away from babies and toddlers."
   }

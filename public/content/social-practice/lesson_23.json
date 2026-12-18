@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Heroes and Holidays",
+  "icon": "🗓️",
+  "lang": "en",
+  "unit": "Long Ago",
+  "kind": "practice",
+  "skills": [
+    "soc.hist.holidays",
+    "soc.hist.figures"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "hero"
+    },
+    {
+      "es": "holiday"
+    },
+    {
+      "es": "brave"
+    },
+    {
+      "es": "free"
+    },
+    {
+      "es": "remember"
+    },
+    {
+      "es": "honor"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.holidays",
+      "prompt": "What happened on July 4, 1776?",
+      "choices": [
+        {
+          "emoji": "📜",
+          "label": "leaders signed the Declaration of Independence"
+        },
+        {
+          "emoji": "🌕",
+          "label": "people walked on the Moon"
+        },
+        {
+          "emoji": "✈️",
+          "label": "the first airplane flew"
+        }
+      ],
+      "answer": 0,
+      "why": "That is why July 4 is our country's birthday."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.hist.holidays",
+      "text": "Texas Independence Day is in March.",
+      "picture": "⭐",
+      "answer": true,
+      "why": "On March 2, 1836, Texas said it was free from Mexico."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "soc.hist.holidays",
+      "prompt": "Put these holidays in order through the year.",
+      "items": [
+        {
+          "emoji": "🎩",
+          "label": "Presidents' Day (February)"
+        },
+        {
+          "emoji": "⭐",
+          "label": "Texas Independence Day (March)"
+        },
+        {
+          "emoji": "🎆",
+          "label": "Independence Day (July)"
+        },
+        {
+          "emoji": "🦃",
+          "label": "Thanksgiving (November)"
+        }
+      ],
+      "why": "They go in order of the months."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.holidays",
+      "prompt": "Which holiday is in May?",
+      "choices": [
+        {
+          "emoji": "🦃",
+          "label": "Thanksgiving"
+        },
+        {
+          "emoji": "🎆",
+          "label": "Independence Day"
+        },
+        {
+          "emoji": "🎗️",
+          "label": "Memorial Day"
+        }
+      ],
+      "answer": 2,
+      "why": "Memorial Day is in May. Thanksgiving is in November. Independence Day is in July."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.holidays",
+      "prompt": "Martin Luther King Jr. Day is a holiday in...",
+      "choices": [
+        {
+          "emoji": "☀️",
+          "label": "July"
+        },
+        {
+          "emoji": "❄️",
+          "label": "January"
+        },
+        {
+          "emoji": "🍂",
+          "label": "October"
+        }
+      ],
+      "answer": 1,
+      "why": "We honor him on the third Monday in January."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.figures",
+      "prompt": "Who led the army in the American Revolution?",
+      "choices": [
+        {
+          "emoji": "✈️",
+          "label": "Amelia Earhart"
+        },
+        {
+          "emoji": "⚖️",
+          "label": "Thurgood Marshall"
+        },
+        {
+          "emoji": "🎖️",
+          "label": "George Washington"
+        }
+      ],
+      "answer": 2,
+      "why": "Washington led the army and then became the first President."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.hist.figures",
+      "text": "Amelia Earhart was a pilot.",
+      "picture": "✈️",
+      "answer": true,
+      "why": "In 1932 she flew alone across the Atlantic Ocean."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.figures",
+      "prompt": "Sam Houston was president of the Republic of Texas and later...",
+      "choices": [
+        {
+          "emoji": "🚀",
+          "label": "an astronaut"
+        },
+        {
+          "emoji": "⭐",
+          "label": "governor of Texas"
+        },
+        {
+          "emoji": "⚾",
+          "label": "a baseball player"
+        }
+      ],
+      "answer": 1,
+      "why": "He served Texas for many years."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.figures",
+      "prompt": "What did these heroes have in common?",
+      "choices": [
+        {
+          "emoji": "💤",
+          "label": "they slept all day"
+        },
+        {
+          "emoji": "💪",
+          "label": "they were brave and helped others"
+        },
+        {
+          "emoji": "🍬",
+          "label": "they ate lots of candy"
+        }
+      ],
+      "answer": 1,
+      "why": "You can make a difference too."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.hist.figures",
+      "prompt": "Sort them. Who did it?",
+      "bins": [
+        "Abraham Lincoln",
+        "Martin Luther King Jr."
+      ],
+      "items": [
+        {
+          "word": "🎩 16th President",
+          "bin": "Abraham Lincoln"
+        },
+        {
+          "word": "⚔️ led during the Civil War",
+          "bin": "Abraham Lincoln"
+        },
+        {
+          "word": "🕊️ worked in peaceful ways",
+          "bin": "Martin Luther King Jr."
+        },
+        {
+          "word": "📢 led peaceful marches",
+          "bin": "Martin Luther King Jr."
+        }
+      ],
+      "why": "Both worked so all people could be treated fairly."
+    }
+  ]
+}

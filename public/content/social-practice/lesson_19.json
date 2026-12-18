@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Then and Next",
+  "icon": "⏳",
+  "lang": "en",
+  "unit": "Long Ago",
+  "kind": "practice",
+  "skills": [
+    "soc.hist.time-words",
+    "soc.hist.timelines"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "past"
+    },
+    {
+      "es": "present"
+    },
+    {
+      "es": "future"
+    },
+    {
+      "es": "yesterday"
+    },
+    {
+      "es": "tomorrow"
+    },
+    {
+      "es": "timeline"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "soc.hist.time-words",
+      "prompt": "Sort them. Past, present or future?",
+      "bins": [
+        "Past",
+        "Present",
+        "Future"
+      ],
+      "items": [
+        {
+          "word": "📅 last week",
+          "bin": "Past"
+        },
+        {
+          "word": "👶 when I was a baby",
+          "bin": "Past"
+        },
+        {
+          "word": "⏰ right now",
+          "bin": "Present"
+        },
+        {
+          "word": "🌞 today",
+          "bin": "Present"
+        },
+        {
+          "word": "🎂 my next birthday",
+          "bin": "Future"
+        },
+        {
+          "word": "🧑 when I grow up",
+          "bin": "Future"
+        }
+      ],
+      "why": "Past already happened. Present is now. Future is still to come."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.time-words",
+      "prompt": "Yesterday is in the...",
+      "choices": [
+        {
+          "emoji": "⏺️",
+          "label": "present"
+        },
+        {
+          "emoji": "⏩",
+          "label": "future"
+        },
+        {
+          "emoji": "⏪",
+          "label": "past"
+        }
+      ],
+      "answer": 2,
+      "why": "Yesterday already happened."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.hist.time-words",
+      "text": "Next summer is in the future.",
+      "picture": "☀️",
+      "answer": true,
+      "why": "It has not happened yet."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.hist.time-words",
+      "prompt": "Pick the word that fits.",
+      "sentence": "The ___ is what has not happened yet.",
+      "choices": [
+        "past",
+        "future",
+        "present"
+      ],
+      "answer": 1,
+      "why": "Tomorrow, next year and when you grow up are all in the future."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.time-words",
+      "prompt": "You are reading this question. When is that?",
+      "choices": [
+        {
+          "emoji": "⏪",
+          "label": "the past"
+        },
+        {
+          "emoji": "⏺️",
+          "label": "the present"
+        },
+        {
+          "emoji": "⏩",
+          "label": "the future"
+        }
+      ],
+      "answer": 1,
+      "why": "Right now is the present."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "soc.hist.timelines",
+      "prompt": "Put your day on a timeline.",
+      "items": [
+        {
+          "emoji": "⏰",
+          "label": "wake up"
+        },
+        {
+          "emoji": "🥣",
+          "label": "eat breakfast"
+        },
+        {
+          "emoji": "📚",
+          "label": "do school"
+        },
+        {
+          "emoji": "🛏️",
+          "label": "go to bed"
+        }
+      ],
+      "why": "A timeline shows things in the order they happen."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.timelines",
+      "prompt": "On a timeline, which year comes first?",
+      "choices": [
+        {
+          "emoji": "🦃",
+          "label": "1621"
+        },
+        {
+          "emoji": "⭐",
+          "label": "1836"
+        },
+        {
+          "emoji": "🎉",
+          "label": "1865"
+        }
+      ],
+      "answer": 0,
+      "why": "A smaller year number happened longer ago."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.hist.timelines",
+      "text": "A timeline puts things in order from first to last.",
+      "picture": "📏",
+      "answer": true,
+      "why": "The first thing goes at the start."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "soc.hist.timelines",
+      "prompt": "Put these years in order, oldest first.",
+      "items": [
+        {
+          "label": "1836"
+        },
+        {
+          "label": "1903"
+        },
+        {
+          "label": "1969"
+        },
+        {
+          "label": "2027"
+        }
+      ],
+      "why": "Smaller year numbers came first."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.timelines",
+      "prompt": "Which comes last on a timeline of a year?",
+      "choices": [
+        {
+          "emoji": "🎉",
+          "label": "January"
+        },
+        {
+          "emoji": "🌸",
+          "label": "April"
+        },
+        {
+          "emoji": "🎄",
+          "label": "December"
+        }
+      ],
+      "answer": 2,
+      "why": "December is the last month of the year."
+    }
+  ]
+}

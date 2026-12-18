@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Maps and Places Review",
+  "icon": "⭐",
+  "lang": "en",
+  "unit": "Maps and Places",
+  "kind": "review",
+  "skills": [
+    "soc.geo.map-parts",
+    "soc.geo.map-use",
+    "soc.geo.directions",
+    "soc.geo.continents-oceans",
+    "soc.geo.landforms",
+    "soc.geo.where-we-live"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "map"
+    },
+    {
+      "es": "north"
+    },
+    {
+      "es": "continent"
+    },
+    {
+      "es": "ocean"
+    },
+    {
+      "es": "island"
+    },
+    {
+      "es": "Texas"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.map-parts",
+      "prompt": "Which map part tells what the symbols mean?",
+      "choices": [
+        {
+          "emoji": "📝",
+          "label": "the title"
+        },
+        {
+          "emoji": "🧭",
+          "label": "the compass rose"
+        },
+        {
+          "emoji": "🔑",
+          "label": "the legend"
+        }
+      ],
+      "answer": 2,
+      "why": "The legend, or map key, explains symbols."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.map-parts",
+      "text": "Every good map has a title.",
+      "answer": true,
+      "why": "The title tells what the map shows."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.map-use",
+      "prompt": "On a map, 🌳 means park. How many parks are on a map with 🌳 🌳 🌳?",
+      "choices": [
+        {
+          "emoji": "1️⃣",
+          "label": "one"
+        },
+        {
+          "emoji": "3️⃣",
+          "label": "three"
+        },
+        {
+          "emoji": "5️⃣",
+          "label": "five"
+        }
+      ],
+      "answer": 1,
+      "why": "Count the park symbols."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.map-use",
+      "text": "A map shows a place from above.",
+      "answer": true,
+      "why": "Like a bird looking down."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.directions",
+      "prompt": "On most maps, which way is right?",
+      "choices": [
+        {
+          "emoji": "➡️",
+          "label": "east"
+        },
+        {
+          "emoji": "⬅️",
+          "label": "west"
+        },
+        {
+          "emoji": "⬆️",
+          "label": "north"
+        }
+      ],
+      "answer": 0,
+      "why": "Right is east. Left is west."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "soc.geo.directions",
+      "prompt": "Go around the compass rose, starting at the top.",
+      "items": [
+        {
+          "emoji": "⬆️",
+          "label": "north"
+        },
+        {
+          "emoji": "➡️",
+          "label": "east"
+        },
+        {
+          "emoji": "⬇️",
+          "label": "south"
+        },
+        {
+          "emoji": "⬅️",
+          "label": "west"
+        }
+      ],
+      "why": "North, east, south, west: Never Eat Soggy Waffles!"
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.continents-oceans",
+      "prompt": "Which continent is the biggest?",
+      "choices": [
+        {
+          "emoji": "🦘",
+          "label": "Australia"
+        },
+        {
+          "emoji": "🌎",
+          "label": "North America"
+        },
+        {
+          "emoji": "🌏",
+          "label": "Asia"
+        }
+      ],
+      "answer": 2,
+      "why": "Asia is the biggest continent."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.continents-oceans",
+      "text": "There are 7 continents.",
+      "answer": true,
+      "why": "And 5 oceans."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.landforms",
+      "prompt": "Which landform is very tall?",
+      "choices": [
+        {
+          "emoji": "🌾",
+          "label": "a plain"
+        },
+        {
+          "emoji": "🏔️",
+          "label": "a mountain"
+        },
+        {
+          "emoji": "🏞️",
+          "label": "a valley"
+        }
+      ],
+      "answer": 1,
+      "why": "Mountains are very tall land."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.geo.landforms",
+      "prompt": "Sort them. Land or water?",
+      "bins": [
+        "Land",
+        "Water"
+      ],
+      "items": [
+        {
+          "word": "⛰️ hill",
+          "bin": "Land"
+        },
+        {
+          "word": "🏞️ valley",
+          "bin": "Land"
+        },
+        {
+          "word": "🌊 ocean",
+          "bin": "Water"
+        },
+        {
+          "word": "🛶 lake",
+          "bin": "Water"
+        }
+      ],
+      "why": "Landforms are land. Oceans and lakes are water."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.where-we-live",
+      "prompt": "Which one is a neighbor country of the United States?",
+      "choices": [
+        {
+          "emoji": "🗼",
+          "label": "France"
+        },
+        {
+          "emoji": "🦘",
+          "label": "Australia"
+        },
+        {
+          "emoji": "🍁",
+          "label": "Canada"
+        }
+      ],
+      "answer": 2,
+      "why": "Canada and Mexico are our neighbors."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "soc.geo.where-we-live",
+      "prompt": "Put them in order, smallest to biggest.",
+      "items": [
+        {
+          "emoji": "🏙️",
+          "label": "city"
+        },
+        {
+          "emoji": "⭐",
+          "label": "state"
+        },
+        {
+          "emoji": "🇺🇸",
+          "label": "country"
+        }
+      ],
+      "why": "A city is in a state, and a state is in a country."
+    }
+  ]
+}

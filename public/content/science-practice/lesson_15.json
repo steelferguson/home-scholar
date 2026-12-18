@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Force and Sound Words",
+  "icon": "🔤",
+  "lang": "en",
+  "unit": "Force, Motion and Sound",
+  "kind": "words",
+  "skills": [
+    "sci.force.push-pull",
+    "sci.force.strength",
+    "sci.force.motion",
+    "sci.force.sound",
+    "sci.force.pitch-volume"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "force"
+    },
+    {
+      "es": "friction"
+    },
+    {
+      "es": "gravity"
+    },
+    {
+      "es": "vibrate"
+    },
+    {
+      "es": "pitch"
+    },
+    {
+      "es": "volume"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "sci.force.push-pull",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "force"
+          },
+          "right": {
+            "emoji": "👐",
+            "label": "a push or a pull"
+          }
+        },
+        {
+          "left": {
+            "label": "push"
+          },
+          "right": {
+            "emoji": "➡️",
+            "label": "moves it away from you"
+          }
+        },
+        {
+          "left": {
+            "label": "pull"
+          },
+          "right": {
+            "emoji": "⬅️",
+            "label": "moves it toward you"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "sci.force.motion",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "friction"
+          },
+          "right": {
+            "emoji": "🧱",
+            "label": "rubbing that slows things"
+          }
+        },
+        {
+          "left": {
+            "label": "gravity"
+          },
+          "right": {
+            "emoji": "⬇️",
+            "label": "pulls things down"
+          }
+        },
+        {
+          "left": {
+            "label": "ramp"
+          },
+          "right": {
+            "emoji": "📐",
+            "label": "a slope things roll down"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "sci.force.pitch-volume",
+      "prompt": "Match each word to a picture.",
+      "pairs": [
+        {
+          "left": {
+            "label": "loud"
+          },
+          "right": {
+            "emoji": "📢",
+            "label": "a siren"
+          }
+        },
+        {
+          "left": {
+            "label": "soft"
+          },
+          "right": {
+            "emoji": "🤫",
+            "label": "a whisper"
+          }
+        },
+        {
+          "left": {
+            "label": "high"
+          },
+          "right": {
+            "emoji": "🐦",
+            "label": "a bird tweet"
+          }
+        },
+        {
+          "left": {
+            "label": "low"
+          },
+          "right": {
+            "emoji": "🐘",
+            "label": "an elephant rumble"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.sound",
+      "prompt": "What does vibrate mean?",
+      "choices": [
+        {
+          "emoji": "〰️",
+          "label": "shake back and forth fast"
+        },
+        {
+          "emoji": "😴",
+          "label": "lie very still"
+        },
+        {
+          "emoji": "❄️",
+          "label": "get very cold"
+        }
+      ],
+      "answer": 0,
+      "why": "Vibrations are quick shakes. They make sound."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.strength",
+      "prompt": "The strength of a force means...",
+      "choices": [
+        {
+          "emoji": "🎨",
+          "label": "what color it is"
+        },
+        {
+          "emoji": "🕐",
+          "label": "what time it is"
+        },
+        {
+          "emoji": "💪",
+          "label": "how hard the push or pull is"
+        }
+      ],
+      "answer": 2,
+      "why": "A strong force is a hard push or pull."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.pitch-volume",
+      "prompt": "What is pitch?",
+      "choices": [
+        {
+          "emoji": "📏",
+          "label": "how long a string is"
+        },
+        {
+          "emoji": "⚖️",
+          "label": "how heavy a drum is"
+        },
+        {
+          "emoji": "🎵",
+          "label": "how high or low a sound is"
+        }
+      ],
+      "answer": 2,
+      "why": "A bird has a high pitch. A lion has a low pitch."
+    }
+  ]
+}

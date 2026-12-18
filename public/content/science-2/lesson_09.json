@@ -163,6 +163,7 @@
       "Hold the pot near the bowl and bang it with the spoon.",
       "Watch the rice jump!"
     ],
+    "predict": "Will the rice move when you make a loud sound near it?",
     "talk": "Nothing touched the rice. What made it dance?",
     "safety": "Bang gently and cover your ears if it is too loud."
   }

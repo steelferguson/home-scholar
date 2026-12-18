@@ -148,6 +148,7 @@
       "Unfold it to see your snowflake.",
       "Make a ball of the scraps and press them flat."
     ],
+    "predict": "After you cut and fold it, will your snowflake still be paper?",
     "talk": "Is your snowflake still paper? Can you make it one whole sheet again?",
     "safety": "Use child safety scissors with a grown-up nearby."
   }

@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Build It Better",
+  "icon": "🌉",
+  "lang": "en",
+  "unit": "Matter",
+  "kind": "practice",
+  "skills": [
+    "sci.matter.combine",
+    "sci.matter.shape-change"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "wood"
+    },
+    {
+      "es": "metal"
+    },
+    {
+      "es": "glass"
+    },
+    {
+      "es": "rubber"
+    },
+    {
+      "es": "cloth"
+    },
+    {
+      "es": "build"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.combine",
+      "prompt": "You want a raincoat that keeps you dry. Which material is best?",
+      "picture": "🌧️",
+      "choices": [
+        {
+          "emoji": "🧥",
+          "label": "rubbery plastic"
+        },
+        {
+          "emoji": "📄",
+          "label": "paper"
+        },
+        {
+          "emoji": "🧶",
+          "label": "yarn"
+        }
+      ],
+      "answer": 0,
+      "why": "Water rolls off plastic, so you stay dry."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.combine",
+      "prompt": "What can you add to craft sticks to hold them together?",
+      "choices": [
+        {
+          "emoji": "🩹",
+          "label": "tape"
+        },
+        {
+          "emoji": "💧",
+          "label": "water"
+        },
+        {
+          "emoji": "🧊",
+          "label": "ice"
+        }
+      ],
+      "answer": 0,
+      "why": "Tape is sticky. Sticks plus tape can make something strong."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.combine",
+      "text": "A pencil is made of more than one material.",
+      "picture": "✏️",
+      "answer": true,
+      "why": "It has wood, a dark middle for writing, and a rubber eraser."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.matter.combine",
+      "prompt": "Sort them. What is it made of?",
+      "bins": [
+        "Wood",
+        "Metal",
+        "Cloth"
+      ],
+      "items": [
+        {
+          "word": "🪑 wooden chair",
+          "bin": "Wood"
+        },
+        {
+          "word": "🔑 key",
+          "bin": "Metal"
+        },
+        {
+          "word": "🧦 sock",
+          "bin": "Cloth"
+        },
+        {
+          "word": "🪵 log",
+          "bin": "Wood"
+        },
+        {
+          "word": "🥄 spoon",
+          "bin": "Metal"
+        },
+        {
+          "word": "🧣 scarf",
+          "bin": "Cloth"
+        }
+      ],
+      "why": "We can name the material something is made of."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.combine",
+      "prompt": "You build a tower. Which makes the best bottom?",
+      "choices": [
+        {
+          "emoji": "🎈",
+          "label": "balloons"
+        },
+        {
+          "emoji": "🧱",
+          "label": "big flat blocks"
+        },
+        {
+          "emoji": "🍝",
+          "label": "wet noodles"
+        }
+      ],
+      "answer": 1,
+      "why": "A wide, stiff bottom holds the tower up."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.matter.combine",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Builders pick materials by their ___.",
+      "choices": [
+        "properties",
+        "names",
+        "smells"
+      ],
+      "answer": 0,
+      "why": "They choose what is strong, bendy, see-through or waterproof for the job."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.shape-change",
+      "prompt": "You cut a long ribbon into two pieces. What changed?",
+      "choices": [
+        {
+          "emoji": "🎀",
+          "label": "what it is made of"
+        },
+        {
+          "emoji": "🧪",
+          "label": "it turned to liquid"
+        },
+        {
+          "emoji": "📏",
+          "label": "its length"
+        }
+      ],
+      "answer": 2,
+      "why": "Each piece is shorter, but it is still ribbon."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.shape-change",
+      "text": "Folding a paper airplane changes its shape.",
+      "picture": "✈️",
+      "answer": true,
+      "why": "The flat paper now has wings, but it is still paper."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.shape-change",
+      "prompt": "You sand a wooden spoon. Now it is...",
+      "choices": [
+        {
+          "emoji": "🥄",
+          "label": "smoother"
+        },
+        {
+          "emoji": "🔥",
+          "label": "hotter"
+        },
+        {
+          "emoji": "🪙",
+          "label": "metal"
+        }
+      ],
+      "answer": 0,
+      "why": "Sanding rubs off rough bits. It is still wood."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.shape-change",
+      "text": "After you cut clay into pieces, it is no longer clay.",
+      "picture": "🎨",
+      "answer": false,
+      "why": "Each piece is still clay. Only the shape changed."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.matter.shape-change",
+      "prompt": "Pick the word that fits.",
+      "sentence": "You can ___ paper to make a snowflake.",
+      "choices": [
+        "melt",
+        "freeze",
+        "cut"
+      ],
+      "answer": 2,
+      "why": "Scissors cut paper into a new shape."
+    }
+  ]
+}

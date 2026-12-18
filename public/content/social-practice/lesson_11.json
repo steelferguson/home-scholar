@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Leaders and Good Choices",
+  "icon": "🏛️",
+  "lang": "en",
+  "unit": "Citizens and Government",
+  "kind": "practice",
+  "skills": [
+    "soc.civ.leaders",
+    "soc.civ.good-citizen"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "mayor"
+    },
+    {
+      "es": "governor"
+    },
+    {
+      "es": "president"
+    },
+    {
+      "es": "city"
+    },
+    {
+      "es": "state"
+    },
+    {
+      "es": "country"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "soc.civ.leaders",
+      "prompt": "Match each leader to what they lead.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "🏢",
+            "label": "mayor"
+          },
+          "right": {
+            "label": "a city or town"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🏛️",
+            "label": "governor"
+          },
+          "right": {
+            "label": "a state"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🦅",
+            "label": "president"
+          },
+          "right": {
+            "label": "the country"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.leaders",
+      "prompt": "Where does the governor of Texas work?",
+      "choices": [
+        {
+          "emoji": "🏠",
+          "label": "the White House"
+        },
+        {
+          "emoji": "⭐",
+          "label": "the Texas Capitol in Austin"
+        },
+        {
+          "emoji": "🏢",
+          "label": "a city hall"
+        }
+      ],
+      "answer": 1,
+      "why": "The Texas Capitol is in Austin."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.leaders",
+      "prompt": "Where does the president live and work?",
+      "choices": [
+        {
+          "emoji": "⭐",
+          "label": "the Texas Capitol"
+        },
+        {
+          "emoji": "🏫",
+          "label": "a school"
+        },
+        {
+          "emoji": "🏠",
+          "label": "the White House"
+        }
+      ],
+      "answer": 2,
+      "why": "The White House is in Washington, D.C."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "soc.civ.leaders",
+      "prompt": "Put the leaders in order, smallest place to biggest.",
+      "items": [
+        {
+          "emoji": "🏢",
+          "label": "mayor"
+        },
+        {
+          "emoji": "🏛️",
+          "label": "governor"
+        },
+        {
+          "emoji": "🦅",
+          "label": "president"
+        }
+      ],
+      "why": "City, then state, then country."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.leaders",
+      "text": "A mayor leads a whole state.",
+      "picture": "🏢",
+      "answer": false,
+      "why": "A mayor leads a city or town. A governor leads a state."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.good-citizen",
+      "prompt": "A new kid sits alone at lunch. What would a good citizen do?",
+      "choices": [
+        {
+          "emoji": "👋",
+          "label": "invite them to sit together"
+        },
+        {
+          "emoji": "🙈",
+          "label": "ignore them"
+        },
+        {
+          "emoji": "😆",
+          "label": "laugh at them"
+        }
+      ],
+      "answer": 0,
+      "why": "Helping others is part of being a good citizen."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.good-citizen",
+      "text": "Taking care of a park we all share is part of being a good citizen.",
+      "picture": "🌳",
+      "answer": true,
+      "why": "Good citizens take care of shared places."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.good-citizen",
+      "prompt": "Which one shows responsibility?",
+      "choices": [
+        {
+          "emoji": "🧸",
+          "label": "leaving toys on the stairs"
+        },
+        {
+          "emoji": "📺",
+          "label": "watching TV instead of chores"
+        },
+        {
+          "emoji": "🐶",
+          "label": "feeding your pet every day"
+        }
+      ],
+      "answer": 2,
+      "why": "Responsible people do their jobs."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.good-citizen",
+      "prompt": "Which word means telling the truth?",
+      "choices": [
+        {
+          "emoji": "🏃",
+          "label": "speed"
+        },
+        {
+          "emoji": "🎨",
+          "label": "color"
+        },
+        {
+          "emoji": "🗣️",
+          "label": "honesty"
+        }
+      ],
+      "answer": 2,
+      "why": "Honest people tell the truth, even when it is hard."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.civ.good-citizen",
+      "prompt": "Sort them. Which trait does it show?",
+      "bins": [
+        "Respect",
+        "Helping"
+      ],
+      "items": [
+        {
+          "word": "🙏 say please and thank you",
+          "bin": "Respect"
+        },
+        {
+          "word": "👂 listen to others",
+          "bin": "Respect"
+        },
+        {
+          "word": "🛍️ carry bags for a neighbor",
+          "bin": "Helping"
+        },
+        {
+          "word": "🧹 help clean up",
+          "bin": "Helping"
+        }
+      ],
+      "why": "Good citizens show respect and help others."
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Property Detective",
+  "icon": "🔍",
+  "lang": "en",
+  "unit": "Matter",
+  "kind": "practice",
+  "skills": [
+    "sci.matter.properties"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "hard"
+    },
+    {
+      "es": "soft"
+    },
+    {
+      "es": "rough"
+    },
+    {
+      "es": "smooth"
+    },
+    {
+      "es": "bendy"
+    },
+    {
+      "es": "stiff"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.properties",
+      "prompt": "Which one is rough?",
+      "choices": [
+        {
+          "emoji": "🪟",
+          "label": "a window"
+        },
+        {
+          "emoji": "🫧",
+          "label": "a bubble"
+        },
+        {
+          "emoji": "🌲",
+          "label": "tree bark"
+        }
+      ],
+      "answer": 2,
+      "why": "Tree bark is bumpy when you touch it. That is rough."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.properties",
+      "prompt": "Which one bends without breaking?",
+      "choices": [
+        {
+          "emoji": "✏️",
+          "label": "a pencil"
+        },
+        {
+          "emoji": "🧦",
+          "label": "a sock"
+        },
+        {
+          "emoji": "🧱",
+          "label": "a brick"
+        }
+      ],
+      "answer": 1,
+      "why": "A sock is flexible. It bends and does not break."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.properties",
+      "text": "A rock is soft.",
+      "picture": "🪨",
+      "answer": false,
+      "why": "A rock is hard. You cannot squish it."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.matter.properties",
+      "prompt": "Sort them. Rough or smooth?",
+      "bins": [
+        "Rough",
+        "Smooth"
+      ],
+      "items": [
+        {
+          "word": "🌲 bark",
+          "bin": "Rough"
+        },
+        {
+          "word": "🟫 sandpaper",
+          "bin": "Rough"
+        },
+        {
+          "word": "🍍 pineapple",
+          "bin": "Rough"
+        },
+        {
+          "word": "🪟 glass",
+          "bin": "Smooth"
+        },
+        {
+          "word": "🥄 spoon",
+          "bin": "Smooth"
+        },
+        {
+          "word": "🥚 egg",
+          "bin": "Smooth"
+        }
+      ],
+      "why": "Rough things feel bumpy. Smooth things feel even."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.properties",
+      "prompt": "Size, color, shape and how it feels are all...",
+      "choices": [
+        {
+          "label": "properties"
+        },
+        {
+          "label": "liquids"
+        },
+        {
+          "label": "forces"
+        }
+      ],
+      "answer": 0,
+      "why": "Properties are words that tell what something is like."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.matter.properties",
+      "prompt": "Pick the word that fits.",
+      "sentence": "A marshmallow is soft and ___.",
+      "choices": [
+        "squishy",
+        "sharp",
+        "heavy as a car"
+      ],
+      "answer": 0,
+      "why": "You can squeeze a marshmallow. It is soft and squishy."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.properties",
+      "prompt": "Which word tells the shape?",
+      "picture": "⚽",
+      "choices": [
+        {
+          "label": "blue"
+        },
+        {
+          "label": "bumpy"
+        },
+        {
+          "label": "round"
+        }
+      ],
+      "answer": 2,
+      "why": "Round is a shape. Blue is a color. Bumpy is a texture."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.properties",
+      "text": "A metal spoon is stiff. It does not bend easily.",
+      "picture": "🥄",
+      "answer": true,
+      "why": "A spoon is rigid. That is why you can scoop with it."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.matter.properties",
+      "prompt": "Sort them. Hard or soft?",
+      "bins": [
+        "Hard",
+        "Soft"
+      ],
+      "items": [
+        {
+          "word": "🔨 hammer",
+          "bin": "Hard"
+        },
+        {
+          "word": "🪙 coin",
+          "bin": "Hard"
+        },
+        {
+          "word": "🧸 teddy bear",
+          "bin": "Soft"
+        },
+        {
+          "word": "☁️ cotton ball",
+          "bin": "Soft"
+        },
+        {
+          "word": "🪨 rock",
+          "bin": "Hard"
+        },
+        {
+          "word": "🧣 scarf",
+          "bin": "Soft"
+        }
+      ],
+      "why": "Hard things do not squish. Soft things do."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.properties",
+      "prompt": "Which sense do you use to tell rough from smooth?",
+      "choices": [
+        {
+          "emoji": "👂",
+          "label": "hearing"
+        },
+        {
+          "emoji": "✋",
+          "label": "touch"
+        },
+        {
+          "emoji": "👃",
+          "label": "smell"
+        }
+      ],
+      "answer": 1,
+      "why": "You feel texture with your hands."
+    }
+  ]
+}

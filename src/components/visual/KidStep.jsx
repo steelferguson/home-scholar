@@ -32,7 +32,7 @@ function Big({ text }) {
   return <p className="my-4 text-center text-5xl font-black tabular-nums tracking-wide text-slate-800 sm:text-6xl">{text}</p>
 }
 
-export default function KidStep({ step, onState, onSolved, onAnswer }) {
+export default function KidStep({ step, onState, onSolved, onAnswer, log }) {
   switch (step.type) {
     case 'text':
       return <div className="flex flex-col gap-2">
@@ -67,7 +67,7 @@ export default function KidStep({ step, onState, onSolved, onAnswer }) {
     }
 
     case 'activity':
-      return <ActivityCard activity={step.activity} />
+      return <ActivityCard activity={step.activity} log={log} />
 
     default:
       return <p className="rounded-2xl border-2 border-dashed border-slate-300 p-6 text-center text-lg text-slate-500">This page needs a newer version of the app. Tap Next to keep going.</p>

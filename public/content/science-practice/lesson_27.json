@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Animal Superpowers",
+  "icon": "🦅",
+  "lang": "en",
+  "unit": "Living Things",
+  "kind": "practice",
+  "skills": [
+    "sci.life.animal-parts",
+    "sci.life.food-chains"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "beak"
+    },
+    {
+      "es": "gills"
+    },
+    {
+      "es": "fins"
+    },
+    {
+      "es": "shell"
+    },
+    {
+      "es": "fur"
+    },
+    {
+      "es": "claws"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "sci.life.animal-parts",
+      "prompt": "Match each body part to how it helps.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "🐟",
+            "label": "fins"
+          },
+          "right": {
+            "label": "swim"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🐢",
+            "label": "shell"
+          },
+          "right": {
+            "label": "stay safe"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🦅",
+            "label": "wings"
+          },
+          "right": {
+            "label": "fly"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🐻",
+            "label": "thick fur"
+          },
+          "right": {
+            "label": "stay warm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.animal-parts",
+      "prompt": "Which beak is best for sipping nectar from flowers?",
+      "choices": [
+        {
+          "emoji": "🦅",
+          "label": "a sharp, hooked beak"
+        },
+        {
+          "emoji": "🐦",
+          "label": "a long, thin beak"
+        },
+        {
+          "emoji": "🦆",
+          "label": "a wide, flat beak"
+        }
+      ],
+      "answer": 1,
+      "why": "A hummingbird has a long, thin beak for nectar."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.life.animal-parts",
+      "text": "A polar bear's white fur helps it hide in the snow.",
+      "picture": "🐻‍❄️",
+      "answer": true,
+      "why": "Colors that match home help animals hide."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.animal-parts",
+      "prompt": "A hedgehog rolls into a spiky ball. Why?",
+      "choices": [
+        {
+          "emoji": "🎾",
+          "label": "to play catch"
+        },
+        {
+          "emoji": "😴",
+          "label": "to sleep better"
+        },
+        {
+          "emoji": "🦔",
+          "label": "to stay safe"
+        }
+      ],
+      "answer": 2,
+      "why": "Spikes keep hungry animals away."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.animal-parts",
+      "prompt": "What does a duck use to paddle in the water?",
+      "choices": [
+        {
+          "emoji": "🪶",
+          "label": "tail feathers only"
+        },
+        {
+          "emoji": "👀",
+          "label": "its eyes"
+        },
+        {
+          "emoji": "🦆",
+          "label": "webbed feet"
+        }
+      ],
+      "answer": 2,
+      "why": "Webbed feet push water like paddles."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.life.animal-parts",
+      "prompt": "Pick the word that fits.",
+      "sentence": "An owl grabs its food with its sharp ___.",
+      "choices": [
+        "feathers",
+        "claws",
+        "eyelids"
+      ],
+      "answer": 1,
+      "why": "Sharp claws help an owl catch food."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.life.food-chains",
+      "prompt": "Sort them. Producer or consumer?",
+      "bins": [
+        "Producer",
+        "Consumer"
+      ],
+      "items": [
+        {
+          "word": "🌽 corn",
+          "bin": "Producer"
+        },
+        {
+          "word": "🍓 strawberry plant",
+          "bin": "Producer"
+        },
+        {
+          "word": "🐸 frog",
+          "bin": "Consumer"
+        },
+        {
+          "word": "🐻 bear",
+          "bin": "Consumer"
+        },
+        {
+          "word": "🐝 bee",
+          "bin": "Consumer"
+        }
+      ],
+      "why": "Plants make food. Animals eat."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.food-chains",
+      "prompt": "Grass, grasshopper, frog. Which one is the producer?",
+      "choices": [
+        {
+          "emoji": "🦗",
+          "label": "grasshopper"
+        },
+        {
+          "emoji": "🌾",
+          "label": "grass"
+        },
+        {
+          "emoji": "🐸",
+          "label": "frog"
+        }
+      ],
+      "answer": 1,
+      "why": "Grass makes its own food from sunlight."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.life.food-chains",
+      "text": "If all the rabbits left, the foxes that eat them would have less food.",
+      "picture": "🦊",
+      "answer": true,
+      "why": "In a food chain, each link depends on the one before."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.life.food-chains",
+      "prompt": "Build the ocean food chain.",
+      "items": [
+        {
+          "emoji": "☀️",
+          "label": "Sun"
+        },
+        {
+          "emoji": "🌿",
+          "label": "seaweed"
+        },
+        {
+          "emoji": "🐟",
+          "label": "small fish"
+        },
+        {
+          "emoji": "🦈",
+          "label": "shark"
+        }
+      ],
+      "why": "The small fish eats the seaweed. The shark eats the small fish."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.food-chains",
+      "prompt": "An animal that eats plants or other animals is a...",
+      "choices": [
+        {
+          "emoji": "🍽️",
+          "label": "consumer"
+        },
+        {
+          "emoji": "🌱",
+          "label": "producer"
+        },
+        {
+          "emoji": "☀️",
+          "label": "sun"
+        }
+      ],
+      "answer": 0,
+      "why": "Consumers get energy by eating."
+    }
+  ]
+}

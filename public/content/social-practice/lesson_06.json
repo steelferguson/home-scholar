@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Texas on the Map",
+  "icon": "⭐",
+  "lang": "en",
+  "unit": "Maps and Places",
+  "kind": "practice",
+  "skills": [
+    "soc.geo.where-we-live",
+    "soc.geo.landforms"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "Texas"
+    },
+    {
+      "es": "Austin"
+    },
+    {
+      "es": "state"
+    },
+    {
+      "es": "gulf"
+    },
+    {
+      "es": "island"
+    },
+    {
+      "es": "plain"
+    }
+  ],
+  "questions": [
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.where-we-live",
+      "text": "Canada is south of the United States.",
+      "picture": "🍁",
+      "answer": false,
+      "why": "Canada is north. Mexico is south."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.where-we-live",
+      "text": "Texas is a continent.",
+      "picture": "⭐",
+      "answer": false,
+      "why": "Texas is a state. North America is the continent."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.where-we-live",
+      "prompt": "Which of these is a country?",
+      "choices": [
+        {
+          "emoji": "🇺🇸",
+          "label": "the United States"
+        },
+        {
+          "emoji": "⭐",
+          "label": "Texas"
+        },
+        {
+          "emoji": "🏙️",
+          "label": "Austin"
+        }
+      ],
+      "answer": 0,
+      "why": "The United States is a country made of 50 states."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.geo.where-we-live",
+      "prompt": "Sort them. City, state or country?",
+      "bins": [
+        "City",
+        "State",
+        "Country"
+      ],
+      "items": [
+        {
+          "word": "Austin",
+          "bin": "City"
+        },
+        {
+          "word": "Houston",
+          "bin": "City"
+        },
+        {
+          "word": "Texas",
+          "bin": "State"
+        },
+        {
+          "word": "United States",
+          "bin": "Country"
+        },
+        {
+          "word": "Mexico",
+          "bin": "Country"
+        }
+      ],
+      "why": "Cities are in states. States are in a country."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.where-we-live",
+      "prompt": "You live in Texas. Which country do you live in?",
+      "choices": [
+        {
+          "emoji": "🍁",
+          "label": "Canada"
+        },
+        {
+          "emoji": "🇲🇽",
+          "label": "Mexico"
+        },
+        {
+          "emoji": "🇺🇸",
+          "label": "the United States"
+        }
+      ],
+      "answer": 2,
+      "why": "Texas is one of the states of the United States."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.landforms",
+      "prompt": "Which landform is wide and flat, good for farms?",
+      "choices": [
+        {
+          "emoji": "⛰️",
+          "label": "a mountain"
+        },
+        {
+          "emoji": "🌾",
+          "label": "a plain"
+        },
+        {
+          "emoji": "🏝️",
+          "label": "an island"
+        }
+      ],
+      "answer": 1,
+      "why": "Plains are flat, open land."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.landforms",
+      "text": "A plain is wide, flat land.",
+      "picture": "🌾",
+      "answer": true,
+      "why": "Plains are flat and open, good for farms and ranches."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.landforms",
+      "prompt": "What is a valley?",
+      "choices": [
+        {
+          "emoji": "🏞️",
+          "label": "low land between hills or mountains"
+        },
+        {
+          "emoji": "🌊",
+          "label": "water with land around it"
+        },
+        {
+          "emoji": "⛰️",
+          "label": "the top of a mountain"
+        }
+      ],
+      "answer": 0,
+      "why": "A valley is low land."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.geo.landforms",
+      "prompt": "Pick the word that fits.",
+      "sentence": "A landform is a shape of the ___.",
+      "choices": [
+        "sky",
+        "ocean",
+        "land"
+      ],
+      "answer": 2,
+      "why": "Mountains, hills, valleys, plains and islands are landforms."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "soc.geo.landforms",
+      "prompt": "Put them in order, lowest to highest.",
+      "items": [
+        {
+          "emoji": "🏞️",
+          "label": "valley"
+        },
+        {
+          "emoji": "⛰️",
+          "label": "hill"
+        },
+        {
+          "emoji": "🏔️",
+          "label": "mountain"
+        }
+      ],
+      "why": "Valleys are low. Mountains are very tall."
+    }
+  ]
+}

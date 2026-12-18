@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Money and Work Review",
+  "icon": "⭐",
+  "lang": "en",
+  "unit": "Money and Work",
+  "kind": "review",
+  "skills": [
+    "soc.econ.needs-wants",
+    "soc.econ.goods-services",
+    "soc.econ.producers-consumers",
+    "soc.econ.work-income",
+    "soc.econ.scarcity",
+    "soc.econ.saving"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "need"
+    },
+    {
+      "es": "want"
+    },
+    {
+      "es": "goods"
+    },
+    {
+      "es": "producer"
+    },
+    {
+      "es": "income"
+    },
+    {
+      "es": "save"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.needs-wants",
+      "prompt": "Which one is a want?",
+      "choices": [
+        {
+          "emoji": "🥕",
+          "label": "healthy food"
+        },
+        {
+          "emoji": "🎠",
+          "label": "a ride at the fair"
+        },
+        {
+          "emoji": "🛏️",
+          "label": "a bed"
+        }
+      ],
+      "answer": 1,
+      "why": "A fair ride is fun, but you can live without it."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.needs-wants",
+      "text": "A video game is a want.",
+      "answer": true,
+      "why": "You can live without it."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.goods-services",
+      "prompt": "A mail carrier delivers a package. That is a...",
+      "choices": [
+        {
+          "emoji": "📦",
+          "label": "service"
+        },
+        {
+          "emoji": "🍎",
+          "label": "good"
+        }
+      ],
+      "answer": 0,
+      "why": "Delivering is work done for you."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.econ.goods-services",
+      "prompt": "Sort them. Good or service?",
+      "bins": [
+        "Good",
+        "Service"
+      ],
+      "items": [
+        {
+          "word": "🧦 socks",
+          "bin": "Good"
+        },
+        {
+          "word": "🥛 milk",
+          "bin": "Good"
+        },
+        {
+          "word": "💇 haircut",
+          "bin": "Service"
+        },
+        {
+          "word": "🩺 checkup",
+          "bin": "Service"
+        }
+      ],
+      "why": "Goods are things. Services are work."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.producers-consumers",
+      "prompt": "A beekeeper sells honey. You buy it. You are the...",
+      "choices": [
+        {
+          "emoji": "🛍️",
+          "label": "consumer"
+        },
+        {
+          "emoji": "🐝",
+          "label": "producer"
+        }
+      ],
+      "answer": 0,
+      "why": "You buy and use the honey."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.producers-consumers",
+      "text": "Producers make or grow things.",
+      "answer": true,
+      "why": "Farmers and bakers are producers."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.work-income",
+      "prompt": "Which one is income?",
+      "choices": [
+        {
+          "emoji": "🎁",
+          "label": "a toy from a friend"
+        },
+        {
+          "emoji": "💵",
+          "label": "pay for mowing a lawn"
+        },
+        {
+          "emoji": "🍪",
+          "label": "a cookie"
+        }
+      ],
+      "answer": 1,
+      "why": "Money earned by working is income."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.work-income",
+      "text": "Helping at home without pay still matters.",
+      "answer": true,
+      "why": "Unpaid work helps families."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.scarcity",
+      "prompt": "You can only pick one: a movie or a park trip. That is because of...",
+      "choices": [
+        {
+          "emoji": "🤏",
+          "label": "scarcity"
+        },
+        {
+          "emoji": "🗳️",
+          "label": "voting"
+        },
+        {
+          "emoji": "🌎",
+          "label": "continents"
+        }
+      ],
+      "answer": 0,
+      "why": "We cannot have everything, so we choose."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.saving",
+      "prompt": "You put 3 dollars into the bank. That is a...",
+      "choices": [
+        {
+          "emoji": "⬇️",
+          "label": "deposit"
+        },
+        {
+          "emoji": "⬆️",
+          "label": "withdrawal"
+        },
+        {
+          "emoji": "🎁",
+          "label": "gift"
+        }
+      ],
+      "answer": 0,
+      "why": "Money in is a deposit."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "soc.econ.saving",
+      "prompt": "Put them in order: saving for a ball.",
+      "items": [
+        {
+          "emoji": "🎯",
+          "label": "pick a goal"
+        },
+        {
+          "emoji": "🫙",
+          "label": "save coins"
+        },
+        {
+          "emoji": "🛍️",
+          "label": "buy the ball"
+        }
+      ],
+      "why": "First the goal, then the saving, then the buying."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.scarcity",
+      "text": "Everyone can always have everything they want.",
+      "answer": false,
+      "why": "Because of scarcity, everyone has to make choices."
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Which Way?",
+  "icon": "🧭",
+  "lang": "en",
+  "unit": "Maps and Places",
+  "kind": "practice",
+  "skills": [
+    "soc.geo.directions",
+    "soc.geo.map-parts"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "north"
+    },
+    {
+      "es": "south"
+    },
+    {
+      "es": "east"
+    },
+    {
+      "es": "west"
+    },
+    {
+      "es": "compass"
+    },
+    {
+      "es": "map"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "soc.geo.directions",
+      "prompt": "On most maps, match each direction to where it is.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "⬆️",
+            "label": "north"
+          },
+          "right": {
+            "label": "top"
+          }
+        },
+        {
+          "left": {
+            "emoji": "⬇️",
+            "label": "south"
+          },
+          "right": {
+            "label": "bottom"
+          }
+        },
+        {
+          "left": {
+            "emoji": "➡️",
+            "label": "east"
+          },
+          "right": {
+            "label": "right"
+          }
+        },
+        {
+          "left": {
+            "emoji": "⬅️",
+            "label": "west"
+          },
+          "right": {
+            "label": "left"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.directions",
+      "prompt": "The Sun comes up in the...",
+      "choices": [
+        {
+          "emoji": "🌇",
+          "label": "west"
+        },
+        {
+          "emoji": "⬇️",
+          "label": "south"
+        },
+        {
+          "emoji": "🌅",
+          "label": "east"
+        }
+      ],
+      "answer": 2,
+      "why": "The Sun rises in the east and sets in the west."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.directions",
+      "text": "On most maps, south is at the bottom.",
+      "picture": "🧭",
+      "answer": true,
+      "why": "North is at the top, so south is at the bottom."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.directions",
+      "prompt": "You face north. What is behind you?",
+      "choices": [
+        {
+          "emoji": "➡️",
+          "label": "east"
+        },
+        {
+          "emoji": "⬆️",
+          "label": "north"
+        },
+        {
+          "emoji": "⬇️",
+          "label": "south"
+        }
+      ],
+      "answer": 2,
+      "why": "South is the opposite of north."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.directions",
+      "prompt": "On a map, the school is on the left side of the park. The school is ___ of the park.",
+      "choices": [
+        {
+          "emoji": "⬅️",
+          "label": "west"
+        },
+        {
+          "emoji": "➡️",
+          "label": "east"
+        },
+        {
+          "emoji": "⬆️",
+          "label": "north"
+        }
+      ],
+      "answer": 0,
+      "why": "On most maps, left is west."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.geo.directions",
+      "prompt": "Pick the word that fits.",
+      "sentence": "The opposite of east is ___.",
+      "choices": [
+        "north",
+        "south",
+        "west"
+      ],
+      "answer": 2,
+      "why": "East and west are opposites."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.map-parts",
+      "prompt": "Which map part has a star with N, S, E and W?",
+      "choices": [
+        {
+          "emoji": "🧭",
+          "label": "the compass rose"
+        },
+        {
+          "emoji": "📝",
+          "label": "the title"
+        },
+        {
+          "emoji": "🔑",
+          "label": "the legend"
+        }
+      ],
+      "answer": 0,
+      "why": "The compass rose shows the directions."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.map-parts",
+      "text": "Symbols on a map are little pictures that stand for real things.",
+      "picture": "🏠",
+      "answer": true,
+      "why": "A tiny house symbol can stand for a home."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.geo.map-parts",
+      "prompt": "Sort them. Where do you find it on a map?",
+      "bins": [
+        "Title",
+        "Legend"
+      ],
+      "items": [
+        {
+          "word": "Map of Austin",
+          "bin": "Title"
+        },
+        {
+          "word": "Our Ranch",
+          "bin": "Title"
+        },
+        {
+          "word": "🌲 = forest",
+          "bin": "Legend"
+        },
+        {
+          "word": "🏫 = school",
+          "bin": "Legend"
+        }
+      ],
+      "why": "The title names the map. The legend explains the symbols."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.map-parts",
+      "prompt": "Why does a map need a title?",
+      "choices": [
+        {
+          "emoji": "🧭",
+          "label": "to show which way is north"
+        },
+        {
+          "emoji": "🎨",
+          "label": "to make it pretty"
+        },
+        {
+          "emoji": "📝",
+          "label": "to tell what the map shows"
+        }
+      ],
+      "answer": 2,
+      "why": "The title tells what place the map is about."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.map-parts",
+      "prompt": "A map key is another name for the...",
+      "choices": [
+        {
+          "emoji": "🔑",
+          "label": "legend"
+        },
+        {
+          "emoji": "📝",
+          "label": "title"
+        },
+        {
+          "emoji": "🧭",
+          "label": "compass rose"
+        }
+      ],
+      "answer": 0,
+      "why": "The key unlocks what each symbol means."
+    }
+  ]
+}

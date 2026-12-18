@@ -8,7 +8,8 @@
 // work_items contract (what any feature may insert, e.g. a reading log):
 //   profile_id  uuid   the child profile (required)
 //   lesson_id   uuid   the lesson it came from, or null
-//   kind        'writing' | 'short_response' | 'reading_log'
+//   kind        'writing' | 'short_response' | 'reading_log' | 'investigation'
+//               ('investigation' needs scripts/setup_investigation_log.sql)
 //   mode        'typed' | 'paper'
 //   title       text   short heading for the parent (<= 200)
 //   prompt      text   what the child was asked (<= 2000), or null
@@ -25,7 +26,7 @@
 // once per work item: rating again replaces that result instead of adding one.
 
 export const STICKERS = ['🌟', '🏆', '😂', '❤️', '🚀', '👍', '🧠', '🎨']
-export const KINDS = ['writing', 'short_response', 'reading_log']
+export const KINDS = ['writing', 'short_response', 'reading_log', 'investigation']
 export const MAX_NOTE = 500
 export const RATING_ATTEMPTS = 4
 export const RATINGS = [

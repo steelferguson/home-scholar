@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Good Vibrations",
+  "icon": "🥁",
+  "lang": "en",
+  "unit": "Force, Motion and Sound",
+  "kind": "practice",
+  "skills": [
+    "sci.force.sound",
+    "sci.force.strength"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "sound"
+    },
+    {
+      "es": "vibrate"
+    },
+    {
+      "es": "shake"
+    },
+    {
+      "es": "drum"
+    },
+    {
+      "es": "hum"
+    },
+    {
+      "es": "ear"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "sci.force.sound",
+      "prompt": "You hum and touch your throat. What do you feel?",
+      "choices": [
+        {
+          "emoji": "〰️",
+          "label": "a buzzy shake"
+        },
+        {
+          "emoji": "🧊",
+          "label": "something cold"
+        },
+        {
+          "emoji": "🪶",
+          "label": "a feather"
+        }
+      ],
+      "answer": 0,
+      "why": "Your voice box vibrates when you hum."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.force.sound",
+      "text": "When a bell stops shaking, the ringing stops.",
+      "picture": "🔔",
+      "answer": true,
+      "why": "No vibration, no sound."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.force.sound",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Sound is made when something ___.",
+      "choices": [
+        "vibrates",
+        "freezes",
+        "sleeps"
+      ],
+      "answer": 0,
+      "why": "Quick shaking back and forth makes sound."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.sound",
+      "prompt": "How does a friend's voice get to your ears?",
+      "choices": [
+        {
+          "emoji": "💨",
+          "label": "through the air"
+        },
+        {
+          "emoji": "🌈",
+          "label": "on a rainbow"
+        },
+        {
+          "emoji": "🧲",
+          "label": "by a magnet"
+        }
+      ],
+      "answer": 0,
+      "why": "Sound travels through the air."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.force.sound",
+      "prompt": "Put them in order: hearing a drum.",
+      "items": [
+        {
+          "emoji": "🥁",
+          "label": "hit the drum"
+        },
+        {
+          "emoji": "〰️",
+          "label": "the drum skin shakes"
+        },
+        {
+          "emoji": "💨",
+          "label": "sound travels in the air"
+        },
+        {
+          "emoji": "👂",
+          "label": "your ear hears it"
+        }
+      ],
+      "why": "A vibration makes sound, and the sound travels to your ear."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.force.sound",
+      "prompt": "Sort them. How do you make it sound?",
+      "bins": [
+        "Hit it",
+        "Blow it",
+        "Pluck it"
+      ],
+      "items": [
+        {
+          "word": "🥁 drum",
+          "bin": "Hit it"
+        },
+        {
+          "word": "🎺 trumpet",
+          "bin": "Blow it"
+        },
+        {
+          "word": "🎸 guitar",
+          "bin": "Pluck it"
+        },
+        {
+          "word": "🔔 bell",
+          "bin": "Hit it"
+        },
+        {
+          "word": "🎷 saxophone",
+          "bin": "Blow it"
+        },
+        {
+          "word": "🪕 banjo",
+          "bin": "Pluck it"
+        }
+      ],
+      "why": "Every way makes something vibrate."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.strength",
+      "prompt": "Which needs the biggest push to start moving?",
+      "choices": [
+        {
+          "emoji": "🚚",
+          "label": "a big truck"
+        },
+        {
+          "emoji": "🚲",
+          "label": "a bike"
+        },
+        {
+          "emoji": "🛴",
+          "label": "a scooter"
+        }
+      ],
+      "answer": 0,
+      "why": "Heavier things need more force."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.force.strength",
+      "text": "The same push makes a beach ball go farther than a bowling ball.",
+      "picture": "🏐",
+      "answer": true,
+      "why": "The beach ball is light, so the same push moves it more."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.strength",
+      "prompt": "You want your paper airplane to fly farther. You should throw it...",
+      "choices": [
+        {
+          "emoji": "🐌",
+          "label": "softer"
+        },
+        {
+          "emoji": "🙃",
+          "label": "upside down"
+        },
+        {
+          "emoji": "💪",
+          "label": "harder"
+        }
+      ],
+      "answer": 2,
+      "why": "A stronger push makes a bigger change."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.force.strength",
+      "prompt": "Pick the word that fits.",
+      "sentence": "A force has a strength and a ___.",
+      "choices": [
+        "flavor",
+        "color",
+        "direction"
+      ],
+      "answer": 2,
+      "why": "A force is how hard and which way."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.force.strength",
+      "text": "A gentle push and a strong push always move a toy the same distance.",
+      "picture": "🧸",
+      "answer": false,
+      "why": "A stronger push moves it farther."
+    }
+  ]
+}

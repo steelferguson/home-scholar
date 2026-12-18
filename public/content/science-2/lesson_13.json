@@ -194,6 +194,7 @@
       "Mix them up. Now sort by texture: rough or smooth.",
       "Mix again and sort by color. Put your favorite groups in the egg carton."
     ],
+    "predict": "Which sorting rule will be the easiest: size, texture or color?",
     "talk": "Which sorting rule was easiest? Which rock was hardest to sort?",
     "safety": "Only collect rocks where it is allowed. Wash your hands after."
   }

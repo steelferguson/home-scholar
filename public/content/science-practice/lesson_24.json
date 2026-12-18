@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Alive and Growing",
+  "icon": "🌱",
+  "lang": "en",
+  "unit": "Living Things",
+  "kind": "practice",
+  "skills": [
+    "sci.life.needs",
+    "sci.life.seasons"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "plant"
+    },
+    {
+      "es": "animal"
+    },
+    {
+      "es": "water"
+    },
+    {
+      "es": "food"
+    },
+    {
+      "es": "shelter"
+    },
+    {
+      "es": "season"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "sci.life.needs",
+      "prompt": "Sort them. Living or not living?",
+      "bins": [
+        "Living",
+        "Not living"
+      ],
+      "items": [
+        {
+          "word": "🐶 dog",
+          "bin": "Living"
+        },
+        {
+          "word": "🌻 sunflower",
+          "bin": "Living"
+        },
+        {
+          "word": "🐛 caterpillar",
+          "bin": "Living"
+        },
+        {
+          "word": "🪨 rock",
+          "bin": "Not living"
+        },
+        {
+          "word": "🚲 bike",
+          "bin": "Not living"
+        },
+        {
+          "word": "🧸 teddy bear",
+          "bin": "Not living"
+        }
+      ],
+      "why": "Living things grow, need food and water, and make more of their kind."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.needs",
+      "prompt": "What do animals need that plants do not?",
+      "choices": [
+        {
+          "emoji": "💧",
+          "label": "water"
+        },
+        {
+          "emoji": "🍎",
+          "label": "to eat food"
+        },
+        {
+          "emoji": "💨",
+          "label": "air"
+        }
+      ],
+      "answer": 1,
+      "why": "Plants make their own food. Animals must eat."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.needs",
+      "prompt": "A bird builds a nest. The nest gives it...",
+      "picture": "🪺",
+      "choices": [
+        {
+          "emoji": "🏠",
+          "label": "shelter"
+        },
+        {
+          "emoji": "🍕",
+          "label": "pizza"
+        },
+        {
+          "emoji": "🎵",
+          "label": "music"
+        }
+      ],
+      "answer": 0,
+      "why": "Shelter is a safe place to live."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.life.needs",
+      "text": "A plant kept in a dark closet will grow well.",
+      "picture": "🪴",
+      "answer": false,
+      "why": "Plants need sunlight to make food."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.life.needs",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Plants need sunlight, water, air and ___ to grow.",
+      "choices": [
+        "space",
+        "candy",
+        "toys"
+      ],
+      "answer": 0,
+      "why": "Roots and leaves need room."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.seasons",
+      "prompt": "In which season do many trees drop their leaves?",
+      "choices": [
+        {
+          "emoji": "🍂",
+          "label": "fall"
+        },
+        {
+          "emoji": "🌸",
+          "label": "spring"
+        },
+        {
+          "emoji": "☀️",
+          "label": "summer"
+        }
+      ],
+      "answer": 0,
+      "why": "Leaves change color and fall in autumn."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.life.seasons",
+      "text": "Many baby animals are born in spring.",
+      "picture": "🐣",
+      "answer": true,
+      "why": "Spring is warm, with new leaves and lots of food."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.life.seasons",
+      "prompt": "Put the seasons in order, starting with spring.",
+      "items": [
+        {
+          "emoji": "🌸",
+          "label": "spring"
+        },
+        {
+          "emoji": "☀️",
+          "label": "summer"
+        },
+        {
+          "emoji": "🍂",
+          "label": "fall"
+        },
+        {
+          "emoji": "❄️",
+          "label": "winter"
+        }
+      ],
+      "why": "Then spring comes again!"
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.seasons",
+      "prompt": "Some birds fly to warmer places for winter. This is called...",
+      "choices": [
+        {
+          "emoji": "😴",
+          "label": "hibernation"
+        },
+        {
+          "emoji": "🦆",
+          "label": "migration"
+        },
+        {
+          "emoji": "🌱",
+          "label": "growing"
+        }
+      ],
+      "answer": 1,
+      "why": "Migration is a long trip to find warmth and food."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.seasons",
+      "prompt": "A bear sleeps all winter in a den. Why?",
+      "choices": [
+        {
+          "emoji": "❄️",
+          "label": "it is cold and food is hard to find"
+        },
+        {
+          "emoji": "🎉",
+          "label": "it is a holiday"
+        },
+        {
+          "emoji": "🌞",
+          "label": "it is too sunny"
+        }
+      ],
+      "answer": 0,
+      "why": "Hibernation helps animals get through winter."
+    }
+  ]
+}

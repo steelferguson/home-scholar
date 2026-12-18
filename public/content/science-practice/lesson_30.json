@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Living Things Review",
+  "icon": "⭐",
+  "lang": "en",
+  "unit": "Living Things",
+  "kind": "review",
+  "skills": [
+    "sci.life.needs",
+    "sci.life.seasons",
+    "sci.life.food-chains",
+    "sci.life.plant-parts",
+    "sci.life.animal-parts",
+    "sci.life.life-cycles"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "plant"
+    },
+    {
+      "es": "animal"
+    },
+    {
+      "es": "seed"
+    },
+    {
+      "es": "chain"
+    },
+    {
+      "es": "season"
+    },
+    {
+      "es": "life cycle"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "sci.life.needs",
+      "prompt": "Which one is a living thing?",
+      "choices": [
+        {
+          "emoji": "🪨",
+          "label": "a rock"
+        },
+        {
+          "emoji": "⚽",
+          "label": "a ball"
+        },
+        {
+          "emoji": "🌳",
+          "label": "a tree"
+        }
+      ],
+      "answer": 2,
+      "why": "A tree grows and needs water and sunlight."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.life.needs",
+      "text": "Animals need food, water, air and shelter.",
+      "answer": true,
+      "why": "Those keep animals alive and safe."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.seasons",
+      "prompt": "Which animal hibernates in winter?",
+      "choices": [
+        {
+          "emoji": "🐦",
+          "label": "a robin flying south"
+        },
+        {
+          "emoji": "🐻",
+          "label": "a bear"
+        },
+        {
+          "emoji": "🐟",
+          "label": "a goldfish in a bowl"
+        }
+      ],
+      "answer": 1,
+      "why": "Bears sleep through the cold winter."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.life.seasons",
+      "prompt": "Put the seasons in order, starting with winter.",
+      "items": [
+        {
+          "emoji": "❄️",
+          "label": "winter"
+        },
+        {
+          "emoji": "🌸",
+          "label": "spring"
+        },
+        {
+          "emoji": "☀️",
+          "label": "summer"
+        },
+        {
+          "emoji": "🍂",
+          "label": "fall"
+        }
+      ],
+      "why": "The seasons go around and around."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.food-chains",
+      "prompt": "Corn, mouse, snake. Who eats the mouse?",
+      "choices": [
+        {
+          "emoji": "🌽",
+          "label": "the corn"
+        },
+        {
+          "emoji": "☀️",
+          "label": "the Sun"
+        },
+        {
+          "emoji": "🐍",
+          "label": "the snake"
+        }
+      ],
+      "answer": 2,
+      "why": "The arrow points from the mouse to the snake."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.life.food-chains",
+      "text": "Plants are producers.",
+      "answer": true,
+      "why": "Plants make their own food from sunlight."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.plant-parts",
+      "prompt": "Which part holds the plant in the ground?",
+      "choices": [
+        {
+          "emoji": "🌸",
+          "label": "flower"
+        },
+        {
+          "emoji": "🟫",
+          "label": "roots"
+        },
+        {
+          "emoji": "🍃",
+          "label": "leaf"
+        }
+      ],
+      "answer": 1,
+      "why": "Roots grip the soil and take in water."
+    },
+    {
+      "type": "match-up",
+      "skill": "sci.life.plant-parts",
+      "prompt": "Match the plant part to its job.",
+      "pairs": [
+        {
+          "left": {
+            "label": "roots"
+          },
+          "right": {
+            "emoji": "💧",
+            "label": "drink water"
+          }
+        },
+        {
+          "left": {
+            "label": "flower"
+          },
+          "right": {
+            "emoji": "🌰",
+            "label": "make seeds"
+          }
+        },
+        {
+          "left": {
+            "label": "stem"
+          },
+          "right": {
+            "emoji": "🧍",
+            "label": "hold it up"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.animal-parts",
+      "prompt": "What helps an elephant pick up food?",
+      "choices": [
+        {
+          "emoji": "👂",
+          "label": "its big ears"
+        },
+        {
+          "emoji": "🐘",
+          "label": "its trunk"
+        },
+        {
+          "emoji": "🦶",
+          "label": "its toes"
+        }
+      ],
+      "answer": 1,
+      "why": "An elephant grabs food with its trunk."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.life.animal-parts",
+      "text": "A duck's webbed feet help it paddle.",
+      "answer": true,
+      "why": "Webbed feet push the water like paddles."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.life.life-cycles",
+      "prompt": "Put the butterfly life cycle in order.",
+      "items": [
+        {
+          "emoji": "🥚",
+          "label": "egg"
+        },
+        {
+          "emoji": "🐛",
+          "label": "caterpillar"
+        },
+        {
+          "emoji": "🫘",
+          "label": "chrysalis"
+        },
+        {
+          "emoji": "🦋",
+          "label": "butterfly"
+        }
+      ],
+      "why": "Egg, caterpillar, chrysalis, butterfly."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.life-cycles",
+      "prompt": "A seed grows into a...",
+      "choices": [
+        {
+          "emoji": "🐣",
+          "label": "chick"
+        },
+        {
+          "emoji": "🌱",
+          "label": "new plant"
+        },
+        {
+          "emoji": "🦋",
+          "label": "butterfly"
+        }
+      ],
+      "answer": 1,
+      "why": "Seeds grow into plants like the one they came from."
+    }
+  ]
+}

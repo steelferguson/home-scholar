@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Change the Shape",
+  "icon": "✂️",
+  "lang": "en",
+  "unit": "Matter",
+  "kind": "practice",
+  "skills": [
+    "sci.matter.shape-change",
+    "sci.matter.heat-cool"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "cut"
+    },
+    {
+      "es": "fold"
+    },
+    {
+      "es": "sand"
+    },
+    {
+      "es": "shape"
+    },
+    {
+      "es": "paper"
+    },
+    {
+      "es": "wood"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.shape-change",
+      "prompt": "You fold a paper into a fan. What is the fan made of?",
+      "choices": [
+        {
+          "emoji": "📄",
+          "label": "paper"
+        },
+        {
+          "emoji": "🧵",
+          "label": "cloth"
+        },
+        {
+          "emoji": "🪙",
+          "label": "metal"
+        }
+      ],
+      "answer": 0,
+      "why": "Folding changes the shape. It is still paper."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.shape-change",
+      "text": "Cutting an apple into slices makes it a different fruit.",
+      "picture": "🍎",
+      "answer": false,
+      "why": "The slices are still apple. Only the shape and size changed."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.shape-change",
+      "prompt": "What can make a rough board smooth?",
+      "choices": [
+        {
+          "emoji": "❄️",
+          "label": "freezing it"
+        },
+        {
+          "emoji": "💧",
+          "label": "watering it"
+        },
+        {
+          "emoji": "🪵",
+          "label": "sanding it"
+        }
+      ],
+      "answer": 2,
+      "why": "Sandpaper rubs away the rough bits."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.matter.shape-change",
+      "prompt": "Sort them. What changed?",
+      "bins": [
+        "Shape changed",
+        "Nothing changed"
+      ],
+      "items": [
+        {
+          "word": "✂️ cut paper",
+          "bin": "Shape changed"
+        },
+        {
+          "word": "🎨 folded clay",
+          "bin": "Shape changed"
+        },
+        {
+          "word": "🪵 sanded wood",
+          "bin": "Shape changed"
+        },
+        {
+          "word": "📄 a flat sheet of paper",
+          "bin": "Nothing changed"
+        },
+        {
+          "word": "🧱 a brick on a shelf",
+          "bin": "Nothing changed"
+        }
+      ],
+      "why": "Cutting, folding and sanding change the shape. Just sitting there changes nothing."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.matter.shape-change",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Cut paper is still ___.",
+      "choices": [
+        "wood",
+        "paper",
+        "water"
+      ],
+      "answer": 1,
+      "why": "Cutting changes the size and shape, not the stuff."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.shape-change",
+      "text": "You can unfold a paper fan and make it flat again.",
+      "picture": "🪭",
+      "answer": true,
+      "why": "A fold can be opened. The paper was paper all along."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.heat-cool",
+      "prompt": "Chocolate melts in your hand. What melted it?",
+      "picture": "🍫",
+      "choices": [
+        {
+          "emoji": "✋",
+          "label": "heat from your hand"
+        },
+        {
+          "emoji": "🧊",
+          "label": "cold from the ice"
+        },
+        {
+          "emoji": "🌙",
+          "label": "the Moon"
+        }
+      ],
+      "answer": 0,
+      "why": "Your hand is warm. Heat melts chocolate."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.heat-cool",
+      "text": "Heating a frozen juice pop can turn it back into juice.",
+      "picture": "🍭",
+      "answer": true,
+      "why": "Heat melts the pop back into a liquid."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.heat-cool",
+      "prompt": "Which one should only a grown-up use?",
+      "choices": [
+        {
+          "emoji": "❄️",
+          "label": "a freezer tray"
+        },
+        {
+          "emoji": "🥄",
+          "label": "a spoon"
+        },
+        {
+          "emoji": "🔥",
+          "label": "a hot stove"
+        }
+      ],
+      "answer": 2,
+      "why": "Hot stoves can burn you. Grown-ups handle heat."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.matter.heat-cool",
+      "prompt": "Put them in order: making ice.",
+      "items": [
+        {
+          "emoji": "💧",
+          "label": "pour water in a tray"
+        },
+        {
+          "emoji": "❄️",
+          "label": "put it in the freezer"
+        },
+        {
+          "emoji": "🧊",
+          "label": "pop out the ice"
+        }
+      ],
+      "why": "Cooling turns the water into ice."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.matter.heat-cool",
+      "prompt": "Pick the word that fits.",
+      "sentence": "When water gets very cold, it ___.",
+      "choices": [
+        "freezes",
+        "melts",
+        "bends"
+      ],
+      "answer": 0,
+      "why": "Very cold water freezes into ice."
+    }
+  ]
+}

@@ -1,6 +1,10 @@
+import InvestigationLog from './InvestigationLog'
+import { hasLog } from '../../lib/investigation'
+
 // The "Try it at home" card at the end of a kid lesson: a hands-on idea for
-// a grown-up and the child to do together, off the screen.
-export default function ActivityCard({ activity }) {
+// a grown-up and the child to do together, off the screen, then a science log
+// to fill in afterwards (InvestigationLog; `log` comes from the player).
+export default function ActivityCard({ activity, log }) {
   const a = activity || {}
   return <div className="flex flex-col gap-3" data-testid="activity-card">
     <p className="text-base font-extrabold uppercase tracking-widest text-emerald-600">Try it at home</p>
@@ -20,5 +24,6 @@ export default function ActivityCard({ activity }) {
     </ol>
     {a.talk && <p className="rounded-2xl bg-sky-50 p-3 text-lg font-bold text-sky-900"><span aria-hidden="true">💬 </span>Talk about it: {a.talk}</p>}
     {a.safety && <p className="rounded-2xl border-2 border-rose-200 bg-rose-50 p-3 text-base font-bold text-rose-800"><span aria-hidden="true">⚠️ </span>{a.safety}</p>}
+    {hasLog(a) && <InvestigationLog activity={a} log={log} />}
   </div>
 }

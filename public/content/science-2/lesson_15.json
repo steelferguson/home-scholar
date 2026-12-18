@@ -236,6 +236,7 @@
       "Each day at the same time, record: sunny, cloudy or rainy; the temperature; is the ribbon still or flapping?",
       "After a week, count the sunny, cloudy and rainy days."
     ],
+    "predict": "What weather will you see the most this week?",
     "talk": "What weather did you have most? Did it match the weather report?",
     "safety": "Do not go out to check the station when there is thunder or lightning."
   }

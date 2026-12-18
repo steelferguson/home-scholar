@@ -201,6 +201,7 @@
       "Say two property words about it, like hard and smooth, or soft and flexible.",
       "Guess what it is, then pull it out to check. Take turns!"
     ],
+    "predict": "Which property words will help you guess the best?",
     "talk": "Which property words helped you guess the best?",
     "safety": "Nothing sharp goes in the sock."
   }

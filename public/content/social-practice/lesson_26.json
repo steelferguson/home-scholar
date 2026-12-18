@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Needs, Wants, Goods",
+  "icon": "🛒",
+  "lang": "en",
+  "unit": "Money and Work",
+  "kind": "practice",
+  "skills": [
+    "soc.econ.needs-wants",
+    "soc.econ.goods-services"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "need"
+    },
+    {
+      "es": "want"
+    },
+    {
+      "es": "goods"
+    },
+    {
+      "es": "services"
+    },
+    {
+      "es": "food"
+    },
+    {
+      "es": "toy"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "soc.econ.needs-wants",
+      "prompt": "Sort them. Need or want?",
+      "bins": [
+        "Need",
+        "Want"
+      ],
+      "items": [
+        {
+          "word": "🍎 food",
+          "bin": "Need"
+        },
+        {
+          "word": "💧 water",
+          "bin": "Need"
+        },
+        {
+          "word": "🧥 a coat in winter",
+          "bin": "Need"
+        },
+        {
+          "word": "🎮 a video game",
+          "bin": "Want"
+        },
+        {
+          "word": "🍭 a lollipop",
+          "bin": "Want"
+        },
+        {
+          "word": "🪀 a yo-yo",
+          "bin": "Want"
+        }
+      ],
+      "why": "Needs help us live. Wants are nice extras."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.needs-wants",
+      "prompt": "It is freezing outside. Which one is a need?",
+      "choices": [
+        {
+          "emoji": "🧥",
+          "label": "a warm coat"
+        },
+        {
+          "emoji": "🎈",
+          "label": "a balloon"
+        },
+        {
+          "emoji": "🕶️",
+          "label": "sunglasses"
+        }
+      ],
+      "answer": 0,
+      "why": "Clothes that keep you warm are a need."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.needs-wants",
+      "text": "Families should buy their needs before their wants.",
+      "picture": "👨‍👩‍👧",
+      "answer": true,
+      "why": "Needs come first. Then wants, if there is money left."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.needs-wants",
+      "prompt": "Shoes for school are a need. Glowing light-up shoes are...",
+      "choices": [
+        {
+          "emoji": "🏠",
+          "label": "a need"
+        },
+        {
+          "emoji": "💧",
+          "label": "water"
+        },
+        {
+          "emoji": "✨",
+          "label": "a want"
+        }
+      ],
+      "answer": 2,
+      "why": "You need shoes, but the extra glow is a want."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.econ.needs-wants",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Things you can live without are ___.",
+      "choices": [
+        "needs",
+        "wants",
+        "laws"
+      ],
+      "answer": 1,
+      "why": "Toys and treats are wants."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.econ.goods-services",
+      "prompt": "Sort them. Good or service?",
+      "bins": [
+        "Good",
+        "Service"
+      ],
+      "items": [
+        {
+          "word": "📕 a book",
+          "bin": "Good"
+        },
+        {
+          "word": "🍞 bread",
+          "bin": "Good"
+        },
+        {
+          "word": "⚽ a ball",
+          "bin": "Good"
+        },
+        {
+          "word": "💇 a haircut",
+          "bin": "Service"
+        },
+        {
+          "word": "🚗 a car wash",
+          "bin": "Service"
+        },
+        {
+          "word": "🩺 a checkup",
+          "bin": "Service"
+        }
+      ],
+      "why": "Goods are things you can touch. Services are work done for you."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.goods-services",
+      "prompt": "A plumber fixes your sink. That is a...",
+      "choices": [
+        {
+          "emoji": "🍎",
+          "label": "good"
+        },
+        {
+          "emoji": "🔧",
+          "label": "service"
+        }
+      ],
+      "answer": 1,
+      "why": "The plumber does work for you."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.goods-services",
+      "text": "An apple is a good.",
+      "picture": "🍎",
+      "answer": true,
+      "why": "You can touch it and eat it."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.goods-services",
+      "prompt": "At a restaurant, the server bringing your food is a...",
+      "choices": [
+        {
+          "emoji": "🍽️",
+          "label": "service"
+        },
+        {
+          "emoji": "🥕",
+          "label": "good"
+        }
+      ],
+      "answer": 0,
+      "why": "The server does work for you. The food is a good."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.goods-services",
+      "text": "A haircut is a good.",
+      "picture": "💇",
+      "answer": false,
+      "why": "A haircut is a service. Someone does work for you."
+    }
+  ]
+}

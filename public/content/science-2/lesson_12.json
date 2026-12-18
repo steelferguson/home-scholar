@@ -122,6 +122,7 @@
       "If you cannot see it, draw clouds or write not seen.",
       "At the end of the week, look at all your drawings."
     ],
+    "predict": "Will the Moon look the same every night this week?",
     "talk": "Did the Moon look the same every night? How did it change?",
     "safety": "Stay with a grown-up when you are outside at night."
   }
