@@ -55,8 +55,8 @@ const SOLID_ART = {
   </g>,
 }
 
-export function Solid({ solid }) {
+export function Solid({ solid, small = false }) {
   const art = SOLID_ART[solid]
   if (!art) return null
-  return <svg viewBox="0 0 200 190" className="w-52 h-48 sm:w-64 sm:h-60" role="img" aria-label="A solid shape" data-testid="solid">{art()}</svg>
+  return <svg viewBox="0 0 200 190" className={small ? 'w-24 h-24' : 'w-52 h-48 sm:w-64 sm:h-60'} role="img" aria-label="A solid shape" data-testid="solid">{art()}</svg>
 }

@@ -1,0 +1,35 @@
+{
+  "type": "skill_practice",
+  "title": "Review: Weeks 1 to 6",
+  "skills": [
+    {
+      "skill": "pv.read",
+      "level": 2
+    },
+    {
+      "skill": "pv.compare",
+      "level": 2
+    },
+    {
+      "skill": "pv.order",
+      "level": 2
+    },
+    {
+      "skill": "pv.more_less",
+      "level": 2
+    },
+    {
+      "skill": "pv.number_line",
+      "level": 2
+    },
+    {
+      "skill": "add2.no_regroup",
+      "level": 2
+    },
+    {
+      "skill": "add2.regroup",
+      "level": 2
+    }
+  ],
+  "questions": 14
+}

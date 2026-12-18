@@ -1,0 +1,19 @@
+{
+  "type": "skill_practice",
+  "title": "Spiral: Measuring",
+  "skills": [
+    {
+      "skill": "meas.length",
+      "level": 3
+    },
+    {
+      "skill": "meas.estimate",
+      "level": 3
+    },
+    {
+      "skill": "meas.area",
+      "level": 3
+    }
+  ],
+  "questions": 12
+}

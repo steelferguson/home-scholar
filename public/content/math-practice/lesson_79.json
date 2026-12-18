@@ -1,0 +1,23 @@
+{
+  "type": "skill_practice",
+  "title": "Spiral: Add and Subtract",
+  "skills": [
+    {
+      "skill": "add2.regroup",
+      "level": 3
+    },
+    {
+      "skill": "sub2.regroup",
+      "level": 3
+    },
+    {
+      "skill": "add2.multi",
+      "level": 3
+    },
+    {
+      "skill": "alg.missing",
+      "level": 3
+    }
+  ],
+  "questions": 12
+}

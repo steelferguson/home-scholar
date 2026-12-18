@@ -1,0 +1,27 @@
+{
+  "type": "skill_practice",
+  "title": "Money Smart: Count the Dollars",
+  "skills": [
+    {
+      "skill": "fin.earn",
+      "level": 2
+    },
+    {
+      "skill": "fin.save_spend",
+      "level": 2
+    },
+    {
+      "skill": "fin.bank",
+      "level": 2
+    },
+    {
+      "skill": "fin.borrow",
+      "level": 2
+    },
+    {
+      "skill": "fin.producers",
+      "level": 2
+    }
+  ],
+  "questions": 10
+}

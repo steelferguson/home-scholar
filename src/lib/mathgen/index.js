@@ -24,6 +24,14 @@ import { generateMeasLength } from './generators/measLength.js'
 import { generateDataGraph } from './generators/dataGraph.js'
 import { generateFracName } from './generators/fracName.js'
 import { generateGeoShapes } from './generators/geoShapes.js'
+import { generateMoneyNotation } from './generators/moneyNotation.js'
+import { generateAdd2Multi } from './generators/add2Multi.js'
+import { generateMeasEstimate } from './generators/measEstimate.js'
+import { generateMeasArea } from './generators/measArea.js'
+import { generateGeoSolids } from './generators/geoSolids.js'
+import { generateGeoCompose } from './generators/geoCompose.js'
+import { generateFracCompare } from './generators/fracCompare.js'
+import { generateFinEarn, generateFinSaveSpend, generateFinBank, generateFinBorrow, generateFinProducers } from './generators/fin.js'
 
 // Skill ids match the skill map in SECOND_GRADE_PLAN.md section 4.1.
 // `label` is kid facing; `icon` heads the intro screen.
@@ -49,6 +57,18 @@ export const SKILLS = {
   'data.graph':     { label: 'Reading Graphs',        icon: '📊', generate: generateDataGraph },
   'frac.name':      { label: 'Fractions',             icon: '🍕', generate: generateFracName },
   'geo.shapes':     { label: 'Shapes',                icon: '🔷', generate: generateGeoShapes },
+  'money.notation': { label: 'Cents and Dollars',     icon: '💲', generate: generateMoneyNotation },
+  'add2.multi':     { label: 'Adding 3 or 4 Numbers', icon: '➕', generate: generateAdd2Multi },
+  'meas.estimate':  { label: 'Guess the Length',      icon: '📏', generate: generateMeasEstimate },
+  'meas.area':      { label: 'Cover with Squares',    icon: '🟩', generate: generateMeasArea },
+  'geo.solids':     { label: 'Solid Shapes',          icon: '🧊', generate: generateGeoSolids },
+  'geo.compose':    { label: 'Build with Shapes',     icon: '🧩', generate: generateGeoCompose },
+  'frac.compare':   { label: 'Bigger or Smaller Parts', icon: '🍰', generate: generateFracCompare },
+  'fin.earn':       { label: 'Earning Money',         icon: '💼', generate: generateFinEarn },
+  'fin.save_spend': { label: 'Saving and Spending',   icon: '🐷', generate: generateFinSaveSpend },
+  'fin.bank':       { label: 'Deposits and Withdrawals', icon: '🏦', generate: generateFinBank },
+  'fin.borrow':     { label: 'Borrowing and Lending', icon: '🤝', generate: generateFinBorrow },
+  'fin.producers':  { label: 'Makers and Buyers',     icon: '🏭', generate: generateFinProducers },
 }
 
 export const IMPLEMENTED = Object.keys(SKILLS)

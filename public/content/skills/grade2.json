@@ -909,6 +909,16 @@
           "course": "math-practice",
           "lesson_number": 50,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 78,
+          "role": "practice"
         }
       ]
     },
@@ -961,6 +971,16 @@
           "course": "math-practice",
           "lesson_number": 50,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 78,
+          "role": "practice"
         }
       ]
     },
@@ -1006,6 +1026,16 @@
           "course": "math-practice",
           "lesson_number": 49,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 78,
+          "role": "practice"
         }
       ]
     },
@@ -1047,6 +1077,16 @@
         {
           "generator": "pv.more_less",
           "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 78,
           "role": "practice"
         }
       ]
@@ -1094,6 +1134,16 @@
         {
           "course": "math-practice",
           "lesson_number": 50,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 78,
           "role": "practice"
         }
       ]
@@ -1146,6 +1196,11 @@
         {
           "generator": "add2.no_regroup",
           "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 75,
           "role": "practice"
         }
       ]
@@ -1202,6 +1257,16 @@
           "course": "math-practice",
           "lesson_number": 49,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 75,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 79,
+          "role": "practice"
         }
       ]
     },
@@ -1247,6 +1312,11 @@
         {
           "generator": "sub2.no_regroup",
           "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 76,
           "role": "practice"
         }
       ]
@@ -1303,6 +1373,16 @@
           "course": "math-practice",
           "lesson_number": 49,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 79,
+          "role": "practice"
         }
       ]
     },
@@ -1344,6 +1424,16 @@
         {
           "generator": "alg.missing",
           "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 79,
           "role": "practice"
         }
       ]
@@ -1398,6 +1488,16 @@
           "course": "math-practice",
           "lesson_number": 49,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 80,
+          "role": "practice"
         }
       ]
     },
@@ -1442,6 +1542,16 @@
         {
           "course": "math-practice",
           "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 81,
           "role": "practice"
         }
       ]
@@ -1575,6 +1685,16 @@
           "generator": "alg.skip_count",
           "level": 4,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 81,
+          "role": "practice"
         }
       ]
     },
@@ -1639,6 +1759,21 @@
         {
           "generator": "wp.equal_groups",
           "level": 4,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 80,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 81,
           "role": "practice"
         }
       ]
@@ -1926,6 +2061,16 @@
           "generator": "wp.two_step",
           "level": 4,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 76,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 80,
+          "role": "practice"
         }
       ]
     },
@@ -1994,6 +2139,16 @@
         {
           "course": "math-practice",
           "lesson_number": 40,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 82,
           "role": "practice"
         }
       ]
@@ -2064,6 +2219,16 @@
           "course": "math-practice",
           "lesson_number": 40,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 82,
+          "role": "practice"
         }
       ]
     },
@@ -2077,7 +2242,33 @@
       "prereqs": [
         "money.count"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "math-practice",
+          "lesson_number": 51,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 52,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 53,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 82,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "fin.earn",
@@ -2094,6 +2285,21 @@
           "course": "money-smart",
           "lesson_number": 1,
           "role": "concept"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 74,
+          "role": "practice"
         }
       ]
     },
@@ -2115,6 +2321,26 @@
           "course": "money-smart",
           "lesson_number": 3,
           "role": "concept"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 74,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 82,
+          "role": "practice"
         }
       ],
       "aliases": [
@@ -2138,6 +2364,26 @@
           "course": "money-smart",
           "lesson_number": 4,
           "role": "concept"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 74,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 82,
+          "role": "practice"
         }
       ]
     },
@@ -2157,6 +2403,21 @@
           "course": "money-smart",
           "lesson_number": 5,
           "role": "concept"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 74,
+          "role": "practice"
         }
       ]
     },
@@ -2173,6 +2434,21 @@
           "course": "money-smart",
           "lesson_number": 6,
           "role": "concept"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 72,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 73,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 74,
+          "role": "practice"
         }
       ],
       "aliases": [
@@ -2238,6 +2514,16 @@
           "course": "math-practice",
           "lesson_number": 49,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 83,
+          "role": "practice"
         }
       ]
     },
@@ -2251,7 +2537,28 @@
       "prereqs": [
         "meas.length"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "math-practice",
+          "lesson_number": 57,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 58,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 59,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 83,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "meas.area",
@@ -2268,6 +2575,31 @@
           "course": "math-ideas",
           "lesson_number": 39,
           "role": "concept"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 60,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 61,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 62,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 83,
+          "role": "practice"
         }
       ]
     },
@@ -2315,6 +2647,16 @@
           "generator": "geo.shapes",
           "level": 4,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 84,
+          "role": "practice"
         }
       ]
     },
@@ -2333,6 +2675,31 @@
           "course": "math-ideas",
           "lesson_number": 42,
           "role": "concept"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 63,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 64,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 65,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 84,
+          "role": "practice"
         }
       ]
     },
@@ -2351,6 +2718,26 @@
           "course": "math-ideas",
           "lesson_number": 43,
           "role": "concept"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 66,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 67,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 68,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 84,
+          "role": "practice"
         }
       ]
     },
@@ -2410,6 +2797,16 @@
           "generator": "frac.name",
           "level": 4,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 85,
+          "role": "practice"
         }
       ],
       "aliases": [
@@ -2426,7 +2823,33 @@
       "prereqs": [
         "frac.name"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "math-practice",
+          "lesson_number": 69,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 70,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 71,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 85,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "data.graph",
@@ -2487,6 +2910,16 @@
           "course": "math-practice",
           "lesson_number": 49,
           "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 85,
+          "role": "practice"
         }
       ]
     },
@@ -2500,7 +2933,33 @@
       "prereqs": [
         "add2.regroup"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "math-practice",
+          "lesson_number": 54,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 55,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 56,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 77,
+          "role": "practice"
+        },
+        {
+          "course": "math-practice",
+          "lesson_number": 79,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "facts.mult.3",
