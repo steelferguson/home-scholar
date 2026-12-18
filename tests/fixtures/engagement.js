@@ -1,7 +1,9 @@
 // Offline mirror of scripts/setup_engagement.sql for the browser fixtures:
 // child_engagement (streak, weekly quest, badges), the fluency check RPCs, and
 // a small work_items table (reading logs and the review queue) with
-// review_work_item. Rules come from src/lib/engagement.js and
+// review_work_item and rate_work_item (scripts/setup_review_rating.sql: the
+// first rating records one skill result; the fixture does not replay a
+// changed rating, it only stores it). Rules come from src/lib/engagement.js and
 // src/lib/fluency.js, the same rules the database runs.
 // Opt-in sample data, so other browser tests see the fixture as before:
 //   localStorage 'fixture:engagement' = 'sample'    Rush has a streak history, book
@@ -10,7 +12,8 @@
 //   localStorage 'fixture:engagement' = 'missing'   the RPCs fail (SQL not run yet)
 import { streakFrom, questProgress, countBookLogs, weekStart, addDays, isWeekend, chicagoDate } from '../../src/lib/engagement'
 import { scoreCheck } from '../../src/lib/fluency'
-import { sampleProgress } from './skills'
+import { sampleProgress, skillRpc } from './skills'
+import { RATINGS, RATING_ATTEMPTS } from '../../src/lib/workItems'
 
 const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback } catch { return fallback } }
 const write = (key, value) => localStorage.setItem(key, JSON.stringify(value))
@@ -121,6 +124,25 @@ export function engagementRpc(name, args = {}) {
     Object.assign(row, { reviewed_at: new Date().toISOString(), sticker: args.p_sticker || null, parent_note: args.p_note?.trim() || null })
     write('fixture:work_items', rows)
     return { data: row }
+  }
+  if (name === 'rate_work_item') {
+    const rows = workItems()
+    const row = rows.find(r => r.id === args.p_id)
+    if (!row || !isChild(row.profile_id)) return { error: { message: 'not your work item' } }
+    if (!row.reviewed_at) return { error: { message: 'Review it first' } }
+    const skill = row.rating_skill || row.skill || args.p_skill
+    if (!skill) return { error: { message: 'No skill to rate' } }
+    const before = read(`fixture:skill_progress:${row.profile_id}`, {})[skill]?.state
+    let state = before || 'learning'
+    if (args.p_rating && !row.rating_event_id) {
+      const { data } = skillRpc('record_skill_results', { p_profile_id: row.profile_id, p_lesson_id: row.lesson_id,
+        p_results: [{ skill, correct: RATINGS.find(r => r.id === args.p_rating).correct, attempts: RATING_ATTEMPTS }] })
+      state = data?.[0]?.state || state
+      row.rating_event_id = 'fixture'
+    }
+    Object.assign(row, { rating: args.p_rating || null, rating_skill: args.p_rating ? skill : null, rated_at: args.p_rating ? new Date().toISOString() : null })
+    write('fixture:work_items', rows)
+    return { data: [{ work_item_id: row.id, rating: row.rating, skill_id: skill, state, newly_mastered: state === 'mastered' && before !== 'mastered' }] }
   }
   if (!ours.includes(name)) return undefined
   if (mode() === 'missing') return { error: { message: 'fixture: function does not exist' } }

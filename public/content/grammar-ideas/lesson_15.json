@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Pronouns",
+  "skills": [
+    "gram.pronouns"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## A pronoun takes the place of a noun\n\nInstead of saying Mia again and again, say **she**.",
+      "say": "A pronoun takes the place of a noun Instead of saying Mia again and again, say she."
+    },
+    {
+      "type": "text",
+      "md": "- he, she, it, they, I, we, you\n- him, her, them, me, us\n- his, her, their, my, our (these tell who owns something)",
+      "say": "he, she, it, they, I, we, you him, her, them, me, us his, her, their, my, our (these tell who owns something)"
+    },
+    {
+      "type": "text",
+      "md": "Max has a ball. **He** throws **it**.\n\nHe means Max. It means the ball.",
+      "say": "Max has a ball. He throws it. He means Max. It means the ball."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Pronoun or noun?",
+      "say": "Pronoun or noun?",
+      "props": {
+        "bins": [
+          {
+            "id": "pro",
+            "label": "Pronoun",
+            "emoji": "👉"
+          },
+          {
+            "id": "noun",
+            "label": "Noun",
+            "emoji": "📦"
+          }
+        ],
+        "cards": [
+          {
+            "label": "she",
+            "bin": "pro"
+          },
+          {
+            "label": "bike",
+            "bin": "noun"
+          },
+          {
+            "label": "they",
+            "bin": "pro"
+          },
+          {
+            "label": "Grandpa",
+            "bin": "noun"
+          },
+          {
+            "label": "it",
+            "bin": "pro"
+          },
+          {
+            "label": "kitten",
+            "bin": "noun"
+          },
+          {
+            "label": "we",
+            "bin": "pro"
+          },
+          {
+            "label": "Ms. Lee",
+            "bin": "noun"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Mia lost her shoe. Who does her mean?",
+      "choices": [
+        "Mia",
+        "the shoe"
+      ],
+      "answer": 0,
+      "explain": "The shoe belongs to Mia.",
+      "skill": "gram.pronouns",
+      "say": "Mia lost her shoe. Who does her mean? Mia or the shoe?"
+    },
+    {
+      "type": "quiz",
+      "question": "Dad and I made pancakes. Which word can take the place of Dad and I?",
+      "choices": [
+        "They",
+        "We",
+        "Us"
+      ],
+      "answer": 1,
+      "explain": "We made pancakes.",
+      "skill": "gram.pronouns",
+      "say": "Dad and I made pancakes. Which word can take the place of Dad and I? They, We, or Us?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is right?",
+      "choices": [
+        "Him and me played.",
+        "He and I played."
+      ],
+      "answer": 1,
+      "explain": "He played. I played. So: He and I played.",
+      "skill": "gram.pronouns",
+      "say": "Which one is right? Him and me played. or He and I played.?"
+    }
+  ]
+}

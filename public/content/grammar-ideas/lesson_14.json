@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Commas in Dates and Letters",
+  "skills": [
+    "gram.commas_dates_letters"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Dates have a comma\n\nPut a comma between the **day** and the **year**: July 4, 2027.\n\nIf you name the day of the week, add a comma after it too: Sunday, May 2, 2027.",
+      "say": "Dates have a comma Put a comma between the day and the year: July 4, 2027. If you name the day of the week, add a comma after it too: Sunday, May 2, 2027."
+    },
+    {
+      "type": "text",
+      "md": "## Letters have commas too\n\n- The **greeting** ends with a comma: Dear Grandma,\n- The **closing** ends with a comma: Love, and then your name.",
+      "say": "Letters have commas too The greeting ends with a comma: Dear Grandma, The closing ends with a comma: Love, and then your name."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Greeting or closing?",
+      "say": "Greeting or closing?",
+      "props": {
+        "bins": [
+          {
+            "id": "greet",
+            "label": "Greeting (top)",
+            "emoji": "👋"
+          },
+          {
+            "id": "close",
+            "label": "Closing (end)",
+            "emoji": "✍️"
+          }
+        ],
+        "cards": [
+          {
+            "label": "Dear Sam,",
+            "bin": "greet"
+          },
+          {
+            "label": "Love,",
+            "bin": "close"
+          },
+          {
+            "label": "Hi Nana,",
+            "bin": "greet"
+          },
+          {
+            "label": "Your friend,",
+            "bin": "close"
+          },
+          {
+            "label": "Hello Coach,",
+            "bin": "greet"
+          },
+          {
+            "label": "Thanks again,",
+            "bin": "close"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which date is written right?",
+      "choices": [
+        "May 9 2027",
+        "May 9, 2027",
+        "May, 9 2027"
+      ],
+      "answer": 1,
+      "explain": "The comma goes between the day (9) and the year (2027).",
+      "skill": "gram.commas_dates_letters",
+      "say": "Which date is written right? May 9 2027, May 9, 2027, or May, 9 2027?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which greeting is right?",
+      "choices": [
+        "Dear Uncle Ray,",
+        "Dear Uncle Ray."
+      ],
+      "answer": 0,
+      "explain": "A greeting ends with a comma.",
+      "skill": "gram.commas_dates_letters",
+      "say": "Which greeting is right? Dear Uncle Ray, or Dear Uncle Ray.?"
+    },
+    {
+      "type": "quiz",
+      "question": "Where does the closing go?",
+      "choices": [
+        "At the top of a letter",
+        "At the end of a letter"
+      ],
+      "answer": 1,
+      "explain": "The closing comes at the end, right before your name.",
+      "skill": "gram.commas_dates_letters",
+      "say": "Where does the closing go? At the top of a letter or At the end of a letter?"
+    },
+    {
+      "type": "text",
+      "md": "A tiny letter:\n\nMarch 3, 2027\n\nDear Grandpa,\n\nThank you for the kite!\n\nLove,\n\nRush",
+      "say": "A tiny letter: March 3, 2027 Dear Grandpa, Thank you for the kite! Love, Rush"
+    }
+  ]
+}

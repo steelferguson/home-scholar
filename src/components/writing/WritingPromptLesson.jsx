@@ -1,10 +1,11 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useFreeChoiceFinish } from '../../hooks/useFreeChoiceFinish'
 import { useLessonContent } from '../../hooks/useLessonContent'
 import { useFamily } from '../../hooks/useFamily'
 import { useWallet } from '../../hooks/useWallet'
 import { supabase } from '../../supabaseClient'
-import { saveWorkItem } from '../../lib/workItems'
+import { saveWorkItem, loadOwnPieces } from '../../lib/workItems'
+import { revisesOwn } from '../../lib/writing'
 import WritingPrompt from './WritingPrompt'
 
 const shell = 'min-h-screen bg-gradient-to-b from-orange-400 to-rose-600 text-white flex flex-col items-center justify-center gap-4'
@@ -19,6 +20,17 @@ export default function WritingPromptLesson({ lesson, onExit, onComplete, finish
   const freeFinish = useFreeChoiceFinish()
   const attempt = useRef(null)
   const savedFor = useRef(null)
+  const [pieces, setPieces] = useState([])
+  const own = revisesOwn(content)
+  const profileId = active?.id
+
+  // "Make it better" prompts offer his own earlier typed pieces (fails soft to none).
+  useEffect(() => {
+    if (!own || !profileId) return undefined
+    let stale = false
+    loadOwnPieces(supabase, profileId).then(list => { if (!stale) setPieces(list) })
+    return () => { stale = true }
+  }, [own, profileId])
 
   const onFinish = async record => {
     attempt.current ??= crypto.randomUUID()
@@ -43,5 +55,5 @@ export default function WritingPromptLesson({ lesson, onExit, onComplete, finish
   if (!content) return <div className={shell}><div className="text-3xl animate-bounce">✏️ Loading...</div></div>
 
   return <WritingPrompt content={content} onExit={onExit} onFinish={onFinish}
-    waitForSave={Boolean(finishPlan || freeFinish)} allowReplay={!finishPlan || Boolean(extraPractice)} />
+    waitForSave={Boolean(finishPlan || freeFinish)} allowReplay={!finishPlan || Boolean(extraPractice)} pieces={pieces} />
 }

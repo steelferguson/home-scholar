@@ -36,11 +36,23 @@ CREATE TABLE IF NOT EXISTS public.work_items (
 -- Columns added after the first version, for re-runs on an older table.
 ALTER TABLE public.work_items ADD COLUMN IF NOT EXISTS checklist jsonb NOT NULL DEFAULT '[]'::jsonb;
 ALTER TABLE public.work_items ADD COLUMN IF NOT EXISTS source_id uuid;
+-- The skill map id the piece practices (writing prompts send their `skill`).
+ALTER TABLE public.work_items ADD COLUMN IF NOT EXISTS skill text
+  CHECK (skill IS NULL OR (skill ~ '^[a-z][a-z0-9_]*(\.[a-z0-9_]+){1,4}$' AND length(skill) <= 60));
+-- A parent's rating of the piece on its skill, set only by rate_work_item()
+-- in scripts/setup_review_rating.sql: the rating, the skill it counted for,
+-- when, and the skill_events row it added (so rating again replaces it).
+ALTER TABLE public.work_items ADD COLUMN IF NOT EXISTS rating text
+  CHECK (rating IS NULL OR rating IN ('got_it', 'getting_there', 'needs_help'));
+ALTER TABLE public.work_items ADD COLUMN IF NOT EXISTS rating_skill text;
+ALTER TABLE public.work_items ADD COLUMN IF NOT EXISTS rated_at timestamptz;
+ALTER TABLE public.work_items ADD COLUMN IF NOT EXISTS rating_event_id bigint;
 CREATE INDEX IF NOT EXISTS work_items_profile ON public.work_items(profile_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS work_items_waiting ON public.work_items(profile_id) WHERE reviewed_at IS NULL;
 
 -- 2. RLS: the signed-in family account reads, inserts and deletes rows only
---    for profiles it owns. No UPDATE policy: reviews go through the functions.
+--    for profiles it owns. No UPDATE policy: reviews and ratings go through
+--    the functions.
 ALTER TABLE public.work_items ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS work_items_select_own ON public.work_items;
 CREATE POLICY work_items_select_own ON public.work_items FOR SELECT
@@ -48,7 +60,8 @@ CREATE POLICY work_items_select_own ON public.work_items FOR SELECT
 DROP POLICY IF EXISTS work_items_insert_own ON public.work_items;
 CREATE POLICY work_items_insert_own ON public.work_items FOR INSERT
   WITH CHECK (profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid())
-    AND reviewed_at IS NULL AND sticker IS NULL AND parent_note IS NULL AND source_id IS NULL);
+    AND reviewed_at IS NULL AND sticker IS NULL AND parent_note IS NULL AND source_id IS NULL
+    AND rating IS NULL AND rating_skill IS NULL AND rated_at IS NULL AND rating_event_id IS NULL);
 DROP POLICY IF EXISTS work_items_delete_own ON public.work_items;
 CREATE POLICY work_items_delete_own ON public.work_items FOR DELETE
   USING (profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid()));

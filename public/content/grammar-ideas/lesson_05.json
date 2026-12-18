@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "One and More Than One",
+  "skills": [
+    "gram.plurals"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Plural means more than one\n\nMost nouns just add **s**: one cat, two cats.",
+      "say": "Plural means more than one Most nouns just add s: one cat, two cats."
+    },
+    {
+      "type": "text",
+      "md": "Words that end in **s**, **x**, **sh** or **ch** add **es**:\n\n- one box, two boxes\n- one bus, two buses\n- one bench, two benches",
+      "say": "Words that end in s, x, sh or ch add es: one box, two boxes one bus, two buses one bench, two benches"
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Does it add s or es?",
+      "say": "Does it add s or es?",
+      "props": {
+        "bins": [
+          {
+            "id": "s",
+            "label": "Add s"
+          },
+          {
+            "id": "es",
+            "label": "Add es"
+          }
+        ],
+        "cards": [
+          {
+            "label": "cap",
+            "bin": "s"
+          },
+          {
+            "label": "fox",
+            "bin": "es",
+            "why": "Fox ends in x: foxes."
+          },
+          {
+            "label": "hen",
+            "bin": "s"
+          },
+          {
+            "label": "dress",
+            "bin": "es",
+            "why": "Dress ends in s: dresses."
+          },
+          {
+            "label": "bug",
+            "bin": "s"
+          },
+          {
+            "label": "dish",
+            "bin": "es"
+          },
+          {
+            "label": "cup",
+            "bin": "s"
+          },
+          {
+            "label": "peach",
+            "bin": "es"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "One bus, two ...",
+      "choices": [
+        "buss",
+        "buses"
+      ],
+      "answer": 1,
+      "explain": "Bus ends in s, so add es: buses.",
+      "skill": "gram.plurals",
+      "say": "One bus, two ... buss or buses?"
+    },
+    {
+      "type": "text",
+      "md": "Some words change instead:\n\n- one mouse, two **mice**\n- one tooth, two **teeth**\n- one child, two **children**\n\nAnd a word that ends in a consonant and **y** changes y to **i** and adds **es**: one puppy, two puppies.",
+      "say": "Some words change instead: one mouse, two mice one tooth, two teeth one child, two children And a word that ends in a consonant and y changes y to i and adds es: one puppy, two puppies."
+    },
+    {
+      "type": "quiz",
+      "question": "One tooth, two ...",
+      "choices": [
+        "teeth",
+        "tooths"
+      ],
+      "answer": 0,
+      "explain": "Tooth changes: teeth.",
+      "skill": "gram.plurals",
+      "say": "One tooth, two ... teeth or tooths?"
+    },
+    {
+      "type": "quiz",
+      "question": "One pony, two ...",
+      "choices": [
+        "ponys",
+        "ponies"
+      ],
+      "answer": 1,
+      "explain": "Change the y to i and add es: ponies.",
+      "skill": "gram.plurals",
+      "say": "One pony, two ... ponys or ponies?"
+    }
+  ]
+}

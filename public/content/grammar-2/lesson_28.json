@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Joining Words, Level 2",
+  "icon": "🔗",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "snack"
+    },
+    {
+      "es": "road"
+    },
+    {
+      "es": "game"
+    },
+    {
+      "es": "cat"
+    },
+    {
+      "es": "lake"
+    },
+    {
+      "es": "puppy"
+    }
+  ],
+  "questions": [
+    {
+      "type": "choose-word",
+      "skill": "gram.conjunctions",
+      "sentence": "I wanted a snack, ___ dinner was almost ready.",
+      "choices": [
+        "so",
+        "but",
+        "or"
+      ],
+      "answer": 1,
+      "why": "But shows something different: I wanted a snack, but dinner was almost ready."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.conjunctions",
+      "sentence": "The road was icy, ___ we drove slowly.",
+      "choices": [
+        "but",
+        "so"
+      ],
+      "answer": 1,
+      "why": "So tells what happened because of the ice."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.conjunctions",
+      "sentence": "Should we read a book ___ play a game?",
+      "choices": [
+        "or",
+        "because"
+      ],
+      "answer": 0,
+      "why": "Or gives a choice."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.conjunctions",
+      "sentence": "Liam stayed home ___ he had a fever.",
+      "choices": [
+        "or",
+        "because"
+      ],
+      "answer": 1,
+      "why": "Because tells why Liam stayed home."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.conjunctions",
+      "prompt": "Join them: Tom has a cat. Tom has a dog.",
+      "sentence": "___",
+      "choices": [
+        "Tom has a cat but a dog.",
+        "Tom has a cat and a dog.",
+        "Tom has a cat or a dog."
+      ],
+      "answer": 1,
+      "why": "And puts the two things together."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.conjunctions",
+      "prompt": "Join them: It was sunny. We went to the lake.",
+      "sentence": "___",
+      "choices": [
+        "It was sunny, but we went to the lake.",
+        "It was sunny, or we went to the lake.",
+        "It was sunny, so we went to the lake."
+      ],
+      "answer": 2,
+      "why": "So tells what happened because it was sunny."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.conjunctions",
+      "sentence": "I like soup, so I do not like peas.",
+      "fixes": [
+        {
+          "word": "so",
+          "fix": "but",
+          "choices": [
+            "but",
+            "or"
+          ]
+        }
+      ],
+      "why": "But shows the two ideas are different."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.sentences",
+      "text": "We ran to the car because it was raining.",
+      "answer": true,
+      "why": "Two ideas joined by because. It tells who (we) and what happened (ran to the car)."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.sentences",
+      "text": "Because the dog was hungry.",
+      "answer": false,
+      "why": "It starts a reason, but it does not tell what happened."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.conjunctions",
+      "words": [
+        "I",
+        "stayed",
+        "inside",
+        "because",
+        "it",
+        "rained."
+      ],
+      "prompt_en": "Tell why I stayed inside."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.conjunctions",
+      "words": [
+        "The",
+        "puppy",
+        "was",
+        "tired,",
+        "so",
+        "it",
+        "took",
+        "a",
+        "nap."
+      ],
+      "prompt_en": "Tell what the tired puppy did."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.sentences",
+      "text": "Jake kicked the ball, and it flew over the fence.",
+      "answer": true,
+      "why": "Two sentences joined with a comma and and. Each part tells who and what happened."
+    }
+  ]
+}

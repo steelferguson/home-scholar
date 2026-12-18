@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
-import { STICKERS, MAX_NOTE, loadReviewQueue, groupByChild, reviewItem } from '../../lib/workItems'
+import { STICKERS, MAX_NOTE, RATINGS, loadReviewQueue, groupByChild, reviewItem, rateItem, ratingSkill } from '../../lib/workItems'
+import { loadSkillMap } from '../../lib/skillMap'
 
 const KIND_LABEL = { writing: 'Writing', short_response: 'Reading answer', reading_log: 'Reading log' }
+const ratingOf = id => RATINGS.find(r => r.id === id)
+const skillName = (map, id) => (map?.skills || []).find(s => s.id === id)?.name || id
 const when = iso => {
   const d = new Date(iso)
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
@@ -16,6 +19,13 @@ export default function ReviewQueue({ client, profiles, fetchJson }) {
   const ids = profiles.map(p => p.id).join(',')
   const [state, setState] = useState({ loading: true, items: [], missing: false, error: null })
   const [reload, setReload] = useState(0)
+  const [map, setMap] = useState(null) // skill map, for rating: names and alias ids (optional)
+
+  useEffect(() => {
+    let stale = false
+    loadSkillMap().then(m => { if (!stale) setMap(m) }).catch(() => {})
+    return () => { stale = true }
+  }, [])
 
   useEffect(() => {
     let stale = false
@@ -32,7 +42,7 @@ export default function ReviewQueue({ client, profiles, fetchJson }) {
   if (!profiles.length) return null
   return <section className="grid gap-3.5" aria-labelledby="review-heading" data-testid="review-queue">
     <h2 id="review-heading" className="text-[22px] font-semibold">To review {waitingTotal > 0 && <span className="ml-1 inline-block rounded-full bg-amber-300 px-2.5 text-base align-middle">{waitingTotal}</span>}</h2>
-    <p>Writing and typed reading answers land here. Leave a sticker or a short note; your child sees the latest ones.</p>
+    <p>Writing and typed reading answers land here. Leave a sticker or a short note; your child sees the latest ones. Rate a piece on its skill (Got it, Getting there, Needs help) and it counts toward that skill on the path; rating it again replaces the first rating.</p>
     {state.loading && <p role="status">Loading the review queue…</p>}
     {state.error && <p role="alert">{state.error} <button onClick={() => { setState(s => ({ ...s, loading: true })); setReload(n => n + 1) }}>Try again</button></p>}
     {state.missing && <p className="text-sm text-stone-600">Writing pieces will appear here once <code>scripts/setup_review.sql</code> has been run.</p>}
@@ -41,7 +51,7 @@ export default function ReviewQueue({ client, profiles, fetchJson }) {
       return <fieldset key={child.id} className="grid gap-3 p-3 border border-[#d1d2d4] rounded-xl">
         <legend className="px-1.5 font-semibold">{child.name}</legend>
         {group.waiting.length === 0 && <p className="text-stone-600 px-1.5">Nothing waiting. 🎉</p>}
-        {group.waiting.map(item => <ReviewCard key={item.key} item={item} client={client} onDone={update} />)}
+        {group.waiting.map(item => <ReviewCard key={item.key} item={item} client={client} map={map} onDone={update} />)}
         {group.reviewed.length > 0 && <details className="px-1.5">
           <summary className="cursor-pointer font-semibold py-2">Reviewed ({group.reviewed.length})</summary>
           <ul className="grid gap-2 pt-1">
@@ -49,6 +59,7 @@ export default function ReviewQueue({ client, profiles, fetchJson }) {
               <div className="flex gap-2 items-baseline"><span className="text-2xl">{item.sticker || '✓'}</span><b className="flex-1">{item.title}</b><small className="text-stone-500">{when(item.createdAt)}</small></div>
               {item.note && <p className="text-sm text-stone-700">“{item.note}”</p>}
               <p className="text-sm text-stone-500 line-clamp-2">{item.mode === 'paper' ? 'Written on paper' : item.body}</p>
+              {ratingSkill(item, map) && <ReRate item={item} client={client} map={map} onDone={update} />}
             </li>)}
           </ul>
         </details>}
@@ -57,16 +68,55 @@ export default function ReviewQueue({ client, profiles, fetchJson }) {
   </section>
 }
 
-function ReviewCard({ item, client, onDone }) {
-  const [sticker, setSticker] = useState(null)
-  const [note, setNote] = useState('')
+// Got it / Getting there / Needs help, for one skill. `value` is a RATINGS id or null.
+function RatingPicker({ skill, map, value, onChange, disabled, compact = false }) {
+  return <div className="grid gap-1" role="group" aria-label={`Rating on ${skillName(map, skill)}`} data-testid="rating-picker">
+    {!compact && <p className="text-sm text-stone-700">How did it go on <b>{skillName(map, skill)}</b>? (optional, counts toward the skill)</p>}
+    <div className="flex flex-wrap gap-1.5">
+      {RATINGS.map(r => <button key={r.id} type="button" disabled={disabled} aria-pressed={value === r.id} onClick={() => onChange(value === r.id ? null : r.id)}
+        className={`text-sm font-semibold px-3 py-1.5 ${value === r.id ? 'bg-amber-200' : 'bg-white'}`}
+        style={value === r.id ? { borderColor: '#b45309', borderWidth: 2 } : undefined}>{r.emoji} {r.label}</button>)}
+    </div>
+  </div>
+}
+
+// Change (or take back) the rating of an already reviewed item.
+function ReRate({ item, client, map, onDone }) {
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState(null)
-  const save = async () => {
+  const [error, setError] = useState(item.ratingError || null)
+  const skill = ratingSkill(item, map)
+  const change = async rating => {
     setBusy(true); setError(null)
-    try { onDone(await reviewItem(client, item, { sticker, note })) }
+    try { onDone(await rateItem(client, item, rating, skill)) }
     catch (err) { setError(err.message) }
     finally { setBusy(false) }
+  }
+  return <div className="mt-1 grid gap-1" data-testid="re-rate">
+    <p className="text-xs text-stone-600">{item.rating ? `Rated ${ratingOf(item.rating)?.label} on ${skillName(map, skill)}` : `Not rated on ${skillName(map, skill)}`}{item.newlyMastered ? ' · skill mastered! 🎉' : ''}</p>
+    <RatingPicker compact skill={skill} map={map} value={item.rating} onChange={change} disabled={busy} />
+    {error && <p role="alert" className="text-sm">{error}</p>}
+  </div>
+}
+
+function ReviewCard({ item, client, map, onDone }) {
+  const [sticker, setSticker] = useState(null)
+  const [note, setNote] = useState('')
+  const [rating, setRating] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState(null)
+  const skill = ratingSkill(item, map)
+  const save = async () => {
+    setBusy(true); setError(null)
+    let reviewed
+    try { reviewed = await reviewItem(client, item, { sticker, note }) }
+    catch (err) { setError(err.message); setBusy(false); return }
+    // The review is saved; a rating that fails is shown on the reviewed item to retry.
+    if (rating && skill) {
+      try { reviewed = await rateItem(client, reviewed, rating, skill) }
+      catch (err) { reviewed = { ...reviewed, ratingError: err.message } }
+    }
+    setBusy(false)
+    onDone(reviewed)
   }
   const ticked = item.checklist.filter(c => c.checked).length
   return <article className="grid gap-2 rounded-xl bg-white p-3 shadow-sm border border-stone-200" data-testid="review-item">
@@ -90,6 +140,7 @@ function ReviewCard({ item, client, onDone }) {
         className={`text-2xl w-12 ${sticker === s ? 'bg-amber-200' : 'bg-white'}`}
         style={sticker === s ? { borderColor: '#b45309', borderWidth: 2 } : undefined}>{s}</button>)}
     </div>
+    {skill && <RatingPicker skill={skill} map={map} value={rating} onChange={setRating} disabled={busy} />}
     <label className="text-sm text-stone-700" htmlFor={`note-${item.key}`}>Note (optional)</label>
     <textarea id={`note-${item.key}`} rows={2} maxLength={MAX_NOTE} value={note} onChange={e => setNote(e.target.value)}
       placeholder="I love the part where…" className="w-full rounded-lg border border-[#aaa] p-2.5" />

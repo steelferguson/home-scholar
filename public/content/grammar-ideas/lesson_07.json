@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Verbs Are Action Words",
+  "skills": [
+    "gram.verbs"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## A verb tells what someone does\n\nrun, eat, sing, think, build",
+      "say": "A verb tells what someone does run, eat, sing, think, build"
+    },
+    {
+      "type": "text",
+      "md": "In \"The dog digs,\" the verb is **digs**. It tells what the dog does.",
+      "say": "In \"The dog digs,\" the verb is digs. It tells what the dog does."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Is it a verb?",
+      "say": "Is it a verb?",
+      "props": {
+        "bins": [
+          {
+            "id": "verb",
+            "label": "Verb",
+            "emoji": "🏃"
+          },
+          {
+            "id": "not",
+            "label": "Not a verb",
+            "emoji": "🚫"
+          }
+        ],
+        "cards": [
+          {
+            "label": "hop",
+            "bin": "verb"
+          },
+          {
+            "label": "chair",
+            "bin": "not",
+            "why": "A chair is a thing, not an action."
+          },
+          {
+            "label": "kick",
+            "bin": "verb"
+          },
+          {
+            "label": "green",
+            "bin": "not"
+          },
+          {
+            "label": "sing",
+            "bin": "verb"
+          },
+          {
+            "label": "puppy",
+            "bin": "not"
+          },
+          {
+            "label": "read",
+            "bin": "verb"
+          },
+          {
+            "label": "tall",
+            "bin": "not"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Find the verb: \"Birds sing.\"",
+      "choices": [
+        "Birds",
+        "sing"
+      ],
+      "answer": 1,
+      "explain": "Sing is what the birds do.",
+      "skill": "gram.verbs",
+      "say": "Find the verb: \"Birds sing.\" Birds or sing?"
+    },
+    {
+      "type": "text",
+      "md": "A trick: can you **do** it? You can jump, so jump is a verb. You cannot table, so table is not a verb.",
+      "say": "A trick: can you do it? You can jump, so jump is a verb. You cannot table, so table is not a verb."
+    },
+    {
+      "type": "quiz",
+      "question": "Which word is a verb?",
+      "choices": [
+        "throw",
+        "window",
+        "yellow"
+      ],
+      "answer": 0,
+      "explain": "You can throw, so throw is a verb.",
+      "skill": "gram.verbs",
+      "say": "Which word is a verb? throw, window, or yellow?"
+    },
+    {
+      "type": "quiz",
+      "question": "Find the verb: \"The baby laughed at the clown.\"",
+      "choices": [
+        "baby",
+        "laughed",
+        "clown"
+      ],
+      "answer": 1,
+      "explain": "Laughed is what the baby did.",
+      "skill": "gram.verbs",
+      "say": "Find the verb: \"The baby laughed at the clown.\" baby, laughed, or clown?"
+    }
+  ]
+}

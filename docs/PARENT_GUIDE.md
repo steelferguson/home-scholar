@@ -109,6 +109,43 @@ questions land in **To review**, newest first. Read each one, pick a sticker
 or write a short note, and save. Your child sees your latest stickers and
 notes in the app. Reviewed work stays in the history under each child.
 
+### Rating a piece on its skill
+
+Writing has no right or wrong answer, so only you can say how a piece went.
+Each writing piece (and a reading answer whose question has a skill) shows
+**How did it go on (skill)?** with three buttons:
+
+| Rating | Counts as | Use it when |
+|---|---|---|
+| 🟢 Got it | 4 of 4 | the piece shows the skill: a story with a beginning, middle and end; sentences with capitals and end marks |
+| 🟡 Getting there | 2 of 4 | part of it is there, or it needed a lot of help |
+| 🔴 Needs help | 0 of 4 | the skill is not there yet; plan to work on it together |
+
+The rating is optional. Pick one before **Mark reviewed** and it is saved with
+the review. It moves the skill on **My path** the same way a quiz does: one
+Got it makes the skill practicing, and Got it on three pieces written on three
+different school days makes it mastered. The day that counts is the day your
+child did the work, not the day you rated it.
+
+Changed your mind? Open **Reviewed** under the child and tap another rating,
+or tap the same one again to take it back. A piece only ever counts once:
+the new rating replaces the old one. A rating needs
+`scripts/setup_review_rating.sql` on the database; until then the app says so
+and the review itself still saves.
+
+Writing skills on the path open in order: **Write a sentence** first (rate a
+sentence-building piece Got it to open the others), and **Make it better**
+after **Write a story**.
+
+### Writing prompts that make work better
+
+Writing prompts 37 to 39 build sentences (complete sentences, making a short
+sentence bigger with where, when and how, joining two sentences). Prompts 40
+to 42 practice revising: a weak draft to fix up, a draft that needs juicy
+details, and **Make My Story Better**, where your child picks one of their own
+earlier typed pieces (or one on paper) and improves it. The piece you review
+shows the draft they started from under the prompt.
+
 ## Off-screen work each day
 
 The app is the spine of the day, not all of it. Aim for 45 to 60 minutes in

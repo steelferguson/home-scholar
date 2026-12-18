@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Contractions and Capitals, Level 3",
+  "icon": "✨",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "sock"
+    },
+    {
+      "es": "camping"
+    },
+    {
+      "es": "bike"
+    },
+    {
+      "es": "Pepper"
+    },
+    {
+      "es": "snow"
+    },
+    {
+      "es": "church"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "gram.apostrophes",
+      "prompt": "What is each one short for?",
+      "bins": [
+        "'ll means will",
+        "'ve means have"
+      ],
+      "items": [
+        {
+          "word": "I'll",
+          "bin": "'ll means will"
+        },
+        {
+          "word": "we'll",
+          "bin": "'ll means will"
+        },
+        {
+          "word": "she'll",
+          "bin": "'ll means will"
+        },
+        {
+          "word": "they'll",
+          "bin": "'ll means will"
+        },
+        {
+          "word": "I've",
+          "bin": "'ve means have"
+        },
+        {
+          "word": "we've",
+          "bin": "'ve means have"
+        },
+        {
+          "word": "you've",
+          "bin": "'ve means have"
+        },
+        {
+          "word": "they've",
+          "bin": "'ve means have"
+        }
+      ],
+      "why": "'ll means will. 've means have."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.apostrophes",
+      "sentence": "___ be home soon, I promise.",
+      "choices": [
+        "Ill",
+        "I'll",
+        "Il'l"
+      ],
+      "answer": 1,
+      "why": "I'll is short for I will."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.apostrophes",
+      "sentence": "You ___ win every game.",
+      "choices": [
+        "won't",
+        "wo'nt",
+        "wont"
+      ],
+      "answer": 0,
+      "why": "Won't is short for will not."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.apostrophes",
+      "sentence": "Were going camping this weekend.",
+      "fixes": [
+        {
+          "word": "Were",
+          "fix": "We're",
+          "choices": [
+            "We're",
+            "Wer'e"
+          ]
+        }
+      ],
+      "why": "We're is short for we are."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.apostrophes",
+      "sentence": "Wheres my other sock?",
+      "fixes": [
+        {
+          "word": "Wheres",
+          "fix": "Where's",
+          "choices": [
+            "Where's",
+            "Wheres'"
+          ]
+        }
+      ],
+      "why": "Where's is short for where is."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.capitals",
+      "prompt": "Tap each mistake. Then fix it.",
+      "sentence": "on sunday we went to church.",
+      "fixes": [
+        {
+          "word": "on",
+          "fix": "On",
+          "choices": [
+            "On",
+            "ON"
+          ]
+        },
+        {
+          "word": "sunday",
+          "fix": "Sunday",
+          "choices": [
+            "Sunday",
+            "SUNDAY"
+          ]
+        }
+      ],
+      "why": "A sentence starts with a capital letter, and so do the days of the week."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.capitals",
+      "sentence": "My favorite month is ___.",
+      "choices": [
+        "september",
+        "September"
+      ],
+      "answer": 1,
+      "why": "Months start with a capital letter."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.capitals",
+      "sentence": "Dr. Patel and i fixed the bike.",
+      "fixes": [
+        {
+          "word": "i",
+          "fix": "I",
+          "choices": [
+            "I",
+            "me"
+          ]
+        }
+      ],
+      "why": "The word I is always a capital letter."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.capitals",
+      "prompt": "Tap each mistake. Then fix it.",
+      "sentence": "my friend ben lives in texas.",
+      "fixes": [
+        {
+          "word": "my",
+          "fix": "My",
+          "choices": [
+            "My",
+            "MY"
+          ]
+        },
+        {
+          "word": "ben",
+          "fix": "Ben",
+          "choices": [
+            "Ben",
+            "BEN"
+          ]
+        },
+        {
+          "word": "texas.",
+          "fix": "Texas.",
+          "choices": [
+            "Texas.",
+            "TEXAS."
+          ]
+        }
+      ],
+      "why": "Start the sentence with a capital. Names of people and states start with a capital too."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.capitals",
+      "words": [
+        "My",
+        "dog",
+        "Pepper",
+        "loves",
+        "the",
+        "snow."
+      ],
+      "prompt_en": "Tell what my dog loves."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.apostrophes",
+      "words": [
+        "She's",
+        "taller",
+        "than",
+        "her",
+        "brother."
+      ],
+      "prompt_en": "Tell who is taller."
+    }
+  ]
+}

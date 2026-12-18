@@ -3,6 +3,7 @@ import confetti from 'canvas-confetti'
 import EarnedBanner from '../wallet/EarnedBanner'
 import {
   GENRE_ICONS, GENRE_LABELS, plannerFor, checklistFor, workItemFor, countWords, MAX_BODY, MAX_PLAN_BOX,
+  examplesFor, draftFor, revisesOwn,
 } from '../../lib/writing'
 
 const shell = 'min-h-screen bg-gradient-to-b from-orange-400 to-rose-600 text-white flex flex-col'
@@ -21,18 +22,26 @@ const quietButton = 'text-white font-bold text-lg underline underline-offset-4 p
 //                record is workItemFor(...) from lib/writing.js
 //   waitForSave  block leaving while onFinish runs (daily plan, free choice)
 //   allowReplay  offer "Write another one" on the done screen
-export default function WritingPrompt({ content, onExit, onFinish, waitForSave = false, allowReplay = true }) {
+//   pieces       for `"revise": "own"` prompts: his earlier typed pieces
+//                [{ id, title, body }] to pick one to make better (optional;
+//                without them he finds a piece on paper)
+export default function WritingPrompt({ content, onExit, onFinish, waitForSave = false, allowReplay = true, pieces = [] }) {
   const [screen, setScreen] = useState('prompt') // prompt | plan | write | check | done
   const [plan, setPlan] = useState(() => plannerFor(content).map(() => ''))
   const [mode, setMode] = useState('paper') // paper | typed
   const [body, setBody] = useState('')
   const [checked, setChecked] = useState(() => checklistFor(content).map(() => false))
   const [save, setSave] = useState({ status: 'idle', earned: null })
+  const [chosen, setChosen] = useState(null) // id of the earlier piece he is making better
+  const ownPieces = revisesOwn(content) ? (Array.isArray(pieces) ? pieces : []) : []
+  const chosenPiece = ownPieces.find(p => p.id === chosen) || null
+  const draftText = draftFor(content) || chosenPiece?.body || ''
+  const examples = examplesFor(content)
 
   useEffect(() => { window.scrollTo(0, 0) }, [screen])
 
   const finish = async () => {
-    const record = workItemFor(content, { mode, body, plan, checked })
+    const record = workItemFor(content, { mode, body, plan, checked, draft: draftText })
     setSave({ status: 'saving', earned: null })
     try { setSave({ status: 'done', earned: await onFinish?.(record) ?? null }) }
     catch { setSave({ status: 'error', earned: null }) }
@@ -44,8 +53,10 @@ export default function WritingPrompt({ content, onExit, onFinish, waitForSave =
   }
   const restart = () => {
     setPlan(plannerFor(content).map(() => '')); setBody(''); setMode('paper')
-    setChecked(checklistFor(content).map(() => false)); setSave({ status: 'idle', earned: null }); setScreen('prompt')
+    setChecked(checklistFor(content).map(() => false)); setSave({ status: 'idle', earned: null }); setChosen(null); setScreen('prompt')
   }
+  // Typing a "make it better" prompt starts from the draft, ready to change.
+  const toTyped = () => { setBody(b => b || draftText); setMode('typed') }
 
   const pending = waitForSave && save.status === 'saving'
   const steps = ['prompt', 'plan', 'write', 'check']
@@ -57,6 +68,10 @@ export default function WritingPrompt({ content, onExit, onFinish, waitForSave =
     </ol>}
   </div>
   const card = 'rounded-3xl bg-amber-50 text-stone-900 p-6 sm:p-8 shadow-2xl'
+  const draftCard = text => <div className="rounded-2xl bg-white border-l-8 border-sky-400 px-5 py-4" data-testid="writing-draft">
+    <p className="text-base font-bold text-sky-700 mb-1">{chosenPiece ? `Your piece: ${chosenPiece.title}` : 'The draft'}</p>
+    <p className="text-2xl leading-snug whitespace-pre-line">{text}</p>
+  </div>
 
   if (screen === 'prompt') return <div className={shell}>{header}
     <main className="flex-1 w-full max-w-2xl mx-auto px-4 pb-10 flex flex-col gap-5">
@@ -67,6 +82,24 @@ export default function WritingPrompt({ content, onExit, onFinish, waitForSave =
         {content.starter && <div className="mt-5 rounded-2xl bg-white border-l-8 border-orange-400 px-5 py-4">
           <p className="text-base font-bold text-orange-700 mb-1">Start like this if you want:</p>
           <p className="text-2xl italic leading-snug">{content.starter}</p>
+        </div>}
+        {examples.length > 0 && <div className="mt-5 grid gap-3" data-testid="writing-examples">
+          <p className="text-base font-bold text-orange-700">See how:</p>
+          {examples.map((ex, i) => <div key={i} className="rounded-2xl bg-white px-4 py-3 text-xl leading-snug">
+            <p className="text-stone-500">{ex.before}</p>
+            <p className="font-bold text-green-800"><span aria-hidden="true">➜ </span>{ex.after}</p>
+          </div>)}
+        </div>}
+        {draftText && <div className="mt-5">{draftCard(draftText)}</div>}
+        {revisesOwn(content) && <div className="mt-5 grid gap-2" data-testid="own-pieces">
+          {ownPieces.length > 0 ? <>
+            <p className="text-base font-bold text-orange-700">Pick one of your pieces to make better:</p>
+            {ownPieces.map(p => <button key={p.id} type="button" aria-pressed={chosen === p.id} onClick={() => setChosen(chosen === p.id ? null : p.id)}
+              className={`rounded-2xl px-4 py-3 text-left text-xl border-4 transition active:scale-[0.98] ${chosen === p.id ? 'bg-green-100 border-green-500' : 'bg-white border-white shadow'}`}>
+              <b className="block">{p.title}</b>
+              <span className="block text-base text-stone-600 line-clamp-2">{p.body}</span>
+            </button>)}
+          </> : <p className="text-xl rounded-2xl bg-white px-4 py-3">📂 Find a story you wrote before on paper, or ask Mom or Dad to help you find one.</p>}
         </div>}
         {content.goal && <p className="mt-5 text-xl font-bold text-rose-800">🎯 {content.goal}</p>}
       </article>
@@ -104,6 +137,7 @@ export default function WritingPrompt({ content, onExit, onFinish, waitForSave =
           <summary className="text-lg font-bold cursor-pointer">The prompt{filled.length ? ' and your plan' : ''}</summary>
           <p className="text-xl mt-2">{content.prompt}</p>
           {content.starter && <p className="text-xl italic mt-2">{content.starter}</p>}
+          {draftText && mode === 'typed' && <p className="text-xl mt-2 whitespace-pre-line"><b>The draft:</b> {draftText}</p>}
           {filled.length > 0 && <ul className="mt-2 text-xl list-disc pl-6">{filled.map(b => <li key={b.label}><b>{b.label}:</b> {b.text}</li>)}</ul>}
         </details>
 
@@ -113,13 +147,14 @@ export default function WritingPrompt({ content, onExit, onFinish, waitForSave =
             <h1 className="text-3xl sm:text-4xl font-extrabold text-rose-800">Write it on paper</h1>
             <p className="text-xl">Get a pencil and paper.{content.goal ? ` ${content.goal}` : ''} Take your time.</p>
             {content.starter && <p className="text-xl">You can copy the starter first: <i>{content.starter}</i></p>}
+            {draftText && <div className="w-full text-left">{draftCard(draftText)}<p className="text-xl mt-2 text-center">Write it again on paper, and make it better.</p></div>}
           </section>
           <div className="flex flex-col items-center gap-2 pt-2">
             <button type="button" onClick={() => setScreen('check')} className={`${bigButton} w-full max-w-md py-6 text-3xl`}>I wrote it on paper ✅</button>
-            <button type="button" onClick={() => setMode('typed')} className={quietButton}>Type it instead ⌨️</button>
+            <button type="button" onClick={toTyped} className={quietButton}>Type it instead ⌨️</button>
           </div>
         </> : <>
-          <label htmlFor="writing-body" className="text-3xl font-extrabold drop-shadow-sm">Type it here</label>
+          <label htmlFor="writing-body" className="text-3xl font-extrabold drop-shadow-sm">{draftText ? 'Make it better here' : 'Type it here'}</label>
           <textarea id="writing-body" rows={10} maxLength={MAX_BODY} value={body} onChange={e => setBody(e.target.value)}
             placeholder={content.starter || 'Start typing...'} autoFocus
             className="w-full rounded-3xl bg-white text-stone-900 p-5 text-2xl leading-relaxed shadow-inner border-4 border-orange-200 focus:border-orange-500 outline-none min-h-72" />

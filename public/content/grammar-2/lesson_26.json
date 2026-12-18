@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Commas, Level 2",
+  "icon": "📅",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "socks"
+    },
+    {
+      "es": "hawk"
+    },
+    {
+      "es": "robin"
+    },
+    {
+      "es": "crow"
+    },
+    {
+      "es": "fair"
+    },
+    {
+      "es": "letter"
+    }
+  ],
+  "questions": [
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_series",
+      "sentence": "We packed socks shirts, and shoes.",
+      "fixes": [
+        {
+          "word": "socks",
+          "fix": "socks,",
+          "choices": [
+            "socks,",
+            "socks."
+          ]
+        }
+      ],
+      "why": "Put a comma after each thing in a list."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.commas_series",
+      "sentence": "My dog can sit___ roll over, and shake.",
+      "choices": [
+        ".",
+        ","
+      ],
+      "answer": 1,
+      "why": "A comma comes after each thing in a list."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_series",
+      "prompt": "Two commas are missing. Tap each word that needs one.",
+      "sentence": "I saw a hawk a robin and a crow.",
+      "fixes": [
+        {
+          "word": "hawk",
+          "fix": "hawk,",
+          "choices": [
+            "hawk,",
+            "hawk."
+          ]
+        },
+        {
+          "word": "robin",
+          "fix": "robin,",
+          "choices": [
+            "robin,",
+            "robin."
+          ]
+        }
+      ],
+      "why": "Three birds in a list: a comma after hawk and after robin."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.commas_series",
+      "text": "Pencils, crayons, and markers.",
+      "answer": false,
+      "why": "It is a list, but it does not tell what happened."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.commas_dates_letters",
+      "sentence": "The fair starts on April 9___ 2027.",
+      "choices": [
+        ",",
+        "."
+      ],
+      "answer": 0,
+      "why": "A comma goes between the day and the year."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_dates_letters",
+      "sentence": "Dear Aunt Lucy",
+      "fixes": [
+        {
+          "word": "Lucy",
+          "fix": "Lucy,",
+          "choices": [
+            "Lucy,",
+            "Lucy."
+          ]
+        }
+      ],
+      "why": "The greeting of a letter ends with a comma."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_dates_letters",
+      "sentence": "Grandpa was born on March 3 1960.",
+      "fixes": [
+        {
+          "word": "3",
+          "fix": "3,",
+          "choices": [
+            "3,",
+            "3."
+          ]
+        }
+      ],
+      "why": "A comma goes between the day and the year."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.commas_dates_letters",
+      "sentence": "Your grandson___",
+      "choices": [
+        "!",
+        ","
+      ],
+      "answer": 1,
+      "why": "The closing of a letter ends with a comma."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.commas_dates_letters",
+      "prompt": "Does it go at the top or the bottom of a letter?",
+      "bins": [
+        "Greeting (top)",
+        "Closing (bottom)"
+      ],
+      "items": [
+        {
+          "word": "Dear Max,",
+          "bin": "Greeting (top)"
+        },
+        {
+          "word": "Hello Mrs. Diaz,",
+          "bin": "Greeting (top)"
+        },
+        {
+          "word": "Hi Uncle Ben,",
+          "bin": "Greeting (top)"
+        },
+        {
+          "word": "Sincerely,",
+          "bin": "Closing (bottom)"
+        },
+        {
+          "word": "Your pal,",
+          "bin": "Closing (bottom)"
+        },
+        {
+          "word": "Hugs,",
+          "bin": "Closing (bottom)"
+        },
+        {
+          "word": "See you soon,",
+          "bin": "Closing (bottom)"
+        }
+      ],
+      "why": "A letter starts with a greeting and ends with a closing. Both end with a comma."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.commas_dates_letters",
+      "words": [
+        "We",
+        "moved",
+        "on",
+        "May",
+        "2,",
+        "2025."
+      ],
+      "prompt_en": "Tell when we moved."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.commas_series",
+      "sentence": "Ellie likes to paint, sing___ and dance.",
+      "choices": [
+        ",",
+        "?"
+      ],
+      "answer": 0,
+      "why": "A comma comes after each thing in a list."
+    }
+  ]
+}

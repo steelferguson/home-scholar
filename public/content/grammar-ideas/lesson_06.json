@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Capital Letters",
+  "skills": [
+    "gram.capitals"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Capital letters show where to start, and who is special",
+      "say": "Capital letters show where to start, and who is special"
+    },
+    {
+      "type": "text",
+      "md": "Use a capital letter for:\n\n- the **first word** of a sentence\n- the word **I**\n- **names** of people, pets and places\n- **days**, **months** and **holidays**",
+      "say": "Use a capital letter for: the first word of a sentence the word I names of people, pets and places days, months and holidays"
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Does it need a capital letter?",
+      "say": "Does it need a capital letter?",
+      "props": {
+        "bins": [
+          {
+            "id": "cap",
+            "label": "Capital",
+            "emoji": "🔠"
+          },
+          {
+            "id": "small",
+            "label": "No capital",
+            "emoji": "🔡"
+          }
+        ],
+        "cards": [
+          {
+            "label": "june",
+            "bin": "cap",
+            "why": "June is a month: June."
+          },
+          {
+            "label": "cookie",
+            "bin": "small"
+          },
+          {
+            "label": "sam",
+            "bin": "cap",
+            "why": "Sam is a name: Sam."
+          },
+          {
+            "label": "tree",
+            "bin": "small"
+          },
+          {
+            "label": "i",
+            "bin": "cap",
+            "why": "The word I is always a capital."
+          },
+          {
+            "label": "school",
+            "bin": "small"
+          },
+          {
+            "label": "houston",
+            "bin": "cap"
+          },
+          {
+            "label": "happy",
+            "bin": "small"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is right?",
+      "choices": [
+        "i like tacos.",
+        "I like tacos."
+      ],
+      "answer": 1,
+      "explain": "The word I is always a capital, and it starts the sentence.",
+      "skill": "gram.capitals",
+      "say": "Which one is right? i like tacos. or I like tacos.?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which word needs a capital? \"we went to the zoo.\"",
+      "choices": [
+        "we",
+        "went",
+        "zoo"
+      ],
+      "answer": 0,
+      "explain": "We is the first word, so it needs a capital: We.",
+      "skill": "gram.capitals",
+      "say": "Which word needs a capital? \"we went to the zoo.\" we, went, or zoo?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is right?",
+      "choices": [
+        "My birthday is in August.",
+        "My birthday is in august."
+      ],
+      "answer": 0,
+      "explain": "Months start with a capital letter.",
+      "skill": "gram.capitals",
+      "say": "Which one is right? My birthday is in August. or My birthday is in august.?"
+    },
+    {
+      "type": "text",
+      "md": "Capital check: look at the first word, every name, and every I.",
+      "say": "Capital check: look at the first word, every name, and every I."
+    }
+  ]
+}

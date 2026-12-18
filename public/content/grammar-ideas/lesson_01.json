@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "What Makes a Sentence?",
+  "skills": [
+    "gram.sentences"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## A sentence is a complete thought\n\nIt tells **who** (or what) and **what happens**.",
+      "say": "A sentence is a complete thought It tells who (or what) and what happens."
+    },
+    {
+      "type": "text",
+      "md": "- **Who:** The dog\n- **What happens:** digs a hole\n- **Together:** The dog digs a hole.",
+      "say": "Who: The dog What happens: digs a hole Together: The dog digs a hole."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Tap a card, then tap its box. Is it a whole sentence?",
+      "say": "Tap a card, then tap its box. Is it a whole sentence?",
+      "props": {
+        "bins": [
+          {
+            "id": "yes",
+            "label": "Sentence",
+            "emoji": "✅"
+          },
+          {
+            "id": "no",
+            "label": "Not yet",
+            "emoji": "🧩"
+          }
+        ],
+        "cards": [
+          {
+            "label": "Birds fly.",
+            "bin": "yes",
+            "why": "Who: birds. What happens: fly."
+          },
+          {
+            "label": "The big truck.",
+            "bin": "no",
+            "why": "It tells who, but not what happens."
+          },
+          {
+            "label": "Mom laughed.",
+            "bin": "yes",
+            "why": "Who: Mom. What happened: laughed."
+          },
+          {
+            "label": "Ran home.",
+            "bin": "no",
+            "why": "Who ran home? It does not say."
+          },
+          {
+            "label": "Fish swim fast.",
+            "bin": "yes"
+          },
+          {
+            "label": "In the car.",
+            "bin": "no",
+            "why": "It tells where, but not who or what happens."
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is a complete sentence?",
+      "choices": [
+        "The tall tree.",
+        "The tall tree fell down.",
+        "Fell down."
+      ],
+      "answer": 1,
+      "explain": "It tells who (the tall tree) and what happened (fell down).",
+      "skill": "gram.sentences",
+      "say": "Which one is a complete sentence? The tall tree., The tall tree fell down., or Fell down.?"
+    },
+    {
+      "type": "text",
+      "md": "A sentence starts with a **capital letter** and ends with an **end mark**: a period, a question mark or an exclamation point.",
+      "say": "A sentence starts with a capital letter and ends with an end mark: a period, a question mark or an exclamation point."
+    },
+    {
+      "type": "quiz",
+      "question": "What is missing here? \"Jumped in the lake.\"",
+      "choices": [
+        "Who jumped",
+        "What happened"
+      ],
+      "answer": 0,
+      "explain": "We know what happened, but not who jumped.",
+      "skill": "gram.sentences",
+      "say": "What is missing here? \"Jumped in the lake.\" Who jumped or What happened?"
+    },
+    {
+      "type": "quiz",
+      "question": "What is missing here? \"My best friend.\"",
+      "choices": [
+        "Who it is about",
+        "What happened"
+      ],
+      "answer": 1,
+      "explain": "We know who, but not what my best friend did.",
+      "skill": "gram.sentences",
+      "say": "What is missing here? \"My best friend.\" Who it is about or What happened?"
+    }
+  ]
+}

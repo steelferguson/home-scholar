@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Capital Letters, Level 2",
+  "icon": "🔠",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "class"
+    },
+    {
+      "es": "uncle"
+    },
+    {
+      "es": "parade"
+    },
+    {
+      "es": "teacher"
+    },
+    {
+      "es": "Alamo"
+    },
+    {
+      "es": "art"
+    }
+  ],
+  "questions": [
+    {
+      "type": "fix-sentence",
+      "skill": "gram.capitals",
+      "sentence": "my class went on a trip.",
+      "fixes": [
+        {
+          "word": "my",
+          "fix": "My",
+          "choices": [
+            "My",
+            "MY"
+          ]
+        }
+      ],
+      "why": "A sentence starts with a capital letter."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.capitals",
+      "sentence": "Can i have some water?",
+      "fixes": [
+        {
+          "word": "i",
+          "fix": "I",
+          "choices": [
+            "I",
+            "Me"
+          ]
+        }
+      ],
+      "why": "The word I is always a capital letter."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.capitals",
+      "sentence": "___ uncle drives a fire truck.",
+      "choices": [
+        "My",
+        "my"
+      ],
+      "answer": 0,
+      "why": "The first word of a sentence starts with a capital letter."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.proper_nouns",
+      "sentence": "The parade is on ___ 4.",
+      "choices": [
+        "july",
+        "July"
+      ],
+      "answer": 1,
+      "why": "Months start with a capital letter."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.proper_nouns",
+      "prompt": "Tap each mistake. Then fix it.",
+      "sentence": "Our teacher is mrs. lee.",
+      "fixes": [
+        {
+          "word": "mrs.",
+          "fix": "Mrs.",
+          "choices": [
+            "Mrs.",
+            "MRS."
+          ]
+        },
+        {
+          "word": "lee.",
+          "fix": "Lee.",
+          "choices": [
+            "Lee.",
+            "LEE."
+          ]
+        }
+      ],
+      "why": "A title like Mrs. and a person's name both start with a capital letter."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.capitals",
+      "prompt": "Which words need a capital letter?",
+      "bins": [
+        "Needs a capital",
+        "No capital"
+      ],
+      "items": [
+        {
+          "word": "tuesday",
+          "bin": "Needs a capital"
+        },
+        {
+          "word": "december",
+          "bin": "Needs a capital"
+        },
+        {
+          "word": "dallas",
+          "bin": "Needs a capital"
+        },
+        {
+          "word": "abby",
+          "bin": "Needs a capital"
+        },
+        {
+          "word": "pizza",
+          "bin": "No capital"
+        },
+        {
+          "word": "river",
+          "bin": "No capital"
+        },
+        {
+          "word": "teacher",
+          "bin": "No capital"
+        },
+        {
+          "word": "month",
+          "bin": "No capital"
+        }
+      ],
+      "why": "Names of days, months, places and people need a capital letter."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.proper_nouns",
+      "prompt": "Tap each mistake. Then fix it.",
+      "sentence": "We visited the alamo in march.",
+      "fixes": [
+        {
+          "word": "alamo",
+          "fix": "Alamo",
+          "choices": [
+            "Alamo",
+            "ALAMO"
+          ]
+        },
+        {
+          "word": "march.",
+          "fix": "March.",
+          "choices": [
+            "March.",
+            "MARCH."
+          ]
+        }
+      ],
+      "why": "The Alamo is the name of a special place, and months start with a capital letter."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.proper_nouns",
+      "sentence": "We read a book about ___.",
+      "choices": [
+        "abraham lincoln",
+        "Abraham lincoln",
+        "Abraham Lincoln"
+      ],
+      "answer": 2,
+      "why": "Both parts of a person's name start with a capital letter."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.capitals",
+      "words": [
+        "On",
+        "Monday",
+        "I",
+        "go",
+        "to",
+        "art",
+        "class."
+      ],
+      "prompt_en": "Tell what happens on Monday."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.capitals",
+      "sentence": "is it time to go home?",
+      "fixes": [
+        {
+          "word": "is",
+          "fix": "Is",
+          "choices": [
+            "Is",
+            "IS"
+          ]
+        }
+      ],
+      "why": "A sentence starts with a capital letter, even a question."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.proper_nouns",
+      "sentence": "My favorite holiday is ___.",
+      "choices": [
+        "halloween",
+        "Halloween"
+      ],
+      "answer": 1,
+      "why": "Holidays are special days, so they start with a capital letter."
+    }
+  ]
+}

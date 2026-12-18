@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Editor's Challenge",
+  "icon": "📝",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "backpack"
+    },
+    {
+      "es": "porch"
+    },
+    {
+      "es": "moose"
+    },
+    {
+      "es": "eagle"
+    },
+    {
+      "es": "beans"
+    },
+    {
+      "es": "ladder"
+    }
+  ],
+  "questions": [
+    {
+      "type": "fix-sentence",
+      "skill": "gram.capitals",
+      "prompt": "Tap each mistake. Then fix it.",
+      "sentence": "my dog and i went for a walk.",
+      "fixes": [
+        {
+          "word": "my",
+          "fix": "My",
+          "choices": [
+            "My",
+            "MY"
+          ]
+        },
+        {
+          "word": "i",
+          "fix": "I",
+          "choices": [
+            "I",
+            "me"
+          ]
+        }
+      ],
+      "why": "Start with a capital letter. The word I is always a capital."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.apostrophes",
+      "prompt": "Tap each mistake. Then fix it.",
+      "sentence": "I cant find my backpack",
+      "fixes": [
+        {
+          "word": "cant",
+          "fix": "can't",
+          "choices": [
+            "can't",
+            "ca'nt"
+          ]
+        },
+        {
+          "word": "backpack",
+          "fix": "backpack.",
+          "choices": [
+            "backpack.",
+            "backpack,"
+          ]
+        }
+      ],
+      "why": "Can't is short for can not. A telling sentence ends with a period."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.tense",
+      "prompt": "Tap each mistake. Then fix it.",
+      "sentence": "Yesterday we goed to the park and swimmed.",
+      "fixes": [
+        {
+          "word": "goed",
+          "fix": "went",
+          "choices": [
+            "went",
+            "go"
+          ]
+        },
+        {
+          "word": "swimmed.",
+          "fix": "swam.",
+          "choices": [
+            "swam.",
+            "swims."
+          ]
+        }
+      ],
+      "why": "Go and swim are tricky. In the past they become went and swam."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.agreement",
+      "prompt": "Tap each mistake. Then fix it.",
+      "sentence": "The cats sleeps on the porch every day",
+      "fixes": [
+        {
+          "word": "sleeps",
+          "fix": "sleep",
+          "choices": [
+            "sleep",
+            "sleeping"
+          ]
+        },
+        {
+          "word": "day",
+          "fix": "day.",
+          "choices": [
+            "day.",
+            "day?"
+          ]
+        }
+      ],
+      "why": "More than one cat: the cats sleep. A telling sentence ends with a period."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_series",
+      "prompt": "Two commas are missing. Tap each word that needs one.",
+      "sentence": "We saw a bear a moose and an eagle.",
+      "fixes": [
+        {
+          "word": "bear",
+          "fix": "bear,",
+          "choices": [
+            "bear,",
+            "bear."
+          ]
+        },
+        {
+          "word": "moose",
+          "fix": "moose,",
+          "choices": [
+            "moose,",
+            "moose."
+          ]
+        }
+      ],
+      "why": "Three animals in a list: a comma after bear and after moose."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.end_marks",
+      "prompt": "Tap each mistake. Then fix it.",
+      "sentence": "The bell rang we ran outside",
+      "fixes": [
+        {
+          "word": "rang",
+          "fix": "rang.",
+          "choices": [
+            "rang.",
+            "rang,"
+          ]
+        },
+        {
+          "word": "we",
+          "fix": "We",
+          "choices": [
+            "We",
+            "WE"
+          ]
+        },
+        {
+          "word": "outside",
+          "fix": "outside.",
+          "choices": [
+            "outside.",
+            "outside,"
+          ]
+        }
+      ],
+      "why": "Two sentences: a period after rang, a capital We, and a period at the end."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.conjunctions",
+      "sentence": "I wanted to play outside, because it was raining.",
+      "fixes": [
+        {
+          "word": "because",
+          "fix": "but",
+          "choices": [
+            "but",
+            "so"
+          ]
+        }
+      ],
+      "why": "But shows the two ideas are different."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.adverbs",
+      "sentence": "The owl hooted soft in the night.",
+      "fixes": [
+        {
+          "word": "soft",
+          "fix": "softly",
+          "choices": [
+            "softly",
+            "softness"
+          ]
+        }
+      ],
+      "why": "Softly tells how the owl hooted."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.capitals",
+      "prompt": "Tap each mistake. Then fix it.",
+      "sentence": "on tuesday, march 2, we planted beans.",
+      "fixes": [
+        {
+          "word": "on",
+          "fix": "On",
+          "choices": [
+            "On",
+            "ON"
+          ]
+        },
+        {
+          "word": "tuesday,",
+          "fix": "Tuesday,",
+          "choices": [
+            "Tuesday,",
+            "TUESDAY,"
+          ]
+        },
+        {
+          "word": "march",
+          "fix": "March",
+          "choices": [
+            "March",
+            "MARCH"
+          ]
+        }
+      ],
+      "why": "Start with a capital. Days and months start with a capital too."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.prepositions",
+      "sentence": "The cat jumped in the table.",
+      "fixes": [
+        {
+          "word": "in",
+          "fix": "onto",
+          "choices": [
+            "onto",
+            "of"
+          ]
+        }
+      ],
+      "why": "Onto tells where the cat landed: on top of the table."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.end_marks",
+      "prompt": "Ready to share, or does it need a fix?",
+      "bins": [
+        "Looks right",
+        "Needs a fix"
+      ],
+      "items": [
+        {
+          "word": "We ate tacos.",
+          "bin": "Looks right"
+        },
+        {
+          "word": "Is it time to go?",
+          "bin": "Looks right"
+        },
+        {
+          "word": "Dad fixed my bike.",
+          "bin": "Looks right"
+        },
+        {
+          "word": "What a big wave!",
+          "bin": "Looks right"
+        },
+        {
+          "word": "the bus is late.",
+          "bin": "Needs a fix"
+        },
+        {
+          "word": "Where is my hat.",
+          "bin": "Needs a fix"
+        },
+        {
+          "word": "We like to swim",
+          "bin": "Needs a fix"
+        },
+        {
+          "word": "can you help me?",
+          "bin": "Needs a fix"
+        }
+      ],
+      "why": "Each sentence needs a capital at the start and the right mark at the end."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.sentences",
+      "words": [
+        "The",
+        "firefighter",
+        "climbed",
+        "up",
+        "the",
+        "ladder."
+      ],
+      "prompt_en": "Tell what the firefighter did."
+    }
+  ]
+}

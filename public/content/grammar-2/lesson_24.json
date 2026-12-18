@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Apostrophes and End Marks",
+  "icon": "❗",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "pumpkin"
+    },
+    {
+      "es": "stove"
+    },
+    {
+      "es": "brother"
+    },
+    {
+      "es": "game"
+    },
+    {
+      "es": "party"
+    },
+    {
+      "es": "snow"
+    }
+  ],
+  "questions": [
+    {
+      "type": "choose-word",
+      "skill": "gram.apostrophes",
+      "sentence": "I ___ know the answer.",
+      "choices": [
+        "didn't",
+        "did'nt",
+        "didnt"
+      ],
+      "answer": 0,
+      "why": "Didn't is short for did not. The apostrophe takes the place of the o."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.apostrophes",
+      "sentence": "___ the best day ever!",
+      "choices": [
+        "Thats",
+        "That's",
+        "Thats'"
+      ],
+      "answer": 1,
+      "why": "That's is short for that is. The apostrophe takes the place of the i."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.apostrophes",
+      "sentence": "We havent seen the movie.",
+      "fixes": [
+        {
+          "word": "havent",
+          "fix": "haven't",
+          "choices": [
+            "haven't",
+            "have'nt"
+          ]
+        }
+      ],
+      "why": "Haven't is short for have not."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.apostrophes",
+      "sentence": "Hes my little brother.",
+      "fixes": [
+        {
+          "word": "Hes",
+          "fix": "He's",
+          "choices": [
+            "He's",
+            "Hes'"
+          ]
+        }
+      ],
+      "why": "He's is short for he is."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.apostrophes",
+      "prompt": "What is each one short for?",
+      "bins": [
+        "n't means not",
+        "'s means is"
+      ],
+      "items": [
+        {
+          "word": "isn't",
+          "bin": "n't means not"
+        },
+        {
+          "word": "wasn't",
+          "bin": "n't means not"
+        },
+        {
+          "word": "couldn't",
+          "bin": "n't means not"
+        },
+        {
+          "word": "aren't",
+          "bin": "n't means not"
+        },
+        {
+          "word": "she's",
+          "bin": "'s means is"
+        },
+        {
+          "word": "it's",
+          "bin": "'s means is"
+        },
+        {
+          "word": "what's",
+          "bin": "'s means is"
+        },
+        {
+          "word": "there's",
+          "bin": "'s means is"
+        }
+      ],
+      "why": "n't means not. 's can mean is."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.apostrophes",
+      "sentence": "They ___ coming to the party.",
+      "choices": [
+        "are'nt",
+        "aren't"
+      ],
+      "answer": 1,
+      "why": "Aren't is short for are not. The apostrophe goes where the o was."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.end_marks",
+      "sentence": "Hooray, we won the game___",
+      "choices": [
+        "?",
+        "!"
+      ],
+      "answer": 1,
+      "why": "Hooray shows big feelings, so it ends with an exclamation point."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.end_marks",
+      "sentence": "Can we play outside now.",
+      "fixes": [
+        {
+          "word": "now.",
+          "fix": "now?",
+          "choices": [
+            "now?",
+            "now!"
+          ]
+        }
+      ],
+      "why": "It asks a question, so it ends with a question mark."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.end_marks",
+      "prompt": "Tap each mistake. Then fix it.",
+      "sentence": "Dont touch the hot stove",
+      "fixes": [
+        {
+          "word": "Dont",
+          "fix": "Don't",
+          "choices": [
+            "Don't",
+            "Do'nt"
+          ]
+        },
+        {
+          "word": "stove",
+          "fix": "stove!",
+          "choices": [
+            "stove!",
+            "stove?"
+          ]
+        }
+      ],
+      "why": "Don't is short for do not. A warning ends with an exclamation point."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.apostrophes",
+      "words": [
+        "It's",
+        "too",
+        "cold",
+        "to",
+        "swim."
+      ],
+      "prompt_en": "Tell why we will not swim."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.end_marks",
+      "sentence": "What a huge pumpkin___",
+      "choices": [
+        "!",
+        "?"
+      ],
+      "answer": 0,
+      "why": "It shows surprise, so it ends with an exclamation point."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "Build a Sentence",
+  "icon": "🧱",
+  "week": 1,
+  "genre": "sentences",
+  "skill": "write.sentences",
+  "prompt": "A sentence tells who and what happens. Write 4 sentences about your favorite animal. Each one needs a who, a what happens, a capital letter at the start and an end mark at the end.",
+  "examples": [
+    {
+      "before": "big dog",
+      "after": "The big dog barks at the mailman."
+    },
+    {
+      "before": "ran fast",
+      "after": "My sister ran fast to the swings."
+    }
+  ],
+  "goal": "Write 4 sentences.",
+  "planner": [
+    {
+      "label": "Who",
+      "hint": "Which animal? What is its name?"
+    },
+    {
+      "label": "What happens",
+      "hint": "What does it do? Think of 4 things."
+    }
+  ],
+  "checklist": [
+    "Each sentence tells who and what happens.",
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?",
+    "I read each sentence out loud, and it sounds complete."
+  ]
+}

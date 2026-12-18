@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Verbs That Match, Level 2",
+  "icon": "🤝",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "kittens"
+    },
+    {
+      "es": "yarn"
+    },
+    {
+      "es": "pizza"
+    },
+    {
+      "es": "bees"
+    },
+    {
+      "es": "hive"
+    },
+    {
+      "es": "chef"
+    }
+  ],
+  "questions": [
+    {
+      "type": "choose-word",
+      "skill": "gram.agreement",
+      "sentence": "My cat ___ on my bed.",
+      "choices": [
+        "sleep",
+        "sleeps"
+      ],
+      "answer": 1,
+      "why": "One cat: the cat sleeps. Add s for one."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.agreement",
+      "sentence": "The kittens ___ with yarn.",
+      "choices": [
+        "plays",
+        "play"
+      ],
+      "answer": 1,
+      "why": "More than one kitten: the kittens play."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.agreement",
+      "sentence": "Ben and Ruby ___ best friends.",
+      "choices": [
+        "is",
+        "are"
+      ],
+      "answer": 1,
+      "why": "Ben and Ruby are two people, so use are."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.agreement",
+      "sentence": "The pizza ___ hot.",
+      "choices": [
+        "is",
+        "are"
+      ],
+      "answer": 0,
+      "why": "One pizza: the pizza is hot."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.agreement",
+      "sentence": "The frogs croaks all night.",
+      "fixes": [
+        {
+          "word": "croaks",
+          "fix": "croak",
+          "choices": [
+            "croak",
+            "croaking"
+          ]
+        }
+      ],
+      "why": "More than one frog: the frogs croak."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.agreement",
+      "sentence": "My dad drive a blue car.",
+      "fixes": [
+        {
+          "word": "drive",
+          "fix": "drives",
+          "choices": [
+            "drives",
+            "driving"
+          ]
+        }
+      ],
+      "why": "One dad: my dad drives."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.agreement",
+      "prompt": "Which verb goes with one, and which goes with more than one?",
+      "bins": [
+        "One (he, she, it)",
+        "More than one (they)"
+      ],
+      "items": [
+        {
+          "word": "swims",
+          "bin": "One (he, she, it)"
+        },
+        {
+          "word": "digs",
+          "bin": "One (he, she, it)"
+        },
+        {
+          "word": "has",
+          "bin": "One (he, she, it)"
+        },
+        {
+          "word": "was",
+          "bin": "One (he, she, it)"
+        },
+        {
+          "word": "swim",
+          "bin": "More than one (they)"
+        },
+        {
+          "word": "dig",
+          "bin": "More than one (they)"
+        },
+        {
+          "word": "have",
+          "bin": "More than one (they)"
+        },
+        {
+          "word": "were",
+          "bin": "More than one (they)"
+        }
+      ],
+      "why": "For one, the verb often ends in s. For more than one, it does not."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.agreement",
+      "sentence": "We ___ on the same team.",
+      "choices": [
+        "is",
+        "are",
+        "am"
+      ],
+      "answer": 1,
+      "why": "We goes with are."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.agreement",
+      "sentence": "He ___ a cold today.",
+      "choices": [
+        "have",
+        "has"
+      ],
+      "answer": 1,
+      "why": "He goes with has."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.agreement",
+      "sentence": "The boys was very quiet.",
+      "fixes": [
+        {
+          "word": "was",
+          "fix": "were",
+          "choices": [
+            "were",
+            "is"
+          ]
+        }
+      ],
+      "why": "More than one boy: the boys were."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.agreement",
+      "words": [
+        "The",
+        "bees",
+        "buzz",
+        "around",
+        "the",
+        "hive."
+      ],
+      "prompt_en": "Tell what the bees do."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.verbs",
+      "sentence": "The chef ___ the soup.",
+      "choices": [
+        "kitchen",
+        "stirs",
+        "tasty"
+      ],
+      "answer": 1,
+      "why": "Stirs is the verb. It tells what the chef does."
+    }
+  ]
+}

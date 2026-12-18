@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Joining Words",
+  "skills": [
+    "gram.conjunctions"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Joining words hook ideas together\n\n- **and** adds\n- **but** shows something different\n- **or** gives a choice\n- **so** tells what happens next\n- **because** tells why",
+      "say": "Joining words hook ideas together and adds but shows something different or gives a choice so tells what happens next because tells why"
+    },
+    {
+      "type": "text",
+      "md": "Two short sentences can become one:\n\nI like dogs. I like cats. becomes I like dogs and cats.\n\nIt rained. We stayed in. becomes It rained, so we stayed in.",
+      "say": "Two short sentences can become one: I like dogs. I like cats. becomes I like dogs and cats. It rained. We stayed in. becomes It rained, so we stayed in."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Is it a joining word?",
+      "say": "Is it a joining word?",
+      "props": {
+        "bins": [
+          {
+            "id": "join",
+            "label": "Joining word",
+            "emoji": "🔗"
+          },
+          {
+            "id": "not",
+            "label": "Not a joining word",
+            "emoji": "🚫"
+          }
+        ],
+        "cards": [
+          {
+            "label": "and",
+            "bin": "join"
+          },
+          {
+            "label": "cup",
+            "bin": "not"
+          },
+          {
+            "label": "but",
+            "bin": "join"
+          },
+          {
+            "label": "ran",
+            "bin": "not"
+          },
+          {
+            "label": "or",
+            "bin": "join"
+          },
+          {
+            "label": "pink",
+            "bin": "not"
+          },
+          {
+            "label": "because",
+            "bin": "join"
+          },
+          {
+            "label": "fast",
+            "bin": "not"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which joining word fits? \"I can ride a bike, ... I cannot skate.\"",
+      "choices": [
+        "and",
+        "but"
+      ],
+      "answer": 1,
+      "explain": "But shows the two ideas are different.",
+      "skill": "gram.conjunctions",
+      "say": "Which joining word fits? \"I can ride a bike, ... I cannot skate.\" and or but?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which joining word fits? \"Do you want a pear ... a plum?\"",
+      "choices": [
+        "or",
+        "so"
+      ],
+      "answer": 0,
+      "explain": "Or gives a choice.",
+      "skill": "gram.conjunctions",
+      "say": "Which joining word fits? \"Do you want a pear ... a plum?\" or or so?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which joining word tells why?",
+      "choices": [
+        "or",
+        "and",
+        "because"
+      ],
+      "answer": 2,
+      "explain": "Because tells why.",
+      "skill": "gram.conjunctions",
+      "say": "Which joining word tells why? or, and, or because?"
+    }
+  ]
+}

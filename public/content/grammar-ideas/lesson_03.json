@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Nouns Name Things",
+  "skills": [
+    "gram.nouns"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## A noun names a person, a place or a thing",
+      "say": "A noun names a person, a place or a thing"
+    },
+    {
+      "type": "text",
+      "md": "- **Person:** teacher, baby, pilot\n- **Place:** park, kitchen, beach\n- **Thing:** ball, apple, rocket",
+      "say": "Person: teacher, baby, pilot Place: park, kitchen, beach Thing: ball, apple, rocket"
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Person, place or thing? Sort the nouns.",
+      "say": "Person, place or thing? Sort the nouns.",
+      "props": {
+        "bins": [
+          {
+            "id": "person",
+            "label": "Person",
+            "emoji": "🧑"
+          },
+          {
+            "id": "place",
+            "label": "Place",
+            "emoji": "🗺️"
+          },
+          {
+            "id": "thing",
+            "label": "Thing",
+            "emoji": "📦"
+          }
+        ],
+        "cards": [
+          {
+            "label": "doctor",
+            "emoji": "🧑‍⚕️",
+            "bin": "person"
+          },
+          {
+            "label": "school",
+            "emoji": "🏫",
+            "bin": "place"
+          },
+          {
+            "label": "kite",
+            "emoji": "🪁",
+            "bin": "thing"
+          },
+          {
+            "label": "baby",
+            "emoji": "👶",
+            "bin": "person"
+          },
+          {
+            "label": "beach",
+            "emoji": "🏖️",
+            "bin": "place"
+          },
+          {
+            "label": "apple",
+            "emoji": "🍎",
+            "bin": "thing"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which word is a noun?",
+      "choices": [
+        "jump",
+        "pencil",
+        "soft"
+      ],
+      "answer": 1,
+      "explain": "A pencil is a thing, so pencil is a noun.",
+      "skill": "gram.nouns",
+      "say": "Which word is a noun? jump, pencil, or soft?"
+    },
+    {
+      "type": "text",
+      "md": "A trick: if you can put **a** or **the** in front of a word, it might be a noun. A pencil. The zoo.",
+      "say": "A trick: if you can put a or the in front of a word, it might be a noun. A pencil. The zoo."
+    },
+    {
+      "type": "quiz",
+      "question": "Find the noun: \"The frog jumped.\"",
+      "choices": [
+        "frog",
+        "jumped",
+        "The"
+      ],
+      "answer": 0,
+      "explain": "A frog is a thing (an animal), so frog is the noun.",
+      "skill": "gram.nouns",
+      "say": "Find the noun: \"The frog jumped.\" frog, jumped, or The?"
+    },
+    {
+      "type": "quiz",
+      "question": "Is a park a person, a place or a thing?",
+      "choices": [
+        "a person",
+        "a place",
+        "a thing"
+      ],
+      "answer": 1,
+      "explain": "You can go to a park, so it is a place.",
+      "skill": "gram.nouns",
+      "say": "Is a park a person, a place or a thing? a person, a place, or a thing?"
+    }
+  ]
+}
