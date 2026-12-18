@@ -28,8 +28,27 @@ later script). Everything else is safe to re-run.
   re-run.
 - **`seed_math_ideas_2.sql` after `seed_math_ideas.sql`.** Re-running the first
   puts `lesson_count` back to 17; run the second again after it.
-- **`seed_reading.sql` to `seed_reading_5.sql` in number order**, after
-  `setup_reading.sql`.
+- **`seed_reading.sql` to `seed_reading_6.sql` in number order, then
+  `seed_reading_skills.sql`**, after `setup_reading.sql`.
+- **`seed_math_practice_2.sql` after `seed_math_practice.sql`**, and
+  **`seed_grammar_writing_2.sql` after `seed_grammar_writing.sql`**: the part 2
+  seeds raise the lesson counts, the first ones never lower them.
+- **`seed_science_social_practice.sql` after `seed_science.sql` and
+  `seed_social.sql`.**
+- **`setup_review_rating.sql` after `setup_review.sql` and `setup_skills.sql`;
+  re-run it whenever either of them is re-run.** `setup_investigation_log.sql`
+  after `setup_review.sql` (it widens the work item kind check; it is safe
+  to re-run, and `setup_review.sql` never narrows it again).
+- **Plan order.** `daily_plan_v2.sql` adds the nullable `lessons.plan_order`
+  column and orders the plan's next lesson by it (else by `lesson_number`);
+  `setup_checkpoints.sql` replaces `plan_next_lesson()` with the same order
+  plus the reading start, so both must keep the `coalesce(plan_order,
+  lesson_number)` ordering (and the reading start compares lesson numbers).
+  `setup_plan_order.sql` sets the values and comes **after
+  `seed_math_practice_2.sql` and `seed_grammar_writing_2.sql`**; re-run it
+  after re-running any seed of math-practice, writing-2 or grammar-ideas. It
+  owns plan_order for those three courses (values not in its table go back
+  to NULL). The Course page and the path stay in `lesson_number` order.
 - **`setup_engagement.sql` after `daily_plan_v2.sql`, `setup_skills.sql`,
   `setup_review.sql` and `setup_reading.sql`.** `setup_reports.sql` after
   `daily_plan_v2.sql` (and `setup_skills.sql`).
@@ -56,8 +75,9 @@ the free-choice children existed, they will have those courses. Check with:
 SELECT p.name, c.slug FROM course_assignments a
 JOIN profiles p ON p.id = a.profile_id JOIN courses c ON c.id = a.course_id
 JOIN free_choice_profiles f ON f.profile_id = p.id
-WHERE c.slug IN ('math-strategies', 'times-tables', 'math-ideas', 'math-practice', 'reading-2', 'word-work-2',
-  'grammar-2', 'writing-2', 'science-2', 'social-2', 'mind-quest', 'typing-1', 'money-smart', 'checkups');
+WHERE c.slug IN ('math-strategies', 'times-tables', 'math-ideas', 'math-practice', 'reading-2', 'reading-skills',
+  'word-work-2', 'grammar-2', 'grammar-ideas', 'writing-2', 'science-2', 'science-practice', 'social-2',
+  'social-practice', 'mind-quest', 'typing-1', 'money-smart', 'checkups');
 ```
 
 and untick them on the parent page if they should not be there.
@@ -90,25 +110,33 @@ content first, so every `content_url` the seeds add already loads.
 5. `setup_skills.sql` - skill progress, the Review slot
 6. `setup_checkpoints.sql` - check-ups, placement, reading start
 7. `setup_review.sql` - parent review queue
-8. `setup_engagement.sql` - streaks, weekly quest, reading log, fluency
-9. `setup_reports.sql` - reports, child settings, screen time
-10. `setup_cog.sql` - Mind Quest progress
-11. `seed_math_facts_2.sql`
-12. `seed_math_ideas.sql`
-13. `seed_math_ideas_2.sql`
-14. `seed_math_practice.sql`
-15. `seed_reading.sql`
-16. `seed_reading_2.sql`
-17. `seed_reading_3.sql`
-18. `seed_reading_4.sql`
-19. `seed_reading_5.sql`
-20. `seed_word_work.sql`
-21. `seed_grammar_writing.sql`
-22. `seed_science.sql`
-23. `seed_social.sql`
-24. `seed_enrichment.sql`
-25. `seed_checkups.sql`
-26. `seed_communication_course.sql` - adult course (README: in progress)
+8. `setup_review_rating.sql` - parent rating of reviewed work feeds mastery
+9. `setup_investigation_log.sql` - science log work items
+10. `setup_engagement.sql` - streaks, weekly quest, reading log, fluency
+11. `setup_reports.sql` - reports, child settings, screen time
+12. `setup_cog.sql` - Mind Quest progress
+13. `seed_math_facts_2.sql`
+14. `seed_math_ideas.sql`
+15. `seed_math_ideas_2.sql`
+16. `seed_math_practice.sql`
+17. `seed_math_practice_2.sql` - math practice 51 to 85
+18. `seed_reading.sql`
+19. `seed_reading_2.sql`
+20. `seed_reading_3.sql`
+21. `seed_reading_4.sql`
+22. `seed_reading_5.sql`
+23. `seed_reading_6.sql` - passages 91 to 120
+24. `seed_reading_skills.sql` - Reading Detective
+25. `seed_word_work.sql`
+26. `seed_grammar_writing.sql`
+27. `seed_grammar_writing_2.sql` - grammar 19 to 36, writing 37 to 42, Grammar Ideas
+28. `seed_science.sql`
+29. `seed_social.sql`
+30. `seed_science_social_practice.sql` - Science Practice, Social Studies Practice
+31. `seed_enrichment.sql`
+32. `seed_checkups.sql`
+33. `setup_plan_order.sql` - where appended lessons come in the plan
+34. `seed_communication_course.sql` - adult course (README: in progress)
 
 ## B. A fresh database
 
@@ -131,33 +159,41 @@ content first, so every `content_url` the seeds add already loads.
 17. `setup_skills.sql`
 18. `setup_checkpoints.sql`
 19. `setup_review.sql`
-20. `setup_engagement.sql`
-21. `setup_reports.sql`
-22. `setup_cog.sql`
-23. `seed_math_facts_2.sql`
-24. `seed_math_ideas.sql`
-25. `seed_math_ideas_2.sql`
-26. `seed_math_practice.sql`
-27. `seed_reading.sql`
-28. `seed_reading_2.sql`
-29. `seed_reading_3.sql`
-30. `seed_reading_4.sql`
-31. `seed_reading_5.sql`
-32. `seed_word_work.sql`
-33. `seed_grammar_writing.sql`
-34. `seed_science.sql`
-35. `seed_social.sql`
-36. `seed_enrichment.sql`
-37. `seed_checkups.sql`
-38. `seed_communication_course.sql`
-39. `seed_ai_systems_design.sql`
-40. `seed_coding_with_ai.sql`
-41. `seed_llm_training_scale.sql`
-42. `seed_mle_coding_refresh.sql`
-43. `seed_pipeline_craft.sql`
-44. `seed_practical_python.sql`
-45. `seed_pytorch_speedrun.sql`
-46. `seed_reddit_coding.sql`
+20. `setup_review_rating.sql`
+21. `setup_investigation_log.sql`
+22. `setup_engagement.sql`
+23. `setup_reports.sql`
+24. `setup_cog.sql`
+25. `seed_math_facts_2.sql`
+26. `seed_math_ideas.sql`
+27. `seed_math_ideas_2.sql`
+28. `seed_math_practice.sql`
+29. `seed_math_practice_2.sql`
+30. `seed_reading.sql`
+31. `seed_reading_2.sql`
+32. `seed_reading_3.sql`
+33. `seed_reading_4.sql`
+34. `seed_reading_5.sql`
+35. `seed_reading_6.sql`
+36. `seed_reading_skills.sql`
+37. `seed_word_work.sql`
+38. `seed_grammar_writing.sql`
+39. `seed_grammar_writing_2.sql`
+40. `seed_science.sql`
+41. `seed_social.sql`
+42. `seed_science_social_practice.sql`
+43. `seed_enrichment.sql`
+44. `seed_checkups.sql`
+45. `setup_plan_order.sql`
+46. `seed_communication_course.sql`
+47. `seed_ai_systems_design.sql`
+48. `seed_coding_with_ai.sql`
+49. `seed_llm_training_scale.sql`
+50. `seed_mle_coding_refresh.sql`
+51. `seed_pipeline_craft.sql`
+52. `seed_practical_python.sql`
+53. `seed_pytorch_speedrun.sql`
+54. `seed_reddit_coding.sql`
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.
@@ -173,4 +209,6 @@ Also create the public `visual` storage bucket if you host content there
 
     node tests/full-setup-db.mjs /abs/path/package.json   # with @electric-sql/pglite
 
-The per-script PGlite tests (`tests/*-db.mjs`) check each script in detail.
+The per-script PGlite tests (`tests/*-db.mjs`) check each script in detail;
+`tests/plan-order-db.mjs` checks plan order and the rotation options
+(`drop_finished`, `pairs`) the default day uses.

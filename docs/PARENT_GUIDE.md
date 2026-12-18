@@ -17,18 +17,25 @@ in the app) the plan is:
 2. Four **Math Facts** sets (adding, taking away, mixed, mixed).
 3. **Math Ideas** on Monday, Wednesday and Friday, **Math Practice** on
    Tuesday and Thursday.
-4. The next **Reading** passage.
+4. **Reading Detective** on Monday, Wednesday and Friday until its 13
+   lessons are done (about five weeks), the next **Reading** passage on the
+   other days; after that a passage every day.
 5. A **Review** step when a mastered skill is due (left out when none is).
 6. **Word Work** on Monday and Wednesday, **Writing** on Tuesday and
-   Thursday, **Grammar** on Friday.
+   Thursday, **Grammar** on Friday (a **Grammar Ideas** lesson comes just
+   before the first grammar round that uses it).
 7. One of **Science** (Monday), **Mind Quest** (Tuesday), **Social Studies**
-   (Wednesday), **Typing** (Thursday), **Spanish Quest** (Friday).
+   (Wednesday), **Typing** (Thursday), **Spanish Quest** (Friday). Science
+   and Social Studies take turns with their practice rounds: a lesson, then
+   the round for it, so practice never gets ahead of what was taught.
 8. Two off-screen cards: **Read a real book for 20 minutes** (your child
    taps **Log my book**, writes what they read and it is ticked) and
    **Handwriting on paper** (ticked with "I did it").
 
 Courses that are not set up yet are left out, and a rotation skips them and
 picks among the rest. Weekends follow the same rotation if you use them.
+Lessons added to a course later (some Math Practice and Writing lessons) are
+planned at the week they belong to, not at the end of the course.
 
 Only the Math Facts sets pay: 10 cents each, up to 50 cents a day. Every
 other step is unpaid, and so is extra practice.

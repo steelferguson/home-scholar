@@ -4,7 +4,7 @@ A web app for self-paced audio learning — language courses, music theory, and 
 
 ## Status
 
-_Last updated: 2026-12-17_
+_Last updated: 2026-12-18_
 
 **Live** (database migrated + seeded on the production Supabase project):
 - **Jett's courses** (age 5, free choice): `easy-math` (addition 0-5, ten
@@ -105,26 +105,32 @@ _Last updated: 2026-12-17_
   to P), built on branch `claude/second-grade-plan`, NOT yet on production:
   no SQL has been run there and nothing is deployed. To go live: merge,
   `vercel --prod`, then `scripts/README.md` list A in the Supabase SQL editor.
-  - Courses (content in `public/content/`): `reading-2` (90 passages with
-    evidence questions, tappable glossary words, no read-aloud), `math-ideas`
-    (52 kid visual lessons), `math-practice` (50 generated sets),
-    `math-strategies`, `times-tables`, `word-work-2` (36), `grammar-2` (18),
-    `writing-2` (36, parent review queue), `science-2` (20), `social-2` (20),
+  - Courses (content in `public/content/`): `reading-2` (120 passages with
+    evidence questions, tappable glossary words, no read-aloud),
+    `reading-skills` (Reading Detective, 13), `math-ideas`
+    (52 kid visual lessons), `math-practice` (85 generated sets),
+    `math-strategies`, `times-tables`, `word-work-2` (36), `grammar-2` (36),
+    `grammar-ideas` (17), `writing-2` (42, parent review queue), `science-2`
+    (20), `science-practice` (31), `social-2` (20), `social-practice` (33),
     `mind-quest` (12), `typing-1` (16), `money-smart` (6), `checkups` (4)
   - Platform: skill map and mastery (`docs/SKILLS.md`, kid path at `/path`),
     configurable daily plan (only Math Facts slots pay), streak, weekly quest,
     badges, reading log, fluency check, parent weekly report and records
     (`docs/PARENT_GUIDE.md`), placement check and six-week check-ups
   - Checks: `npm test` (all unit and content tests), the PGlite suites
-    `node tests/<name>-db.mjs` (full-setup, daily-plan-v2, skills, checkpoint,
-    wallet, review, reports, engagement), and the browser suites
+    `node tests/<name>-db.mjs` (full-setup, daily-plan-v2, plan-order, skills,
+    checkpoint, wallet, review, reports, engagement, investigation), and the browser suites
     `node tests/profiles-serve.mjs` then `node tests/<name>-browser.mjs`
     (`parent-audio-browser` fails on `main` too and still needs a fix)
   - Not built: printables, audio stories. A parent should skim lesson text
     before each unit is used
 - Second grade default day: placement check-up once, four paid Math Facts
-  sets, math, reading, review, word work or writing, one weekday course,
-  book log and handwriting cards; daily app time card on the plan. SQL is in
+  sets, math, reading (Reading Detective Mon, Wed, Fri until done), review,
+  word work, writing or grammar (Grammar Ideas just before their rounds), one
+  weekday course (Science and Social Studies alternate lesson and practice
+  round), book log and handwriting cards; daily app time card on the plan.
+  Lessons appended to a course are planned at their week (`lessons.plan_order`,
+  `scripts/setup_plan_order.sql`). SQL is in
   the repo, not yet run on production: follow `scripts/README.md` (list A),
   then check who has the new courses with the query there.
 

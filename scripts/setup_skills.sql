@@ -254,7 +254,9 @@ $$;
 -- plan_build_steps() from daily_plan_v2.sql with the review slot filled in:
 -- a review step plans plan_review_lesson()'s lesson (labelled "Review",
 -- never paid) and is skipped when nothing is due. Everything else (once
--- slots, the reading-log form) is the same as there: change both together.
+-- slots, the reading-log form, rotations through plan_slot_lesson(), the
+-- kept-step match that knows rotation pairs) is the same as there: change
+-- both together.
 
 CREATE OR REPLACE FUNCTION public.plan_build_steps(p_profile_id uuid, p_day date)
 RETURNS integer LANGUAGE plpgsql SET search_path = '' AS $$
@@ -265,9 +267,6 @@ DECLARE
   v_course_slug text;
   v_course_title text;
   v_lesson uuid;
-  v_slugs text[];
-  v_pick text;
-  v_n integer;
   v_slot integer;
   v_added integer := 0;
   v_kept integer;
@@ -285,7 +284,9 @@ BEGIN
       AND CASE t.kind
         WHEN 'offline' THEN s.title IS NOT DISTINCT FROM trim(t.config->>'title')
         WHEN 'review' THEN true
-        WHEN 'rotate' THEN jsonb_typeof(t.config->'courses') = 'array' AND t.config->'courses' ? coalesce(s.course_slug, '')
+        WHEN 'rotate' THEN jsonb_typeof(t.config->'courses') = 'array' AND (t.config->'courses' ? coalesce(s.course_slug, '')
+          OR (jsonb_typeof(t.config->'pairs') = 'object' AND EXISTS (SELECT FROM jsonb_each(t.config->'pairs') p
+            WHERE p.value = to_jsonb(s.course_slug))))
         WHEN 'course_lesson' THEN s.course_slug IS NOT DISTINCT FROM t.config->>'course' AND EXISTS (SELECT FROM public.lessons l
           WHERE l.id = s.lesson_id AND l.lesson_number::text = t.config->>'lesson_number')
         ELSE s.course_slug IS NOT DISTINCT FROM t.config->>'course' END
@@ -296,37 +297,10 @@ BEGIN
       WHERE s.profile_id = p_profile_id AND s.school_day = p_day AND s.slot = v_kept;
       CONTINUE;
     END IF;
-    v_lesson := NULL; v_course_id := NULL; v_course_slug := NULL; v_course_title := NULL; v_pick := NULL;
+    v_lesson := NULL; v_course_id := NULL; v_course_slug := NULL; v_course_title := NULL;
     IF t.kind IN ('course_lesson', 'next_lesson', 'rotate') THEN
-      IF t.kind = 'rotate' THEN
-        SELECT array_agg(c.slug ORDER BY o.i) INTO v_slugs
-        FROM jsonb_array_elements_text(CASE WHEN jsonb_typeof(t.config->'courses') = 'array' THEN t.config->'courses' ELSE '[]'::jsonb END)
-          WITH ORDINALITY o(slug, i)
-        JOIN public.courses c ON c.slug = o.slug
-        WHERE EXISTS (SELECT FROM public.lessons l WHERE l.course_id = c.id);
-        v_n := coalesce(cardinality(v_slugs), 0);
-        IF v_n = 0 THEN CONTINUE; END IF;
-        IF t.config->>'mode' = 'round_robin' THEN
-          SELECT x.slug INTO v_pick FROM unnest(v_slugs) WITH ORDINALITY x(slug, i)
-          ORDER BY (SELECT max(s.school_day) FROM public.child_daily_steps s
-            WHERE s.profile_id = p_profile_id AND s.course_slug = x.slug AND s.school_day < p_day) NULLS FIRST, x.i
-          LIMIT 1;
-        ELSE
-          v_pick := v_slugs[((extract(isodow FROM p_day)::integer - 1) % v_n) + 1];
-        END IF;
-      ELSE
-        v_pick := t.config->>'course';
-      END IF;
-      SELECT c.id, c.slug, c.title INTO v_course_id, v_course_slug, v_course_title
-      FROM public.courses c WHERE c.slug = v_pick;
-      IF v_course_id IS NULL THEN CONTINUE; END IF;
-      IF t.kind = 'course_lesson' THEN
-        SELECT l.id INTO v_lesson FROM public.lessons l
-        WHERE l.course_id = v_course_id AND (t.config->>'lesson_number') ~ '^[0-9]{1,6}$'
-          AND l.lesson_number = (t.config->>'lesson_number')::integer;
-      ELSE
-        v_lesson := public.plan_next_lesson(p_profile_id, v_course_id, p_day, nullif(t.config->>'lesson_type', ''));
-      END IF;
+      SELECT x.course_id, x.course_slug, x.course_title, x.lesson_id INTO v_course_id, v_course_slug, v_course_title, v_lesson
+      FROM public.plan_slot_lesson(p_profile_id, t.kind, t.config, p_day) x;
       IF v_lesson IS NULL THEN CONTINUE; END IF;
       IF t.config->>'once' = 'true' AND public.plan_once_retired(p_profile_id, v_lesson, p_day) THEN CONTINUE; END IF;
     ELSIF t.kind = 'review' THEN

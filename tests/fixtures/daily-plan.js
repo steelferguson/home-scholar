@@ -4,6 +4,7 @@
 import { courses, lessons } from './supabase'
 import { chicagoDate } from '../../src/lib/wallet'
 import { DEFAULT_PLAN } from '../../src/lib/dailyPlan'
+import { planKey } from '../../src/lib/planOrder'
 
 const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback } catch { return fallback } }
 const write = (key, value) => localStorage.setItem(key, JSON.stringify(value))
@@ -33,18 +34,51 @@ function onceRetired(id, lesson, day) {
     || allSteps(id).some(step => step.lesson_id === lesson.id && (step.completed || (step.skipped && step.day < day)))
 }
 
-function nextLesson(id, course, day, planned) {
+// Mirrors plan_lesson_done().
+function lessonDone(id, lesson) {
   const progress = read('fixture:user_progress', [])
+  return progress.some(row => row.lesson_id === lesson.id && row.status === 'completed' && (!row.profile_id || row.profile_id === id))
+    || allSteps(id).some(step => step.completed && step.lesson_id === lesson.id)
+}
+
+// Mirrors plan_next_lesson(): not done first, then least recently done, then
+// plan order (src/lib/planOrder.js, the values setup_plan_order.sql sets).
+function nextLesson(id, course, day, planned) {
   const history = allSteps(id).filter(step => step.completed)
-  const done = lesson => progress.some(row => row.lesson_id === lesson.id && row.status === 'completed' && (!row.profile_id || row.profile_id === id)) || history.some(step => step.lesson_id === lesson.id)
+  const done = lesson => lessonDone(id, lesson)
   const last = lesson => history.filter(step => step.lesson_id === lesson.id).map(step => step.day).sort().pop() || ''
+  const key = lesson => planKey(course.slug, lesson.lesson_number)
   return lessonsOf(course).filter(lesson => !planned.includes(lesson.id))
-    .sort((a, b) => (done(a) - done(b)) || last(a).localeCompare(last(b)) || a.lesson_number - b.lesson_number)[0] || null
+    .sort((a, b) => (done(a) - done(b)) || last(a).localeCompare(last(b)) || key(a) - key(b) || a.lesson_number - b.lesson_number)[0] || null
+}
+
+// Mirrors plan_slot_lesson() for rotations: drop_finished, then the pick, then pairs.
+function rotateLesson(id, slot, day, planned, weekday) {
+  let ready = (slot.config.courses || []).map(courseBySlug).filter(c => c && lessonsOf(c).length)
+  if (!ready.length) return null
+  if (slot.config.drop_finished === true) {
+    const open = ready.filter(c => { const l = nextLesson(id, c, day, planned); return l && !lessonDone(id, l) })
+    if (open.length) ready = open
+  }
+  let course
+  if (slot.config.mode === 'round_robin') {
+    const last = c => allSteps(id).filter(step => step.slug === c.slug && step.day < day).map(step => step.day).sort().pop() || ''
+    course = ready.slice().sort((a, b) => last(a).localeCompare(last(b)))[0]
+  } else course = ready[(weekday - 1) % ready.length]
+  let lesson = nextLesson(id, course, day, planned)
+  const partner = courseBySlug(slot.config.pairs?.[course.slug])
+  if (partner && partner.slug !== course.slug) {
+    const other = nextLesson(id, partner, day, planned)
+    const done = lesson == null || lessonDone(id, lesson), otherDone = other == null || lessonDone(id, other)
+    if (other && (lesson == null || (done && !otherDone) || (!done && !otherDone
+      && planKey(partner.slug, other.lesson_number) < planKey(course.slug, lesson.lesson_number)))) return { course: partner, lesson: other }
+  }
+  return lesson ? { course, lesson } : null
 }
 
 const sameContent = (step, slot) => step.kind === slot.kind && (
   slot.kind === 'offline' ? step.title === slot.config.title?.trim()
-    : slot.kind === 'rotate' ? (slot.config.courses || []).includes(step.slug)
+    : slot.kind === 'rotate' ? (slot.config.courses || []).includes(step.slug) || Object.values(slot.config.pairs || {}).includes(step.slug)
       : slot.kind === 'course_lesson' ? step.slug === slot.config.course && step.lesson_number === Number(slot.config.lesson_number)
         : step.slug === slot.config.course)
 
@@ -58,20 +92,18 @@ function build(id, day, kept) {
     if (hold) { matched.add(hold); hold.template_position = slot.pos; continue }
     let course = null, lesson = null
     if (['course_lesson', 'next_lesson', 'rotate'].includes(slot.kind)) {
-      let pick = slot.config.course
+      const planned = steps.map(step => step.lesson_id)
       if (slot.kind === 'rotate') {
-        const ready = (slot.config.courses || []).map(courseBySlug).filter(c => c && lessonsOf(c).length)
-        if (!ready.length) continue
-        if (slot.config.mode === 'round_robin') {
-          const last = c => allSteps(id).filter(step => step.slug === c.slug && step.day < day).map(step => step.day).sort().pop() || ''
-          pick = ready.slice().sort((a, b) => last(a).localeCompare(last(b)))[0].slug
-        } else pick = ready[(weekday - 1) % ready.length].slug
+        const picked = rotateLesson(id, slot, day, planned, weekday)
+        if (!picked) continue
+        ;({ course, lesson } = picked)
+      } else {
+        course = courseBySlug(slot.config.course)
+        if (!course) continue
+        lesson = slot.kind === 'course_lesson'
+          ? lessonsOf(course).find(l => l.lesson_number === Number(slot.config.lesson_number))
+          : nextLesson(id, course, day, planned)
       }
-      course = courseBySlug(pick)
-      if (!course) continue
-      lesson = slot.kind === 'course_lesson'
-        ? lessonsOf(course).find(l => l.lesson_number === Number(slot.config.lesson_number))
-        : nextLesson(id, course, day, steps.map(step => step.lesson_id))
       if (!lesson) continue
       if (slot.config.once === true && onceRetired(id, lesson, day)) continue
     } else if (slot.kind !== 'offline' || !slot.config.title?.trim()) continue

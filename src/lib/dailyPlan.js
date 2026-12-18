@@ -15,6 +15,10 @@ export const KIND_LABELS = {
 // The default day (default_plan_template() in scripts/daily_plan_v2.sql; the
 // offline fixture builds from this list, and tests/daily-plan.test.js checks
 // it matches the SQL). Only the Math Facts slots pay (Steel, 2026-12-17).
+// Reading: Reading Detective Mon, Wed, Fri until its 13 lessons are done,
+// then a passage every day (drop_finished). Grammar Ideas lessons come just
+// before their grammar rounds; Science and Social Studies take turns with
+// their practice rounds (pairs, see PRACTICE_PARTNERS).
 export const DEFAULT_PLAN = [
   { kind: 'course_lesson', config: { course: 'checkups', lesson_number: 1, once: true, note: 'A short check so your lessons start in the right place. You can stop after any part and come back.' }, paid: false, label: 'Getting started' },
   { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 1 }, paid: true, label: 'Math Facts' },
@@ -22,13 +26,22 @@ export const DEFAULT_PLAN = [
   { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 3 }, paid: true, label: 'Math Facts' },
   { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 3 }, paid: true, label: 'Math Facts' },
   { kind: 'rotate', config: { courses: ['math-ideas', 'math-practice'], mode: 'weekday' }, paid: false, label: null },
-  { kind: 'next_lesson', config: { course: 'reading-2' }, paid: false, label: null },
+  { kind: 'rotate', config: { courses: ['reading-skills', 'reading-2'], mode: 'weekday', drop_finished: true }, paid: false, label: null },
   { kind: 'review', config: {}, paid: false, label: null },
-  { kind: 'rotate', config: { courses: ['word-work-2', 'writing-2', 'word-work-2', 'writing-2', 'grammar-2'], mode: 'weekday' }, paid: false, label: null },
-  { kind: 'rotate', config: { courses: ['science-2', 'mind-quest', 'social-2', 'typing-1', 'spanish-kids-1'], mode: 'weekday' }, paid: false, label: null },
+  { kind: 'rotate', config: { courses: ['word-work-2', 'writing-2', 'word-work-2', 'writing-2', 'grammar-2'], mode: 'weekday', pairs: { 'grammar-2': 'grammar-ideas' } }, paid: false, label: null },
+  { kind: 'rotate', config: { courses: ['science-2', 'mind-quest', 'social-2', 'typing-1', 'spanish-kids-1'], mode: 'weekday', pairs: { 'science-2': 'science-practice', 'social-2': 'social-practice' } }, paid: false, label: null },
   { kind: 'offline', config: { title: 'Read a real book for 20 minutes', note: 'Any book you like. When you finish, tap Log my book and write down what you read.', form: 'reading_log' }, paid: false, label: 'Reading time' },
   { kind: 'offline', config: { title: 'Handwriting on paper', note: 'Copy a sentence in your best handwriting, or practice your cursive letters. Show a grown-up.' }, paid: false, label: 'Handwriting' },
 ]
+
+// Courses that a rotation can pair with a practice (or concept) partner: the
+// slot then serves the two as one stream in plan order (pairs in
+// plan_slot_lesson(), scripts/daily_plan_v2.sql). The editor offers these.
+export const PRACTICE_PARTNERS = {
+  'science-2': 'science-practice',
+  'social-2': 'social-practice',
+  'grammar-2': 'grammar-ideas',
+}
 
 export const WEEKDAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 // Which course a weekday rotation picks on an ISO weekday (1 = Monday), as
@@ -44,8 +57,10 @@ export function weekdayRotation(slot, courses = []) {
   if (slot?.kind !== 'rotate' || (slot.config?.mode || 'weekday') !== 'weekday') return ''
   const bySlug = new Map(courses.map(course => [course.slug, course.title]))
   const list = slot.config?.courses || []
+  const pairs = slot.config?.pairs || {}
+  const name = slug => pairs[slug] && bySlug.has(pairs[slug]) ? `${bySlug.get(slug)} or ${bySlug.get(pairs[slug])}` : bySlug.get(slug)
   const days = [1, 2, 3, 4, 5].map(d => [d, rotationPick(list, d, slug => bySlug.has(slug))])
-  return days.some(([, slug]) => slug) ? days.map(([d, slug]) => `${WEEKDAY_NAMES[d - 1]} ${bySlug.get(slug)}`).join(', ') : ''
+  return days.some(([, slug]) => slug) ? days.map(([d, slug]) => `${WEEKDAY_NAMES[d - 1]} ${name(slug)}`).join(', ') : ''
 }
 
 // Steps that count today: skipped steps are shown but do not count.
@@ -122,6 +137,9 @@ export function slotProblem(slot) {
   if (slot.kind === 'offline' && (!c.title?.trim() || c.title.length > 120)) return 'Give the card a title (120 letters at most).'
   if ('once' in c && (typeof c.once !== 'boolean' || !['course_lesson', 'next_lesson', 'rotate'].includes(slot.kind))) return 'Once is only for lesson slots.'
   if ('form' in c && (slot.kind !== 'offline' || c.form !== 'reading_log')) return 'Only an off-screen card can open the reading log.'
+  if ('drop_finished' in c && (typeof c.drop_finished !== 'boolean' || slot.kind !== 'rotate')) return 'Dropping finished courses is only for rotations.'
+  if ('pairs' in c && (slot.kind !== 'rotate' || !c.pairs || typeof c.pairs !== 'object' || Array.isArray(c.pairs)
+    || Object.entries(c.pairs).some(([key, value]) => !(c.courses || []).includes(key) || typeof value !== 'string' || !value.trim() || value === key))) return 'Pair each rotated course with a different practice course.'
   if ((slot.label || '').length > 40) return 'Keep the label to 40 letters.'
   if (slot.paid && !canPay(slot)) return 'Only Math Facts slots can pay for now.'
   return null
@@ -143,7 +161,11 @@ export function describeSlot(slot, courses = []) {
   const c = slot.config || {}
   if (slot.kind === 'course_lesson') return `${title(c.course)}, lesson ${c.lesson_number}`
   if (slot.kind === 'next_lesson') return `Next lesson in ${title(c.course)}`
-  if (slot.kind === 'rotate') return `Rotate ${c.mode === 'round_robin' ? 'in turn' : 'by weekday'}: ${(c.courses || []).map(title).join(', ')}`
+  if (slot.kind === 'rotate') {
+    const pairs = c.pairs || {}
+    const names = (c.courses || []).map(slug => pairs[slug] ? `${title(slug)} with ${title(pairs[slug])}` : title(slug))
+    return `Rotate ${c.mode === 'round_robin' ? 'in turn' : 'by weekday'}: ${names.join(', ')}${c.drop_finished ? ' (a finished course drops out)' : ''}`
+  }
   if (slot.kind === 'offline') return c.title || 'Off-screen card'
   return 'Review: a mastered skill that is due (skipped when none is due)'
 }

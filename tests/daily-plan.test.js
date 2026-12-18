@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
   planState, canStart, stepForLesson, practiceCourses, canPay, slotProblem, changeKind, moveSlot, toTemplateJson, describeSlot, newSlot,
-  DEFAULT_PLAN, rotationPick, weekdayRotation,
+  DEFAULT_PLAN, rotationPick, weekdayRotation, PRACTICE_PARTNERS,
 } from '../src/lib/dailyPlan.js'
 
 const step = (slot, extra = {}) => ({ slot, school_day: '2026-12-17', slug: 'math-facts', lesson_number: slot, completed: false, skipped: false, any_order: false, ...extra })
@@ -76,8 +76,12 @@ test('the default second grade day: only the four Math Facts sets pay, every slo
   for (const slot of DEFAULT_PLAN) assert.equal(slotProblem(slot), null, JSON.stringify(slot))
   // Every second grade course is in the day somewhere.
   const courses = new Set(DEFAULT_PLAN.flatMap(s => [s.config.course, ...(s.config.courses || [])]).filter(Boolean))
-  for (const slug of ['math-facts', 'math-ideas', 'math-practice', 'reading-2', 'word-work-2', 'grammar-2', 'writing-2', 'science-2',
+  const partners = new Set(DEFAULT_PLAN.flatMap(s => Object.values(s.config.pairs || {})))
+  for (const slug of ['math-facts', 'math-ideas', 'math-practice', 'reading-2', 'reading-skills', 'word-work-2', 'grammar-2', 'writing-2', 'science-2',
     'social-2', 'mind-quest', 'typing-1', 'spanish-kids-1', 'checkups']) assert.ok(courses.has(slug), slug)
+  for (const slug of ['grammar-ideas', 'science-practice', 'social-practice']) assert.ok(partners.has(slug), slug)
+  // Every default pair is one the editor offers.
+  for (const slot of DEFAULT_PLAN) for (const [key, value] of Object.entries(slot.config.pairs || {})) assert.equal(PRACTICE_PARTNERS[key], value)
   // The placement check is offered once, first, unpaid; the reading card opens the reading log by config.
   assert.deepEqual(DEFAULT_PLAN[0], { ...DEFAULT_PLAN[0], kind: 'course_lesson', paid: false, config: { ...DEFAULT_PLAN[0].config, course: 'checkups', lesson_number: 1, once: true } })
   const reading = DEFAULT_PLAN.find(s => s.kind === 'offline' && s.config.form === 'reading_log')
@@ -88,9 +92,13 @@ test('the default second grade day: only the four Math Facts sets pay, every slo
 })
 
 test('weekday rotations: each subject on the right days, missing courses dropped first', () => {
-  const [math, words, explore] = DEFAULT_PLAN.filter(s => s.kind === 'rotate').map(s => s.config.courses)
+  const [math, reading, words, explore] = DEFAULT_PLAN.filter(s => s.kind === 'rotate').map(s => s.config.courses)
   const week = list => [1, 2, 3, 4, 5].map(d => rotationPick(list, d))
   assert.deepEqual(week(math), ['math-ideas', 'math-practice', 'math-ideas', 'math-practice', 'math-ideas'])
+  // Reading Detective Mon, Wed, Fri until it is finished; then (dropped) a passage every day.
+  assert.deepEqual(week(reading), ['reading-skills', 'reading-2', 'reading-skills', 'reading-2', 'reading-skills'])
+  assert.deepEqual(week(reading.filter(s => s !== 'reading-skills')), Array(5).fill('reading-2'))
+  assert.equal(DEFAULT_PLAN.find(s => s.config.courses === reading).config.drop_finished, true)
   assert.deepEqual(week(words), ['word-work-2', 'writing-2', 'word-work-2', 'writing-2', 'grammar-2'])
   assert.deepEqual(week(explore), ['science-2', 'mind-quest', 'social-2', 'typing-1', 'spanish-kids-1'])
   // Counts over an 18 week semester fit the courses: 52 math ideas, 36 word work, 36 writing, 18 grammar, 20 science, 20 social.
@@ -102,6 +110,8 @@ test('weekday rotations: each subject on the right days, missing courses dropped
   assert.equal(rotationPick(explore, 1, () => false), null)
   const titles = [{ slug: 'word-work-2', title: 'Word Work' }, { slug: 'writing-2', title: 'Writing' }, { slug: 'grammar-2', title: 'Grammar' }]
   assert.equal(weekdayRotation(DEFAULT_PLAN[8], titles), 'Mon Word Work, Tue Writing, Wed Word Work, Thu Writing, Fri Grammar')
+  assert.equal(weekdayRotation(DEFAULT_PLAN[8], [...titles, { slug: 'grammar-ideas', title: 'Grammar Ideas' }]),
+    'Mon Word Work, Tue Writing, Wed Word Work, Thu Writing, Fri Grammar or Grammar Ideas')
   assert.equal(weekdayRotation(DEFAULT_PLAN[8], titles.slice(0, 1)), 'Mon Word Work, Tue Word Work, Wed Word Work, Thu Word Work, Fri Word Work')
   assert.equal(weekdayRotation(DEFAULT_PLAN[8], []), '')
   assert.equal(weekdayRotation({ kind: 'rotate', config: { courses: ['grammar-2'], mode: 'round_robin' } }, titles), '')
@@ -115,4 +125,21 @@ test('once and form are checked like save_plan_template()', () => {
   assert.match(slotProblem({ kind: 'offline', config: { title: 'Read', form: 'quiz' }, paid: false, label: '' }), /reading log/)
   assert.match(slotProblem({ kind: 'next_lesson', config: { course: 'reading-2', form: 'reading_log' }, paid: false, label: '' }), /reading log/)
   assert.equal(toTemplateJson([DEFAULT_PLAN[10]])[0].config.form, 'reading_log', 'saving keeps the form')
+})
+
+test('drop_finished and pairs are checked like save_plan_template()', () => {
+  const rotate = config => ({ kind: 'rotate', config: { courses: ['science-2', 'mind-quest'], mode: 'weekday', ...config }, paid: false, label: '' })
+  assert.equal(slotProblem(rotate({ drop_finished: true, pairs: { 'science-2': 'science-practice' } })), null)
+  assert.match(slotProblem(rotate({ drop_finished: 'yes' })), /finished/)
+  assert.match(slotProblem({ kind: 'next_lesson', config: { course: 'reading-2', drop_finished: true }, paid: false, label: '' }), /finished/)
+  assert.match(slotProblem(rotate({ pairs: { 'social-2': 'social-practice' } })), /Pair/, 'the paired course must be in the rotation')
+  assert.match(slotProblem(rotate({ pairs: { 'science-2': 'science-2' } })), /Pair/)
+  assert.match(slotProblem(rotate({ pairs: { 'science-2': 3 } })), /Pair/)
+  assert.match(slotProblem(rotate({ pairs: ['science-practice'] })), /Pair/)
+  assert.match(slotProblem({ kind: 'next_lesson', config: { course: 'science-2', pairs: { 'science-2': 'science-practice' } }, paid: false, label: '' }), /Pair/)
+  const courses = [{ slug: 'science-2', title: 'Science' }, { slug: 'science-practice', title: 'Science Practice' }, { slug: 'mind-quest', title: 'Mind Quest' }]
+  assert.equal(describeSlot(rotate({ drop_finished: true, pairs: { 'science-2': 'science-practice' } }), courses),
+    'Rotate by weekday: Science with Science Practice, Mind Quest (a finished course drops out)')
+  assert.deepEqual(toTemplateJson([rotate({ pairs: { 'science-2': 'science-practice' } })])[0].config.pairs, { 'science-2': 'science-practice' }, 'saving keeps pairs')
+  assert.equal(changeKind(rotate({ pairs: { 'science-2': 'science-practice' } }), 'next_lesson', courses).config.pairs, undefined)
 })

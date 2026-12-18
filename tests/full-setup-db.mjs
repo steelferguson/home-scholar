@@ -29,7 +29,7 @@ const runNow = numbered(section('Run now, in this order', '## B. A fresh databas
 const fresh = numbered(section('## B. A fresh database', '## Not in either list'))
 const alreadyRun = [...section('Already run', 'Run now, in this order').matchAll(/`([\w.]+\.sql)`/g)].map(m => m[1])
 for (const list of [runNow, fresh]) assert.deepEqual(list.map(x => x.n), list.map((_, i) => i + 1), 'numbered 1, 2, 3, ...')
-assert.ok(runNow.length >= 20 && fresh.length >= 40)
+assert.ok(runNow.length >= 34 && fresh.length >= 54)
 
 // Every .sql in scripts/ is in a list (or named as not in one), and every
 // listed file exists unless it is one of the July scripts.
@@ -48,7 +48,14 @@ for (const list of [runNow, fresh]) {
   for (const s of seeds) assert.ok(at(list, 'setup_lesson_types.sql') < at(list, s.file), `setup_lesson_types.sql before ${s.file}`)
   assert.ok(at(list, 'daily_plan_v2.sql') < at(list, 'setup_skills.sql') && at(list, 'setup_skills.sql') < at(list, 'setup_checkpoints.sql'))
   assert.ok(at(list, 'seed_math_ideas.sql') < at(list, 'seed_math_ideas_2.sql'))
-  assert.deepEqual(list.filter(x => /^seed_reading/.test(x.file)).map(x => x.file), ['seed_reading.sql', 'seed_reading_2.sql', 'seed_reading_3.sql', 'seed_reading_4.sql', 'seed_reading_5.sql'])
+  assert.deepEqual(list.filter(x => /^seed_reading/.test(x.file)).map(x => x.file), ['seed_reading.sql', 'seed_reading_2.sql', 'seed_reading_3.sql', 'seed_reading_4.sql', 'seed_reading_5.sql',
+    'seed_reading_6.sql', 'seed_reading_skills.sql'])
+  assert.ok(at(list, 'seed_math_practice.sql') < at(list, 'seed_math_practice_2.sql'))
+  assert.ok(at(list, 'seed_grammar_writing.sql') < at(list, 'seed_grammar_writing_2.sql'))
+  for (const dep of ['seed_science.sql', 'seed_social.sql']) assert.ok(at(list, dep) < at(list, 'seed_science_social_practice.sql'), dep)
+  for (const dep of ['setup_review.sql', 'setup_skills.sql']) assert.ok(at(list, dep) < at(list, 'setup_review_rating.sql'), dep)
+  assert.ok(at(list, 'setup_review.sql') < at(list, 'setup_investigation_log.sql'))
+  for (const dep of ['daily_plan_v2.sql', 'setup_checkpoints.sql', 'seed_math_practice_2.sql', 'seed_grammar_writing_2.sql']) assert.ok(at(list, dep) < at(list, 'setup_plan_order.sql'), dep)
   for (const dep of ['daily_plan_v2.sql', 'setup_skills.sql', 'setup_review.sql', 'setup_reading.sql']) assert.ok(at(list, dep) < at(list, 'setup_engagement.sql'), dep)
 }
 assert.ok(at(fresh, 'daily_plan.sql') < at(fresh, 'daily_plan_v2.sql'))
@@ -83,8 +90,9 @@ const as = (db, uid) => db.exec(`SELECT set_config('test.uid', '${uid || ''}', f
 const profile = async (db, name) => (await rows(db, `SELECT id FROM profiles WHERE name=$1`, [name]))[0]?.id
 const addChild = (db, name) => db.query(`INSERT INTO profiles(user_id,name,role) SELECT $1,$2,'child' WHERE NOT EXISTS (SELECT FROM profiles WHERE name=$2)`, [family, name])
 
-const GRADE2 = { 'math-facts': 6, 'math-strategies': 7, 'times-tables': 14, 'math-ideas': 52, 'math-practice': 50, 'reading-2': 90, 'word-work-2': 36,
-  'grammar-2': 18, 'writing-2': 36, 'science-2': 20, 'social-2': 20, 'mind-quest': 12, 'typing-1': 16, 'money-smart': 6, checkups: 4 }
+const GRADE2 = { 'math-facts': 6, 'math-strategies': 7, 'times-tables': 14, 'math-ideas': 52, 'math-practice': 85, 'reading-2': 120, 'reading-skills': 13,
+  'word-work-2': 36, 'grammar-2': 36, 'grammar-ideas': 17, 'writing-2': 42, 'science-2': 20, 'science-practice': 31, 'social-2': 20, 'social-practice': 33,
+  'mind-quest': 12, 'typing-1': 16, 'money-smart': 6, checkups: 4 }
 const NEW_COURSES = Object.keys(GRADE2).filter(s => s !== 'math-facts')
 const isoDow = day => ((new Date(`${day}T12:00:00Z`).getUTCDay() + 6) % 7) + 1
 
@@ -94,7 +102,11 @@ async function check(db, label) {
     WHERE c.slug = ANY($1) GROUP BY c.slug`, [Object.keys(GRADE2)])).map(r => [r.slug, r.n]))
   assert.deepEqual(counts, GRADE2, `${label}: every second grade course with all its lessons`)
   assert.equal((await rows(db, `SELECT lesson_count FROM courses WHERE slug='math-ideas'`))[0].lesson_count, 52, `${label}: math-ideas lesson_count`)
-  assert.equal((await rows(db, `SELECT lesson_count FROM courses WHERE slug='reading-2'`))[0].lesson_count, 90)
+  for (const [slug, n] of Object.entries(GRADE2).filter(([slug]) => slug !== 'math-facts'))
+    assert.equal((await rows(db, `SELECT lesson_count FROM courses WHERE slug=$1`, [slug]))[0].lesson_count, n, `${label}: ${slug} lesson_count`)
+  // Plan order: set for the appended lessons only, and the kind check keeps investigation.
+  assert.equal((await rows(db, `SELECT count(*)::int AS n FROM lessons WHERE plan_order IS NOT NULL`))[0].n, 50, `${label}: plan_order values`)
+  assert.match((await rows(db, `SELECT pg_get_constraintdef(oid) AS d FROM pg_constraint WHERE conname='work_items_kind_check'`))[0].d, /investigation/)
   const check = (await rows(db, `SELECT pg_get_constraintdef(oid) AS d FROM pg_constraint WHERE conrelid='public.lessons'::regclass AND contype='c' AND pg_get_constraintdef(oid) ILIKE '%lesson_type%'`))
   assert.equal(check.length, 1, JSON.stringify(check))
   for (const t of ['reading_passage', 'skill_practice', 'word_work', 'writing_prompt', 'cog_practice', 'typing_practice', 'checkpoint']) assert.match(check[0].d, new RegExp(t), `${label}: ${t} allowed`)
@@ -112,6 +124,8 @@ async function check(db, label) {
   const src = async name => (await rows(db, `SELECT prosrc FROM pg_proc WHERE proname=$1`, [name]))[0].prosrc
   assert.match(await src('plan_build_steps'), /plan_review_lesson/, `${label}: setup_skills.sql's plan_build_steps`)
   assert.match(await src('plan_next_lesson'), /reading_start/, `${label}: setup_checkpoints.sql's plan_next_lesson`)
+  assert.match(await src('plan_next_lesson'), /plan_order/, `${label}: plan_next_lesson orders by plan_order`)
+  assert.match(await src('plan_build_steps'), /plan_slot_lesson/)
   assert.match(await src('plan_review_lesson'), /placement->'source'/)
 }
 
@@ -127,24 +141,30 @@ async function week(db, id) {
   }
   return out
 }
-const ROTATE = { 1: ['math-ideas', 'word-work-2', 'science-2'], 2: ['math-practice', 'writing-2', 'mind-quest'], 3: ['math-ideas', 'word-work-2', 'social-2'],
-  4: ['math-practice', 'writing-2', 'typing-1'], 5: ['math-ideas', 'grammar-2', 'spanish-kids-1'] }
+// Mon to Fri: math, reading, words, explore. Grammar day opens with Grammar
+// Ideas lesson 1 (plan order before grammar round 1); science and social
+// studies open with their concept lesson 1 (it wins the tie with round 1).
+const ROTATE = { 1: ['math-ideas', 'reading-skills', 'word-work-2', 'science-2'], 2: ['math-practice', 'reading-2', 'writing-2', 'mind-quest'],
+  3: ['math-ideas', 'reading-skills', 'word-work-2', 'social-2'], 4: ['math-practice', 'reading-2', 'writing-2', 'typing-1'],
+  5: ['math-ideas', 'reading-skills', 'grammar-ideas', 'spanish-kids-1'] }
 function checkWeek(days, label) {
   for (const [day, steps] of Object.entries(days)) {
-    const [math, words, explore] = ROTATE[isoDow(day)]
+    const [math, reading, words, explore] = ROTATE[isoDow(day)]
     assert.deepEqual(steps.map(s => [s.kind, s.course_slug, s.paid]), [
       ['course_lesson', 'checkups', false],
       ['course_lesson', 'math-facts', true], ['course_lesson', 'math-facts', true], ['course_lesson', 'math-facts', true], ['course_lesson', 'math-facts', true],
-      ['rotate', math, false], ['next_lesson', 'reading-2', false], ['rotate', words, false], ['rotate', explore, false],
+      ['rotate', math, false], ['rotate', reading, false], ['rotate', words, false], ['rotate', explore, false],
       ['offline', null, false], ['offline', null, false],
     ], `${label} ${day}: the default day (review has nothing due)`)
+    // Writing day: sentence building (writing-2 lesson 37) comes first by plan order.
+    if (words === 'writing-2') assert.equal(steps[7].lesson_number, 37, `${label} ${day}: writing starts with Build a Sentence`)
     assert.deepEqual(steps.filter(s => s.paid).map(s => s.lesson_number), [1, 2, 3, 3], 'the four paid Math Facts sets')
     assert.deepEqual(steps.filter(s => s.kind === 'offline').map(s => [s.label, s.form]), [['Reading time', 'reading_log'], ['Handwriting', null]])
     assert.deepEqual([steps[0].label, steps[0].lesson_number], ['Getting started', 1])
   }
   // Nothing was finished this week, so the check-up (unfinished, not skipped)
   // is offered again each day and reading stays on passage 1.
-  assert.deepEqual(Object.values(days).map(s => s.find(x => x.course_slug === 'reading-2').lesson_number), [1, 1, 1, 1, 1], 'nothing finished yet: passage 1 each day')
+  assert.deepEqual(Object.values(days).map(s => s[6].lesson_number), [1, 1, 1, 1, 1], 'nothing finished yet: Detective 1 and passage 1')
 }
 
 // Today through the real RPCs: only Math Facts pays.
@@ -190,7 +210,7 @@ async function today(db, id) {
     const next = await rows(db, 'SELECT * FROM daily_plan($1)', [rush])
     await as(db, null)
     assert.ok(!next.some(s => s.slug === 'checkups'), 'the placement check does not come back')
-    assert.equal(next.find(s => s.slug === 'reading-2').lesson_number, 2, 'reading moves on')
+    assert.equal(next.find(s => ['reading-2', 'reading-skills'].includes(s.slug)).lesson_number, 2, 'reading moves on (Detective or passage, by weekday)')
     console.log(`PASS: fresh database, ${fresh.length} scripts from scripts/README.md applied twice (${fresh.filter(x => x.once).length} run once): every second grade course seeded and assigned only to the child on a plan; default week rotates by weekday; only the four Math Facts sets pay`)
   } finally { await db.close() }
 }

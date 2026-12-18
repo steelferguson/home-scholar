@@ -3,8 +3,17 @@ import { supabase } from '../../supabaseClient'
 import { queryData } from '../../hooks/useQuery'
 import {
   SLOT_KINDS, KIND_LABELS, canPay, newSlot, changeKind, moveSlot, slotProblem,
-  fromTemplateRows, toTemplateJson, describeSlot, weekdayRotation,
+  fromTemplateRows, toTemplateJson, describeSlot, weekdayRotation, PRACTICE_PARTNERS,
 } from '../../lib/dailyPlan'
+
+// Config without a rotation pair (or without any key).
+const withoutKey = (config, key) => { const next = { ...config }; delete next[key]; return next }
+function unpair(config, slug) {
+  if (!config.pairs?.[slug]) return config
+  const pairs = { ...config.pairs }
+  delete pairs[slug]
+  return Object.keys(pairs).length ? { ...config, pairs } : withoutKey(config, 'pairs')
+}
 
 // Parent controls for one child's daily plan: the template (from tomorrow, or
 // today after "Rebuild"), the any-order setting, and today-only skips.
@@ -52,6 +61,7 @@ export default function PlanEditor({ child, courses }) {
   }
   const edit = (index, slot) => { setSlots(slots.map((s, i) => i === index ? slot : s)); setDirty(true) }
   const setConfig = (index, changes) => edit(index, { ...slots[index], config: { ...slots[index].config, ...changes } })
+  const replaceConfig = (index, config) => edit(index, { ...slots[index], config })
   const problems = (slots || []).map(slotProblem)
   const kidsCourses = courses.filter(course => course.audience === 'kids')
   const courseChoices = kidsCourses.length ? kidsCourses : courses
@@ -105,7 +115,17 @@ export default function PlanEditor({ child, courses }) {
           <span className="plan-slot-note">Courses to rotate (missing ones are skipped)</span>
           {[...courseChoices, ...[...new Set(slot.config.courses || [])].filter(s => !courseChoices.some(c => c.slug === s)).map(s => ({ slug: s, title: `${s} (not added yet)` }))].map(course =>
             <label className="plan-check" key={course.slug}><input type="checkbox" checked={(slot.config.courses || []).includes(course.slug)}
-              onChange={event => setConfig(index, { courses: event.target.checked ? [...(slot.config.courses || []), course.slug] : (slot.config.courses || []).filter(s => s !== course.slug) })} />{course.title}</label>)}
+              onChange={event => replaceConfig(index, event.target.checked ? { ...slot.config, courses: [...(slot.config.courses || []), course.slug] } : unpair({ ...slot.config, courses: (slot.config.courses || []).filter(s => s !== course.slug) }, course.slug))} />{course.title}</label>)}
+          {[...new Set(slot.config.courses || [])].filter(slug => PRACTICE_PARTNERS[slug] || slot.config.pairs?.[slug]).map(slug => {
+            const partner = slot.config.pairs?.[slug] || PRACTICE_PARTNERS[slug]
+            const title = s => courses.find(c => c.slug === s)?.title || s
+            return <label className="plan-check" key={`pair-${slug}`}><input type="checkbox" checked={Boolean(slot.config.pairs?.[slug])} data-testid={`pair-${child.name}-${index + 1}-${slug}`}
+              onChange={event => replaceConfig(index, event.target.checked ? { ...slot.config, pairs: { ...(slot.config.pairs || {}), [slug]: partner } } : unpair(slot.config, slug))} />
+              Mix {title(partner)} into {title(slug)} (one stream, in plan order)</label>
+          })}
+          <label className="plan-check"><input type="checkbox" checked={slot.config.drop_finished === true}
+            onChange={event => replaceConfig(index, event.target.checked ? { ...slot.config, drop_finished: true } : withoutKey(slot.config, 'drop_finished'))} />
+            Drop a course from the rotation once every lesson in it is done</label>
           <label>Pick
             <select value={slot.config.mode || 'weekday'} onChange={event => setConfig(index, { mode: event.target.value })}>
               <option value="weekday">By weekday</option><option value="round_robin">In turn (least recent first)</option>
