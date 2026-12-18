@@ -313,12 +313,317 @@ const VERIFY = {
   },
 }
 
+// ---------- the newer skills (money.notation to fin.*) ----------
+
+const centsOf = (t) => (t.startsWith('$') ? Math.round(Number(t.slice(1)) * 100) : t.endsWith('¢') ? Number(t.slice(0, -1)) : NaN)
+const UNIT_INCHES = { inches: 1, feet: 12, yards: 36, centimeters: 0.3937, meters: 39.37 }
+// Usual lengths, in inches, written apart from the generator's table.
+const USUAL_INCHES = { crayon: [3, 5, 3.5], pencil: [6, 8, 7], spoon: [5, 8], key: [1.5, 3], banana: [6, 9], toothbrush: [6, 8],
+  door: [72, 90], bed: [60, 84], car: [150, 200], 'school bus': [400, 540], giraffe: [180, 220], couch: [72, 96],
+  'paper clip': [1, 1.5], book: [8, 11], 'swimming pool': [800, 1000] }
+const usualOk = (name, n, unit) => {
+  const [lo, hi] = USUAL_INCHES[name.replace(/^an? /, '')]
+  const v = n * UNIT_INCHES[unit]
+  return v >= lo * 0.75 && v <= hi * 1.3
+}
+const parseAmount = (t) => { const m = t.match(/^(\d+) (\w+)$/); return { n: Number(m[1]), unit: { inch: 'inches', foot: 'feet', yard: 'yards', centimeter: 'centimeters', meter: 'meters' }[m[2]] || m[2] } }
+const polyArea = (pts) => Math.abs(pts.reduce((s, [x, y], i) => { const [x2, y2] = pts[(i + 1) % pts.length]; return s + x * y2 - x2 * y }, 0)) / 2
+// Corners of a polygon, leaving out points that sit on a straight side.
+const corners = (pts) => pts.filter((p, i) => {
+  const a = pts[(i + pts.length - 1) % pts.length], b = pts[(i + 1) % pts.length]
+  return Math.abs((p[0] - a[0]) * (b[1] - a[1]) - (p[1] - a[1]) * (b[0] - a[0])) > 1
+})
+const SIDES = { triangle: 3, square: 4, rectangle: 4, quadrilateral: 4, pentagon: 5, hexagon: 6 }
+const isRect = (pts) => pts.length === 4 && pts.every((p, i) => {
+  const a = pts[(i + 3) % 4], b = pts[(i + 1) % 4]
+  return Math.abs((a[0] - p[0]) * (b[0] - p[0]) + (a[1] - p[1]) * (b[1] - p[1])) < 1
+})
+const isSquare = (pts) => isRect(pts) && Math.abs(Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]) - Math.hypot(pts[2][0] - pts[1][0], pts[2][1] - pts[1][1])) < 1
+const pieceIs = (pts, word) => (word === 'triangle' ? corners(pts).length === 3 : word === 'square' ? isSquare(pts) : word === 'rectangle' ? isRect(pts) && !isSquare(pts) : false)
+// "2 triangles", "a square and a rectangle" -> the list of piece names.
+const partList = (t) => (/^\d/.test(t) ? Array(Number(t.split(' ')[0])).fill(t.split(' ')[1].replace(/s$/, '')) : t.split(' and ').map((x) => x.replace(/^an? /, '')))
+const SOLID_FACTS = { sphere: { rolls: true, flat: 0 }, cone: { rolls: true, flat: 1 }, cylinder: { rolls: true, flat: 2 },
+  cube: { rolls: false, flat: 6, edges: 12, vertices: 8 }, rect_prism: { rolls: false, flat: 6, edges: 12, vertices: 8 }, tri_prism: { rolls: false, flat: 5, edges: 9, vertices: 6 } }
+const SHAPED_LIKE = { 'soup can': 'cylinder', 'soccer ball': 'sphere', basketball: 'sphere', globe: 'sphere', 'ice cream cone': 'cone', 'party hat': 'cone',
+  'number cube': 'cube', 'ice cube': 'cube', 'cereal box': 'rect_prism', brick: 'rect_prism', tent: 'tri_prism', 'cheese wedge': 'tri_prism', drum: 'cylinder', candle: 'cylinder' }
+const dollarsIn = (t) => [...t.matchAll(/\$(\d+)/g)].map((m) => Number(m[1]))
+const centsIn = (t) => [...t.matchAll(/(\d+)¢/g)].map((m) => Number(m[1]))
+const choiceText = (item) => item.choices[item.answer].text
+// The dollar numbers in a story, worked out from the words around them.
+function solveDollarStory(item) {
+  const t = item.display.text, q = item.display.question
+  const nums = dollarsIn(t)
+  let m
+  if ((m = t.match(/earns \$(\d+) for each [\w ']+?(?:\.| and) \S+(?: \S+)*? (\d+) /))) {
+    const earned = Number(m[1]) * Number(m[2])
+    const spent = t.match(/spends \$(\d+)/)
+    return spent ? earned - Number(spent[1]) : earned
+  }
+  if ((m = t.match(/saves \$(\d+) every week/)) && /after (\d+) weeks/.test(q)) return Number(m[1]) * Number(q.match(/after (\d+) weeks/)[1])
+  if (/wants .* costs \$(\d+)\. .* saves \$(\d+) every week/.test(t)) { const [price, each] = nums; return price / each }
+  if (/wants .* costs/.test(t)) { const [price, saved] = nums; return price - saved }
+  if (/spends \$\d+ and saves the rest/.test(t)) return nums[0] - nums[1]
+  if (/in the bank/.test(t)) {
+    let bal = nums[0]
+    for (const step of t.matchAll(/(deposits|deposit of|withdraws) \$(\d+)/g)) bal += (step[1] === 'withdraws' ? -1 : 1) * Number(step[2])
+    return bal
+  }
+  if (/pays back \$(\d+) every week/.test(t)) return nums[0] / nums[1]
+  if (/extra/.test(t)) return nums[0] + nums[1]
+  if (/has paid back/.test(t)) return nums[0] - nums[1]
+  throw new Error(`cannot read "${t}"`)
+}
+
+Object.assign(VERIFY, {
+  'money.notation'({ item, level }) {
+    const t = item.tags.total
+    if (level === 1) {
+      assert.equal(parseWords(item.display.text.replace(/ cents?$/, '')), t)
+      assert.equal(choiceText(item), `${t}¢`)
+      item.choices.forEach((c, i) => { if (i !== item.answer) assert.ok(c.text.startsWith('$') || centsOf(c.text) !== t, c.text) })
+    } else if (level === 2) {
+      assert.equal(centsOf(item.display.text), t)
+      assert.match(choiceText(item), /^\$0\.\d\d$/)
+      assert.equal(centsOf(choiceText(item)), t)
+      item.choices.forEach((c, i) => { if (i !== item.answer) assert.notEqual(centsOf(c.text), t, c.text) })
+    } else if (level === 3) {
+      assert.equal(item.answer, centsOf(item.display.text))
+      assert.ok(item.answer >= 1 && item.answer <= 100)
+    } else {
+      const a = centsOf(item.display.left.text), b = centsOf(item.display.right.text)
+      assert.ok([item.display.left.text, item.display.right.text].some((x) => x.startsWith('$')) && [item.display.left.text, item.display.right.text].some((x) => x.endsWith('¢')))
+      assert.equal(item.answer, a > b ? '>' : a < b ? '<' : '=')
+    }
+  },
+  'add2.multi'({ item, level }) {
+    const nums = item.display.kind === 'vertical' ? item.display.rows : item.display.parts.filter((p) => typeof p === 'number')
+    assert.equal(item.answer, nums.reduce((s, n) => s + n, 0))
+    assert.equal(nums.length, level <= 2 ? 3 : 4)
+    assert.ok(nums.every((n) => n >= 10 && n <= 99), `${nums} not all two-digit`)
+    assert.ok(item.answer <= [99, 150, 250, 300][level - 1])
+    if (level === 1) assert.ok(!carries(nums))
+    if (level === 2 || level === 3) assert.ok(carries(nums))
+    if (level === 4) {
+      assert.equal(item.display.kind, 'equation')
+      // Two pairs whose ones digits make ten.
+      const [a, b, c, d] = nums
+      assert.ok((a + c) % 10 === 0 && (b + d) % 10 === 0, `${nums}`)
+    }
+  },
+  'meas.estimate'({ item, level }) {
+    if (level === 1) {
+      const n = item.display.length
+      assert.equal(choiceText(item), `about ${n}`)
+      item.choices.forEach((c, i) => { if (i !== item.answer) assert.ok(Math.abs(Number(c.text.split(' ')[1]) - n) >= 2, c.text) })
+      return
+    }
+    if (level === 2 || level === 3) {
+      const name = item.display.text
+      const right = parseAmount(choiceText(item))
+      assert.ok(usualOk(name, right.n, right.unit), `${name} ${choiceText(item)}`)
+      item.choices.forEach((c, i) => { if (i !== item.answer) { const w = parseAmount(c.text); assert.ok(!usualOk(name, w.n, w.unit), `${name}: ${c.text} is also sensible`) } })
+      if (level === 2) assert.ok(item.choices.every((c) => parseAmount(c.text).unit === right.unit))
+      if (level === 3) assert.ok(item.choices.every((c) => parseAmount(c.text).n === right.n))
+      return
+    }
+    const SIZE = { 'paper clips': 1.3, pencils: 7, inches: 1, feet: 12, yards: 36, centimeters: 0.39, meters: 39.4, cubes: 0.8, rods: 8 }
+    if (item.tags.ask === 'who') {
+      const m = item.prompt.match(/^(\w+) measures .* in ([\w ]+)\. (\w+) measures it in ([\w ]+)\. Who gets the (bigger|smaller) number\?$/)
+      assert.ok(m, item.prompt)
+      const [, p, u1, q, u2, which] = m
+      const more = SIZE[u1] < SIZE[u2] ? p : q
+      assert.equal(choiceText(item), which === 'bigger' ? more : (more === p ? q : p))
+    } else {
+      const m = item.prompt.match(/is (\d+) ([\w ]+?) long\. In ([\w ]+), is the number more or less than (\d+)\?$/)
+      assert.ok(m, item.prompt)
+      assert.equal(choiceText(item), `${SIZE[m[3]] < SIZE[m[2]] ? 'More' : 'Less'} than ${m[1]}`)
+    }
+  },
+  'meas.area'({ item, level }) {
+    const d = item.display
+    if (d.kind === 'story') {
+      const [rows, cols] = numbersIn(d.text)
+      assert.equal(item.answer, rows * cols)
+      assert.equal(level, 4)
+      return
+    }
+    const count = (s) => s.rows * s.cols
+    if (item.answerType === 'number') {
+      assert.equal(d.shapes.length, 1)
+      assert.equal(item.answer, count(d.shapes[0]))
+      assert.equal(d.shapes[0].fill, level === 3 ? 'edges' : 'all')
+      assert.ok(item.answer <= [20, 30, 30][level - 1])
+    } else {
+      const [A, B] = d.shapes.map(count)
+      assert.notEqual(A, B)
+      const want = /more/.test(item.prompt) ? (A > B ? 'A' : 'B') : (A < B ? 'A' : 'B')
+      assert.equal(choiceText(item), want)
+    }
+  },
+  'geo.solids'({ item, level }) {
+    const ask = item.tags.ask
+    if (ask === 'rolls' || ask === 'no_roll') {
+      const right = item.choices[item.answer].display.solid
+      assert.equal(SOLID_FACTS[right].rolls, ask === 'rolls')
+      item.choices.forEach((c, i) => { if (i !== item.answer) assert.equal(SOLID_FACTS[c.display.solid].rolls, ask !== 'rolls') })
+    } else if (ask === 'name') assert.equal(choiceText(item), SOLID_NAMES[item.display.solid])
+    else if (ask === 'thing') assert.equal(choiceText(item), SOLID_NAMES[SHAPED_LIKE[item.display.text.replace(/^an? /, '')]])
+    else if (ask === 'clue') {
+      const solid = Object.keys(SOLID_NAMES).find((k) => SOLID_NAMES[k] === choiceText(item))
+      const f = SOLID_FACTS[solid]
+      const t = item.tags.clue
+      if (/no flat faces/.test(t)) assert.equal(f.flat, 0)
+      const flat = t.match(/(\d+) flat face/)
+      if (flat) assert.equal(f.flat, Number(flat[1]))
+      const v = t.match(/(\d+) vertices/)
+      if (v) assert.equal(f.vertices, Number(v[1]))
+      const e = t.match(/(\d+) edges/)
+      if (e) assert.equal(f.edges, Number(e[1]))
+      if (/square/.test(t) && /Every face/.test(t)) assert.equal(solid, 'cube')
+      if (/not squares/.test(t)) assert.equal(solid, 'rect_prism')
+      if (/circle/.test(t)) assert.ok(f.rolls)
+      assert.equal(level, 4)
+    } else if (ask === 'face_shape') {
+      const FACES = { tri_prism: { triangles: 2, rectangles: 3 }, cube: { squares: 6 }, cylinder: { circles: 2 }, cone: { circles: 1 } }
+      const m = item.prompt.match(/are (\w+)\?$/)
+      assert.equal(item.answer, FACES[item.display.solid][m[1]])
+    } else {
+      const f = SOLID_FACTS[item.display.solid]
+      assert.equal(item.answer, ask === 'faces' ? f.flat : f[ask])
+      assert.equal(level, 3)
+    }
+    // A cube is a rectangular prism: never both as choices.
+    const texts = (item.choices || []).map((c) => c.text)
+    assert.ok(!(texts.includes('cube') && texts.includes('rectangular prism')), texts.join(', '))
+  },
+  'geo.compose'({ item, level }) {
+    const d = item.display
+    const outline = d.outline
+    const sides = corners(outline).length
+    const total = d.pieces.reduce((s, p) => s + polyArea(p.points), 0)
+    assert.ok(Math.abs(total - polyArea(outline)) < 1, `pieces cover ${total}, whole is ${polyArea(outline)}`)
+    if (item.tags.ask === 'count') {
+      assert.equal(item.answer, d.pieces.length)
+      const kind = item.prompt.match(/How many (\w+) make/)[1]
+      if (kind !== 'pieces') assert.ok(d.pieces.every((p) => pieceIs(p.points, kind.replace(/s$/, ''))), kind)
+    } else if (item.tags.ask === 'whole') {
+      const name = choiceText(item)
+      assert.equal(SIDES[name], sides)
+      if (name === 'square') assert.ok(isSquare(corners(outline)))
+      if (name === 'rectangle') assert.ok(isRect(corners(outline)) && !isSquare(corners(outline)))
+      if (name === 'quadrilateral') assert.ok(!isRect(corners(outline)))
+      item.choices.forEach((c, i) => { if (i !== item.answer) assert.ok(SIDES[c.text] !== sides, `${c.text} is also right`) })
+    } else if (item.tags.ask === 'parts') {
+      assert.equal(d.mode, 'cut')
+      const want = partList(choiceText(item)).sort()
+      const have = d.pieces.map((p) => ['triangle', 'square', 'rectangle'].find((w) => pieceIs(p.points, w))).sort()
+      assert.deepEqual(have, want)
+      item.choices.forEach((c, i) => {
+        if (i === item.answer) return
+        const list = partList(c.text)
+        // A wrong choice must really be wrong, even reading a square as a rectangle.
+        const ok = (pts, w) => pieceIs(pts, w) || (w === 'rectangle' && isRect(pts))
+        const match = (words, left) => !words.length || left.some((p, k) => ok(p.points, words[0]) && match(words.slice(1), left.filter((_, j) => j !== k)))
+        const fits = list.length === d.pieces.length && match(list, d.pieces)
+        assert.ok(!fits, `${c.text} also fits`)
+      })
+    } else {
+      assert.equal(item.answer, sides)
+      assert.equal(level, 4)
+    }
+    if (d.mode === 'apart') assert.equal(level, 4)
+  },
+  'frac.compare'({ item, level }) {
+    const ask = item.tags.ask
+    if (level <= 2) {
+      const parts = level === 1 ? item.choices.map((c) => c.display.parts) : item.choices.map((c) => parseFraction(c.text).parts)
+      const right = parts[item.answer]
+      const other = parts.find((p, i) => i !== item.answer)
+      assert.ok(ask === 'bigger' ? right < other : right > other)
+      return
+    }
+    if (level === 3) {
+      const right = item.choices[item.answer].display
+      assert.equal(right.parts, item.tags.parts)
+      assert.ok(!right.unequal)
+      assert.ok(item.choices.some((c) => c.display.unequal && c.display.parts === item.tags.parts), 'no unequal non-example')
+      item.choices.forEach((c, i) => { if (i !== item.answer) assert.ok(c.display.unequal || c.display.parts !== item.tags.parts) })
+      return
+    }
+    if (ask === 'order') {
+      const sorted = item.choices.map((c) => parseFraction(c.text).parts).sort((a, b) => (item.tags.up ? b - a : a - b))
+      assert.deepEqual(item.answer, sorted)
+      return
+    }
+    const m = item.display.text.match(/(\w+) \w+ one (\w+) of one\. (\w+) \w+ one (\w+) of the other/)
+    assert.ok(m, item.display.text)
+    const [, p, f1, q, f2] = m
+    const big = FRACTION_WORDS[f1] < FRACTION_WORDS[f2] ? p : q
+    assert.equal(choiceText(item), ask === 'more' ? big : (big === p ? q : p))
+  },
+  'fin.earn'({ item, level }) {
+    if (level === 1) { assert.match(choiceText(item), /Selling|for pay|for a neighbor/); return }
+    if (level === 4) {
+      const [pay, payB] = dollarsIn(item.display.text)
+      const counts = [...item.display.text.matchAll(/(?:goes on|rakes|washes|for|sells) (\d+) /g)].map((m) => Number(m[1]))
+      const a = pay * counts[0], b = payB * counts[1]
+      assert.notEqual(a, b)
+      assert.equal(choiceText(item), a > b ? item.choices[0].text : item.choices[1].text)
+      return
+    }
+    const t = item.display.text
+    const pay = dollarsIn(t)[0]
+    const times = Number(t.match(/(?:goes on|rakes|washes|for|sells) (\d+) /)[1])
+    const spent = t.match(/spends \$(\d+)/)
+    assert.equal(item.answer, pay * times - (spent ? Number(spent[1]) : 0))
+    assert.ok(item.answer > 0)
+  },
+  'fin.save_spend'({ item, level }) {
+    if (level === 1) { assert.equal(choiceText(item), /piggy bank|savings jar|later/.test(item.prompt) ? 'Saving' : 'Spending'); return }
+    assert.equal(item.answer, solveDollarStory(item))
+    assert.ok(Number.isInteger(item.answer) && item.answer > 0)
+  },
+  'fin.bank'({ item, level }) {
+    if (level === 1) { assert.equal(choiceText(item), /puts|adds|to the bank to keep/.test(item.prompt) ? 'Deposit' : 'Withdrawal'); return }
+    assert.equal(item.answer, solveDollarStory(item))
+    // Never below $1 along the way.
+    const nums = dollarsIn(item.display.text)
+    let bal = nums[0]
+    for (const step of item.display.text.matchAll(/(deposits|deposit of|withdraws) \$(\d+)/g)) { bal += (step[1] === 'withdraws' ? -1 : 1) * Number(step[2]); assert.ok(bal >= 1 && bal <= 100) }
+  },
+  'fin.borrow'({ item, level }) {
+    if (level === 1) {
+      const [, lender, borrower] = item.prompt.match(/^(\w+) lets (\w+) use/)
+      assert.equal(choiceText(item), item.tags.ask === 'borrower' ? borrower : lender)
+      return
+    }
+    if (level === 2) { assert.equal(choiceText(item), /never|loses|breaks|forgets|says it was a gift/.test(item.prompt) ? 'Not responsible' : 'Responsible'); return }
+    assert.equal(item.answer, solveDollarStory(item))
+    assert.ok(Number.isInteger(item.answer) && item.answer > 0)
+  },
+  'fin.producers'({ item, level }) {
+    if (level === 1) { assert.equal(choiceText(item), /to sell|sells/.test(item.prompt) ? 'Producer' : 'Consumer'); return }
+    if (level === 2) {
+      const wantProd = /producer/.test(item.prompt)
+      item.choices.forEach((c, i) => assert.equal(/to sell|sells/.test(c.text) === wantProd, i === item.answer, c.text))
+      return
+    }
+    const t = item.display.text
+    const c = centsIn(t)
+    const count = t.match(/makes (\d+) /)
+    assert.equal(item.answer, count ? c[0] * Number(count[1]) : c.reduce((s, n) => s + n, 0))
+    assert.ok(item.answer <= 100)
+  },
+})
+
 // ---------- tests ----------
 
 test('every skill named in the plan has a generator', () => {
   const planned = ['pv.read', 'pv.compare', 'pv.order', 'pv.more_less', 'pv.number_line', 'add2.no_regroup', 'add2.regroup',
     'sub2.no_regroup', 'sub2.regroup', 'alg.missing', 'alg.even_odd', 'alg.skip_count', 'wp.add_sub', 'wp.two_step',
-    'wp.equal_groups', 'time.read', 'money.count', 'meas.length', 'data.graph', 'frac.name', 'geo.shapes']
+    'wp.equal_groups', 'time.read', 'money.count', 'meas.length', 'data.graph', 'frac.name', 'geo.shapes',
+    'money.notation', 'add2.multi', 'meas.estimate', 'meas.area', 'geo.solids', 'geo.compose', 'frac.compare',
+    'fin.earn', 'fin.save_spend', 'fin.bank', 'fin.borrow', 'fin.producers']
   assert.deepEqual([...IMPLEMENTED].sort(), [...planned].sort())
   for (const s of planned) assert.ok(SKILLS[s].label && SKILLS[s].icon)
   assert.equal(MIN_LEVEL, 1)

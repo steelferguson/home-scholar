@@ -1,0 +1,19 @@
+{
+  "type": "skill_practice",
+  "title": "Spiral: Shapes",
+  "skills": [
+    {
+      "skill": "geo.shapes",
+      "level": 3
+    },
+    {
+      "skill": "geo.solids",
+      "level": 3
+    },
+    {
+      "skill": "geo.compose",
+      "level": 3
+    }
+  ],
+  "questions": 12
+}

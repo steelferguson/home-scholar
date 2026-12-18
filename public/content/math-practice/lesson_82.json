@@ -1,0 +1,27 @@
+{
+  "type": "skill_practice",
+  "title": "Spiral: Time and Money",
+  "skills": [
+    {
+      "skill": "time.read",
+      "level": 3
+    },
+    {
+      "skill": "money.count",
+      "level": 3
+    },
+    {
+      "skill": "money.notation",
+      "level": 3
+    },
+    {
+      "skill": "fin.save_spend",
+      "level": 3
+    },
+    {
+      "skill": "fin.bank",
+      "level": 3
+    }
+  ],
+  "questions": 15
+}

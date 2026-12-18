@@ -6,6 +6,9 @@ import Ruler from './displays/Ruler'
 import { BarGraph, Pictograph } from './displays/Graphs'
 import Fraction from './displays/Fraction'
 import { Polygon, Solid } from './displays/Shapes'
+import Area from './displays/Area'
+import Compose from './displays/Compose'
+import Estimate from './displays/Estimate'
 import { fmt } from '../../lib/mathgen/item.js'
 
 // The box a typed answer lands in, inside the problem itself (vertical sums,
@@ -119,6 +122,9 @@ export default function SkillDisplay({ display, slot, chosen }) {
     case 'fraction': return <Fraction {...display} />
     case 'polygon': return <Polygon {...display} />
     case 'solid': return <Solid solid={display.solid} />
+    case 'area': return <Area shapes={display.shapes} />
+    case 'compose': return <Compose {...display} />
+    case 'estimate': return <Estimate {...display} />
     case 'order': return null // the order picker shows the numbers
     default: return null
   }
@@ -128,5 +134,7 @@ export default function SkillDisplay({ display, slot, chosen }) {
 export function ChoicePicture({ display }) {
   if (display?.kind === 'fraction') return <Fraction {...display} small />
   if (display?.kind === 'polygon') return <Polygon {...display} small />
+  if (display?.kind === 'solid') return <Solid solid={display.solid} small />
+  if (display?.kind === 'compose') return <Compose {...display} small />
   return null
 }

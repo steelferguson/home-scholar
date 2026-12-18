@@ -1,0 +1,19 @@
+{
+  "type": "skill_practice",
+  "title": "Spiral: Story Problems",
+  "skills": [
+    {
+      "skill": "wp.add_sub",
+      "level": 3
+    },
+    {
+      "skill": "wp.two_step",
+      "level": 2
+    },
+    {
+      "skill": "wp.equal_groups",
+      "level": 3
+    }
+  ],
+  "questions": 12
+}

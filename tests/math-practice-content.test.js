@@ -14,9 +14,12 @@ const lessons = files.map((file) => {
   return { file, raw, content: JSON.parse(raw) }
 })
 const seed = readFileSync(new URL('../scripts/seed_math_practice.sql', import.meta.url), 'utf8')
+// Lessons 51 and up are published by part 2, which also raises lesson_count.
+const seed2 = readFileSync(new URL('../scripts/seed_math_practice_2.sql', import.meta.url), 'utf8')
+const PART_ONE = 50
 
-test('40 to 50 lessons, numbered lesson_01 up with no gaps', () => {
-  assert.ok(files.length >= 40 && files.length <= 50, `${files.length} lessons`)
+test('at least 40 lessons, numbered lesson_01 up with no gaps', () => {
+  assert.ok(files.length >= 40 && files.length <= 120, `${files.length} lessons`)
   assert.deepEqual(files, files.map((_, i) => `lesson_${String(i + 1).padStart(2, '0')}.json`))
 })
 
@@ -61,9 +64,29 @@ test('the seed SQL publishes every lesson file with its title, as skill_practice
   assert.match(seed, /course_assignments/)
   lessons.forEach(({ file, content }, i) => {
     const row = `(${i + 1}, '${content.title.replace(/'/g, "''")}', '/content/math-practice/${file}')`
-    assert.ok(seed.includes(row), `seed is missing ${row}`)
+    assert.ok((i < PART_ONE ? seed : seed2).includes(row), `seed is missing ${row}`)
   })
   const rows = seed.match(/\/content\/math-practice\/lesson_\d+\.json/g)
-  assert.equal(rows.length, files.length)
-  assert.ok(!seed.includes('\u2014'))
+  const rows2 = seed2.match(/\/content\/math-practice\/lesson_\d+\.json/g) || []
+  assert.equal(rows.length, PART_ONE)
+  assert.equal(rows.length + rows2.length, files.length)
+  assert.ok(!seed.includes('\u2014') && !seed2.includes('\u2014'))
+})
+
+test('part 2 of the seed raises lesson_count to every lesson, assigns only planned children, and is safe to re-run', () => {
+  assert.match(seed2, new RegExp(`'English', 'English', ${files.length}, 'kids'`))
+  assert.match(seed2, /lesson_count = GREATEST\(public\.courses\.lesson_count, EXCLUDED\.lesson_count\)/)
+  assert.match(seed2, /'skill_practice'/)
+  assert.match(seed2, /public\.is_planned_child\(p\.id\)/)
+  assert.match(seed2, /ON CONFLICT \(course_id, lesson_number\) DO UPDATE/)
+  assert.ok(!/CONSTRAINT/i.test(seed2), 'the seed must not touch the lesson_type check constraint')
+})
+
+test('mixed sets: a cumulative review for each six-week block and a spiral for each strand', () => {
+  const titles = lessons.map((l) => l.content.title)
+  for (const t of ['Review: Weeks 1 to 6', 'Review: Weeks 7 to 12', 'Review: Weeks 13 to 18']) assert.ok(titles.includes(t), t)
+  assert.ok(titles.filter((t) => t.startsWith('Spiral: ')).length >= 6)
+  for (const { content } of lessons.filter((l) => /^(Review|Spiral): /.test(l.content.title))) {
+    assert.ok(lessonEntries(content).ready.length >= 3, content.title)
+  }
 })

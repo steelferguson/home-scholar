@@ -22,7 +22,7 @@ export const clampLevel = (level) => Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, Mat
 export const DISPLAY_KINDS = [
   'text', 'vertical', 'equation', 'base_ten', 'compare', 'order', 'number_line',
   'sequence', 'pairs', 'story', 'groups', 'clock', 'scene', 'coins', 'ruler',
-  'bar_graph', 'pictograph', 'fraction', 'polygon', 'solid',
+  'bar_graph', 'pictograph', 'fraction', 'polygon', 'solid', 'area', 'compose', 'estimate',
 ]
 
 export const ANSWER_TYPES = ['number', 'choice', 'compare', 'time', 'money', 'order']
@@ -127,7 +127,7 @@ export function answerLabel(item) {
     case 'money': return cents(item.answer)
     case 'time': return clockText(item.answer.hour, item.answer.minute)
     case 'compare': return item.answer
-    case 'order': return item.answer.map(fmt).join(', ')
+    case 'order': return item.answer.map((v) => item.choices?.find((c) => c.value === v)?.text ?? fmt(v)).join(', ')
     case 'choice': return item.choices[item.answer]?.text ?? null
     default: return String(item.answer)
   }

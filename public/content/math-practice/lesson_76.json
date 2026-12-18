@@ -1,0 +1,39 @@
+{
+  "type": "skill_practice",
+  "title": "Review: Weeks 7 to 12",
+  "skills": [
+    {
+      "skill": "sub2.no_regroup",
+      "level": 2
+    },
+    {
+      "skill": "sub2.regroup",
+      "level": 2
+    },
+    {
+      "skill": "alg.missing",
+      "level": 2
+    },
+    {
+      "skill": "wp.add_sub",
+      "level": 2
+    },
+    {
+      "skill": "alg.even_odd",
+      "level": 2
+    },
+    {
+      "skill": "alg.skip_count",
+      "level": 2
+    },
+    {
+      "skill": "wp.equal_groups",
+      "level": 2
+    },
+    {
+      "skill": "wp.two_step",
+      "level": 1
+    }
+  ],
+  "questions": 16
+}
