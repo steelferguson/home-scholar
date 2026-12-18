@@ -1,0 +1,132 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Birthday Clue Hunt",
+  "genre": "realistic",
+  "icon": "🎁",
+  "lexile_estimate": 698,
+  "word_count": 266,
+  "skills": [
+    "comp.predict",
+    "comp.retell",
+    "comp.inference",
+    "comp.evidence",
+    "vocab.context",
+    "lit.setting"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Dad's birthday was on Sunday, and Ruby and her brother, Sam, had a plan. Instead of just handing him a present, they would hide it. Then they would make a scavenger hunt, with clues to lead him to it."
+    },
+    {
+      "id": "p2",
+      "text": "The present was a new pair of gardening gloves, wrapped in green paper. Ruby hid it in the clothes dryer, where Dad would never look. Then the kids wrote five clues on cards. Each clue told where to find the next card."
+    },
+    {
+      "id": "p3",
+      "text": "On Sunday morning, Dad found the first card taped to his coffee mug. It said, \"I have four legs but cannot walk. You eat on me every day.\" Dad scratched his head. Then he grinned and looked under the kitchen table. Clue number two was taped there."
+    },
+    {
+      "id": "p4",
+      "text": "The second clue led him to the bathtub. The third led him to the mailbox. The fourth was tucked inside his left boot by the back door. \"You two are tricky,\" Dad laughed."
+    },
+    {
+      "id": "p5",
+      "text": "The last card said, \"I spin and spin and get things dry, but I am not the sun up in the sky.\" Ruby and Sam held their breath and looked at each other. Would he figure it out?"
+    },
+    {
+      "id": "p6",
+      "text": "Dad walked to the window and looked up at the sun. Then he snapped his fingers and marched straight to the laundry room. He opened the dryer, pulled out the green package, and tore off the paper."
+    },
+    {
+      "id": "p7",
+      "text": "\"Gardening gloves!\" he said. \"Mine have holes in every finger. How did you know?\" Sam pointed at Dad's old gloves on the porch. \"Clues,\" Sam said. \"We are detectives, too.\""
+    }
+  ],
+  "glossary": {
+    "scavenger": "someone who searches for things",
+    "tucked": "put in a small, snug place",
+    "laundry": "clothes that need washing, or the room where you wash them"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "The present is in the dryer. Which clue helped you predict that the last card leads there?",
+      "choices": [
+        "\"I have four legs but cannot walk.\"",
+        "\"I spin and spin and get things dry.\"",
+        "The third clue was in the mailbox."
+      ],
+      "answer": 1,
+      "evidence": "p5.s1"
+    },
+    {
+      "id": "q2",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in order.",
+      "items": [
+        "Dad finds a card on his coffee mug.",
+        "Dad looks under the kitchen table.",
+        "Dad finds a card in his boot.",
+        "Dad opens the dryer."
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "comp.inference",
+      "prompt": "How did the kids know Dad needed gloves? Tap the sentence that is the clue.",
+      "answer": [
+        "p7.s4",
+        "p7.s2"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mom helped the kids write the clues.",
+      "answer": "not_said",
+      "evidence": "p2"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Dad found the present in the closet.",
+      "answer": "no",
+      "evidence": "p6.s3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The clue was \"tucked\" inside a boot. What does tucked mean?",
+      "word": "tucked",
+      "choices": [
+        "thrown far away",
+        "painted green and wrapped up",
+        "put in a snug place"
+      ],
+      "answer": 2,
+      "evidence": "p4"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "lit.setting",
+      "prompt": "When does the clue hunt take place?",
+      "choices": [
+        "On Sunday morning",
+        "On Saturday night",
+        "On a school day"
+      ],
+      "answer": 0,
+      "evidence": "p3.s1"
+    }
+  ]
+}

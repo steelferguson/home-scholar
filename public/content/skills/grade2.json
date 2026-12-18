@@ -3259,6 +3259,26 @@
       "prereqs": [],
       "sources": [
         {
+          "course": "reading-skills",
+          "lesson_number": 1,
+          "role": "concept"
+        },
+        {
+          "course": "reading-skills",
+          "lesson_number": 2,
+          "role": "concept"
+        },
+        {
+          "course": "reading-skills",
+          "lesson_number": 4,
+          "role": "concept"
+        },
+        {
+          "course": "reading-skills",
+          "lesson_number": 13,
+          "role": "concept"
+        },
+        {
           "course": "reading-2",
           "lesson_number": 1,
           "role": "practice"
@@ -3707,6 +3727,156 @@
           "course": "reading-2",
           "lesson_number": 90,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 91,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 92,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 93,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 94,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 95,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 96,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 97,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 98,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 99,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 100,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 101,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 102,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 103,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 104,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 105,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 106,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 107,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 108,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 109,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 110,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 111,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 112,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 113,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 114,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 115,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 116,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 117,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 118,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 119,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 120,
+          "role": "practice"
         }
       ]
     },
@@ -3721,6 +3891,11 @@
         "comp.evidence"
       ],
       "sources": [
+        {
+          "course": "reading-skills",
+          "lesson_number": 7,
+          "role": "concept"
+        },
         {
           "course": "reading-2",
           "lesson_number": 1,
@@ -3800,6 +3975,31 @@
           "course": "reading-2",
           "lesson_number": 88,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 93,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 98,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 106,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 110,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 114,
+          "role": "practice"
         }
       ]
     },
@@ -3813,7 +4013,98 @@
       "prereqs": [
         "comp.evidence"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "reading-skills",
+          "lesson_number": 9,
+          "role": "concept"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 91,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 93,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 94,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 95,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 97,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 98,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 101,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 103,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 106,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 108,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 110,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 112,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 113,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 116,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 117,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 118,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 120,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "lit.plot",
@@ -3875,6 +4166,26 @@
           "course": "reading-2",
           "lesson_number": 88,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 97,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 110,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 114,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 116,
+          "role": "practice"
         }
       ]
     },
@@ -3887,6 +4198,11 @@
       "teks": "2.3B",
       "prereqs": [],
       "sources": [
+        {
+          "course": "reading-skills",
+          "lesson_number": 12,
+          "role": "concept"
+        },
         {
           "course": "reading-2",
           "lesson_number": 1,
@@ -4391,6 +4707,156 @@
           "course": "word-work-2",
           "lesson_number": 34,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 91,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 92,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 93,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 94,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 95,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 96,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 97,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 98,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 99,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 100,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 101,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 102,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 103,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 104,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 105,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 106,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 107,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 108,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 109,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 110,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 111,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 112,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 113,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 114,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 115,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 116,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 117,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 118,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 119,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 120,
+          "role": "practice"
         }
       ]
     },
@@ -4405,6 +4871,16 @@
         "comp.evidence"
       ],
       "sources": [
+        {
+          "course": "reading-skills",
+          "lesson_number": 3,
+          "role": "concept"
+        },
+        {
+          "course": "reading-skills",
+          "lesson_number": 4,
+          "role": "concept"
+        },
         {
           "course": "reading-2",
           "lesson_number": 10,
@@ -4424,6 +4900,11 @@
           "course": "reading-2",
           "lesson_number": 82,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 99,
+          "role": "practice"
         }
       ]
     },
@@ -4438,6 +4919,11 @@
         "comp.key_details"
       ],
       "sources": [
+        {
+          "course": "reading-skills",
+          "lesson_number": 6,
+          "role": "concept"
+        },
         {
           "course": "reading-2",
           "lesson_number": 1,
@@ -4516,6 +5002,26 @@
         {
           "course": "reading-2",
           "lesson_number": 80,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 93,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 101,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 109,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 120,
           "role": "practice"
         }
       ]
@@ -4625,6 +5131,11 @@
       ],
       "sources": [
         {
+          "course": "reading-skills",
+          "lesson_number": 5,
+          "role": "concept"
+        },
+        {
           "course": "reading-2",
           "lesson_number": 2,
           "role": "practice"
@@ -4688,6 +5199,41 @@
           "course": "reading-2",
           "lesson_number": 85,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 92,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 96,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 102,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 107,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 111,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 115,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 119,
+          "role": "practice"
         }
       ]
     },
@@ -4702,6 +5248,11 @@
         "info.central_idea"
       ],
       "sources": [
+        {
+          "course": "reading-skills",
+          "lesson_number": 13,
+          "role": "concept"
+        },
         {
           "course": "reading-2",
           "lesson_number": 60,
@@ -4721,6 +5272,41 @@
           "course": "reading-2",
           "lesson_number": 83,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 92,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 96,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 102,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 107,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 111,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 115,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 119,
+          "role": "practice"
         }
       ]
     },
@@ -4735,6 +5321,11 @@
         "comp.retell"
       ],
       "sources": [
+        {
+          "course": "reading-skills",
+          "lesson_number": 6,
+          "role": "concept"
+        },
         {
           "course": "reading-2",
           "lesson_number": 5,
@@ -4814,6 +5405,31 @@
           "course": "reading-2",
           "lesson_number": 89,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 99,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 100,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 103,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 115,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 119,
+          "role": "practice"
         }
       ]
     },
@@ -4877,6 +5493,26 @@
           "course": "reading-2",
           "lesson_number": 81,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 92,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 102,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 107,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 111,
+          "role": "practice"
         }
       ]
     },
@@ -4891,6 +5527,16 @@
         "comp.evidence"
       ],
       "sources": [
+        {
+          "course": "reading-skills",
+          "lesson_number": 7,
+          "role": "concept"
+        },
+        {
+          "course": "reading-skills",
+          "lesson_number": 8,
+          "role": "concept"
+        },
         {
           "course": "reading-2",
           "lesson_number": 1,
@@ -5290,6 +5936,51 @@
           "course": "reading-2",
           "lesson_number": 90,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 91,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 92,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 95,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 96,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 98,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 103,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 112,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 116,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 120,
+          "role": "practice"
         }
       ]
     },
@@ -5303,7 +5994,93 @@
       "prereqs": [
         "comp.inference"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "reading-skills",
+          "lesson_number": 10,
+          "role": "concept"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 91,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 94,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 95,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 97,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 100,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 101,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 102,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 106,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 107,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 108,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 109,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 110,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 111,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 112,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 113,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 120,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "lit.theme",
@@ -5379,6 +6156,26 @@
         {
           "course": "reading-2",
           "lesson_number": 86,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 93,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 109,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 114,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 116,
           "role": "practice"
         }
       ]
@@ -5459,6 +6256,16 @@
           "course": "reading-2",
           "lesson_number": 86,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 97,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 113,
+          "role": "practice"
         }
       ]
     },
@@ -5507,6 +6314,16 @@
           "course": "reading-2",
           "lesson_number": 68,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 99,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 100,
+          "role": "practice"
         }
       ]
     },
@@ -5545,6 +6362,11 @@
           "course": "reading-2",
           "lesson_number": 87,
           "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 104,
+          "role": "practice"
         }
       ]
     },
@@ -5557,7 +6379,68 @@
       "prereqs": [
         "lit.character"
       ],
-      "sources": []
+      "sources": [
+        {
+          "course": "reading-skills",
+          "lesson_number": 11,
+          "role": "concept"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 91,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 94,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 98,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 103,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 104,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 105,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 108,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 112,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 114,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 117,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 118,
+          "role": "practice"
+        }
+      ]
     },
     {
       "id": "comp.compare_texts",
@@ -5579,6 +6462,16 @@
         {
           "course": "reading-2",
           "lesson_number": 87,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 105,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 117,
           "role": "practice"
         }
       ]
@@ -9126,6 +10019,16 @@
         {
           "course": "reading-2",
           "lesson_number": 90,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 105,
+          "role": "practice"
+        },
+        {
+          "course": "reading-2",
+          "lesson_number": 118,
           "role": "practice"
         }
       ]

@@ -1,0 +1,138 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Fireflies: A Poem and an Article",
+  "genre": "paired",
+  "icon": "✨",
+  "lexile_estimate": 638,
+  "word_count": 250,
+  "skills": [
+    "comp.compare_texts",
+    "craft.point_of_view",
+    "comp.evidence",
+    "vocab.context",
+    "craft.figurative"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Text 1: Firefly Night (a poem)"
+    },
+    {
+      "id": "p2",
+      "text": "When summer evenings turn deep blue\nand crickets start to sing,\nthe fireflies rise up from the grass,\neach one a glowing wing."
+    },
+    {
+      "id": "p3",
+      "text": "They blink in yellow, blink in green,\nlike stars that lost their way.\nI cup one gently in my hands,\nthen let it fly away."
+    },
+    {
+      "id": "p4",
+      "text": "I never keep them in a jar.\nI'd rather watch them be\nlittle lanterns over the yard,\nas free as free can be."
+    },
+    {
+      "id": "p5",
+      "text": "Text 2: Why Do Fireflies Glow? (an article)"
+    },
+    {
+      "id": "p6",
+      "text": "A firefly is not a fly at all. It is a kind of beetle. Fireflies make their own light inside their bodies. The light comes from the end of the belly. Making light this way does not make heat, so a firefly never gets hot."
+    },
+    {
+      "id": "p7",
+      "text": "Fireflies blink to talk to each other. Each kind of firefly has its own pattern of flashes. A male flashes his light as he flies. A female on the ground flashes back to answer him."
+    },
+    {
+      "id": "p8",
+      "text": "Some people think fireflies glow to light their way, like a flashlight. But scientists say the light is mostly a message. It helps fireflies find each other, and it warns hungry birds that fireflies taste bad. A bird that eats one firefly usually leaves the rest alone."
+    },
+    {
+      "id": "p9",
+      "text": "Fireflies need dark, damp places with tall grass. Bright lights at night can make it hard for them to see each other's signals. To help fireflies, people can turn off outdoor lights and let some grass grow tall."
+    }
+  ],
+  "glossary": {
+    "beetle": "a bug with a hard shell over its wings",
+    "pattern": "something that repeats the same way",
+    "damp": "a little wet",
+    "signals": "messages sent without words"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "comp.compare_texts",
+      "prompt": "How are Text 1 and Text 2 different?",
+      "choices": [
+        "Text 1 is about crickets. Text 2 is about beetles.",
+        "Text 1 is a poem about watching fireflies. Text 2 gives facts.",
+        "Both texts are poems."
+      ],
+      "answer": 1,
+      "evidence": "p1"
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "skill": "craft.point_of_view",
+      "prompt": "Who is the \"I\" in the poem?",
+      "choices": [
+        "A firefly",
+        "The scientist in the article",
+        "Someone watching the fireflies"
+      ],
+      "answer": 2,
+      "evidence": "p3"
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Text 2: Tap the sentence that tells why fireflies blink.",
+      "answer": "p7.s1"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A firefly's light makes it hot.",
+      "answer": "no",
+      "evidence": "p6.s5"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Fireflies live for only one week.",
+      "answer": "not_said",
+      "evidence": "p6"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Fireflies need \"damp\" places. What does damp mean?",
+      "word": "damp",
+      "choices": [
+        "a little wet",
+        "very dry, with no water at all",
+        "very loud"
+      ],
+      "answer": 0,
+      "evidence": "p9"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "craft.figurative",
+      "prompt": "The poem says fireflies are \"like stars that lost their way.\" What does that help you picture?",
+      "choices": [
+        "Stars falling into the grass",
+        "Little lights blinking low, near the ground",
+        "Fireflies flying to the moon"
+      ],
+      "answer": 1,
+      "evidence": "p3"
+    }
+  ]
+}

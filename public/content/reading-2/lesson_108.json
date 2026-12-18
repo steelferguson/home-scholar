@@ -1,0 +1,146 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Cardinal at the Feeder",
+  "genre": "poem",
+  "icon": "🐦",
+  "lexile_estimate": 650,
+  "word_count": 250,
+  "skills": [
+    "lit.setting",
+    "craft.point_of_view",
+    "comp.evidence",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "It's January. Frost is white\nupon our kitchen pane.\nThe yard is brown, the sky is gray,\nit's drizzling cold again."
+    },
+    {
+      "id": "p2",
+      "text": "But on the feeder by the fence\nthere is a spot of red.\nA cardinal is cracking seeds,\na pointed crown upon his head."
+    },
+    {
+      "id": "p3",
+      "text": "I press my nose against the glass\nand hold my mug of cocoa tight.\nHe tilts his head and looks at me,\nthen flutters out of sight."
+    },
+    {
+      "id": "p4",
+      "text": "I wait. I wait. I count to ten.\nI hope he won't be late.\nThen in he swoops, and right behind\ncomes a brownish bird, his mate."
+    },
+    {
+      "id": "p5",
+      "text": "She has a crest just like his crown\nand a beak as orange as fire.\nThey sit together side by side\nlike two friends on a wire."
+    },
+    {
+      "id": "p6",
+      "text": "The red one cracks a sunflower seed\nand gives it to his mate.\nShe takes it gently from his beak.\nMy cocoa will just have to wait!"
+    },
+    {
+      "id": "p7",
+      "text": "The feeder swings a little bit\neach time they hop around.\nA puff of empty sunflower shells\ngoes floating to the ground."
+    },
+    {
+      "id": "p8",
+      "text": "Our fat old cat sits on the sill.\nHer tail goes swish and flick.\nShe'd like to go outside, I think,\nbut glass is very thick."
+    },
+    {
+      "id": "p9",
+      "text": "Mom says the cardinals stay all year.\nThey do not fly away.\nWhen other birds go south for warmth,\nthe cardinals choose to stay."
+    },
+    {
+      "id": "p10",
+      "text": "So when the winter days are dull\nand nothing seems to glow,\nI fill the feeder to the top\nand wait for red to show."
+    }
+  ],
+  "glossary": {
+    "pane": "one sheet of glass in a window",
+    "crest": "feathers that stick up on top of a bird's head",
+    "mate": "a bird's partner",
+    "dull": "not bright or exciting"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.setting",
+      "prompt": "When does this poem take place?",
+      "choices": [
+        "On a hot summer day",
+        "On a spring night",
+        "On a cold January day"
+      ],
+      "answer": 2,
+      "evidence": "p1"
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "skill": "craft.point_of_view",
+      "prompt": "Who is telling this poem?",
+      "choices": [
+        "A child watching from the window",
+        "The cardinal",
+        "Mom"
+      ],
+      "answer": 0,
+      "evidence": "p3"
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap a line that tells what cardinals do in the winter.",
+      "answer": [
+        "p9.s1",
+        "p9.s2",
+        "p9.s3"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The cardinals built a nest in the yard.",
+      "answer": "not_said",
+      "evidence": "p10"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The red cardinal gave a seed to his mate.",
+      "answer": "yes",
+      "evidence": "p6.s1"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The winter days are \"dull.\" What does dull mean?",
+      "word": "dull",
+      "choices": [
+        "bright and sunny",
+        "not bright or exciting",
+        "very loud and noisy all day"
+      ],
+      "answer": 1,
+      "evidence": "p10"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "What will the child most likely do on the next gray winter day?",
+      "choices": [
+        "Fly south for the winter",
+        "Fill the feeder and watch for the cardinals",
+        "Let the cat go outside"
+      ],
+      "answer": 1,
+      "evidence": "p10"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Sea Turtles on Padre Island",
+  "genre": "informational",
+  "icon": "🐢",
+  "lexile_estimate": 678,
+  "word_count": 258,
+  "skills": [
+    "info.central_idea",
+    "info.order",
+    "comp.evidence",
+    "vocab.context",
+    "info.text_features"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Padre Island stretches for more than one hundred miles along the Texas coast. Its long, sandy beaches are a special place for one of the rarest sea turtles in the world, the Kemp's ridley sea turtle."
+    },
+    {
+      "id": "p2",
+      "text": "Coming Ashore. Most of the year, Kemp's ridley turtles swim in the warm waters of the Gulf. They eat crabs, which they crush with their strong jaws. In the spring, from about April to July, the females crawl up onto the beach to lay their eggs. Unlike most sea turtles, they often come ashore during the day."
+    },
+    {
+      "id": "p3",
+      "text": "Laying Eggs. A mother turtle uses her back flippers to dig a hole in the sand. She lays about one hundred eggs, each about the size of a ping-pong ball. Then she covers them with sand and crawls back to the sea. She never sees her babies."
+    },
+    {
+      "id": "p4",
+      "text": "Hatching. The sun warms the sand, and the eggs hatch after about fifty days. The tiny hatchlings dig their way out and race toward the water. Birds, crabs, and other animals try to catch them, so many do not make it."
+    },
+    {
+      "id": "p5",
+      "text": "Helping the Turtles. Not long ago, there were so few Kemp's ridleys that people worried they would disappear forever. Now, workers at Padre Island look for nests and move the eggs to safe places. When the babies hatch, workers release them on the beach so they can crawl to the sea. Visitors sometimes get to watch!"
+    },
+    {
+      "id": "p6",
+      "text": "If you ever see a sea turtle on the beach, stay back and tell a park ranger. Do not touch it."
+    }
+  ],
+  "glossary": {
+    "rarest": "hardest to find, because there are very few",
+    "ashore": "onto the land from the water",
+    "hatchlings": "baby animals that just came out of eggs",
+    "release": "to let go"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is this article mostly about?",
+      "choices": [
+        "How to build a sand castle",
+        "Kemp's ridley sea turtles on Padre Island",
+        "Why crabs live in the Gulf"
+      ],
+      "answer": 1,
+      "evidence": "p1"
+    },
+    {
+      "id": "q2",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put these in order.",
+      "items": [
+        "A mother turtle digs a hole in the sand.",
+        "She lays about one hundred eggs.",
+        "The eggs hatch after about fifty days.",
+        "The hatchlings race to the water."
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that tells what Kemp's ridley turtles eat.",
+      "answer": "p2.s3"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The mother turtle stays to take care of her babies.",
+      "answer": "no",
+      "evidence": "p3.s5"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A Kemp's ridley turtle can live to be one hundred years old.",
+      "answer": "not_said",
+      "evidence": "p2"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Workers \"release\" the babies. What does release mean?",
+      "word": "release",
+      "choices": [
+        "catch",
+        "count one by one",
+        "let go"
+      ],
+      "answer": 2,
+      "evidence": "p5"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "info.text_features",
+      "prompt": "Which heading tells how people keep the turtles safe?",
+      "choices": [
+        "Helping the Turtles",
+        "Laying Eggs",
+        "Hatching"
+      ],
+      "answer": 0,
+      "evidence": "p5.s1"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Where and When: Setting",
+  "unit": "Reading Detective",
+  "skills": [
+    "lit.setting"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## The setting 🏕️\n\nThe **setting** is **where** and **when** a story happens.\n\n**Where:** a place, like a farm, a school, or a ship.\n\n**When:** a time, like morning, winter, or long ago."
+    },
+    {
+      "type": "text",
+      "md": "## Setting clues\n\nSometimes the text just tells you: *It was a cold night in the woods.*\n\nOther times you find clues: *Snow fell. Owls hooted. Stars came out.*\n\nSnow + owls + stars = a winter night. ❄️🦉✨"
+    },
+    {
+      "type": "text",
+      "md": "## Watch a detective\n\n> The bell rang. Kids hung their backpacks on hooks and sat at their desks. Ms. Park wrote on the board.\n\nWhere? No sentence says *school*. But the clues are **bell**, **backpacks**, **desks**, and **board**. I know those are in a classroom. So the setting is **a classroom**.\n\nIs it morning? Careful! The text does not say. I will not make it up."
+    },
+    {
+      "type": "widget",
+      "widget": "proof-finder",
+      "md": "Find where and when.",
+      "props": {
+        "title": "Camp Out",
+        "sentences": [
+          "The fire crackled in the dark.",
+          "Crickets sang all around the tent.",
+          "Dad pointed up at the bright stars.",
+          "\"This lake is a great place to camp,\" he said."
+        ],
+        "questions": [
+          {
+            "ask": "WHERE are they? Tap the sentence that tells.",
+            "proof": 3,
+            "answer": "Camping at a lake."
+          },
+          {
+            "ask": "WHEN is it? Tap a clue sentence.",
+            "proof": [
+              0,
+              2
+            ],
+            "answer": "At night."
+          }
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Look for a place word, then a time clue."
+      }
+    },
+    {
+      "type": "widget",
+      "widget": "clue-and-know",
+      "md": "Use the clues to find the setting.",
+      "props": {
+        "title": "June Digs",
+        "sentences": [
+          "Waves crashed on the sand.",
+          "Gulls called over the water.",
+          "June dug a hole with her red shovel.",
+          "The sun was hot on her back."
+        ],
+        "puzzles": [
+          {
+            "ask": "Where is June?",
+            "clue": [
+              0,
+              1
+            ],
+            "know": {
+              "choices": [
+                "Shovels can be red.",
+                "Waves and sand are at a beach."
+              ],
+              "answer": 1
+            },
+            "so": {
+              "choices": [
+                "At a pool in her town",
+                "At the beach",
+                "In her backyard"
+              ],
+              "answer": 1
+            },
+            "madeUp": [
+              0,
+              2
+            ]
+          },
+          {
+            "ask": "When is it?",
+            "clue": 3,
+            "so": {
+              "choices": [
+                "In the daytime",
+                "At night"
+              ],
+              "answer": 0
+            }
+          }
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap a clue sentence first."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which sentence tells the setting?",
+      "choices": [
+        "Max liked to draw.",
+        "\"Help!\" cried the cat.",
+        "Long ago, in a tiny town by the sea, there lived a fisher."
+      ],
+      "answer": 2,
+      "explain": "It tells when (long ago) and where (a tiny town by the sea).",
+      "skill": "lit.setting"
+    },
+    {
+      "type": "quiz",
+      "md": "> Leaves crunched under Tia's boots. Orange and red leaves fell from the trees. She zipped up her jacket.",
+      "question": "What time of year is it?",
+      "choices": [
+        "Summer",
+        "Fall",
+        "Spring"
+      ],
+      "answer": 1,
+      "explain": "Orange and red leaves falling and a jacket are fall clues.",
+      "skill": "lit.setting"
+    },
+    {
+      "type": "quiz",
+      "md": "> Leaves crunched under Tia's boots. Orange and red leaves fell from the trees. She zipped up her jacket.",
+      "question": "Which one is NOT in the text?",
+      "choices": [
+        "Tia wore boots.",
+        "Leaves fell from the trees.",
+        "Tia was walking to school."
+      ],
+      "answer": 2,
+      "explain": "The text never says where Tia was going.",
+      "skill": "lit.setting"
+    },
+    {
+      "type": "text",
+      "md": "## Remember 🔎\n\nSetting = **where** + **when**.\n\nIf the text does not tell you, look for clues. If there are no clues, the text does not say."
+    }
+  ]
+}

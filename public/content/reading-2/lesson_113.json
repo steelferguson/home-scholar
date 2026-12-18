@@ -1,0 +1,158 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Pumpkin Contest",
+  "genre": "drama",
+  "icon": "🎃",
+  "lexile_estimate": 670,
+  "word_count": 257,
+  "skills": [
+    "lit.setting",
+    "lit.drama",
+    "comp.predict",
+    "comp.evidence",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "CHARACTERS: GRANDPA LEO. NORA, his granddaughter. FARMER BROWN, Grandpa's friendly rival. JUDGE KIM."
+    },
+    {
+      "id": "p2",
+      "text": "SETTING: The county fair on a cool October morning. Pumpkins of every size sit on wooden tables. A big scale stands in the middle of the barn."
+    },
+    {
+      "id": "p3",
+      "text": "NORA: (pulling a wagon) Grandpa, our pumpkin is so heavy that the wagon squeaks! My arms are tired from pulling."
+    },
+    {
+      "id": "p4",
+      "text": "GRANDPA LEO: (patting the pumpkin) We watered her every single day since June. This year, Big Bertha is going to win."
+    },
+    {
+      "id": "p5",
+      "text": "FARMER BROWN: (rolling in an even larger pumpkin) Good morning, Leo! I would like you to meet Mighty Max."
+    },
+    {
+      "id": "p6",
+      "text": "NORA: (whispering) Grandpa, his pumpkin is bigger than ours! We are going to lose."
+    },
+    {
+      "id": "p7",
+      "text": "GRANDPA LEO: (frowning, then rubbing his chin) Bigger is not always heavier, Nora. Some pumpkins are hollow inside, with lots of empty space. Let's see what the scale says."
+    },
+    {
+      "id": "p8",
+      "text": "JUDGE KIM: (holding a clipboard) First, Mighty Max! (Two helpers lift it onto the scale.) Six hundred twelve pounds!"
+    },
+    {
+      "id": "p9",
+      "text": "(The crowd cheers and claps. Farmer Brown takes off his hat and bows. Nora bites her lip.)"
+    },
+    {
+      "id": "p10",
+      "text": "JUDGE KIM: Next, Big Bertha! (The helpers grunt as they lift it.) Six hundred... thirty pounds!"
+    },
+    {
+      "id": "p11",
+      "text": "NORA: (jumping up and down) We won! We won by eighteen pounds! Big Bertha, you did it!"
+    },
+    {
+      "id": "p12",
+      "text": "FARMER BROWN: (shaking Grandpa's hand) Well done, Leo. Your pumpkin is smaller, but it sure is heavy. Next year, Mighty Max's little brother will beat you."
+    },
+    {
+      "id": "p13",
+      "text": "GRANDPA LEO: (laughing) We will see, my friend. We will see. Now, who wants a slice of pumpkin pie?"
+    }
+  ],
+  "glossary": {
+    "rival": "someone who tries to beat you",
+    "scale": "a tool that measures how heavy something is",
+    "hollow": "empty inside"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.setting",
+      "prompt": "Where and when does the play happen?",
+      "choices": [
+        "At the county fair on an October morning",
+        "In Grandpa's garden in June",
+        "At a farm on a snowy night"
+      ],
+      "answer": 0,
+      "evidence": "p2.s1"
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "skill": "lit.drama",
+      "prompt": "What does Grandpa do when he says, \"Bigger is not always heavier\"?",
+      "choices": [
+        "He laughs.",
+        "He frowns and rubs his chin.",
+        "He bows."
+      ],
+      "answer": 1,
+      "evidence": "p7"
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "Grandpa says some pumpkins are hollow. What does that help you predict?",
+      "choices": [
+        "Mighty Max will float away.",
+        "The judge will cut a pumpkin open.",
+        "The smaller pumpkin might weigh more."
+      ],
+      "answer": 2,
+      "evidence": "p7.s2"
+    },
+    {
+      "id": "q4",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that tells how heavy Big Bertha is.",
+      "answer": "p10.s3"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Nora got a blue ribbon and a big trophy.",
+      "answer": "not_said",
+      "evidence": "p11"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Some pumpkins are \"hollow.\" What does hollow mean?",
+      "word": "hollow",
+      "choices": [
+        "very orange",
+        "empty inside",
+        "covered in bumps"
+      ],
+      "answer": 1,
+      "evidence": "p7"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "What will Farmer Brown most likely do next year?",
+      "choices": [
+        "Stop growing pumpkins",
+        "Help Grandpa water Big Bertha",
+        "Grow another pumpkin to try to win"
+      ],
+      "answer": 2,
+      "evidence": "p12.s3"
+    }
+  ]
+}

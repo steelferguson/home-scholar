@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Find the Proof Sentence",
+  "unit": "Reading Detective",
+  "skills": [
+    "comp.evidence"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Proof is a sentence\n\nThe answer to a question lives in a **sentence** in the text. That sentence is your **proof**.\n\nA detective can always point to it. 👉"
+    },
+    {
+      "type": "text",
+      "md": "## How to find it\n\n1. Read the question. Find the **key word**.\n2. Look in the text for that word.\n3. Read that sentence. Does it answer the question?\n4. If yes, that is your proof! ✅"
+    },
+    {
+      "type": "text",
+      "md": "## Watch a detective\n\n> Max lost his blue cap. He looked under his bed. Then he looked in the car. The cap was in the car, on the back seat.\n\n**Question:** Where was the cap?\n\nKey word: **cap**. Two sentences say *cap*. \"Max lost his blue cap\" does not tell where. \"The cap was in the car, on the back seat\" does. That is the proof! ✅"
+    },
+    {
+      "type": "widget",
+      "widget": "proof-finder",
+      "md": "Read the text. Then answer each question with a proof sentence.",
+      "props": {
+        "title": "Peas for the Ducks",
+        "sentences": [
+          "Ana and her dad walked to the pond.",
+          "Dad brought a bag of frozen peas.",
+          "Ana tossed the peas into the water.",
+          "Six ducks swam over to eat them.",
+          "One small duck ate the most."
+        ],
+        "questions": [
+          {
+            "ask": "What did Dad bring?",
+            "proof": 1,
+            "answer": "A bag of frozen peas."
+          },
+          {
+            "ask": "How many ducks swam over?",
+            "proof": 3,
+            "answer": "Six ducks."
+          },
+          {
+            "ask": "Which duck ate the most?",
+            "proof": 4,
+            "answer": "One small duck."
+          }
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Find the key word, then tap the sentence that answers."
+      }
+    },
+    {
+      "type": "quiz",
+      "md": "> Lily got a new fish. She named it Bubbles. Bubbles is orange with a white tail.",
+      "question": "Which sentence proves the fish is orange?",
+      "choices": [
+        "Lily got a new fish.",
+        "She named it Bubbles.",
+        "Bubbles is orange with a white tail."
+      ],
+      "answer": 2,
+      "explain": "That sentence has the word orange. It is the proof.",
+      "skill": "comp.evidence"
+    },
+    {
+      "type": "quiz",
+      "question": "Your answer has no proof sentence. What should you do?",
+      "choices": [
+        "Keep the answer anyway.",
+        "Pick the longest answer.",
+        "Look back in the text again."
+      ],
+      "answer": 2,
+      "explain": "Go back to the text. If no sentence says it, the answer is made up.",
+      "skill": "comp.evidence"
+    },
+    {
+      "type": "widget",
+      "widget": "proof-finder",
+      "md": "One more. Find the proof for each question.",
+      "props": {
+        "title": "Rain Day",
+        "sentences": [
+          "It rained all morning.",
+          "Jay could not play soccer.",
+          "So he built a tower of blocks instead.",
+          "It was taller than his little sister.",
+          "At lunch, the rain stopped."
+        ],
+        "questions": [
+          {
+            "ask": "Why could Jay not play soccer?",
+            "proof": 0,
+            "answer": "It rained all morning."
+          },
+          {
+            "ask": "What did Jay build?",
+            "proof": 2,
+            "answer": "A tower of blocks."
+          },
+          {
+            "ask": "When did the rain stop?",
+            "proof": 4,
+            "answer": "At lunch."
+          }
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap the sentence that answers the question."
+      }
+    },
+    {
+      "type": "quiz",
+      "md": "> The bus was late. Kim waited at the corner for ten minutes. When it came, she sat in the front seat.",
+      "question": "Where did Kim sit?",
+      "choices": [
+        "In the back seat",
+        "In the front seat",
+        "Next to her friend"
+      ],
+      "answer": 1,
+      "explain": "The proof: \"she sat in the front seat.\" Her friend is not in the text at all.",
+      "skill": "comp.evidence"
+    },
+    {
+      "type": "text",
+      "md": "## Remember 🔎\n\nEvery answer needs a **proof sentence**.\n\nFind the key word. Read the sentence. Point to it. 👉"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "How to Make a Sundial",
+  "genre": "how_to",
+  "icon": "☀️",
+  "lexile_estimate": 618,
+  "word_count": 285,
+  "skills": [
+    "info.order",
+    "comp.evidence",
+    "comp.predict",
+    "vocab.context",
+    "craft.purpose"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Long before clocks, people used the sun to tell time. You can, too! A sundial is a simple tool that uses a shadow to show the time of day. You will need a paper plate, a straight pencil, a ruler, a marker, some tape, and a sunny day. Never look straight at the sun."
+    },
+    {
+      "id": "p2",
+      "text": "Step 1. Poke the pencil through the very center of the paper plate. Push it about halfway through, so it stands up straight. Tape it in place underneath."
+    },
+    {
+      "id": "p3",
+      "text": "Step 2. In the morning, carry your sundial outside. Set it on flat ground in a spot that will get sun all day. Keep it away from trees and buildings, because their shadows would cover your plate. Draw an arrow on the plate that points at your house."
+    },
+    {
+      "id": "p4",
+      "text": "Step 3. At exactly 9 o'clock, look at the shadow the pencil makes. Use the ruler to draw a line along the shadow with the marker. Write 9 at the end of the line."
+    },
+    {
+      "id": "p5",
+      "text": "Step 4. Come back every hour until the afternoon. Each time, draw a line on the new shadow and write the hour. Be careful not to bump the plate! If it turns, your lines will be in the wrong places."
+    },
+    {
+      "id": "p6",
+      "text": "Step 5. On the next sunny day, put the plate in the same spot, with the arrow pointing at your house again. Look at the shadow. Which line is it on? That is about what time it is!"
+    },
+    {
+      "id": "p7",
+      "text": "What is happening? The sun seems to move across the sky from east to west. As it moves, the shadow of the pencil moves, too. In the morning the shadow is long. Near noon, when the sun is high, the shadow is short."
+    }
+  ],
+  "glossary": {
+    "sundial": "a tool that tells time with a shadow",
+    "exactly": "right at that time, not before or after",
+    "seems": "looks like it does something"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put the steps in order.",
+      "items": [
+        "Poke a pencil through the plate.",
+        "Set the plate outside in a sunny spot.",
+        "Draw a line on the shadow at 9 o'clock.",
+        "Draw a new line every hour."
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why should you keep the sundial away from trees? Tap the sentence that tells.",
+      "answer": "p3.s4"
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "At noon, what will the pencil's shadow most likely look like?",
+      "choices": [
+        "Very long",
+        "Short",
+        "Bright red"
+      ],
+      "answer": 1,
+      "evidence": "p7.s5"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "People in Egypt made the very first sundials.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "You should check the shadow every hour.",
+      "answer": "yes",
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Look at the shadow at \"exactly\" 9 o'clock. What does exactly mean?",
+      "word": "exactly",
+      "choices": [
+        "a little later",
+        "only on Saturday mornings",
+        "right at that time"
+      ],
+      "answer": 2,
+      "evidence": "p4"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "craft.purpose",
+      "prompt": "Why did the author write this text?",
+      "choices": [
+        "To teach how to make a sundial",
+        "To tell a funny story about the sun",
+        "To get you to buy a clock"
+      ],
+      "answer": 0,
+      "evidence": "p1"
+    }
+  ]
+}

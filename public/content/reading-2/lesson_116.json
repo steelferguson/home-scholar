@@ -1,0 +1,134 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Clever Rabbit and the Lion",
+  "genre": "folktale",
+  "icon": "🦁",
+  "lexile_estimate": 682,
+  "word_count": 324,
+  "skills": [
+    "lit.setting",
+    "comp.inference",
+    "lit.plot",
+    "comp.evidence",
+    "vocab.context",
+    "lit.theme"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "This tale comes from India, where people have told it for more than a thousand years. Long ago, in a thick green forest, there lived a lion who was greedy and mean. Every day he chased the other animals and roared until the whole forest shook."
+    },
+    {
+      "id": "p2",
+      "text": "The animals were tired of being afraid. So they went to the lion with a plan. \"Great King,\" they said, \"stay in your cave and rest. Each day, one of us will bring you a big feast. You will never have to hunt again.\" The lion liked the idea of resting, so he agreed."
+    },
+    {
+      "id": "p3",
+      "text": "One day, it was Rabbit's turn to bring the feast. Rabbit was small, but she was very clever, and she had a plan of her own. She came to the cave very late, with empty paws. The sun was low, and the lion was roaring with hunger."
+    },
+    {
+      "id": "p4",
+      "text": "\"Where is my feast?\" he growled. Rabbit bowed low. \"Oh, King,\" she said, \"I was bringing you a wonderful feast. But another lion took it from me. He said that HE is the real king of this forest.\""
+    },
+    {
+      "id": "p5",
+      "text": "\"Another king?\" the lion roared. \"Take me to him!\" Rabbit led him to an old stone well. \"He lives down there,\" she said. The lion looked into the well. In the still water, he saw a fierce lion staring back at him."
+    },
+    {
+      "id": "p6",
+      "text": "The lion roared, and the lion in the well roared back. Furious, the lion leaped into the well to fight. Splash! There was no other lion. It was only his own reflection in the water. The well was deep and slippery, and it took him all night to climb out. He was so tired and embarrassed that he left the forest and never came back."
+    },
+    {
+      "id": "p7",
+      "text": "Rabbit hopped home to tell the others. From that day on, the animals of the forest lived in peace. They never forgot that a quick mind can be stronger than big teeth."
+    }
+  ],
+  "glossary": {
+    "greedy": "wanting much more than you need",
+    "feast": "a big, special meal",
+    "furious": "very, very angry",
+    "reflection": "the picture of yourself you see in water or a mirror"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.setting",
+      "prompt": "Where does this tale take place?",
+      "choices": [
+        "In a busy city",
+        "In a thick green forest",
+        "On a snowy mountain"
+      ],
+      "answer": 1,
+      "evidence": "p1.s2"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.inference",
+      "prompt": "Rabbit was tricking the lion on purpose. Tap a sentence that is a clue.",
+      "answer": [
+        "p3.s2",
+        "p3.s3"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "lit.plot",
+      "prompt": "What did the lion really see in the well?",
+      "choices": [
+        "A real lion from another forest",
+        "Rabbit hiding at the bottom",
+        "His own reflection in the water"
+      ],
+      "answer": 2,
+      "evidence": "p6.s5"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The other animals threw a party for Rabbit.",
+      "answer": "not_said",
+      "evidence": "p7"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The lion was kind to the other animals.",
+      "answer": "no",
+      "evidence": "p1.s2"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The lion was \"furious.\" What does furious mean?",
+      "word": "furious",
+      "choices": [
+        "very angry",
+        "very tired",
+        "very happy"
+      ],
+      "answer": 0,
+      "evidence": "p6"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What lesson does this tale teach?",
+      "choices": [
+        "Lions are good swimmers.",
+        "Always be on time for dinner.",
+        "A quick mind can be stronger than big teeth."
+      ],
+      "answer": 2,
+      "evidence": "p7"
+    }
+  ]
+}

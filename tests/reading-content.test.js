@@ -7,9 +7,10 @@ import { validatePassage, EM_DASH } from '../src/lib/reading.js'
 // number, and the library as a whole must keep the right answer from sitting
 // in one place.
 const DIR = new URL('../public/content/reading-2/', import.meta.url)
-const files = readdirSync(DIR).filter(f => f.endsWith('.json')).sort()
-const read = file => ({ file, raw: readFileSync(new URL(file, DIR), 'utf8') })
 const lessonNumber = file => Number(file.match(/^lesson_(\d+)\.json$/)?.[1])
+// Numeric order: lesson_100.json comes after lesson_99.json.
+const files = readdirSync(DIR).filter(f => f.endsWith('.json')).sort((a, b) => lessonNumber(a) - lessonNumber(b))
+const read = file => ({ file, raw: readFileSync(new URL(file, DIR), 'utf8') })
 const passages = files.map(read).map(({ file, raw }) => ({ file, raw, number: lessonNumber(file), content: JSON.parse(raw) }))
 
 // Seeds may be split across files (seed_reading.sql, seed_reading_2.sql, ...).
@@ -24,6 +25,8 @@ const LEVELS = [
   { through: 50, wordBand: [180, 280], lexileBand: [480, 620], questionCount: [5, 6] },
   { through: 70, wordBand: [220, 320], lexileBand: [520, 650], questionCount: [5, 7] },
   { through: 90, wordBand: [250, 350], lexileBand: [550, 680], questionCount: [5, 7] },
+  // Top level, past the 90-passage semester (seed_reading_6.sql).
+  { through: 120, wordBand: [250, 360], lexileBand: [580, 700], questionCount: [5, 7] },
 ]
 export function levelFor(number) {
   const level = LEVELS.find(l => number <= l.through)
@@ -41,7 +44,9 @@ test('levelFor picks the band by lesson number', () => {
   assert.deepEqual(levelFor(50).questionCount, [5, 6])
   assert.deepEqual(levelFor(51).questionCount, [5, 7])
   assert.deepEqual(levelFor(90).lexileBand, [550, 680])
-  assert.equal(levelFor(91), null)
+  assert.deepEqual(levelFor(91).lexileBand, [580, 700])
+  assert.deepEqual(levelFor(120).wordBand, [250, 360])
+  assert.equal(levelFor(121), null)
 })
 
 test('passages are lesson_01 to lesson_NN with no gaps, at least 30 of them', () => {
@@ -86,8 +91,59 @@ test('right answers move around and are not given away by length', () => {
 
 test('seed SQL (any scripts/seed_reading*.sql) points at every passage once, as reading_passage lessons', () => {
   const urls = [...seed.matchAll(/'\/content\/reading-2\/(lesson_\d+\.json)'/g)].map(m => m[1])
-  assert.deepEqual([...urls].sort(), files)
+  assert.deepEqual([...urls].sort(), [...files].sort())
+  assert.equal(urls.length, files.length, 'each passage once')
   assert.match(seed, /'reading_passage'/)
   assert.match(seed, /'reading-2'/)
   for (const { content } of passages) assert.ok(seed.includes(`'${content.title.replace(/'/g, "''")}'`), `seed has the title ${content.title}`)
+})
+
+// Lessons 91 to 120 aim at his habit of imagining facts, and at the skills
+// that had no passages before: setting, predicting, and who is telling.
+const top = passages.filter(p => p.number >= 91 && p.number <= 120)
+
+test('lessons 91 to 120: thirty passages in a genre mix like the first ninety', () => {
+  assert.equal(top.length, 30)
+  const count = genres => top.filter(p => genres.includes(p.content.genre)).length
+  assert.ok(count(['realistic']) >= 6, 'realistic stories')
+  assert.ok(count(['informational']) >= 6, 'informational articles')
+  assert.ok(count(['fable', 'folktale']) >= 3, 'fables and folktales')
+  assert.ok(count(['poem']) >= 2, 'poems')
+  assert.ok(count(['paired']) >= 2, 'paired texts')
+  assert.ok(count(['play', 'drama']) >= 2, 'plays')
+  assert.ok(top.some(p => /Texas|Dallas|Austin|San Antonio|Padre|Tyler|Big Bend/.test(p.raw)), 'Texas ties')
+})
+
+test('lessons 91 to 120: every passage has an "It does not say" question and a vocabulary question', () => {
+  for (const { file, content } of top) {
+    assert.ok(content.questions.some(q => q.type === 'in_text' && q.answer === 'not_said'), `${file}: an in_text question answered "It does not say"`)
+    assert.ok(content.questions.some(q => q.type === 'vocab_context'), `${file}: a vocab_context question`)
+  }
+})
+
+test('lessons 91 to 120: setting, predicting and point of view get real practice', () => {
+  const questions = top.flatMap(p => p.content.questions.map(q => ({ ...q, number: p.number })))
+  for (const skill of ['lit.setting', 'comp.predict', 'craft.point_of_view']) {
+    const on = questions.filter(q => q.skill === skill)
+    assert.ok(on.length >= 10, `${skill}: ${on.length} questions`)
+    assert.ok(new Set(on.map(q => q.number)).size >= 8, `${skill} in at least 8 passages`)
+  }
+})
+
+test('lessons 91 to 120: the right answer is not usually the longest choice', () => {
+  const choice = top.flatMap(p => p.content.questions).filter(q => q.type === 'choice' || q.type === 'vocab_context')
+  const longest = choice.filter(q => q.choices.every((c, i) => i === q.answer || c.length < q.choices[q.answer].length)).length
+  assert.ok(longest <= choice.length * 0.5, `right answer longest in ${longest} of ${choice.length}`)
+})
+
+test('lessons 91 to 120: no title repeats a story from lessons 1 to 90', () => {
+  const earlier = passages.filter(p => p.number <= 90).map(p => p.content.title.toLowerCase())
+  const words = title => title.toLowerCase().replace(/[^a-z ]/g, '').split(' ').filter(w => w.length > 3 && !['with', 'from', 'that', 'what', 'poem', 'article', 'text', 'texts', 'story', 'stories'].includes(w))
+  for (const { file, content } of top) {
+    assert.ok(!earlier.includes(content.title.toLowerCase()), `${file}: title already used`)
+    for (const old of passages.filter(p => p.number <= 90)) {
+      const shared = words(content.title).filter(w => words(old.content.title).includes(w))
+      assert.ok(shared.length < 2, `${file} "${content.title}" looks like ${old.file} "${old.content.title}"`)
+    }
+  }
 })

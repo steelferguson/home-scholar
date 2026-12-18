@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Predict, Then Check",
+  "unit": "Reading Detective",
+  "skills": [
+    "comp.predict"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## What will happen next? 🔮\n\nA **prediction** is a smart guess about what will happen.\n\nA good prediction uses **clues** from the text. Then you **read on to check** it."
+    },
+    {
+      "type": "text",
+      "md": "## Predict and check\n\n1. Read and find clues.\n2. Predict: *I think ___ because ___.*\n3. Read more.\n4. Check: Was I right? If not, that is OK! Change your idea to match the text."
+    },
+    {
+      "type": "text",
+      "md": "## Watch a detective\n\n> Ruby set her full glass of milk on the edge of the table. Her dog, Bo, wagged his big tail right next to it.\n\nI predict **the milk will spill**, because the glass is on the edge and Bo's tail is wagging next to it.\n\n> Swish! Bo's tail hit the glass. Milk went everywhere.\n\nCheck: I was right! My clues helped."
+    },
+    {
+      "type": "quiz",
+      "md": "> Owen built a tall tower of blocks. His baby sister crawled toward it, reaching out her hand.",
+      "question": "Which prediction uses a clue from the text?",
+      "choices": [
+        "The tower will turn into a rocket.",
+        "Owen will go to the zoo.",
+        "The baby will knock the tower down."
+      ],
+      "answer": 2,
+      "explain": "The baby is reaching for the tower. That is the clue.",
+      "skill": "comp.predict"
+    },
+    {
+      "type": "text",
+      "md": "## Read part 1\n\n### The Picnic\n\n> Ms. Hill packed a picnic for her class. The sky was sunny when they left. At the park, dark clouds began to roll in. The wind picked up, and the kids felt a drop on their arms."
+    },
+    {
+      "type": "quiz",
+      "md": "> At the park, dark clouds began to roll in. The wind picked up, and the kids felt a drop on their arms.",
+      "question": "What do you predict will happen next?",
+      "choices": [
+        "It will start to rain.",
+        "It will snow.",
+        "A bear will eat the picnic."
+      ],
+      "answer": 0,
+      "explain": "Dark clouds, wind, and a drop are rain clues.",
+      "skill": "comp.predict"
+    },
+    {
+      "type": "widget",
+      "widget": "proof-finder",
+      "md": "Read part 2. Check your prediction.",
+      "props": {
+        "title": "The Picnic, Part 2",
+        "sentences": [
+          "Soon rain poured down.",
+          "Ms. Hill and the kids ran to a picnic shelter.",
+          "They ate their sandwiches under its roof.",
+          "When the rain stopped, they saw a rainbow."
+        ],
+        "questions": [
+          {
+            "ask": "Did it rain? Tap the sentence that proves it.",
+            "proof": 0,
+            "answer": "Yes! Rain poured down."
+          },
+          {
+            "ask": "Where did they eat?",
+            "proof": [
+              1,
+              2
+            ],
+            "answer": "Under the roof of a picnic shelter."
+          }
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap the sentence that checks the prediction."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Mia predicted the class would go home. Was she right?",
+      "choices": [
+        "Yes, they went home.",
+        "No. They ate in a shelter."
+      ],
+      "answer": 1,
+      "explain": "The text says they ate under the shelter roof. Mia can change her idea to match the text.",
+      "skill": "comp.predict"
+    },
+    {
+      "type": "quiz",
+      "question": "Your prediction was wrong. What should you do?",
+      "choices": [
+        "Stop reading.",
+        "Keep the guess anyway.",
+        "Change your idea to match the text."
+      ],
+      "answer": 2,
+      "explain": "Good readers check and change. The text is the boss.",
+      "skill": "comp.predict"
+    },
+    {
+      "type": "text",
+      "md": "## Remember 🔎\n\nPredict with **clues**. Then **read on and check**.\n\nIf the text says something different, the text wins."
+    }
+  ]
+}

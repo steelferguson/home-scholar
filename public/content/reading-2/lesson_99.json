@@ -1,0 +1,125 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Mary Anning, Fossil Hunter",
+  "genre": "biography",
+  "icon": "🦴",
+  "lexile_estimate": 614,
+  "word_count": 260,
+  "skills": [
+    "comp.key_details",
+    "comp.evidence",
+    "info.order",
+    "vocab.context",
+    "craft.purpose"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "More than two hundred years ago, a girl named Mary Anning lived in a small town by the sea in England. The town sat below tall, crumbly cliffs. When storms crashed against the cliffs, chunks of rock fell onto the beach."
+    },
+    {
+      "id": "p2",
+      "text": "Inside those rocks were fossils. A fossil is what is left of a plant or animal that lived long, long ago. Mary's father taught her and her brother, Joseph, to hunt for them. The family sold the fossils to visitors to help pay for food."
+    },
+    {
+      "id": "p3",
+      "text": "When Mary was about twelve, Joseph found a strange skull in the cliff. It was long and pointed, with rows of sharp teeth. Mary spent months carefully digging out the rest of the skeleton. It belonged to a sea animal that looked a little like a dolphin. Scientists named it an ichthyosaur."
+    },
+    {
+      "id": "p4",
+      "text": "Mary kept searching for the rest of her life. She found another sea reptile with a long neck and flippers. She also found one of the first flying reptiles ever dug up in England. Hunting fossils was dangerous work. Once, a falling cliff nearly buried her."
+    },
+    {
+      "id": "p5",
+      "text": "In those days, women were not allowed to join the science clubs in England. Scientists bought Mary's fossils and wrote about them, but they often did not say that she was the one who found them."
+    },
+    {
+      "id": "p6",
+      "text": "Today, people know her name. Her fossils helped scientists learn that some animals lived on Earth long ago that are not alive anymore. Some people even say that a tongue twister, \"She sells seashells by the seashore,\" is about her."
+    }
+  ],
+  "glossary": {
+    "crumbly": "breaking easily into small pieces",
+    "skeleton": "all the bones of a body",
+    "ichthyosaur": "a sea reptile from long ago that looked like a dolphin",
+    "reptile": "an animal with scaly skin, like a lizard or a snake"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "comp.key_details",
+      "prompt": "Where did Mary Anning live?",
+      "choices": [
+        "In a big city in Texas",
+        "On a farm far from the ocean",
+        "In a small town by the sea in England"
+      ],
+      "answer": 2,
+      "evidence": "p1.s1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Tap the sentence that tells why the family sold fossils.",
+      "answer": "p2.s4"
+    },
+    {
+      "id": "q3",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put these in order.",
+      "items": [
+        "Mary's father teaches her to hunt for fossils.",
+        "Joseph finds a strange skull.",
+        "Mary digs out the whole skeleton.",
+        "Mary finds a sea reptile with a long neck."
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mary went to a big school to study science.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Scientists always said that Mary found the fossils.",
+      "answer": "no",
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The cliffs were \"crumbly.\" What does crumbly mean?",
+      "word": "crumbly",
+      "choices": [
+        "breaking easily into pieces",
+        "hard and smooth",
+        "covered with soft green grass"
+      ],
+      "answer": 0,
+      "evidence": "p1"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "craft.purpose",
+      "prompt": "Why did the author write this text?",
+      "choices": [
+        "To teach how to make a fossil",
+        "To tell about the life of a fossil hunter",
+        "To get people to visit England"
+      ],
+      "answer": 1,
+      "evidence": "p1"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "A Letter From Big Bend",
+  "genre": "letter",
+  "icon": "🏜️",
+  "lexile_estimate": 666,
+  "word_count": 260,
+  "skills": [
+    "craft.point_of_view",
+    "lit.setting",
+    "comp.inference",
+    "comp.evidence",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "April 3, 2027"
+    },
+    {
+      "id": "p2",
+      "text": "Dear Grandma Jo,"
+    },
+    {
+      "id": "p3",
+      "text": "Greetings from Big Bend National Park! We have been camping here for three days. Big Bend is way down in the bottom corner of Texas, where the Rio Grande makes a giant curve. On the other side of the river is Mexico. I waved to it!"
+    },
+    {
+      "id": "p4",
+      "text": "Yesterday we hiked into a canyon. The rock walls went straight up on both sides, higher than any building I have ever seen. When I yelled \"Hello!\" the canyon yelled \"Hello!\" back to me three times. Dad says that is called an echo. My legs were tired, but I did not want to leave."
+    },
+    {
+      "id": "p5",
+      "text": "The desert here is not empty like I thought. We saw a roadrunner dash across the trail, a cactus with pink flowers, and a big, hairy tarantula. Dad told me to look but not touch. I listened! Did you know a roadrunner can run faster than I can ride my bike?"
+    },
+    {
+      "id": "p6",
+      "text": "The best part is the night. There are no city lights for miles and miles, so the sky is completely black. I have never seen so many stars. I tried to count them, but I gave up at two hundred. Mom pointed out the Milky Way. It looks like someone spilled sugar across the sky."
+    },
+    {
+      "id": "p7",
+      "text": "Tomorrow we are going to soak in a hot spring by the river. The water comes up warm from deep under the ground. Mom says it feels like a bath that nobody had to fill. I will tell you all about it when we get home."
+    },
+    {
+      "id": "p8",
+      "text": "Love,\nWren"
+    }
+  ],
+  "glossary": {
+    "canyon": "a deep valley with steep rock sides",
+    "echo": "a sound that bounces back to you",
+    "tarantula": "a big, hairy spider",
+    "completely": "all the way"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "craft.point_of_view",
+      "prompt": "Who wrote this letter?",
+      "choices": [
+        "Grandma Jo",
+        "A park ranger",
+        "Wren, a child on a camping trip"
+      ],
+      "answer": 2,
+      "evidence": "p8"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "lit.setting",
+      "prompt": "Tap the sentence that tells where Big Bend is.",
+      "answer": "p3.s3"
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why can Wren see so many stars?",
+      "choices": [
+        "Wren has a big telescope.",
+        "There are no city lights for miles.",
+        "The moon is very bright."
+      ],
+      "answer": 1,
+      "evidence": "p6.s2"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Wren's family crossed the river into Mexico.",
+      "answer": "not_said",
+      "evidence": "p3"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Wren touched the tarantula.",
+      "answer": "no",
+      "evidence": "p5.s3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Dad says that is called an \"echo.\" What is an echo?",
+      "word": "echo",
+      "choices": [
+        "a tall rock wall",
+        "a sound that bounces back",
+        "a kind of bird that lives in the desert"
+      ],
+      "answer": 1,
+      "evidence": "p4"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "What will Wren most likely tell Grandma about next?",
+      "choices": [
+        "A trip to the zoo",
+        "Snow in the desert",
+        "The hot spring by the river"
+      ],
+      "answer": 2,
+      "evidence": "p7.s1"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Week I Lost My Voice",
+  "genre": "realistic",
+  "icon": "🤫",
+  "lexile_estimate": 674,
+  "word_count": 266,
+  "skills": [
+    "craft.point_of_view",
+    "lit.character",
+    "lit.plot",
+    "comp.evidence",
+    "vocab.context",
+    "lit.theme"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "On Tuesday morning, I opened my mouth to say good morning, and nothing came out but a squeak. My throat felt scratchy, like I had swallowed sandpaper. Mom put her hand on my forehead. \"No fever,\" she said. \"But you have laryngitis. Your voice needs a rest.\""
+    },
+    {
+      "id": "p2",
+      "text": "\"For how long?\" I tried to ask. It came out as a whisper so tiny that even our cat did not look up."
+    },
+    {
+      "id": "p3",
+      "text": "\"A few days,\" Mom said. \"No talking, no yelling, and no singing. Drink warm tea with honey.\" No talking? I am Leo Reyes, the loudest kid on Pine Street! I talk at breakfast, in the car, and even in my sleep."
+    },
+    {
+      "id": "p4",
+      "text": "At first, it was terrible. At lunch, my big sister, Gabby, ate the last waffle because I could not say \"Stop!\" fast enough. I stomped my foot, but she just grinned."
+    },
+    {
+      "id": "p5",
+      "text": "Then I got smart. I made cards that said YES, NO, PLEASE, and THANK YOU. When I wanted something, I held up a card or acted it out. When I was thirsty, I pretended to drink from a giant cup. Gabby laughed so hard she had to sit down."
+    },
+    {
+      "id": "p6",
+      "text": "Something else happened, too. Since I could not talk, I listened. I heard Dad humming while he cooked. I heard a mockingbird copying a car alarm. I heard Gabby tell Mom about a hard day at school, and I gave her a big hug."
+    },
+    {
+      "id": "p7",
+      "text": "On Friday, my voice came back. \"GOOD MORNING!\" I shouted. Everybody covered their ears. But I still keep my cards in my backpack, and I try to listen a little more."
+    }
+  ],
+  "glossary": {
+    "scratchy": "rough and itchy",
+    "laryngitis": "a sore throat that makes your voice go away",
+    "terrible": "very bad",
+    "pretended": "acted like something was true"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "craft.point_of_view",
+      "prompt": "Who is telling this story?",
+      "choices": [
+        "Gabby, Leo's sister",
+        "Leo, the boy who lost his voice",
+        "Mom"
+      ],
+      "answer": 1,
+      "evidence": "p3.s5"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "lit.character",
+      "prompt": "Leo says he is very loud. Tap a sentence that proves it.",
+      "answer": [
+        "p3.s5",
+        "p3.s6"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "lit.plot",
+      "prompt": "What problem does Leo have?",
+      "choices": [
+        "He cannot talk for a few days.",
+        "He has a high fever.",
+        "He lost his backpack at the store."
+      ],
+      "answer": 0,
+      "evidence": "p1.s5"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Leo had a fever.",
+      "answer": "no",
+      "evidence": "p1.s4"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Leo stayed home from school all week.",
+      "answer": "not_said",
+      "evidence": "p4"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Leo's throat felt \"scratchy.\" What does scratchy mean?",
+      "word": "scratchy",
+      "choices": [
+        "smooth and soft",
+        "warm and wet",
+        "rough and itchy"
+      ],
+      "answer": 2,
+      "evidence": "p1"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What did Leo learn?",
+      "choices": [
+        "Waffles are the best breakfast.",
+        "Listening helps you notice things.",
+        "Cats do not like noise."
+      ],
+      "answer": 1,
+      "evidence": "p6"
+    }
+  ]
+}

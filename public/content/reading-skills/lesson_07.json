@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Feelings From Clues",
+  "unit": "Reading Detective",
+  "skills": [
+    "lit.character",
+    "comp.inference"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Authors show feelings\n\nSometimes a story says *Mia was sad*. But often the author **shows** a feeling with clues instead:\n\n🏃 what a character **does**\n\n💬 what a character **says**\n\n😊 how a character's **face or body** looks"
+    },
+    {
+      "type": "text",
+      "md": "## Watch a detective\n\n> Jack stomped up the stairs. He slammed his door and shouted, \"It's not fair!\"\n\nThe text never says *angry*. But look at the clues: **stomped**, **slammed**, **shouted**.\n\nI know people do those things when they are mad. So Jack feels **angry**.\n\n🔎 clue + 🧠 what I know = 💡 what I figure out"
+    },
+    {
+      "type": "quiz",
+      "md": "> Priya's hands shook. She held her paper tight and looked at all the faces in the room. It was her turn to read her poem.",
+      "question": "How does Priya feel?",
+      "choices": [
+        "Nervous",
+        "Sleepy",
+        "Bored"
+      ],
+      "answer": 0,
+      "explain": "Shaking hands and a tight grip are clues. People feel that way when they are nervous.",
+      "skill": "lit.character"
+    },
+    {
+      "type": "widget",
+      "widget": "clue-and-know",
+      "md": "Find the clue. Add what you know. Then figure it out.",
+      "props": {
+        "title": "The Last Cookie",
+        "sentences": [
+          "Ella looked at the empty plate.",
+          "Her little brother had eaten the last cookie.",
+          "Ella's lip shook, and a tear rolled down her cheek.",
+          "Then Dad came in with a new batch from the oven.",
+          "Ella jumped up and clapped."
+        ],
+        "puzzles": [
+          {
+            "ask": "How does Ella feel when she sees the empty plate?",
+            "clue": 2,
+            "know": {
+              "choices": [
+                "People cry when they are sad.",
+                "Cookies are made with flour."
+              ],
+              "answer": 0
+            },
+            "so": {
+              "choices": [
+                "Ella is sleepy.",
+                "Ella is sad.",
+                "Ella is mad at Dad."
+              ],
+              "answer": 1
+            },
+            "madeUp": [
+              2
+            ]
+          },
+          {
+            "ask": "How does Ella feel at the end?",
+            "clue": 4,
+            "know": {
+              "choices": [
+                "Ovens get very hot.",
+                "People jump and clap when they are happy."
+              ],
+              "answer": 1
+            },
+            "so": {
+              "choices": [
+                "Ella is happy.",
+                "Ella is worried."
+              ],
+              "answer": 0
+            }
+          }
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap the clue sentence first."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is a clue that a character is scared?",
+      "choices": [
+        "He hid under the blanket.",
+        "He ate a sandwich.",
+        "He wore a blue shirt."
+      ],
+      "answer": 0,
+      "explain": "Hiding is something people do when they are scared.",
+      "skill": "lit.character"
+    },
+    {
+      "type": "quiz",
+      "md": "> \"Yes! We won!\" yelled Carlos. He threw his cap in the air.",
+      "question": "How does Carlos feel?",
+      "choices": [
+        "Upset",
+        "Tired",
+        "Excited"
+      ],
+      "answer": 2,
+      "explain": "Yelling \"Yes!\" and throwing his cap are clues that he is excited.",
+      "skill": "lit.character"
+    },
+    {
+      "type": "quiz",
+      "md": "> \"Yes! We won!\" yelled Carlos. He threw his cap in the air.",
+      "question": "Which idea is made up, with no clue?",
+      "choices": [
+        "Carlos is excited.",
+        "Carlos's team won.",
+        "Carlos scored the winning goal."
+      ],
+      "answer": 2,
+      "explain": "The text says they won. It never says Carlos scored.",
+      "skill": "comp.inference"
+    },
+    {
+      "type": "text",
+      "md": "## Remember 🔎\n\nLook at what a character **does**, **says**, and **looks like**.\n\nClue + what you know = the feeling. If there is no clue, do not make one up."
+    }
+  ]
+}

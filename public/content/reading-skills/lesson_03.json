@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Question Words",
+  "unit": "Reading Detective",
+  "skills": [
+    "comp.key_details"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Question words are clues\n\nThe first word of a question tells you what **kind** of answer to hunt for. 🔎"
+    },
+    {
+      "type": "text",
+      "md": "## Six question words\n\n🧒 **Who?** a person or animal\n\n📦 **What?** a thing or an action\n\n🏠 **Where?** a place\n\n⏰ **When?** a time\n\n💡 **Why?** a reason (look for *because* or *so*)\n\n🛠️ **How?** the way something is done"
+    },
+    {
+      "type": "text",
+      "md": "## Watch a detective\n\n> On Saturday morning, Grandma took Leo to the farm. They picked apples because Grandma wanted to bake a pie.\n\n**When?** I hunt for a time: *On Saturday morning*.\n\n**Where?** I hunt for a place: *to the farm*.\n\n**Why?** I hunt for *because*: *because Grandma wanted to bake a pie*."
+    },
+    {
+      "type": "quiz",
+      "question": "A WHERE question wants...",
+      "choices": [
+        "a place",
+        "a time",
+        "a person"
+      ],
+      "answer": 0,
+      "explain": "Where asks for a place, like a park or a kitchen.",
+      "skill": "comp.key_details"
+    },
+    {
+      "type": "widget",
+      "widget": "proof-finder",
+      "md": "Read the question word first. Then find the proof.",
+      "props": {
+        "title": "The Fire Station",
+        "sentences": [
+          "On Friday, Mr. Diaz took his class to the fire station.",
+          "A firefighter named Ms. Lane showed them the truck.",
+          "She let each kid sit in the driver's seat.",
+          "The kids gave her a card because they wanted to say thank you."
+        ],
+        "questions": [
+          {
+            "ask": "WHEN did the class go?",
+            "proof": 0,
+            "answer": "On Friday."
+          },
+          {
+            "ask": "WHO showed them the truck?",
+            "proof": 1,
+            "answer": "Ms. Lane, a firefighter."
+          },
+          {
+            "ask": "WHY did the kids give her a card?",
+            "proof": 3,
+            "answer": "To say thank you."
+          }
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Look at the question word. Then tap the sentence that answers it."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which question word asks for a reason?",
+      "choices": [
+        "Why",
+        "Where",
+        "Who"
+      ],
+      "answer": 0,
+      "explain": "Why asks for a reason. Look for because or so.",
+      "skill": "comp.key_details"
+    },
+    {
+      "type": "quiz",
+      "md": "> At night, the owl flies over the field to hunt for mice.",
+      "question": "WHEN does the owl fly?",
+      "choices": [
+        "over the field",
+        "to hunt for mice",
+        "at night"
+      ],
+      "answer": 2,
+      "explain": "When asks for a time. At night is a time. Over the field is a place.",
+      "skill": "comp.key_details"
+    },
+    {
+      "type": "quiz",
+      "md": "> At night, the owl flies over the field to hunt for mice.",
+      "question": "WHERE does the owl fly?",
+      "choices": [
+        "at night",
+        "to hunt for mice",
+        "over the field"
+      ],
+      "answer": 2,
+      "explain": "Where asks for a place: over the field.",
+      "skill": "comp.key_details"
+    },
+    {
+      "type": "quiz",
+      "md": "> At night, the owl flies over the field to hunt for mice.",
+      "question": "WHY does the owl fly over the field?",
+      "choices": [
+        "to hunt for mice",
+        "because it is cold",
+        "at night"
+      ],
+      "answer": 0,
+      "explain": "The text tells the reason: to hunt for mice. It never says it is cold.",
+      "skill": "comp.key_details"
+    },
+    {
+      "type": "text",
+      "md": "## Remember 🔎\n\nRead the **question word** first.\n\nThen hunt in the text for that kind of answer: a person, a thing, a place, a time, a reason, or a way."
+    }
+  ]
+}

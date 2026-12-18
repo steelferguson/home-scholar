@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Main Idea and Details",
+  "unit": "Reading Detective",
+  "skills": [
+    "info.central_idea"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## The big idea 🌳\n\nThe **main idea** is what a text is *mostly* about.\n\nThe **details** are small facts that tell more about it.\n\nThink of a tree. The main idea is the trunk. The details are the leaves. 🍃"
+    },
+    {
+      "type": "text",
+      "md": "## Watch a detective\n\n> Cactus plants are made for dry places. Their thick stems hold water. Sharp spines keep animals from biting them. Long roots spread out to soak up rain.\n\nMain idea: **Cactus plants are made for dry places.**\n\nThe other sentences are details. Each one tells a way a cactus lives where it is dry."
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is a DETAIL from the cactus text?",
+      "choices": [
+        "Thick stems hold water.",
+        "Cactus plants are made for dry places.",
+        "Cactus plants grow in rain forests."
+      ],
+      "answer": 0,
+      "explain": "It is one small fact. Rain forests are not in the text at all.",
+      "skill": "info.central_idea"
+    },
+    {
+      "type": "widget",
+      "widget": "proof-finder",
+      "md": "Find the main idea, then a detail.",
+      "props": {
+        "title": "Busy Beavers",
+        "sentences": [
+          "Beavers are busy builders.",
+          "They cut down trees with their strong teeth.",
+          "They pile up sticks and mud to make a dam.",
+          "In the pond, they build a home called a lodge."
+        ],
+        "questions": [
+          {
+            "ask": "Which sentence tells the MAIN IDEA?",
+            "proof": 0,
+            "answer": "Beavers are busy builders."
+          },
+          {
+            "ask": "Find a detail about how beavers cut trees.",
+            "proof": 1,
+            "answer": "They use their strong teeth."
+          },
+          {
+            "ask": "Find a detail about a beaver home.",
+            "proof": 3,
+            "answer": "A lodge in the pond."
+          }
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "The main idea is what the whole text is about."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "A text is mostly about how frogs grow. Which title fits best?",
+      "choices": [
+        "Frogs Are Green",
+        "My Pet Dog",
+        "How a Frog Grows Up"
+      ],
+      "answer": 2,
+      "explain": "A title often tells the main idea. \"Frogs Are Green\" is only one detail.",
+      "skill": "info.central_idea"
+    },
+    {
+      "type": "quiz",
+      "md": "> Texas has many kinds of weather. Summers are often hot. Some winters bring ice. In spring, big storms can roll in.",
+      "question": "What is this text mostly about?",
+      "choices": [
+        "Hot summers",
+        "Spring storms are scary",
+        "Texas has many kinds of weather"
+      ],
+      "answer": 2,
+      "explain": "Hot summers is one detail. The text never says storms are scary.",
+      "skill": "info.central_idea"
+    },
+    {
+      "type": "quiz",
+      "question": "Main idea or detail? \"Sharp spines keep animals from biting a cactus.\"",
+      "choices": [
+        "Main idea",
+        "Detail"
+      ],
+      "answer": 1,
+      "explain": "It tells one small fact about cactus plants, so it is a detail.",
+      "skill": "info.central_idea"
+    },
+    {
+      "type": "text",
+      "md": "## Remember 🔎\n\nAsk: What is it **mostly** about? That is the main idea.\n\nThen find the details that tell more about it."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "The Text Says, or I Think?",
+  "unit": "Reading Detective",
+  "skills": [
+    "comp.evidence"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Be a Reading Detective 🔎\n\nA detective does not guess. A detective looks for **proof**.\n\nWhen you read, the proof is the **text**: the words on the page."
+    },
+    {
+      "type": "text",
+      "md": "## Two kinds of ideas\n\n📖 **The text says:** the words on the page tell it. You can point to them.\n\n💭 **I think:** an idea from my own head. It might even be true. But the words do not say it."
+    },
+    {
+      "type": "text",
+      "md": "## Watch a detective\n\n> Ben has a red kite. He takes it to the park. The wind is strong.\n\n\"Ben's kite is red.\" 📖 The text says it: *Ben has a red kite.*\n\n\"Ben's dad came too.\" 💭 Can I point to those words? No. The text does not say it. That idea is made up."
+    },
+    {
+      "type": "quiz",
+      "md": "> Ben has a red kite. He takes it to the park. The wind is strong.",
+      "question": "Which one does the text say?",
+      "choices": [
+        "The wind is strong.",
+        "Ben's kite flew over the trees.",
+        "Ben goes to the park with a friend."
+      ],
+      "answer": 0,
+      "explain": "You can point to it: \"The wind is strong.\" The other two are not in the words.",
+      "skill": "comp.evidence"
+    },
+    {
+      "type": "text",
+      "md": "## The detective rule\n\nBefore you answer, ask yourself:\n\n### Where does it say that? 👉\n\nIf you can point to the words, it is **in the text**. If you cannot, it is **not in the text**, even if it sounds true."
+    },
+    {
+      "type": "widget",
+      "widget": "proof-finder",
+      "md": "Read about Rosa. Then sort each sentence: is it **in the text** or **not in the text**?",
+      "props": {
+        "title": "Rosa's Beans",
+        "mode": "sort",
+        "sentences": [
+          "Rosa planted beans in a box.",
+          "She watered them every morning.",
+          "After a week, small green leaves came up.",
+          "Rosa smiled and showed her grandpa."
+        ],
+        "statements": [
+          {
+            "text": "Rosa watered the beans every morning.",
+            "inText": true,
+            "proof": 1
+          },
+          {
+            "text": "Rosa planted tomatoes, too.",
+            "inText": false,
+            "why": "Right! The text only says beans. Tomatoes are made up."
+          },
+          {
+            "text": "Leaves came up after a week.",
+            "inText": true,
+            "proof": 2
+          },
+          {
+            "text": "Grandpa helped plant the beans.",
+            "inText": false,
+            "why": "Right! Grandpa is in the text, but it never says he helped plant."
+          },
+          {
+            "text": "Rosa showed her grandpa.",
+            "inText": true,
+            "proof": 3
+          },
+          {
+            "text": "The box sat in a sunny window.",
+            "inText": false,
+            "why": "Right! It sounds true, but the text never says where the box was."
+          }
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Sort every sentence. Look back at the words."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Sam says, \"Rosa loves plants more than anything.\" Does the text say that?",
+      "choices": [
+        "Yes, the text says it.",
+        "No. That is Sam's idea."
+      ],
+      "answer": 1,
+      "explain": "The text says Rosa smiled. It never says she loves plants more than anything.",
+      "skill": "comp.evidence"
+    },
+    {
+      "type": "quiz",
+      "md": "> The puppy sat by the door. It held a leash in its mouth.",
+      "question": "Which idea is made up?",
+      "choices": [
+        "The puppy sat by the door.",
+        "The puppy held a leash.",
+        "The puppy's name is Biscuit."
+      ],
+      "answer": 2,
+      "explain": "The text never tells the puppy's name. Biscuit is made up.",
+      "skill": "comp.evidence"
+    },
+    {
+      "type": "text",
+      "md": "## Remember 🔎\n\n📖 **In the text** = I can point to the words.\n\n💭 **Not in the text** = I cannot point to it, even if it sounds right.\n\nA good detective always checks the text."
+    }
+  ]
+}

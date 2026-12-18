@@ -1,0 +1,129 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Milkmaid and Her Pail",
+  "genre": "fable",
+  "icon": "🥛",
+  "lexile_estimate": 654,
+  "word_count": 254,
+  "skills": [
+    "comp.predict",
+    "comp.retell",
+    "comp.evidence",
+    "vocab.context",
+    "lit.theme"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Long ago, a farm girl named Polly milked the family cow every morning. One sunny day, her mother said, \"You may sell this pail of milk at the market and keep the money.\" Polly was thrilled. She set the full pail on top of her head and started down the dusty road to town."
+    },
+    {
+      "id": "p2",
+      "text": "As she walked, she began to dream. \"With the money from this milk, I will buy a dozen eggs,\" she said to herself, and she smiled at the thought. \"The eggs will hatch into twelve fluffy chicks. When the chicks grow up, they will lay more eggs, and I will sell them all.\""
+    },
+    {
+      "id": "p3",
+      "text": "Polly walked faster. \"With all that money, I will buy a beautiful blue dress with ribbons. I will wear it to the fair. Everyone will stare at me. When people say how pretty I look, I will just toss my head like this and walk away.\""
+    },
+    {
+      "id": "p4",
+      "text": "And Polly tossed her head. Splash! The pail tipped over, and every drop of milk spilled onto the road. The dry dust drank it up in a moment."
+    },
+    {
+      "id": "p5",
+      "text": "Polly stared at the empty pail. There was no milk, so there would be no money. No money meant no eggs, no chicks, and no blue dress. She trudged home slowly. Her feet felt as heavy as her heart."
+    },
+    {
+      "id": "p6",
+      "text": "When her mother saw her face, she did not scold her. She only said, \"Do not count your chickens before they hatch.\""
+    },
+    {
+      "id": "p7",
+      "text": "Moral: Do not plan on good things until you really have them."
+    }
+  ],
+  "glossary": {
+    "thrilled": "very happy and excited",
+    "toss": "to move or throw quickly",
+    "trudged": "walked slowly and heavily",
+    "scold": "to speak angrily to someone who did something wrong"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "Which clue at the start could help you predict that the milk might spill?",
+      "choices": [
+        "Her mother said she could keep the money.",
+        "She set the full pail on top of her head.",
+        "Polly milked the cow every morning."
+      ],
+      "answer": 1,
+      "evidence": "p1.s4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "comp.predict",
+      "prompt": "Polly said she would toss her head. Tap the sentence that tells what happened when she did.",
+      "answer": "p4.s3"
+    },
+    {
+      "id": "q3",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in order.",
+      "items": [
+        "Polly sets off with the pail on her head.",
+        "Polly dreams about eggs and chicks.",
+        "Polly tosses her head.",
+        "The milk spills on the road."
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Polly's mother scolded her.",
+      "answer": "no",
+      "evidence": "p6.s1"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The market was a very long way from the farm.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Polly \"trudged\" home. What does trudged mean?",
+      "word": "trudged",
+      "choices": [
+        "skipped happily",
+        "ran very fast all the way home",
+        "walked slowly and heavily"
+      ],
+      "answer": 2,
+      "evidence": "p5"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What does \"Do not count your chickens before they hatch\" mean?",
+      "choices": [
+        "Do not plan on good things until you really have them.",
+        "Chickens are hard to count.",
+        "Eggs take a long time to hatch."
+      ],
+      "answer": 0,
+      "evidence": "p7"
+    }
+  ]
+}

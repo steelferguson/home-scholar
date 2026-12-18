@@ -1,0 +1,117 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Our School Needs a Garden",
+  "genre": "persuasive",
+  "icon": "🥕",
+  "lexile_estimate": 634,
+  "word_count": 253,
+  "skills": [
+    "info.persuade",
+    "craft.point_of_view",
+    "comp.evidence",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Behind our school, there is a big, empty patch of dirt. Nothing grows there except weeds and a few stickers. I think our school should turn that patch into a garden. Here are my reasons."
+    },
+    {
+      "id": "p2",
+      "text": "First, a garden would help us learn. In science, we read about how seeds sprout and how plants need water and sunlight. In a garden, we could watch it happen with our own eyes. We could measure how tall our bean plants grow each week and make a graph in math class. We could also learn which bugs help plants and which ones hurt them."
+    },
+    {
+      "id": "p3",
+      "text": "Second, a garden would help us eat healthy food. Kids who grow vegetables are more likely to try them. I never liked tomatoes until I picked one from my neighbor's garden. It tasted sweet, almost like candy. We could even share our vegetables with the cafeteria."
+    },
+    {
+      "id": "p4",
+      "text": "Third, a garden would make our school prettier. Flowers would bring butterflies and bees. Instead of looking out the window at dirt, we would see green leaves and bright colors. We could put a bench in the garden, where classes could sit and read."
+    },
+    {
+      "id": "p5",
+      "text": "Some people might say a garden is too much work. But every class could take turns. One class could water on Monday, another class on Tuesday, and so on. Families could help on the weekends, too."
+    },
+    {
+      "id": "p6",
+      "text": "A garden would help us learn, eat better, and enjoy our school. Please talk to our principal and help turn that empty patch into something that grows!"
+    }
+  ],
+  "glossary": {
+    "patch": "a small area of ground",
+    "healthy": "good for your body",
+    "principal": "the leader of a school"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.persuade",
+      "prompt": "What does the writer want?",
+      "choices": [
+        "A new playground",
+        "A longer lunch",
+        "A school garden"
+      ],
+      "answer": 2,
+      "evidence": "p1.s3"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "info.persuade",
+      "prompt": "Tap the sentence where the writer answers people who say a garden is too much work.",
+      "answer": "p5.s2"
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "craft.point_of_view",
+      "prompt": "The writer says, \"I never liked tomatoes.\" Who is \"I\"?",
+      "choices": [
+        "The student who wrote this",
+        "The school principal",
+        "The neighbor with a garden"
+      ],
+      "answer": 0,
+      "evidence": "p3.s3"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The principal already said yes to the garden.",
+      "answer": "not_said",
+      "evidence": "p6"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The writer has always liked tomatoes.",
+      "answer": "no",
+      "evidence": "p3.s3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What is a \"patch\" of dirt?",
+      "word": "patch",
+      "choices": [
+        "a big brick wall",
+        "a small area of ground",
+        "a kind of bug that lives in the dirt"
+      ],
+      "answer": 1,
+      "evidence": "p1"
+    },
+    {
+      "id": "q7",
+      "type": "short_response",
+      "skill": "info.persuade",
+      "prompt": "Should your school or home have a garden? Give one reason."
+    }
+  ]
+}

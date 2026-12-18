@@ -1,0 +1,144 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Thunder on the Porch",
+  "genre": "poem",
+  "icon": "⛈️",
+  "lexile_estimate": 594,
+  "word_count": 253,
+  "skills": [
+    "craft.point_of_view",
+    "lit.setting",
+    "comp.evidence",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "The sky out west turned purple-gray,\nthe wind began to blow.\nGrandpa said, \"A storm is coming.\nLet's sit outside and watch the show.\""
+    },
+    {
+      "id": "p2",
+      "text": "We dragged two chairs across the porch\nand pushed them by the wall.\nThe air smelled sharp and wet and green,\nthough no rain had come at all."
+    },
+    {
+      "id": "p3",
+      "text": "Then far, far away, a flash of light\nzipped down behind the hill.\nI counted, \"One, two, three, four, five,\"\nand Grandpa sat so still."
+    },
+    {
+      "id": "p4",
+      "text": "BOOM! The thunder rolled in at last.\nIt rumbled like a train.\n\"Five seconds means it's still far off,\"\nsaid Grandpa. \"Here comes the rain.\""
+    },
+    {
+      "id": "p5",
+      "text": "The first big drops went plip and plop\nupon the dusty ground.\nThen all at once the sky poured down\nwith a roaring, drumming sound."
+    },
+    {
+      "id": "p6",
+      "text": "A cool wind rushed across the porch\nand blew across my toes.\nA puddle grew beside the steps,\nand mud splashed on my clothes."
+    },
+    {
+      "id": "p7",
+      "text": "The gutters gurgled, splashed, and sang,\nthe flowers bowed down low.\nThe dog came racing up the steps\nand shivered head to toe."
+    },
+    {
+      "id": "p8",
+      "text": "Another flash! I counted, \"One,\"\nand BOOM! It shook the floor.\nGrandpa stood and said, \"That's close.\nLet's watch it from the door.\""
+    },
+    {
+      "id": "p9",
+      "text": "We watched the rest from the window seat\nwith cocoa, warm and sweet.\nThe storm moved on. The sky turned pink and gold.\nThe street steamed in the heat."
+    },
+    {
+      "id": "p10",
+      "text": "Now when I see the sky go gray\nand hear the thunder drum,\nI count the seconds just like him\nand wait for the rain to come."
+    }
+  ],
+  "glossary": {
+    "rumbled": "made a long, low, rolling sound",
+    "gutters": "pipes at the edge of a roof that carry rain away",
+    "shivered": "shook a little from cold or fear"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "craft.point_of_view",
+      "prompt": "Who is telling this poem?",
+      "choices": [
+        "Grandpa",
+        "The dog",
+        "A child sitting with Grandpa"
+      ],
+      "answer": 2,
+      "evidence": "p3"
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "skill": "lit.setting",
+      "prompt": "Where are they when the storm begins?",
+      "choices": [
+        "On the porch",
+        "In the kitchen by the window",
+        "At the park"
+      ],
+      "answer": 0,
+      "evidence": "p2"
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did Grandpa say to go in? Tap the words that show the storm came close.",
+      "answer": [
+        "p8.s3",
+        "p8.s4"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The storm knocked down a tree in the yard.",
+      "answer": "not_said",
+      "evidence": "p7"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The poet counted the seconds after the lightning.",
+      "answer": "yes",
+      "evidence": "p3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The thunder \"rumbled like a train.\" What does rumbled mean?",
+      "word": "rumbled",
+      "choices": [
+        "shined a bright light",
+        "made a long, low sound",
+        "flashed across the sky in a line"
+      ],
+      "answer": 1,
+      "evidence": "p4"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "The next time a storm comes, what will the poet most likely do?",
+      "choices": [
+        "Hide under the bed",
+        "Run out to play in the rain",
+        "Count the seconds like Grandpa"
+      ],
+      "answer": 2,
+      "evidence": "p10"
+    }
+  ]
+}
