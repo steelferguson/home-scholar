@@ -7042,9 +7042,7 @@
       "description": "Beginning, middle and end.",
       "subject": "writing",
       "strand": "writing",
-      "prereqs": [
-        "write.sentences"
-      ],
+      "prereqs": [],
       "sources": [
         {
           "course": "writing-2",
@@ -7119,9 +7117,7 @@
       "description": "Write facts about a topic you know.",
       "subject": "writing",
       "strand": "writing",
-      "prereqs": [
-        "write.sentences"
-      ],
+      "prereqs": [],
       "sources": [
         {
           "course": "writing-2",
@@ -7179,9 +7175,7 @@
       "description": "Say what you think and give reasons.",
       "subject": "writing",
       "strand": "writing",
-      "prereqs": [
-        "write.sentences"
-      ],
+      "prereqs": [],
       "sources": [
         {
           "course": "writing-2",
@@ -7201,9 +7195,7 @@
       "description": "Teach how to do something, step by step.",
       "subject": "writing",
       "strand": "writing",
-      "prereqs": [
-        "write.sentences"
-      ],
+      "prereqs": [],
       "sources": [
         {
           "course": "writing-2",
@@ -7223,9 +7215,7 @@
       "description": "Add details and fix mistakes.",
       "subject": "writing",
       "strand": "writing",
-      "prereqs": [
-        "write.story"
-      ],
+      "prereqs": [],
       "sources": [
         {
           "course": "writing-2",
@@ -7250,9 +7240,7 @@
       "description": "Play with rhyme, rhythm and sound.",
       "subject": "writing",
       "strand": "writing",
-      "prereqs": [
-        "write.sentences"
-      ],
+      "prereqs": [],
       "sources": [
         {
           "course": "writing-2",
@@ -7282,9 +7270,7 @@
       "description": "Greeting, message and closing.",
       "subject": "writing",
       "strand": "writing",
-      "prereqs": [
-        "write.sentences"
-      ],
+      "prereqs": [],
       "sources": [
         {
           "course": "writing-2",
@@ -7304,9 +7290,7 @@
       "description": "Say thank you and tell why.",
       "subject": "writing",
       "strand": "writing",
-      "prereqs": [
-        "write.sentences"
-      ],
+      "prereqs": [],
       "sources": [
         {
           "course": "writing-2",
@@ -7321,9 +7305,7 @@
       "description": "Ask a question, find facts and share them.",
       "subject": "writing",
       "strand": "writing",
-      "prereqs": [
-        "write.sentences"
-      ],
+      "prereqs": [],
       "sources": [
         {
           "course": "writing-2",
@@ -7343,9 +7325,7 @@
       "description": "Write about what you learned and how you grew.",
       "subject": "writing",
       "strand": "writing",
-      "prereqs": [
-        "write.sentences"
-      ],
+      "prereqs": [],
       "sources": [
         {
           "course": "writing-2",
