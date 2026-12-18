@@ -39,7 +39,8 @@ from `SECOND_GRADE_PLAN.md`.
   is the one place for the lesson_type check constraint
 - Kid visual lessons: `"theme": "kid"`, widgets with goals, see
   `docs/KID_WIDGETS.md` (math in `widgets/kids/` and `kids/strands/`, science
-  in `kids/science/`, social studies in `kids/social/`)
+  in `kids/science/`, social studies in `kids/social/`, reading in
+  `kids/reading/`)
 - Skills and mastery: `public/content/skills/grade2.json`, `lib/skills.js`,
   `recordSkillResults()`; see `docs/SKILLS.md`. After adding content run
   `node scripts/link_content_sources.mjs` and commit the map
@@ -100,9 +101,12 @@ All three have been run on the production project (July 2026).
 ## Known follow-ups (not yet built)
 
 - Second grade build-out is built but not live: run `scripts/README.md`
-  list A on production and deploy. Open items: printables, audio stories,
-  parent rating of writing feeding mastery, `tests/parent-audio-browser.mjs`
-  (fails on main too), holiday calendar for streaks
+  list A on production and deploy. Open items: audio stories, a school
+  handwriting font for printables (system font today), holiday calendar for
+  streaks, weekly report does not count work items
+- The plan serves lessons by `lessons.plan_order` (then `lesson_number`):
+  when lessons are appended to a course, place them in `src/lib/planOrder.js`
+  and `scripts/setup_plan_order.sql` (a test keeps the two in step)
 
 - Pre-generated Spanish TTS MP3s wired into question `audio_url`
 - Atomic coin increment RPC for arcade coins (wallet awards already go through `award_wallet()`)

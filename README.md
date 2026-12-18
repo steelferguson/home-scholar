@@ -102,8 +102,9 @@ _Last updated: 2026-12-18_
 
 
 - **Second grade homeschool build-out** (`SECOND_GRADE_PLAN.md`, workstreams A
-  to P), built on branch `claude/second-grade-plan`, NOT yet on production:
-  no SQL has been run there and nothing is deployed. To go live: merge,
+  to P plus a second round of practice, reviews and printables), in `main`
+  and on branch `claude/second-grade-round-2`, NOT yet on production: no SQL
+  has been run there and nothing is deployed. To go live: merge,
   `vercel --prod`, then `scripts/README.md` list A in the Supabase SQL editor.
   - Courses (content in `public/content/`): `reading-2` (120 passages with
     evidence questions, tappable glossary words, no read-aloud),
@@ -121,7 +122,7 @@ _Last updated: 2026-12-18_
     `node tests/<name>-db.mjs` (full-setup, daily-plan-v2, plan-order, skills,
     checkpoint, wallet, review, reports, engagement, investigation), and the browser suites
     `node tests/profiles-serve.mjs` then `node tests/<name>-browser.mjs`
-    (`parent-audio-browser` fails on `main` too and still needs a fix)
+    (all pass, including `printables-browser`)
   - Printables (weekly plan checklist, practice sheets) are at `/parent/print`.
     Not built: audio stories. A parent should skim lesson text
     before each unit is used
