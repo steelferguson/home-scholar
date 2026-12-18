@@ -182,6 +182,7 @@
       "Pour the same water into the bowl, then the jar. Watch the shape change.",
       "Now put the block in each container. Does the block change shape?"
     ],
+    "predict": "Will the water keep its shape when you pour it into a new cup?",
     "talk": "What changed shape and what stayed the same? Which one is the liquid?",
     "safety": "Wipe up spills so no one slips."
   }

@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Rock Hounds",
+  "icon": "🪨",
+  "lang": "en",
+  "unit": "Earth and Space",
+  "kind": "practice",
+  "skills": [
+    "sci.earth.rocks",
+    "sci.earth.sun"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "rock"
+    },
+    {
+      "es": "pebble"
+    },
+    {
+      "es": "boulder"
+    },
+    {
+      "es": "sand"
+    },
+    {
+      "es": "Sun"
+    },
+    {
+      "es": "star"
+    }
+  ],
+  "questions": [
+    {
+      "type": "put-in-order",
+      "skill": "sci.earth.rocks",
+      "prompt": "Put them in order, smallest to biggest.",
+      "items": [
+        {
+          "emoji": "🏖️",
+          "label": "grain of sand"
+        },
+        {
+          "emoji": "🪨",
+          "label": "pebble"
+        },
+        {
+          "emoji": "⛰️",
+          "label": "boulder"
+        }
+      ],
+      "why": "Sand is tiny. A pebble fits in your hand. A boulder can be bigger than you."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.rocks",
+      "prompt": "Which word tells how a rock feels?",
+      "choices": [
+        {
+          "emoji": "🔴",
+          "label": "red"
+        },
+        {
+          "emoji": "✋",
+          "label": "rough"
+        },
+        {
+          "emoji": "📏",
+          "label": "big"
+        }
+      ],
+      "answer": 1,
+      "why": "Rough is a texture. Red is a color. Big is a size."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.rocks",
+      "text": "Rocks can be different colors, like gray, pink and black.",
+      "picture": "🪨",
+      "answer": true,
+      "why": "Some rocks even sparkle!"
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.earth.rocks",
+      "prompt": "Sort the rocks. Smooth or rough?",
+      "bins": [
+        "Smooth",
+        "Rough"
+      ],
+      "items": [
+        {
+          "word": "🏞️ river rock",
+          "bin": "Smooth"
+        },
+        {
+          "word": "🥚 egg-shaped pebble",
+          "bin": "Smooth"
+        },
+        {
+          "word": "⛰️ broken cliff rock",
+          "bin": "Rough"
+        },
+        {
+          "word": "🪨 sharp, jagged rock",
+          "bin": "Rough"
+        }
+      ],
+      "why": "Moving water rubs rocks smooth."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.rocks",
+      "prompt": "A boulder is...",
+      "choices": [
+        {
+          "emoji": "🏖️",
+          "label": "a tiny grain"
+        },
+        {
+          "emoji": "💧",
+          "label": "a drop of water"
+        },
+        {
+          "emoji": "⛰️",
+          "label": "a very big rock"
+        }
+      ],
+      "answer": 2,
+      "why": "Boulders can be bigger than a person."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.earth.rocks",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Scientists sort rocks by size, color and ___.",
+      "choices": [
+        "taste",
+        "texture",
+        "smell"
+      ],
+      "answer": 1,
+      "why": "Texture is how a rock feels."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.sun",
+      "prompt": "The Sun looks much bigger than other stars because it is...",
+      "choices": [
+        {
+          "emoji": "🎈",
+          "label": "full of air"
+        },
+        {
+          "emoji": "🌍",
+          "label": "much closer to us"
+        },
+        {
+          "emoji": "🌙",
+          "label": "next to the Moon"
+        }
+      ],
+      "answer": 1,
+      "why": "The other stars are very, very far away."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.sun",
+      "text": "Sunlight helps us see during the day.",
+      "picture": "🕶️",
+      "answer": true,
+      "why": "The Sun gives Earth light."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.sun",
+      "prompt": "Earth spins all the way around once every...",
+      "choices": [
+        {
+          "emoji": "📅",
+          "label": "day"
+        },
+        {
+          "emoji": "🗓️",
+          "label": "year"
+        },
+        {
+          "emoji": "⏱️",
+          "label": "minute"
+        }
+      ],
+      "answer": 0,
+      "why": "One spin makes one day and one night."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.sun",
+      "prompt": "A cup of water sits in the sunshine. Later it is...",
+      "choices": [
+        {
+          "emoji": "🌡️",
+          "label": "warmer"
+        },
+        {
+          "emoji": "🧊",
+          "label": "frozen"
+        },
+        {
+          "emoji": "🎨",
+          "label": "a new color"
+        }
+      ],
+      "answer": 0,
+      "why": "The Sun heats the water."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.sun",
+      "text": "Without the Sun, plants could not grow.",
+      "picture": "🌻",
+      "answer": true,
+      "why": "Plants need sunlight to make their food."
+    }
+  ]
+}

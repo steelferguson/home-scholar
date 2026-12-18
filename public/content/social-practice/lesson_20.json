@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Long Ago and Today",
+  "icon": "🕯️",
+  "lang": "en",
+  "unit": "Long Ago",
+  "kind": "practice",
+  "skills": [
+    "soc.hist.then-now",
+    "soc.hist.time-words"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "candle"
+    },
+    {
+      "es": "wagon"
+    },
+    {
+      "es": "slate"
+    },
+    {
+      "es": "letter"
+    },
+    {
+      "es": "phone"
+    },
+    {
+      "es": "car"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "soc.hist.then-now",
+      "prompt": "Sort them. Long ago or today?",
+      "bins": [
+        "Long ago",
+        "Today"
+      ],
+      "items": [
+        {
+          "word": "🕯️ oil lamp",
+          "bin": "Long ago"
+        },
+        {
+          "word": "🐎 horse and wagon",
+          "bin": "Long ago"
+        },
+        {
+          "word": "✉️ letter by horse",
+          "bin": "Long ago"
+        },
+        {
+          "word": "💡 light bulb",
+          "bin": "Today"
+        },
+        {
+          "word": "🚗 car",
+          "bin": "Today"
+        },
+        {
+          "word": "📱 video call",
+          "bin": "Today"
+        }
+      ],
+      "why": "Many things we use today were not invented long ago."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.then-now",
+      "prompt": "Long ago, children wrote on small chalk boards called...",
+      "choices": [
+        {
+          "emoji": "📱",
+          "label": "tablets"
+        },
+        {
+          "emoji": "📄",
+          "label": "notebooks"
+        },
+        {
+          "emoji": "🪨",
+          "label": "slates"
+        }
+      ],
+      "answer": 2,
+      "why": "Slates could be wiped clean and used again."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.hist.then-now",
+      "text": "Long ago, a trip in a wagon could take weeks.",
+      "picture": "🐎",
+      "answer": true,
+      "why": "Today a car or an airplane is much faster."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.then-now",
+      "prompt": "Long ago, many families cooked their food over a...",
+      "choices": [
+        {
+          "emoji": "🔥",
+          "label": "fire"
+        },
+        {
+          "emoji": "🍳",
+          "label": "an electric stove"
+        },
+        {
+          "emoji": "📦",
+          "label": "a microwave"
+        }
+      ],
+      "answer": 0,
+      "why": "There were no electric stoves."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.then-now",
+      "prompt": "Which thing has stayed the same from long ago to today?",
+      "choices": [
+        {
+          "emoji": "👨‍👩‍👧",
+          "label": "families love each other"
+        },
+        {
+          "emoji": "📱",
+          "label": "everyone has a phone"
+        },
+        {
+          "emoji": "✈️",
+          "label": "everyone flies to work"
+        }
+      ],
+      "answer": 0,
+      "why": "Families, friends and learning are still here."
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.hist.then-now",
+      "prompt": "Match long ago to today.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "🕯️",
+            "label": "candle"
+          },
+          "right": {
+            "emoji": "💡",
+            "label": "light bulb"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🐎",
+            "label": "horse"
+          },
+          "right": {
+            "emoji": "🚗",
+            "label": "car"
+          }
+        },
+        {
+          "left": {
+            "emoji": "✉️",
+            "label": "letter"
+          },
+          "right": {
+            "emoji": "📱",
+            "label": "phone call"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.time-words",
+      "prompt": "Which one already happened to you?",
+      "choices": [
+        {
+          "emoji": "🍼",
+          "label": "drinking from a baby bottle"
+        },
+        {
+          "emoji": "🎓",
+          "label": "finishing college"
+        },
+        {
+          "emoji": "🎂",
+          "label": "turning 10"
+        }
+      ],
+      "answer": 0,
+      "why": "You were a baby a long time ago. That is the past."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.hist.time-words",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Last summer is in the ___.",
+      "choices": [
+        "future",
+        "past",
+        "present"
+      ],
+      "answer": 1,
+      "why": "Last summer already happened."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.hist.time-words",
+      "text": "The present is what is happening now.",
+      "picture": "⏺️",
+      "answer": true,
+      "why": "Present means right now."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.hist.time-words",
+      "prompt": "Sort them. Past or future?",
+      "bins": [
+        "Past",
+        "Future"
+      ],
+      "items": [
+        {
+          "word": "🚶 learning to walk",
+          "bin": "Past"
+        },
+        {
+          "word": "🦷 losing my first tooth",
+          "bin": "Past"
+        },
+        {
+          "word": "🚗 learning to drive",
+          "bin": "Future"
+        },
+        {
+          "word": "🧑 being a grown-up",
+          "bin": "Future"
+        }
+      ],
+      "why": "The past already happened. The future is still to come."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.time-words",
+      "prompt": "Tomorrow is in the future. Today is in the...",
+      "choices": [
+        {
+          "emoji": "⏺️",
+          "label": "present"
+        },
+        {
+          "emoji": "⏪",
+          "label": "past"
+        },
+        {
+          "emoji": "⏩",
+          "label": "future"
+        }
+      ],
+      "answer": 0,
+      "why": "Today is now."
+    }
+  ]
+}

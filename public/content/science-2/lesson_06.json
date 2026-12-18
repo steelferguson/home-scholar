@@ -152,6 +152,7 @@
       "Act out each one and decide: push or pull? Make a tally mark.",
       "Count which column has more."
     ],
+    "predict": "Will you find more pushes or more pulls?",
     "talk": "Did you find anything that needs a push AND a pull?"
   }
 }

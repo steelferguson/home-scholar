@@ -133,6 +133,7 @@
       "Wait one day. Look at the leaves.",
       "A grown-up cuts the stalk across. Look for colored dots."
     ],
+    "predict": "Where will the colored water go?",
     "talk": "How did the color get all the way up to the leaves? Which plant part did that?",
     "safety": "A grown-up does the cutting. Food coloring can stain clothes."
   }

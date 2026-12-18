@@ -1,9 +1,9 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import confetti from 'canvas-confetti'
 import { speakSpanish, speakEnglish, canSpeak } from '../../lib/speech'
-import { GRAMMAR_QUESTIONS } from './questions'
+import { ENGLISH_QUESTIONS } from './questions'
 
-const SUPPORTED_TYPES = new Set(['tap-picture', 'listen-choose', 'match-pairs', 'word-order', 'sight-word', ...Object.keys(GRAMMAR_QUESTIONS)])
+const SUPPORTED_TYPES = new Set(['tap-picture', 'listen-choose', 'match-pairs', 'word-order', 'sight-word', ...Object.keys(ENGLISH_QUESTIONS)])
 
 function shuffle(arr) {
   const a = [...arr]
@@ -292,7 +292,7 @@ export default function QuestionRound({ questions: allQuestions, coinPerCorrect,
   if (empty) return null
 
   const question = questions[index]
-  const Grammar = GRAMMAR_QUESTIONS[question.type]
+  const Grammar = ENGLISH_QUESTIONS[question.type]
 
   const handleDone = (wasFirstTry) => {
     const nextCorrect = firstTryCorrect + (wasFirstTry ? 1 : 0)

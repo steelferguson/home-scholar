@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Grow and Survive",
+  "icon": "🐸",
+  "lang": "en",
+  "unit": "Living Things",
+  "kind": "practice",
+  "skills": [
+    "sci.life.animal-parts",
+    "sci.life.life-cycles"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "frog"
+    },
+    {
+      "es": "tadpole"
+    },
+    {
+      "es": "beak"
+    },
+    {
+      "es": "feather"
+    },
+    {
+      "es": "shell"
+    },
+    {
+      "es": "grow"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "sci.life.animal-parts",
+      "prompt": "Which body part keeps a bird warm and dry?",
+      "choices": [
+        {
+          "emoji": "🦶",
+          "label": "claws"
+        },
+        {
+          "emoji": "👀",
+          "label": "eyes"
+        },
+        {
+          "emoji": "🪶",
+          "label": "feathers"
+        }
+      ],
+      "answer": 2,
+      "why": "Feathers trap warm air and shed water."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.life.animal-parts",
+      "prompt": "Sort them. What helps the animal move?",
+      "bins": [
+        "Swim",
+        "Fly",
+        "Run"
+      ],
+      "items": [
+        {
+          "word": "🐟 fins",
+          "bin": "Swim"
+        },
+        {
+          "word": "🦆 webbed feet",
+          "bin": "Swim"
+        },
+        {
+          "word": "🦅 wings",
+          "bin": "Fly"
+        },
+        {
+          "word": "🐆 long legs",
+          "bin": "Run"
+        },
+        {
+          "word": "🐎 hooves",
+          "bin": "Run"
+        }
+      ],
+      "why": "Body parts fit the way each animal moves."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.animal-parts",
+      "prompt": "An eagle tears meat with its...",
+      "choices": [
+        {
+          "emoji": "🪶",
+          "label": "soft feathers"
+        },
+        {
+          "emoji": "🦅",
+          "label": "sharp, hooked beak"
+        },
+        {
+          "emoji": "🦵",
+          "label": "long legs"
+        }
+      ],
+      "answer": 1,
+      "why": "A hooked beak is good for tearing."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.life.animal-parts",
+      "text": "A giraffe's long neck helps it swim fast.",
+      "picture": "🦒",
+      "answer": false,
+      "why": "Its long neck helps it reach leaves high in trees."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.animal-parts",
+      "prompt": "A green frog sits on a green leaf. Its color helps it...",
+      "picture": "🐸",
+      "choices": [
+        {
+          "emoji": "📢",
+          "label": "sing louder"
+        },
+        {
+          "emoji": "🔥",
+          "label": "stay hot"
+        },
+        {
+          "emoji": "🍃",
+          "label": "hide"
+        }
+      ],
+      "answer": 2,
+      "why": "Matching its home makes it hard to see."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.life-cycles",
+      "prompt": "What does a tadpole grow before it becomes a frog?",
+      "choices": [
+        {
+          "emoji": "🪶",
+          "label": "feathers"
+        },
+        {
+          "emoji": "🦵",
+          "label": "legs"
+        },
+        {
+          "emoji": "🐚",
+          "label": "a shell"
+        }
+      ],
+      "answer": 1,
+      "why": "Tadpoles grow legs and lose their tails as they turn into frogs."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.life-cycles",
+      "prompt": "What comes out of a chicken egg?",
+      "choices": [
+        {
+          "emoji": "🐛",
+          "label": "a caterpillar"
+        },
+        {
+          "emoji": "🐸",
+          "label": "a tadpole"
+        },
+        {
+          "emoji": "🐣",
+          "label": "a chick"
+        }
+      ],
+      "answer": 2,
+      "why": "A chick grows into a hen or a rooster."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.life.life-cycles",
+      "text": "A puppy grows up into a dog.",
+      "picture": "🐶",
+      "answer": true,
+      "why": "Puppies grow and change into grown dogs."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.life.life-cycles",
+      "prompt": "Pick the word that fits.",
+      "sentence": "A caterpillar makes a ___ and changes inside it.",
+      "choices": [
+        "nest",
+        "chrysalis",
+        "web"
+      ],
+      "answer": 1,
+      "why": "Inside the chrysalis it turns into a butterfly."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.life-cycles",
+      "prompt": "What does a grown butterfly do to start the cycle again?",
+      "choices": [
+        {
+          "emoji": "🥚",
+          "label": "lays eggs"
+        },
+        {
+          "emoji": "🌱",
+          "label": "grows roots"
+        },
+        {
+          "emoji": "🐛",
+          "label": "turns back into a caterpillar"
+        }
+      ],
+      "answer": 0,
+      "why": "The eggs hatch into new caterpillars."
+    }
+  ]
+}

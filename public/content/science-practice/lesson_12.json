@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "High, Low, Loud, Soft",
+  "icon": "🎸",
+  "lang": "en",
+  "unit": "Force, Motion and Sound",
+  "kind": "practice",
+  "skills": [
+    "sci.force.pitch-volume",
+    "sci.force.motion"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "pitch"
+    },
+    {
+      "es": "loud"
+    },
+    {
+      "es": "soft"
+    },
+    {
+      "es": "high"
+    },
+    {
+      "es": "low"
+    },
+    {
+      "es": "string"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "sci.force.pitch-volume",
+      "prompt": "Sort the sounds. Loud or soft?",
+      "bins": [
+        "Loud",
+        "Soft"
+      ],
+      "items": [
+        {
+          "word": "🚒 siren",
+          "bin": "Loud"
+        },
+        {
+          "word": "🦁 roar",
+          "bin": "Loud"
+        },
+        {
+          "word": "🥁 big drum bang",
+          "bin": "Loud"
+        },
+        {
+          "word": "🤫 whisper",
+          "bin": "Soft"
+        },
+        {
+          "word": "🐱 purr",
+          "bin": "Soft"
+        },
+        {
+          "word": "🍃 rustling leaf",
+          "bin": "Soft"
+        }
+      ],
+      "why": "Big vibrations are loud. Small vibrations are soft."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.pitch-volume",
+      "prompt": "Which animal makes a high sound?",
+      "choices": [
+        {
+          "emoji": "🦁",
+          "label": "a lion"
+        },
+        {
+          "emoji": "🐄",
+          "label": "a cow"
+        },
+        {
+          "emoji": "🐦",
+          "label": "a little bird"
+        }
+      ],
+      "answer": 2,
+      "why": "A little bird tweets with a high pitch."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.force.pitch-volume",
+      "prompt": "Pick the word that fits.",
+      "sentence": "How high or low a sound is, is its ___.",
+      "choices": [
+        "color",
+        "size",
+        "pitch"
+      ],
+      "answer": 2,
+      "why": "Pitch tells high or low."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.force.pitch-volume",
+      "text": "Plucking a string gently makes a softer sound.",
+      "picture": "🎸",
+      "answer": true,
+      "why": "A gentle pluck makes a small vibration, so the sound is soft."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.pitch-volume",
+      "prompt": "Which band on a box guitar sounds lowest?",
+      "choices": [
+        {
+          "emoji": "〰️",
+          "label": "a thick, loose band"
+        },
+        {
+          "emoji": "➖",
+          "label": "a thin, tight band"
+        },
+        {
+          "emoji": "✂️",
+          "label": "a short, tight band"
+        }
+      ],
+      "answer": 0,
+      "why": "Thick, loose bands vibrate slowly. Slow vibrations sound low."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.pitch-volume",
+      "prompt": "Things that vibrate fast make...",
+      "choices": [
+        {
+          "emoji": "⬇️",
+          "label": "low sounds"
+        },
+        {
+          "emoji": "⬆️",
+          "label": "high sounds"
+        },
+        {
+          "emoji": "🔇",
+          "label": "no sound"
+        }
+      ],
+      "answer": 1,
+      "why": "Fast vibrations make high pitches."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.motion",
+      "prompt": "What pushes a sailboat?",
+      "picture": "⛵",
+      "choices": [
+        {
+          "emoji": "🌬️",
+          "label": "wind"
+        },
+        {
+          "emoji": "🪨",
+          "label": "a rock"
+        },
+        {
+          "emoji": "🌙",
+          "label": "moonlight"
+        }
+      ],
+      "answer": 0,
+      "why": "Wind pushes on the sail."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.force.motion",
+      "text": "Gravity pulls a ball down a slide.",
+      "picture": "🛝",
+      "answer": true,
+      "why": "Gravity pulls things down, so the ball rolls down."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.motion",
+      "prompt": "Why do sleds slide fast on snow?",
+      "picture": "🛷",
+      "choices": [
+        {
+          "emoji": "❄️",
+          "label": "snow is slippery"
+        },
+        {
+          "emoji": "🧱",
+          "label": "snow is rough"
+        },
+        {
+          "emoji": "🔥",
+          "label": "snow is hot"
+        }
+      ],
+      "answer": 0,
+      "why": "Slippery snow has little friction."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.force.motion",
+      "prompt": "Put the ramps in order, slowest to fastest.",
+      "items": [
+        {
+          "emoji": "➖",
+          "label": "flat board"
+        },
+        {
+          "emoji": "📐",
+          "label": "low ramp"
+        },
+        {
+          "emoji": "⛰️",
+          "label": "steep ramp"
+        }
+      ],
+      "why": "Steeper ramps make things go faster."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.force.motion",
+      "prompt": "Pick the word that fits.",
+      "sentence": "A bat can change the ___ a ball is going.",
+      "choices": [
+        "color",
+        "name",
+        "direction"
+      ],
+      "answer": 2,
+      "why": "A hit can send the ball the other way."
+    }
+  ]
+}

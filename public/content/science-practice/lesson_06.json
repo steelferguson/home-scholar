@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Pick the Material",
+  "icon": "🧰",
+  "lang": "en",
+  "unit": "Matter",
+  "kind": "practice",
+  "skills": [
+    "sci.matter.combine",
+    "sci.matter.properties"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "plastic"
+    },
+    {
+      "es": "glass"
+    },
+    {
+      "es": "rubber"
+    },
+    {
+      "es": "wood"
+    },
+    {
+      "es": "tape"
+    },
+    {
+      "es": "strong"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.combine",
+      "prompt": "Why are boots made of rubber?",
+      "choices": [
+        {
+          "emoji": "🎵",
+          "label": "they sound nice"
+        },
+        {
+          "emoji": "🍬",
+          "label": "rubber is sweet"
+        },
+        {
+          "emoji": "👢",
+          "label": "water cannot get in"
+        }
+      ],
+      "answer": 2,
+      "why": "Rubber keeps water out, so your feet stay dry."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.combine",
+      "prompt": "Which two things together make a kite?",
+      "choices": [
+        {
+          "emoji": "🪁",
+          "label": "paper and sticks"
+        },
+        {
+          "emoji": "🧊",
+          "label": "ice and water"
+        },
+        {
+          "emoji": "🪨",
+          "label": "rocks and sand"
+        }
+      ],
+      "answer": 0,
+      "why": "Light paper catches wind. Stiff sticks hold its shape."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.combine",
+      "text": "A bridge made of wet paper would be very strong.",
+      "picture": "🌉",
+      "answer": false,
+      "why": "Wet paper is weak and floppy. Sticks or wood are stiffer."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.matter.combine",
+      "prompt": "Sort them for a boat. Floats or sinks?",
+      "bins": [
+        "Floats",
+        "Sinks"
+      ],
+      "items": [
+        {
+          "word": "🍾 cork",
+          "bin": "Floats"
+        },
+        {
+          "word": "🪵 wood",
+          "bin": "Floats"
+        },
+        {
+          "word": "🥤 plastic cup",
+          "bin": "Floats"
+        },
+        {
+          "word": "🪨 rock",
+          "bin": "Sinks"
+        },
+        {
+          "word": "🔩 bolt",
+          "bin": "Sinks"
+        },
+        {
+          "word": "🪙 coin",
+          "bin": "Sinks"
+        }
+      ],
+      "why": "A good boat uses materials that float."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.combine",
+      "prompt": "You need a see-through cover for a fish tank. Which is best?",
+      "picture": "🐠",
+      "choices": [
+        {
+          "emoji": "🧱",
+          "label": "brick"
+        },
+        {
+          "emoji": "🧦",
+          "label": "cloth"
+        },
+        {
+          "emoji": "🪟",
+          "label": "glass"
+        }
+      ],
+      "answer": 2,
+      "why": "Glass is clear, so you can see the fish."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.combine",
+      "prompt": "A sandwich has bread, cheese and ham. It is made by...",
+      "choices": [
+        {
+          "emoji": "❄️",
+          "label": "freezing things"
+        },
+        {
+          "emoji": "🥪",
+          "label": "combining things"
+        },
+        {
+          "emoji": "✂️",
+          "label": "only cutting"
+        }
+      ],
+      "answer": 1,
+      "why": "Putting things together makes something new."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.properties",
+      "prompt": "Which property makes a pillow good for sleeping?",
+      "choices": [
+        {
+          "emoji": "☁️",
+          "label": "soft"
+        },
+        {
+          "emoji": "🪨",
+          "label": "hard"
+        },
+        {
+          "emoji": "🌵",
+          "label": "prickly"
+        }
+      ],
+      "answer": 0,
+      "why": "A soft pillow is comfy for your head."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.properties",
+      "text": "Glass is a good material for a window because you can see through it.",
+      "picture": "🪟",
+      "answer": true,
+      "why": "Clear glass lets light in and lets you see outside."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.properties",
+      "prompt": "Which one is heavy?",
+      "choices": [
+        {
+          "emoji": "🪶",
+          "label": "a feather"
+        },
+        {
+          "emoji": "🎈",
+          "label": "a balloon"
+        },
+        {
+          "emoji": "🎳",
+          "label": "a bowling ball"
+        }
+      ],
+      "answer": 2,
+      "why": "A bowling ball is hard to lift. It is heavy."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.matter.properties",
+      "prompt": "Pick the word that fits.",
+      "sentence": "A rubber band is ___. It stretches and bends.",
+      "choices": [
+        "flexible",
+        "rigid",
+        "liquid"
+      ],
+      "answer": 0,
+      "why": "Flexible things bend and stretch without breaking."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.matter.properties",
+      "prompt": "Sort them. Can you see through it?",
+      "bins": [
+        "See-through",
+        "Not see-through"
+      ],
+      "items": [
+        {
+          "word": "🪟 window",
+          "bin": "See-through"
+        },
+        {
+          "word": "🫙 clear jar",
+          "bin": "See-through"
+        },
+        {
+          "word": "💧 water",
+          "bin": "See-through"
+        },
+        {
+          "word": "🚪 door",
+          "bin": "Not see-through"
+        },
+        {
+          "word": "📕 book",
+          "bin": "Not see-through"
+        },
+        {
+          "word": "🧱 brick",
+          "bin": "Not see-through"
+        }
+      ],
+      "why": "See-through things let light pass."
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Ramps and Rubbing",
+  "icon": "🛝",
+  "lang": "en",
+  "unit": "Force, Motion and Sound",
+  "kind": "practice",
+  "skills": [
+    "sci.force.motion",
+    "sci.force.push-pull"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "ramp"
+    },
+    {
+      "es": "friction"
+    },
+    {
+      "es": "gravity"
+    },
+    {
+      "es": "roll"
+    },
+    {
+      "es": "slide"
+    },
+    {
+      "es": "fast"
+    }
+  ],
+  "questions": [
+    {
+      "type": "true-or-not",
+      "skill": "sci.force.motion",
+      "text": "A ball rolls faster down a steep ramp than down a gentle one.",
+      "picture": "⛰️",
+      "answer": true,
+      "why": "Steeper ramps speed things up more."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.force.motion",
+      "text": "A toy car rolls farther on a smooth floor than on a fluffy rug.",
+      "picture": "🚗",
+      "answer": true,
+      "why": "A rug has more friction. Friction slows the car."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.force.motion",
+      "prompt": "Pick the word that fits.",
+      "sentence": "The rubbing force that slows things down is ___.",
+      "choices": [
+        "sound",
+        "friction",
+        "music"
+      ],
+      "answer": 1,
+      "why": "Friction happens when things rub."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.motion",
+      "prompt": "You drop an apple. What pulls it to the ground?",
+      "picture": "🍎",
+      "choices": [
+        {
+          "emoji": "⬇️",
+          "label": "gravity"
+        },
+        {
+          "emoji": "🌬️",
+          "label": "wind"
+        },
+        {
+          "emoji": "🧲",
+          "label": "a magnet"
+        }
+      ],
+      "answer": 0,
+      "why": "Gravity pulls things down toward the ground."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.force.motion",
+      "prompt": "Sort them. More friction or less friction?",
+      "bins": [
+        "More friction",
+        "Less friction"
+      ],
+      "items": [
+        {
+          "word": "🧱 rough sidewalk",
+          "bin": "More friction"
+        },
+        {
+          "word": "🌱 grass",
+          "bin": "More friction"
+        },
+        {
+          "word": "🟫 carpet",
+          "bin": "More friction"
+        },
+        {
+          "word": "🧊 ice",
+          "bin": "Less friction"
+        },
+        {
+          "word": "🛝 smooth slide",
+          "bin": "Less friction"
+        },
+        {
+          "word": "🪟 glass table",
+          "bin": "Less friction"
+        }
+      ],
+      "why": "Rough things rub more. Smooth things rub less."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.motion",
+      "prompt": "A ball rolls into a wall. What does the wall do?",
+      "choices": [
+        {
+          "emoji": "🧱",
+          "label": "stops the ball"
+        },
+        {
+          "emoji": "🚀",
+          "label": "makes it fly"
+        },
+        {
+          "emoji": "🎨",
+          "label": "changes its color"
+        }
+      ],
+      "answer": 0,
+      "why": "Things that are in the way can stop motion."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.push-pull",
+      "prompt": "You open a drawer. Is that a push or a pull?",
+      "picture": "🗄️",
+      "choices": [
+        {
+          "label": "a push"
+        },
+        {
+          "label": "a pull"
+        }
+      ],
+      "answer": 1,
+      "why": "You pull the drawer toward you."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.force.push-pull",
+      "text": "Pushing a swing moves it away from you.",
+      "picture": "🛝",
+      "answer": true,
+      "why": "A push moves something away."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.push-pull",
+      "prompt": "Which one is a pull?",
+      "choices": [
+        {
+          "emoji": "⚽",
+          "label": "kicking a ball"
+        },
+        {
+          "emoji": "🔔",
+          "label": "pressing a doorbell"
+        },
+        {
+          "emoji": "🪣",
+          "label": "lifting a bucket up"
+        }
+      ],
+      "answer": 2,
+      "why": "You pull the bucket up toward you."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.force.push-pull",
+      "prompt": "Sort them. Push or pull?",
+      "bins": [
+        "Push",
+        "Pull"
+      ],
+      "items": [
+        {
+          "word": "🛝 push a stroller",
+          "bin": "Push"
+        },
+        {
+          "word": "🎹 press a piano key",
+          "bin": "Push"
+        },
+        {
+          "word": "🧦 pull on a sock",
+          "bin": "Pull"
+        },
+        {
+          "word": "🪁 reel in a kite",
+          "bin": "Pull"
+        }
+      ],
+      "why": "Away is a push. Toward you is a pull."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.force.push-pull",
+      "text": "A force can only make things start, never turn.",
+      "answer": false,
+      "why": "A force can also make things turn, like a bat turning a ball around."
+    }
+  ]
+}

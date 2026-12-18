@@ -6555,6 +6555,31 @@
           "course": "science-2",
           "lesson_number": 5,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 8,
+          "role": "practice"
         }
       ]
     },
@@ -6570,6 +6595,26 @@
           "course": "science-2",
           "lesson_number": 2,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 8,
+          "role": "practice"
         }
       ]
     },
@@ -6588,6 +6633,26 @@
           "course": "science-2",
           "lesson_number": 3,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 8,
+          "role": "practice"
         }
       ]
     },
@@ -6606,6 +6671,26 @@
           "course": "science-2",
           "lesson_number": 4,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 8,
+          "role": "practice"
         }
       ]
     },
@@ -6621,6 +6706,26 @@
           "course": "science-2",
           "lesson_number": 5,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 8,
+          "role": "practice"
         }
       ]
     },
@@ -6639,6 +6744,26 @@
           "course": "science-2",
           "lesson_number": 6,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 15,
+          "role": "practice"
         }
       ]
     },
@@ -6654,6 +6779,26 @@
           "course": "science-2",
           "lesson_number": 7,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 15,
+          "role": "practice"
         }
       ]
     },
@@ -6669,6 +6814,26 @@
           "course": "science-2",
           "lesson_number": 8,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 15,
+          "role": "practice"
         }
       ]
     },
@@ -6689,6 +6854,26 @@
           "course": "science-2",
           "lesson_number": 10,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 15,
+          "role": "practice"
         }
       ]
     },
@@ -6707,6 +6892,26 @@
           "course": "science-2",
           "lesson_number": 10,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 15,
+          "role": "practice"
         }
       ]
     },
@@ -6722,6 +6927,26 @@
           "course": "science-2",
           "lesson_number": 11,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 23,
+          "role": "practice"
         }
       ]
     },
@@ -6740,6 +6965,26 @@
           "course": "science-2",
           "lesson_number": 12,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 18,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 23,
+          "role": "practice"
         }
       ]
     },
@@ -6755,6 +7000,26 @@
           "course": "science-2",
           "lesson_number": 13,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 19,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 23,
+          "role": "practice"
         }
       ]
     },
@@ -6773,6 +7038,26 @@
           "course": "science-2",
           "lesson_number": 14,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 18,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 23,
+          "role": "practice"
         }
       ]
     },
@@ -6788,6 +7073,26 @@
           "course": "science-2",
           "lesson_number": 15,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 19,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 23,
+          "role": "practice"
         }
       ]
     },
@@ -6813,6 +7118,26 @@
           "course": "science-2",
           "lesson_number": 14,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 23,
+          "role": "practice"
         }
       ]
     },
@@ -6828,6 +7153,26 @@
           "course": "science-2",
           "lesson_number": 16,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 25,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 31,
+          "role": "practice"
         }
       ]
     },
@@ -6843,6 +7188,26 @@
           "course": "science-2",
           "lesson_number": 16,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 26,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 31,
+          "role": "practice"
         }
       ]
     },
@@ -6861,6 +7226,26 @@
           "course": "science-2",
           "lesson_number": 17,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 25,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 27,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 31,
+          "role": "practice"
         }
       ]
     },
@@ -6879,6 +7264,26 @@
           "course": "science-2",
           "lesson_number": 18,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 26,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 28,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 31,
+          "role": "practice"
         }
       ]
     },
@@ -6897,6 +7302,26 @@
           "course": "science-2",
           "lesson_number": 19,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 27,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 29,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 31,
+          "role": "practice"
         }
       ]
     },
@@ -6915,6 +7340,26 @@
           "course": "science-2",
           "lesson_number": 20,
           "role": "concept"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 28,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 29,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "science-practice",
+          "lesson_number": 31,
+          "role": "practice"
         }
       ]
     },
@@ -6933,6 +7378,26 @@
           "course": "social-2",
           "lesson_number": 1,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 8,
+          "role": "practice"
         }
       ]
     },
@@ -6956,6 +7421,26 @@
           "course": "social-2",
           "lesson_number": 2,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 1,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 8,
+          "role": "practice"
         }
       ]
     },
@@ -6976,6 +7461,26 @@
           "course": "social-2",
           "lesson_number": 5,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 2,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 8,
+          "role": "practice"
         }
       ]
     },
@@ -6994,6 +7499,26 @@
           "course": "social-2",
           "lesson_number": 3,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 3,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 8,
+          "role": "practice"
         }
       ]
     },
@@ -7009,6 +7534,26 @@
           "course": "social-2",
           "lesson_number": 4,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 4,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 8,
+          "role": "practice"
         }
       ]
     },
@@ -7027,6 +7572,26 @@
           "course": "social-2",
           "lesson_number": 5,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 5,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 6,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 7,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 8,
+          "role": "practice"
         }
       ]
     },
@@ -7045,6 +7610,26 @@
           "course": "social-2",
           "lesson_number": 6,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 18,
+          "role": "practice"
         }
       ]
     },
@@ -7063,6 +7648,26 @@
           "course": "social-2",
           "lesson_number": 7,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 9,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 18,
+          "role": "practice"
         }
       ]
     },
@@ -7078,6 +7683,26 @@
           "course": "social-2",
           "lesson_number": 8,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 18,
+          "role": "practice"
         }
       ]
     },
@@ -7096,6 +7721,26 @@
           "course": "social-2",
           "lesson_number": 8,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 10,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 18,
+          "role": "practice"
         }
       ]
     },
@@ -7111,6 +7756,26 @@
           "course": "social-2",
           "lesson_number": 9,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 11,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 15,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 18,
+          "role": "practice"
         }
       ]
     },
@@ -7131,6 +7796,26 @@
           "course": "social-2",
           "lesson_number": 10,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 12,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 18,
+          "role": "practice"
         }
       ]
     },
@@ -7146,6 +7831,26 @@
           "course": "social-2",
           "lesson_number": 10,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 13,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 15,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 18,
+          "role": "practice"
         }
       ]
     },
@@ -7161,6 +7866,26 @@
           "course": "social-2",
           "lesson_number": 10,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 14,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 16,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 17,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 18,
+          "role": "practice"
         }
       ]
     },
@@ -7179,6 +7904,26 @@
           "course": "social-2",
           "lesson_number": 11,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 19,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 25,
+          "role": "practice"
         }
       ]
     },
@@ -7194,6 +7939,26 @@
           "course": "social-2",
           "lesson_number": 12,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 19,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 25,
+          "role": "practice"
         }
       ]
     },
@@ -7212,6 +7977,26 @@
           "course": "social-2",
           "lesson_number": 13,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 20,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 25,
+          "role": "practice"
         }
       ]
     },
@@ -7227,6 +8012,26 @@
           "course": "social-2",
           "lesson_number": 14,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 21,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 23,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 25,
+          "role": "practice"
         }
       ]
     },
@@ -7242,6 +8047,26 @@
           "course": "social-2",
           "lesson_number": 15,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 22,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 23,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 24,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 25,
+          "role": "practice"
         }
       ]
     },
@@ -7260,6 +8085,26 @@
           "course": "social-2",
           "lesson_number": 16,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 26,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 27,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 32,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 33,
+          "role": "practice"
         }
       ]
     },
@@ -7278,6 +8123,26 @@
           "course": "social-2",
           "lesson_number": 17,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 26,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 28,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 32,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 33,
+          "role": "practice"
         }
       ]
     },
@@ -7296,6 +8161,26 @@
           "course": "social-2",
           "lesson_number": 18,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 27,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 29,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 32,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 33,
+          "role": "practice"
         }
       ]
     },
@@ -7314,6 +8199,26 @@
           "course": "social-2",
           "lesson_number": 19,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 28,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 32,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 33,
+          "role": "practice"
         }
       ]
     },
@@ -7329,6 +8234,26 @@
           "course": "social-2",
           "lesson_number": 20,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 29,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 31,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 32,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 33,
+          "role": "practice"
         }
       ]
     },
@@ -7344,6 +8269,26 @@
           "course": "social-2",
           "lesson_number": 20,
           "role": "concept"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 30,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 31,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 32,
+          "role": "practice"
+        },
+        {
+          "course": "social-practice",
+          "lesson_number": 33,
+          "role": "practice"
         }
       ]
     },

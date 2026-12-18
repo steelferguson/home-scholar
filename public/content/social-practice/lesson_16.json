@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Promises and Votes",
+  "icon": "🗳️",
+  "lang": "en",
+  "unit": "Citizens and Government",
+  "kind": "practice",
+  "skills": [
+    "soc.civ.voting",
+    "soc.civ.pledges"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "vote"
+    },
+    {
+      "es": "pledge"
+    },
+    {
+      "es": "promise"
+    },
+    {
+      "es": "loyal"
+    },
+    {
+      "es": "flag"
+    },
+    {
+      "es": "win"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.voting",
+      "prompt": "Your class votes on a class pet. Fish: 8 votes. Hamster: 11 votes. Frog: 3 votes. Which pet wins?",
+      "choices": [
+        {
+          "emoji": "🐟",
+          "label": "Fish"
+        },
+        {
+          "emoji": "🐸",
+          "label": "Frog"
+        },
+        {
+          "emoji": "🐹",
+          "label": "Hamster"
+        }
+      ],
+      "answer": 2,
+      "why": "Hamster has the most votes."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.voting",
+      "text": "The choice with the fewest votes wins.",
+      "picture": "🗳️",
+      "answer": false,
+      "why": "The choice with the most votes wins."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.civ.voting",
+      "prompt": "Sort them. Is it fair voting?",
+      "bins": [
+        "Fair",
+        "Not fair"
+      ],
+      "items": [
+        {
+          "word": "☝️ one vote each",
+          "bin": "Fair"
+        },
+        {
+          "word": "🔢 count every vote",
+          "bin": "Fair"
+        },
+        {
+          "word": "🙊 vote for what you want",
+          "bin": "Fair"
+        },
+        {
+          "word": "✋✋ vote twice",
+          "bin": "Not fair"
+        },
+        {
+          "word": "🗑️ throw out some votes",
+          "bin": "Not fair"
+        }
+      ],
+      "why": "Fair voting means one vote each and every vote counts."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.voting",
+      "prompt": "Why do people vote?",
+      "choices": [
+        {
+          "emoji": "🎂",
+          "label": "to eat cake"
+        },
+        {
+          "emoji": "😴",
+          "label": "to take a nap"
+        },
+        {
+          "emoji": "🗳️",
+          "label": "to make a choice together"
+        }
+      ],
+      "answer": 2,
+      "why": "Voting lets everyone have a say."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.voting",
+      "prompt": "A vote ends 5 to 5. What is it called?",
+      "choices": [
+        {
+          "emoji": "🏆",
+          "label": "a win"
+        },
+        {
+          "emoji": "📜",
+          "label": "a law"
+        },
+        {
+          "emoji": "🤝",
+          "label": "a tie"
+        }
+      ],
+      "answer": 2,
+      "why": "A tie means the same number of votes."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.pledges",
+      "text": "We stand and face the flag when we say the pledge.",
+      "picture": "🇺🇸",
+      "answer": true,
+      "why": "Standing and facing the flag shows respect."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.pledges",
+      "text": "Texas has its own pledge to the Texas flag.",
+      "picture": "⭐",
+      "answer": true,
+      "why": "It begins: Honor the Texas flag."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.civ.pledges",
+      "prompt": "Pick the word that fits.",
+      "sentence": "In the Pledge of Allegiance, we promise to be ___ to our country.",
+      "choices": [
+        "loyal",
+        "silly",
+        "sleepy"
+      ],
+      "answer": 0,
+      "why": "Allegiance means being loyal."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.pledges",
+      "prompt": "Which flag do we face for the Texas pledge?",
+      "choices": [
+        {
+          "emoji": "🇲🇽",
+          "label": "the Mexico flag"
+        },
+        {
+          "emoji": "🍁",
+          "label": "the Canada flag"
+        },
+        {
+          "emoji": "⭐",
+          "label": "the Texas flag"
+        }
+      ],
+      "answer": 2,
+      "why": "The Texas pledge honors the Texas flag."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.pledges",
+      "prompt": "The Pledge of Allegiance ends with...",
+      "choices": [
+        {
+          "emoji": "🌙",
+          "label": "good night, Moon"
+        },
+        {
+          "emoji": "⚖️",
+          "label": "with liberty and justice for all"
+        },
+        {
+          "emoji": "🎉",
+          "label": "happy new year"
+        }
+      ],
+      "answer": 1,
+      "why": "It ends with liberty and justice for all."
+    }
+  ]
+}

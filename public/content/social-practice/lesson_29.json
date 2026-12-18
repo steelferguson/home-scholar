@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Choices and Chains",
+  "icon": "🤔",
+  "lang": "en",
+  "unit": "Money and Work",
+  "kind": "practice",
+  "skills": [
+    "soc.econ.scarcity",
+    "soc.econ.producers-consumers"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "scarcity"
+    },
+    {
+      "es": "choice"
+    },
+    {
+      "es": "trade"
+    },
+    {
+      "es": "producer"
+    },
+    {
+      "es": "consumer"
+    },
+    {
+      "es": "cost"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.scarcity",
+      "prompt": "What does scarcity mean?",
+      "choices": [
+        {
+          "emoji": "🤏",
+          "label": "not enough for everyone to have everything"
+        },
+        {
+          "emoji": "🎉",
+          "label": "a big party"
+        },
+        {
+          "emoji": "🌧️",
+          "label": "lots of rain"
+        }
+      ],
+      "answer": 0,
+      "why": "Money, time and things can run out."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.scarcity",
+      "prompt": "You have 3 dollars. A ball costs 2 dollars and a kite costs 2 dollars. What happens?",
+      "choices": [
+        {
+          "emoji": "✅",
+          "label": "you can buy both"
+        },
+        {
+          "emoji": "🤔",
+          "label": "you must choose one"
+        },
+        {
+          "emoji": "🎁",
+          "label": "you get both free"
+        }
+      ],
+      "answer": 1,
+      "why": "2 plus 2 is 4. That is more than 3."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.scarcity",
+      "text": "When you choose one thing, you give up something else.",
+      "picture": "⚖️",
+      "answer": true,
+      "why": "Choosing means giving something up."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.scarcity",
+      "prompt": "There are 6 cookies and 8 kids. That is...",
+      "choices": [
+        {
+          "emoji": "🎉",
+          "label": "too many cookies"
+        },
+        {
+          "emoji": "🏆",
+          "label": "a vote"
+        },
+        {
+          "emoji": "🍪",
+          "label": "scarcity"
+        }
+      ],
+      "answer": 2,
+      "why": "There are not enough cookies for everyone."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.scarcity",
+      "prompt": "You can play outside OR read before dinner. You pick reading. What did you give up?",
+      "choices": [
+        {
+          "emoji": "📖",
+          "label": "reading"
+        },
+        {
+          "emoji": "🍝",
+          "label": "dinner"
+        },
+        {
+          "emoji": "⚽",
+          "label": "playing outside"
+        }
+      ],
+      "answer": 2,
+      "why": "Time is scarce too."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.econ.scarcity",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Because of scarcity, we must make ___.",
+      "choices": [
+        "rain",
+        "choices",
+        "maps"
+      ],
+      "answer": 1,
+      "why": "We cannot have everything, so we choose."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.producers-consumers",
+      "prompt": "A farmer grows tomatoes. You buy them at a market. Who is the consumer?",
+      "choices": [
+        {
+          "emoji": "🧑‍🌾",
+          "label": "the farmer"
+        },
+        {
+          "emoji": "🍅",
+          "label": "the tomato"
+        },
+        {
+          "emoji": "🧒",
+          "label": "you"
+        }
+      ],
+      "answer": 2,
+      "why": "You bought and used them."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.producers-consumers",
+      "text": "Everyone is a consumer.",
+      "picture": "🛒",
+      "answer": true,
+      "why": "Everyone uses goods and services."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.producers-consumers",
+      "text": "A farmer who buys new boots is a consumer.",
+      "picture": "👢",
+      "answer": true,
+      "why": "Buying and using things makes you a consumer, even if you are a producer at work."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.producers-consumers",
+      "prompt": "Which one is a producer?",
+      "choices": [
+        {
+          "emoji": "🥣",
+          "label": "a kid eating soup"
+        },
+        {
+          "emoji": "🧑‍🍳",
+          "label": "a cook making soup"
+        },
+        {
+          "emoji": "🛒",
+          "label": "a shopper buying soup"
+        }
+      ],
+      "answer": 1,
+      "why": "Producers make things."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.econ.producers-consumers",
+      "prompt": "Sort them. Producer or consumer?",
+      "bins": [
+        "Producer",
+        "Consumer"
+      ],
+      "items": [
+        {
+          "word": "🧑‍🌾 a farmer growing beans",
+          "bin": "Producer"
+        },
+        {
+          "word": "🧑‍🏭 a worker making bikes",
+          "bin": "Producer"
+        },
+        {
+          "word": "🛒 a shopper buying beans",
+          "bin": "Consumer"
+        },
+        {
+          "word": "🚲 a kid riding a new bike",
+          "bin": "Consumer"
+        }
+      ],
+      "why": "Producers make things. Consumers buy and use them."
+    }
+  ]
+}

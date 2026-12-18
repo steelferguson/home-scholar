@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Force and Sound Review",
+  "icon": "⭐",
+  "lang": "en",
+  "unit": "Force, Motion and Sound",
+  "kind": "review",
+  "skills": [
+    "sci.force.push-pull",
+    "sci.force.strength",
+    "sci.force.motion",
+    "sci.force.sound",
+    "sci.force.pitch-volume"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "force"
+    },
+    {
+      "es": "push"
+    },
+    {
+      "es": "pull"
+    },
+    {
+      "es": "friction"
+    },
+    {
+      "es": "sound"
+    },
+    {
+      "es": "pitch"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "sci.force.push-pull",
+      "prompt": "Kicking a ball is a...",
+      "picture": "⚽",
+      "choices": [
+        {
+          "label": "pull"
+        },
+        {
+          "label": "push"
+        }
+      ],
+      "answer": 1,
+      "why": "Your foot pushes the ball away from you."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.force.push-pull",
+      "text": "A pull moves something toward you.",
+      "answer": true,
+      "why": "Pulls bring things closer."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.strength",
+      "prompt": "Which ball would a soft kick move the farthest?",
+      "choices": [
+        {
+          "emoji": "🎳",
+          "label": "a bowling ball"
+        },
+        {
+          "emoji": "🎈",
+          "label": "a light beach ball"
+        },
+        {
+          "emoji": "🏋️",
+          "label": "a heavy weight"
+        }
+      ],
+      "answer": 1,
+      "why": "Light things move more with the same push."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.force.strength",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Heavy things need ___ force to move.",
+      "choices": [
+        "less",
+        "no",
+        "more"
+      ],
+      "answer": 2,
+      "why": "It takes a bigger push to move something heavy."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.motion",
+      "prompt": "Where would a toy car roll the shortest distance?",
+      "choices": [
+        {
+          "emoji": "🏖️",
+          "label": "on sand"
+        },
+        {
+          "emoji": "🪟",
+          "label": "on a smooth floor"
+        },
+        {
+          "emoji": "🧊",
+          "label": "on ice"
+        }
+      ],
+      "answer": 0,
+      "why": "Sand is rough and has lots of friction."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.force.motion",
+      "text": "Gravity pulls things up into the sky.",
+      "answer": false,
+      "why": "Gravity pulls things down toward the ground."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.sound",
+      "prompt": "What do all sounds come from?",
+      "choices": [
+        {
+          "emoji": "🌈",
+          "label": "colors"
+        },
+        {
+          "emoji": "〰️",
+          "label": "vibrations"
+        },
+        {
+          "emoji": "🌑",
+          "label": "shadows"
+        }
+      ],
+      "answer": 1,
+      "why": "Something shakes back and forth to make a sound."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.force.sound",
+      "prompt": "Put them in order: a dog barks and you hear it.",
+      "items": [
+        {
+          "emoji": "🐕",
+          "label": "the dog barks"
+        },
+        {
+          "emoji": "💨",
+          "label": "sound moves through the air"
+        },
+        {
+          "emoji": "👂",
+          "label": "you hear it"
+        }
+      ],
+      "why": "Sound travels from the dog to your ears."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.pitch-volume",
+      "prompt": "A big vibration makes a...",
+      "choices": [
+        {
+          "emoji": "📢",
+          "label": "loud sound"
+        },
+        {
+          "emoji": "🤫",
+          "label": "soft sound"
+        },
+        {
+          "emoji": "🔇",
+          "label": "no sound"
+        }
+      ],
+      "answer": 0,
+      "why": "Big vibrations are loud."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.force.pitch-volume",
+      "prompt": "Sort them. High or low?",
+      "bins": [
+        "High",
+        "Low"
+      ],
+      "items": [
+        {
+          "word": "🐦 tweet",
+          "bin": "High"
+        },
+        {
+          "word": "🐭 squeak",
+          "bin": "High"
+        },
+        {
+          "word": "🦁 roar",
+          "bin": "Low"
+        },
+        {
+          "word": "🐄 moo",
+          "bin": "Low"
+        }
+      ],
+      "why": "High pitch is squeaky. Low pitch is deep."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.force.push-pull",
+      "prompt": "Sort them. Push or pull?",
+      "bins": [
+        "Push",
+        "Pull"
+      ],
+      "items": [
+        {
+          "word": "🚪 close a door",
+          "bin": "Push"
+        },
+        {
+          "word": "🛝 push a swing",
+          "bin": "Push"
+        },
+        {
+          "word": "🪥 pull out a toothbrush",
+          "bin": "Pull"
+        },
+        {
+          "word": "🎣 reel in a fish",
+          "bin": "Pull"
+        }
+      ],
+      "why": "Away is a push. Toward you is a pull."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.force.motion",
+      "prompt": "Which shoe bottom helps you not slip?",
+      "choices": [
+        {
+          "emoji": "🧦",
+          "label": "a smooth sock"
+        },
+        {
+          "emoji": "🧊",
+          "label": "an ice skate"
+        },
+        {
+          "emoji": "👟",
+          "label": "bumpy rubber"
+        }
+      ],
+      "answer": 2,
+      "why": "Bumpy rubber makes more friction."
+    }
+  ]
+}

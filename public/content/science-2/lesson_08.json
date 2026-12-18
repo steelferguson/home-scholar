@@ -157,6 +157,7 @@
       "Add two more books to make it steeper. Roll and mark again.",
       "Lay the towel at the bottom of the ramp. Roll and mark again."
     ],
+    "predict": "Will the car go farther from a steep ramp or a low ramp?",
     "talk": "What made the car go farther? What slowed it down? Why?"
   }
 }

@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Citizens Review",
+  "icon": "⭐",
+  "lang": "en",
+  "unit": "Citizens and Government",
+  "kind": "review",
+  "skills": [
+    "soc.civ.good-citizen",
+    "soc.civ.rules-laws",
+    "soc.civ.government",
+    "soc.civ.community-helpers",
+    "soc.civ.leaders",
+    "soc.civ.voting",
+    "soc.civ.symbols",
+    "soc.civ.pledges"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "citizen"
+    },
+    {
+      "es": "law"
+    },
+    {
+      "es": "mayor"
+    },
+    {
+      "es": "vote"
+    },
+    {
+      "es": "flag"
+    },
+    {
+      "es": "pledge"
+    }
+  ],
+  "questions": [
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.good-citizen",
+      "text": "An honest person tells the truth, even when it is hard.",
+      "answer": true,
+      "why": "Honesty is part of being a good citizen."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.rules-laws",
+      "text": "A law is a rule for everyone.",
+      "answer": true,
+      "why": "Laws are for a whole city, state or country."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.government",
+      "prompt": "What do taxes pay for?",
+      "choices": [
+        {
+          "emoji": "🧸",
+          "label": "your toys"
+        },
+        {
+          "emoji": "🎂",
+          "label": "your birthday cake"
+        },
+        {
+          "emoji": "🛣️",
+          "label": "roads and parks"
+        }
+      ],
+      "answer": 2,
+      "why": "Taxes pay for things we share."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.community-helpers",
+      "prompt": "Who helps you find a book?",
+      "choices": [
+        {
+          "emoji": "📚",
+          "label": "a librarian"
+        },
+        {
+          "emoji": "🧑‍🚒",
+          "label": "a firefighter"
+        },
+        {
+          "emoji": "👮",
+          "label": "a police officer"
+        }
+      ],
+      "answer": 0,
+      "why": "Librarians help people find books."
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.civ.leaders",
+      "prompt": "Match each leader to the place.",
+      "pairs": [
+        {
+          "left": {
+            "label": "mayor"
+          },
+          "right": {
+            "emoji": "🏙️",
+            "label": "city"
+          }
+        },
+        {
+          "left": {
+            "label": "governor"
+          },
+          "right": {
+            "emoji": "⭐",
+            "label": "state"
+          }
+        },
+        {
+          "left": {
+            "label": "president"
+          },
+          "right": {
+            "emoji": "🇺🇸",
+            "label": "country"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.voting",
+      "prompt": "Red gets 6 votes. Blue gets 9 votes. Which color wins?",
+      "choices": [
+        {
+          "emoji": "🔴",
+          "label": "Red"
+        },
+        {
+          "emoji": "🤝",
+          "label": "it is a tie"
+        },
+        {
+          "emoji": "🔵",
+          "label": "Blue"
+        }
+      ],
+      "answer": 2,
+      "why": "Blue has the most votes."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.symbols",
+      "prompt": "Which one is a symbol of Texas?",
+      "choices": [
+        {
+          "emoji": "🗽",
+          "label": "the Statue of Liberty"
+        },
+        {
+          "emoji": "🏰",
+          "label": "the Alamo"
+        },
+        {
+          "emoji": "🔔",
+          "label": "the Liberty Bell"
+        }
+      ],
+      "answer": 1,
+      "why": "The Alamo is in San Antonio, Texas."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.pledges",
+      "prompt": "What do we say to the Texas flag?",
+      "choices": [
+        {
+          "emoji": "🎂",
+          "label": "Happy Birthday"
+        },
+        {
+          "emoji": "⭐",
+          "label": "the Texas pledge"
+        },
+        {
+          "emoji": "📖",
+          "label": "a story"
+        }
+      ],
+      "answer": 1,
+      "why": "The Texas pledge begins: Honor the Texas flag."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.civ.good-citizen",
+      "prompt": "Sort them. Good citizen or not?",
+      "bins": [
+        "Good citizen",
+        "Not good"
+      ],
+      "items": [
+        {
+          "word": "🗑️ throw trash in the can",
+          "bin": "Good citizen"
+        },
+        {
+          "word": "🙏 say thank you",
+          "bin": "Good citizen"
+        },
+        {
+          "word": "🖍️ write on the wall",
+          "bin": "Not good"
+        },
+        {
+          "word": "🚶 cut in line",
+          "bin": "Not good"
+        }
+      ],
+      "why": "Good citizens care about others."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.rules-laws",
+      "prompt": "A sign at the pool says No running. What is it?",
+      "choices": [
+        {
+          "emoji": "📜",
+          "label": "a rule"
+        },
+        {
+          "emoji": "🗺️",
+          "label": "a map"
+        },
+        {
+          "emoji": "🎵",
+          "label": "a song"
+        }
+      ],
+      "answer": 0,
+      "why": "Pool rules keep swimmers safe."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.symbols",
+      "text": "The United States flag has 50 stars.",
+      "answer": true,
+      "why": "One star for each state."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.leaders",
+      "prompt": "Who works at city hall?",
+      "choices": [
+        {
+          "emoji": "🦅",
+          "label": "the president"
+        },
+        {
+          "emoji": "🧑‍🚀",
+          "label": "an astronaut"
+        },
+        {
+          "emoji": "🏢",
+          "label": "the mayor"
+        }
+      ],
+      "answer": 2,
+      "why": "The mayor leads the city from city hall."
+    }
+  ]
+}

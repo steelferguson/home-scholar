@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Who Helps Our Town?",
+  "icon": "🚒",
+  "lang": "en",
+  "unit": "Citizens and Government",
+  "kind": "practice",
+  "skills": [
+    "soc.civ.government",
+    "soc.civ.community-helpers"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "government"
+    },
+    {
+      "es": "taxes"
+    },
+    {
+      "es": "library"
+    },
+    {
+      "es": "firefighter"
+    },
+    {
+      "es": "police"
+    },
+    {
+      "es": "nurse"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.government",
+      "prompt": "Which one does government give us?",
+      "choices": [
+        {
+          "emoji": "🛣️",
+          "label": "roads"
+        },
+        {
+          "emoji": "🧸",
+          "label": "your toys"
+        },
+        {
+          "emoji": "🍦",
+          "label": "your dessert"
+        }
+      ],
+      "answer": 0,
+      "why": "Government builds roads, parks and libraries we all share."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.government",
+      "text": "Taxes are money people pay to the government.",
+      "picture": "💵",
+      "answer": true,
+      "why": "Taxes pay for things we share, like parks and roads."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.civ.government",
+      "prompt": "Sort them. Shared by everyone, or my own?",
+      "bins": [
+        "Shared",
+        "My own"
+      ],
+      "items": [
+        {
+          "word": "🛝 city park",
+          "bin": "Shared"
+        },
+        {
+          "word": "📚 public library",
+          "bin": "Shared"
+        },
+        {
+          "word": "🛣️ road",
+          "bin": "Shared"
+        },
+        {
+          "word": "🧸 my teddy bear",
+          "bin": "My own"
+        },
+        {
+          "word": "🎒 my backpack",
+          "bin": "My own"
+        }
+      ],
+      "why": "Government pays for places we all share."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.government",
+      "prompt": "A government is a group of people who...",
+      "choices": [
+        {
+          "emoji": "⚽",
+          "label": "play on a team"
+        },
+        {
+          "emoji": "🏛️",
+          "label": "lead a city, state or country"
+        },
+        {
+          "emoji": "🎨",
+          "label": "paint pictures"
+        }
+      ],
+      "answer": 1,
+      "why": "Government makes laws and keeps people safe."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.civ.government",
+      "prompt": "Pick the word that fits.",
+      "sentence": "A city park is shared by ___.",
+      "choices": [
+        "everyone",
+        "one family",
+        "nobody"
+      ],
+      "answer": 0,
+      "why": "Government gives us places we all share."
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.civ.community-helpers",
+      "prompt": "Match each helper to the job.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "🧑‍🚒",
+            "label": "firefighter"
+          },
+          "right": {
+            "label": "puts out fires"
+          }
+        },
+        {
+          "left": {
+            "emoji": "👮",
+            "label": "police officer"
+          },
+          "right": {
+            "label": "keeps people safe"
+          }
+        },
+        {
+          "left": {
+            "emoji": "📬",
+            "label": "mail carrier"
+          },
+          "right": {
+            "label": "brings letters"
+          }
+        },
+        {
+          "left": {
+            "emoji": "📚",
+            "label": "librarian"
+          },
+          "right": {
+            "label": "helps you find books"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.community-helpers",
+      "prompt": "You feel sick. Which helper checks you?",
+      "choices": [
+        {
+          "emoji": "🧑‍🚒",
+          "label": "a firefighter"
+        },
+        {
+          "emoji": "🩺",
+          "label": "a doctor"
+        },
+        {
+          "emoji": "📬",
+          "label": "a mail carrier"
+        }
+      ],
+      "answer": 1,
+      "why": "Doctors and nurses help sick people."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.community-helpers",
+      "text": "Teachers are community helpers.",
+      "picture": "🧑‍🏫",
+      "answer": true,
+      "why": "Teachers help kids learn."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.community-helpers",
+      "prompt": "Where does a firefighter work?",
+      "choices": [
+        {
+          "emoji": "🏥",
+          "label": "a hospital"
+        },
+        {
+          "emoji": "🏫",
+          "label": "a school"
+        },
+        {
+          "emoji": "🚒",
+          "label": "a fire station"
+        }
+      ],
+      "answer": 2,
+      "why": "Firefighters wait at the fire station for calls."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.community-helpers",
+      "prompt": "You get lost at the fair. Which helper can you ask?",
+      "choices": [
+        {
+          "emoji": "👮",
+          "label": "a police officer"
+        },
+        {
+          "emoji": "🧑‍🍳",
+          "label": "a chef"
+        },
+        {
+          "emoji": "🤡",
+          "label": "a clown"
+        }
+      ],
+      "answer": 0,
+      "why": "Police officers help keep people safe."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.community-helpers",
+      "prompt": "Who helps kids cross the street near a school?",
+      "choices": [
+        {
+          "emoji": "🦺",
+          "label": "a crossing guard"
+        },
+        {
+          "emoji": "🧑‍🍳",
+          "label": "a chef"
+        },
+        {
+          "emoji": "🧑‍🎤",
+          "label": "a singer"
+        }
+      ],
+      "answer": 0,
+      "why": "Crossing guards help kids cross safely."
+    }
+  ]
+}

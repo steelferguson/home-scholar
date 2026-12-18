@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Map Parts Hunt",
+  "icon": "🗺️",
+  "lang": "en",
+  "unit": "Maps and Places",
+  "kind": "practice",
+  "skills": [
+    "soc.geo.map-parts",
+    "soc.geo.map-use"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "map"
+    },
+    {
+      "es": "title"
+    },
+    {
+      "es": "legend"
+    },
+    {
+      "es": "symbol"
+    },
+    {
+      "es": "compass"
+    },
+    {
+      "es": "key"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "soc.geo.map-parts",
+      "prompt": "Match each map part to its job.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "📝",
+            "label": "title"
+          },
+          "right": {
+            "label": "tells what the map shows"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🧭",
+            "label": "compass rose"
+          },
+          "right": {
+            "label": "shows directions"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🔑",
+            "label": "legend"
+          },
+          "right": {
+            "label": "tells what symbols mean"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.map-parts",
+      "prompt": "A map is called \"Bluebonnet Park.\" Which map part is that?",
+      "choices": [
+        {
+          "emoji": "🧭",
+          "label": "the compass rose"
+        },
+        {
+          "emoji": "📝",
+          "label": "the title"
+        },
+        {
+          "emoji": "🔑",
+          "label": "the legend"
+        }
+      ],
+      "answer": 1,
+      "why": "The title tells what the map shows."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.map-parts",
+      "text": "The legend and the map key are the same thing.",
+      "picture": "🔑",
+      "answer": true,
+      "why": "Both names mean the box that explains the symbols."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.map-parts",
+      "prompt": "Where on a map do you look to find out what a tiny tree picture means?",
+      "choices": [
+        {
+          "emoji": "📝",
+          "label": "the title"
+        },
+        {
+          "emoji": "🧭",
+          "label": "the compass rose"
+        },
+        {
+          "emoji": "🔑",
+          "label": "the legend"
+        }
+      ],
+      "answer": 2,
+      "why": "The legend explains each symbol."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.geo.map-parts",
+      "prompt": "Pick the word that fits.",
+      "sentence": "The compass rose shows north, south, east and ___.",
+      "choices": [
+        "west",
+        "up",
+        "left"
+      ],
+      "answer": 0,
+      "why": "The four main directions are north, south, east and west."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.map-use",
+      "prompt": "A map shows a place as if you were...",
+      "choices": [
+        {
+          "emoji": "🐟",
+          "label": "a fish looking up"
+        },
+        {
+          "emoji": "🐦",
+          "label": "a bird looking down"
+        },
+        {
+          "emoji": "🐜",
+          "label": "an ant on the ground"
+        }
+      ],
+      "answer": 1,
+      "why": "Maps show places from above."
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.geo.map-use",
+      "prompt": "Match each map symbol to what it stands for.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "🏫"
+          },
+          "right": {
+            "label": "school"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🌳"
+          },
+          "right": {
+            "label": "park"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🏥"
+          },
+          "right": {
+            "label": "hospital"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🚒"
+          },
+          "right": {
+            "label": "fire station"
+          }
+        }
+      ]
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.map-use",
+      "text": "A map can show a room, a town or the whole world.",
+      "picture": "🌎",
+      "answer": true,
+      "why": "Maps come in all sizes."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.map-use",
+      "prompt": "You want to find the library on a town map. What helps most?",
+      "choices": [
+        {
+          "emoji": "🎨",
+          "label": "the colors of the title"
+        },
+        {
+          "emoji": "📏",
+          "label": "the size of the paper"
+        },
+        {
+          "emoji": "🔑",
+          "label": "the legend"
+        }
+      ],
+      "answer": 2,
+      "why": "The legend tells you which symbol is the library."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.map-use",
+      "prompt": "Which is a map of your bedroom drawn from above?",
+      "choices": [
+        {
+          "emoji": "📸",
+          "label": "a photo of your face"
+        },
+        {
+          "emoji": "🎨",
+          "label": "a picture of a sunset"
+        },
+        {
+          "emoji": "🛏️",
+          "label": "a drawing showing the tops of your bed and rug"
+        }
+      ],
+      "answer": 2,
+      "why": "A map shows a place from above."
+    }
+  ]
+}

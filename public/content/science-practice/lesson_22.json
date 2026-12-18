@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Earth and Space Review",
+  "icon": "⭐",
+  "lang": "en",
+  "unit": "Earth and Space",
+  "kind": "review",
+  "skills": [
+    "sci.earth.sun",
+    "sci.earth.moon-stars",
+    "sci.earth.rocks",
+    "sci.earth.water-land",
+    "sci.earth.weather",
+    "sci.earth.resources"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "Sun"
+    },
+    {
+      "es": "Moon"
+    },
+    {
+      "es": "rock"
+    },
+    {
+      "es": "river"
+    },
+    {
+      "es": "weather"
+    },
+    {
+      "es": "resource"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.sun",
+      "prompt": "The Sun is a...",
+      "choices": [
+        {
+          "emoji": "🪐",
+          "label": "planet"
+        },
+        {
+          "emoji": "☁️",
+          "label": "cloud"
+        },
+        {
+          "emoji": "⭐",
+          "label": "star"
+        }
+      ],
+      "answer": 2,
+      "why": "The Sun is the star closest to Earth."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.sun",
+      "text": "Earth spins, and that gives us day and night.",
+      "answer": true,
+      "why": "Day faces the Sun. Night faces away."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.moon-stars",
+      "prompt": "Why does the Moon shine at night?",
+      "choices": [
+        {
+          "emoji": "🔥",
+          "label": "it is on fire"
+        },
+        {
+          "emoji": "☀️",
+          "label": "it reflects sunlight"
+        },
+        {
+          "emoji": "💡",
+          "label": "it has light bulbs"
+        }
+      ],
+      "answer": 1,
+      "why": "Moonlight is sunlight bouncing off the Moon."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.moon-stars",
+      "text": "Stars are faraway suns.",
+      "answer": true,
+      "why": "They look small because they are so far away."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.earth.rocks",
+      "prompt": "Put them in order, biggest to smallest.",
+      "items": [
+        {
+          "emoji": "⛰️",
+          "label": "boulder"
+        },
+        {
+          "emoji": "🪨",
+          "label": "pebble"
+        },
+        {
+          "emoji": "🏖️",
+          "label": "sand"
+        }
+      ],
+      "why": "Boulder, pebble, then tiny sand."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.rocks",
+      "prompt": "You sort rocks into gray, pink and black piles. What are you sorting by?",
+      "choices": [
+        {
+          "emoji": "🎨",
+          "label": "color"
+        },
+        {
+          "emoji": "📏",
+          "label": "size"
+        },
+        {
+          "emoji": "✋",
+          "label": "texture"
+        }
+      ],
+      "answer": 0,
+      "why": "Gray, pink and black are colors."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.water-land",
+      "prompt": "Which one is shaped by wind?",
+      "choices": [
+        {
+          "emoji": "🏜️",
+          "label": "a sand dune"
+        },
+        {
+          "emoji": "🏞️",
+          "label": "a canyon"
+        },
+        {
+          "emoji": "🛶",
+          "label": "a lake"
+        }
+      ],
+      "answer": 0,
+      "why": "Wind piles sand into dunes. Rivers carve canyons."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.water-land",
+      "text": "Oceans are salty.",
+      "answer": true,
+      "why": "Most rivers and lakes have fresh water."
+    },
+    {
+      "type": "match-up",
+      "skill": "sci.earth.weather",
+      "prompt": "Match the weather to what you need.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "🌧️",
+            "label": "rainy"
+          },
+          "right": {
+            "emoji": "☔",
+            "label": "umbrella"
+          }
+        },
+        {
+          "left": {
+            "emoji": "❄️",
+            "label": "snowy"
+          },
+          "right": {
+            "emoji": "🧤",
+            "label": "mittens"
+          }
+        },
+        {
+          "left": {
+            "emoji": "☀️",
+            "label": "sunny"
+          },
+          "right": {
+            "emoji": "🕶️",
+            "label": "sunglasses"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.weather",
+      "prompt": "What does a rain gauge measure?",
+      "choices": [
+        {
+          "emoji": "🌡️",
+          "label": "how hot it is"
+        },
+        {
+          "emoji": "🌬️",
+          "label": "which way the wind blows"
+        },
+        {
+          "emoji": "🌧️",
+          "label": "how much rain fell"
+        }
+      ],
+      "answer": 2,
+      "why": "A rain gauge catches rain so you can measure it."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.resources",
+      "prompt": "Which one saves a natural resource?",
+      "choices": [
+        {
+          "emoji": "🚰",
+          "label": "leave the water on"
+        },
+        {
+          "emoji": "🗑️",
+          "label": "throw away paper you could recycle"
+        },
+        {
+          "emoji": "💡",
+          "label": "turn off lights"
+        }
+      ],
+      "answer": 2,
+      "why": "Using less helps take care of Earth."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.resources",
+      "text": "Soil, water, rocks and trees are natural resources.",
+      "answer": true,
+      "why": "They come from nature and people use them."
+    }
+  ]
+}

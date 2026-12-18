@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Earth Gifts",
+  "icon": "♻️",
+  "lang": "en",
+  "unit": "Earth and Space",
+  "kind": "practice",
+  "skills": [
+    "sci.earth.resources",
+    "sci.earth.water-land"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "resource"
+    },
+    {
+      "es": "water"
+    },
+    {
+      "es": "soil"
+    },
+    {
+      "es": "wood"
+    },
+    {
+      "es": "recycle"
+    },
+    {
+      "es": "save"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.resources",
+      "prompt": "Which one is a natural resource?",
+      "choices": [
+        {
+          "emoji": "🪨",
+          "label": "rock"
+        },
+        {
+          "emoji": "🧸",
+          "label": "a teddy bear"
+        },
+        {
+          "emoji": "🚲",
+          "label": "a bike"
+        }
+      ],
+      "answer": 0,
+      "why": "Rocks come from nature, and people use them."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.earth.resources",
+      "prompt": "Sort them. From nature or made by people?",
+      "bins": [
+        "From nature",
+        "Made by people"
+      ],
+      "items": [
+        {
+          "word": "💧 water",
+          "bin": "From nature"
+        },
+        {
+          "word": "🪨 rock",
+          "bin": "From nature"
+        },
+        {
+          "word": "🌳 tree",
+          "bin": "From nature"
+        },
+        {
+          "word": "🧸 toy",
+          "bin": "Made by people"
+        },
+        {
+          "word": "🚗 car",
+          "bin": "Made by people"
+        },
+        {
+          "word": "📱 phone",
+          "bin": "Made by people"
+        }
+      ],
+      "why": "Natural resources come from Earth."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.resources",
+      "prompt": "Which natural resource do trees give us?",
+      "choices": [
+        {
+          "emoji": "🧲",
+          "label": "magnets"
+        },
+        {
+          "emoji": "🪵",
+          "label": "wood"
+        },
+        {
+          "emoji": "🧴",
+          "label": "plastic"
+        }
+      ],
+      "answer": 1,
+      "why": "We build with wood from trees."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.resources",
+      "text": "Paper comes from trees.",
+      "picture": "📄",
+      "answer": true,
+      "why": "Trees give us wood, and wood is made into paper."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.resources",
+      "prompt": "You finish a plastic bottle. What is the best thing to do?",
+      "choices": [
+        {
+          "emoji": "🌳",
+          "label": "throw it in the park"
+        },
+        {
+          "emoji": "♻️",
+          "label": "recycle it"
+        },
+        {
+          "emoji": "🌊",
+          "label": "toss it in a lake"
+        }
+      ],
+      "answer": 1,
+      "why": "Recycling turns old things into new things."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.earth.resources",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Plants grow in ___, a natural resource.",
+      "choices": [
+        "soil",
+        "plastic",
+        "glass"
+      ],
+      "answer": 0,
+      "why": "Soil holds water and helps plants grow."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.water-land",
+      "prompt": "Which body of water flows across the land?",
+      "choices": [
+        {
+          "emoji": "🛶",
+          "label": "a lake"
+        },
+        {
+          "emoji": "🏞️",
+          "label": "a river"
+        },
+        {
+          "emoji": "🐸",
+          "label": "a pond"
+        }
+      ],
+      "answer": 1,
+      "why": "Rivers flow. Lakes and ponds stay in one place."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.water-land",
+      "text": "The ocean is fresh water you can drink.",
+      "picture": "🌊",
+      "answer": false,
+      "why": "Ocean water is salty."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.water-land",
+      "prompt": "Rain falls on a hill of dirt. What can happen?",
+      "choices": [
+        {
+          "emoji": "🌋",
+          "label": "the hill gets taller"
+        },
+        {
+          "emoji": "🧊",
+          "label": "the hill freezes"
+        },
+        {
+          "emoji": "🟫",
+          "label": "the water carries dirt away"
+        }
+      ],
+      "answer": 2,
+      "why": "Moving water moves land."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.earth.water-land",
+      "prompt": "Sort them. What moved the land?",
+      "bins": [
+        "Water",
+        "Wind"
+      ],
+      "items": [
+        {
+          "word": "🏞️ a canyon",
+          "bin": "Water"
+        },
+        {
+          "word": "🏖️ sand on a beach washed away",
+          "bin": "Water"
+        },
+        {
+          "word": "🏜️ a sand dune",
+          "bin": "Wind"
+        },
+        {
+          "word": "💨 dust blown across a field",
+          "bin": "Wind"
+        }
+      ],
+      "why": "Water and wind both change the land."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.water-land",
+      "prompt": "A river flows into the ocean. The river water is...",
+      "choices": [
+        {
+          "emoji": "🧂",
+          "label": "very salty"
+        },
+        {
+          "emoji": "🧊",
+          "label": "always frozen"
+        },
+        {
+          "emoji": "💧",
+          "label": "mostly fresh"
+        }
+      ],
+      "answer": 2,
+      "why": "Most rivers carry fresh water."
+    }
+  ]
+}

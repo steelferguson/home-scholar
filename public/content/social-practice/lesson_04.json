@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Land and Water",
+  "icon": "⛰️",
+  "lang": "en",
+  "unit": "Maps and Places",
+  "kind": "practice",
+  "skills": [
+    "soc.geo.landforms",
+    "soc.geo.directions"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "mountain"
+    },
+    {
+      "es": "hill"
+    },
+    {
+      "es": "valley"
+    },
+    {
+      "es": "plain"
+    },
+    {
+      "es": "island"
+    },
+    {
+      "es": "lake"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "soc.geo.landforms",
+      "prompt": "Match each landform to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "⛰️",
+            "label": "mountain"
+          },
+          "right": {
+            "label": "very tall land"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🏝️",
+            "label": "island"
+          },
+          "right": {
+            "label": "land with water all around"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🌾",
+            "label": "plain"
+          },
+          "right": {
+            "label": "wide, flat land"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🏞️",
+            "label": "valley"
+          },
+          "right": {
+            "label": "low land between hills"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.landforms",
+      "prompt": "Which one is a body of water?",
+      "choices": [
+        {
+          "emoji": "🌊",
+          "label": "an ocean"
+        },
+        {
+          "emoji": "⛰️",
+          "label": "a hill"
+        },
+        {
+          "emoji": "🌾",
+          "label": "a plain"
+        }
+      ],
+      "answer": 0,
+      "why": "Oceans, lakes, rivers and gulfs are water."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.landforms",
+      "text": "A hill is like a small mountain.",
+      "picture": "⛰️",
+      "answer": true,
+      "why": "Hills are lower than mountains."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.geo.landforms",
+      "prompt": "Sort them. Land or water?",
+      "bins": [
+        "Land",
+        "Water"
+      ],
+      "items": [
+        {
+          "word": "⛰️ mountain",
+          "bin": "Land"
+        },
+        {
+          "word": "🏝️ island",
+          "bin": "Land"
+        },
+        {
+          "word": "🌾 plain",
+          "bin": "Land"
+        },
+        {
+          "word": "🏞️ river",
+          "bin": "Water"
+        },
+        {
+          "word": "🛶 lake",
+          "bin": "Water"
+        },
+        {
+          "word": "🌊 gulf",
+          "bin": "Water"
+        }
+      ],
+      "why": "Landforms are shapes of land. The rest are bodies of water."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.landforms",
+      "prompt": "Texas has beaches on a big part of the ocean that reaches into the land. What is it called?",
+      "choices": [
+        {
+          "emoji": "🏞️",
+          "label": "a valley"
+        },
+        {
+          "emoji": "🌊",
+          "label": "a gulf"
+        },
+        {
+          "emoji": "⛰️",
+          "label": "a hill"
+        }
+      ],
+      "answer": 1,
+      "why": "A gulf is part of an ocean that goes into the land. Texas has a long Gulf coast."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.geo.landforms",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Water that flows across the land is a ___.",
+      "choices": [
+        "plain",
+        "mountain",
+        "river"
+      ],
+      "answer": 2,
+      "why": "Rivers flow. Lakes stay in one place."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.directions",
+      "prompt": "Canada is north of the United States. On a map, Canada is...",
+      "choices": [
+        {
+          "emoji": "⬇️",
+          "label": "below it"
+        },
+        {
+          "emoji": "⬆️",
+          "label": "above it"
+        },
+        {
+          "emoji": "➡️",
+          "label": "to its right"
+        }
+      ],
+      "answer": 1,
+      "why": "North is at the top of most maps."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.directions",
+      "text": "The Sun sets in the west.",
+      "picture": "🌇",
+      "answer": true,
+      "why": "It rises in the east and sets in the west."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.directions",
+      "prompt": "You face the Sun in the morning. Which way are you facing?",
+      "choices": [
+        {
+          "emoji": "🌇",
+          "label": "west"
+        },
+        {
+          "emoji": "🌅",
+          "label": "east"
+        },
+        {
+          "emoji": "⬇️",
+          "label": "south"
+        }
+      ],
+      "answer": 1,
+      "why": "The morning Sun is in the east."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.directions",
+      "prompt": "A town has the lake on the right and the farm on the left. The lake is ___ of the farm.",
+      "choices": [
+        {
+          "emoji": "⬅️",
+          "label": "west"
+        },
+        {
+          "emoji": "⬇️",
+          "label": "south"
+        },
+        {
+          "emoji": "➡️",
+          "label": "east"
+        }
+      ],
+      "answer": 2,
+      "why": "On most maps, right is east."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.directions",
+      "prompt": "You walk from the pond toward the top of the map. Which way are you going?",
+      "choices": [
+        {
+          "emoji": "⬇️",
+          "label": "south"
+        },
+        {
+          "emoji": "⬅️",
+          "label": "west"
+        },
+        {
+          "emoji": "⬆️",
+          "label": "north"
+        }
+      ],
+      "answer": 2,
+      "why": "On most maps, the top is north."
+    }
+  ]
+}

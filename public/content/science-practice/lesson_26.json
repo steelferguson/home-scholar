@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Plant Parts at Work",
+  "icon": "🌻",
+  "lang": "en",
+  "unit": "Living Things",
+  "kind": "practice",
+  "skills": [
+    "sci.life.plant-parts",
+    "sci.life.seasons"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "root"
+    },
+    {
+      "es": "stem"
+    },
+    {
+      "es": "leaf"
+    },
+    {
+      "es": "flower"
+    },
+    {
+      "es": "seed"
+    },
+    {
+      "es": "fruit"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "sci.life.plant-parts",
+      "prompt": "Match each plant part to its job.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "🟫",
+            "label": "roots"
+          },
+          "right": {
+            "label": "take in water"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🌿",
+            "label": "stem"
+          },
+          "right": {
+            "label": "holds the plant up"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🍃",
+            "label": "leaves"
+          },
+          "right": {
+            "label": "make food"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🌸",
+            "label": "flower"
+          },
+          "right": {
+            "label": "makes seeds"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.plant-parts",
+      "prompt": "Which part carries water up to the leaves, like a straw?",
+      "choices": [
+        {
+          "emoji": "🌿",
+          "label": "the stem"
+        },
+        {
+          "emoji": "🌸",
+          "label": "the flower"
+        },
+        {
+          "emoji": "🌰",
+          "label": "the seed"
+        }
+      ],
+      "answer": 0,
+      "why": "The stem moves water from the roots to the leaves."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.life.plant-parts",
+      "text": "An apple keeps seeds inside it.",
+      "picture": "🍎",
+      "answer": true,
+      "why": "Many fruits hold seeds that can grow new plants."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.plant-parts",
+      "prompt": "What do leaves catch to make food?",
+      "choices": [
+        {
+          "emoji": "☀️",
+          "label": "sunlight"
+        },
+        {
+          "emoji": "🌙",
+          "label": "moonlight"
+        },
+        {
+          "emoji": "🎵",
+          "label": "music"
+        }
+      ],
+      "answer": 0,
+      "why": "Leaves use sunlight, air and water to make food."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.life.plant-parts",
+      "prompt": "Put the parts in order, from the ground up.",
+      "items": [
+        {
+          "emoji": "🟫",
+          "label": "roots"
+        },
+        {
+          "emoji": "🌿",
+          "label": "stem"
+        },
+        {
+          "emoji": "🍃",
+          "label": "leaves"
+        },
+        {
+          "emoji": "🌸",
+          "label": "flower"
+        }
+      ],
+      "why": "Roots are under the ground. The flower is often at the top."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.plant-parts",
+      "prompt": "When you eat a carrot, which plant part are you eating?",
+      "choices": [
+        {
+          "emoji": "🌸",
+          "label": "the flower"
+        },
+        {
+          "emoji": "🍃",
+          "label": "the leaf"
+        },
+        {
+          "emoji": "🥕",
+          "label": "the root"
+        }
+      ],
+      "answer": 2,
+      "why": "A carrot grows under the ground. It is a root."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.seasons",
+      "prompt": "In winter, some trees have bare branches because...",
+      "choices": [
+        {
+          "emoji": "🐿️",
+          "label": "squirrels ate them"
+        },
+        {
+          "emoji": "🍂",
+          "label": "they dropped their leaves in fall"
+        },
+        {
+          "emoji": "🎨",
+          "label": "someone painted them"
+        }
+      ],
+      "answer": 1,
+      "why": "Many trees rest in winter and grow new leaves in spring."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.life.seasons",
+      "text": "In summer, the days are long and hot.",
+      "picture": "☀️",
+      "answer": true,
+      "why": "Summer has the most daylight."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.life.seasons",
+      "text": "Winter is the warmest season.",
+      "picture": "❄️",
+      "answer": false,
+      "why": "Winter is the coldest season. Summer is the warmest."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.life.seasons",
+      "prompt": "Sort them. Spring or fall?",
+      "bins": [
+        "Spring",
+        "Fall"
+      ],
+      "items": [
+        {
+          "word": "🌸 flowers bloom",
+          "bin": "Spring"
+        },
+        {
+          "word": "🐣 baby birds hatch",
+          "bin": "Spring"
+        },
+        {
+          "word": "🍂 leaves fall",
+          "bin": "Fall"
+        },
+        {
+          "word": "🐿️ squirrels store nuts",
+          "bin": "Fall"
+        }
+      ],
+      "why": "Spring is for new growth. Fall is for getting ready for winter."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.seasons",
+      "prompt": "A squirrel hides acorns in the fall. Why?",
+      "choices": [
+        {
+          "emoji": "🎁",
+          "label": "to give gifts"
+        },
+        {
+          "emoji": "🌱",
+          "label": "to sell them"
+        },
+        {
+          "emoji": "🌰",
+          "label": "to have food in winter"
+        }
+      ],
+      "answer": 2,
+      "why": "Food is hard to find in winter."
+    }
+  ]
+}

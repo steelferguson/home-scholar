@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Around the World",
+  "icon": "🌎",
+  "lang": "en",
+  "unit": "Maps and Places",
+  "kind": "practice",
+  "skills": [
+    "soc.geo.continents-oceans",
+    "soc.geo.map-use"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "continent"
+    },
+    {
+      "es": "ocean"
+    },
+    {
+      "es": "Asia"
+    },
+    {
+      "es": "Africa"
+    },
+    {
+      "es": "Pacific"
+    },
+    {
+      "es": "Atlantic"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.continents-oceans",
+      "prompt": "How many continents are there?",
+      "choices": [
+        {
+          "emoji": "5️⃣",
+          "label": "five"
+        },
+        {
+          "emoji": "7️⃣",
+          "label": "seven"
+        },
+        {
+          "emoji": "🔟",
+          "label": "ten"
+        }
+      ],
+      "answer": 1,
+      "why": "There are 7 continents."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.continents-oceans",
+      "prompt": "How many oceans are there?",
+      "choices": [
+        {
+          "emoji": "7️⃣",
+          "label": "seven"
+        },
+        {
+          "emoji": "5️⃣",
+          "label": "five"
+        },
+        {
+          "emoji": "2️⃣",
+          "label": "two"
+        }
+      ],
+      "answer": 1,
+      "why": "There are 5 oceans."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.geo.continents-oceans",
+      "prompt": "Sort them. Continent or ocean?",
+      "bins": [
+        "Continent",
+        "Ocean"
+      ],
+      "items": [
+        {
+          "word": "Africa",
+          "bin": "Continent"
+        },
+        {
+          "word": "Asia",
+          "bin": "Continent"
+        },
+        {
+          "word": "Europe",
+          "bin": "Continent"
+        },
+        {
+          "word": "Pacific",
+          "bin": "Ocean"
+        },
+        {
+          "word": "Atlantic",
+          "bin": "Ocean"
+        },
+        {
+          "word": "Indian",
+          "bin": "Ocean"
+        }
+      ],
+      "why": "Continents are land. Oceans are salt water."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.continents-oceans",
+      "prompt": "Which continent is the coldest and covered in ice?",
+      "choices": [
+        {
+          "emoji": "🌴",
+          "label": "Africa"
+        },
+        {
+          "emoji": "🧊",
+          "label": "Antarctica"
+        },
+        {
+          "emoji": "🦘",
+          "label": "Australia"
+        }
+      ],
+      "answer": 1,
+      "why": "Antarctica is near the South Pole."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.continents-oceans",
+      "text": "Asia is the biggest continent.",
+      "picture": "🌏",
+      "answer": true,
+      "why": "Asia has more land than any other continent."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.continents-oceans",
+      "prompt": "You fly from Texas to Africa. Which ocean do you cross?",
+      "choices": [
+        {
+          "emoji": "🌊",
+          "label": "the Atlantic"
+        },
+        {
+          "emoji": "🌊",
+          "label": "the Arctic"
+        },
+        {
+          "emoji": "🌊",
+          "label": "the Pacific"
+        }
+      ],
+      "answer": 0,
+      "why": "The Atlantic Ocean is between North America and Africa."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.map-use",
+      "prompt": "What does a globe show?",
+      "choices": [
+        {
+          "emoji": "🏠",
+          "label": "only your house"
+        },
+        {
+          "emoji": "🏫",
+          "label": "only your school"
+        },
+        {
+          "emoji": "🌍",
+          "label": "the whole Earth"
+        }
+      ],
+      "answer": 2,
+      "why": "A globe is a round model of Earth."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.map-use",
+      "text": "On a world map, blue usually means water.",
+      "picture": "🗺️",
+      "answer": true,
+      "why": "Maps often color water blue."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.map-use",
+      "prompt": "A legend shows 🛣️ means road. You see 🛣️ on the map. What is there?",
+      "choices": [
+        {
+          "emoji": "🛣️",
+          "label": "a road"
+        },
+        {
+          "emoji": "🏞️",
+          "label": "a river"
+        },
+        {
+          "emoji": "🏫",
+          "label": "a school"
+        }
+      ],
+      "answer": 0,
+      "why": "Use the legend to read each symbol."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.geo.map-use",
+      "prompt": "Pick the word that fits.",
+      "sentence": "A round model of Earth is a ___.",
+      "choices": [
+        "ball",
+        "legend",
+        "globe"
+      ],
+      "answer": 2,
+      "why": "A globe shows land and water on a ball."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.map-use",
+      "text": "A map of your town shows as much land as a map of the world.",
+      "picture": "🗺️",
+      "answer": false,
+      "why": "A town map shows a small place. A world map shows all of Earth."
+    }
+  ]
+}

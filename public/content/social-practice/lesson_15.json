@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Leaders and Symbols",
+  "icon": "🦅",
+  "lang": "en",
+  "unit": "Citizens and Government",
+  "kind": "practice",
+  "skills": [
+    "soc.civ.leaders",
+    "soc.civ.symbols"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "mayor"
+    },
+    {
+      "es": "governor"
+    },
+    {
+      "es": "president"
+    },
+    {
+      "es": "Liberty"
+    },
+    {
+      "es": "eagle"
+    },
+    {
+      "es": "Alamo"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.leaders",
+      "prompt": "A mayor and a governor are both...",
+      "choices": [
+        {
+          "emoji": "🧑‍🚒",
+          "label": "firefighters"
+        },
+        {
+          "emoji": "🧑‍🌾",
+          "label": "farmers"
+        },
+        {
+          "emoji": "🏛️",
+          "label": "leaders in government"
+        }
+      ],
+      "answer": 2,
+      "why": "Every level of government has a leader."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.leaders",
+      "text": "The president works in Austin.",
+      "picture": "🏠",
+      "answer": false,
+      "why": "The president works at the White House in Washington, D.C. The governor works in Austin."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.leaders",
+      "prompt": "How do citizens choose the mayor, the governor and the president?",
+      "choices": [
+        {
+          "emoji": "🎲",
+          "label": "they roll dice"
+        },
+        {
+          "emoji": "🗳️",
+          "label": "they vote"
+        },
+        {
+          "emoji": "🏃",
+          "label": "they run a race"
+        }
+      ],
+      "answer": 1,
+      "why": "Grown-up citizens vote in elections."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "soc.civ.leaders",
+      "prompt": "Put the leaders in order, biggest place first.",
+      "items": [
+        {
+          "emoji": "🦅",
+          "label": "president: the country"
+        },
+        {
+          "emoji": "🏛️",
+          "label": "governor: a state"
+        },
+        {
+          "emoji": "🏢",
+          "label": "mayor: a city"
+        }
+      ],
+      "why": "A country holds many states. A state holds many cities."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.civ.leaders",
+      "prompt": "Pick the word that fits.",
+      "sentence": "The leader of a city is the ___.",
+      "choices": [
+        "president",
+        "mayor",
+        "librarian"
+      ],
+      "answer": 1,
+      "why": "A mayor leads a city or town."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.symbols",
+      "prompt": "How many states does the United States have?",
+      "choices": [
+        {
+          "emoji": "1️⃣3️⃣",
+          "label": "thirteen"
+        },
+        {
+          "emoji": "7️⃣",
+          "label": "seven"
+        },
+        {
+          "emoji": "5️⃣0️⃣",
+          "label": "fifty"
+        }
+      ],
+      "answer": 2,
+      "why": "There are 50 states, and the flag has one star for each."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.symbols",
+      "text": "The Statue of Liberty is a symbol of freedom.",
+      "picture": "🗽",
+      "answer": true,
+      "why": "She holds a torch high to welcome people."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.symbols",
+      "prompt": "Which bird is a symbol of the United States?",
+      "choices": [
+        {
+          "emoji": "🐦",
+          "label": "a robin"
+        },
+        {
+          "emoji": "🦜",
+          "label": "a parrot"
+        },
+        {
+          "emoji": "🦅",
+          "label": "the bald eagle"
+        }
+      ],
+      "answer": 2,
+      "why": "The bald eagle stands for strength and freedom."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.symbols",
+      "prompt": "What is the state flower of Texas?",
+      "choices": [
+        {
+          "label": "the bluebonnet"
+        },
+        {
+          "label": "the rose"
+        },
+        {
+          "label": "the sunflower"
+        }
+      ],
+      "answer": 0,
+      "why": "Bluebonnets bloom in Texas in spring."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.symbols",
+      "prompt": "The Liberty Bell has a famous...",
+      "choices": [
+        {
+          "emoji": "🔔",
+          "label": "crack"
+        },
+        {
+          "emoji": "🌈",
+          "label": "rainbow"
+        },
+        {
+          "emoji": "🎀",
+          "label": "bow"
+        }
+      ],
+      "answer": 0,
+      "why": "The Liberty Bell is cracked. It is a symbol of freedom."
+    }
+  ]
+}

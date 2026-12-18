@@ -245,6 +245,7 @@
       "Tape the bag to a sunny window.",
       "Look every day for a week. Keep the towel damp."
     ],
+    "predict": "How many days until a bean starts to sprout?",
     "talk": "What did the seeds need to start growing? What would happen without water?",
     "safety": "Do not eat the dry beans."
   }

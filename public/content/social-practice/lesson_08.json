@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Map Words",
+  "icon": "🔤",
+  "lang": "en",
+  "unit": "Maps and Places",
+  "kind": "words",
+  "skills": [
+    "soc.geo.map-parts",
+    "soc.geo.map-use",
+    "soc.geo.directions",
+    "soc.geo.continents-oceans",
+    "soc.geo.landforms",
+    "soc.geo.where-we-live"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "legend"
+    },
+    {
+      "es": "symbol"
+    },
+    {
+      "es": "compass"
+    },
+    {
+      "es": "continent"
+    },
+    {
+      "es": "island"
+    },
+    {
+      "es": "state"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "soc.geo.map-parts",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "symbol"
+          },
+          "right": {
+            "emoji": "🏫",
+            "label": "a little picture for a real thing"
+          }
+        },
+        {
+          "left": {
+            "label": "legend"
+          },
+          "right": {
+            "emoji": "🔑",
+            "label": "box that explains symbols"
+          }
+        },
+        {
+          "left": {
+            "label": "title"
+          },
+          "right": {
+            "emoji": "📝",
+            "label": "name of the map"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.geo.continents-oceans",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "continent"
+          },
+          "right": {
+            "emoji": "🌍",
+            "label": "a huge piece of land"
+          }
+        },
+        {
+          "left": {
+            "label": "ocean"
+          },
+          "right": {
+            "emoji": "🌊",
+            "label": "a huge body of salt water"
+          }
+        },
+        {
+          "left": {
+            "label": "globe"
+          },
+          "right": {
+            "emoji": "🌐",
+            "label": "a round model of Earth"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.geo.landforms",
+      "prompt": "Match each word to a picture.",
+      "pairs": [
+        {
+          "left": {
+            "label": "mountain"
+          },
+          "right": {
+            "emoji": "🏔️"
+          }
+        },
+        {
+          "left": {
+            "label": "island"
+          },
+          "right": {
+            "emoji": "🏝️"
+          }
+        },
+        {
+          "left": {
+            "label": "river"
+          },
+          "right": {
+            "emoji": "🏞️"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.geo.where-we-live",
+      "prompt": "Match each word to an example.",
+      "pairs": [
+        {
+          "left": {
+            "label": "city"
+          },
+          "right": {
+            "emoji": "🏙️",
+            "label": "Austin"
+          }
+        },
+        {
+          "left": {
+            "label": "state"
+          },
+          "right": {
+            "emoji": "⭐",
+            "label": "Texas"
+          }
+        },
+        {
+          "left": {
+            "label": "country"
+          },
+          "right": {
+            "emoji": "🇺🇸",
+            "label": "the United States"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.directions",
+      "prompt": "What is a compass rose?",
+      "choices": [
+        {
+          "emoji": "🌹",
+          "label": "a flower in a garden"
+        },
+        {
+          "emoji": "🧭",
+          "label": "a drawing that shows directions"
+        },
+        {
+          "emoji": "🔑",
+          "label": "a list of symbols"
+        }
+      ],
+      "answer": 1,
+      "why": "It shows north, south, east and west."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.map-use",
+      "prompt": "What is a map?",
+      "choices": [
+        {
+          "emoji": "📸",
+          "label": "a photo of a person"
+        },
+        {
+          "emoji": "📖",
+          "label": "a story about a dog"
+        },
+        {
+          "emoji": "🗺️",
+          "label": "a drawing of a place from above"
+        }
+      ],
+      "answer": 2,
+      "why": "Maps help us find our way."
+    }
+  ]
+}
