@@ -1,0 +1,150 @@
+/* Printables: US Letter pages, black on white. Sizes are in inches and
+   points so the screen preview and the paper agree. The page geometry
+   matches src/lib/printables/pages.js (0.5in margins, 1.25in header,
+   0.3in footer). */
+@page printsheet { size: letter; margin: 0; }
+
+.print-root { min-height: 100vh; background: #e6e7e9; padding: 16px 12px 48px; color: #000; }
+.print-controls { max-width: 8.5in; margin: 0 auto 20px; background: #fff; border: 1px solid #d1d2d4; border-radius: 12px; padding: 16px 18px; display: grid; gap: 12px; font-size: 15px; }
+.print-controls h1 { font-size: 24px; font-weight: 700; }
+.print-controls fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.print-controls legend { font-weight: 700; margin-bottom: 6px; }
+.print-controls label { display: inline-flex; align-items: center; gap: 6px; }
+.print-controls input, .print-controls select, .print-controls textarea { border: 1px solid #999; border-radius: 6px; padding: 6px 8px; font: inherit; background: #fff; }
+.print-controls input[type=number] { width: 6em; }
+.print-controls input[type=checkbox], .print-controls input[type=radio] { width: 18px; height: 18px; }
+.print-controls button, .print-controls .pc-link { border: 1px solid #999; border-radius: 8px; padding: 8px 14px; font-weight: 600; background: #fff; min-height: 40px; }
+.print-controls .pc-primary { background: #2b2e34; color: #fff; border-color: #2b2e34; }
+.print-controls .pc-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.print-controls .pc-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.print-controls .pc-tabs button[aria-pressed=true] { background: #2b2e34; color: #fff; border-color: #2b2e34; }
+.print-controls .pc-skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 12px; }
+.print-controls .pc-note { color: #3c3f45; font-size: 14px; }
+
+/* ---- a sheet of paper ---- */
+.print-page { page: printsheet; width: 8.5in; height: 11in; padding: 0.5in; box-sizing: border-box; margin: 0 auto 0.35in; background: #fff; color: #000;
+  box-shadow: 0 2px 10px rgb(0 0 0 / .18); display: flex; flex-direction: column; overflow: hidden;
+  font-family: Helvetica, Arial, 'Liberation Sans', system-ui, sans-serif; font-size: 14pt; line-height: 1.3; }
+.ps-head { height: 1.25in; flex: none; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.08in; }
+.ps-title { font-size: 20pt; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ps-name { display: flex; gap: 0.3in; font-size: 13pt; align-items: flex-end; }
+.ps-name span { display: inline-flex; align-items: flex-end; gap: 0.08in; }
+.ps-name i { display: inline-block; border-bottom: 1.5px solid #000; height: 0.3in; }
+.ps-instr { font-size: 12pt; }
+.ps-body { height: 8.45in; flex: none; overflow: hidden; }
+.ps-foot { height: 0.3in; flex: none; display: flex; justify-content: space-between; align-items: flex-end; font-size: 9pt; color: #333; }
+
+/* ---- math problems: rows of one or two cells ---- */
+.ps-row { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.25in; border-bottom: 1px solid #999; box-sizing: border-box; }
+.ps-row:last-child { border-bottom: 0; }
+.ps-cell { padding: 0.08in 0.04in; display: flex; flex-direction: column; gap: 0.06in; min-width: 0; overflow: hidden; }
+.ps-cell.ps-wide { grid-column: 1 / -1; }
+.ps-q { display: flex; gap: 0.1in; font-size: 13pt; font-weight: 600; }
+.ps-num { font-weight: 800; min-width: 0.3in; }
+.ps-pic { flex: 1; display: flex; align-items: safe center; justify-content: safe center; min-height: 0; overflow: hidden; }
+.ps-ans { display: flex; align-items: flex-end; gap: 0.08in; justify-content: flex-end; font-size: 13pt; }
+.ps-line { display: inline-block; border-bottom: 2px solid #000; width: 1.4in; height: 0.4in; }
+.ps-line.ps-short { width: 0.7in; }
+.ps-box { display: inline-block; border: 2px solid #000; width: 0.6in; height: 0.55in; vertical-align: middle; }
+.ps-big { font-size: 24pt; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ps-vert { font-family: 'Courier New', Courier, monospace; font-size: 28pt; font-weight: 700; line-height: 1.1; text-align: right; display: inline-grid; justify-items: end; }
+.ps-vert .ps-vline { border-top: 3px solid #000; width: 100%; height: 0.55in; }
+.ps-seq { display: flex; flex-wrap: wrap; gap: 0.18in; align-items: center; font-size: 22pt; font-weight: 700; }
+.ps-choices { display: flex; flex-wrap: wrap; gap: 0.08in 0.3in; font-size: 13pt; }
+.ps-choices.ps-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.ps-choices span b { margin-right: 0.06in; }
+.ps-choice-pic { display: inline-flex; align-items: center; gap: 0.06in; }
+.ps-story { font-size: 14pt; line-height: 1.35; }
+.ps-work { flex: 1; }
+
+/* The app's pictures, resized for paper. */
+.ps-pic .ps-clock { width: 1.62in; height: 1.62in; }
+.ps-pic [data-testid=coins] { font-size: 15px !important; max-width: 3.3in !important; gap: 5px !important; }
+.ps-pic [data-testid=base-ten] { max-width: 6.8in !important; }
+.ps-pic [data-testid=base-ten] svg[aria-label=hundred] { width: 0.66in !important; height: 0.66in !important; }
+.ps-pic [data-testid=base-ten]:has(svg[aria-label=hundred]) svg[aria-label=ten] { width: 0.075in !important; height: 0.66in !important; }
+.ps-pic [data-testid=base-ten]:has(svg[aria-label=hundred]) svg[aria-label=one] { width: 0.075in !important; height: 0.075in !important; }
+.ps-pic [data-testid=number-line] { max-width: 4.6in !important; }
+.ps-pic [data-testid=ruler] { max-width: 4.5in !important; }
+.ps-pic [data-testid=bar-graph] { max-width: 3.7in !important; }
+.ps-pic [data-testid=pictograph] { max-width: 5in !important; }
+.ps-pic [data-testid=pictograph] th, .ps-pic [data-testid=pictograph] p { color: #000 !important; }
+.ps-pic [data-testid=fraction] svg { height: 1.5in !important; width: auto !important; max-width: 3.3in; }
+.ps-pic .ps-also [data-testid=fraction] svg { height: 1in !important; }
+.ps-pic [data-testid=polygon], .ps-pic [data-testid=solid] { width: 1.85in !important; height: 1.85in !important; }
+.ps-pic [data-testid=pairs] span, .ps-pic [data-testid=groups] span { border-color: #000 !important; }
+.ps-choice-pic svg { width: 1.1in !important; height: 0.75in !important; }
+
+/* ---- fact sheets ---- */
+.ps-facts { display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 1.4in; }
+.ps-fact { display: flex; flex-direction: column; align-items: center; padding-top: 0.1in; }
+.ps-fact small { align-self: flex-start; font-size: 9pt; padding-left: 0.15in; }
+.ps-mad { display: grid; grid-auto-flow: column; grid-template-rows: repeat(20, 0.42in); grid-template-columns: repeat(3, 1fr); font-size: 15pt; font-variant-numeric: tabular-nums; }
+.ps-mad div { display: flex; align-items: flex-end; gap: 0.08in; padding-bottom: 0.03in; }
+.ps-mad small { width: 0.32in; font-size: 9pt; text-align: right; }
+.ps-mad .ps-line { width: 0.7in; height: 0.3in; }
+.ps-mad b { font-weight: 700; min-width: 0.7in; }
+.ps-grid-table { border-collapse: collapse; margin: 0.1in auto 0; font-size: 13pt; font-variant-numeric: tabular-nums; }
+.ps-grid-table th, .ps-grid-table td { border: 1.5px solid #000; width: 0.56in; height: 0.56in; text-align: center; padding: 0; }
+.ps-grid-table th { font-weight: 800; background: #fff; }
+.ps-grid-table thead th, .ps-grid-table tbody th { border-width: 2.5px; }
+
+/* ---- key ---- */
+.ps-key { columns: 3; column-gap: 0.3in; font-size: 12pt; }
+.ps-key div { break-inside: avoid; padding: 0.03in 0; }
+
+/* ---- words ---- */
+.ps-wordlist { display: grid; grid-template-columns: 1fr 1fr; gap: 0.1in 0.4in; font-size: 24pt; font-weight: 700; margin-top: 0.2in; }
+.ps-wordlist div { border-bottom: 1px solid #999; padding: 0.12in 0; }
+.ps-wordlist small { font-size: 12pt; font-weight: 400; margin-right: 0.12in; }
+.ps-lcwc { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.ps-lcwc th { font-size: 11pt; text-align: left; padding: 0.04in; border-bottom: 2px solid #000; }
+.ps-lcwc td { border-bottom: 1px solid #999; vertical-align: bottom; padding: 0.04in; height: 0.75in; }
+.ps-lcwc td.ps-word { font-size: 20pt; font-weight: 700; }
+.ps-lcwc td.ps-check { text-align: center; vertical-align: middle; }
+.ps-lcwc .ps-ck { display: inline-block; width: 0.3in; height: 0.3in; border: 1.5px solid #000; }
+.ps-test { display: grid; grid-template-rows: repeat(10, 0.8in); }
+.ps-test div { display: flex; align-items: flex-end; gap: 0.12in; font-size: 16pt; font-weight: 700; }
+.ps-dictation { display: grid; gap: 0.16in; font-size: 14pt; }
+.ps-dictation b { font-size: 16pt; }
+
+/* ---- handwriting rows (svg ruling) ---- */
+.ps-rule { display: block; width: 100%; }
+
+/* ---- reading ---- */
+.ps-passage p { margin: 0 0 0.1in; font-size: 14pt; line-height: 1.5; text-indent: 0.3in; }
+.ps-passage.ps-poem p { text-indent: 0; white-space: pre-line; }
+.ps-glossary { border: 1.5px solid #000; padding: 0.08in 0.12in; font-size: 11pt; margin-top: 0.08in; }
+.ps-question { margin-bottom: 0.22in; font-size: 14pt; break-inside: avoid; }
+.ps-qchoices { display: flex; flex-direction: column; gap: 0.05in; padding-left: 0.25in; }
+.ps-question > p { font-weight: 600; margin-bottom: 0.06in; }
+.ps-seqitem { display: flex; gap: 0.12in; align-items: center; margin: 0.05in 0; }
+.ps-seqitem .ps-box { width: 0.4in; height: 0.4in; }
+.ps-lines { display: grid; gap: 0; }
+.ps-lines i { display: block; border-bottom: 1.5px solid #000; height: 0.42in; }
+
+/* ---- reading log, book report, plan ---- */
+.ps-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12pt; }
+.ps-table th, .ps-table td { border: 1.5px solid #000; padding: 0.05in 0.06in; vertical-align: top; text-align: left; }
+.ps-table th { font-size: 11pt; }
+.ps-log td { height: 1.05in; }
+.ps-plan td { height: 0.62in; font-size: 10.5pt; }
+.ps-plan td .ps-ck { display: inline-block; width: 0.2in; height: 0.2in; border: 1.5px solid #000; margin-right: 0.06in; vertical-align: -0.04in; }
+.ps-plan th:first-child { width: 1.45in; }
+.ps-report { display: grid; gap: 0.12in; font-size: 13pt; }
+.ps-report .ps-field { display: flex; align-items: flex-end; gap: 0.1in; font-weight: 700; }
+.ps-report .ps-field i { flex: 1; border-bottom: 1.5px solid #000; height: 0.38in; }
+.ps-report .ps-boxed { border: 1.5px solid #000; padding: 0.06in 0.1in; }
+.ps-report .ps-boxed b { display: block; }
+.ps-report .ps-bme { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.1in; }
+.ps-report .ps-bme .ps-boxed { height: 2.1in; }
+.ps-report .ps-draw { height: 2.2in; }
+
+@media print {
+  html:has(.print-root), body:has(.print-root) { background: #fff !important; }
+  #root:has(.print-root) > :not(.print-root) { display: none !important; }
+  .print-root { padding: 0; background: #fff; min-height: 0; }
+  .print-controls { display: none !important; }
+  .print-page { margin: 0; box-shadow: none; break-after: page; }
+  .print-page:last-child { break-after: auto; }
+}
