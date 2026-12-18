@@ -1,0 +1,136 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Fox and the Grapes",
+  "genre": "fable",
+  "icon": "🍇",
+  "lexile_estimate": 590,
+  "word_count": 262,
+  "skills": [
+    "lit.setting",
+    "comp.retell",
+    "lit.character",
+    "comp.evidence",
+    "vocab.context",
+    "lit.theme"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "It was the end of a long, hot summer in the valley. The creek had dried to a trickle, and the grass was brown and crunchy. Fox had been trotting all morning, and his stomach growled with every step."
+    },
+    {
+      "id": "p2",
+      "text": "At the edge of a farm, he spotted a grapevine twisting up an old wooden fence. High above his head hung a bunch of fat purple grapes. They looked cool and juicy, and they shone in the sun."
+    },
+    {
+      "id": "p3",
+      "text": "\"Those grapes are exactly what I need,\" Fox said, licking his lips. He backed up, ran, and leaped as high as he could. His teeth snapped at the air. The grapes swayed, just out of reach."
+    },
+    {
+      "id": "p4",
+      "text": "Fox tried again. He leaped from the left side, and then from the right. He stood on a flat rock and stretched his neck. Each time, he landed in the dust with nothing. Soon he was panting, and his paws were sore."
+    },
+    {
+      "id": "p5",
+      "text": "A crow sitting on the fence watched the whole thing. \"Why not ask for help?\" she cawed. Fox's ears turned hot and red. He did not like being watched while he failed."
+    },
+    {
+      "id": "p6",
+      "text": "Fox lifted his nose in the air. \"I don't even want those grapes,\" he said. \"Anyone can see they are sour. Only a silly animal would eat them.\" Then he walked away, pretending he did not care one bit."
+    },
+    {
+      "id": "p7",
+      "text": "The crow shook her head. She hopped over, pecked a grape, and ate it. It was the sweetest grape she had ever tasted."
+    },
+    {
+      "id": "p8",
+      "text": "Moral: When people cannot get something, they sometimes pretend they never wanted it."
+    }
+  ],
+  "glossary": {
+    "trickle": "a very small, thin stream",
+    "swayed": "moved slowly from side to side",
+    "pretending": "acting like something is true when it is not"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.setting",
+      "prompt": "When does this story take place?",
+      "choices": [
+        "Early in the spring",
+        "On a snowy winter night",
+        "At the end of a hot summer"
+      ],
+      "answer": 2,
+      "evidence": "p1.s1"
+    },
+    {
+      "id": "q2",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in order.",
+      "items": [
+        "Fox sees grapes high on a fence.",
+        "Fox leaps and misses again and again.",
+        "The crow asks why he does not get help.",
+        "Fox says the grapes are sour and walks away."
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "lit.character",
+      "prompt": "Fox says he does not care. Tap a sentence that shows he really feels embarrassed.",
+      "answer": [
+        "p5.s3",
+        "p5.s4"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The grapes really were sour.",
+      "answer": "no",
+      "evidence": "p7.s3"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The farmer chased Fox away from the grapes.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The grapes \"swayed.\" What does swayed mean?",
+      "word": "swayed",
+      "choices": [
+        "moved from side to side",
+        "fell off the vine onto the ground",
+        "turned bright green"
+      ],
+      "answer": 0,
+      "evidence": "p3"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What lesson does this fable teach?",
+      "choices": [
+        "Grapes taste best at the end of summer.",
+        "Some people pretend they never wanted what they could not get.",
+        "Crows are smarter than foxes."
+      ],
+      "answer": 1,
+      "evidence": "p8"
+    }
+  ]
+}

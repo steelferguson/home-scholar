@@ -1,0 +1,130 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Wind Power on the Plains",
+  "genre": "informational",
+  "icon": "🌬️",
+  "lexile_estimate": 662,
+  "word_count": 250,
+  "skills": [
+    "info.central_idea",
+    "info.cause_effect",
+    "info.text_features",
+    "comp.evidence",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Drive across West Texas, and you may see rows of giant white towers with three long blades. The blades turn slowly in the wind, like huge pinwheels. These machines are wind turbines, and they make electricity."
+    },
+    {
+      "id": "p2",
+      "text": "How a Turbine Works. When wind pushes on the blades, they spin. The blades turn a long rod inside the top of the tower. The rod spins a machine called a generator, which makes electricity. Wires carry the electricity to homes, schools, and stores far away."
+    },
+    {
+      "id": "p3",
+      "text": "Why Texas? A wind turbine needs strong, steady wind. The flat plains of West Texas have lots of it. There are few hills or tall trees to slow the wind down. Texas makes more electricity from wind than any other state."
+    },
+    {
+      "id": "p4",
+      "text": "Very Big Machines. Wind turbines are huge. A single blade can be longer than a school bus. The tower can be as tall as a building with thirty floors. Workers climb ladders inside the tower to fix the parts at the top."
+    },
+    {
+      "id": "p5",
+      "text": "Good and Not So Good. Wind will never run out, and turbines do not make smoke. But the wind does not blow all the time. On calm days, turbines make less electricity, so people need other ways to make power, too. Some people also think rows of turbines make the land less pretty."
+    },
+    {
+      "id": "p6",
+      "text": "Turbines on the Ranch. Many turbines stand on farms and ranches. The owners get paid for letting the turbines use their land. Their cows can eat grass right under the spinning blades!"
+    }
+  ],
+  "glossary": {
+    "turbines": "machines with blades that spin to make power",
+    "electricity": "power that runs lights and machines",
+    "generator": "a machine that makes electricity",
+    "steady": "not changing; even"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is this article mostly about?",
+      "choices": [
+        "How cows eat grass on a ranch",
+        "Wind turbines and why Texas has so many",
+        "Why storms happen on the plains"
+      ],
+      "answer": 1,
+      "evidence": "p1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "info.cause_effect",
+      "prompt": "Why are the plains of West Texas good for turbines? Tap a sentence that tells.",
+      "answer": [
+        "p3.s4",
+        "p3.s3"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "info.text_features",
+      "prompt": "Which heading tells about problems with wind power?",
+      "choices": [
+        "Very Big Machines",
+        "Why Texas?",
+        "Good and Not So Good"
+      ],
+      "answer": 2,
+      "evidence": "p5.s1"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Wind turbines make a lot of smoke.",
+      "answer": "no",
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The first wind turbine in Texas was built in Austin.",
+      "answer": "not_said",
+      "evidence": "p3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Turbines need \"steady\" wind. What does steady mean?",
+      "word": "steady",
+      "choices": [
+        "not changing",
+        "very cold",
+        "very loud and whistling"
+      ],
+      "answer": 0,
+      "evidence": "p3"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "Tomorrow will be calm, with almost no wind. What will the turbines most likely do?",
+      "choices": [
+        "Make less electricity",
+        "Make more electricity",
+        "Blow the clouds away"
+      ],
+      "answer": 0,
+      "evidence": "p5.s4"
+    }
+  ]
+}

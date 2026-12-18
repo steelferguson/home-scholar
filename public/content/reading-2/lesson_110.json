@@ -1,0 +1,130 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Peanut Goes Missing",
+  "genre": "realistic",
+  "icon": "🐹",
+  "lexile_estimate": 658,
+  "word_count": 264,
+  "skills": [
+    "lit.setting",
+    "lit.plot",
+    "comp.predict",
+    "comp.evidence",
+    "vocab.context",
+    "lit.character"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Every Friday, one kid in Mr. Grant's class gets to take Peanut, the class hamster, home for the weekend. This Friday, it was finally Ava's turn. She carried Peanut's cage to the car as carefully as if it were made of glass."
+    },
+    {
+      "id": "p2",
+      "text": "At home, Ava set the cage on her desk. She gave Peanut fresh water, a scoop of seeds, and a slice of apple. Peanut stuffed the seeds into his cheeks until his face was round and puffy. Ava laughed so hard she snorted."
+    },
+    {
+      "id": "p3",
+      "text": "On Saturday morning, Ava woke up and ran to say hello. The cage door was open. The cage was empty. \"Mom!\" she yelled. \"Peanut is gone!\" She had forgotten to latch the door after she gave him the apple."
+    },
+    {
+      "id": "p4",
+      "text": "Ava and Mom searched under the bed, behind the bookshelf, and inside every shoe in the closet. There was no Peanut anywhere. Ava's stomach felt like it was full of rocks. What would she tell the class?"
+    },
+    {
+      "id": "p5",
+      "text": "Then Mom had an idea. \"Hamsters come out at night, when it is quiet,\" she said. \"Let's put a few seeds on the floor and sprinkle flour around them. If Peanut comes for a snack, he will leave tiny footprints.\""
+    },
+    {
+      "id": "p6",
+      "text": "The next morning, the seeds were gone. A trail of tiny white footprints led across the floor and under the closet door. Ava opened it slowly. There, curled up in a fuzzy slipper, was Peanut, fast asleep."
+    },
+    {
+      "id": "p7",
+      "text": "On Monday, Ava told the class the whole story. From then on, Mr. Grant kept a sign taped to the cage. It said, CHECK THE LATCH!"
+    }
+  ],
+  "glossary": {
+    "latch": "a small lock that holds a door shut",
+    "searched": "looked carefully for something",
+    "trail": "a line of marks you can follow"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.setting",
+      "prompt": "Where does most of this story happen?",
+      "choices": [
+        "At school",
+        "At the pet store",
+        "At Ava's house"
+      ],
+      "answer": 2,
+      "evidence": "p2"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "lit.plot",
+      "prompt": "Tap the sentence that tells how Peanut got out.",
+      "answer": "p3.s6"
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "Mom puts out seeds and flour. What does she predict will happen?",
+      "choices": [
+        "Peanut will go back to his cage by himself.",
+        "Peanut will leave footprints in the flour.",
+        "The seeds will grow into plants."
+      ],
+      "answer": 1,
+      "evidence": "p5.s4"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Peanut chewed a hole in Ava's slipper.",
+      "answer": "not_said",
+      "evidence": "p6"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Ava found Peanut under her bed.",
+      "answer": "no",
+      "evidence": "p6.s4"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Ava forgot to \"latch\" the door. What is a latch?",
+      "word": "latch",
+      "choices": [
+        "a small lock on a door",
+        "a kind of hamster food",
+        "a toy wheel"
+      ],
+      "answer": 0,
+      "evidence": "p3"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "lit.character",
+      "prompt": "How did Ava feel when she could not find Peanut?",
+      "choices": [
+        "Proud",
+        "Worried",
+        "Sleepy and tired"
+      ],
+      "answer": 1,
+      "evidence": "p4.s3"
+    }
+  ]
+}

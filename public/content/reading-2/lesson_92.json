@@ -1,0 +1,123 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Caves Under Texas",
+  "genre": "informational",
+  "icon": "🦇",
+  "lexile_estimate": 586,
+  "word_count": 259,
+  "skills": [
+    "info.central_idea",
+    "info.cause_effect",
+    "info.text_features",
+    "comp.evidence",
+    "vocab.context",
+    "comp.inference"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Deep under the hills of central Texas, there are hidden rooms made of rock. These rooms are caves. Some are tiny, but others are big enough to hold a house. How did they get there?"
+    },
+    {
+      "id": "p2",
+      "text": "How Caves Form. Much of the rock in central Texas is limestone. Rainwater soaks into the ground and seeps into cracks in the limestone. The water is a little bit sour, like very weak lemon juice. Over thousands of years, it slowly dissolves the rock. The cracks grow wider and wider until they become tunnels and rooms."
+    },
+    {
+      "id": "p3",
+      "text": "Rock Icicles. Inside a cave, water drips from the ceiling. Each drop leaves behind a tiny bit of rock. Drop by drop, a stone icicle grows down from the ceiling. It is called a stalactite. Where the drops land on the floor, a stone bump grows up. That is a stalagmite. When the two meet, they make a column."
+    },
+    {
+      "id": "p4",
+      "text": "Who Lives in a Cave? Bats sleep in caves during the day and fly out at night to eat insects. Deep in the dark water of some Texas caves lives the Texas blind salamander. It is white, and it has no eyes it can see with. In total darkness, it finds food by feeling tiny movements in the water."
+    },
+    {
+      "id": "p5",
+      "text": "Visiting a Cave. Some caves in Texas are open for visitors. Paths and lights help people walk safely. Guides ask visitors not to touch the rock, because oil from hands can stop it from growing. A stalactite can take a hundred years to grow as long as your finger."
+    }
+  ],
+  "glossary": {
+    "limestone": "a kind of soft rock",
+    "dissolves": "slowly breaks apart and mixes into water",
+    "stalactite": "a stone icicle that hangs from a cave ceiling",
+    "salamander": "a small animal with wet skin, four legs, and a long tail"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is this article mostly about?",
+      "choices": [
+        "Why limestone is used to build houses",
+        "How caves form and what is inside them",
+        "How to find bats at night"
+      ],
+      "answer": 1,
+      "evidence": "p1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "info.cause_effect",
+      "prompt": "What makes the cracks in limestone grow into tunnels? Tap the sentence that tells.",
+      "answer": "p2.s5"
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "info.text_features",
+      "prompt": "Under which heading can you learn about stalagmites?",
+      "choices": [
+        "How Caves Form",
+        "Who Lives in a Cave?",
+        "Rock Icicles"
+      ],
+      "answer": 2,
+      "evidence": "p3.s1"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The Texas blind salamander uses its eyes to find food.",
+      "answer": "no",
+      "evidence": "p4.s5"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The biggest cave in Texas is as big as a football stadium.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Water \"dissolves\" the rock. What does dissolves mean?",
+      "word": "dissolves",
+      "choices": [
+        "freezes it into ice",
+        "slowly breaks it apart in water",
+        "makes it harder and shinier over time"
+      ],
+      "answer": 1,
+      "evidence": "p2"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why do guides ask visitors not to touch the rock?",
+      "choices": [
+        "Oil from hands can stop it from growing.",
+        "The rock is too hot to touch.",
+        "The salamanders might bite."
+      ],
+      "answer": 0,
+      "evidence": "p5.s4"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Tamales With Tía Rosa",
+  "genre": "realistic",
+  "icon": "🫔",
+  "lexile_estimate": 630,
+  "word_count": 269,
+  "skills": [
+    "craft.point_of_view",
+    "lit.setting",
+    "info.order",
+    "comp.evidence",
+    "vocab.context",
+    "comp.inference"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Every year on the day before Christmas, my whole family crowds into Tía Rosa's kitchen in San Antonio. The windows get foggy, the radio plays, and everybody talks at once. That is the day we make tamales."
+    },
+    {
+      "id": "p2",
+      "text": "This year, I was finally old enough to help. Tía Rosa tied an apron around me. It was so long that it almost reached my shoes. \"Today you are part of the tamale team, Marco,\" she said."
+    },
+    {
+      "id": "p3",
+      "text": "First, my cousins soaked the corn husks in warm water until they were soft and bendy. Next, Tía Rosa showed me how to spread masa on a husk. Masa is a soft dough made from corn. \"Not too thick, not too thin,\" she said. My first one looked like a lumpy pancake. Everyone laughed, and so did I."
+    },
+    {
+      "id": "p4",
+      "text": "Then my uncle added a spoonful of spicy pork to the middle. My job was to fold. I folded the sides in and then the bottom up, like wrapping a tiny present. After a while, my tamales started to look just like Tía Rosa's."
+    },
+    {
+      "id": "p5",
+      "text": "By the afternoon, we had made twelve dozen tamales. That is one hundred forty-four! The grown-ups stood them up in a giant pot to steam for hours. The whole house smelled like corn and spices."
+    },
+    {
+      "id": "p6",
+      "text": "I had marked one of my tamales with a tiny tear at the top of the husk. That night, at the long table, Tía Rosa picked that one. She took a bite and closed her eyes. \"This one is perfect,\" she said. I did not tell her who made it. I just smiled."
+    }
+  ],
+  "glossary": {
+    "husks": "the dry outside leaves of corn",
+    "masa": "a soft dough made from corn",
+    "steam": "to cook with the hot mist from boiling water"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "craft.point_of_view",
+      "prompt": "Who is telling this story?",
+      "choices": [
+        "Tía Rosa",
+        "A narrator outside the story",
+        "Marco, a boy in the family"
+      ],
+      "answer": 2,
+      "evidence": "p2.s4"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "lit.setting",
+      "prompt": "Tap the sentence that tells WHEN and WHERE the family makes tamales.",
+      "answer": "p1.s1"
+    },
+    {
+      "id": "q3",
+      "type": "sequence",
+      "skill": "info.order",
+      "prompt": "Put the tamale steps in order.",
+      "items": [
+        "Soak the corn husks.",
+        "Spread masa on a husk.",
+        "Add a spoonful of pork.",
+        "Fold the tamale.",
+        "Steam the tamales in a big pot."
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Marco's mom made the spicy pork.",
+      "answer": "not_said",
+      "evidence": "p4"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The family made one hundred forty-four tamales.",
+      "answer": "yes",
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What are corn \"husks\"?",
+      "word": "husks",
+      "choices": [
+        "big metal spoons used for stirring",
+        "the dry outside leaves of corn",
+        "small round plates"
+      ],
+      "answer": 1,
+      "evidence": "p3"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Marco smile at the end?",
+      "choices": [
+        "Tía Rosa loved a tamale he made.",
+        "He does not like tamales.",
+        "His cousin told a joke."
+      ],
+      "answer": 0,
+      "evidence": "p6.s1"
+    }
+  ]
+}

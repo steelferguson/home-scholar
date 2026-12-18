@@ -1,0 +1,130 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The New Kid From Monterrey",
+  "genre": "realistic",
+  "icon": "⚽",
+  "lexile_estimate": 610,
+  "word_count": 250,
+  "skills": [
+    "lit.setting",
+    "lit.character",
+    "comp.inference",
+    "comp.evidence",
+    "vocab.context",
+    "craft.point_of_view"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "On the first day after winter break, a new boy stood at the front of Mrs. Lopez's class. He held the straps of his backpack with both hands. \"This is Santi,\" Mrs. Lopez said. \"He just moved here from Monterrey, in Mexico.\""
+    },
+    {
+      "id": "p2",
+      "text": "Santi looked down at the floor. When Mrs. Lopez asked him to share something about himself, he only said, \"Hola,\" in a voice so soft that only the front row heard it."
+    },
+    {
+      "id": "p3",
+      "text": "Owen sat at the table next to Santi's. At recess, Owen saw Santi standing alone by the fence, watching a soccer game. Santi was bouncing on his toes, and his eyes followed the ball everywhere it went."
+    },
+    {
+      "id": "p4",
+      "text": "\"I think he wants to play,\" Owen said to his friend Kayla. \"Maybe he does not know how to ask.\" Owen jogged over and held out the ball. Then he pointed at the field and smiled."
+    },
+    {
+      "id": "p5",
+      "text": "Santi's face lit up. He took the ball, flicked it up with his foot, and bounced it on his knee five times without letting it touch the ground. The other kids stopped and stared."
+    },
+    {
+      "id": "p6",
+      "text": "\"Whoa!\" said Kayla. \"You have to be on our team!\" Santi grinned. For the rest of recess, he passed the ball, ran, and laughed. He did not need many English words to play soccer."
+    },
+    {
+      "id": "p7",
+      "text": "Back in class, Santi raised his hand for the first time. \"In Monterrey,\" he said slowly, \"I play soccer every day.\" Mrs. Lopez smiled. \"Then I think you will fit right in here,\" she said."
+    }
+  ],
+  "glossary": {
+    "straps": "long strips that hold something on",
+    "flicked": "moved with a quick, small push",
+    "grinned": "smiled a big smile"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.setting",
+      "prompt": "When does this story begin?",
+      "choices": [
+        "On the last day of school",
+        "On the first day after winter break",
+        "On a sunny Saturday morning in the spring"
+      ],
+      "answer": 1,
+      "evidence": "p1.s1"
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "skill": "lit.character",
+      "prompt": "How does Santi feel at the start of the story?",
+      "choices": [
+        "Shy and nervous",
+        "Angry and loud",
+        "Sleepy and bored"
+      ],
+      "answer": 0,
+      "evidence": "p2"
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "comp.inference",
+      "prompt": "Owen thinks Santi wants to play. Tap a sentence that is a clue.",
+      "answer": "p3.s3"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Santi was the best player on his old team in Monterrey.",
+      "answer": "not_said",
+      "evidence": "p7"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Santi bounced the ball on his knee five times.",
+      "answer": "yes",
+      "evidence": "p5.s2"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Santi \"grinned.\" What does grinned mean?",
+      "word": "grinned",
+      "choices": [
+        "frowned",
+        "shouted very loudly",
+        "smiled big"
+      ],
+      "answer": 2,
+      "evidence": "p6"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "craft.point_of_view",
+      "prompt": "Who is telling this story?",
+      "choices": [
+        "Santi, using I",
+        "Owen, using I",
+        "A narrator who is not in the story"
+      ],
+      "answer": 2,
+      "evidence": "p3"
+    }
+  ]
+}

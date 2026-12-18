@@ -1,0 +1,130 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Prairie Dog Towns",
+  "genre": "informational",
+  "icon": "🐿️",
+  "lexile_estimate": 626,
+  "word_count": 262,
+  "skills": [
+    "info.central_idea",
+    "info.text_features",
+    "info.cause_effect",
+    "comp.evidence",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "On the flat grasslands of the Texas Panhandle, you might see small brown animals standing up on their back legs, looking around. These are prairie dogs. They are not really dogs at all. They are a kind of ground squirrel. They got their name because their warning call sounds a little like a bark."
+    },
+    {
+      "id": "p2",
+      "text": "A Town Under the Ground. Prairie dogs live in big groups called towns. Under the grass, they dig long tunnels with many rooms. Some rooms are for sleeping, and some are nurseries for babies. Prairie dogs even dig a room just for going to the bathroom!"
+    },
+    {
+      "id": "p3",
+      "text": "Mounds and Lookouts. At each entrance, prairie dogs pile up dirt into a mound. The mound keeps rainwater from flooding the tunnels. It also makes a good lookout spot. A prairie dog stands on top and watches for hawks, coyotes, and snakes."
+    },
+    {
+      "id": "p4",
+      "text": "Calls for Danger. When a lookout sees danger, it gives a loud call. Scientists have learned that prairie dogs use different calls for different animals. A call for a hawk sounds different from a call for a coyote. When they hear the call, the other prairie dogs dive into their holes."
+    },
+    {
+      "id": "p5",
+      "text": "Friendly Greetings. Prairie dogs in the same family greet each other by touching their front teeth together. It looks a little like a kiss! They also groom each other's fur."
+    },
+    {
+      "id": "p6",
+      "text": "Helping the Grassland. Prairie dog digging mixes the soil and lets rain soak in. Other animals, like small owls, move into empty prairie dog holes. A prairie dog town is a busy place for more than just prairie dogs."
+    }
+  ],
+  "glossary": {
+    "grasslands": "wide, flat land covered with grass",
+    "nurseries": "rooms where babies are cared for",
+    "entrance": "a way to go in",
+    "groom": "to clean and brush"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is this article mostly about?",
+      "choices": [
+        "Why hawks hunt in Texas",
+        "How prairie dogs live together in towns",
+        "How to keep a prairie dog as a pet"
+      ],
+      "answer": 1,
+      "evidence": "p2"
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "skill": "info.text_features",
+      "prompt": "Which heading helps you learn how prairie dogs warn each other?",
+      "choices": [
+        "Friendly Greetings",
+        "Mounds and Lookouts",
+        "Calls for Danger"
+      ],
+      "answer": 2,
+      "evidence": "p4.s1"
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "info.cause_effect",
+      "prompt": "Why do prairie dogs build mounds? Tap a sentence that tells.",
+      "answer": [
+        "p3.s3",
+        "p3.s4"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Prairie dogs eat insects and worms.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Prairie dogs are a kind of small dog.",
+      "answer": "no",
+      "evidence": "p1.s3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Prairie dogs \"groom\" each other's fur. What does groom mean?",
+      "word": "groom",
+      "choices": [
+        "clean and brush",
+        "dig and bury",
+        "chase and bite at each other"
+      ],
+      "answer": 0,
+      "evidence": "p5"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "A lookout sees a hawk and calls. What will the other prairie dogs most likely do next?",
+      "choices": [
+        "Touch their front teeth together",
+        "Dive into their holes",
+        "Build a new mound"
+      ],
+      "answer": 1,
+      "evidence": "p4.s5"
+    }
+  ]
+}

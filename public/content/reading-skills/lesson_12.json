@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Word Clues",
+  "unit": "Reading Detective",
+  "skills": [
+    "vocab.context"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## A word you do not know\n\nGood readers do not skip a new word. They look **around** it for clues.\n\nThe words nearby can tell you what it means. 🔍"
+    },
+    {
+      "type": "text",
+      "md": "## Kinds of word clues\n\n**It tells you:** A **burrow** is a hole where an animal lives.\n\n**Examples:** Some **reptiles**, like snakes and lizards, have scales.\n\n**The opposite:** The puppy was **timid**, not brave at all.\n\n**What happens:** Ivan was **drenched**. Water dripped from his hair."
+    },
+    {
+      "type": "text",
+      "md": "## Watch a detective\n\n> The trail was so **steep** that we had to grab rocks to climb up. Going down, we slid on our shoes.\n\nWe had to grab rocks to climb, and we slid going down. So **steep** must mean *going up or down very sharply*, like a hill that is hard to climb."
+    },
+    {
+      "type": "quiz",
+      "md": "> Ivan was **drenched**. Water dripped from his hair and clothes.",
+      "question": "What does drenched mean?",
+      "choices": [
+        "very wet",
+        "very tired",
+        "very hungry"
+      ],
+      "answer": 0,
+      "explain": "Water dripping from his hair and clothes is the clue.",
+      "skill": "vocab.context"
+    },
+    {
+      "type": "widget",
+      "widget": "proof-finder",
+      "md": "Tap the sentence with the clue for each word.",
+      "props": {
+        "title": "Fox Kits",
+        "sentences": [
+          "A fox had four kits in the spring.",
+          "Kits are baby foxes.",
+          "They stayed in the den, a hole under a log.",
+          "The mother fox was very cautious.",
+          "She looked all around for danger before she left the den."
+        ],
+        "questions": [
+          {
+            "ask": "What are kits? Tap the clue.",
+            "proof": 1,
+            "answer": "Baby foxes."
+          },
+          {
+            "ask": "What is a den? Tap the clue.",
+            "proof": 2,
+            "answer": "A hole where the foxes live."
+          },
+          {
+            "ask": "What does cautious mean? Tap the clue.",
+            "proof": 4,
+            "answer": "Careful, always watching for danger."
+          }
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "The clue is usually close to the word."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "In \"Fox Kits,\" what does cautious mean?",
+      "choices": [
+        "sleepy",
+        "careful",
+        "loud"
+      ],
+      "answer": 1,
+      "explain": "She looked all around for danger. That is being careful.",
+      "skill": "vocab.context"
+    },
+    {
+      "type": "quiz",
+      "md": "> The puppy was **timid**, not brave at all. It hid behind Gran's legs.",
+      "question": "What does timid mean?",
+      "choices": [
+        "big and strong",
+        "fast and wild",
+        "shy and scared"
+      ],
+      "answer": 2,
+      "explain": "\"Not brave\" and hiding are the clues.",
+      "skill": "vocab.context"
+    },
+    {
+      "type": "quiz",
+      "question": "You find a word you do not know. What should you do first?",
+      "choices": [
+        "Read the words around it for clues.",
+        "Skip the whole page.",
+        "Make up any meaning."
+      ],
+      "answer": 0,
+      "explain": "The words around it are your clues.",
+      "skill": "vocab.context"
+    },
+    {
+      "type": "text",
+      "md": "## Remember 🔎\n\nNew word? Read **around** it.\n\nLook for a meaning, an example, an opposite, or what happens."
+    }
+  ]
+}

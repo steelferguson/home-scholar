@@ -1,0 +1,133 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "One Snow Day, Two Stories",
+  "genre": "paired",
+  "icon": "⛄",
+  "lexile_estimate": 686,
+  "word_count": 262,
+  "skills": [
+    "craft.point_of_view",
+    "comp.compare_texts",
+    "comp.evidence",
+    "vocab.context",
+    "lit.setting"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Text 1: The Best Day Ever, by Nate"
+    },
+    {
+      "id": "p2",
+      "text": "When I looked out the window and saw snow, I screamed so loud that Dad spilled his coffee. It almost never snows in Austin! School was closed, and I got dressed in about ten seconds."
+    },
+    {
+      "id": "p3",
+      "text": "My sister and I built a snowman. He was short and lumpy, but I gave him a carrot nose and two buttons for eyes. I named him Sir Chilly. Then I threw about one hundred snowballs. My fingers turned red, but I did not care."
+    },
+    {
+      "id": "p4",
+      "text": "That night, I looked out the window at Sir Chilly. I hoped he would still be there in the morning. That was the best day ever."
+    },
+    {
+      "id": "p5",
+      "text": "Text 2: The Coldest Day Ever, by Ivy"
+    },
+    {
+      "id": "p6",
+      "text": "When I woke up, my brother was screaming like a fire alarm. I looked outside. Snow. I like snow in pictures, but I do not like being cold."
+    },
+    {
+      "id": "p7",
+      "text": "Nate made me help build a snowman. It was lumpy, and it leaned to one side like it was tired. Then Nate threw snowballs at me, and one went down the back of my coat. Brrr! I went inside, wrapped up in a blanket, and read a book by the heater. Later, I drew a picture of the snowman. In my picture, he looked much better than in real life."
+    },
+    {
+      "id": "p8",
+      "text": "The next morning, the snow was melting, and Sir Chilly was just a puddle with a carrot in it. Nate was sad. I was not. But I still have my picture of Sir Chilly, so he can stay in my sketchbook forever."
+    }
+  ],
+  "glossary": {
+    "lumpy": "full of bumps",
+    "leaned": "tipped to one side",
+    "heater": "a machine that warms a room"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "craft.point_of_view",
+      "prompt": "Who tells Text 1?",
+      "choices": [
+        "Ivy",
+        "Dad, who spilled his coffee",
+        "Nate"
+      ],
+      "answer": 2,
+      "evidence": "p1"
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "skill": "comp.compare_texts",
+      "prompt": "How do Nate and Ivy feel about the snow day?",
+      "choices": [
+        "They are both scared of it.",
+        "Nate loves it, but Ivy does not like the cold.",
+        "They both love it."
+      ],
+      "answer": 1,
+      "evidence": "p6.s4"
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "craft.point_of_view",
+      "prompt": "Text 2: Tap a sentence that shows how Ivy feels about the cold.",
+      "answer": "p6.s4"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Both texts tell about the same snowman.",
+      "answer": "yes",
+      "evidence": "p7.s1"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mom made hot cocoa for the kids.",
+      "answer": "not_said",
+      "evidence": "p7"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The snowman \"leaned\" to one side. What does leaned mean?",
+      "word": "leaned",
+      "choices": [
+        "tipped",
+        "melted",
+        "slept"
+      ],
+      "answer": 0,
+      "evidence": "p7"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "lit.setting",
+      "prompt": "Where do Nate and Ivy live?",
+      "choices": [
+        "In Alaska",
+        "In Austin",
+        "In the mountains"
+      ],
+      "answer": 1,
+      "evidence": "p2.s2"
+    }
+  ]
+}

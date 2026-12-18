@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Text Features",
+  "unit": "Reading Detective",
+  "skills": [
+    "info.text_features",
+    "comp.evidence"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Help from the page\n\nNonfiction gives you help besides the sentences. These are **text features**:\n\n**Heading:** a title for one part. It tells what that part is about.\n\n**Bold word:** a dark word that is important.\n\n**Caption:** words by a picture that tell about it.\n\n**Diagram:** a drawing with labels that name the parts."
+    },
+    {
+      "type": "text",
+      "md": "## Bats at Night\n\n🦇 🦇 🦇\n\n*A bat hangs upside down to rest.*\n\n### What Bats Eat\n\nMany bats eat insects. One bat can catch hundreds of bugs in one night.\n\n### How Bats Find Food\n\nBats use **echolocation**. That means finding things by sound. They make sounds, and the sounds bounce back from bugs."
+    },
+    {
+      "type": "text",
+      "md": "## Watch a detective\n\n> *A bat hangs upside down to rest.*\n\nThis line sits right by the bat picture, so it is the **caption**. It tells about the picture.\n\n> ### How Bats Find Food\n\nThis **heading** tells me what that part is about. If I want to know how bats find food, I read that part."
+    },
+    {
+      "type": "quiz",
+      "md": "## Bats at Night\n\n🦇 🦇 🦇\n\n*A bat hangs upside down to rest.*\n\n### What Bats Eat\n\nMany bats eat insects. One bat can catch hundreds of bugs in one night.\n\n### How Bats Find Food\n\nBats use **echolocation**. That means finding things by sound. They make sounds, and the sounds bounce back from bugs.",
+      "question": "In \"Bats at Night,\" which one is a heading?",
+      "choices": [
+        "What Bats Eat",
+        "Many bats eat insects.",
+        "echolocation"
+      ],
+      "answer": 0,
+      "explain": "A heading is a little title for one part.",
+      "skill": "info.text_features"
+    },
+    {
+      "type": "quiz",
+      "md": "## Bats at Night\n\n🦇 🦇 🦇\n\n*A bat hangs upside down to rest.*\n\n### What Bats Eat\n\nMany bats eat insects. One bat can catch hundreds of bugs in one night.\n\n### How Bats Find Food\n\nBats use **echolocation**. That means finding things by sound. They make sounds, and the sounds bounce back from bugs.",
+      "question": "Which one is the caption?",
+      "choices": [
+        "How Bats Find Food",
+        "Bats use echolocation.",
+        "A bat hangs upside down to rest."
+      ],
+      "answer": 2,
+      "explain": "It sits by the picture and tells about it.",
+      "skill": "info.text_features"
+    },
+    {
+      "type": "quiz",
+      "md": "## Bats at Night\n\n🦇 🦇 🦇\n\n*A bat hangs upside down to rest.*\n\n### What Bats Eat\n\nMany bats eat insects. One bat can catch hundreds of bugs in one night.\n\n### How Bats Find Food\n\nBats use **echolocation**. That means finding things by sound. They make sounds, and the sounds bounce back from bugs.",
+      "question": "You want to learn how bats find bugs. Which heading do you look under?",
+      "choices": [
+        "What Bats Eat",
+        "How Bats Find Food"
+      ],
+      "answer": 1,
+      "explain": "The heading tells you what that part is about.",
+      "skill": "info.text_features"
+    },
+    {
+      "type": "quiz",
+      "question": "Why is echolocation in bold?",
+      "choices": [
+        "It is the name of one bat.",
+        "It is a funny word.",
+        "It is an important word."
+      ],
+      "answer": 2,
+      "explain": "Bold words are important words. The text tells what it means.",
+      "skill": "info.text_features"
+    },
+    {
+      "type": "widget",
+      "widget": "label-diagram",
+      "md": "## Diagram\n\nA **diagram** is a drawing with labels. Tap a **?**, then pick its label.",
+      "props": {
+        "diagram": "plant",
+        "mode": "label"
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap a ? on the drawing, then tap its name."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which feature names the parts of a drawing?",
+      "choices": [
+        "a caption",
+        "a diagram with labels",
+        "a heading"
+      ],
+      "answer": 1,
+      "explain": "A diagram has labels that name the parts.",
+      "skill": "info.text_features"
+    },
+    {
+      "type": "widget",
+      "widget": "proof-finder",
+      "md": "Back to the bats. Is each sentence **in the text** or **not in the text**?",
+      "props": {
+        "title": "Bats at Night",
+        "mode": "sort",
+        "sentences": [
+          "Many bats eat insects.",
+          "One bat can catch hundreds of bugs in one night.",
+          "Bats use echolocation.",
+          "They make sounds, and the sounds bounce back from bugs."
+        ],
+        "statements": [
+          {
+            "text": "Bats eat insects.",
+            "inText": true,
+            "proof": 0
+          },
+          {
+            "text": "Bats live in caves in Texas.",
+            "inText": false,
+            "why": "Right! Some bats do, but THIS text does not say it. Stick to the text."
+          },
+          {
+            "text": "Bats find bugs with sound.",
+            "inText": true,
+            "proof": [
+              2,
+              3
+            ]
+          },
+          {
+            "text": "Bats can catch bugs with their wings.",
+            "inText": false,
+            "why": "Right! It might be true, but the text never says it."
+          }
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Sort every sentence. Look back at the bat text."
+      }
+    },
+    {
+      "type": "text",
+      "md": "## Remember 🔎\n\n**Headings** tell what a part is about. **Bold** words are important. **Captions** tell about pictures. **Diagrams** name parts.\n\nThey are all part of the text, so they can be proof, too!"
+    }
+  ]
+}

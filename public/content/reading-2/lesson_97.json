@@ -1,0 +1,171 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Lemonade Stand",
+  "genre": "play",
+  "icon": "🍋",
+  "lexile_estimate": 606,
+  "word_count": 287,
+  "skills": [
+    "lit.setting",
+    "lit.drama",
+    "comp.predict",
+    "lit.plot",
+    "comp.evidence",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "CHARACTERS: ZOE, age eight. MILO, her little brother, age six. MR. PATEL, their neighbor."
+    },
+    {
+      "id": "p2",
+      "text": "SETTING: The sidewalk in front of Zoe and Milo's house, on a hot Saturday in July. A small table holds a jug of lemonade, a stack of cups, and a sign that says LEMONADE 25 CENTS."
+    },
+    {
+      "id": "p3",
+      "text": "ZOE: (fanning her face with the sign) It is so hot today. Everyone will want a cold drink."
+    },
+    {
+      "id": "p4",
+      "text": "MILO: (counting the cups) We have twenty cups. If we sell them all, we can buy the red kite at the hardware store!"
+    },
+    {
+      "id": "p5",
+      "text": "(An hour passes. Nobody comes. A dog walks by, sniffs the table, and trots away.)"
+    },
+    {
+      "id": "p6",
+      "text": "MILO: (flopping down on the curb) Nobody is coming. I predict we will not sell one single cup."
+    },
+    {
+      "id": "p7",
+      "text": "ZOE: (looking down the street) Wait. Look at the corner. Lots of people are walking toward the park. They are going to the baseball field, not down our street."
+    },
+    {
+      "id": "p8",
+      "text": "MILO: So the people are over there, and our stand is over here."
+    },
+    {
+      "id": "p9",
+      "text": "ZOE: Exactly! Grab the other end of the table. Let's move it to the park gate."
+    },
+    {
+      "id": "p10",
+      "text": "(They carry the table to the corner. MR. PATEL walks up, wiping his forehead.)"
+    },
+    {
+      "id": "p11",
+      "text": "MR. PATEL: Lemonade! Just what I need. (He takes a sip.) Delicious. But on a day this hot, it might be even better with ice."
+    },
+    {
+      "id": "p12",
+      "text": "ZOE: (snapping her fingers) Milo, run home and get the ice from the freezer!"
+    },
+    {
+      "id": "p13",
+      "text": "(MILO runs off and comes back with a bag of ice. Soon a long line of baseball fans stretches down the sidewalk.)"
+    },
+    {
+      "id": "p14",
+      "text": "MILO: (holding up the empty jug) That was the last cup! Zoe, I was wrong. We sold all twenty!"
+    },
+    {
+      "id": "p15",
+      "text": "ZOE: (grinning) Next time, we set up where the people are."
+    }
+  ],
+  "glossary": {
+    "curb": "the edge of a sidewalk, next to the street",
+    "forehead": "the part of your face above your eyes",
+    "delicious": "very tasty"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.setting",
+      "prompt": "When does this play take place?",
+      "choices": [
+        "On a cold winter night",
+        "On a hot Saturday in July",
+        "On a rainy school day"
+      ],
+      "answer": 1,
+      "evidence": "p2.s1"
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "skill": "lit.drama",
+      "prompt": "In a play, the words in ( ) tell what the actors do. What does Milo do when he says nobody is coming?",
+      "choices": [
+        "He counts the cups.",
+        "He runs home for ice.",
+        "He flops down on the curb."
+      ],
+      "answer": 2,
+      "evidence": "p6"
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "comp.predict",
+      "prompt": "Milo predicted they would not sell one cup. Tap a sentence that shows his prediction was wrong.",
+      "answer": [
+        "p14.s2",
+        "p14.s3",
+        "p14.s1"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "lit.plot",
+      "prompt": "Why did nobody buy lemonade at first?",
+      "choices": [
+        "The people were walking to the park, not down their street.",
+        "The lemonade was too sour.",
+        "The lemonade cost too much."
+      ],
+      "answer": 0,
+      "evidence": "p7"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mr. Patel was on his way to the baseball game.",
+      "answer": "not_said",
+      "evidence": "p10"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Mr. Patel says the lemonade is \"delicious.\" What does delicious mean?",
+      "word": "delicious",
+      "choices": [
+        "very cold",
+        "very tasty",
+        "too sour to drink"
+      ],
+      "answer": 1,
+      "evidence": "p11"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "What will Zoe and Milo most likely do with their money?",
+      "choices": [
+        "Buy a new table",
+        "Give it to Mr. Patel",
+        "Buy the red kite"
+      ],
+      "answer": 2,
+      "evidence": "p4.s2"
+    }
+  ]
+}

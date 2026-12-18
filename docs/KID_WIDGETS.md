@@ -1051,3 +1051,66 @@ and question step (quiz `say` reads the choices); a final `## Try it at
 home` step; registered widgets, valid props, reachable goals with hints;
 answer positions spread out; no em dash; no current officeholders by name.
 Run `node --test tests/social-widgets.test.js tests/social-content.test.js`.
+
+## Reading widgets
+
+Two widgets for the Reading Detective course (`reading-skills`,
+`scripts/seed_reading_skills.sql`), built for one habit: answer from the
+text, not from imagination. Both show a tiny text (2 to 8 sentences) as
+tappable sentences and ask him to point at proof.
+
+They are **silent by design**. He does the reading, so neither widget
+speaks a sentence, a statement or a choice, and the course's steps carry no
+`say`. Keep goal `hint`s free of widget text: a tap on a locked Next speaks
+the hint aloud (`tests/reading-skills-content.test.js` checks this).
+
+Code lives in `src/components/visual/widgets/kids/reading/`, with one
+component registry (`READING_WIDGETS` in `index.js`, spread into
+`widgets/index.js`) and one logic registry (`READING_LOGIC` in `logic.js`,
+spread into `KID_WIDGET_LOGIC` in `kids/goals.js`).
+
+| File | What it is |
+|---|---|
+| `text.js` | Shared prop checks: sentences, sentence indexes, choices |
+| `ShortText.jsx` | The tiny text as tappable sentences, plus prompt and feedback lines |
+| `proofFinder.js` + `ProofFinder.jsx` | `proof-finder` |
+| `clueAndKnow.js` + `ClueAndKnow.jsx` | `clue-and-know` |
+
+Both widgets never lock out: a wrong tap only wiggles, and after two misses
+on an item the right sentence or choice is shown so he can finish. Goals:
+`done` (every item finished) or `count` (`value` items finished).
+
+### `proof-finder`
+
+Props: `title` (optional), `sentences` (2 to 8 strings), `mode`.
+
+- `mode: "find"` (default): `questions`, 1 to 4 of `{ ask, proof, answer? }`.
+  `proof` is a sentence index or a list of them (any one counts). `answer`
+  is optional text shown once the proof is found.
+- `mode: "sort"`: `statements`, 2 to 8 of `{ text, inText, proof?, why? }`.
+  He sorts each into "In the text" or "Not in the text". `inText: true`
+  needs `proof` (it lights up when sorted); a made-up statement has no
+  `proof`. `why` is shown after a sort. There must be some of each kind.
+
+### `clue-and-know`
+
+Props: `title` (optional), `sentences`, `puzzles` (1 to 3) of
+`{ ask, clue, know?, so, madeUp?, why? }`. Each puzzle has three stages:
+tap the clue sentence (`clue`, an index or list), pick what you already
+know that goes with it (`know: { choices, answer }`, optional), then pick
+what you can figure out (`so: { choices, answer }`). `madeUp` lists wrong
+`so` choices that sound fine but have no clue in the text; picking one
+gets the message "no clue in the text points to it". `why` is shown when
+the puzzle is solved.
+
+### Reading content checks
+
+`tests/reading-widgets.test.js` covers the logic (perfect and stubborn
+runs, reveals, validation). `tests/reading-skills-content.test.js` checks
+every `public/content/reading-skills` lesson: in the seed with its title;
+kid theme; no `say` anywhere; only the reading widgets and `label-diagram`;
+a worked example before practice; quiz skills from the skill map; answer
+positions spread out; every widget goal reachable by a perfect and a
+stubborn run; hints that do not quote the text; sort widgets with at least
+two made-up statements, each with a `why`; no em dash.
+Run `node --test tests/reading-widgets.test.js tests/reading-skills-content.test.js`.
