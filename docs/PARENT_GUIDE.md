@@ -152,6 +152,60 @@ to 42 practice revising: a weak draft to fix up, a draft that needs juicy
 details, and **Make My Story Better**, where your child picks one of their own
 earlier typed pieces (or one on paper) and improves it. The piece you review
 shows the draft they started from under the prompt.
+## Printables
+
+For off-screen days, paper practice and the handwriting block. On the
+**Parent** page, tap **Printables**. It sits behind the same family password
+as the rest of the parent page. Pick a kind of sheet, set it up, check the
+preview, then tap **Print** (or Cmd+P / Ctrl+P). In the print dialog choose
+US Letter at 100% ("Actual size"). Only the sheets print: black on white
+(pictures keep their app colors, and read fine on a black and white
+printer), a name and date line on every page, and the answer key or the
+grown-up's page always last, so you can tear it off.
+
+- **Math worksheet.** Tick one or more skills (the same problem makers the
+  app uses: place value, adding and subtracting, missing numbers, story
+  problems, clocks, coins, rulers, graphs, fractions, shapes), a level (1
+  easiest to 4) and how many problems (4 to 30). Problems never split across
+  pages and each has a line or box to write in. Several skills take turns.
+- **Personalized math.** The same, built from your child's math skills that
+  are being learned (level 1), practiced (level 2) or due for a review
+  (level 3). If the app cannot read their progress it says so; use the Math
+  worksheet instead.
+- **Fact sheet.** Adding and taking away (single digits, or to 20), times
+  tables and dividing (tick the tables). Up and down, 30 to a page, or a
+  **mad minute**: 60 facts on one page, time one minute, then let them finish.
+- **Fact grid.** The 0 to 10 addition or times grid: blank, some squares
+  filled in as hints, or filled in as a chart to keep.
+- **Spelling.** Pick the Word Work week. A **word list**, a **look, cover,
+  write, check** sheet, or a **test** with ten numbered lines and a second
+  page for you: each word in a sentence to read aloud.
+- **Handwriting.** Three line paper (top line, dotted middle line, baseline)
+  with grey letters to trace, each traced line followed by an empty one to
+  copy it on. Trace letters (type the letters you want, such as
+  "Aa Bb Cc"), the week's spelling words, or a sentence you type; or print
+  blank lined paper. The letters are print (manuscript) in a plain font, and
+  the dotted line sits where its small letters reach, a little above the
+  middle. There is no cursive tracing yet: a real school cursive needs a
+  font the app does not include. For cursive, print blank paper (its dotted
+  line is in the middle) and copy from a cursive chart.
+- **Reading passage.** Any of the 90 Reading passages by number (Previous
+  and Next to browse), with its "words to know", then the questions on their
+  own page: circle the answer, underline the sentence that proves it, number
+  events in order, or write a few lines. The key is the last page.
+- **Reading log.** A week of real-book reading (Monday to Sunday): book,
+  minutes, stars to color, and a box for your initials.
+- **Book report.** One page: title, author, characters, setting, beginning,
+  middle and end, and a box to write or draw the favorite part.
+- **Weekly plan.** Your child's week as a checklist, subjects down the side
+  and Monday to Friday across, from their plan template (the default plan
+  if it cannot be read).
+
+Every sheet made from random problems shows a **sheet number** in its
+footer. Type that number into **Sheet number** (with the same settings) to
+print exactly the same sheet again, for example a clean copy or a retest.
+**New problems** makes a fresh sheet. The page address keeps the settings,
+so a bookmark reopens the same sheet.
 
 ## Off-screen work each day
 
