@@ -11,7 +11,7 @@ import Compose from '../skill/displays/Compose'
 import Estimate from '../skill/displays/Estimate'
 import { ChoicePicture } from '../skill/SkillDisplay'
 import { fmt } from '../../lib/mathgen/item.js'
-import { mathSheet, paperPrompt, LETTERS } from '../../lib/printables/math.js'
+import { mathSheet, paperPrompt, stackedChoices, pairedChoices, LETTERS } from '../../lib/printables/math.js'
 import { factSheet, factGrid, factText } from '../../lib/printables/facts.js'
 import { signOf } from '../../lib/mathFacts.js'
 import { Pages } from './Page'
@@ -75,7 +75,8 @@ function Answer({ item }) {
   if (item.answerType === 'choice') {
     const pics = item.choices.some(c => c.display)
     const long = item.choices.some(c => (c.text || '').length > 16)
-    return <div className={`ps-choices${long && item.choices.length > 2 ? ' ps-grid' : ''}`}>
+    const layout = stackedChoices(item) ? (pairedChoices(item) ? ' ps-grid' : ' ps-stack') : long && item.choices.length > 2 ? ' ps-grid' : ''
+    return <div className={`ps-choices${layout}`}>
       {item.choices.map((c, i) => <span key={i} className={pics ? 'ps-choice-pic' : ''}><b>{LETTERS[i]})</b>{c.display ? <ChoicePicture display={c.display} /> : null}{c.text}</span>)}
     </div>
   }

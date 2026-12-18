@@ -14,7 +14,8 @@ export const LETTERS = ['a', 'b', 'c', 'd', 'e', 'f']
 // with the same picture and question is the same problem whatever its
 // choices, so a sheet never shows one twice (a tiny item space at level 1
 // may make the sheet a little shorter instead).
-const samePaper = item => JSON.stringify([item.prompt, item.display, item.display ? null : item.choices?.map(c => c.text ?? c.display).sort()])
+// A scene is only a label ("Earning money"), so its choices tell problems apart.
+const samePaper = item => JSON.stringify([item.prompt, item.display, item.display && item.display.kind !== 'scene' ? null : item.choices?.map(c => c.text ?? c.display).sort()])
 export function mathProblems(entries, count, seed) {
   const ready = (entries || []).filter(e => hasSkill(e?.skill)).map(e => ({ skill: e.skill, level: clampLevel(e.level) }))
   if (!ready.length) return []
@@ -31,8 +32,18 @@ export function mathProblems(entries, count, seed) {
   return items
 }
 
+// Letters across all the numbers to put in order ("one fourth" is long).
+const orderText = item => (item.choices || []).reduce((sum, c) => sum + String(c.text ?? '').length + 2, 0)
 const pictureChoices = item => item.answerType === 'choice' && item.choices.some(c => c.display)
 const shortChoices = item => item.answerType === 'choice' && item.choices.every(c => (c.text || '').length <= 9)
+const choiceText = item => item.choices.reduce((sum, c) => sum + (c.text || '').length + 4, 0)
+// Four short words ("triangle", "quadrilateral") go two by two.
+export const pairedChoices = item => item.choices.length === 4 && item.choices.every(c => (c.text || '').length <= 14)
+// Word choices under a picture that fits half the width ("a square and a
+// triangle") go in a short column, so two of these problems share a row.
+const STACK_KINDS = new Set(['area', 'compose', 'estimate'])
+export const stackedChoices = item => item.answerType === 'choice' && STACK_KINDS.has(item.display?.kind)
+  && !pictureChoices(item) && !shortChoices(item) && item.choices.length <= 4 && item.choices.every(c => (c.text || '').length <= 26)
 
 // How much paper a problem needs: { span: 1 (half the width) | 2, height }
 // in inches. Heights include the problem's prompt, its picture, room to
@@ -41,11 +52,11 @@ export function problemSize(item) {
   const d = item.display
   let span = 1, height = 1.45
   switch (d?.kind) {
-    case 'vertical': height = 1.5 + 0.42 * (d.rows?.length || 2); break
+    case 'vertical': { const rows = d.rows?.length || 2; height = rows > 2 ? 1.4 + 0.35 * rows : 1.5 + 0.42 * rows; break }
     case 'equation': case 'compare': height = 1.45; break
     case 'text': height = 1.6; break
     case 'sequence': span = 2; height = 1.35; break
-    case 'order': height = 1.6; break
+    case 'order': if (orderText(item) > 18) { span = 2; height = 1.75 } else height = 1.6; break
     case 'number_line': span = 2; height = 2.25; break
     case 'pairs': height = 2.3; break
     case 'story': span = 2; height = 1.9; break
@@ -59,23 +70,41 @@ export function problemSize(item) {
     case 'fraction': if (d.wholes > 1) { span = 2; height = 2.5 } else height = d.also ? 3.35 : 2.7; break
     case 'polygon': case 'solid': height = 2.8; break
     case 'base_ten': if (d.hundreds > 0) { span = 2; height = 2.95 } else height = 2.5; break
+    case 'area': if ((d.shapes?.length || 1) > 1) span = 2; height = 2.45; break
+    case 'compose': height = 2.8; break
+    case 'estimate': height = 2.45; break
     default: height = 1.3
   }
   if (item.answerType === 'choice') {
     if (pictureChoices(item)) { span = 2; height += 1.35 }
     else if (shortChoices(item)) height += 0.1 // they replace the answer line
+    else if (stackedChoices(item)) height += 0.3 * (pairedChoices(item) ? 2 : item.choices.length)
+    else if (span === 1 && choiceText(item) <= 30) height += 0.35 // one line across half the page
     else { span = 2; height += item.choices.some(c => (c.text || '').length > 16) ? 0.75 : 0.45 }
   }
-  if (span === 1 && item.prompt.length > 34) height += 0.25
+  if (span === 1 && item.prompt.length > 34) height += item.prompt.length > 66 ? 0.45 : 0.25
   return { span, height: Math.round(height * 100) / 100 }
+}
+
+// A picture choice in words, so the key says which picture is right.
+const SOLIDS = { cube: 'cube', rect_prism: 'rectangular prism', tri_prism: 'triangular prism', cylinder: 'cylinder', cone: 'cone', sphere: 'sphere', pyramid: 'pyramid' }
+export function pictureWords(d) {
+  if (!d) return ''
+  if (d.kind === 'fraction') return `${d.parts}${d.unequal ? ' unequal' : ' equal'} parts${d.shaded ? `, ${d.shaded} shaded` : ''}`
+  if (d.kind === 'polygon') return `${d.sides} sides`
+  if (d.kind === 'solid') return SOLIDS[d.solid] || String(d.solid).replace(/_/g, ' ')
+  if (d.kind === 'compose') return `the shape of ${(d.pieces || []).length} pieces`
+  return ''
 }
 
 // The answer as the key prints it: "31", "1:30 (d)", "28¢", "49, 56, 89".
 export function keyAnswer(item) {
   if (item.answerType === 'choice') {
     const letter = LETTERS[item.answer]
-    const text = item.choices[item.answer]?.text
-    return text ? `${letter}) ${text}` : `${letter}`
+    const choice = item.choices[item.answer]
+    if (choice?.text) return `${letter}) ${choice.text}`
+    const what = pictureWords(choice?.display)
+    return what ? `${letter}) ${what}` : `${letter}`
   }
   const label = answerLabel(item)
   return item.unit ? `${label} ${item.unit}` : label
