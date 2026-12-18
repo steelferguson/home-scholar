@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Past, Present, Future",
+  "skills": [
+    "gram.tense"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Verbs tell when\n\n- **Past** (it already happened): I walked.\n- **Present** (it happens now): I walk.\n- **Future** (it will happen): I will walk.",
+      "say": "Verbs tell when Past (it already happened): I walked. Present (it happens now): I walk. Future (it will happen): I will walk."
+    },
+    {
+      "type": "text",
+      "md": "Many verbs add **ed** for the past: jump, jumped.\n\nSome verbs change: run, **ran**. eat, **ate**. go, **went**.",
+      "say": "Many verbs add ed for the past: jump, jumped. Some verbs change: run, ran. eat, ate. go, went."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "When does it happen?",
+      "say": "When does it happen?",
+      "props": {
+        "bins": [
+          {
+            "id": "past",
+            "label": "Past",
+            "emoji": "⏪"
+          },
+          {
+            "id": "now",
+            "label": "Now",
+            "emoji": "▶️"
+          },
+          {
+            "id": "future",
+            "label": "Future",
+            "emoji": "⏩"
+          }
+        ],
+        "cards": [
+          {
+            "label": "played",
+            "bin": "past"
+          },
+          {
+            "label": "plays",
+            "bin": "now"
+          },
+          {
+            "label": "will play",
+            "bin": "future"
+          },
+          {
+            "label": "ate",
+            "bin": "past",
+            "why": "Eat changes in the past: ate."
+          },
+          {
+            "label": "eats",
+            "bin": "now"
+          },
+          {
+            "label": "will eat",
+            "bin": "future"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      }
+    },
+    {
+      "type": "text",
+      "md": "Clue words help:\n\n- **yesterday** and **last week** mean the past\n- **now** means the present\n- **tomorrow** and **next week** mean the future",
+      "say": "Clue words help: yesterday and last week mean the past now means the present tomorrow and next week mean the future"
+    },
+    {
+      "type": "quiz",
+      "question": "Which word fits? \"Yesterday I ... soccer.\"",
+      "choices": [
+        "play",
+        "played",
+        "will play"
+      ],
+      "answer": 1,
+      "explain": "Yesterday is in the past: played.",
+      "skill": "gram.tense",
+      "say": "Which word fits? \"Yesterday I ... soccer.\" play, played, or will play?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which word fits? \"Tomorrow we ... a cake.\"",
+      "choices": [
+        "baked",
+        "will bake"
+      ],
+      "answer": 1,
+      "explain": "Tomorrow is in the future: will bake.",
+      "skill": "gram.tense",
+      "say": "Which word fits? \"Tomorrow we ... a cake.\" baked or will bake?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which one tells about the past?",
+      "choices": [
+        "She swims.",
+        "She swam.",
+        "She will swim."
+      ],
+      "answer": 1,
+      "explain": "Swim changes in the past: swam.",
+      "skill": "gram.tense",
+      "say": "Which one tells about the past? She swims., She swam., or She will swim.?"
+    }
+  ]
+}

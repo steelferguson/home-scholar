@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Long Ago Words",
+  "icon": "🔤",
+  "lang": "en",
+  "unit": "Long Ago",
+  "kind": "words",
+  "skills": [
+    "soc.hist.time-words",
+    "soc.hist.timelines",
+    "soc.hist.then-now",
+    "soc.hist.figures",
+    "soc.hist.holidays"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "past"
+    },
+    {
+      "es": "present"
+    },
+    {
+      "es": "future"
+    },
+    {
+      "es": "timeline"
+    },
+    {
+      "es": "slate"
+    },
+    {
+      "es": "holiday"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "soc.hist.time-words",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "past"
+          },
+          "right": {
+            "emoji": "⏪",
+            "label": "already happened"
+          }
+        },
+        {
+          "left": {
+            "label": "present"
+          },
+          "right": {
+            "emoji": "⏺️",
+            "label": "happening now"
+          }
+        },
+        {
+          "left": {
+            "label": "future"
+          },
+          "right": {
+            "emoji": "⏩",
+            "label": "has not happened yet"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.hist.then-now",
+      "prompt": "Match each long ago word to its picture.",
+      "pairs": [
+        {
+          "left": {
+            "label": "slate"
+          },
+          "right": {
+            "emoji": "🪨"
+          }
+        },
+        {
+          "left": {
+            "label": "wagon"
+          },
+          "right": {
+            "emoji": "🐎"
+          }
+        },
+        {
+          "left": {
+            "label": "oil lamp"
+          },
+          "right": {
+            "emoji": "🕯️"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.hist.holidays",
+      "prompt": "Match each holiday to why we celebrate.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "🦃",
+            "label": "Thanksgiving"
+          },
+          "right": {
+            "label": "giving thanks"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🎆",
+            "label": "Independence Day"
+          },
+          "right": {
+            "label": "our country's birthday"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🎗️",
+            "label": "Memorial Day"
+          },
+          "right": {
+            "label": "remembering soldiers"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.timelines",
+      "prompt": "What is a timeline?",
+      "choices": [
+        {
+          "emoji": "🗺️",
+          "label": "a map of a town"
+        },
+        {
+          "emoji": "⏰",
+          "label": "a kind of clock"
+        },
+        {
+          "emoji": "📏",
+          "label": "a line that shows events in order"
+        }
+      ],
+      "answer": 2,
+      "why": "Timelines go from first to last."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.figures",
+      "prompt": "What is a hero?",
+      "choices": [
+        {
+          "emoji": "🍔",
+          "label": "a kind of sandwich"
+        },
+        {
+          "emoji": "🦸",
+          "label": "a person who does brave, good things"
+        },
+        {
+          "emoji": "🎈",
+          "label": "a toy"
+        }
+      ],
+      "answer": 1,
+      "why": "Heroes help others, often when it is hard."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.holidays",
+      "prompt": "What is a holiday?",
+      "choices": [
+        {
+          "emoji": "🎉",
+          "label": "a special day"
+        },
+        {
+          "emoji": "📏",
+          "label": "a long line"
+        },
+        {
+          "emoji": "🏠",
+          "label": "a kind of house"
+        }
+      ],
+      "answer": 0,
+      "why": "Many holidays help us remember people and events."
+    }
+  ]
+}

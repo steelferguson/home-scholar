@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Special Names",
+  "skills": [
+    "gram.proper_nouns"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Some nouns are special names\n\nA **common noun** names any one: a city, a dog, a day.\n\nA **proper noun** names one special one: Austin, Biscuit, Monday.",
+      "say": "Some nouns are special names A common noun names any one: a city, a dog, a day. A proper noun names one special one: Austin, Biscuit, Monday."
+    },
+    {
+      "type": "text",
+      "md": "Proper nouns always start with a **capital letter**:\n\n- people and pets\n- cities and states\n- days, months and holidays",
+      "say": "Proper nouns always start with a capital letter: people and pets cities and states days, months and holidays"
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Common noun or proper noun?",
+      "say": "Common noun or proper noun?",
+      "props": {
+        "bins": [
+          {
+            "id": "common",
+            "label": "Common"
+          },
+          {
+            "id": "proper",
+            "label": "Proper"
+          }
+        ],
+        "cards": [
+          {
+            "label": "boy",
+            "bin": "common"
+          },
+          {
+            "label": "Leo",
+            "bin": "proper",
+            "why": "Leo is the name of one special boy."
+          },
+          {
+            "label": "state",
+            "bin": "common"
+          },
+          {
+            "label": "Utah",
+            "bin": "proper"
+          },
+          {
+            "label": "day",
+            "bin": "common"
+          },
+          {
+            "label": "Saturday",
+            "bin": "proper"
+          },
+          {
+            "label": "holiday",
+            "bin": "common"
+          },
+          {
+            "label": "Christmas",
+            "bin": "proper"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is a proper noun?",
+      "choices": [
+        "city",
+        "Chicago",
+        "street"
+      ],
+      "answer": 1,
+      "explain": "Chicago is the name of one special city.",
+      "skill": "gram.proper_nouns",
+      "say": "Which one is a proper noun? city, Chicago, or street?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is written the right way?",
+      "choices": [
+        "my dog rex",
+        "my dog Rex"
+      ],
+      "answer": 1,
+      "explain": "Rex is a pet's name, so it starts with a capital letter.",
+      "skill": "gram.proper_nouns",
+      "say": "Which one is written the right way? my dog rex or my dog Rex?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is written the right way?",
+      "choices": [
+        "We moved to Texas.",
+        "We moved to texas."
+      ],
+      "answer": 0,
+      "explain": "Texas is the name of a state, so it starts with a capital letter.",
+      "skill": "gram.proper_nouns",
+      "say": "Which one is written the right way? We moved to Texas. or We moved to texas.?"
+    }
+  ]
+}

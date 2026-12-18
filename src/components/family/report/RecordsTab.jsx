@@ -39,7 +39,7 @@ export default function RecordsTab({ client, child }) {
           <tbody>{rows.map((r, i) => <tr key={i} className={i >= PREVIEW ? 'rp-printonly-row' : ''}>
             <td className="rp-nowrap">{shortDate(String(r.day).slice(0, 10))}</td>
             <td>{subjectName(r.subject)}</td>
-            <td>{r.course && r.course !== r.lesson_title ? <><span className="rp-muted">{r.course}:</span> {r.lesson_title}</> : r.lesson_title}{r.kind === 'Extra practice' || r.kind === 'Writing' || r.kind === 'Reading log' ? <span className="rp-tag">{r.kind}</span> : null}</td>
+            <td>{r.course && r.course !== r.lesson_title ? <><span className="rp-muted">{r.course}:</span> {r.lesson_title}</> : r.lesson_title}{r.kind === 'Extra practice' || r.kind === 'Writing' || r.kind === 'Reading log' || r.kind === 'Science log' ? <span className="rp-tag">{r.kind}</span> : null}</td>
             <td>{compactResult(r.result)}</td>
           </tr>)}</tbody>
         </table></div>}

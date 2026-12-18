@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "Make It Bigger",
+  "icon": "🎈",
+  "week": 2,
+  "genre": "sentences",
+  "skill": "write.sentences",
+  "prompt": "Small sentences can grow! Start with a short sentence. Then make it bigger by adding where it happened, when it happened, or how. Grow 3 short sentences into big ones.",
+  "starter": "The cat sleeps.",
+  "examples": [
+    {
+      "before": "The cat sleeps.",
+      "after": "The cat sleeps on my bed every afternoon."
+    },
+    {
+      "before": "We ate.",
+      "after": "We ate tacos at the park after the game."
+    },
+    {
+      "before": "The dog ran.",
+      "after": "The dog ran quickly across the yard."
+    }
+  ],
+  "goal": "Make 3 short sentences bigger.",
+  "planner": [
+    {
+      "label": "Short sentence",
+      "hint": "Who does what?"
+    },
+    {
+      "label": "Where?",
+      "hint": "At the park, under the bed, in space..."
+    },
+    {
+      "label": "When?",
+      "hint": "After lunch, at night, on Saturday..."
+    },
+    {
+      "label": "How?",
+      "hint": "Slowly, loudly, with a big smile..."
+    }
+  ],
+  "checklist": [
+    "I added where, when or how to each sentence.",
+    "Each big sentence still tells who and what happens.",
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?"
+  ]
+}

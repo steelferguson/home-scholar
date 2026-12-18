@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Life Cycle Loop",
+  "icon": "🦋",
+  "lang": "en",
+  "unit": "Living Things",
+  "kind": "practice",
+  "skills": [
+    "sci.life.life-cycles",
+    "sci.life.plant-parts"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "egg"
+    },
+    {
+      "es": "caterpillar"
+    },
+    {
+      "es": "chrysalis"
+    },
+    {
+      "es": "butterfly"
+    },
+    {
+      "es": "seed"
+    },
+    {
+      "es": "tadpole"
+    }
+  ],
+  "questions": [
+    {
+      "type": "put-in-order",
+      "skill": "sci.life.life-cycles",
+      "prompt": "Put the butterfly life cycle in order.",
+      "items": [
+        {
+          "emoji": "🥚",
+          "label": "egg"
+        },
+        {
+          "emoji": "🐛",
+          "label": "caterpillar"
+        },
+        {
+          "emoji": "🫘",
+          "label": "chrysalis"
+        },
+        {
+          "emoji": "🦋",
+          "label": "butterfly"
+        }
+      ],
+      "why": "Then the butterfly lays eggs, and it starts again."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.life.life-cycles",
+      "prompt": "Put the plant life cycle in order.",
+      "items": [
+        {
+          "emoji": "🌰",
+          "label": "seed"
+        },
+        {
+          "emoji": "🌱",
+          "label": "sprout"
+        },
+        {
+          "emoji": "🪴",
+          "label": "young plant"
+        },
+        {
+          "emoji": "🌻",
+          "label": "flowering plant"
+        }
+      ],
+      "why": "The flower makes new seeds."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.life-cycles",
+      "prompt": "A tadpole grows legs and loses its tail. It is turning into a...",
+      "choices": [
+        {
+          "emoji": "🐸",
+          "label": "frog"
+        },
+        {
+          "emoji": "🦋",
+          "label": "butterfly"
+        },
+        {
+          "emoji": "🐟",
+          "label": "fish"
+        }
+      ],
+      "answer": 0,
+      "why": "Tadpoles change into froglets, then frogs."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.life.life-cycles",
+      "text": "A caterpillar hatches from an egg.",
+      "picture": "🐛",
+      "answer": true,
+      "why": "A butterfly lays eggs. Caterpillars hatch from them."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.life-cycles",
+      "prompt": "Why is it called a life cycle?",
+      "choices": [
+        {
+          "emoji": "🚲",
+          "label": "it has wheels"
+        },
+        {
+          "emoji": "🛑",
+          "label": "it stops forever"
+        },
+        {
+          "emoji": "🔄",
+          "label": "it starts again and again"
+        }
+      ],
+      "answer": 2,
+      "why": "Grown-ups make babies, and the babies grow up."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.life.life-cycles",
+      "prompt": "Put the people life cycle in order.",
+      "items": [
+        {
+          "emoji": "👶",
+          "label": "baby"
+        },
+        {
+          "emoji": "🧒",
+          "label": "child"
+        },
+        {
+          "emoji": "🧑‍🎓",
+          "label": "teenager"
+        },
+        {
+          "emoji": "🧑",
+          "label": "grown-up"
+        }
+      ],
+      "why": "People grow and change too!"
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.plant-parts",
+      "prompt": "Which part of a plant grows under the ground?",
+      "choices": [
+        {
+          "emoji": "🌸",
+          "label": "flower"
+        },
+        {
+          "emoji": "🟫",
+          "label": "roots"
+        },
+        {
+          "emoji": "🍃",
+          "label": "leaf"
+        }
+      ],
+      "answer": 1,
+      "why": "Roots hold the plant in the soil and take in water."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.life.plant-parts",
+      "text": "Flowers make seeds.",
+      "picture": "🌼",
+      "answer": true,
+      "why": "Seeds from flowers can grow into new plants."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.life.plant-parts",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Leaves use sunlight, air and ___ to make food.",
+      "choices": [
+        "water",
+        "sand",
+        "milk"
+      ],
+      "answer": 0,
+      "why": "Roots bring water up to the leaves."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.plant-parts",
+      "prompt": "A white flower stands in blue water. Its petals turn blue. Which part carried the water up?",
+      "choices": [
+        {
+          "emoji": "🌰",
+          "label": "a seed"
+        },
+        {
+          "emoji": "🌿",
+          "label": "the stem"
+        },
+        {
+          "emoji": "🟫",
+          "label": "the soil"
+        }
+      ],
+      "answer": 1,
+      "why": "Stems carry water up from below."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.life.plant-parts",
+      "prompt": "Sort the foods. Which plant part do we eat?",
+      "bins": [
+        "Root",
+        "Leaf",
+        "Seed"
+      ],
+      "items": [
+        {
+          "word": "🥕 carrot",
+          "bin": "Root"
+        },
+        {
+          "word": "🥬 lettuce",
+          "bin": "Leaf"
+        },
+        {
+          "word": "🌽 corn kernel",
+          "bin": "Seed"
+        },
+        {
+          "word": "🫘 bean",
+          "bin": "Seed"
+        },
+        {
+          "word": "🥗 spinach",
+          "bin": "Leaf"
+        }
+      ],
+      "why": "We eat many different plant parts."
+    }
+  ]
+}

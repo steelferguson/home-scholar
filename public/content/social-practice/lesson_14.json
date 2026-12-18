@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Pledges and Helpers",
+  "icon": "✋",
+  "lang": "en",
+  "unit": "Citizens and Government",
+  "kind": "practice",
+  "skills": [
+    "soc.civ.pledges",
+    "soc.civ.community-helpers"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "pledge"
+    },
+    {
+      "es": "promise"
+    },
+    {
+      "es": "flag"
+    },
+    {
+      "es": "loyal"
+    },
+    {
+      "es": "helper"
+    },
+    {
+      "es": "community"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.pledges",
+      "prompt": "When do many students say the Pledge of Allegiance?",
+      "choices": [
+        {
+          "emoji": "🛏️",
+          "label": "in the middle of the night"
+        },
+        {
+          "emoji": "🛁",
+          "label": "in the bathtub"
+        },
+        {
+          "emoji": "🏫",
+          "label": "at the start of the school day"
+        }
+      ],
+      "answer": 2,
+      "why": "Texas schools say the United States pledge and the Texas pledge each morning."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.pledges",
+      "prompt": "When we say the Pledge of Allegiance, we face...",
+      "choices": [
+        {
+          "emoji": "🌳",
+          "label": "a tree"
+        },
+        {
+          "emoji": "🪟",
+          "label": "a window"
+        },
+        {
+          "emoji": "🇺🇸",
+          "label": "the United States flag"
+        }
+      ],
+      "answer": 2,
+      "why": "We pledge allegiance to the flag."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.pledges",
+      "text": "Allegiance means being loyal.",
+      "picture": "🤝",
+      "answer": true,
+      "why": "To pledge allegiance means to promise to be loyal."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.civ.pledges",
+      "prompt": "Pick the word that fits.",
+      "sentence": "The Texas pledge begins: Honor the Texas ___.",
+      "choices": [
+        "river",
+        "cake",
+        "flag"
+      ],
+      "answer": 2,
+      "why": "We say the Texas pledge to the Texas flag."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.pledges",
+      "prompt": "Where do many people put their right hand during the Pledge of Allegiance?",
+      "choices": [
+        {
+          "emoji": "❤️",
+          "label": "over the heart"
+        },
+        {
+          "emoji": "🙌",
+          "label": "up in the air"
+        },
+        {
+          "emoji": "👖",
+          "label": "in a pocket"
+        }
+      ],
+      "answer": 0,
+      "why": "A hand over the heart shows respect."
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.civ.community-helpers",
+      "prompt": "Match each helper to where they work.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "🧑‍⚕️",
+            "label": "nurse"
+          },
+          "right": {
+            "label": "a hospital"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🧑‍🏫",
+            "label": "teacher"
+          },
+          "right": {
+            "label": "a school"
+          }
+        },
+        {
+          "left": {
+            "emoji": "📚",
+            "label": "librarian"
+          },
+          "right": {
+            "label": "a library"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.community-helpers",
+      "prompt": "Who helps pets when they are sick?",
+      "choices": [
+        {
+          "emoji": "💇",
+          "label": "a barber"
+        },
+        {
+          "emoji": "🧑‍✈️",
+          "label": "a pilot"
+        },
+        {
+          "emoji": "🐶",
+          "label": "a veterinarian"
+        }
+      ],
+      "answer": 2,
+      "why": "A veterinarian is an animal doctor."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.community-helpers",
+      "text": "Some community helpers work for the government, like firefighters.",
+      "picture": "🚒",
+      "answer": true,
+      "why": "Firefighters, police officers and mail carriers serve everyone."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.community-helpers",
+      "prompt": "A fire alarm goes off. Who comes to help?",
+      "choices": [
+        {
+          "emoji": "💇",
+          "label": "a barber"
+        },
+        {
+          "emoji": "🧑‍🎨",
+          "label": "a painter"
+        },
+        {
+          "emoji": "🧑‍🚒",
+          "label": "firefighters"
+        }
+      ],
+      "answer": 2,
+      "why": "Firefighters put out fires and rescue people."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.community-helpers",
+      "prompt": "How can you thank a community helper?",
+      "choices": [
+        {
+          "emoji": "💌",
+          "label": "make a thank-you card"
+        },
+        {
+          "emoji": "🙈",
+          "label": "ignore them"
+        },
+        {
+          "emoji": "🗑️",
+          "label": "throw trash on their path"
+        }
+      ],
+      "answer": 0,
+      "why": "A card shows you care."
+    }
+  ]
+}

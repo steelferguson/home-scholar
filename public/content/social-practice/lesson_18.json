@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Citizen Words",
+  "icon": "🔤",
+  "lang": "en",
+  "unit": "Citizens and Government",
+  "kind": "words",
+  "skills": [
+    "soc.civ.good-citizen",
+    "soc.civ.rules-laws",
+    "soc.civ.government",
+    "soc.civ.community-helpers",
+    "soc.civ.leaders",
+    "soc.civ.voting",
+    "soc.civ.symbols",
+    "soc.civ.pledges"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "citizen"
+    },
+    {
+      "es": "law"
+    },
+    {
+      "es": "taxes"
+    },
+    {
+      "es": "vote"
+    },
+    {
+      "es": "symbol"
+    },
+    {
+      "es": "pledge"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "soc.civ.good-citizen",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "honesty"
+          },
+          "right": {
+            "emoji": "🗣️",
+            "label": "telling the truth"
+          }
+        },
+        {
+          "left": {
+            "label": "respect"
+          },
+          "right": {
+            "emoji": "🤝",
+            "label": "being kind and polite"
+          }
+        },
+        {
+          "left": {
+            "label": "responsibility"
+          },
+          "right": {
+            "emoji": "✅",
+            "label": "doing your jobs"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.civ.rules-laws",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "rule"
+          },
+          "right": {
+            "emoji": "🏠",
+            "label": "tells what to do at home or school"
+          }
+        },
+        {
+          "left": {
+            "label": "law"
+          },
+          "right": {
+            "emoji": "⚖️",
+            "label": "a rule for everyone"
+          }
+        },
+        {
+          "left": {
+            "label": "consequence"
+          },
+          "right": {
+            "emoji": "🔁",
+            "label": "what happens because of what you did"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.civ.government",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "government"
+          },
+          "right": {
+            "emoji": "🏛️",
+            "label": "people who lead a place"
+          }
+        },
+        {
+          "left": {
+            "label": "taxes"
+          },
+          "right": {
+            "emoji": "💵",
+            "label": "money paid to the government"
+          }
+        },
+        {
+          "left": {
+            "label": "citizen"
+          },
+          "right": {
+            "emoji": "🧑",
+            "label": "a member of a community"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.civ.symbols",
+      "prompt": "Match each symbol to its picture.",
+      "pairs": [
+        {
+          "left": {
+            "label": "Statue of Liberty"
+          },
+          "right": {
+            "emoji": "🗽"
+          }
+        },
+        {
+          "left": {
+            "label": "bald eagle"
+          },
+          "right": {
+            "emoji": "🦅"
+          }
+        },
+        {
+          "left": {
+            "label": "the Alamo"
+          },
+          "right": {
+            "emoji": "🏰"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.voting",
+      "prompt": "What is an election?",
+      "choices": [
+        {
+          "emoji": "🗳️",
+          "label": "a time when citizens vote"
+        },
+        {
+          "emoji": "🎉",
+          "label": "a birthday party"
+        },
+        {
+          "emoji": "🏃",
+          "label": "a running race"
+        }
+      ],
+      "answer": 0,
+      "why": "In an election, citizens choose leaders."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.pledges",
+      "prompt": "What does allegiance mean?",
+      "choices": [
+        {
+          "emoji": "🏃",
+          "label": "running fast"
+        },
+        {
+          "emoji": "🤝",
+          "label": "being loyal"
+        },
+        {
+          "emoji": "😴",
+          "label": "sleeping late"
+        }
+      ],
+      "answer": 1,
+      "why": "To pledge allegiance is to promise to be loyal."
+    }
+  ]
+}

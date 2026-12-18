@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Votes and Laws",
+  "icon": "🗳️",
+  "lang": "en",
+  "unit": "Citizens and Government",
+  "kind": "practice",
+  "skills": [
+    "soc.civ.voting",
+    "soc.civ.rules-laws"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "vote"
+    },
+    {
+      "es": "election"
+    },
+    {
+      "es": "choice"
+    },
+    {
+      "es": "law"
+    },
+    {
+      "es": "rule"
+    },
+    {
+      "es": "count"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.voting",
+      "prompt": "A family votes on a game. Tag gets 3 votes. Chess gets 2. Which game do they play?",
+      "choices": [
+        {
+          "emoji": "♟️",
+          "label": "Chess"
+        },
+        {
+          "emoji": "🏃",
+          "label": "Tag"
+        },
+        {
+          "emoji": "🤝",
+          "label": "it is a tie"
+        }
+      ],
+      "answer": 1,
+      "why": "The choice with the most votes wins."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.voting",
+      "text": "Every vote counts the same.",
+      "picture": "🗳️",
+      "answer": true,
+      "why": "One person, one vote."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.voting",
+      "prompt": "Grown-up citizens vote in an...",
+      "choices": [
+        {
+          "emoji": "🎂",
+          "label": "a birthday party"
+        },
+        {
+          "emoji": "🗳️",
+          "label": "election"
+        },
+        {
+          "emoji": "🏀",
+          "label": "a basketball game"
+        }
+      ],
+      "answer": 1,
+      "why": "An election is when citizens vote to choose leaders."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.voting",
+      "prompt": "Pizza gets 4 votes. Tacos get 4 votes. What happened?",
+      "choices": [
+        {
+          "emoji": "🍕",
+          "label": "pizza wins"
+        },
+        {
+          "emoji": "🤝",
+          "label": "it is a tie"
+        },
+        {
+          "emoji": "🌮",
+          "label": "tacos win"
+        }
+      ],
+      "answer": 1,
+      "why": "Same number of votes is a tie."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.civ.voting",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Citizens ___ to choose their leaders.",
+      "choices": [
+        "sleep",
+        "vote",
+        "paint"
+      ],
+      "answer": 1,
+      "why": "Voting is how we choose."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.rules-laws",
+      "prompt": "What happens when someone breaks a law?",
+      "choices": [
+        {
+          "emoji": "⚖️",
+          "label": "there is a consequence"
+        },
+        {
+          "emoji": "🎁",
+          "label": "they get a prize"
+        },
+        {
+          "emoji": "🌈",
+          "label": "nothing ever"
+        }
+      ],
+      "answer": 0,
+      "why": "Breaking a rule or a law has a consequence."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.rules-laws",
+      "text": "Wearing a seat belt is a law that keeps people safe.",
+      "picture": "🚗",
+      "answer": true,
+      "why": "Many laws are there to keep us safe."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.rules-laws",
+      "prompt": "Who has to follow laws?",
+      "choices": [
+        {
+          "emoji": "🌎",
+          "label": "everyone"
+        },
+        {
+          "emoji": "🧒",
+          "label": "only kids"
+        },
+        {
+          "emoji": "🧑",
+          "label": "only grown-ups"
+        }
+      ],
+      "answer": 0,
+      "why": "Laws are rules for everyone."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.civ.rules-laws",
+      "prompt": "Sort them. Why is it a rule?",
+      "bins": [
+        "To be safe",
+        "To be fair"
+      ],
+      "items": [
+        {
+          "word": "🚲 wear a helmet",
+          "bin": "To be safe"
+        },
+        {
+          "word": "🔥 do not touch the stove",
+          "bin": "To be safe"
+        },
+        {
+          "word": "🔄 take turns",
+          "bin": "To be fair"
+        },
+        {
+          "word": "🍰 share the treats evenly",
+          "bin": "To be fair"
+        }
+      ],
+      "why": "Rules keep us safe and help us be fair."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.rules-laws",
+      "prompt": "Your family makes a rule: no screens at dinner. Who is the rule for?",
+      "choices": [
+        {
+          "emoji": "🌎",
+          "label": "everyone in the world"
+        },
+        {
+          "emoji": "🏛️",
+          "label": "the whole state"
+        },
+        {
+          "emoji": "👨‍👩‍👧",
+          "label": "your family"
+        }
+      ],
+      "answer": 2,
+      "why": "Family rules are for your family."
+    }
+  ]
+}

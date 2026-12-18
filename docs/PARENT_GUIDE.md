@@ -17,18 +17,29 @@ in the app) the plan is:
 2. Four **Math Facts** sets (adding, taking away, mixed, mixed).
 3. **Math Ideas** on Monday, Wednesday and Friday, **Math Practice** on
    Tuesday and Thursday.
-4. The next **Reading** passage.
+4. **Reading Detective** on Monday, Wednesday and Friday until its 13
+   lessons are done (about five weeks), the next **Reading** passage on the
+   other days; after that a passage every day.
 5. A **Review** step when a mastered skill is due (left out when none is).
-6. **Word Work** on Monday and Wednesday, **Writing** on Tuesday and
-   Thursday, **Grammar** on Friday.
-7. One of **Science** (Monday), **Mind Quest** (Tuesday), **Social Studies**
-   (Wednesday), **Typing** (Thursday), **Spanish Quest** (Friday).
+6. **Word Work** on Monday and Wednesday, **Grammar** on Tuesday and Friday
+   (a **Grammar Ideas** lesson comes just before the first grammar round that
+   uses it), **Writing** on Thursday. The handwriting card and writing on
+   paper happen every day.
+7. **Science** on Monday and Tuesday, **Social Studies** on Wednesday and
+   Thursday: two lessons, then a practice round on what they taught, so all
+   20 lessons of each fit the semester and practice never gets ahead.
+   Friday is enrichment, one at a time in turn: **Mind Quest**, **Typing**,
+   **Spanish Quest** (a finished one leaves the turn). Reading, spelling,
+   grammar, math and good citizenship (the subjects Texas requires) come
+   first; enrichment gets Fridays.
 8. Two off-screen cards: **Read a real book for 20 minutes** (your child
    taps **Log my book**, writes what they read and it is ticked) and
    **Handwriting on paper** (ticked with "I did it").
 
 Courses that are not set up yet are left out, and a rotation skips them and
 picks among the rest. Weekends follow the same rotation if you use them.
+Lessons added to a course later (some Math Practice and Writing lessons) are
+planned at the week they belong to, not at the end of the course.
 
 Only the Math Facts sets pay: 10 cents each, up to 50 cents a day. Every
 other step is unpaid, and so is extra practice.
@@ -108,6 +119,97 @@ Writing pieces (typed or done on paper) and typed answers to reading
 questions land in **To review**, newest first. Read each one, pick a sticker
 or write a short note, and save. Your child sees your latest stickers and
 notes in the app. Reviewed work stays in the history under each child.
+
+### Rating a piece on its skill
+
+Writing has no right or wrong answer, so only you can say how a piece went.
+Each writing piece (and a reading answer whose question has a skill) shows
+**How did it go on (skill)?** with three buttons:
+
+| Rating | Counts as | Use it when |
+|---|---|---|
+| 🟢 Got it | 4 of 4 | the piece shows the skill: a story with a beginning, middle and end; sentences with capitals and end marks |
+| 🟡 Getting there | 2 of 4 | part of it is there, or it needed a lot of help |
+| 🔴 Needs help | 0 of 4 | the skill is not there yet; plan to work on it together |
+
+The rating is optional. Pick one before **Mark reviewed** and it is saved with
+the review. It moves the skill on **My path** the same way a quiz does: one
+Got it makes the skill practicing, and Got it on three pieces written on three
+different school days makes it mastered. The day that counts is the day your
+child did the work, not the day you rated it.
+
+Changed your mind? Open **Reviewed** under the child and tap another rating,
+or tap the same one again to take it back. A piece only ever counts once:
+the new rating replaces the old one. A rating needs
+`scripts/setup_review_rating.sql` on the database; until then the app says so
+and the review itself still saves.
+
+Writing skills on the path open in order: **Write a sentence** first (rate a
+sentence-building piece Got it to open the others), and **Make it better**
+after **Write a story**.
+
+### Writing prompts that make work better
+
+Writing prompts 37 to 39 build sentences (complete sentences, making a short
+sentence bigger with where, when and how, joining two sentences). Prompts 40
+to 42 practice revising: a weak draft to fix up, a draft that needs juicy
+details, and **Make My Story Better**, where your child picks one of their own
+earlier typed pieces (or one on paper) and improves it. The piece you review
+shows the draft they started from under the prompt.
+## Printables
+
+For off-screen days, paper practice and the handwriting block. On the
+**Parent** page, tap **Printables**. It sits behind the same family password
+as the rest of the parent page. Pick a kind of sheet, set it up, check the
+preview, then tap **Print** (or Cmd+P / Ctrl+P). In the print dialog choose
+US Letter at 100% ("Actual size"). Only the sheets print: black on white
+(pictures keep their app colors, and read fine on a black and white
+printer), a name and date line on every page, and the answer key or the
+grown-up's page always last, so you can tear it off.
+
+- **Math worksheet.** Tick one or more skills (the same problem makers the
+  app uses: place value, adding and subtracting, missing numbers, story
+  problems, clocks, coins, rulers, graphs, fractions, shapes), a level (1
+  easiest to 4) and how many problems (4 to 30). Problems never split across
+  pages and each has a line or box to write in. Several skills take turns.
+- **Personalized math.** The same, built from your child's math skills that
+  are being learned (level 1), practiced (level 2) or due for a review
+  (level 3). If the app cannot read their progress it says so; use the Math
+  worksheet instead.
+- **Fact sheet.** Adding and taking away (single digits, or to 20), times
+  tables and dividing (tick the tables). Up and down, 30 to a page, or a
+  **mad minute**: 60 facts on one page, time one minute, then let them finish.
+- **Fact grid.** The 0 to 10 addition or times grid: blank, some squares
+  filled in as hints, or filled in as a chart to keep.
+- **Spelling.** Pick the Word Work week. A **word list**, a **look, cover,
+  write, check** sheet, or a **test** with ten numbered lines and a second
+  page for you: each word in a sentence to read aloud.
+- **Handwriting.** Three line paper (top line, dotted middle line, baseline)
+  with grey letters to trace, each traced line followed by an empty one to
+  copy it on. Trace letters (type the letters you want, such as
+  "Aa Bb Cc"), the week's spelling words, or a sentence you type; or print
+  blank lined paper. The letters are print (manuscript) in a plain font, and
+  the dotted line sits where its small letters reach, a little above the
+  middle. There is no cursive tracing yet: a real school cursive needs a
+  font the app does not include. For cursive, print blank paper (its dotted
+  line is in the middle) and copy from a cursive chart.
+- **Reading passage.** Any of the 90 Reading passages by number (Previous
+  and Next to browse), with its "words to know", then the questions on their
+  own page: circle the answer, underline the sentence that proves it, number
+  events in order, or write a few lines. The key is the last page.
+- **Reading log.** A week of real-book reading (Monday to Sunday): book,
+  minutes, stars to color, and a box for your initials.
+- **Book report.** One page: title, author, characters, setting, beginning,
+  middle and end, and a box to write or draw the favorite part.
+- **Weekly plan.** Your child's week as a checklist, subjects down the side
+  and Monday to Friday across, from their plan template (the default plan
+  if it cannot be read).
+
+Every sheet made from random problems shows a **sheet number** in its
+footer. Type that number into **Sheet number** (with the same settings) to
+print exactly the same sheet again, for example a clean copy or a retest.
+**New problems** makes a fresh sheet. The page address keeps the settings,
+so a bookmark reopens the same sheet.
 
 ## Off-screen work each day
 

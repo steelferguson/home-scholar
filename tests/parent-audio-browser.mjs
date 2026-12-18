@@ -50,6 +50,8 @@ try {
   await page.getByRole('heading', { name: 'Your courses' }).waitFor()
   assert.equal(await page.locator('.account-email').innerText(), 'Zinc')
   assert.equal(await page.evaluate(() => window.nativeCommands.at(-1).type), 'stop')
+  // A child only opens assigned courses (assignments-browser checks the guard), so assign Harmony first.
+  await page.evaluate(() => localStorage.setItem('fixture:course_assignments', JSON.stringify([{ profile_id: 'zinc', course_id: 'harmony' }])))
   await page.goto('http://127.0.0.1:5191/course/harmony/lesson/2')
   await page.getByRole('button', {name:'Play',exact:true}).click()
   await page.getByRole('link',{name:'Home Scholar courses'}).click()

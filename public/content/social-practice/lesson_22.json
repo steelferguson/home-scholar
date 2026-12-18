@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Holidays Then and Now",
+  "icon": "🎆",
+  "lang": "en",
+  "unit": "Long Ago",
+  "kind": "practice",
+  "skills": [
+    "soc.hist.holidays",
+    "soc.hist.then-now"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "holiday"
+    },
+    {
+      "es": "July"
+    },
+    {
+      "es": "freedom"
+    },
+    {
+      "es": "Texas"
+    },
+    {
+      "es": "thanks"
+    },
+    {
+      "es": "veteran"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "soc.hist.holidays",
+      "prompt": "Match each holiday to its date.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "🎆",
+            "label": "Independence Day"
+          },
+          "right": {
+            "label": "July 4"
+          }
+        },
+        {
+          "left": {
+            "emoji": "⭐",
+            "label": "Texas Independence Day"
+          },
+          "right": {
+            "label": "March 2"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🎉",
+            "label": "Juneteenth"
+          },
+          "right": {
+            "label": "June 19"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.holidays",
+      "prompt": "Which holiday thanks everyone who served in the military?",
+      "choices": [
+        {
+          "emoji": "🦃",
+          "label": "Thanksgiving"
+        },
+        {
+          "emoji": "🇺🇸",
+          "label": "Veterans Day"
+        },
+        {
+          "emoji": "🎆",
+          "label": "Independence Day"
+        }
+      ],
+      "answer": 1,
+      "why": "Veterans Day is November 11."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.hist.holidays",
+      "text": "Juneteenth celebrates freedom.",
+      "picture": "🎉",
+      "answer": true,
+      "why": "In 1865, in Galveston, Texas, enslaved people were told they were free."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.holidays",
+      "prompt": "Which holiday honors George Washington and other presidents?",
+      "choices": [
+        {
+          "emoji": "🎗️",
+          "label": "Memorial Day"
+        },
+        {
+          "emoji": "🦃",
+          "label": "Thanksgiving"
+        },
+        {
+          "emoji": "🎩",
+          "label": "Presidents' Day"
+        }
+      ],
+      "answer": 2,
+      "why": "Presidents' Day is in February."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.holidays",
+      "prompt": "On Thanksgiving, we...",
+      "choices": [
+        {
+          "emoji": "🦃",
+          "label": "give thanks"
+        },
+        {
+          "emoji": "🎃",
+          "label": "dress up in costumes"
+        },
+        {
+          "emoji": "🎆",
+          "label": "celebrate our country's birthday"
+        }
+      ],
+      "answer": 0,
+      "why": "In 1621, the Pilgrims and the Wampanoag people shared a harvest feast."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.then-now",
+      "prompt": "Long ago, how did people send a message far away?",
+      "choices": [
+        {
+          "emoji": "✉️",
+          "label": "a letter that took a long time"
+        },
+        {
+          "emoji": "📱",
+          "label": "a text message"
+        },
+        {
+          "emoji": "💻",
+          "label": "an email"
+        }
+      ],
+      "answer": 0,
+      "why": "Phones and computers came much later."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.hist.then-now",
+      "text": "Long ago, every home had electric lights.",
+      "picture": "🕯️",
+      "answer": false,
+      "why": "Many homes used candles and oil lamps."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.then-now",
+      "prompt": "Which one was invented a long time AFTER the wagon?",
+      "choices": [
+        {
+          "emoji": "🕯️",
+          "label": "the candle"
+        },
+        {
+          "emoji": "🔥",
+          "label": "the cooking fire"
+        },
+        {
+          "emoji": "✈️",
+          "label": "the airplane"
+        }
+      ],
+      "answer": 2,
+      "why": "Airplanes are much newer than wagons and candles."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.then-now",
+      "prompt": "Which is the fastest way to travel far today?",
+      "choices": [
+        {
+          "emoji": "✈️",
+          "label": "an airplane"
+        },
+        {
+          "emoji": "🐎",
+          "label": "a horse"
+        },
+        {
+          "emoji": "🚶",
+          "label": "walking"
+        }
+      ],
+      "answer": 0,
+      "why": "Airplanes cross the country in hours."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.hist.then-now",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Long ago, people rode in ___ pulled by horses.",
+      "choices": [
+        "airplanes",
+        "rockets",
+        "wagons"
+      ],
+      "answer": 2,
+      "why": "Wagons were slow but strong."
+    }
+  ]
+}

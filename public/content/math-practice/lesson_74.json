@@ -1,0 +1,27 @@
+{
+  "type": "skill_practice",
+  "title": "Money Smart: Plan Ahead",
+  "skills": [
+    {
+      "skill": "fin.earn",
+      "level": 3
+    },
+    {
+      "skill": "fin.save_spend",
+      "level": 3
+    },
+    {
+      "skill": "fin.bank",
+      "level": 3
+    },
+    {
+      "skill": "fin.borrow",
+      "level": 3
+    },
+    {
+      "skill": "fin.producers",
+      "level": 3
+    }
+  ],
+  "questions": 10
+}

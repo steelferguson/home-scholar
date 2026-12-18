@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Adjectives Describe",
+  "skills": [
+    "gram.adjectives"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## An adjective tells about a noun\n\nIt can tell what kind, what color, how big or how many: a **red** ball, a **huge** whale, **three** ducks.",
+      "say": "An adjective tells about a noun It can tell what kind, what color, how big or how many: a red ball, a huge whale, three ducks."
+    },
+    {
+      "type": "text",
+      "md": "Adjectives can compare too:\n\n- **er** compares two: tall, taller\n- **est** compares three or more: tallest",
+      "say": "Adjectives can compare too: er compares two: tall, taller est compares three or more: tallest"
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Adjective or noun?",
+      "say": "Adjective or noun?",
+      "props": {
+        "bins": [
+          {
+            "id": "adj",
+            "label": "Adjective",
+            "emoji": "🎨"
+          },
+          {
+            "id": "noun",
+            "label": "Noun",
+            "emoji": "📦"
+          }
+        ],
+        "cards": [
+          {
+            "label": "soft",
+            "bin": "adj"
+          },
+          {
+            "label": "pillow",
+            "bin": "noun"
+          },
+          {
+            "label": "purple",
+            "bin": "adj"
+          },
+          {
+            "label": "grape",
+            "bin": "noun"
+          },
+          {
+            "label": "tiny",
+            "bin": "adj"
+          },
+          {
+            "label": "ant",
+            "bin": "noun"
+          },
+          {
+            "label": "sticky",
+            "bin": "adj"
+          },
+          {
+            "label": "honey",
+            "bin": "noun"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Find the adjective: \"The fluffy cat slept.\"",
+      "choices": [
+        "fluffy",
+        "cat",
+        "slept"
+      ],
+      "answer": 0,
+      "explain": "Fluffy tells what kind of cat.",
+      "skill": "gram.adjectives",
+      "say": "Find the adjective: \"The fluffy cat slept.\" fluffy, cat, or slept?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which word describes the pizza? \"We ate hot pizza.\"",
+      "choices": [
+        "ate",
+        "hot",
+        "pizza"
+      ],
+      "answer": 1,
+      "explain": "Hot tells about the pizza.",
+      "skill": "gram.adjectives",
+      "say": "Which word describes the pizza? \"We ate hot pizza.\" ate, hot, or pizza?"
+    },
+    {
+      "type": "quiz",
+      "question": "A bus is long. A train is even ...",
+      "choices": [
+        "longer",
+        "longest"
+      ],
+      "answer": 0,
+      "explain": "Two things are compared, so use er: longer.",
+      "skill": "gram.adjectives",
+      "say": "A bus is long. A train is even ... longer or longest?"
+    },
+    {
+      "type": "text",
+      "md": "Adjectives make writing more fun. Which is better: a dog, or a muddy, happy dog?",
+      "say": "Adjectives make writing more fun. Which is better: a dog, or a muddy, happy dog?"
+    }
+  ]
+}

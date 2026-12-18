@@ -1,0 +1,130 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Night the Lights Went Out",
+  "genre": "realistic",
+  "icon": "🔦",
+  "lexile_estimate": 582,
+  "word_count": 275,
+  "skills": [
+    "craft.point_of_view",
+    "lit.setting",
+    "comp.evidence",
+    "vocab.context",
+    "comp.inference",
+    "comp.predict"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "The ice storm started on Monday afternoon. By dinnertime, every tree in our yard in Dallas was covered in shiny ice. The branches drooped low, and they clinked like glass when the wind blew."
+    },
+    {
+      "id": "p2",
+      "text": "At six o'clock, I was doing my math homework at the kitchen table. Suddenly the lights blinked once, then twice, and then went out. The refrigerator stopped humming. The whole house was quiet and dark."
+    },
+    {
+      "id": "p3",
+      "text": "\"Lucas, can you find the flashlights?\" Mom called. I felt my way along the wall to the hall closet. My little sister, Bea, grabbed the back of my shirt and held on tight. She did not let go the whole way there and back."
+    },
+    {
+      "id": "p4",
+      "text": "Without the heater, the house got colder and colder. Dad piled every blanket we owned in the living room. We put on two pairs of socks and our winter hats, even though we were inside."
+    },
+    {
+      "id": "p5",
+      "text": "Mom set the flashlights on the coffee table so they pointed at the ceiling. The light bounced back down and filled the room with a soft glow. We ate peanut butter sandwiches and played cards on the rug. Bea won three games in a row, and she did a silly victory dance."
+    },
+    {
+      "id": "p6",
+      "text": "Later, we all squeezed under the blankets together. Dad told us about a big storm he saw when he was a boy. I listened to the ice tapping on the windows until my eyes got heavy."
+    },
+    {
+      "id": "p7",
+      "text": "When I woke up, sunlight was sparkling on the icy trees. The kitchen light was on, and the refrigerator was humming again. I was glad the power was back, but I already missed our night in the blanket pile."
+    }
+  ],
+  "glossary": {
+    "drooped": "hung down low",
+    "glow": "a soft, steady light",
+    "victory": "a win"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "craft.point_of_view",
+      "prompt": "Who is telling this story?",
+      "choices": [
+        "Mom, who asks for the flashlights",
+        "Lucas, a boy in the family",
+        "A narrator who is not in the story"
+      ],
+      "answer": 1,
+      "evidence": "p3.s1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "lit.setting",
+      "prompt": "Tap the sentence that tells WHERE the family lives.",
+      "answer": "p1.s2"
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The family cooked hot soup for dinner.",
+      "answer": "no",
+      "evidence": "p5.s3"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Dad's story was about a tornado.",
+      "answer": "not_said",
+      "evidence": "p6"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The branches \"drooped.\" What does drooped mean?",
+      "word": "drooped",
+      "choices": [
+        "broke into pieces",
+        "grew new leaves",
+        "hung down low"
+      ],
+      "answer": 2,
+      "evidence": "p1"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Bea hold on to Lucas's shirt?",
+      "choices": [
+        "She wanted him to play a card game with her.",
+        "She was probably scared in the dark.",
+        "She was cold from the ice."
+      ],
+      "answer": 1,
+      "evidence": "p3"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "The next time the power goes out, what will Lucas probably want to do?",
+      "choices": [
+        "Make a blanket pile again",
+        "Go outside and slide on the ice",
+        "Finish his math homework"
+      ],
+      "answer": 0,
+      "evidence": "p7.s3"
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Jobs and Services",
+  "icon": "💼",
+  "lang": "en",
+  "unit": "Money and Work",
+  "kind": "practice",
+  "skills": [
+    "soc.econ.work-income",
+    "soc.econ.goods-services"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "job"
+    },
+    {
+      "es": "work"
+    },
+    {
+      "es": "income"
+    },
+    {
+      "es": "earn"
+    },
+    {
+      "es": "service"
+    },
+    {
+      "es": "goods"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.work-income",
+      "prompt": "A baker sells bread and gets paid. The money is the baker's...",
+      "choices": [
+        {
+          "emoji": "🎁",
+          "label": "present"
+        },
+        {
+          "emoji": "💵",
+          "label": "income"
+        },
+        {
+          "emoji": "🌧️",
+          "label": "weather"
+        }
+      ],
+      "answer": 1,
+      "why": "Income is money earned by working."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.work-income",
+      "text": "People work to earn money and to help others.",
+      "picture": "💼",
+      "answer": true,
+      "why": "Jobs pay income and help the community."
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.econ.work-income",
+      "prompt": "Match each worker to the work.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "🧑‍🍳",
+            "label": "chef"
+          },
+          "right": {
+            "label": "cooks food"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🧑‍🔧",
+            "label": "mechanic"
+          },
+          "right": {
+            "label": "fixes cars"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🧑‍⚕️",
+            "label": "nurse"
+          },
+          "right": {
+            "label": "cares for sick people"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.work-income",
+      "prompt": "What do people use their income for?",
+      "choices": [
+        {
+          "emoji": "🗑️",
+          "label": "throwing it away"
+        },
+        {
+          "emoji": "🔥",
+          "label": "burning it"
+        },
+        {
+          "emoji": "🏠",
+          "label": "needs and some wants"
+        }
+      ],
+      "answer": 2,
+      "why": "Income buys food, a home and other things."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.work-income",
+      "prompt": "Which work is often not paid?",
+      "choices": [
+        {
+          "emoji": "🧑‍🏫",
+          "label": "teaching a class"
+        },
+        {
+          "emoji": "🧺",
+          "label": "helping with laundry at home"
+        },
+        {
+          "emoji": "🚒",
+          "label": "fighting fires"
+        }
+      ],
+      "answer": 1,
+      "why": "Helping at home matters, even without pay."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.goods-services",
+      "prompt": "A dentist cleans your teeth. That is a...",
+      "choices": [
+        {
+          "emoji": "🍎",
+          "label": "good"
+        },
+        {
+          "emoji": "🦷",
+          "label": "service"
+        }
+      ],
+      "answer": 1,
+      "why": "The dentist does work for you."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.goods-services",
+      "text": "A car wash sells a good you can take home.",
+      "picture": "🚗",
+      "answer": false,
+      "why": "A car wash is a service. Workers clean your car."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.goods-services",
+      "prompt": "Which store sells goods?",
+      "choices": [
+        {
+          "emoji": "🛒",
+          "label": "a grocery store"
+        },
+        {
+          "emoji": "💇",
+          "label": "a hair salon"
+        },
+        {
+          "emoji": "🦷",
+          "label": "a dentist"
+        }
+      ],
+      "answer": 0,
+      "why": "A grocery store sells things you can touch."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.econ.goods-services",
+      "prompt": "Sort them. Good or service?",
+      "bins": [
+        "Good",
+        "Service"
+      ],
+      "items": [
+        {
+          "word": "👟 shoes",
+          "bin": "Good"
+        },
+        {
+          "word": "🍕 a pizza",
+          "bin": "Good"
+        },
+        {
+          "word": "🧑‍🏫 a piano lesson",
+          "bin": "Service"
+        },
+        {
+          "word": "🐕 a dog walk",
+          "bin": "Service"
+        }
+      ],
+      "why": "Goods are things. Services are work done for you."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.econ.goods-services",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Work that someone does for you is a ___.",
+      "choices": [
+        "good",
+        "law",
+        "service"
+      ],
+      "answer": 2,
+      "why": "A haircut is a service."
+    }
+  ]
+}

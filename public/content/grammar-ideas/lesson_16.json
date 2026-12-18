@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Where Words",
+  "skills": [
+    "gram.prepositions"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Little words that tell where\n\nin, on, under, over, behind, next to, between, through",
+      "say": "Little words that tell where in, on, under, over, behind, next to, between, through"
+    },
+    {
+      "type": "text",
+      "md": "The cat is **in** the box.\n\nThe cat is **on** the box.\n\nThe cat is **behind** the box.",
+      "say": "The cat is in the box. The cat is on the box. The cat is behind the box."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Is it a where word?",
+      "say": "Is it a where word?",
+      "props": {
+        "bins": [
+          {
+            "id": "where",
+            "label": "Where word",
+            "emoji": "📍"
+          },
+          {
+            "id": "not",
+            "label": "Not a where word",
+            "emoji": "🚫"
+          }
+        ],
+        "cards": [
+          {
+            "label": "under",
+            "bin": "where"
+          },
+          {
+            "label": "silly",
+            "bin": "not"
+          },
+          {
+            "label": "beside",
+            "bin": "where"
+          },
+          {
+            "label": "carrot",
+            "bin": "not"
+          },
+          {
+            "label": "over",
+            "bin": "where"
+          },
+          {
+            "label": "giggle",
+            "bin": "not"
+          },
+          {
+            "label": "near",
+            "bin": "where"
+          },
+          {
+            "label": "slowly",
+            "bin": "not"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which word fits? \"The ball rolled ... the couch, and now we cannot see it.\"",
+      "choices": [
+        "under",
+        "on"
+      ],
+      "answer": 0,
+      "explain": "If we cannot see it, it went under the couch.",
+      "skill": "gram.prepositions",
+      "say": "Which word fits? \"The ball rolled ... the couch, and now we cannot see it.\" under or on?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which word tells where? \"The bird sat on the fence.\"",
+      "choices": [
+        "bird",
+        "on",
+        "sat"
+      ],
+      "answer": 1,
+      "explain": "On tells where the bird sat.",
+      "skill": "gram.prepositions",
+      "say": "Which word tells where? \"The bird sat on the fence.\" bird, on, or sat?"
+    },
+    {
+      "type": "text",
+      "md": "Some of these little words tell **when** too: in May, on Monday, at noon, after lunch.",
+      "say": "Some of these little words tell when too: in May, on Monday, at noon, after lunch."
+    },
+    {
+      "type": "quiz",
+      "question": "Which word fits? \"We have art ... Monday.\"",
+      "choices": [
+        "on",
+        "in"
+      ],
+      "answer": 0,
+      "explain": "Use on with days: on Monday.",
+      "skill": "gram.prepositions",
+      "say": "Which word fits? \"We have art ... Monday.\" on or in?"
+    }
+  ]
+}

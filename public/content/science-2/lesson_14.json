@@ -133,6 +133,7 @@
       "Pour water slowly at the top of the sand.",
       "Pour again and again. Watch a path form."
     ],
+    "predict": "Where will the sand go when the water runs down?",
     "talk": "Where did the sand go? How is this like a real river making a canyon?",
     "safety": "Do this outside or in a sink. It gets messy!"
   }

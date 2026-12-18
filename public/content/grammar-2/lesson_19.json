@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Sentences and End Marks, Level 2",
+  "icon": "🔍",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "ant"
+    },
+    {
+      "es": "barn"
+    },
+    {
+      "es": "giraffe"
+    },
+    {
+      "es": "puppy"
+    },
+    {
+      "es": "sock"
+    },
+    {
+      "es": "cat"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.sentences",
+      "text": "The tiny ant carried a crumb home.",
+      "answer": true,
+      "why": "It tells who (the tiny ant) and what it did (carried a crumb home)."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.sentences",
+      "text": "Behind the big red barn.",
+      "answer": false,
+      "why": "It tells where, but not who or what happened."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.sentences",
+      "text": "Grandpa snores.",
+      "answer": true,
+      "why": "It is short, but it tells who (Grandpa) and what he does (snores)."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.sentences",
+      "text": "Splashing in the puddles after school.",
+      "answer": false,
+      "why": "It does not tell who was splashing."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.sentences",
+      "sentence": "___ painted a picture of a whale.",
+      "choices": [
+        "Under the bed",
+        "My cousin",
+        "Very slowly"
+      ],
+      "answer": 1,
+      "why": "A sentence needs a who. My cousin is who painted the picture."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.end_marks",
+      "sentence": "How tall is a giraffe___",
+      "choices": [
+        ".",
+        "?",
+        "!"
+      ],
+      "answer": 1,
+      "why": "It asks something, so it ends with a question mark."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.end_marks",
+      "sentence": "The library opens at nine___",
+      "choices": [
+        ",",
+        "."
+      ],
+      "answer": 1,
+      "why": "A telling sentence ends with a period."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.end_marks",
+      "sentence": "Did you feed the fish.",
+      "fixes": [
+        {
+          "word": "fish.",
+          "fix": "fish?",
+          "choices": [
+            "fish?",
+            "fish,"
+          ]
+        }
+      ],
+      "why": "It asks a question, so it ends with a question mark."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.end_marks",
+      "prompt": "Telling or asking? Sort them.",
+      "bins": [
+        "Telling",
+        "Asking"
+      ],
+      "items": [
+        {
+          "word": "The ice is slippery",
+          "bin": "Telling"
+        },
+        {
+          "word": "We planted beans",
+          "bin": "Telling"
+        },
+        {
+          "word": "My shoes are wet",
+          "bin": "Telling"
+        },
+        {
+          "word": "Can I have a turn",
+          "bin": "Asking"
+        },
+        {
+          "word": "Why is the sky blue",
+          "bin": "Asking"
+        },
+        {
+          "word": "Who ate my sandwich",
+          "bin": "Asking"
+        }
+      ],
+      "why": "Telling sentences end with a period. Asking sentences end with a question mark."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.sentences",
+      "words": [
+        "The",
+        "puppy",
+        "chewed",
+        "my",
+        "sock."
+      ],
+      "prompt_en": "Tell what the puppy did."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.end_marks",
+      "prompt": "Tap each mistake. Then fix it.",
+      "sentence": "my brother lost a tooth",
+      "fixes": [
+        {
+          "word": "my",
+          "fix": "My",
+          "choices": [
+            "My",
+            "MY"
+          ]
+        },
+        {
+          "word": "tooth",
+          "fix": "tooth.",
+          "choices": [
+            "tooth.",
+            "tooth,"
+          ]
+        }
+      ],
+      "why": "A sentence starts with a capital letter and ends with an end mark."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.end_marks",
+      "words": [
+        "Where",
+        "did",
+        "the",
+        "cat",
+        "go?"
+      ],
+      "prompt_en": "Ask where the cat went."
+    }
+  ]
+}

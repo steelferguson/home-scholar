@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Who Eats What?",
+  "icon": "🦊",
+  "lang": "en",
+  "unit": "Living Things",
+  "kind": "practice",
+  "skills": [
+    "sci.life.food-chains",
+    "sci.life.needs"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "producer"
+    },
+    {
+      "es": "consumer"
+    },
+    {
+      "es": "food chain"
+    },
+    {
+      "es": "sun"
+    },
+    {
+      "es": "eat"
+    },
+    {
+      "es": "energy"
+    }
+  ],
+  "questions": [
+    {
+      "type": "put-in-order",
+      "skill": "sci.life.food-chains",
+      "prompt": "Build the food chain, starting with the Sun.",
+      "items": [
+        {
+          "emoji": "☀️",
+          "label": "Sun"
+        },
+        {
+          "emoji": "🌾",
+          "label": "grass"
+        },
+        {
+          "emoji": "🐇",
+          "label": "rabbit"
+        },
+        {
+          "emoji": "🦊",
+          "label": "fox"
+        }
+      ],
+      "why": "Energy goes from the Sun to the grass, to the rabbit, to the fox."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.life.food-chains",
+      "prompt": "Sort them. Producer or consumer?",
+      "bins": [
+        "Producer",
+        "Consumer"
+      ],
+      "items": [
+        {
+          "word": "🌳 oak tree",
+          "bin": "Producer"
+        },
+        {
+          "word": "🌾 grass",
+          "bin": "Producer"
+        },
+        {
+          "word": "🌻 sunflower",
+          "bin": "Producer"
+        },
+        {
+          "word": "🐄 cow",
+          "bin": "Consumer"
+        },
+        {
+          "word": "🦉 owl",
+          "bin": "Consumer"
+        },
+        {
+          "word": "🐟 fish",
+          "bin": "Consumer"
+        }
+      ],
+      "why": "Plants make food. Animals eat food."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.food-chains",
+      "prompt": "In a food chain, the arrow points from the food to...",
+      "choices": [
+        {
+          "emoji": "🌙",
+          "label": "the Moon"
+        },
+        {
+          "emoji": "🍽️",
+          "label": "the one that eats it"
+        },
+        {
+          "emoji": "💧",
+          "label": "the water"
+        }
+      ],
+      "answer": 1,
+      "why": "Seed arrow bird means the bird eats the seed."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.food-chains",
+      "prompt": "Where does the energy in every food chain start?",
+      "choices": [
+        {
+          "emoji": "☀️",
+          "label": "the Sun"
+        },
+        {
+          "emoji": "🦁",
+          "label": "the lion"
+        },
+        {
+          "emoji": "🌧️",
+          "label": "the rain"
+        }
+      ],
+      "answer": 0,
+      "why": "Plants use sunlight to make food."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.life.food-chains",
+      "text": "A hawk is a producer.",
+      "picture": "🦅",
+      "answer": false,
+      "why": "A hawk eats other animals. It is a consumer."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.food-chains",
+      "prompt": "Leaf, caterpillar, bird. What does the bird eat?",
+      "choices": [
+        {
+          "emoji": "🍃",
+          "label": "the leaf only"
+        },
+        {
+          "emoji": "☀️",
+          "label": "the Sun"
+        },
+        {
+          "emoji": "🐛",
+          "label": "the caterpillar"
+        }
+      ],
+      "answer": 2,
+      "why": "Follow the chain: the caterpillar eats the leaf, the bird eats the caterpillar."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.needs",
+      "prompt": "What do all living things need?",
+      "choices": [
+        {
+          "emoji": "🎮",
+          "label": "games"
+        },
+        {
+          "emoji": "💧",
+          "label": "water"
+        },
+        {
+          "emoji": "👟",
+          "label": "shoes"
+        }
+      ],
+      "answer": 1,
+      "why": "Plants and animals all need water."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.life.needs",
+      "text": "A fish needs water to live.",
+      "picture": "🐠",
+      "answer": true,
+      "why": "Fish live and breathe in water."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.needs",
+      "prompt": "A pet hamster needs food, water, air and...",
+      "choices": [
+        {
+          "emoji": "🏠",
+          "label": "a safe cage to live in"
+        },
+        {
+          "emoji": "📺",
+          "label": "a TV"
+        },
+        {
+          "emoji": "🎮",
+          "label": "a game"
+        }
+      ],
+      "answer": 0,
+      "why": "Shelter keeps animals safe."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.needs",
+      "prompt": "Which one is NOT living?",
+      "choices": [
+        {
+          "emoji": "🍄",
+          "label": "a mushroom"
+        },
+        {
+          "emoji": "🪑",
+          "label": "a chair"
+        },
+        {
+          "emoji": "🐞",
+          "label": "a ladybug"
+        }
+      ],
+      "answer": 1,
+      "why": "A chair does not grow, eat or make more chairs."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.life.needs",
+      "prompt": "Sort them. What does a plant need?",
+      "bins": [
+        "Needs it",
+        "Does not need it"
+      ],
+      "items": [
+        {
+          "word": "☀️ sunlight",
+          "bin": "Needs it"
+        },
+        {
+          "word": "💧 water",
+          "bin": "Needs it"
+        },
+        {
+          "word": "💨 air",
+          "bin": "Needs it"
+        },
+        {
+          "word": "🍫 chocolate",
+          "bin": "Does not need it"
+        },
+        {
+          "word": "📺 TV",
+          "bin": "Does not need it"
+        }
+      ],
+      "why": "Plants need sunlight, water, air and space."
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Living Things Words",
+  "icon": "🔤",
+  "lang": "en",
+  "unit": "Living Things",
+  "kind": "words",
+  "skills": [
+    "sci.life.needs",
+    "sci.life.seasons",
+    "sci.life.food-chains",
+    "sci.life.plant-parts",
+    "sci.life.animal-parts",
+    "sci.life.life-cycles"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "shelter"
+    },
+    {
+      "es": "hibernate"
+    },
+    {
+      "es": "producer"
+    },
+    {
+      "es": "roots"
+    },
+    {
+      "es": "gills"
+    },
+    {
+      "es": "chrysalis"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "sci.life.needs",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "shelter"
+          },
+          "right": {
+            "emoji": "🏠",
+            "label": "a safe place to live"
+          }
+        },
+        {
+          "left": {
+            "label": "living"
+          },
+          "right": {
+            "emoji": "🌱",
+            "label": "grows and needs food and water"
+          }
+        },
+        {
+          "left": {
+            "label": "nonliving"
+          },
+          "right": {
+            "emoji": "🪨",
+            "label": "does not grow or eat"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "sci.life.seasons",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "hibernation"
+          },
+          "right": {
+            "emoji": "🐻",
+            "label": "a long winter sleep"
+          }
+        },
+        {
+          "left": {
+            "label": "migration"
+          },
+          "right": {
+            "emoji": "🦆",
+            "label": "a long trip to a warm place"
+          }
+        },
+        {
+          "left": {
+            "label": "season"
+          },
+          "right": {
+            "emoji": "🍂",
+            "label": "a part of the year"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "sci.life.food-chains",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "producer"
+          },
+          "right": {
+            "emoji": "🌿",
+            "label": "makes its own food"
+          }
+        },
+        {
+          "left": {
+            "label": "consumer"
+          },
+          "right": {
+            "emoji": "🦊",
+            "label": "eats plants or animals"
+          }
+        },
+        {
+          "left": {
+            "label": "food chain"
+          },
+          "right": {
+            "emoji": "➡️",
+            "label": "shows who eats what"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "sci.life.animal-parts",
+      "prompt": "Match each body part to its animal.",
+      "pairs": [
+        {
+          "left": {
+            "label": "gills"
+          },
+          "right": {
+            "emoji": "🐟"
+          }
+        },
+        {
+          "left": {
+            "label": "beak"
+          },
+          "right": {
+            "emoji": "🐦"
+          }
+        },
+        {
+          "left": {
+            "label": "shell"
+          },
+          "right": {
+            "emoji": "🐢"
+          }
+        },
+        {
+          "left": {
+            "label": "trunk"
+          },
+          "right": {
+            "emoji": "🐘"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.plant-parts",
+      "prompt": "Which word names the part of a plant that holds seeds, like an apple?",
+      "choices": [
+        {
+          "emoji": "🍎",
+          "label": "fruit"
+        },
+        {
+          "emoji": "🟫",
+          "label": "root"
+        },
+        {
+          "emoji": "🌿",
+          "label": "stem"
+        }
+      ],
+      "answer": 0,
+      "why": "A fruit keeps seeds inside."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.life.life-cycles",
+      "prompt": "What is a chrysalis?",
+      "choices": [
+        {
+          "emoji": "🪺",
+          "label": "a bird nest"
+        },
+        {
+          "emoji": "🫘",
+          "label": "where a caterpillar changes into a butterfly"
+        },
+        {
+          "emoji": "🐸",
+          "label": "a baby frog"
+        }
+      ],
+      "answer": 1,
+      "why": "Inside the chrysalis, the caterpillar changes."
+    }
+  ]
+}

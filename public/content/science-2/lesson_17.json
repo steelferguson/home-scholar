@@ -172,6 +172,7 @@
       "Loop the Sun strip into a ring and tape it. Link each strip through the one before it, in order.",
       "Hang up your chain!"
     ],
+    "predict": "What will happen to your chain if one link breaks?",
     "talk": "What would happen to the chain if one link broke?"
   }
 }

@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "My Place in the World",
+  "icon": "🏠",
+  "lang": "en",
+  "unit": "Maps and Places",
+  "kind": "practice",
+  "skills": [
+    "soc.geo.where-we-live",
+    "soc.geo.continents-oceans"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "home"
+    },
+    {
+      "es": "city"
+    },
+    {
+      "es": "Texas"
+    },
+    {
+      "es": "country"
+    },
+    {
+      "es": "continent"
+    },
+    {
+      "es": "Mexico"
+    }
+  ],
+  "questions": [
+    {
+      "type": "put-in-order",
+      "skill": "soc.geo.where-we-live",
+      "prompt": "Put them in order, smallest to biggest.",
+      "items": [
+        {
+          "emoji": "🏠",
+          "label": "my home"
+        },
+        {
+          "emoji": "🏙️",
+          "label": "my city"
+        },
+        {
+          "emoji": "⭐",
+          "label": "Texas"
+        },
+        {
+          "emoji": "🇺🇸",
+          "label": "United States"
+        },
+        {
+          "emoji": "🌎",
+          "label": "North America"
+        }
+      ],
+      "why": "Your home is in a city, in a state, in a country, on a continent."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.where-we-live",
+      "prompt": "Texas is a...",
+      "choices": [
+        {
+          "emoji": "⭐",
+          "label": "state"
+        },
+        {
+          "emoji": "🌎",
+          "label": "continent"
+        },
+        {
+          "emoji": "🌊",
+          "label": "ocean"
+        }
+      ],
+      "answer": 0,
+      "why": "Texas is one of the 50 states."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.where-we-live",
+      "prompt": "Which river runs between Texas and Mexico?",
+      "choices": [
+        {
+          "emoji": "🏞️",
+          "label": "the Amazon"
+        },
+        {
+          "emoji": "🏞️",
+          "label": "the Rio Grande"
+        },
+        {
+          "emoji": "🏞️",
+          "label": "the Nile"
+        }
+      ],
+      "answer": 1,
+      "why": "The Rio Grande is a border between Texas and Mexico."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.where-we-live",
+      "text": "The United States has two neighbor countries: Canada and Mexico.",
+      "picture": "🗺️",
+      "answer": true,
+      "why": "Canada is north. Mexico is south."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.where-we-live",
+      "prompt": "Which one is a big city in Texas?",
+      "choices": [
+        {
+          "emoji": "🗼",
+          "label": "Paris"
+        },
+        {
+          "emoji": "🍁",
+          "label": "Toronto"
+        },
+        {
+          "emoji": "🌆",
+          "label": "Houston"
+        }
+      ],
+      "answer": 2,
+      "why": "Houston, Dallas, San Antonio and Austin are big Texas cities."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.geo.where-we-live",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Texas is in the country called the United ___ of America.",
+      "choices": [
+        "Cities",
+        "Oceans",
+        "States"
+      ],
+      "answer": 2,
+      "why": "Our country is the United States of America."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.continents-oceans",
+      "prompt": "Which continent do Texas and Mexico share?",
+      "choices": [
+        {
+          "emoji": "🌎",
+          "label": "North America"
+        },
+        {
+          "emoji": "🌍",
+          "label": "Africa"
+        },
+        {
+          "emoji": "🌏",
+          "label": "Asia"
+        }
+      ],
+      "answer": 0,
+      "why": "Canada, the United States and Mexico are in North America."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.geo.continents-oceans",
+      "text": "The Pacific is the biggest ocean.",
+      "picture": "🌊",
+      "answer": true,
+      "why": "It is bigger than all the land on Earth put together."
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.geo.continents-oceans",
+      "prompt": "Match each place to what it is.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "🌎",
+            "label": "North America"
+          },
+          "right": {
+            "label": "a continent"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🌊",
+            "label": "Atlantic"
+          },
+          "right": {
+            "label": "an ocean"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🧊",
+            "label": "Antarctica"
+          },
+          "right": {
+            "label": "the coldest continent"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.continents-oceans",
+      "prompt": "Most of Earth is covered by...",
+      "choices": [
+        {
+          "emoji": "🏜️",
+          "label": "sand"
+        },
+        {
+          "emoji": "🌊",
+          "label": "water"
+        },
+        {
+          "emoji": "🌲",
+          "label": "trees"
+        }
+      ],
+      "answer": 1,
+      "why": "Oceans cover most of our planet."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.geo.continents-oceans",
+      "prompt": "Which one is a continent?",
+      "choices": [
+        {
+          "emoji": "⭐",
+          "label": "Texas"
+        },
+        {
+          "emoji": "🌍",
+          "label": "Europe"
+        },
+        {
+          "emoji": "🏞️",
+          "label": "Rio Grande"
+        }
+      ],
+      "answer": 1,
+      "why": "Europe is one of the 7 continents."
+    }
+  ]
+}

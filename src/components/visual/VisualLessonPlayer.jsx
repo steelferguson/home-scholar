@@ -12,11 +12,21 @@ function reportSkills(profileId, lessonId, results) {
   import('../../lib/recordSkills').then(m => m.recordSkillResults(profileId, lessonId, results)).catch(() => {})
 }
 
+// The science log under a "Try it at home" card, saved as a work item for the
+// parent review queue. Same on-demand load, so the preview never needs Supabase.
+async function saveInvestigation(profileId, lessonId, activity, fields) {
+  const [{ supabase }, { saveWorkItem }, { investigationRow }] = await Promise.all([
+    import('../../supabaseClient'), import('../../lib/workItems'), import('../../lib/investigation'),
+  ])
+  return saveWorkItem(supabase, investigationRow(profileId, lessonId, { activity, ...fields }))
+}
+
 export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onSaveStep, onMarkComplete, onExit }) {
   const { content, error } = useLessonContent(lesson.content_url)
   const profileId = useFamily()?.active?.id
   const [stepIndex, setStepIndex] = useState(0)
   const restoredRef = useRef(false)
+  const [logSaved, setLogSaved] = useState(false)
   const saveTimerRef = useRef(null)
   const saveRef = useRef({ onSaveStep, pending: null })
   saveRef.current.onSaveStep = onSaveStep
@@ -106,6 +116,11 @@ export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onS
         onMarkComplete={onMarkComplete}
         onExit={onExit}
         onSkillResults={results => reportSkills(profileId, lesson.id, results)}
+        log={{
+          saved: logSaved,
+          onSaved: () => setLogSaved(true),
+          onSave: profileId ? fields => saveInvestigation(profileId, lesson.id, content.activity, fields) : undefined,
+        }}
       />
     )
   }

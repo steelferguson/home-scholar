@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Weather and Rocks",
+  "icon": "⛅",
+  "lang": "en",
+  "unit": "Earth and Space",
+  "kind": "practice",
+  "skills": [
+    "sci.earth.weather",
+    "sci.earth.rocks"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "weather"
+    },
+    {
+      "es": "rain"
+    },
+    {
+      "es": "wind"
+    },
+    {
+      "es": "cloud"
+    },
+    {
+      "es": "rock"
+    },
+    {
+      "es": "pebble"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "sci.earth.weather",
+      "prompt": "Match each weather tool to its job.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "🌡️",
+            "label": "thermometer"
+          },
+          "right": {
+            "label": "how hot or cold"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🧪",
+            "label": "rain gauge"
+          },
+          "right": {
+            "label": "how much rain"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🧭",
+            "label": "wind vane"
+          },
+          "right": {
+            "label": "where the wind comes from"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.weather",
+      "prompt": "It is cold and snowy. What should you wear?",
+      "picture": "🌨️",
+      "choices": [
+        {
+          "emoji": "🧥",
+          "label": "a warm coat"
+        },
+        {
+          "emoji": "🩳",
+          "label": "shorts"
+        },
+        {
+          "emoji": "👙",
+          "label": "a swimsuit"
+        }
+      ],
+      "answer": 0,
+      "why": "Weather helps us choose our clothes."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.weather",
+      "text": "In a tornado warning, go to a small room in the middle of the house.",
+      "picture": "🌪️",
+      "answer": true,
+      "why": "Stay away from windows and stay with your grown-up."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.earth.weather",
+      "prompt": "Sort them. Calm or severe weather?",
+      "bins": [
+        "Calm",
+        "Severe"
+      ],
+      "items": [
+        {
+          "word": "☀️ sunny day",
+          "bin": "Calm"
+        },
+        {
+          "word": "⛅ a few clouds",
+          "bin": "Calm"
+        },
+        {
+          "word": "🌪️ tornado",
+          "bin": "Severe"
+        },
+        {
+          "word": "🌀 hurricane",
+          "bin": "Severe"
+        },
+        {
+          "word": "⛈️ thunderstorm",
+          "bin": "Severe"
+        }
+      ],
+      "why": "Severe weather is strong and can be dangerous."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.weather",
+      "text": "A tall tree is a safe place to stand in a thunderstorm.",
+      "picture": "⛈️",
+      "answer": false,
+      "why": "Lightning can strike tall trees. Go indoors."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.earth.weather",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Weather is what the ___ outside is like.",
+      "choices": [
+        "dirt",
+        "air",
+        "grass"
+      ],
+      "answer": 1,
+      "why": "Hot or cold, wet or dry, windy or still."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.rocks",
+      "prompt": "You find a smooth, round rock. Where did it most likely come from?",
+      "choices": [
+        {
+          "emoji": "⛰️",
+          "label": "a cliff that just broke"
+        },
+        {
+          "emoji": "🔨",
+          "label": "a rock someone just smashed"
+        },
+        {
+          "emoji": "🏞️",
+          "label": "a riverbed"
+        }
+      ],
+      "answer": 2,
+      "why": "Moving water rubs rocks smooth over a long time."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.rocks",
+      "text": "Sand is made of tiny bits of rock.",
+      "picture": "🏖️",
+      "answer": true,
+      "why": "Sand is tiny grains of rock."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.rocks",
+      "prompt": "Which rock fits in your hand?",
+      "choices": [
+        {
+          "emoji": "⛰️",
+          "label": "a boulder"
+        },
+        {
+          "emoji": "🪨",
+          "label": "a pebble"
+        },
+        {
+          "emoji": "🏔️",
+          "label": "a mountain"
+        }
+      ],
+      "answer": 1,
+      "why": "Pebbles are small rocks."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.earth.rocks",
+      "prompt": "Sort these rocks by size.",
+      "bins": [
+        "Small",
+        "Big"
+      ],
+      "items": [
+        {
+          "word": "🏖️ sand",
+          "bin": "Small"
+        },
+        {
+          "word": "🪨 pebble",
+          "bin": "Small"
+        },
+        {
+          "word": "⛰️ boulder",
+          "bin": "Big"
+        },
+        {
+          "word": "🗿 giant stone",
+          "bin": "Big"
+        }
+      ],
+      "why": "Rocks come in many sizes."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.rocks",
+      "prompt": "People use rocks to build...",
+      "choices": [
+        {
+          "emoji": "🧱",
+          "label": "walls and roads"
+        },
+        {
+          "emoji": "🍰",
+          "label": "cakes"
+        },
+        {
+          "emoji": "🎈",
+          "label": "balloons"
+        }
+      ],
+      "answer": 0,
+      "why": "Rocks are strong building materials."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Adverbs Tell How, When and Where",
+  "skills": [
+    "gram.adverbs"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## An adverb tells about a verb\n\nIt can tell **how** (slowly), **when** (today) or **where** (outside).",
+      "say": "An adverb tells about a verb It can tell how (slowly), when (today) or where (outside)."
+    },
+    {
+      "type": "text",
+      "md": "Many adverbs that tell how end in **ly**: quick, quickly. soft, softly.",
+      "say": "Many adverbs that tell how end in ly: quick, quickly. soft, softly."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Does it tell how, when or where?",
+      "say": "Does it tell how, when or where?",
+      "props": {
+        "bins": [
+          {
+            "id": "how",
+            "label": "How"
+          },
+          {
+            "id": "when",
+            "label": "When"
+          },
+          {
+            "id": "where",
+            "label": "Where"
+          }
+        ],
+        "cards": [
+          {
+            "label": "loudly",
+            "bin": "how"
+          },
+          {
+            "label": "tomorrow",
+            "bin": "when"
+          },
+          {
+            "label": "upstairs",
+            "bin": "where"
+          },
+          {
+            "label": "gently",
+            "bin": "how"
+          },
+          {
+            "label": "now",
+            "bin": "when"
+          },
+          {
+            "label": "there",
+            "bin": "where"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      }
+    },
+    {
+      "type": "text",
+      "md": "Adjective or adverb?\n\n- a **quick** fox: quick describes the fox (adjective)\n- the fox ran **quickly**: quickly tells how it ran (adverb)",
+      "say": "Adjective or adverb? a quick fox: quick describes the fox (adjective) the fox ran quickly: quickly tells how it ran (adverb)"
+    },
+    {
+      "type": "quiz",
+      "question": "Find the adverb: \"The turtle walked slowly.\"",
+      "choices": [
+        "turtle",
+        "walked",
+        "slowly"
+      ],
+      "answer": 2,
+      "explain": "Slowly tells how the turtle walked.",
+      "skill": "gram.adverbs",
+      "say": "Find the adverb: \"The turtle walked slowly.\" turtle, walked, or slowly?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which word fits? \"Lily sang ... at the show.\"",
+      "choices": [
+        "proud",
+        "proudly"
+      ],
+      "answer": 1,
+      "explain": "Proudly tells how Lily sang.",
+      "skill": "gram.adverbs",
+      "say": "Which word fits? \"Lily sang ... at the show.\" proud or proudly?"
+    },
+    {
+      "type": "quiz",
+      "question": "What does the word yesterday tell?",
+      "choices": [
+        "how",
+        "when",
+        "where"
+      ],
+      "answer": 1,
+      "explain": "Yesterday tells when.",
+      "skill": "gram.adverbs",
+      "say": "What does the word yesterday tell? how, when, or where?"
+    }
+  ]
+}

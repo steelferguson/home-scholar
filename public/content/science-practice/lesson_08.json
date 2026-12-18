@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Matter Words",
+  "icon": "🔤",
+  "lang": "en",
+  "unit": "Matter",
+  "kind": "words",
+  "skills": [
+    "sci.matter.properties",
+    "sci.matter.states",
+    "sci.matter.heat-cool",
+    "sci.matter.shape-change",
+    "sci.matter.combine"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "matter"
+    },
+    {
+      "es": "property"
+    },
+    {
+      "es": "solid"
+    },
+    {
+      "es": "liquid"
+    },
+    {
+      "es": "melt"
+    },
+    {
+      "es": "material"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "sci.matter.properties",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "rough"
+          },
+          "right": {
+            "emoji": "🌲",
+            "label": "bumpy to touch"
+          }
+        },
+        {
+          "left": {
+            "label": "smooth"
+          },
+          "right": {
+            "emoji": "🪟",
+            "label": "even to touch"
+          }
+        },
+        {
+          "left": {
+            "label": "flexible"
+          },
+          "right": {
+            "emoji": "🧦",
+            "label": "bends without breaking"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "sci.matter.states",
+      "prompt": "Match each word to a picture.",
+      "pairs": [
+        {
+          "left": {
+            "label": "solid"
+          },
+          "right": {
+            "emoji": "🧱",
+            "label": "brick"
+          }
+        },
+        {
+          "left": {
+            "label": "liquid"
+          },
+          "right": {
+            "emoji": "🥛",
+            "label": "milk"
+          }
+        },
+        {
+          "left": {
+            "label": "gas"
+          },
+          "right": {
+            "emoji": "🎈",
+            "label": "air in a balloon"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "sci.matter.heat-cool",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "melt"
+          },
+          "right": {
+            "emoji": "💧",
+            "label": "solid turns to liquid"
+          }
+        },
+        {
+          "left": {
+            "label": "freeze"
+          },
+          "right": {
+            "emoji": "🧊",
+            "label": "liquid turns to solid"
+          }
+        },
+        {
+          "left": {
+            "label": "heat"
+          },
+          "right": {
+            "emoji": "🔥",
+            "label": "makes things warmer"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.shape-change",
+      "prompt": "Which word means rubbing with rough paper to make something smooth?",
+      "choices": [
+        {
+          "label": "sanding"
+        },
+        {
+          "label": "folding"
+        },
+        {
+          "label": "melting"
+        }
+      ],
+      "answer": 0,
+      "why": "Sanding uses rough sandpaper to smooth wood."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.combine",
+      "prompt": "What is a material?",
+      "choices": [
+        {
+          "emoji": "🪵",
+          "label": "what something is made of"
+        },
+        {
+          "emoji": "🎨",
+          "label": "the color of something"
+        },
+        {
+          "emoji": "📏",
+          "label": "how tall something is"
+        }
+      ],
+      "answer": 0,
+      "why": "Wood, glass, metal and cloth are materials."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.properties",
+      "prompt": "What are properties?",
+      "choices": [
+        {
+          "emoji": "🏠",
+          "label": "places where things live"
+        },
+        {
+          "emoji": "🔍",
+          "label": "words that tell what something is like"
+        },
+        {
+          "emoji": "⏰",
+          "label": "times of the day"
+        }
+      ],
+      "answer": 1,
+      "why": "Color, shape, size and texture are properties."
+    }
+  ]
+}

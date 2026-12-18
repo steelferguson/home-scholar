@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Earn and Save",
+  "icon": "🐷",
+  "lang": "en",
+  "unit": "Money and Work",
+  "kind": "practice",
+  "skills": [
+    "soc.econ.saving",
+    "soc.econ.work-income"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "save"
+    },
+    {
+      "es": "bank"
+    },
+    {
+      "es": "deposit"
+    },
+    {
+      "es": "jar"
+    },
+    {
+      "es": "earn"
+    },
+    {
+      "es": "income"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.saving",
+      "prompt": "What does saving mean?",
+      "choices": [
+        {
+          "emoji": "🛍️",
+          "label": "spending it all now"
+        },
+        {
+          "emoji": "🫙",
+          "label": "keeping money to use later"
+        },
+        {
+          "emoji": "🗑️",
+          "label": "throwing it away"
+        }
+      ],
+      "answer": 1,
+      "why": "Saving helps you buy something bigger later."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.saving",
+      "prompt": "You put 2 dollars into your bank. That is a...",
+      "choices": [
+        {
+          "emoji": "⬇️",
+          "label": "deposit"
+        },
+        {
+          "emoji": "⬆️",
+          "label": "withdrawal"
+        },
+        {
+          "emoji": "🎁",
+          "label": "present"
+        }
+      ],
+      "answer": 0,
+      "why": "Putting money in is a deposit."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.saving",
+      "text": "You take 1 dollar out of your jar to buy a pencil. That is a withdrawal.",
+      "picture": "🫙",
+      "answer": true,
+      "why": "Out is a withdrawal. In is a deposit."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.saving",
+      "prompt": "You save 1 dollar each week. After 4 weeks, how much did you save?",
+      "choices": [
+        {
+          "emoji": "💵",
+          "label": "1 dollar"
+        },
+        {
+          "emoji": "💵",
+          "label": "4 dollars"
+        },
+        {
+          "emoji": "💵",
+          "label": "10 dollars"
+        }
+      ],
+      "answer": 1,
+      "why": "1 plus 1 plus 1 plus 1 is 4."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "soc.econ.saving",
+      "prompt": "Put the saving plan in order.",
+      "items": [
+        {
+          "emoji": "🎯",
+          "label": "pick something to save for"
+        },
+        {
+          "emoji": "🫙",
+          "label": "put money in the jar"
+        },
+        {
+          "emoji": "⏳",
+          "label": "wait and keep saving"
+        },
+        {
+          "emoji": "🛍️",
+          "label": "buy it"
+        }
+      ],
+      "why": "Saving takes a plan and patience."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.econ.saving",
+      "prompt": "Pick the word that fits.",
+      "sentence": "A safe place to keep saved money is a ___.",
+      "choices": [
+        "puddle",
+        "pocket with a hole",
+        "bank"
+      ],
+      "answer": 2,
+      "why": "Banks keep money safe."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.work-income",
+      "prompt": "Besides earning money, what does a nurse's work do?",
+      "choices": [
+        {
+          "emoji": "🎮",
+          "label": "makes video games"
+        },
+        {
+          "emoji": "🩺",
+          "label": "helps sick people get well"
+        },
+        {
+          "emoji": "🌧️",
+          "label": "makes it rain"
+        }
+      ],
+      "answer": 1,
+      "why": "Jobs earn income and help others."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.work-income",
+      "text": "Income is money you earn from work.",
+      "picture": "💵",
+      "answer": true,
+      "why": "A paycheck is income."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.work-income",
+      "prompt": "Taylor walks a neighbor's dog and gets 3 dollars. What did Taylor do?",
+      "choices": [
+        {
+          "emoji": "🎁",
+          "label": "got a gift"
+        },
+        {
+          "emoji": "🏦",
+          "label": "made a withdrawal"
+        },
+        {
+          "emoji": "💵",
+          "label": "earned income"
+        }
+      ],
+      "answer": 2,
+      "why": "Taylor did work and was paid."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.work-income",
+      "prompt": "In this app, finishing some lessons earns cents. That is a little like...",
+      "choices": [
+        {
+          "emoji": "🎂",
+          "label": "a birthday"
+        },
+        {
+          "emoji": "💵",
+          "label": "income"
+        },
+        {
+          "emoji": "🌧️",
+          "label": "rain"
+        }
+      ],
+      "answer": 1,
+      "why": "You did work and earned money."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.econ.work-income",
+      "prompt": "Sort them. Paid job or helping for free?",
+      "bins": [
+        "Paid job",
+        "Helping for free"
+      ],
+      "items": [
+        {
+          "word": "🧑‍🏫 teacher at a school",
+          "bin": "Paid job"
+        },
+        {
+          "word": "🧑‍🚒 firefighter",
+          "bin": "Paid job"
+        },
+        {
+          "word": "🧹 sweeping your room",
+          "bin": "Helping for free"
+        },
+        {
+          "word": "🛍️ carrying bags for Grandma",
+          "bin": "Helping for free"
+        }
+      ],
+      "why": "Both kinds of work matter."
+    }
+  ]
+}

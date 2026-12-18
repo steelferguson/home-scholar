@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Spend or Save?",
+  "icon": "🪙",
+  "lang": "en",
+  "unit": "Money and Work",
+  "kind": "practice",
+  "skills": [
+    "soc.econ.scarcity",
+    "soc.econ.saving"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "spend"
+    },
+    {
+      "es": "save"
+    },
+    {
+      "es": "choice"
+    },
+    {
+      "es": "cost"
+    },
+    {
+      "es": "goal"
+    },
+    {
+      "es": "jar"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.scarcity",
+      "prompt": "The library has one copy of a book. Three kids want it. That shows...",
+      "choices": [
+        {
+          "emoji": "📕",
+          "label": "scarcity"
+        },
+        {
+          "emoji": "🎉",
+          "label": "a holiday"
+        },
+        {
+          "emoji": "🗳️",
+          "label": "voting"
+        }
+      ],
+      "answer": 0,
+      "why": "There is not enough for everyone at once."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.scarcity",
+      "text": "Time can be scarce too.",
+      "picture": "⏰",
+      "answer": true,
+      "why": "There are only so many hours in a day."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.scarcity",
+      "prompt": "You have 5 dollars. Which can you buy?",
+      "choices": [
+        {
+          "emoji": "🚲",
+          "label": "a 50 dollar bike"
+        },
+        {
+          "emoji": "🎮",
+          "label": "a 20 dollar game"
+        },
+        {
+          "emoji": "📘",
+          "label": "a 4 dollar book"
+        }
+      ],
+      "answer": 2,
+      "why": "4 is less than 5."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.scarcity",
+      "prompt": "Two kids want the same swing. What is a fair choice?",
+      "choices": [
+        {
+          "emoji": "😠",
+          "label": "push to get it"
+        },
+        {
+          "emoji": "🔄",
+          "label": "take turns"
+        },
+        {
+          "emoji": "😭",
+          "label": "cry until you get it"
+        }
+      ],
+      "answer": 1,
+      "why": "Taking turns is a fair way to share something scarce."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.econ.scarcity",
+      "prompt": "Sort them. Can you buy it with 5 dollars?",
+      "bins": [
+        "Yes",
+        "No"
+      ],
+      "items": [
+        {
+          "word": "🍎 a 1 dollar apple",
+          "bin": "Yes"
+        },
+        {
+          "word": "📒 a 3 dollar notebook",
+          "bin": "Yes"
+        },
+        {
+          "word": "🛴 a 30 dollar scooter",
+          "bin": "No"
+        },
+        {
+          "word": "🎧 a 15 dollar headset",
+          "bin": "No"
+        }
+      ],
+      "why": "You can only buy what costs 5 dollars or less."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.saving",
+      "prompt": "Why would you save instead of spend?",
+      "choices": [
+        {
+          "emoji": "🗑️",
+          "label": "so money gets lost"
+        },
+        {
+          "emoji": "😴",
+          "label": "because money is boring"
+        },
+        {
+          "emoji": "🎯",
+          "label": "to buy something bigger later"
+        }
+      ],
+      "answer": 2,
+      "why": "Saving helps you reach a goal."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.saving",
+      "text": "Saving money takes patience.",
+      "picture": "⏳",
+      "answer": true,
+      "why": "You wait and keep saving until you reach your goal."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.saving",
+      "prompt": "You have 6 dollars saved. You take out 2. How much is left?",
+      "choices": [
+        {
+          "emoji": "💵",
+          "label": "8 dollars"
+        },
+        {
+          "emoji": "💵",
+          "label": "2 dollars"
+        },
+        {
+          "emoji": "💵",
+          "label": "4 dollars"
+        }
+      ],
+      "answer": 2,
+      "why": "6 take away 2 is 4."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.econ.saving",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Money you keep to use later is called your ___.",
+      "choices": [
+        "taxes",
+        "savings",
+        "chores"
+      ],
+      "answer": 1,
+      "why": "Savings is money you keep for later, like for a bike."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.saving",
+      "prompt": "You want a 10 dollar kite. You have 6 dollars saved. How much more do you need?",
+      "choices": [
+        {
+          "emoji": "💵",
+          "label": "16 dollars"
+        },
+        {
+          "emoji": "💵",
+          "label": "4 dollars"
+        },
+        {
+          "emoji": "💵",
+          "label": "6 dollars"
+        }
+      ],
+      "answer": 1,
+      "why": "6 and 4 more make 10."
+    }
+  ]
+}

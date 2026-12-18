@@ -75,6 +75,7 @@ try {
   await db.exec(await read('setup_skills.sql'))
   await db.exec(await read('setup_reading.sql'))
   await db.exec(await read('setup_review.sql'))
+  await db.exec(await read('setup_investigation_log.sql'))
   await db.exec(report)
   await as(family)
   const [rush] = await rows(`INSERT INTO profiles(user_id,name) VALUES ($1,'Rush') RETURNING id`, [family])
@@ -130,7 +131,8 @@ try {
   // Work items: a reviewed writing piece and a waiting reading log.
   await db.query(`INSERT INTO work_items(profile_id,kind,mode,title,created_at,reviewed_at,sticker,parent_note) VALUES
     ($1,'writing','paper','Thank-you note','2026-12-03 18:00Z','2026-12-03 23:00Z','⭐','Lovely, neat letters'),
-    ($1,'reading_log','typed','Frog and Toad','2026-12-04 18:00Z',NULL,NULL,NULL)`, [rush.id])
+    ($1,'reading_log','typed','Frog and Toad','2026-12-04 18:00Z',NULL,NULL,NULL),
+    ($1,'investigation','paper','Ice in the sun','2026-12-04 19:00Z',NULL,NULL,NULL)`, [rush.id])
 
   const week = async (start, id = rush.id) => (await rows(`SELECT child_week_report($1,$2) AS r`, [id, start]))[0].r
   const r = await week('2026-12-02') // any day of the week works
@@ -186,7 +188,9 @@ try {
     ['2026-12-03', 'Plan lesson', '19 of 20 right first try, earned 10 cents'], ['2026-12-03', 'Plan lesson', '1 of 3 right first try'],
     ['2026-12-03', 'Off screen', 'Done'], ['2026-12-03', 'Writing', 'On paper, Reviewed, ⭐, note: Lovely, neat letters'],
     ['2026-12-04', 'Plan lesson', 'Done, earned 10 cents'], ['2026-12-04', 'Reading log', 'Waiting for review'],
+    ['2026-12-04', 'Science log', 'On paper, Waiting for review'],
   ], 'unfinished steps are not records')
+  assert.deepEqual(recs.filter(x => x.kind === 'Science log').map(x => [x.subject, x.course, x.lesson_title]), [['science', 'Science log', 'Ice in the sun']])
   await assert.rejects(rows(`SELECT * FROM child_records($1,'2026-12-04','2026-12-01')`, [rush.id]), /on or before/)
   await assert.rejects(rows(`SELECT * FROM child_records($1,'2025-01-01','2026-12-01')`, [rush.id]), /400 days/)
 
@@ -228,10 +232,11 @@ try {
     report_subject('math-facts','offline') d, report_subject('coding-with-ai',NULL) e`))[0], { a: 'math', b: 'words', c: 'science', d: 'offline', e: 'other' })
   // SQL and src/lib/report.js agree on every course slug the app uses.
   const slugs = ['math-facts', 'math-strategies', 'times-tables', 'math-ideas', 'math-practice', 'easy-math', 'reading-2', 'word-work-2', 'sight-words',
-    'grammar-2', 'writing-2', 'science-2', 'social-2', 'mind-quest', 'typing-1', 'money-smart', 'spanish-kids-1', 'spanish-easy', 'checkups',
+    'grammar-2', 'writing-2', 'science-2', 'social-2', 'reading-skills', 'grammar-ideas', 'science-practice', 'social-practice', 'mind-quest', 'typing-1', 'money-smart', 'spanish-kids-1', 'spanish-easy', 'checkups',
     'coding-with-ai', 'ml-interview-visual', 'czech-2', 'harmony', 'spanish-1']
   const sqlSubjects = Object.fromEntries((await rows(`SELECT s, report_subject(s, NULL) AS subject FROM unnest($1::text[]) s`, [slugs])).map(r => [r.s, r.subject]))
   assert.deepEqual(sqlSubjects, Object.fromEntries(slugs.map(s => [s, subjectForCourse(s)])))
   assert.deepEqual([sqlSubjects['money-smart'], sqlSubjects['typing-1'], sqlSubjects.checkups, sqlSubjects['word-work-2']], ['enrichment', 'enrichment', 'checkup', 'words'])
+  assert.deepEqual(['reading-skills', 'grammar-ideas', 'science-practice', 'social-practice'].map(s => sqlSubjects[s]), ['reading', 'grammar', 'science', 'social'])
   console.log('PASS: setup_reports.sql applies in any order; weekly report, records, settings, screen time, ownership and grants')
 } finally { await db.close() }

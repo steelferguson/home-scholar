@@ -156,6 +156,7 @@
       "Set them up again. Roll a little harder. Count again.",
       "Try a really strong roll. What happens?"
     ],
+    "predict": "Will a harder roll knock down more bottles?",
     "talk": "How did the strength of your push change what happened?"
   }
 }

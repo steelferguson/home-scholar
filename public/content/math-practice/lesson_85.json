@@ -1,0 +1,19 @@
+{
+  "type": "skill_practice",
+  "title": "Spiral: Fractions and Graphs",
+  "skills": [
+    {
+      "skill": "frac.name",
+      "level": 3
+    },
+    {
+      "skill": "frac.compare",
+      "level": 3
+    },
+    {
+      "skill": "data.graph",
+      "level": 3
+    }
+  ],
+  "questions": 12
+}

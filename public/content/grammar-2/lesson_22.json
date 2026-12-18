@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Verbs and Tense, Level 2",
+  "icon": "⏰",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "kangaroo"
+    },
+    {
+      "es": "owl"
+    },
+    {
+      "es": "fish"
+    },
+    {
+      "es": "letter"
+    },
+    {
+      "es": "bikes"
+    },
+    {
+      "es": "sandwich"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "gram.verbs",
+      "prompt": "Is it an action word (a verb)?",
+      "bins": [
+        "Verb",
+        "Not a verb"
+      ],
+      "items": [
+        {
+          "word": "bounce",
+          "bin": "Verb"
+        },
+        {
+          "word": "whisper",
+          "bin": "Verb"
+        },
+        {
+          "word": "build",
+          "bin": "Verb"
+        },
+        {
+          "word": "sneeze",
+          "bin": "Verb"
+        },
+        {
+          "word": "pillow",
+          "bin": "Not a verb"
+        },
+        {
+          "word": "purple",
+          "bin": "Not a verb"
+        },
+        {
+          "word": "sleepy",
+          "bin": "Not a verb"
+        },
+        {
+          "word": "window",
+          "bin": "Not a verb"
+        }
+      ],
+      "why": "A verb tells what someone or something does."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.verbs",
+      "sentence": "The kangaroo ___ across the field.",
+      "choices": [
+        "hopped",
+        "furry",
+        "grass"
+      ],
+      "answer": 0,
+      "why": "Hopped is the verb. It tells what the kangaroo did."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.tense",
+      "sentence": "Yesterday I ___ a funny movie.",
+      "choices": [
+        "see",
+        "saw",
+        "will see"
+      ],
+      "answer": 1,
+      "why": "Yesterday is in the past. See becomes saw."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.tense",
+      "sentence": "Tomorrow Dad ___ the grass.",
+      "choices": [
+        "mowed",
+        "will mow"
+      ],
+      "answer": 1,
+      "why": "Tomorrow is in the future, so use will: will mow."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.tense",
+      "sentence": "Last week we catched a fish.",
+      "fixes": [
+        {
+          "word": "catched",
+          "fix": "caught",
+          "choices": [
+            "caught",
+            "catch"
+          ]
+        }
+      ],
+      "why": "Catch is tricky. In the past it becomes caught."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.tense",
+      "sentence": "Yesterday Ella write a letter.",
+      "fixes": [
+        {
+          "word": "write",
+          "fix": "wrote",
+          "choices": [
+            "wrote",
+            "writed"
+          ]
+        }
+      ],
+      "why": "Write is tricky. In the past it becomes wrote."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.tense",
+      "prompt": "When did it happen?",
+      "bins": [
+        "Past",
+        "Now",
+        "Future"
+      ],
+      "items": [
+        {
+          "word": "sat",
+          "bin": "Past"
+        },
+        {
+          "word": "ran",
+          "bin": "Past"
+        },
+        {
+          "word": "sits",
+          "bin": "Now"
+        },
+        {
+          "word": "runs",
+          "bin": "Now"
+        },
+        {
+          "word": "will sit",
+          "bin": "Future"
+        },
+        {
+          "word": "will run",
+          "bin": "Future"
+        }
+      ],
+      "why": "Past already happened. Now is happening. Future will happen."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.tense",
+      "sentence": "Last night the owl ___.",
+      "choices": [
+        "will hoot",
+        "hooted",
+        "hoots"
+      ],
+      "answer": 1,
+      "why": "Last night is in the past, so add ed: hooted."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.tense",
+      "words": [
+        "Yesterday",
+        "we",
+        "rode",
+        "our",
+        "bikes."
+      ],
+      "prompt_en": "Tell what we did yesterday."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.tense",
+      "sentence": "Right now my sister ___ a sandwich.",
+      "choices": [
+        "ate",
+        "will eat",
+        "is eating"
+      ],
+      "answer": 2,
+      "why": "Right now means it is happening now: is eating."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.verbs",
+      "text": "The sleepy cat on the rug.",
+      "answer": false,
+      "why": "There is no action word. What did the cat do?"
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.tense",
+      "sentence": "Next week I will went to camp.",
+      "fixes": [
+        {
+          "word": "went",
+          "fix": "go",
+          "choices": [
+            "go",
+            "going"
+          ]
+        }
+      ],
+      "why": "After will, use the plain verb: will go."
+    }
+  ]
+}

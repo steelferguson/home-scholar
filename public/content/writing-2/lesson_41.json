@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "Make My Story Better",
+  "icon": "✨",
+  "week": 9,
+  "genre": "revise",
+  "skill": "write.revise",
+  "prompt": "Pick a story you wrote before. Read it out loud like a real writer. Then make it better: add details, add a describing word or two, fix any mistakes, and make the ending stronger.",
+  "revise": "own",
+  "goal": "Change at least 3 things.",
+  "planner": [
+    {
+      "label": "Add",
+      "hint": "What detail would help the reader see it?"
+    },
+    {
+      "label": "Change",
+      "hint": "Which boring word can be a juicy word?"
+    },
+    {
+      "label": "Fix",
+      "hint": "Capitals, end marks, spelling."
+    }
+  ],
+  "checklist": [
+    "I read my old story out loud first.",
+    "I added at least one new detail.",
+    "I swapped a boring word for a better one.",
+    "I fixed my capitals and end marks.",
+    "My ending is stronger now."
+  ]
+}

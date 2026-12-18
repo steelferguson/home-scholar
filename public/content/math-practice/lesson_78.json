@@ -1,0 +1,27 @@
+{
+  "type": "skill_practice",
+  "title": "Spiral: Place Value",
+  "skills": [
+    {
+      "skill": "pv.read",
+      "level": 3
+    },
+    {
+      "skill": "pv.compare",
+      "level": 3
+    },
+    {
+      "skill": "pv.order",
+      "level": 3
+    },
+    {
+      "skill": "pv.more_less",
+      "level": 3
+    },
+    {
+      "skill": "pv.number_line",
+      "level": 3
+    }
+  ],
+  "questions": 15
+}

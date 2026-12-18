@@ -23,3 +23,19 @@ export function Hint({ children }) {
   if (!children) return null
   return <p role="status" className="text-center text-white text-xl font-bold mt-4 drop-shadow">{children}</p>
 }
+
+// A big picture above a practice question (a few emoji), if it has one.
+export function Picture({ emoji }) {
+  if (!emoji) return null
+  return <p className="text-center text-6xl sm:text-7xl mb-5 drop-shadow" aria-hidden="true">{emoji}</p>
+}
+
+// The inside of a picture card: the emoji big, the label under (or beside)
+// it. A picture-only card shows its emoji bigger.
+export function CardFace({ card, small = false }) {
+  if (!card?.label) return <span className={small ? 'text-4xl' : 'text-6xl'} role="img" aria-label={card?.alt || card?.emoji}>{card?.emoji}</span>
+  return <>
+    {card.emoji && <span className={small ? 'text-3xl' : 'text-5xl'} aria-hidden="true">{card.emoji}</span>}
+    <span className={`${small ? 'text-lg' : 'text-xl sm:text-2xl'} font-black leading-tight`}>{card.label}</span>
+  </>
+}

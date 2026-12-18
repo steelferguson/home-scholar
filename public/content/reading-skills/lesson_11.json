@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Who Is Telling?",
+  "unit": "Reading Detective",
+  "skills": [
+    "craft.point_of_view"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Who is telling the story?\n\nEvery story has a **teller**. The words can show you who it is. 🔎"
+    },
+    {
+      "type": "text",
+      "md": "## Two kinds of tellers\n\n🙋 **A character tells it.** The story uses **I**, **me**, **my**, and **we**. The teller is *in* the story.\n\n*I ran to the bus. My bag was heavy.*\n\n📢 **A narrator tells it.** The story uses **he**, **she**, **they**, and names. The teller is *outside* the story.\n\n*Sam ran to the bus. His bag was heavy.*"
+    },
+    {
+      "type": "text",
+      "md": "## Watch a detective\n\n> I could not wait for my birthday. I counted the days on my calendar. My grandpa said he would bring a surprise.\n\nI see **I**, **my**, **I**, **my**. The teller is a character in the story: the kid with the birthday.\n\n*He* is Grandpa. Grandpa is not the teller."
+    },
+    {
+      "type": "quiz",
+      "md": "> Tara grabbed her paintbrush. She painted a purple whale on the wall.",
+      "question": "Who is telling this?",
+      "choices": [
+        "Tara tells it, using I.",
+        "A narrator tells it, using she."
+      ],
+      "answer": 1,
+      "explain": "The words are Tara and she. The teller is outside the story.",
+      "skill": "craft.point_of_view"
+    },
+    {
+      "type": "widget",
+      "widget": "proof-finder",
+      "md": "Find the words that show who is telling.",
+      "props": {
+        "title": "My Turtle",
+        "sentences": [
+          "My turtle is named Pebble.",
+          "Every morning I give him lettuce.",
+          "Mom says turtles can live a long time.",
+          "I hope Pebble lives to be one hundred!"
+        ],
+        "questions": [
+          {
+            "ask": "Find a sentence that shows a character is telling the story.",
+            "proof": [
+              0,
+              1,
+              3
+            ],
+            "answer": "It uses I or my."
+          },
+          {
+            "ask": "Which sentence tells what Mom says?",
+            "proof": 2,
+            "answer": "Turtles can live a long time."
+          }
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Look for I, me, or my."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "In \"My Turtle,\" who is telling the story?",
+      "choices": [
+        "The kid who owns Pebble",
+        "Mom",
+        "Pebble the turtle"
+      ],
+      "answer": 0,
+      "explain": "The teller says \"my turtle.\" Pebble is the turtle, and Mom is someone the teller talks about.",
+      "skill": "craft.point_of_view"
+    },
+    {
+      "type": "quiz",
+      "question": "Which sentence is told by a character in the story?",
+      "choices": [
+        "He kicked the ball.",
+        "Lee kicked the ball.",
+        "I kicked the ball."
+      ],
+      "answer": 2,
+      "explain": "I means the teller is in the story.",
+      "skill": "craft.point_of_view"
+    },
+    {
+      "type": "quiz",
+      "md": "> We hiked up the hill. At the top, my brother and I could see the whole lake.",
+      "question": "Which words show a character is telling it?",
+      "choices": [
+        "hiked, hill",
+        "top, lake",
+        "We, my, I"
+      ],
+      "answer": 2,
+      "explain": "We, my, and I are teller words.",
+      "skill": "craft.point_of_view"
+    },
+    {
+      "type": "text",
+      "md": "## Remember 🔎\n\n🙋 **I, me, my, we** = a character tells it.\n\n📢 **he, she, they, names** = a narrator tells it."
+    }
+  ]
+}

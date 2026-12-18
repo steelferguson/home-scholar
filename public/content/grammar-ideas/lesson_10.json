@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Contractions",
+  "skills": [
+    "gram.apostrophes"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## A contraction squeezes two words into one\n\ndo + not = **don't**\n\nThe apostrophe ( ' ) takes the place of the missing letter.",
+      "say": "A contraction squeezes two words into one do + not = don't The apostrophe ( ' ) takes the place of the missing letter."
+    },
+    {
+      "type": "text",
+      "md": "- can not = **can't**\n- I am = **I'm**\n- it is = **it's**\n- we are = **we're**\n- will not = **won't** (a tricky one!)",
+      "say": "can not = can't I am = I'm it is = it's we are = we're will not = won't (a tricky one!)"
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Is the contraction written right?",
+      "say": "Is the contraction written right?",
+      "props": {
+        "bins": [
+          {
+            "id": "right",
+            "label": "Right",
+            "emoji": "👍"
+          },
+          {
+            "id": "fix",
+            "label": "Needs a fix",
+            "emoji": "🔧"
+          }
+        ],
+        "cards": [
+          {
+            "label": "can't",
+            "bin": "right"
+          },
+          {
+            "label": "ca'nt",
+            "bin": "fix",
+            "why": "The apostrophe goes where the o was: can't."
+          },
+          {
+            "label": "I'm",
+            "bin": "right"
+          },
+          {
+            "label": "Im",
+            "bin": "fix",
+            "why": "I'm needs an apostrophe."
+          },
+          {
+            "label": "we're",
+            "bin": "right"
+          },
+          {
+            "label": "wer'e",
+            "bin": "fix"
+          },
+          {
+            "label": "don't",
+            "bin": "right"
+          },
+          {
+            "label": "do'nt",
+            "bin": "fix"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      }
+    },
+    {
+      "type": "text",
+      "md": "The apostrophe goes where the letters were taken out: did not, didn't.",
+      "say": "The apostrophe goes where the letters were taken out: did not, didn't."
+    },
+    {
+      "type": "quiz",
+      "question": "What is the contraction for is not?",
+      "choices": [
+        "isn't",
+        "is'nt",
+        "isnt"
+      ],
+      "answer": 0,
+      "explain": "The o in not is taken out: isn't.",
+      "skill": "gram.apostrophes",
+      "say": "What is the contraction for is not? isn't, is'nt, or isnt?"
+    },
+    {
+      "type": "quiz",
+      "question": "What two words make they're?",
+      "choices": [
+        "there is",
+        "they are"
+      ],
+      "answer": 1,
+      "explain": "They're is short for they are.",
+      "skill": "gram.apostrophes",
+      "say": "What two words make they're? there is or they are?"
+    },
+    {
+      "type": "quiz",
+      "question": "Where does the apostrophe go in didnt?",
+      "choices": [
+        "did'nt",
+        "didn't"
+      ],
+      "answer": 1,
+      "explain": "The o in not was taken out, so the apostrophe goes there: didn't.",
+      "skill": "gram.apostrophes",
+      "say": "Where does the apostrophe go in didnt? did'nt or didn't?"
+    }
+  ]
+}

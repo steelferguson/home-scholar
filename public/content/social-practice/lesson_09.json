@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Good Citizens, Fair Rules",
+  "icon": "🤝",
+  "lang": "en",
+  "unit": "Citizens and Government",
+  "kind": "practice",
+  "skills": [
+    "soc.civ.good-citizen",
+    "soc.civ.rules-laws"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "citizen"
+    },
+    {
+      "es": "honest"
+    },
+    {
+      "es": "respect"
+    },
+    {
+      "es": "rule"
+    },
+    {
+      "es": "law"
+    },
+    {
+      "es": "fair"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "soc.civ.good-citizen",
+      "prompt": "Sort them. Good citizen or not a good choice?",
+      "bins": [
+        "Good citizen",
+        "Not good"
+      ],
+      "items": [
+        {
+          "word": "🗑️ pick up litter",
+          "bin": "Good citizen"
+        },
+        {
+          "word": "🙋 take turns on the slide",
+          "bin": "Good citizen"
+        },
+        {
+          "word": "📚 return library books",
+          "bin": "Good citizen"
+        },
+        {
+          "word": "🖍️ draw on a park bench",
+          "bin": "Not good"
+        },
+        {
+          "word": "🤥 tell a lie",
+          "bin": "Not good"
+        },
+        {
+          "word": "🚶 cut in line",
+          "bin": "Not good"
+        }
+      ],
+      "why": "Good citizens help make places good for everyone."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.good-citizen",
+      "prompt": "You find a lost wallet. What does an honest citizen do?",
+      "choices": [
+        {
+          "emoji": "💰",
+          "label": "keep the money"
+        },
+        {
+          "emoji": "🙋",
+          "label": "give it to a grown-up to return"
+        },
+        {
+          "emoji": "🗑️",
+          "label": "throw it away"
+        }
+      ],
+      "answer": 1,
+      "why": "Honesty means doing the right thing, even when no one is looking."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.good-citizen",
+      "text": "Kids can be good citizens too.",
+      "picture": "🧒",
+      "answer": true,
+      "why": "You are a citizen of your community, your state and your country."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.good-citizen",
+      "prompt": "You borrow a friend's book. Showing respect means you...",
+      "choices": [
+        {
+          "emoji": "🖍️",
+          "label": "color in it"
+        },
+        {
+          "emoji": "📕",
+          "label": "keep it clean and give it back"
+        },
+        {
+          "emoji": "🗑️",
+          "label": "lose it"
+        }
+      ],
+      "answer": 1,
+      "why": "Taking care of other people's things shows respect."
+    },
+    {
+      "type": "choose-word",
+      "skill": "soc.civ.good-citizen",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Keeping your promises shows ___.",
+      "choices": [
+        "scarcity",
+        "a symbol",
+        "responsibility"
+      ],
+      "answer": 2,
+      "why": "Responsible people do their jobs and keep their word."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.rules-laws",
+      "prompt": "Which one is a law?",
+      "choices": [
+        {
+          "emoji": "🪥",
+          "label": "brush your teeth before bed"
+        },
+        {
+          "emoji": "✋",
+          "label": "raise your hand in class"
+        },
+        {
+          "emoji": "🚯",
+          "label": "do not litter on the highway"
+        }
+      ],
+      "answer": 2,
+      "why": "Laws are rules for everyone in a city, state or country."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.civ.rules-laws",
+      "text": "A rule at home is the same as a law for the whole country.",
+      "picture": "🏠",
+      "answer": false,
+      "why": "Home rules are for a family. Laws are for everyone."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.rules-laws",
+      "prompt": "You leave your bike in the rain and it gets rusty. The rust is a...",
+      "choices": [
+        {
+          "emoji": "📜",
+          "label": "law"
+        },
+        {
+          "emoji": "🔁",
+          "label": "consequence"
+        },
+        {
+          "emoji": "🗺️",
+          "label": "map"
+        }
+      ],
+      "answer": 1,
+      "why": "A consequence is what happens because of what you did."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.civ.rules-laws",
+      "prompt": "Sort them. Home or school rule, or law?",
+      "bins": [
+        "Rule",
+        "Law"
+      ],
+      "items": [
+        {
+          "word": "🧸 put toys away",
+          "bin": "Rule"
+        },
+        {
+          "word": "🍽️ clear your plate",
+          "bin": "Rule"
+        },
+        {
+          "word": "🚗 wear a seat belt",
+          "bin": "Law"
+        },
+        {
+          "word": "🚯 no littering",
+          "bin": "Law"
+        }
+      ],
+      "why": "Rules are for one place. Laws are for everyone."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.civ.rules-laws",
+      "prompt": "Why do games have rules?",
+      "choices": [
+        {
+          "emoji": "😴",
+          "label": "so the game is boring"
+        },
+        {
+          "emoji": "⚖️",
+          "label": "so everyone plays fair"
+        },
+        {
+          "emoji": "🏆",
+          "label": "so one person always wins"
+        }
+      ],
+      "answer": 1,
+      "why": "Rules help everyone get along."
+    }
+  ]
+}

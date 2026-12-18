@@ -1,0 +1,27 @@
+{
+  "type": "skill_practice",
+  "title": "Money Smart: Earn, Save, Bank",
+  "skills": [
+    {
+      "skill": "fin.earn",
+      "level": 1
+    },
+    {
+      "skill": "fin.save_spend",
+      "level": 1
+    },
+    {
+      "skill": "fin.bank",
+      "level": 1
+    },
+    {
+      "skill": "fin.borrow",
+      "level": 1
+    },
+    {
+      "skill": "fin.producers",
+      "level": 1
+    }
+  ],
+  "questions": 10
+}

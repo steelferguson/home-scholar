@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Right There or Think and Search",
+  "unit": "Reading Detective",
+  "skills": [
+    "comp.key_details",
+    "comp.evidence"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Where do answers live?\n\n👉 **Right there:** the whole answer is in one sentence. Words from the question are often in that sentence, too.\n\n🔍 **Think and search:** the answer is in more than one place. You put pieces together from two or more sentences."
+    },
+    {
+      "type": "text",
+      "md": "## Right there\n\n> Tess has a hamster named Nugget. Nugget sleeps all day and runs on his wheel at night.\n\n**What is the hamster's name?**\n\nOne sentence has it all: *Tess has a hamster named Nugget.* That is **right there**. 👉"
+    },
+    {
+      "type": "text",
+      "md": "## Think and search\n\n> Tess fed Nugget some seeds. Later she gave him a piece of carrot. At bedtime he got one blueberry.\n\n**What did Nugget eat?**\n\nNo one sentence has it all. Seeds (sentence 1) + carrot (sentence 2) + a blueberry (sentence 3). That is **think and search**. 🔍"
+    },
+    {
+      "type": "quiz",
+      "md": "> Tess fed Nugget some seeds. Later she gave him a piece of carrot. At bedtime he got one blueberry.",
+      "question": "What did Nugget eat?",
+      "choices": [
+        "Only seeds",
+        "Seeds, carrot, and a blueberry",
+        "Seeds, carrot, and cheese"
+      ],
+      "answer": 1,
+      "explain": "You needed all three sentences. Cheese is not in the text.",
+      "skill": "comp.key_details"
+    },
+    {
+      "type": "widget",
+      "widget": "proof-finder",
+      "md": "Some answers are right there. Some take searching.",
+      "props": {
+        "title": "Pablo Packs a Bag",
+        "sentences": [
+          "Pablo packed a bag for the beach.",
+          "First he put in a towel.",
+          "Next he added sunscreen.",
+          "Last he packed a shovel for the sand.",
+          "His sister said he forgot his hat."
+        ],
+        "questions": [
+          {
+            "ask": "Right there: What did Pablo pack first?",
+            "proof": 1,
+            "answer": "A towel."
+          },
+          {
+            "ask": "Think and search: Find another thing he packed.",
+            "proof": [
+              2,
+              3
+            ],
+            "answer": "Sunscreen and a shovel."
+          },
+          {
+            "ask": "Right there: What did he forget?",
+            "proof": 4,
+            "answer": "His hat."
+          }
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap a sentence that answers the question."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "\"What three things did Pablo pack?\" Is that right there, or think and search?",
+      "choices": [
+        "Right there",
+        "Think and search"
+      ],
+      "answer": 1,
+      "explain": "The three things are in three different sentences, so you search.",
+      "skill": "comp.key_details"
+    },
+    {
+      "type": "quiz",
+      "question": "\"What did Pablo forget?\" Is that right there, or think and search?",
+      "choices": [
+        "Right there",
+        "Think and search"
+      ],
+      "answer": 0,
+      "explain": "One sentence tells it: \"His sister said he forgot his hat.\"",
+      "skill": "comp.key_details"
+    },
+    {
+      "type": "quiz",
+      "md": "> Pablo packed a bag for the beach. First he put in a towel. Next he added sunscreen. Last he packed a shovel for the sand. His sister said he forgot his hat.",
+      "question": "Which one is NOT true in the text?",
+      "choices": [
+        "Pablo packed sunscreen.",
+        "Pablo packed a towel.",
+        "Pablo packed a hat."
+      ],
+      "answer": 2,
+      "explain": "His sister said he FORGOT his hat. He did not pack it.",
+      "skill": "comp.evidence"
+    },
+    {
+      "type": "text",
+      "md": "## Remember 🔎\n\n👉 **Right there:** one sentence.\n\n🔍 **Think and search:** put pieces from more sentences together.\n\nEither way, every piece comes from the text."
+    }
+  ]
+}

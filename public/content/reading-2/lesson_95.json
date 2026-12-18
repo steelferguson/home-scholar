@@ -1,0 +1,134 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Garden Thief",
+  "genre": "realistic",
+  "icon": "🥬",
+  "lexile_estimate": 598,
+  "word_count": 261,
+  "skills": [
+    "lit.setting",
+    "comp.predict",
+    "comp.evidence",
+    "vocab.context",
+    "comp.inference"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Every morning, Hana and her grandpa checked the garden behind his house in Tyler. They had planted lettuce, carrots, and beans in neat rows. Hana's job was to water. Grandpa's job was to pull weeds and tell stories."
+    },
+    {
+      "id": "p2",
+      "text": "One Saturday, Hana ran ahead with the watering can and stopped short. \"Grandpa!\" she shouted. \"Somebody ate our lettuce!\" The leaves had ragged holes in them, and two plants were chewed right down to the dirt."
+    },
+    {
+      "id": "p3",
+      "text": "Grandpa bent down and looked closely. \"A garden thief,\" he said. \"Let's look for clues.\" In the soft mud next to the row, they found small footprints. Each print had two long marks at the back and two little round ones in front. A few tiny brown pellets lay nearby."
+    },
+    {
+      "id": "p4",
+      "text": "\"I predict it was a rabbit,\" Hana said. \"Rabbits love lettuce, and those prints are small.\" Grandpa nodded. \"That is a good guess, because it uses the clues. Let's test it.\""
+    },
+    {
+      "id": "p5",
+      "text": "That evening, they hid behind the shed with Grandpa's old camera. The sun went down, and the crickets started to chirp. For a long time, nothing happened. Hana's legs began to tingle from sitting so still."
+    },
+    {
+      "id": "p6",
+      "text": "Then, at the edge of the yard, something moved. A brown rabbit with a white tail hopped out from under the fence. It sniffed the air, hopped to the lettuce, and began to munch. Click! Grandpa took a picture."
+    },
+    {
+      "id": "p7",
+      "text": "\"You were right!\" Grandpa whispered. The next day, they put a short wire fence around the lettuce. They also planted a row of clover by the shed, just for the rabbit."
+    }
+  ],
+  "glossary": {
+    "ragged": "rough and uneven",
+    "pellets": "small, round balls",
+    "tingle": "feel a light, prickly feeling",
+    "clover": "a small plant with three round leaves"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.setting",
+      "prompt": "Where does most of this story take place?",
+      "choices": [
+        "At a farm stand in town",
+        "In Grandpa's garden",
+        "At Hana's school"
+      ],
+      "answer": 1,
+      "evidence": "p1.s1"
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "Which clue helped Hana make her prediction?",
+      "choices": [
+        "Grandpa had an old camera.",
+        "The garden had carrots, too.",
+        "The footprints were small."
+      ],
+      "answer": 2,
+      "evidence": "p4.s2"
+    },
+    {
+      "id": "q3",
+      "type": "find_evidence",
+      "skill": "comp.predict",
+      "prompt": "Tap a sentence that shows Hana's prediction was right.",
+      "answer": [
+        "p6.s3",
+        "p6.s2",
+        "p7.s1"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The rabbit ate the carrots, too.",
+      "answer": "not_said",
+      "evidence": "p2"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Hana and Grandpa caught the rabbit in a box.",
+      "answer": "no",
+      "evidence": "p7.s3"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The leaves had \"ragged\" holes. What does ragged mean?",
+      "word": "ragged",
+      "choices": [
+        "rough and uneven",
+        "smooth and shiny",
+        "bright and green"
+      ],
+      "answer": 0,
+      "evidence": "p2"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did they plant clover by the shed?",
+      "choices": [
+        "Clover keeps rabbits away from gardens.",
+        "So the rabbit had its own food to eat",
+        "Grandpa sells clover at the market."
+      ],
+      "answer": 1,
+      "evidence": "p7.s4"
+    }
+  ]
+}

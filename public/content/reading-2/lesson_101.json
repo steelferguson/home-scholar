@@ -1,0 +1,129 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Mitten",
+  "genre": "folktale",
+  "icon": "🧤",
+  "lexile_estimate": 622,
+  "word_count": 295,
+  "skills": [
+    "lit.setting",
+    "comp.predict",
+    "comp.retell",
+    "comp.evidence",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "This is an old tale from Ukraine, a country in Europe with long, snowy winters. One cold morning, an old man walked through the forest with his little dog. As he walked, one of his warm wool mittens slipped out of his pocket and dropped into the snow. He did not notice."
+    },
+    {
+      "id": "p2",
+      "text": "Soon a mouse came scurrying across the snow. Her feet were freezing. She spotted the mitten and crawled inside. \"How warm and cozy,\" she squeaked. \"This will be my house.\""
+    },
+    {
+      "id": "p3",
+      "text": "Next came a frog, hopping and shivering. \"Who lives in the mitten?\" she asked. \"I do, the mouse. Who are you?\" \"I am the frog. Please let me in!\" So the mouse moved over, and the frog squeezed inside."
+    },
+    {
+      "id": "p4",
+      "text": "Then came a rabbit, then a fox, and then a gray wolf. Each one asked, \"Who lives in the mitten?\" Each time, the animals inside wiggled closer together to make room. The mitten stretched and stretched. Its stitches began to pop, one by one."
+    },
+    {
+      "id": "p5",
+      "text": "Last of all came a big brown bear, stomping through the trees. \"Who lives in the mitten?\" he growled. \"We do,\" said the animals. \"But there is no room!\" \"There is always room for me,\" said the bear, and he pushed his way in."
+    },
+    {
+      "id": "p6",
+      "text": "Now the mitten was as tight as a drum. Just then, the old man noticed that one of his hands was cold. He turned around to look for his lost mitten. His little dog ran ahead and barked at the bulging, wiggling thing in the snow."
+    },
+    {
+      "id": "p7",
+      "text": "\"Woof! Woof!\" The animals were so frightened that they burst out of the mitten and ran off in every direction. The old man picked up his mitten. It was stretched so big that it would never fit his hand again."
+    }
+  ],
+  "glossary": {
+    "scurrying": "running with quick, small steps",
+    "stitches": "the loops of yarn that hold knitting together",
+    "bulging": "puffed out and round",
+    "frightened": "very scared"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.setting",
+      "prompt": "Where does this tale take place?",
+      "choices": [
+        "On a sunny beach",
+        "In a snowy forest",
+        "In a warm kitchen"
+      ],
+      "answer": 1,
+      "evidence": "p1.s2"
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "The stitches began to pop. What did that clue help you predict?",
+      "choices": [
+        "The bear would knit a new mitten.",
+        "The frog would fall asleep.",
+        "The mitten might burst open."
+      ],
+      "answer": 2,
+      "evidence": "p4.s5"
+    },
+    {
+      "id": "q3",
+      "type": "sequence",
+      "skill": "comp.retell",
+      "prompt": "Put these in order.",
+      "items": [
+        "The old man drops a mitten.",
+        "A mouse moves into the mitten.",
+        "A big bear pushes his way in.",
+        "The dog barks, and the animals run out."
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did the animals burst out of the mitten? Tap the sentence that tells.",
+      "answer": "p7.s3"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The mouse found a new home under a log.",
+      "answer": "not_said",
+      "evidence": "p7"
+    },
+    {
+      "id": "q6",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The mitten still fit the old man's hand.",
+      "answer": "no",
+      "evidence": "p7.s5"
+    },
+    {
+      "id": "q7",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The animals were \"frightened.\" What does frightened mean?",
+      "word": "frightened",
+      "choices": [
+        "very scared",
+        "very hungry",
+        "very sleepy"
+      ],
+      "answer": 0,
+      "evidence": "p7"
+    }
+  ]
+}

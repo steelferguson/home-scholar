@@ -316,7 +316,7 @@ BEGIN
 END $$;
 
 -- Records for an export: one row per finished or skipped plan step, lesson
--- done outside the plan, and writing piece or reading-log entry.
+-- done outside the plan, and writing piece, reading-log entry or science log.
 CREATE OR REPLACE FUNCTION public.child_records(p_profile_id uuid, p_from date, p_to date)
 RETURNS TABLE (day date, subject text, course text, lesson_title text, kind text, result text)
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = '' AS $$
@@ -375,13 +375,14 @@ BEGIN
   JOIN public.courses c ON c.id = l.course_id
   WHERE NOT EXISTS (SELECT FROM public.child_daily_steps s
     WHERE s.profile_id = p_profile_id AND s.school_day = x.d AND s.lesson_id = x.lesson_id);
-  -- Writing pieces and reading-log entries (short responses belong to their passage).
+  -- Writing pieces, reading-log entries and science logs (investigation,
+  -- setup_investigation_log.sql); short responses belong to their passage.
   IF has_work THEN
     SELECT v_rows || coalesce(jsonb_agg(jsonb_build_object('day', (w.created_at AT TIME ZONE 'America/Chicago')::date, 'order', 200,
-        'subject', CASE WHEN w.kind = 'writing' THEN 'writing' ELSE 'reading' END,
-        'course', coalesce(c.title, CASE WHEN w.kind = 'writing' THEN 'Writing' ELSE 'Reading log' END),
+        'subject', CASE w.kind WHEN 'writing' THEN 'writing' WHEN 'investigation' THEN 'science' ELSE 'reading' END,
+        'course', coalesce(c.title, CASE w.kind WHEN 'writing' THEN 'Writing' WHEN 'investigation' THEN 'Science log' ELSE 'Reading log' END),
         'lesson_title', coalesce(w.title, ''),
-        'kind', CASE WHEN w.kind = 'writing' THEN 'Writing' ELSE 'Reading log' END,
+        'kind', CASE w.kind WHEN 'writing' THEN 'Writing' WHEN 'investigation' THEN 'Science log' ELSE 'Reading log' END,
         'result', concat_ws(', ', CASE WHEN w.mode = 'paper' THEN 'On paper' END,
           CASE WHEN w.reviewed_at IS NULL THEN 'Waiting for review' ELSE 'Reviewed' END,
           w.sticker, CASE WHEN w.parent_note IS NOT NULL THEN format('note: %s', w.parent_note) END))), '[]'::jsonb)
@@ -389,7 +390,7 @@ BEGIN
     FROM public.work_items w
     LEFT JOIN public.lessons l ON l.id = w.lesson_id
     LEFT JOIN public.courses c ON c.id = l.course_id
-    WHERE w.profile_id = p_profile_id AND w.kind IN ('writing', 'reading_log')
+    WHERE w.profile_id = p_profile_id AND w.kind IN ('writing', 'reading_log', 'investigation')
       AND (w.created_at AT TIME ZONE 'America/Chicago')::date BETWEEN p_from AND p_to;
   END IF;
   RETURN QUERY SELECT (r->>'day')::date, r->>'subject', r->>'course', r->>'lesson_title', r->>'kind', r->>'result'

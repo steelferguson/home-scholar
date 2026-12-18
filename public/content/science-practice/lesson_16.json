@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Sun, Moon and Stars",
+  "icon": "🌞",
+  "lang": "en",
+  "unit": "Earth and Space",
+  "kind": "practice",
+  "skills": [
+    "sci.earth.sun",
+    "sci.earth.moon-stars"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "Sun"
+    },
+    {
+      "es": "Moon"
+    },
+    {
+      "es": "star"
+    },
+    {
+      "es": "day"
+    },
+    {
+      "es": "night"
+    },
+    {
+      "es": "light"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.sun",
+      "prompt": "What is the Sun?",
+      "choices": [
+        {
+          "emoji": "🪐",
+          "label": "a planet"
+        },
+        {
+          "emoji": "⭐",
+          "label": "a star"
+        },
+        {
+          "emoji": "🌙",
+          "label": "a moon"
+        }
+      ],
+      "answer": 1,
+      "why": "The Sun is a giant ball of very hot gas. It is a star."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.sun",
+      "text": "The Sun gives Earth light and heat.",
+      "picture": "☀️",
+      "answer": true,
+      "why": "Sunlight helps us see and keeps Earth warm."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.sun",
+      "text": "When our side of Earth faces the Sun, it is daytime.",
+      "picture": "🌍",
+      "answer": true,
+      "why": "Earth spins. The side facing the Sun has day."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.sun",
+      "prompt": "What do plants use sunlight for?",
+      "choices": [
+        {
+          "emoji": "🎵",
+          "label": "to sing"
+        },
+        {
+          "emoji": "🌱",
+          "label": "to make their food"
+        },
+        {
+          "emoji": "🛏️",
+          "label": "to sleep"
+        }
+      ],
+      "answer": 1,
+      "why": "Plants need sunlight to make food."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.earth.sun",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Wear a hat and ___ to stay safe in the sun.",
+      "choices": [
+        "mittens",
+        "a scarf",
+        "sunscreen"
+      ],
+      "answer": 2,
+      "why": "Sunscreen and a hat protect your skin."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.moon-stars",
+      "prompt": "What goes around Earth about once a month?",
+      "choices": [
+        {
+          "emoji": "☀️",
+          "label": "the Sun"
+        },
+        {
+          "emoji": "🌙",
+          "label": "the Moon"
+        },
+        {
+          "emoji": "⭐",
+          "label": "the stars"
+        }
+      ],
+      "answer": 1,
+      "why": "The Moon travels around Earth."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.moon-stars",
+      "text": "The Moon makes its own light, like a lamp.",
+      "picture": "🌕",
+      "answer": false,
+      "why": "Moonlight is sunlight bouncing off the Moon."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "sci.earth.moon-stars",
+      "prompt": "Put the Moon shapes in order as it grows.",
+      "items": [
+        {
+          "emoji": "🌑",
+          "label": "new moon"
+        },
+        {
+          "emoji": "🌒",
+          "label": "thin crescent"
+        },
+        {
+          "emoji": "🌓",
+          "label": "half moon"
+        },
+        {
+          "emoji": "🌕",
+          "label": "full moon"
+        }
+      ],
+      "why": "We see more and more of the Moon's sunny side each night."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.moon-stars",
+      "prompt": "Which one is NOT in the night sky?",
+      "choices": [
+        {
+          "emoji": "🌈",
+          "label": "a rainbow"
+        },
+        {
+          "emoji": "⭐",
+          "label": "stars"
+        },
+        {
+          "emoji": "🌙",
+          "label": "the Moon"
+        }
+      ],
+      "answer": 0,
+      "why": "Rainbows need sunlight and rain. At night we see the Moon and stars."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.earth.moon-stars",
+      "text": "The Moon is always round, even when it looks like a thin smile.",
+      "picture": "🌙",
+      "answer": true,
+      "why": "We only see part of its sunny side."
+    }
+  ]
+}

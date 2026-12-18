@@ -149,18 +149,18 @@
       "rungs": [
         {
           "id": "low",
-          "lesson": 68,
-          "start_lesson": 61
+          "lesson": 76,
+          "start_lesson": 66
         },
         {
           "id": "mid",
-          "lesson": 78,
-          "start_lesson": 71
+          "lesson": 81,
+          "start_lesson": 74
         },
         {
           "id": "high",
-          "lesson": 85,
-          "start_lesson": 81
+          "lesson": 88,
+          "start_lesson": 82
         }
       ],
       "start_rung": "mid",

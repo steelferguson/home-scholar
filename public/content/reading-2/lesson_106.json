@@ -1,0 +1,130 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Lost at the State Fair",
+  "genre": "realistic",
+  "icon": "🎡",
+  "lexile_estimate": 642,
+  "word_count": 274,
+  "skills": [
+    "lit.setting",
+    "lit.character",
+    "comp.predict",
+    "comp.evidence",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Every fall, the State Fair of Texas opens in Dallas. There are giant turkey legs, a huge Ferris wheel, and Big Tex, a cowboy statue taller than a house. Big Tex even talks. He says \"Howdy, folks!\" in a booming voice."
+    },
+    {
+      "id": "p2",
+      "text": "Before they went in, Mom knelt down in front of Jada and her brother, Ray. \"The fair is very crowded,\" she said. \"If you ever get lost, go to Big Tex and wait by his boots. We will find you there.\" Jada nodded. She did not think she would need the plan."
+    },
+    {
+      "id": "p3",
+      "text": "At first, everything was fun. Jada watched pigs race around a little track. She shared a bag of cotton candy with Ray. Then a marching band came down the path, and the crowd pushed forward to see."
+    },
+    {
+      "id": "p4",
+      "text": "When the band had passed, Jada turned around. Mom was gone. Ray was gone. All she could see were the legs of strangers and the wheels of strollers. Her heart thumped, and her eyes stung with tears."
+    },
+    {
+      "id": "p5",
+      "text": "Then she remembered the plan. Jada looked up, over the crowd. Far away, she could see the top of a giant cowboy hat. She walked toward it, keeping her eyes on the hat the whole time."
+    },
+    {
+      "id": "p6",
+      "text": "When she reached Big Tex, she stood by his huge boots, just like Mom said. She took deep breaths and counted the people walking by. She had counted to fifty-three when she heard her name."
+    },
+    {
+      "id": "p7",
+      "text": "\"Jada!\" Mom rushed over and hugged her so tight she squeaked. Ray grabbed her hand. \"You remembered the plan,\" Mom said. \"I am so proud of you.\" Big Tex boomed, \"Howdy, folks!\" This time, Jada laughed."
+    }
+  ],
+  "glossary": {
+    "statue": "a big shape of a person or animal made of stone, metal, or wood",
+    "crowded": "full of people",
+    "strangers": "people you do not know",
+    "thumped": "beat hard"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.setting",
+      "prompt": "Where does this story take place?",
+      "choices": [
+        "At a rodeo",
+        "At the State Fair of Texas",
+        "At a school fair"
+      ],
+      "answer": 1,
+      "evidence": "p1.s1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "lit.setting",
+      "prompt": "Tap the sentence that tells WHEN the fair happens.",
+      "answer": "p1.s1"
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "lit.character",
+      "prompt": "How does Jada feel when she cannot find Mom?",
+      "choices": [
+        "Bored",
+        "Silly and giggly",
+        "Scared"
+      ],
+      "answer": 2,
+      "evidence": "p4.s5"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "At the start, Mom tells the kids what to do if they get lost. What did that clue help you predict?",
+      "choices": [
+        "Someone might get lost and use the plan.",
+        "Jada would win a prize.",
+        "Ray would ride the Ferris wheel."
+      ],
+      "answer": 0,
+      "evidence": "p2.s3"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A police officer helped Jada find Big Tex.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q6",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Jada waited by Big Tex's boots.",
+      "answer": "yes",
+      "evidence": "p6.s1"
+    },
+    {
+      "id": "q7",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Jada saw the legs of \"strangers.\" Who are strangers?",
+      "word": "strangers",
+      "choices": [
+        "people in a band",
+        "people who sell food at the fair",
+        "people you do not know"
+      ],
+      "answer": 2,
+      "evidence": "p4"
+    }
+  ]
+}

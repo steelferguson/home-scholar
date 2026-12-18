@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Describing Words, Level 3",
+  "icon": "🦒",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "cheetah"
+    },
+    {
+      "es": "mountain"
+    },
+    {
+      "es": "whale"
+    },
+    {
+      "es": "snail"
+    },
+    {
+      "es": "baby"
+    },
+    {
+      "es": "rock"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "gram.adjectives",
+      "prompt": "Does it compare two things, or more than two?",
+      "bins": [
+        "Two things (er)",
+        "More than two (est)"
+      ],
+      "items": [
+        {
+          "word": "faster",
+          "bin": "Two things (er)"
+        },
+        {
+          "word": "louder",
+          "bin": "Two things (er)"
+        },
+        {
+          "word": "colder",
+          "bin": "Two things (er)"
+        },
+        {
+          "word": "smaller",
+          "bin": "Two things (er)"
+        },
+        {
+          "word": "fastest",
+          "bin": "More than two (est)"
+        },
+        {
+          "word": "loudest",
+          "bin": "More than two (est)"
+        },
+        {
+          "word": "coldest",
+          "bin": "More than two (est)"
+        },
+        {
+          "word": "smallest",
+          "bin": "More than two (est)"
+        }
+      ],
+      "why": "Use er to compare two things. Use est to compare three or more."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adjectives",
+      "sentence": "A cheetah is ___ than a horse.",
+      "choices": [
+        "faster",
+        "fastest"
+      ],
+      "answer": 0,
+      "why": "Two animals are compared, so use er: faster."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adjectives",
+      "sentence": "Mount Everest is the ___ mountain in the world.",
+      "choices": [
+        "higher",
+        "highest"
+      ],
+      "answer": 1,
+      "why": "All the mountains in the world are compared, so use est: highest."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.adjectives",
+      "sentence": "That was the funnier joke of all.",
+      "fixes": [
+        {
+          "word": "funnier",
+          "fix": "funniest",
+          "choices": [
+            "funniest",
+            "funny"
+          ]
+        }
+      ],
+      "why": "Of all means more than two, so use est: funniest."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.adjectives",
+      "sentence": "The blue whale is the bigest animal.",
+      "fixes": [
+        {
+          "word": "bigest",
+          "fix": "biggest",
+          "choices": [
+            "biggest",
+            "bigs"
+          ]
+        }
+      ],
+      "why": "Big doubles its g before est: biggest."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adverbs",
+      "sentence": "The snail crawled ___ across the leaf.",
+      "choices": [
+        "slow",
+        "slowly",
+        "slowest"
+      ],
+      "answer": 1,
+      "why": "Slowly tells how the snail crawled."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adverbs",
+      "sentence": "She answered the question ___.",
+      "choices": [
+        "correct",
+        "correctly"
+      ],
+      "answer": 1,
+      "why": "Correctly tells how she answered."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.adverbs",
+      "sentence": "The team played good today.",
+      "fixes": [
+        {
+          "word": "good",
+          "fix": "well",
+          "choices": [
+            "well",
+            "goodly"
+          ]
+        }
+      ],
+      "why": "Good describes a noun. To tell how they played, use well."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.adverbs",
+      "sentence": "Leo ran quick to catch the bus.",
+      "fixes": [
+        {
+          "word": "quick",
+          "fix": "quickly",
+          "choices": [
+            "quickly",
+            "quickness"
+          ]
+        }
+      ],
+      "why": "Quickly tells how Leo ran."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.adverbs",
+      "prompt": "Adjective or adverb?",
+      "bins": [
+        "Adjective",
+        "Adverb"
+      ],
+      "items": [
+        {
+          "word": "careful",
+          "bin": "Adjective"
+        },
+        {
+          "word": "gentle",
+          "bin": "Adjective"
+        },
+        {
+          "word": "proud",
+          "bin": "Adjective"
+        },
+        {
+          "word": "easy",
+          "bin": "Adjective"
+        },
+        {
+          "word": "carefully",
+          "bin": "Adverb"
+        },
+        {
+          "word": "gently",
+          "bin": "Adverb"
+        },
+        {
+          "word": "proudly",
+          "bin": "Adverb"
+        },
+        {
+          "word": "easily",
+          "bin": "Adverb"
+        }
+      ],
+      "why": "An adjective describes a thing. An adverb tells how something is done."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.adverbs",
+      "words": [
+        "The",
+        "baby",
+        "giggled",
+        "sweetly."
+      ],
+      "prompt_en": "Tell how the baby giggled."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.adjectives",
+      "words": [
+        "This",
+        "rock",
+        "is",
+        "heavier",
+        "than",
+        "that",
+        "one."
+      ],
+      "prompt_en": "Compare the two rocks."
+    }
+  ]
+}

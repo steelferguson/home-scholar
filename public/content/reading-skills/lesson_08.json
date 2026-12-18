@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Figure It Out, Don't Make It Up",
+  "unit": "Reading Detective",
+  "skills": [
+    "comp.inference"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Two kinds of head ideas\n\n💡 **Figuring it out:** a clue in the text + something I know. It has proof.\n\n💭 **Making it up:** an idea with **no clue** in the text.\n\nBoth come from your head. Only one has proof!"
+    },
+    {
+      "type": "text",
+      "md": "## Watch a detective\n\n> Liam came inside. His coat was wet, and he shook water out of his hair.\n\n🔎 Clue: *his coat was wet*\n\n🧠 I know: rain makes things wet.\n\n💡 So: **it is raining outside.** I figured it out!\n\n💭 \"Liam was at soccer.\" Is there a clue? No. That is made up."
+    },
+    {
+      "type": "widget",
+      "widget": "clue-and-know",
+      "md": "Be a detective. Use only clues from the text.",
+      "props": {
+        "title": "Muddy Paws",
+        "sentences": [
+          "Mom opened the back door.",
+          "There were muddy paw prints all over the kitchen floor.",
+          "Rufus the dog was asleep in his bed.",
+          "His feet were brown with mud."
+        ],
+        "puzzles": [
+          {
+            "ask": "Who made the paw prints?",
+            "clue": 3,
+            "know": {
+              "choices": [
+                "Kitchens have a sink.",
+                "Muddy feet leave muddy prints."
+              ],
+              "answer": 1
+            },
+            "so": {
+              "choices": [
+                "A cat from next door made them.",
+                "Rufus made them.",
+                "Mom made them."
+              ],
+              "answer": 1
+            },
+            "madeUp": [
+              0
+            ],
+            "why": "Yes! Rufus has muddy feet. That is the proof."
+          },
+          {
+            "ask": "Where was Rufus before his nap?",
+            "clue": 3,
+            "know": {
+              "choices": [
+                "Mud is outside, in wet dirt.",
+                "Dogs like bones."
+              ],
+              "answer": 0
+            },
+            "so": {
+              "choices": [
+                "At the dog park with Dad",
+                "Outside, in the mud",
+                "In the bathtub"
+              ],
+              "answer": 1
+            },
+            "madeUp": [
+              0
+            ]
+          }
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Tap the clue sentence first."
+      }
+    },
+    {
+      "type": "quiz",
+      "md": "> The sun went down. Mom turned on the lamp. Kai put on his pajamas.",
+      "question": "What can you figure out?",
+      "choices": [
+        "Kai had pizza for dinner.",
+        "It is nighttime.",
+        "Kai is scared of the dark."
+      ],
+      "answer": 1,
+      "explain": "Sun went down + pajamas = night. Pizza and being scared have no clues.",
+      "skill": "comp.inference"
+    },
+    {
+      "type": "quiz",
+      "md": "> Zara's face was red and sweaty. She held a blue ribbon that said FIRST PLACE. She ran to hug her coach.",
+      "question": "Which idea has a clue in the text?",
+      "choices": [
+        "Zara won a race.",
+        "Zara's mom baked her a cake.",
+        "Zara wants to be a coach."
+      ],
+      "answer": 0,
+      "explain": "The FIRST PLACE ribbon and the sweat are clues. The cake and the coach idea have no clues.",
+      "skill": "comp.inference"
+    },
+    {
+      "type": "quiz",
+      "question": "A friend says, \"Zara is the fastest kid in Texas.\" Is that figured out or made up?",
+      "choices": [
+        "Figured out, with a clue",
+        "Made up, with no clue"
+      ],
+      "answer": 1,
+      "explain": "The text tells about one ribbon. It says nothing about all of Texas.",
+      "skill": "comp.inference"
+    },
+    {
+      "type": "quiz",
+      "question": "What do you need to figure something out?",
+      "choices": [
+        "A clue from the text and what I know",
+        "Only what I wish happened",
+        "The longest answer"
+      ],
+      "answer": 0,
+      "explain": "A clue from the text plus what you know. That is your proof.",
+      "skill": "comp.inference"
+    },
+    {
+      "type": "text",
+      "md": "## Remember 🔎\n\nAsk: **What is my clue?**\n\nIf you can find one, you figured it out. If you cannot, it is made up. Go back to the text."
+    }
+  ]
+}

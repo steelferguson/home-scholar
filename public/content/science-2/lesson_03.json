@@ -153,6 +153,7 @@
       "Guess which one will melt first.",
       "Check every 10 minutes. Which one is a puddle first?"
     ],
+    "predict": "Which ice cube will melt first?",
     "talk": "Why did one melt faster than the others? What could turn the water back into ice?"
   }
 }

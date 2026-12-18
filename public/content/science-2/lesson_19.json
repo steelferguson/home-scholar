@@ -187,6 +187,7 @@
       "Try the same beak with beans, then with water.",
       "Repeat with each beak."
     ],
+    "predict": "Which beak will be best for picking up cereal?",
     "talk": "Which beak was best for which food? Why do birds have different beaks?",
     "safety": "Keep small beans and cereal away from babies and toddlers."
   }

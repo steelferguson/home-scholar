@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "First, Next, Then, Last",
+  "unit": "Reading Detective",
+  "skills": [
+    "info.order",
+    "comp.retell"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Order words\n\nSome words tell **when** things happen:\n\n**first**, **next**, **then**, **after**, **before**, **finally**, **last**\n\nThey help you put events in order. 1️⃣ 2️⃣ 3️⃣"
+    },
+    {
+      "type": "text",
+      "md": "## Watch a detective\n\n> First, Gus filled the pot with water. Next, he waited for it to boil. Then he dropped in the noodles. Finally, he called everyone to eat.\n\n*First* = step 1. *Next* = step 2. *Then* = step 3. *Finally* = the last step."
+    },
+    {
+      "type": "quiz",
+      "md": "> First, Gus filled the pot with water. Next, he waited for it to boil. Then he dropped in the noodles. Finally, he called everyone to eat.",
+      "question": "What did Gus do right AFTER the water boiled?",
+      "choices": [
+        "Filled the pot",
+        "Dropped in the noodles",
+        "Called everyone to eat"
+      ],
+      "answer": 1,
+      "explain": "Next he waited for it to boil. Then he dropped in the noodles.",
+      "skill": "info.order"
+    },
+    {
+      "type": "text",
+      "md": "## Watch out for BEFORE\n\n> Before Zoe went outside, she put on her boots.\n\nThe boots come first, even though *went outside* is written first! **Before** and **after** can flip the order."
+    },
+    {
+      "type": "quiz",
+      "md": "> After lunch, Omar read a book about sharks.",
+      "question": "What happened first?",
+      "choices": [
+        "Omar read a book.",
+        "Omar ate lunch."
+      ],
+      "answer": 1,
+      "explain": "After lunch means lunch came first.",
+      "skill": "info.order"
+    },
+    {
+      "type": "widget",
+      "widget": "proof-finder",
+      "md": "Use the order words to find each step.",
+      "props": {
+        "title": "A Card for Ms. Bell",
+        "sentences": [
+          "Nia wanted to make a card for her teacher.",
+          "First, she folded a sheet of paper in half.",
+          "Next, she drew a big yellow sun on the front.",
+          "After that, she wrote \"Thank you!\" inside.",
+          "Last, she put the card in an envelope."
+        ],
+        "questions": [
+          {
+            "ask": "What did Nia do FIRST?",
+            "proof": 1,
+            "answer": "She folded the paper."
+          },
+          {
+            "ask": "What did she do right after she drew the sun?",
+            "proof": 3,
+            "answer": "She wrote \"Thank you!\" inside."
+          },
+          {
+            "ask": "What did she do LAST?",
+            "proof": 4,
+            "answer": "She put the card in an envelope."
+          }
+        ]
+      },
+      "goal": {
+        "type": "done",
+        "hint": "Look for first, next, after that, and last."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which order word means the very end?",
+      "choices": [
+        "First",
+        "Next",
+        "Finally"
+      ],
+      "answer": 2,
+      "explain": "Finally means last.",
+      "skill": "info.order"
+    },
+    {
+      "type": "quiz",
+      "question": "When you retell a story, what should you do?",
+      "choices": [
+        "Tell what happened, in order",
+        "Tell only the end",
+        "Add new parts you like"
+      ],
+      "answer": 0,
+      "explain": "A retell tells what happened, in order. Adding new parts would be making it up.",
+      "skill": "comp.retell"
+    },
+    {
+      "type": "text",
+      "md": "## Remember 🔎\n\nOrder words are signs: **first, next, then, after, before, finally, last**.\n\nWhen you retell, tell only what the text says, in order."
+    }
+  ]
+}

@@ -51,16 +51,48 @@ awaited, never in the payment path).
 | `skill_practice` | `SkillPracticeLesson` | `skillPracticeResults(summary)`: the session summary's `bySkill` first tries | every set (generated); a retried save does not repeat it |
 | `word_work` | `WordWorkLesson` | `wordWorkSkillResults(summary)`: each answer's skill is the word's own `skill` if it has one (`spell.hfw`), else the activity's (`wordWorkSkillFor`, set in `WordWork`'s tracker) | first finish per visit (a replay repeats the activities) |
 | `quiz_game` | `QuizGame` | `quizSkillResults(answers)`: `QuestionRound` passes `{ skill, firstTry }` per question as the 4th `onRoundEnd` argument; questions without a `skill` (Spanish) report nothing | first finished round per visit (Practice again repeats the questions) |
-| `visual` with `"theme": "kid"` | `VisualLessonPlayer` -> `KidLessonPlayer` `onSkillResults` | `kidLessonSkillResults(steps, firstTries)`: the first answer on each `quiz` and `number` step that carries a `skill` this visit (`KidStep` calls `onAnswer`) | first Finish per visit ("Look again" and a second Finish do not repeat it). The reporter is loaded on demand, so `/preview.html` never needs Supabase |
+| `visual` with `"theme": "kid"` (math-ideas, science, social, grammar-ideas) | `VisualLessonPlayer` -> `KidLessonPlayer` `onSkillResults` | `kidLessonSkillResults(steps, firstTries)`: the first answer on each `quiz` and `number` step that carries a `skill` this visit (`KidStep` calls `onAnswer`) | first Finish per visit ("Look again" and a second Finish do not repeat it). The reporter is loaded on demand, so `/preview.html` never needs Supabase |
 
 Not reported:
 
-- `writing_prompt`: writing skills are on the map (the path links the
-  prompts), but a piece has no right or wrong first try. Results would have to
-  come from the parent review (stickers today). Until then writing skills stay
-  at "ready to start", so no skill lists a playable writing skill as a prereq.
+- `writing_prompt` does not report from the lesson: a piece has no right or
+  wrong first try. Its results come from the parent instead (next section).
 - `cog_practice` (Mind Quest) and `typing_practice`: enrichment, kept off the
   map. Their own progress (levels, speed) is stored as before.
+
+## Parent ratings (writing and typed answers)
+
+The parent review queue (`ReviewQueue.jsx`, `docs/PARENT_GUIDE.md`) lets a
+parent rate a reviewed piece on its skill: **Got it** (4 of 4), **Getting
+there** (2 of 4) or **Needs help** (0 of 4) (`RATINGS` in
+`src/lib/workItems.js`, `rating_correct()` in SQL). The piece's skill is the
+writing prompt's `skill`, saved on the work item (`work_items.skill`, sent by
+`workItemFor`); for a typed reading answer it is the question's `skill`.
+`rateItem()` resolves aliases with the map and calls
+
+`rate_work_item(p_id uuid, p_rating text, p_skill text)` in
+`scripts/setup_review_rating.sql` (after `setup_review.sql` and
+`setup_skills.sql`), which returns `(work_item_id, rating, skill_id, state,
+newly_mastered)`:
+
+- One result per work item, on the school day the child did the work (the
+  work item's `created_at`, Chicago), through `skill_step()` like any lesson
+  result, logged in `skill_events` with the prompt's lesson. The event id is
+  kept on the work item (`rating_event_id`).
+- Rating the same piece again changes that event and rebuilds the skill's
+  progress by replaying all its events in order (`skill_rebuild()`), so a
+  change of mind never counts twice; `p_rating` null takes the rating back.
+  The replay equals the incremental result (`tests/review-db.mjs` checks it
+  against `applySession`). A skill a check-up placed (`placement` set) is not
+  replayed: its first rating counts, a change is refused.
+- Only a reviewed item of a child profile of the signed-in family; `p_skill`
+  is used only when the item has no skill of its own, and a rated item keeps
+  its skill until the rating is taken back.
+
+With 4 questions a piece, the window rule masters a writing skill after
+three Got it pieces on three school days. Because writing skills can now
+move, `write.sentences` (now with lessons) gates the other writing skills
+on the path, as the map's prereqs say.
 
 ## Linking lessons to skills
 

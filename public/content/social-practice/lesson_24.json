@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Long Ago Review",
+  "icon": "⭐",
+  "lang": "en",
+  "unit": "Long Ago",
+  "kind": "review",
+  "skills": [
+    "soc.hist.time-words",
+    "soc.hist.timelines",
+    "soc.hist.then-now",
+    "soc.hist.figures",
+    "soc.hist.holidays"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "past"
+    },
+    {
+      "es": "future"
+    },
+    {
+      "es": "timeline"
+    },
+    {
+      "es": "long ago"
+    },
+    {
+      "es": "hero"
+    },
+    {
+      "es": "holiday"
+    }
+  ],
+  "questions": [
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.time-words",
+      "prompt": "Which one is in the future?",
+      "choices": [
+        {
+          "emoji": "👶",
+          "label": "being a baby"
+        },
+        {
+          "emoji": "🎓",
+          "label": "finishing high school"
+        },
+        {
+          "emoji": "📅",
+          "label": "yesterday"
+        }
+      ],
+      "answer": 1,
+      "why": "It has not happened yet."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.hist.time-words",
+      "text": "Last year is in the past.",
+      "answer": true,
+      "why": "It already happened."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "soc.hist.timelines",
+      "prompt": "Put them in order, oldest first.",
+      "items": [
+        {
+          "emoji": "📜",
+          "label": "1776"
+        },
+        {
+          "emoji": "⭐",
+          "label": "1836"
+        },
+        {
+          "emoji": "✈️",
+          "label": "1903"
+        },
+        {
+          "emoji": "🌕",
+          "label": "1969"
+        }
+      ],
+      "why": "Smaller year numbers are older."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.timelines",
+      "prompt": "What does a timeline show?",
+      "choices": [
+        {
+          "emoji": "📏",
+          "label": "things in the order they happened"
+        },
+        {
+          "emoji": "🗺️",
+          "label": "where places are"
+        },
+        {
+          "emoji": "💵",
+          "label": "how much things cost"
+        }
+      ],
+      "answer": 0,
+      "why": "Timelines show order."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.then-now",
+      "prompt": "Long ago, where did many families get their water?",
+      "choices": [
+        {
+          "emoji": "🚰",
+          "label": "from a kitchen faucet"
+        },
+        {
+          "emoji": "🧃",
+          "label": "from juice boxes"
+        },
+        {
+          "emoji": "🪣",
+          "label": "from a well"
+        }
+      ],
+      "answer": 2,
+      "why": "Many homes had no pipes, so people pulled water up from a well."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.hist.then-now",
+      "prompt": "Sort them. Long ago or today?",
+      "bins": [
+        "Long ago",
+        "Today"
+      ],
+      "items": [
+        {
+          "word": "🪨 slate",
+          "bin": "Long ago"
+        },
+        {
+          "word": "🐎 wagon",
+          "bin": "Long ago"
+        },
+        {
+          "word": "💻 computer",
+          "bin": "Today"
+        },
+        {
+          "word": "✈️ airplane",
+          "bin": "Today"
+        }
+      ],
+      "why": "Some things changed a lot."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.figures",
+      "prompt": "Which person was a pilot?",
+      "choices": [
+        {
+          "emoji": "⚖️",
+          "label": "Thurgood Marshall"
+        },
+        {
+          "emoji": "✈️",
+          "label": "Amelia Earhart"
+        },
+        {
+          "emoji": "🎩",
+          "label": "Abraham Lincoln"
+        }
+      ],
+      "answer": 1,
+      "why": "Amelia Earhart flew airplanes."
+    },
+    {
+      "type": "match-up",
+      "skill": "soc.hist.figures",
+      "prompt": "Match each person to what they did.",
+      "pairs": [
+        {
+          "left": {
+            "emoji": "⚖️",
+            "label": "Thurgood Marshall"
+          },
+          "right": {
+            "label": "first African American Supreme Court judge"
+          }
+        },
+        {
+          "left": {
+            "emoji": "🕊️",
+            "label": "Martin Luther King Jr."
+          },
+          "right": {
+            "label": "worked peacefully for fairness"
+          }
+        },
+        {
+          "left": {
+            "emoji": "✈️",
+            "label": "Amelia Earhart"
+          },
+          "right": {
+            "label": "flew alone across the Atlantic"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.holidays",
+      "prompt": "Which holiday started in Galveston, Texas?",
+      "choices": [
+        {
+          "emoji": "🎉",
+          "label": "Juneteenth"
+        },
+        {
+          "emoji": "🦃",
+          "label": "Thanksgiving"
+        },
+        {
+          "emoji": "🎩",
+          "label": "Presidents' Day"
+        }
+      ],
+      "answer": 0,
+      "why": "Juneteenth is June 19."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.hist.holidays",
+      "text": "Independence Day is on July 4.",
+      "answer": true,
+      "why": "It is our country's birthday."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.holidays",
+      "prompt": "Veterans Day is in...",
+      "choices": [
+        {
+          "emoji": "🌸",
+          "label": "April"
+        },
+        {
+          "emoji": "☀️",
+          "label": "July"
+        },
+        {
+          "emoji": "🍂",
+          "label": "November"
+        }
+      ],
+      "answer": 2,
+      "why": "Veterans Day is November 11."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.hist.then-now",
+      "prompt": "What is one thing that is the same long ago and today?",
+      "choices": [
+        {
+          "emoji": "📚",
+          "label": "kids learning"
+        },
+        {
+          "emoji": "🐎",
+          "label": "riding horses to school"
+        },
+        {
+          "emoji": "🕯️",
+          "label": "reading by candlelight"
+        }
+      ],
+      "answer": 0,
+      "why": "Learning, families and friends stay the same."
+    }
+  ]
+}

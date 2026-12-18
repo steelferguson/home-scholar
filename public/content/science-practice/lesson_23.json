@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Earth and Space Words",
+  "icon": "🔤",
+  "lang": "en",
+  "unit": "Earth and Space",
+  "kind": "words",
+  "skills": [
+    "sci.earth.sun",
+    "sci.earth.moon-stars",
+    "sci.earth.rocks",
+    "sci.earth.water-land",
+    "sci.earth.weather",
+    "sci.earth.resources"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "star"
+    },
+    {
+      "es": "moon"
+    },
+    {
+      "es": "boulder"
+    },
+    {
+      "es": "canyon"
+    },
+    {
+      "es": "weather"
+    },
+    {
+      "es": "resource"
+    }
+  ],
+  "questions": [
+    {
+      "type": "match-up",
+      "skill": "sci.earth.moon-stars",
+      "prompt": "Match each word to a picture.",
+      "pairs": [
+        {
+          "left": {
+            "label": "full moon"
+          },
+          "right": {
+            "emoji": "🌕"
+          }
+        },
+        {
+          "left": {
+            "label": "crescent moon"
+          },
+          "right": {
+            "emoji": "🌙"
+          }
+        },
+        {
+          "left": {
+            "label": "star"
+          },
+          "right": {
+            "emoji": "⭐"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "sci.earth.rocks",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "boulder"
+          },
+          "right": {
+            "emoji": "⛰️",
+            "label": "a very big rock"
+          }
+        },
+        {
+          "left": {
+            "label": "pebble"
+          },
+          "right": {
+            "emoji": "🪨",
+            "label": "a small rock"
+          }
+        },
+        {
+          "left": {
+            "label": "sand"
+          },
+          "right": {
+            "emoji": "🏖️",
+            "label": "tiny grains of rock"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "sci.earth.water-land",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "canyon"
+          },
+          "right": {
+            "emoji": "🏞️",
+            "label": "deep valley carved by a river"
+          }
+        },
+        {
+          "left": {
+            "label": "dune"
+          },
+          "right": {
+            "emoji": "🏜️",
+            "label": "sand hill made by wind"
+          }
+        },
+        {
+          "left": {
+            "label": "ocean"
+          },
+          "right": {
+            "emoji": "🌊",
+            "label": "huge body of salt water"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "sci.earth.weather",
+      "prompt": "Match each tool to its picture.",
+      "pairs": [
+        {
+          "left": {
+            "label": "thermometer"
+          },
+          "right": {
+            "emoji": "🌡️"
+          }
+        },
+        {
+          "left": {
+            "label": "umbrella"
+          },
+          "right": {
+            "emoji": "☔"
+          }
+        },
+        {
+          "left": {
+            "label": "wind vane"
+          },
+          "right": {
+            "emoji": "🧭"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match-up",
+      "skill": "sci.earth.resources",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "left": {
+            "label": "natural resource"
+          },
+          "right": {
+            "emoji": "🌳",
+            "label": "from nature, people use it"
+          }
+        },
+        {
+          "left": {
+            "label": "recycle"
+          },
+          "right": {
+            "emoji": "♻️",
+            "label": "make old things into new"
+          }
+        },
+        {
+          "left": {
+            "label": "reuse"
+          },
+          "right": {
+            "emoji": "🫙",
+            "label": "use it again"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.earth.sun",
+      "prompt": "Which word means the light and heat of the Sun?",
+      "choices": [
+        {
+          "emoji": "🌑",
+          "label": "shadow"
+        },
+        {
+          "emoji": "☀️",
+          "label": "sunshine"
+        },
+        {
+          "emoji": "🌧️",
+          "label": "rain"
+        }
+      ],
+      "answer": 1,
+      "why": "Sunshine is light and heat from the Sun."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Words That Match",
+  "skills": [
+    "gram.agreement"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## The naming word and the verb must match\n\nOne dog **runs**. Two dogs **run**.",
+      "say": "The naming word and the verb must match One dog runs. Two dogs run."
+    },
+    {
+      "type": "text",
+      "md": "- For one (he, she, it), the verb often ends in **s**: she jumps.\n- For more than one (they, we), no s: they jump.\n- Use **is** for one and **are** for more than one. With I, use **am**.",
+      "say": "For one (he, she, it), the verb often ends in s: she jumps. For more than one (they, we), no s: they jump. Use is for one and are for more than one. With I, use am."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Is it about one, or more than one?",
+      "say": "Is it about one, or more than one?",
+      "props": {
+        "bins": [
+          {
+            "id": "one",
+            "label": "One",
+            "emoji": "1️⃣"
+          },
+          {
+            "id": "many",
+            "label": "More than one",
+            "emoji": "🔢"
+          }
+        ],
+        "cards": [
+          {
+            "label": "The cat purrs.",
+            "bin": "one"
+          },
+          {
+            "label": "The cats purr.",
+            "bin": "many"
+          },
+          {
+            "label": "The bus is late.",
+            "bin": "one"
+          },
+          {
+            "label": "The buses are late.",
+            "bin": "many"
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Which one matches? \"The frogs ...\"",
+      "choices": [
+        "hop",
+        "hops"
+      ],
+      "answer": 0,
+      "explain": "More than one frog: the frogs hop.",
+      "skill": "gram.agreement",
+      "say": "Which one matches? \"The frogs ...\" hop or hops?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which one matches? \"My mom ... a nurse.\"",
+      "choices": [
+        "is",
+        "are"
+      ],
+      "answer": 0,
+      "explain": "One mom: my mom is.",
+      "skill": "gram.agreement",
+      "say": "Which one matches? \"My mom ... a nurse.\" is or are?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which sentence is right?",
+      "choices": [
+        "The kids is happy.",
+        "The kids are happy."
+      ],
+      "answer": 1,
+      "explain": "More than one kid: the kids are.",
+      "skill": "gram.agreement",
+      "say": "Which sentence is right? The kids is happy. or The kids are happy.?"
+    },
+    {
+      "type": "text",
+      "md": "Read it out loud. If it sounds funny, check that the words match.",
+      "say": "Read it out loud. If it sounds funny, check that the words match."
+    }
+  ]
+}

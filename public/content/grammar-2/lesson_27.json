@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Pronouns and Where Words",
+  "icon": "📍",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "shell"
+    },
+    {
+      "es": "bread"
+    },
+    {
+      "es": "ducks"
+    },
+    {
+      "es": "kite"
+    },
+    {
+      "es": "keys"
+    },
+    {
+      "es": "mat"
+    }
+  ],
+  "questions": [
+    {
+      "type": "choose-word",
+      "skill": "gram.pronouns",
+      "sentence": "Lucas found a shell. ___ put it in his pocket.",
+      "choices": [
+        "He",
+        "Him",
+        "His"
+      ],
+      "answer": 0,
+      "why": "He takes the place of Lucas."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.pronouns",
+      "sentence": "Mom and I baked bread. ___ ate it warm.",
+      "choices": [
+        "Us",
+        "We",
+        "Our"
+      ],
+      "answer": 1,
+      "why": "We takes the place of Mom and I."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.pronouns",
+      "sentence": "The teacher smiled at ___.",
+      "choices": [
+        "we",
+        "us"
+      ],
+      "answer": 1,
+      "why": "After at, use us."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.pronouns",
+      "sentence": "Her likes to draw dragons.",
+      "fixes": [
+        {
+          "word": "Her",
+          "fix": "She",
+          "choices": [
+            "She",
+            "Hers"
+          ]
+        }
+      ],
+      "why": "She is the one who does something: she likes."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.pronouns",
+      "sentence": "The ducks shook they feathers.",
+      "fixes": [
+        {
+          "word": "they",
+          "fix": "their",
+          "choices": [
+            "their",
+            "them"
+          ]
+        }
+      ],
+      "why": "Their shows the feathers belong to the ducks."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.pronouns",
+      "prompt": "Pronoun or noun?",
+      "bins": [
+        "Pronoun",
+        "Noun"
+      ],
+      "items": [
+        {
+          "word": "I",
+          "bin": "Pronoun"
+        },
+        {
+          "word": "you",
+          "bin": "Pronoun"
+        },
+        {
+          "word": "him",
+          "bin": "Pronoun"
+        },
+        {
+          "word": "it",
+          "bin": "Pronoun"
+        },
+        {
+          "word": "giraffe",
+          "bin": "Noun"
+        },
+        {
+          "word": "Ms. Park",
+          "bin": "Noun"
+        },
+        {
+          "word": "sandwich",
+          "bin": "Noun"
+        },
+        {
+          "word": "city",
+          "bin": "Noun"
+        }
+      ],
+      "why": "Pronouns like I, you, him and it take the place of nouns."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.prepositions",
+      "sentence": "We waited ___ the bus stop for ten minutes.",
+      "choices": [
+        "at",
+        "into"
+      ],
+      "answer": 0,
+      "why": "At tells where we waited."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.prepositions",
+      "sentence": "The kite got stuck ___ the tree, up in the branches.",
+      "choices": [
+        "in",
+        "under"
+      ],
+      "answer": 0,
+      "why": "Up in the branches means it is in the tree."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.prepositions",
+      "sentence": "I sit ___ Mia and Leo, so one is on each side of me.",
+      "choices": [
+        "behind",
+        "between"
+      ],
+      "answer": 1,
+      "why": "One on each side means between."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.prepositions",
+      "sentence": "Our class trip is at Friday.",
+      "fixes": [
+        {
+          "word": "at",
+          "fix": "on",
+          "choices": [
+            "on",
+            "in"
+          ]
+        }
+      ],
+      "why": "Use on with days: on Friday."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.prepositions",
+      "words": [
+        "The",
+        "keys",
+        "are",
+        "under",
+        "the",
+        "mat."
+      ],
+      "prompt_en": "Tell where the keys are."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.prepositions",
+      "prompt": "Which words tell where?",
+      "bins": [
+        "Where word",
+        "Not a where word"
+      ],
+      "items": [
+        {
+          "word": "beside",
+          "bin": "Where word"
+        },
+        {
+          "word": "inside",
+          "bin": "Where word"
+        },
+        {
+          "word": "across",
+          "bin": "Where word"
+        },
+        {
+          "word": "below",
+          "bin": "Where word"
+        },
+        {
+          "word": "laugh",
+          "bin": "Not a where word"
+        },
+        {
+          "word": "shiny",
+          "bin": "Not a where word"
+        },
+        {
+          "word": "pencil",
+          "bin": "Not a where word"
+        },
+        {
+          "word": "quickly",
+          "bin": "Not a where word"
+        }
+      ],
+      "why": "Where words tell where something is or goes."
+    }
+  ]
+}

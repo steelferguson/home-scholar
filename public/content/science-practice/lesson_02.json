@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Solid, Liquid or Gas?",
+  "icon": "🧊",
+  "lang": "en",
+  "unit": "Matter",
+  "kind": "practice",
+  "skills": [
+    "sci.matter.states",
+    "sci.matter.properties"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "solid"
+    },
+    {
+      "es": "liquid"
+    },
+    {
+      "es": "gas"
+    },
+    {
+      "es": "flow"
+    },
+    {
+      "es": "shape"
+    },
+    {
+      "es": "matter"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "sci.matter.states",
+      "prompt": "Sort them. Solid or liquid?",
+      "bins": [
+        "Solid",
+        "Liquid"
+      ],
+      "items": [
+        {
+          "word": "🧱 brick",
+          "bin": "Solid"
+        },
+        {
+          "word": "🥛 milk",
+          "bin": "Liquid"
+        },
+        {
+          "word": "🍯 honey",
+          "bin": "Liquid"
+        },
+        {
+          "word": "🪀 yo-yo",
+          "bin": "Solid"
+        },
+        {
+          "word": "🧃 juice",
+          "bin": "Liquid"
+        },
+        {
+          "word": "🍎 apple",
+          "bin": "Solid"
+        }
+      ],
+      "why": "Solids keep their shape. Liquids flow."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.states",
+      "prompt": "You pour milk from a jug into a bowl. Now the milk is shaped like...",
+      "choices": [
+        {
+          "emoji": "🥛",
+          "label": "the jug"
+        },
+        {
+          "emoji": "🥣",
+          "label": "the bowl"
+        },
+        {
+          "emoji": "⭐",
+          "label": "a star"
+        }
+      ],
+      "answer": 1,
+      "why": "A liquid takes the shape of its container."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.states",
+      "text": "A wooden block changes shape when you put it in a cup.",
+      "picture": "🧱",
+      "answer": false,
+      "why": "A block is a solid. It keeps its own shape."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.states",
+      "prompt": "Which one is a gas?",
+      "choices": [
+        {
+          "emoji": "🧊",
+          "label": "an ice cube"
+        },
+        {
+          "emoji": "🎈",
+          "label": "the air in a balloon"
+        },
+        {
+          "emoji": "💧",
+          "label": "a raindrop"
+        }
+      ],
+      "answer": 1,
+      "why": "Air is a gas. It fills up the balloon."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.states",
+      "prompt": "Honey flows slowly. Honey is a...",
+      "picture": "🍯",
+      "choices": [
+        {
+          "label": "liquid"
+        },
+        {
+          "label": "solid"
+        },
+        {
+          "label": "gas"
+        }
+      ],
+      "answer": 0,
+      "why": "Thick or thin, if it flows and takes the shape of its jar, it is a liquid."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.states",
+      "text": "Air takes up space, even though you cannot see it.",
+      "picture": "🎈",
+      "answer": true,
+      "why": "Blow up a balloon and the air pushes it out."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.properties",
+      "prompt": "Which property is the same for a red ball and a red apple?",
+      "choices": [
+        {
+          "emoji": "📏",
+          "label": "size"
+        },
+        {
+          "emoji": "🔴",
+          "label": "color"
+        },
+        {
+          "emoji": "✋",
+          "label": "texture"
+        }
+      ],
+      "answer": 1,
+      "why": "Both are red. They share the same color."
+    },
+    {
+      "type": "pick-one",
+      "skill": "sci.matter.properties",
+      "prompt": "Which one can you see through?",
+      "choices": [
+        {
+          "emoji": "🚪",
+          "label": "a wooden door"
+        },
+        {
+          "emoji": "🪟",
+          "label": "a glass window"
+        },
+        {
+          "emoji": "🧱",
+          "label": "a brick wall"
+        }
+      ],
+      "answer": 1,
+      "why": "Clear glass lets light through, so you can see through it."
+    },
+    {
+      "type": "choose-word",
+      "skill": "sci.matter.properties",
+      "prompt": "Pick the word that fits.",
+      "sentence": "Sandpaper feels ___.",
+      "choices": [
+        "rough",
+        "smooth",
+        "wet"
+      ],
+      "answer": 0,
+      "why": "Sandpaper is bumpy and scratchy. That is rough."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "sci.matter.properties",
+      "text": "A pillow and a feather are both light and soft.",
+      "picture": "🪶",
+      "answer": true,
+      "why": "They are easy to lift and they squish."
+    },
+    {
+      "type": "sort-words",
+      "skill": "sci.matter.properties",
+      "prompt": "Sort them. Bendy or stiff?",
+      "bins": [
+        "Bendy",
+        "Stiff"
+      ],
+      "items": [
+        {
+          "word": "🧦 sock",
+          "bin": "Bendy"
+        },
+        {
+          "word": "🪢 rope",
+          "bin": "Bendy"
+        },
+        {
+          "word": "🍝 cooked noodle",
+          "bin": "Bendy"
+        },
+        {
+          "word": "✏️ pencil",
+          "bin": "Stiff"
+        },
+        {
+          "word": "🪵 log",
+          "bin": "Stiff"
+        },
+        {
+          "word": "🔑 key",
+          "bin": "Stiff"
+        }
+      ],
+      "why": "Bendy things are flexible. Stiff things stay the same shape."
+    }
+  ]
+}

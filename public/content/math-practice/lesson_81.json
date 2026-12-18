@@ -1,0 +1,19 @@
+{
+  "type": "skill_practice",
+  "title": "Spiral: Groups and Patterns",
+  "skills": [
+    {
+      "skill": "alg.even_odd",
+      "level": 3
+    },
+    {
+      "skill": "alg.skip_count",
+      "level": 3
+    },
+    {
+      "skill": "wp.equal_groups",
+      "level": 3
+    }
+  ],
+  "questions": 12
+}

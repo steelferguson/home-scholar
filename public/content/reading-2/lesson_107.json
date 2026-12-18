@@ -1,0 +1,130 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Why Leaves Change Color",
+  "genre": "informational",
+  "icon": "🍁",
+  "lexile_estimate": 646,
+  "word_count": 250,
+  "skills": [
+    "info.central_idea",
+    "info.cause_effect",
+    "info.text_features",
+    "comp.evidence",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "In the fall, some trees put on a show. Their green leaves turn yellow, orange, red, and purple. Then the leaves drift down to the ground. Why does this happen?"
+    },
+    {
+      "id": "p2",
+      "text": "Green All Summer. A leaf is like a little food factory. It uses sunlight, water, and air to make food for the tree. A green material called chlorophyll does this job. There is so much chlorophyll in a leaf that it hides every other color."
+    },
+    {
+      "id": "p3",
+      "text": "Colors Were Hiding. In the fall, the days get shorter and cooler. Many trees stop making food and get ready to rest for the winter. The chlorophyll breaks down, and the green fades away. Now the yellow and orange that were in the leaf all along can finally show."
+    },
+    {
+      "id": "p4",
+      "text": "Red Is New. Red and purple are different. Some trees make these colors new in the fall. Sunny days and cool nights help them make the brightest reds."
+    },
+    {
+      "id": "p5",
+      "text": "Letting Go. Next, the tree grows a thin layer where the leaf meets the branch. It works like a seal. Soon the leaf falls off. Now the tree can rest all winter without losing water through its leaves. In the spring, new green leaves will grow from buds on the same branches."
+    },
+    {
+      "id": "p6",
+      "text": "Fall in Texas. In much of Texas, fall colors are not as bright as in colder places up north. But some trees, like the bigtooth maples at Lost Maples State Natural Area, turn bright red and orange. Each fall, many visitors drive there to see them."
+    }
+  ],
+  "glossary": {
+    "chlorophyll": "the green stuff in leaves that helps make food",
+    "material": "what something is made of",
+    "fades": "slowly goes away",
+    "layer": "a thin sheet of something"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "info.central_idea",
+      "prompt": "What is this article mostly about?",
+      "choices": [
+        "How to rake leaves",
+        "Why trees need water",
+        "Why some leaves change color in the fall"
+      ],
+      "answer": 2,
+      "evidence": "p1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "info.cause_effect",
+      "prompt": "Why can we finally see yellow and orange? Tap the sentence that tells.",
+      "answer": [
+        "p3.s4",
+        "p3.s5"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "info.text_features",
+      "prompt": "Which heading tells about a color the tree makes NEW in the fall?",
+      "choices": [
+        "Colors Were Hiding",
+        "Red Is New",
+        "Letting Go"
+      ],
+      "answer": 1,
+      "evidence": "p4.s1"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Trees make the yellow color new each fall.",
+      "answer": "no",
+      "evidence": "p3.s5"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Pine trees turn red in the fall.",
+      "answer": "not_said",
+      "evidence": "p4"
+    },
+    {
+      "id": "q6",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The green \"fades away.\" What does fades mean?",
+      "word": "fades",
+      "choices": [
+        "slowly goes away",
+        "gets brighter",
+        "falls down fast from a tree"
+      ],
+      "answer": 0,
+      "evidence": "p3"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "skill": "comp.predict",
+      "prompt": "This fall has many sunny days and cool nights. What will the red trees most likely look like?",
+      "choices": [
+        "Brown and dull",
+        "Very bright red",
+        "Still all green"
+      ],
+      "answer": 1,
+      "evidence": "p4.s4"
+    }
+  ]
+}

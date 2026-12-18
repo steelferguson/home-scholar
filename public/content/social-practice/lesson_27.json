@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Makers and Buyers",
+  "icon": "🧑‍🌾",
+  "lang": "en",
+  "unit": "Money and Work",
+  "kind": "practice",
+  "skills": [
+    "soc.econ.producers-consumers",
+    "soc.econ.needs-wants"
+  ],
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "producer"
+    },
+    {
+      "es": "consumer"
+    },
+    {
+      "es": "farmer"
+    },
+    {
+      "es": "baker"
+    },
+    {
+      "es": "buy"
+    },
+    {
+      "es": "make"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "soc.econ.producers-consumers",
+      "prompt": "Sort them. Producer or consumer?",
+      "bins": [
+        "Producer",
+        "Consumer"
+      ],
+      "items": [
+        {
+          "word": "🧑‍🌾 farmer grows apples",
+          "bin": "Producer"
+        },
+        {
+          "word": "🧑‍🍳 baker bakes bread",
+          "bin": "Producer"
+        },
+        {
+          "word": "🧵 tailor sews a shirt",
+          "bin": "Producer"
+        },
+        {
+          "word": "🛒 a shopper buys milk",
+          "bin": "Consumer"
+        },
+        {
+          "word": "🍔 a kid eats lunch",
+          "bin": "Consumer"
+        }
+      ],
+      "why": "Producers make or grow things. Consumers buy and use them."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.producers-consumers",
+      "prompt": "Kai sells lemonade at a stand. Kai is a...",
+      "choices": [
+        {
+          "emoji": "🛒",
+          "label": "consumer"
+        },
+        {
+          "emoji": "🍋",
+          "label": "producer"
+        }
+      ],
+      "answer": 1,
+      "why": "Kai makes and sells the lemonade."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.producers-consumers",
+      "text": "A baker can be a producer and a consumer.",
+      "picture": "🧑‍🍳",
+      "answer": true,
+      "why": "The baker makes bread and also buys flour and eats food."
+    },
+    {
+      "type": "put-in-order",
+      "skill": "soc.econ.producers-consumers",
+      "prompt": "Put the story in order.",
+      "items": [
+        {
+          "emoji": "🌾",
+          "label": "a farmer grows wheat"
+        },
+        {
+          "emoji": "🏭",
+          "label": "a mill makes flour"
+        },
+        {
+          "emoji": "🍞",
+          "label": "a baker bakes bread"
+        },
+        {
+          "emoji": "🥪",
+          "label": "your family eats it"
+        }
+      ],
+      "why": "Producers make it. Consumers buy and use it."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.producers-consumers",
+      "prompt": "Who is the producer of honey?",
+      "choices": [
+        {
+          "emoji": "🛒",
+          "label": "the shopper"
+        },
+        {
+          "emoji": "🐝",
+          "label": "the beekeeper and the bees"
+        },
+        {
+          "emoji": "🥞",
+          "label": "the kid eating pancakes"
+        }
+      ],
+      "answer": 1,
+      "why": "They make the honey. Shoppers buy it."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.producers-consumers",
+      "prompt": "A barber cuts hair. The barber is a...",
+      "choices": [
+        {
+          "emoji": "🛒",
+          "label": "consumer"
+        },
+        {
+          "emoji": "💈",
+          "label": "producer"
+        }
+      ],
+      "answer": 1,
+      "why": "Producers can do services too."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.needs-wants",
+      "prompt": "Which one is a want?",
+      "choices": [
+        {
+          "emoji": "🍦",
+          "label": "an ice cream cone"
+        },
+        {
+          "emoji": "💧",
+          "label": "a glass of water"
+        },
+        {
+          "emoji": "🛏️",
+          "label": "a place to sleep"
+        }
+      ],
+      "answer": 0,
+      "why": "Ice cream is a treat. You can live without it."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.needs-wants",
+      "text": "Clothes are a need.",
+      "picture": "👕",
+      "answer": true,
+      "why": "Clothes keep us warm and safe."
+    },
+    {
+      "type": "pick-one",
+      "skill": "soc.econ.needs-wants",
+      "prompt": "Which one do people need to stay alive?",
+      "choices": [
+        {
+          "emoji": "🎡",
+          "label": "a Ferris wheel"
+        },
+        {
+          "emoji": "💧",
+          "label": "clean water"
+        },
+        {
+          "emoji": "🪁",
+          "label": "a kite"
+        }
+      ],
+      "answer": 1,
+      "why": "Water is a need."
+    },
+    {
+      "type": "true-or-not",
+      "skill": "soc.econ.needs-wants",
+      "text": "A family should buy toys before food.",
+      "picture": "🧸",
+      "answer": false,
+      "why": "Needs like food come first."
+    },
+    {
+      "type": "sort-words",
+      "skill": "soc.econ.needs-wants",
+      "prompt": "Sort them. Need or want?",
+      "bins": [
+        "Need",
+        "Want"
+      ],
+      "items": [
+        {
+          "word": "🛏️ a bed",
+          "bin": "Need"
+        },
+        {
+          "word": "🥦 healthy food",
+          "bin": "Need"
+        },
+        {
+          "word": "🚁 a toy helicopter",
+          "bin": "Want"
+        },
+        {
+          "word": "🍩 a donut",
+          "bin": "Want"
+        }
+      ],
+      "why": "Needs keep us alive and safe."
+    }
+  ]
+}

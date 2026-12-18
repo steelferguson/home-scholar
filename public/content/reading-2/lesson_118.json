@@ -1,0 +1,142 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Swimming Hole",
+  "genre": "poem",
+  "icon": "🏊",
+  "lexile_estimate": 690,
+  "word_count": 250,
+  "skills": [
+    "lit.setting",
+    "craft.point_of_view",
+    "comp.evidence",
+    "craft.figurative",
+    "vocab.context"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "When August sun is blazing hot\nand sidewalks burn our bare feet,\nwe pack our towels and drive out west\nto get out of the heat."
+    },
+    {
+      "id": "p2",
+      "text": "Past fields of corn and sleepy cows,\npast fences, posts, and hay,\nwe park beneath the cypress trees\nwhere creek and shadows play."
+    },
+    {
+      "id": "p3",
+      "text": "The water's clear as window glass.\nI see the fish below,\nsome tiny ones, some silver ones,\nall darting to and fro."
+    },
+    {
+      "id": "p4",
+      "text": "A rope swing hangs from one tall limb.\nMy cousin grabs it first.\nShe swings out wide and lets it go\nand lands in with a burst."
+    },
+    {
+      "id": "p5",
+      "text": "Now it's my turn. I hold on tight.\nMy tummy's full of bees.\nI swing, I fly, I let it go,\nand SPLASH! It's cold! I freeze!"
+    },
+    {
+      "id": "p6",
+      "text": "The water's cold, but just at first,\nthen soft as summer rain.\nWe float like logs and watch the sky\nand swing, and swing again."
+    },
+    {
+      "id": "p7",
+      "text": "My little brother will not swing.\nHe splashes near the shore.\nHe catches minnows in a cup\nand begs to catch some more."
+    },
+    {
+      "id": "p8",
+      "text": "A turtle suns upon a rock.\nA tall gray heron stands so still.\nWe eat cold peaches on the bank\nand let the sweet juice spill."
+    },
+    {
+      "id": "p9",
+      "text": "We dry off on the warm, flat rocks\nand count the dragonflies.\nThey zip and hover, blue and green,\nbelow the summer skies."
+    },
+    {
+      "id": "p10",
+      "text": "When evening turns the creek water gold\nand crickets start to hum,\nwe drive back home, all tired and sleepy-eyed.\nI can't wait for next week to come."
+    }
+  ],
+  "glossary": {
+    "blazing": "burning hot and bright",
+    "cypress": "a tall tree that grows near water",
+    "darting": "moving quickly",
+    "heron": "a tall bird with long legs that wades in water"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "skill": "lit.setting",
+      "prompt": "When does this poem take place?",
+      "choices": [
+        "On a cold day in January",
+        "On a hot day in August",
+        "On a rainy spring night"
+      ],
+      "answer": 1,
+      "evidence": "p1"
+    },
+    {
+      "id": "q2",
+      "type": "find_evidence",
+      "skill": "lit.setting",
+      "prompt": "Tap the lines that tell where they park.",
+      "answer": "p2.s1"
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "craft.point_of_view",
+      "prompt": "Who is telling this poem?",
+      "choices": [
+        "The heron",
+        "The cousin",
+        "A kid at the swimming hole"
+      ],
+      "answer": 2,
+      "evidence": "p5"
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The water felt cold at first.",
+      "answer": "yes",
+      "evidence": "p6.s1"
+    },
+    {
+      "id": "q5",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The kids saw a snake swimming in the creek.",
+      "answer": "not_said",
+      "evidence": "p8"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "craft.figurative",
+      "prompt": "\"My tummy's full of bees\" means the poet feels...",
+      "choices": [
+        "nervous and excited",
+        "very hungry for a snack",
+        "stung by bees"
+      ],
+      "answer": 0,
+      "evidence": "p5"
+    },
+    {
+      "id": "q7",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The fish were \"darting.\" What does darting mean?",
+      "word": "darting",
+      "choices": [
+        "sleeping",
+        "moving quickly",
+        "floating slowly"
+      ],
+      "answer": 1,
+      "evidence": "p3"
+    }
+  ]
+}
