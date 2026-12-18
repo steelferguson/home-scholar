@@ -83,14 +83,25 @@ test('later check-ups add what the semester has taught by then', () => {
 })
 
 test('later check-ups read late passages he is unlikely to have read yet, never the same one twice', () => {
-  // About five passages a week: by week 6 he is near passage 30, by week 12
-  // near 60, by week 18 near 90. Each check-up reads ahead of that.
+  // At most five passages a week: by week 6 he is near passage 30, by week 12
+  // near 60, by week 18 near 90 (the default day reads fewer: Reading
+  // Detective takes three reading days a week for the first five weeks).
+  // Each check-up reads ahead of that; week 18 reads from the top level
+  // (91 to 120, past the 90-passage semester).
   const rungs = n => byNumber(n).sections.find(s => s.kind === 'reading_ladder').rungs
-  for (const [n, after] of [[2, 30], [3, 60], [4, 80]]) {
+  // A placement there starts reading after the passages read by then (week
+  // 18: after 80, so a low placement still reads the last of the semester band).
+  for (const [n, after, startAfter] of [[2, 30, 30], [3, 60, 60], [4, 90, 80]]) {
     for (const r of rungs(n)) {
       assert.ok(r.lesson > after, `check-up ${n} passage ${r.lesson} is after ${after}`)
-      assert.ok(r.start_lesson <= r.lesson && r.start_lesson > after, `check-up ${n} starts reading at ${r.start_lesson}`)
+      assert.ok(r.start_lesson <= r.lesson && r.start_lesson > startAfter, `check-up ${n} starts reading at ${r.start_lesson}`)
     }
+  }
+  // The rungs get harder: each passage's Lexile estimate above the one below it.
+  const lexile = n => JSON.parse(readFileSync(new URL(`public/content/reading-2/lesson_${String(n).padStart(2, '0')}.json`, root), 'utf8')).lexile_estimate
+  for (const n of [1, 2, 3, 4]) {
+    const levels = rungs(n).map(r => lexile(r.lesson))
+    for (let i = 1; i < levels.length; i++) assert.ok(levels[i] > levels[i - 1], `check-up ${n}: rung ${i + 1} (${levels[i]}L) is harder than rung ${i} (${levels[i - 1]}L)`)
   }
   const all = [1, 2, 3, 4].flatMap(n => rungs(n).map(r => r.lesson))
   assert.equal(new Set(all).size, all.length, 'no passage in two check-ups')

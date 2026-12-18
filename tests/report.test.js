@@ -156,6 +156,7 @@ const COURSE_SUBJECTS = {
   'reading-2': 'reading', 'word-work-2': 'words', 'sight-words': 'words', 'grammar-2': 'grammar', 'writing-2': 'writing',
   'science-2': 'science', 'social-2': 'social', 'mind-quest': 'enrichment', 'typing-1': 'enrichment', 'money-smart': 'enrichment',
   'spanish-kids-1': 'spanish', 'spanish-easy': 'spanish', checkups: 'checkup', 'coding-with-ai': 'other',
+  'reading-skills': 'reading', 'grammar-ideas': 'grammar', 'science-practice': 'science', 'social-practice': 'social',
 }
 
 test('every course slug maps to its subject', () => {

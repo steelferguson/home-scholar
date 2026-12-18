@@ -173,11 +173,14 @@ END $$;
 -- plan_next_lesson() from daily_plan_v2.sql with one change: for reading-2,
 -- unfinished lessons numbered below the child's child_settings.extra
 -- reading_start come after the unfinished ones from reading_start on (they
--- are still read once those run out). Everything else is unchanged.
+-- are still read once those run out). Everything else is unchanged,
+-- including the plan order (lessons.plan_order, else lesson_number; the
+-- reading start itself compares lesson numbers): change both together.
+ALTER TABLE public.lessons ADD COLUMN IF NOT EXISTS plan_order numeric;
 CREATE OR REPLACE FUNCTION public.plan_next_lesson(p_profile_id uuid, p_course_id uuid, p_day date, p_lesson_type text)
 RETURNS uuid LANGUAGE sql STABLE SET search_path = '' AS $$
   SELECT x.id FROM (
-    SELECT l.id, l.lesson_number, u.completed_at,
+    SELECT l.id, l.lesson_number, l.plan_order, u.completed_at,
       (u.status = 'completed' OR EXISTS (SELECT FROM public.child_daily_steps s
         WHERE s.profile_id = p_profile_id AND s.lesson_id = l.id AND s.completed)) IS TRUE AS done,
       (SELECT max(s.school_day) FROM public.child_daily_steps s
@@ -193,7 +196,8 @@ RETURNS uuid LANGUAGE sql STABLE SET search_path = '' AS $$
       JOIN public.courses c ON c.id = p_course_id AND c.slug = 'reading-2'
       WHERE cs.profile_id = p_profile_id AND cs.extra->>'reading_start' ~ '^[0-9]{1,4}$'), 0) AS start
   ) rs
-  ORDER BY x.done, (NOT x.done AND x.lesson_number < rs.start), x.last_done NULLS FIRST, x.completed_at NULLS FIRST, x.lesson_number
+  ORDER BY x.done, (NOT x.done AND x.lesson_number < rs.start), x.last_done NULLS FIRST, x.completed_at NULLS FIRST,
+    coalesce(x.plan_order, x.lesson_number), x.lesson_number
   LIMIT 1
 $$;
 
