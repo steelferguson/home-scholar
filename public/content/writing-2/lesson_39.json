@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "Join Two Sentences",
+  "icon": "🔗",
+  "week": 3,
+  "genre": "sentences",
+  "skill": "write.sentences",
+  "prompt": "Two short sentences can become one with a joining word: and, but, so or because. Join each pair in the draft below. Then make up one pair of your own and join it too.",
+  "draft": "I have a kite. I have a ball.\nIt was cold. We wore hats.\nI like soup. I do not like peas.",
+  "examples": [
+    {
+      "before": "I like dogs. I like cats.",
+      "after": "I like dogs and cats."
+    },
+    {
+      "before": "It rained. We stayed inside.",
+      "after": "It rained, so we stayed inside."
+    }
+  ],
+  "goal": "Join the 3 pairs, then 1 pair of your own.",
+  "planner": [
+    {
+      "label": "Joining words I will use",
+      "hint": "and, but, so, because"
+    },
+    {
+      "label": "My own pair",
+      "hint": "Two short sentences that go together."
+    }
+  ],
+  "checklist": [
+    "I used a joining word: and, but, so or because.",
+    "Each new sentence makes sense when I read it out loud.",
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?"
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Nouns, Level 3",
+  "icon": "🦊",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "wolves"
+    },
+    {
+      "es": "sheep"
+    },
+    {
+      "es": "berries"
+    },
+    {
+      "es": "library"
+    },
+    {
+      "es": "ladder"
+    },
+    {
+      "es": "crowd"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "gram.plurals",
+      "prompt": "To make more than one, add s or es?",
+      "bins": [
+        "Add s",
+        "Add es"
+      ],
+      "items": [
+        {
+          "word": "shoe",
+          "bin": "Add s"
+        },
+        {
+          "word": "frog",
+          "bin": "Add s"
+        },
+        {
+          "word": "desk",
+          "bin": "Add s"
+        },
+        {
+          "word": "rope",
+          "bin": "Add s"
+        },
+        {
+          "word": "glass",
+          "bin": "Add es"
+        },
+        {
+          "word": "wish",
+          "bin": "Add es"
+        },
+        {
+          "word": "peach",
+          "bin": "Add es"
+        },
+        {
+          "word": "brush",
+          "bin": "Add es"
+        }
+      ],
+      "why": "Words that end in s, x, sh or ch add es."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.plurals",
+      "sentence": "My ___ are cold.",
+      "choices": [
+        "feet",
+        "foots"
+      ],
+      "answer": 0,
+      "why": "Foot is tricky. More than one foot is feet."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.plurals",
+      "sentence": "The ___ ate all the grass.",
+      "choices": [
+        "sheeps",
+        "sheep"
+      ],
+      "answer": 1,
+      "why": "Sheep stays the same: one sheep, two sheep."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.plurals",
+      "sentence": "I saw three wolfs at the zoo.",
+      "fixes": [
+        {
+          "word": "wolfs",
+          "fix": "wolves",
+          "choices": [
+            "wolves",
+            "wolfes"
+          ]
+        }
+      ],
+      "why": "Wolf is tricky. Change the f to v and add es: wolves."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.plurals",
+      "sentence": "The two man shook hands.",
+      "fixes": [
+        {
+          "word": "man",
+          "fix": "men",
+          "choices": [
+            "men",
+            "mans"
+          ]
+        }
+      ],
+      "why": "Man is tricky. More than one man is men."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.plurals",
+      "sentence": "We picked lots of ___ from the bush.",
+      "choices": [
+        "berrys",
+        "berries"
+      ],
+      "answer": 1,
+      "why": "Berry ends in a consonant and y. Change the y to i and add es."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.nouns",
+      "prompt": "Person, place or thing?",
+      "bins": [
+        "Person",
+        "Place",
+        "Thing"
+      ],
+      "items": [
+        {
+          "word": "dentist",
+          "bin": "Person"
+        },
+        {
+          "word": "farmer",
+          "bin": "Person"
+        },
+        {
+          "word": "library",
+          "bin": "Place"
+        },
+        {
+          "word": "beach",
+          "bin": "Place"
+        },
+        {
+          "word": "umbrella",
+          "bin": "Thing"
+        },
+        {
+          "word": "ladder",
+          "bin": "Thing"
+        }
+      ],
+      "why": "Nouns name people, places and things."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.nouns",
+      "sentence": "The ___ landed on the moon.",
+      "choices": [
+        "zoom",
+        "rocket",
+        "shiny"
+      ],
+      "answer": 1,
+      "why": "Rocket is a noun. It names the thing that landed."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.proper_nouns",
+      "prompt": "Tap each mistake. Then fix it.",
+      "sentence": "My cousin lives in new york.",
+      "fixes": [
+        {
+          "word": "new",
+          "fix": "New",
+          "choices": [
+            "New",
+            "NEW"
+          ]
+        },
+        {
+          "word": "york.",
+          "fix": "York.",
+          "choices": [
+            "York.",
+            "YORK."
+          ]
+        }
+      ],
+      "why": "New York is the name of a place. Both words start with a capital letter."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.proper_nouns",
+      "sentence": "We celebrate ___ in November.",
+      "choices": [
+        "Veterans Day",
+        "veterans day"
+      ],
+      "answer": 0,
+      "why": "Veterans Day is a holiday, so both words start with a capital letter."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.proper_nouns",
+      "words": [
+        "Aunt",
+        "Rosa",
+        "visited",
+        "us",
+        "in",
+        "April."
+      ],
+      "prompt_en": "Tell when Aunt Rosa came."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.nouns",
+      "text": "The noisy crowd at the game.",
+      "answer": false,
+      "why": "It names who, but not what they did."
+    }
+  ]
+}

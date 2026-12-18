@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Nouns: One, Many and Names",
+  "icon": "🏷️",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "bee"
+    },
+    {
+      "es": "garden"
+    },
+    {
+      "es": "shell"
+    },
+    {
+      "es": "geese"
+    },
+    {
+      "es": "boots"
+    },
+    {
+      "es": "pillow"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "gram.nouns",
+      "prompt": "Is it a noun? A noun names a person, place or thing.",
+      "bins": [
+        "Noun",
+        "Not a noun"
+      ],
+      "items": [
+        {
+          "word": "pillow",
+          "bin": "Noun"
+        },
+        {
+          "word": "firefighter",
+          "bin": "Noun"
+        },
+        {
+          "word": "garden",
+          "bin": "Noun"
+        },
+        {
+          "word": "spoon",
+          "bin": "Noun"
+        },
+        {
+          "word": "sleepy",
+          "bin": "Not a noun"
+        },
+        {
+          "word": "climb",
+          "bin": "Not a noun"
+        },
+        {
+          "word": "loudly",
+          "bin": "Not a noun"
+        },
+        {
+          "word": "under",
+          "bin": "Not a noun"
+        }
+      ],
+      "why": "Nouns name people, places and things."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.nouns",
+      "sentence": "The ___ buzzed around the flowers.",
+      "choices": [
+        "buzzy",
+        "bee",
+        "softly"
+      ],
+      "answer": 1,
+      "why": "Bee is a noun. It names the thing that buzzed."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.nouns",
+      "sentence": "My grandma grows tomatoes in her ___.",
+      "choices": [
+        "sunny",
+        "yard",
+        "dig"
+      ],
+      "answer": 1,
+      "why": "Yard is a noun. It names a place."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.plurals",
+      "sentence": "I found two ___ on the beach.",
+      "choices": [
+        "shells",
+        "shell"
+      ],
+      "answer": 0,
+      "why": "Two means more than one, so add s: shells."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.plurals",
+      "sentence": "We need six ___ for the picnic.",
+      "choices": [
+        "dishs",
+        "dishes"
+      ],
+      "answer": 1,
+      "why": "Words that end in sh add es: dishes."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.plurals",
+      "sentence": "Mom packed three lunch for the trip.",
+      "fixes": [
+        {
+          "word": "lunch",
+          "fix": "lunches",
+          "choices": [
+            "lunches",
+            "lunchs"
+          ]
+        }
+      ],
+      "why": "Words that end in ch add es: lunches."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.plurals",
+      "sentence": "The two baby giggled.",
+      "fixes": [
+        {
+          "word": "baby",
+          "fix": "babies",
+          "choices": [
+            "babies",
+            "babys"
+          ]
+        }
+      ],
+      "why": "Baby ends in a consonant and y. Change the y to i and add es: babies."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.proper_nouns",
+      "sentence": "My best friend is ___.",
+      "choices": [
+        "Noah",
+        "noah"
+      ],
+      "answer": 0,
+      "why": "Noah is a name, so it starts with a capital letter."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.proper_nouns",
+      "prompt": "Tap each mistake. Then fix it.",
+      "sentence": "We drove to houston on friday.",
+      "fixes": [
+        {
+          "word": "houston",
+          "fix": "Houston",
+          "choices": [
+            "Houston",
+            "HOUSTON"
+          ]
+        },
+        {
+          "word": "friday.",
+          "fix": "Friday.",
+          "choices": [
+            "Friday.",
+            "FRIDAY."
+          ]
+        }
+      ],
+      "why": "Names of cities and days of the week start with a capital letter."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.proper_nouns",
+      "prompt": "Common noun or proper noun?",
+      "bins": [
+        "Common noun",
+        "Proper noun"
+      ],
+      "items": [
+        {
+          "word": "girl",
+          "bin": "Common noun"
+        },
+        {
+          "word": "state",
+          "bin": "Common noun"
+        },
+        {
+          "word": "month",
+          "bin": "Common noun"
+        },
+        {
+          "word": "holiday",
+          "bin": "Common noun"
+        },
+        {
+          "word": "Maya",
+          "bin": "Proper noun"
+        },
+        {
+          "word": "Florida",
+          "bin": "Proper noun"
+        },
+        {
+          "word": "April",
+          "bin": "Proper noun"
+        },
+        {
+          "word": "Thanksgiving",
+          "bin": "Proper noun"
+        }
+      ],
+      "why": "A proper noun is the name of one special person, place or day. It starts with a capital."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.plurals",
+      "words": [
+        "The",
+        "geese",
+        "flew",
+        "south."
+      ],
+      "prompt_en": "Tell where the birds went."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.nouns",
+      "text": "A muddy pair of boots.",
+      "answer": false,
+      "why": "It names a thing, but it does not tell what happened."
+    }
+  ]
+}

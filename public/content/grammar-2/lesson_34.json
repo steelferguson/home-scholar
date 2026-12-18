@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Commas and Letters, Level 3",
+  "icon": "💌",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "flour"
+    },
+    {
+      "es": "leaves"
+    },
+    {
+      "es": "owls"
+    },
+    {
+      "es": "card"
+    },
+    {
+      "es": "play"
+    },
+    {
+      "es": "river"
+    }
+  ],
+  "questions": [
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_series",
+      "prompt": "Two commas are missing. Tap each word that needs one.",
+      "sentence": "We need flour sugar eggs, and butter.",
+      "fixes": [
+        {
+          "word": "flour",
+          "fix": "flour,",
+          "choices": [
+            "flour,",
+            "flour."
+          ]
+        },
+        {
+          "word": "sugar",
+          "fix": "sugar,",
+          "choices": [
+            "sugar,",
+            "sugar."
+          ]
+        }
+      ],
+      "why": "Four things in a list: a comma after each one before and."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_series",
+      "sentence": "Red orange, and yellow leaves fell.",
+      "fixes": [
+        {
+          "word": "Red",
+          "fix": "Red,",
+          "choices": [
+            "Red,",
+            "Red."
+          ]
+        }
+      ],
+      "why": "A comma comes after each color in the list."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.commas_series",
+      "sentence": "Pick a card___ a coin, or a marble.",
+      "choices": [
+        ",",
+        "."
+      ],
+      "answer": 0,
+      "why": "A comma comes after each thing in a list, even with or."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.commas_series",
+      "text": "Owls, bats, and moths fly at night.",
+      "answer": true,
+      "why": "It has a list with commas, and it tells what they do (fly at night)."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.commas_series",
+      "prompt": "Which lists have their commas in the right places?",
+      "bins": [
+        "Right",
+        "Needs a fix"
+      ],
+      "items": [
+        {
+          "word": "cats, dogs, and fish",
+          "bin": "Right"
+        },
+        {
+          "word": "socks, hats, and mittens",
+          "bin": "Right"
+        },
+        {
+          "word": "Ann, Bo, and Cy",
+          "bin": "Right"
+        },
+        {
+          "word": "pens, paper, and tape",
+          "bin": "Right"
+        },
+        {
+          "word": "pigs cows, and goats",
+          "bin": "Needs a fix"
+        },
+        {
+          "word": "forks, spoons and, cups",
+          "bin": "Needs a fix"
+        },
+        {
+          "word": "one two, and three",
+          "bin": "Needs a fix"
+        },
+        {
+          "word": "sun, moon and, stars",
+          "bin": "Needs a fix"
+        }
+      ],
+      "why": "Each thing in a list gets a comma after it, before the and."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.commas_dates_letters",
+      "sentence": "Today is Monday___ March 8, 2027.",
+      "choices": [
+        ",",
+        "."
+      ],
+      "answer": 0,
+      "why": "A comma goes after the day of the week in a date."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_dates_letters",
+      "sentence": "The play is on October 30 2027.",
+      "fixes": [
+        {
+          "word": "30",
+          "fix": "30,",
+          "choices": [
+            "30,",
+            "30."
+          ]
+        }
+      ],
+      "why": "A comma goes between the day and the year."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.commas_dates_letters",
+      "sentence": "Sincerely___",
+      "choices": [
+        ".",
+        ","
+      ],
+      "answer": 1,
+      "why": "The closing of a letter ends with a comma."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.commas_dates_letters",
+      "sentence": "Dear Dr. Nguyen",
+      "fixes": [
+        {
+          "word": "Nguyen",
+          "fix": "Nguyen,",
+          "choices": [
+            "Nguyen,",
+            "Nguyen."
+          ]
+        }
+      ],
+      "why": "The greeting of a letter ends with a comma."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.commas_dates_letters",
+      "words": [
+        "Dear",
+        "Mr.",
+        "Lopez,",
+        "thank",
+        "you",
+        "for",
+        "the",
+        "visit."
+      ],
+      "prompt_en": "Thank Mr. Lopez in a letter."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.commas_series",
+      "words": [
+        "Lions,",
+        "zebras,",
+        "and",
+        "hippos",
+        "drink",
+        "at",
+        "the",
+        "river."
+      ],
+      "prompt_en": "Tell which animals drink at the river."
+    }
+  ]
+}

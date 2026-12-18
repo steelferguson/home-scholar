@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Describing Words, Level 2",
+  "icon": "🎨",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "clown"
+    },
+    {
+      "es": "lemonade"
+    },
+    {
+      "es": "mouse"
+    },
+    {
+      "es": "fireworks"
+    },
+    {
+      "es": "frog"
+    },
+    {
+      "es": "puppies"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "gram.adjectives",
+      "prompt": "Adjective or adverb?",
+      "bins": [
+        "Adjective",
+        "Adverb"
+      ],
+      "items": [
+        {
+          "word": "soft",
+          "bin": "Adjective"
+        },
+        {
+          "word": "shiny",
+          "bin": "Adjective"
+        },
+        {
+          "word": "brave",
+          "bin": "Adjective"
+        },
+        {
+          "word": "noisy",
+          "bin": "Adjective"
+        },
+        {
+          "word": "softly",
+          "bin": "Adverb"
+        },
+        {
+          "word": "bravely",
+          "bin": "Adverb"
+        },
+        {
+          "word": "noisily",
+          "bin": "Adverb"
+        },
+        {
+          "word": "carefully",
+          "bin": "Adverb"
+        }
+      ],
+      "why": "Adjectives describe a noun. Adverbs tell how, and many end in ly."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adjectives",
+      "sentence": "I drank a glass of ___ lemonade.",
+      "choices": [
+        "cold",
+        "coldly",
+        "drink"
+      ],
+      "answer": 0,
+      "why": "Cold describes the lemonade."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adverbs",
+      "sentence": "The mouse crept ___ past the cat.",
+      "choices": [
+        "silently",
+        "silent"
+      ],
+      "answer": 0,
+      "why": "Silently tells how the mouse crept."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adjectives",
+      "sentence": "The ___ clown made everyone laugh.",
+      "choices": [
+        "happily",
+        "funny",
+        "run"
+      ],
+      "answer": 1,
+      "why": "Funny describes the clown."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.adverbs",
+      "sentence": "Grandpa drove careful in the snow.",
+      "fixes": [
+        {
+          "word": "careful",
+          "fix": "carefully",
+          "choices": [
+            "carefully",
+            "carefuly"
+          ]
+        }
+      ],
+      "why": "Carefully tells how Grandpa drove. Add ly to careful."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adjectives",
+      "sentence": "An ___ bird flew by the window.",
+      "choices": [
+        "slowly",
+        "orange",
+        "run"
+      ],
+      "answer": 1,
+      "why": "Orange describes the bird."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adverbs",
+      "sentence": "The fireworks boomed ___.",
+      "choices": [
+        "noisily",
+        "noisy"
+      ],
+      "answer": 0,
+      "why": "Noisily tells how the fireworks boomed."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.adverbs",
+      "prompt": "Does it tell how, when or where?",
+      "bins": [
+        "How",
+        "When",
+        "Where"
+      ],
+      "items": [
+        {
+          "word": "gently",
+          "bin": "How"
+        },
+        {
+          "word": "neatly",
+          "bin": "How"
+        },
+        {
+          "word": "yesterday",
+          "bin": "When"
+        },
+        {
+          "word": "soon",
+          "bin": "When"
+        },
+        {
+          "word": "here",
+          "bin": "Where"
+        },
+        {
+          "word": "downstairs",
+          "bin": "Where"
+        }
+      ],
+      "why": "Adverbs can tell how, when or where."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.adjectives",
+      "words": [
+        "A",
+        "green",
+        "frog",
+        "hopped",
+        "onto",
+        "the",
+        "log."
+      ],
+      "prompt_en": "Tell what the frog did."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.adverbs",
+      "sentence": "Please close the door quiet.",
+      "fixes": [
+        {
+          "word": "quiet.",
+          "fix": "quietly.",
+          "choices": [
+            "quietly.",
+            "quietness."
+          ]
+        }
+      ],
+      "why": "Quietly tells how to close the door."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.adjectives",
+      "sentence": "Of the three puppies, Max is the ___.",
+      "choices": [
+        "smaller",
+        "smallest"
+      ],
+      "answer": 1,
+      "why": "Three puppies means more than two, so use est: smallest."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.adjectives",
+      "text": "The bright yellow sun.",
+      "answer": false,
+      "why": "It describes the sun, but nothing happens. What did the sun do?"
+    }
+  ]
+}

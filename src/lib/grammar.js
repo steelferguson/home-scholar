@@ -6,6 +6,7 @@
 // Question shapes (all English, the child reads them; nothing is spoken):
 //
 //   fix-sentence     { type, skill, prompt?, sentence, fixes: [{ word, at?, fix, choices, why? }], why? }
+//     1 to 3 fixes (MAX_FIXES); the child taps each wrong word, then its fix.
 //     sentence is the WRONG sentence, words split on single spaces. Each fix
 //     points at one word token (punctuation travels with its word, so a
 //     missing period is fixed on the last word: "home" -> "home."). `at` is
@@ -22,6 +23,8 @@ export const GRAMMAR_SKILLS = [
 ]
 export const GRAMMAR_TYPES = ['fix-sentence', 'sort-words', 'choose-word', 'sentence-or-not']
 export const BLANK = '___'
+// Editing rounds ("Editor's Challenge") fix up to three words in one sentence.
+export const MAX_FIXES = 3
 export const EM_DASH = '\u2014'
 
 export const DEFAULT_PROMPTS = {
@@ -111,7 +114,7 @@ export function validateGrammarQuestion(q) {
   if (q.type === 'fix-sentence') {
     const tokens = tokenize(q.sentence)
     if (tokens.length < 3) add('sentence too short')
-    if (!Array.isArray(q.fixes) || q.fixes.length < 1 || q.fixes.length > 2) add('needs one or two fixes')
+    if (!Array.isArray(q.fixes) || q.fixes.length < 1 || q.fixes.length > MAX_FIXES) add(`needs 1 to ${MAX_FIXES} fixes`)
     const at = fixIndexes(q)
     ;(q.fixes || []).forEach((fix, n) => {
       if (at[n] < 0) add(`fix ${n}: "${fix.word}" is not exactly one word of the sentence (set "at")`)

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "Fix Up a Draft",
+  "icon": "🔧",
+  "week": 6,
+  "genre": "revise",
+  "skill": "write.revise",
+  "prompt": "A kid wrote this story about a dog. It is a good start, but it needs help! Make it better: fix the capitals and end marks, add details (What does the dog look like? What did he do at the park?), and give it a better ending.",
+  "draft": "my dog is nice. he likes to play. we went to the park. it was fun. he ran",
+  "goal": "Write the story again, better. Make at least 4 changes.",
+  "planner": [
+    {
+      "label": "Fix",
+      "hint": "What mistakes do you see?"
+    },
+    {
+      "label": "Add",
+      "hint": "What details can you add?"
+    },
+    {
+      "label": "Better ending",
+      "hint": "How could the story end?"
+    }
+  ],
+  "checklist": [
+    "I fixed the capital letters.",
+    "I fixed the end marks.",
+    "I added at least two details (who, what, where, when or how).",
+    "I used a describing word.",
+    "I gave it a better ending.",
+    "I read it again and it makes sense."
+  ]
+}

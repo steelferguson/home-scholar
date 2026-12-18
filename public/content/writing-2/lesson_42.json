@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "type": "writing_prompt",
+  "title": "Add Juicy Details",
+  "icon": "🍉",
+  "week": 12,
+  "genre": "revise",
+  "skill": "write.revise",
+  "prompt": "This story is a little boring. Make it exciting! Swap the boring words (good, played, food) for juicy ones, and add what you saw, heard and felt at the beach.",
+  "draft": "We went to the beach. It was good. We played. We ate food. Then we went home.",
+  "goal": "Write it again with at least 3 juicy changes.",
+  "planner": [
+    {
+      "label": "I saw",
+      "hint": "Waves, shells, a crab..."
+    },
+    {
+      "label": "I heard",
+      "hint": "Seagulls, splashing..."
+    },
+    {
+      "label": "I felt",
+      "hint": "Hot sand, cold water..."
+    }
+  ],
+  "checklist": [
+    "I swapped at least three boring words.",
+    "I added something I saw, heard or felt.",
+    "I joined two sentences with and, but, so or because.",
+    "I started each sentence with a capital letter.",
+    "I ended each sentence with a . ! or ?"
+  ]
+}

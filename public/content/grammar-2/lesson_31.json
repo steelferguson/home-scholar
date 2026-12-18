@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Tricky Past Tense, Level 3",
+  "icon": "🌀",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "owl"
+    },
+    {
+      "es": "book"
+    },
+    {
+      "es": "tree"
+    },
+    {
+      "es": "joke"
+    },
+    {
+      "es": "shovel"
+    },
+    {
+      "es": "fish"
+    }
+  ],
+  "questions": [
+    {
+      "type": "sort-words",
+      "skill": "gram.tense",
+      "prompt": "Real past tense word, or not a real word?",
+      "bins": [
+        "Real word",
+        "Not a real word"
+      ],
+      "items": [
+        {
+          "word": "drank",
+          "bin": "Real word"
+        },
+        {
+          "word": "threw",
+          "bin": "Real word"
+        },
+        {
+          "word": "brought",
+          "bin": "Real word"
+        },
+        {
+          "word": "slept",
+          "bin": "Real word"
+        },
+        {
+          "word": "drinked",
+          "bin": "Not a real word"
+        },
+        {
+          "word": "throwed",
+          "bin": "Not a real word"
+        },
+        {
+          "word": "bringed",
+          "bin": "Not a real word"
+        },
+        {
+          "word": "sleeped",
+          "bin": "Not a real word"
+        }
+      ],
+      "why": "Some verbs do not add ed in the past. They change."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.tense",
+      "sentence": "Last night the dog ___ under my bed.",
+      "choices": [
+        "slept",
+        "sleeped",
+        "sleeps"
+      ],
+      "answer": 0,
+      "why": "Sleep is tricky. In the past it becomes slept."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.tense",
+      "sentence": "Last week Grandma ___ me a new book.",
+      "choices": [
+        "buyed",
+        "bought",
+        "buys"
+      ],
+      "answer": 1,
+      "why": "Buy is tricky. In the past it becomes bought."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.tense",
+      "sentence": "Yesterday I teached my brother a game.",
+      "fixes": [
+        {
+          "word": "teached",
+          "fix": "taught",
+          "choices": [
+            "taught",
+            "teach"
+          ]
+        }
+      ],
+      "why": "Teach is tricky. In the past it becomes taught."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.tense",
+      "sentence": "Last year our tree growed very tall.",
+      "fixes": [
+        {
+          "word": "growed",
+          "fix": "grew",
+          "choices": [
+            "grew",
+            "grows"
+          ]
+        }
+      ],
+      "why": "Grow is tricky. In the past it becomes grew."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.tense",
+      "sentence": "This morning Lily thinked of a joke.",
+      "fixes": [
+        {
+          "word": "thinked",
+          "fix": "thought",
+          "choices": [
+            "thought",
+            "thinks"
+          ]
+        }
+      ],
+      "why": "Think is tricky. In the past it becomes thought."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.verbs",
+      "sentence": "The kids ___ snowballs at the fence.",
+      "choices": [
+        "tossed",
+        "snowy",
+        "winter"
+      ],
+      "answer": 0,
+      "why": "Tossed is the verb. It tells what the kids did."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.verbs",
+      "prompt": "Verb or not a verb?",
+      "bins": [
+        "Verb",
+        "Not a verb"
+      ],
+      "items": [
+        {
+          "word": "dug",
+          "bin": "Verb"
+        },
+        {
+          "word": "found",
+          "bin": "Verb"
+        },
+        {
+          "word": "carried",
+          "bin": "Verb"
+        },
+        {
+          "word": "hid",
+          "bin": "Verb"
+        },
+        {
+          "word": "shovel",
+          "bin": "Not a verb"
+        },
+        {
+          "word": "treasure",
+          "bin": "Not a verb"
+        },
+        {
+          "word": "sandy",
+          "bin": "Not a verb"
+        },
+        {
+          "word": "deep",
+          "bin": "Not a verb"
+        }
+      ],
+      "why": "Verbs tell what someone does or did."
+    },
+    {
+      "type": "sentence-or-not",
+      "skill": "gram.verbs",
+      "text": "The kids in the snowy yard.",
+      "answer": false,
+      "why": "There is no verb. What did the kids do?"
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.agreement",
+      "sentence": "Every morning the rooster ___ loudly.",
+      "choices": [
+        "crows",
+        "crow",
+        "crowing"
+      ],
+      "answer": 0,
+      "why": "One rooster: the rooster crows."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.agreement",
+      "sentence": "My shoes is too small.",
+      "fixes": [
+        {
+          "word": "is",
+          "fix": "are",
+          "choices": [
+            "are",
+            "am"
+          ]
+        }
+      ],
+      "why": "Shoes means more than one, so use are."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.tense",
+      "words": [
+        "We",
+        "caught",
+        "a",
+        "big",
+        "fish",
+        "yesterday."
+      ],
+      "prompt_en": "Tell what we did yesterday."
+    }
+  ]
+}

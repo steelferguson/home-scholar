@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "type": "visual",
+  "theme": "kid",
+  "title": "Commas in a List",
+  "skills": [
+    "gram.commas_series"
+  ],
+  "steps": [
+    {
+      "type": "text",
+      "md": "## Commas split up a list\n\nWhen you list three or more things, put a comma after each one, before **and** or **or**.",
+      "say": "Commas split up a list When you list three or more things, put a comma after each one, before and or or."
+    },
+    {
+      "type": "text",
+      "md": "I like apples, pears, and plums.\n\nOne comma after apples. One comma after pears.",
+      "say": "I like apples, pears, and plums. One comma after apples. One comma after pears."
+    },
+    {
+      "type": "widget",
+      "widget": "sort-bins",
+      "md": "Are the commas in the right places?",
+      "say": "Are the commas in the right places?",
+      "props": {
+        "bins": [
+          {
+            "id": "right",
+            "label": "Right",
+            "emoji": "👍"
+          },
+          {
+            "id": "fix",
+            "label": "Needs a fix",
+            "emoji": "🔧"
+          }
+        ],
+        "cards": [
+          {
+            "label": "jam, toast, and eggs",
+            "bin": "right"
+          },
+          {
+            "label": "jam toast, and eggs",
+            "bin": "fix",
+            "why": "Jam needs a comma after it."
+          },
+          {
+            "label": "Ty, Jo, and Al",
+            "bin": "right"
+          },
+          {
+            "label": "Ty, Jo and, Al",
+            "bin": "fix",
+            "why": "The comma goes after Jo, before and."
+          }
+        ]
+      },
+      "goal": {
+        "type": "all-sorted",
+        "hint": "Sort every card."
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Where does the missing comma go? \"We saw ducks geese, and swans.\"",
+      "choices": [
+        "after ducks",
+        "after saw"
+      ],
+      "answer": 0,
+      "explain": "Each thing in the list gets a comma: ducks, geese, and swans.",
+      "skill": "gram.commas_series",
+      "say": "Where does the missing comma go? \"We saw ducks geese, and swans.\" after ducks or after saw?"
+    },
+    {
+      "type": "quiz",
+      "question": "Which one is right?",
+      "choices": [
+        "I packed a hat a coat, and boots.",
+        "I packed a hat, a coat, and boots."
+      ],
+      "answer": 1,
+      "explain": "A comma after hat and after coat.",
+      "skill": "gram.commas_series",
+      "say": "Which one is right? I packed a hat a coat, and boots. or I packed a hat, a coat, and boots.?"
+    },
+    {
+      "type": "quiz",
+      "question": "How many commas does this list need? \"milk, bread, and cheese\"",
+      "choices": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "explain": "One after milk and one after bread.",
+      "skill": "gram.commas_series",
+      "say": "How many commas does this list need? \"milk, bread, and cheese\" 1, 2, or 3?"
+    },
+    {
+      "type": "text",
+      "md": "No list, no list commas: I like apples.",
+      "say": "No list, no list commas: I like apples."
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "type": "quiz_game",
+  "title": "Little Words, Level 3",
+  "icon": "🧠",
+  "lang": "en",
+  "coin_per_correct": 2,
+  "arcade_cost": 10,
+  "arcade_seconds": 120,
+  "words": [
+    {
+      "es": "snowman"
+    },
+    {
+      "es": "tickets"
+    },
+    {
+      "es": "coats"
+    },
+    {
+      "es": "plane"
+    },
+    {
+      "es": "gloves"
+    },
+    {
+      "es": "movie"
+    }
+  ],
+  "questions": [
+    {
+      "type": "choose-word",
+      "skill": "gram.pronouns",
+      "sentence": "Sara and ___ built a snowman.",
+      "choices": [
+        "I",
+        "me"
+      ],
+      "answer": 0,
+      "why": "Take away Sara: I built a snowman. So use I."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.pronouns",
+      "sentence": "Dad gave the tickets to Max and ___.",
+      "choices": [
+        "I",
+        "me"
+      ],
+      "answer": 1,
+      "why": "Take away Max: Dad gave the tickets to me. So use me."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.pronouns",
+      "sentence": "Them are my new shoes.",
+      "fixes": [
+        {
+          "word": "Them",
+          "fix": "They",
+          "choices": [
+            "They",
+            "Their"
+          ]
+        }
+      ],
+      "why": "They is the one that does or is something: they are."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.pronouns",
+      "sentence": "The children put on ___ coats.",
+      "choices": [
+        "their",
+        "there",
+        "they"
+      ],
+      "answer": 0,
+      "why": "Their shows the coats belong to the children."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.prepositions",
+      "sentence": "The plane flew ___ the clouds and came out above them.",
+      "choices": [
+        "through",
+        "under"
+      ],
+      "answer": 0,
+      "why": "It went in one side and out the other: through."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.prepositions",
+      "sentence": "Put your shoes ___ the bed, not on top of it.",
+      "choices": [
+        "on",
+        "under"
+      ],
+      "answer": 1,
+      "why": "Not on top means under."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.prepositions",
+      "sentence": "We will eat dinner on six o'clock.",
+      "fixes": [
+        {
+          "word": "on",
+          "fix": "at",
+          "choices": [
+            "at",
+            "in"
+          ]
+        }
+      ],
+      "why": "Use at with a time: at six o'clock."
+    },
+    {
+      "type": "sort-words",
+      "skill": "gram.prepositions",
+      "prompt": "Does it tell where or when?",
+      "bins": [
+        "Tells where",
+        "Tells when"
+      ],
+      "items": [
+        {
+          "word": "under the slide",
+          "bin": "Tells where"
+        },
+        {
+          "word": "next to the door",
+          "bin": "Tells where"
+        },
+        {
+          "word": "in the attic",
+          "bin": "Tells where"
+        },
+        {
+          "word": "behind the shed",
+          "bin": "Tells where"
+        },
+        {
+          "word": "after lunch",
+          "bin": "Tells when"
+        },
+        {
+          "word": "before bed",
+          "bin": "Tells when"
+        },
+        {
+          "word": "at noon",
+          "bin": "Tells when"
+        },
+        {
+          "word": "on Friday",
+          "bin": "Tells when"
+        }
+      ],
+      "why": "Little words like under, in, after and before start phrases that tell where or when."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.conjunctions",
+      "sentence": "I was tired, ___ I finished my puzzle.",
+      "choices": [
+        "so",
+        "but"
+      ],
+      "answer": 1,
+      "why": "But shows the two ideas are different."
+    },
+    {
+      "type": "choose-word",
+      "skill": "gram.conjunctions",
+      "prompt": "Join them: Kim likes art. Kim does not like math.",
+      "sentence": "___",
+      "choices": [
+        "Kim likes art, but she does not like math.",
+        "Kim likes art, so she does not like math.",
+        "Kim likes art, or she does not like math."
+      ],
+      "answer": 0,
+      "why": "But joins two ideas that are different."
+    },
+    {
+      "type": "fix-sentence",
+      "skill": "gram.conjunctions",
+      "sentence": "The movie was long, or it was fun.",
+      "fixes": [
+        {
+          "word": "or",
+          "fix": "but",
+          "choices": [
+            "but",
+            "so"
+          ]
+        }
+      ],
+      "why": "But joins two ideas that are different."
+    },
+    {
+      "type": "word-order",
+      "skill": "gram.conjunctions",
+      "words": [
+        "My",
+        "hands",
+        "were",
+        "cold,",
+        "so",
+        "I",
+        "put",
+        "on",
+        "gloves."
+      ],
+      "prompt_en": "Tell why I put on gloves."
+    }
+  ]
+}
