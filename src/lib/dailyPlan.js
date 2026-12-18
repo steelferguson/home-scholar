@@ -15,10 +15,14 @@ export const KIND_LABELS = {
 // The default day (default_plan_template() in scripts/daily_plan_v2.sql; the
 // offline fixture builds from this list, and tests/daily-plan.test.js checks
 // it matches the SQL). Only the Math Facts slots pay (Steel, 2026-12-17).
-// Reading: Reading Detective Mon, Wed, Fri until its 13 lessons are done,
-// then a passage every day (drop_finished). Grammar Ideas lessons come just
-// before their grammar rounds; Science and Social Studies take turns with
-// their practice rounds (pairs, see PRACTICE_PARTNERS).
+// Core subjects first so the 18 week semester covers them (Texas asks for
+// reading, spelling, grammar, math and good citizenship). Reading: Reading
+// Detective Mon, Wed, Fri until its 13 lessons are done, then a passage
+// every day (drop_finished). Words: Mon, Wed Word Work; Tue, Fri Grammar, its
+// Grammar Ideas lessons just before their rounds; Thu Writing. Explore: Mon,
+// Tue Science; Wed, Thu Social Studies, each with a practice round after
+// every second concept lesson (pairs, see PRACTICE_PARTNERS, and plan order);
+// Fri one enrichment course in turn (a group entry).
 export const DEFAULT_PLAN = [
   { kind: 'course_lesson', config: { course: 'checkups', lesson_number: 1, once: true, note: 'A short check so your lessons start in the right place. You can stop after any part and come back.' }, paid: false, label: 'Getting started' },
   { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 1 }, paid: true, label: 'Math Facts' },
@@ -28,8 +32,8 @@ export const DEFAULT_PLAN = [
   { kind: 'rotate', config: { courses: ['math-ideas', 'math-practice'], mode: 'weekday' }, paid: false, label: null },
   { kind: 'rotate', config: { courses: ['reading-skills', 'reading-2'], mode: 'weekday', drop_finished: true }, paid: false, label: null },
   { kind: 'review', config: {}, paid: false, label: null },
-  { kind: 'rotate', config: { courses: ['word-work-2', 'writing-2', 'word-work-2', 'writing-2', 'grammar-2'], mode: 'weekday', pairs: { 'grammar-2': 'grammar-ideas' } }, paid: false, label: null },
-  { kind: 'rotate', config: { courses: ['science-2', 'mind-quest', 'social-2', 'typing-1', 'spanish-kids-1'], mode: 'weekday', pairs: { 'science-2': 'science-practice', 'social-2': 'social-practice' } }, paid: false, label: null },
+  { kind: 'rotate', config: { courses: ['word-work-2', 'grammar-2', 'word-work-2', 'writing-2', 'grammar-2'], mode: 'weekday', pairs: { 'grammar-2': 'grammar-ideas' } }, paid: false, label: null },
+  { kind: 'rotate', config: { courses: ['science-2', 'science-2', 'social-2', 'social-2', ['mind-quest', 'typing-1', 'spanish-kids-1']], mode: 'weekday', pairs: { 'science-2': 'science-practice', 'social-2': 'social-practice' } }, paid: false, label: null },
   { kind: 'offline', config: { title: 'Read a real book for 20 minutes', note: 'Any book you like. When you finish, tap Log my book and write down what you read.', form: 'reading_log' }, paid: false, label: 'Reading time' },
   { kind: 'offline', config: { title: 'Handwriting on paper', note: 'Copy a sentence in your best handwriting, or practice your cursive letters. Show a grown-up.' }, paid: false, label: 'Handwriting' },
 ]
@@ -44,12 +48,30 @@ export const PRACTICE_PARTNERS = {
 }
 
 export const WEEKDAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-// Which course a weekday rotation picks on an ISO weekday (1 = Monday), as
-// plan_build_steps() does: courses that do not exist are dropped first, then
-// the list wraps. existing(slug) says whether a course has lessons.
+// A rotation entry is a course slug or a group (an array of slugs) that
+// takes turns on its day (plan_slot_lesson() in scripts/daily_plan_v2.sql).
+export const isGroup = entry => Array.isArray(entry)
+export const entryCourses = entry => (isGroup(entry) ? entry : [entry]).filter(slug => typeof slug === 'string')
+// Every course slug a rotation lists, groups flattened, no repeats.
+export const rotationCourses = (courses = []) => [...new Set(courses.flatMap(entryCourses))]
+const validEntry = entry => typeof entry === 'string'
+  || (isGroup(entry) && entry.length >= 1 && entry.length <= 10 && entry.every(slug => typeof slug === 'string'))
+
+// Which entry a weekday rotation picks on an ISO weekday (1 = Monday), as
+// plan_build_steps() does: courses that do not exist are dropped first (a
+// group keeps the ones that do, and goes when none does), then the list
+// wraps. existing(slug) says whether a course has lessons. Returns a slug, a
+// group (array), or null.
 export function rotationPick(courses = [], isoWeekday, existing = () => true) {
-  const ready = courses.filter(existing)
+  const ready = courses.map(entry => isGroup(entry) ? entry.filter(existing) : existing(entry) ? entry : null)
+    .filter(entry => isGroup(entry) ? entry.length > 0 : entry)
   return ready.length ? ready[(isoWeekday - 1) % ready.length] : null
+}
+// "Mind Quest, Typing or Spanish Quest" for a group, the title for a course.
+export function entryName(entry, title) {
+  if (!isGroup(entry)) return title(entry)
+  const names = entry.map(title)
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names[names.length - 1]}` : names[0]
 }
 // "Mon Word Work, Tue Writing, ..." for a weekday rotation, school days only.
 // Empty when it is not a weekday rotation or no listed course exists.
@@ -58,7 +80,8 @@ export function weekdayRotation(slot, courses = []) {
   const bySlug = new Map(courses.map(course => [course.slug, course.title]))
   const list = slot.config?.courses || []
   const pairs = slot.config?.pairs || {}
-  const name = slug => pairs[slug] && bySlug.has(pairs[slug]) ? `${bySlug.get(slug)} or ${bySlug.get(pairs[slug])}` : bySlug.get(slug)
+  const name = entry => isGroup(entry) ? `${entryName(entry, slug => bySlug.get(slug))} in turn`
+    : pairs[entry] && bySlug.has(pairs[entry]) ? `${bySlug.get(entry)} or ${bySlug.get(pairs[entry])}` : bySlug.get(entry)
   const days = [1, 2, 3, 4, 5].map(d => [d, rotationPick(list, d, slug => bySlug.has(slug))])
   return days.some(([, slug]) => slug) ? days.map(([d, slug]) => `${WEEKDAY_NAMES[d - 1]} ${name(slug)}`).join(', ') : ''
 }
@@ -112,7 +135,7 @@ export function newSlot(kind, courses = []) {
 // Switching kind keeps the course where it makes sense.
 export function changeKind(slot, kind, courses) {
   const next = newSlot(kind, courses)
-  const course = slot.config?.course || slot.config?.courses?.[0]
+  const course = slot.config?.course || rotationCourses(slot.config?.courses)[0]
   if (course && next.config.course !== undefined) next.config.course = course
   next.label = slot.label || ''
   next.paid = slot.paid && canPay(next)
@@ -133,7 +156,7 @@ export function slotProblem(slot) {
   if (!SLOT_KINDS.includes(slot.kind)) return 'Choose a kind of slot.'
   if ((slot.kind === 'course_lesson' || slot.kind === 'next_lesson') && !c.course) return 'Choose a course.'
   if (slot.kind === 'course_lesson' && !(Number.isInteger(Number(c.lesson_number)) && Number(c.lesson_number) >= 1)) return 'Choose a lesson number.'
-  if (slot.kind === 'rotate' && !(Array.isArray(c.courses) && c.courses.length >= 1 && c.courses.length <= 10)) return 'Pick one to ten courses to rotate.'
+  if (slot.kind === 'rotate' && !(Array.isArray(c.courses) && c.courses.length >= 1 && c.courses.length <= 10 && c.courses.every(validEntry))) return 'Pick one to ten courses to rotate.'
   if (slot.kind === 'offline' && (!c.title?.trim() || c.title.length > 120)) return 'Give the card a title (120 letters at most).'
   if ('once' in c && (typeof c.once !== 'boolean' || !['course_lesson', 'next_lesson', 'rotate'].includes(slot.kind))) return 'Once is only for lesson slots.'
   if ('form' in c && (slot.kind !== 'offline' || c.form !== 'reading_log')) return 'Only an off-screen card can open the reading log.'
@@ -163,7 +186,8 @@ export function describeSlot(slot, courses = []) {
   if (slot.kind === 'next_lesson') return `Next lesson in ${title(c.course)}`
   if (slot.kind === 'rotate') {
     const pairs = c.pairs || {}
-    const names = (c.courses || []).map(slug => pairs[slug] ? `${title(slug)} with ${title(pairs[slug])}` : title(slug))
+    const names = (c.courses || []).map(entry => isGroup(entry) ? `${entryName(entry, title)} in turn`
+      : pairs[entry] ? `${title(entry)} with ${title(pairs[entry])}` : title(entry))
     return `Rotate ${c.mode === 'round_robin' ? 'in turn' : 'by weekday'}: ${names.join(', ')}${c.drop_finished ? ' (a finished course drops out)' : ''}`
   }
   if (slot.kind === 'offline') return c.title || 'Off-screen card'

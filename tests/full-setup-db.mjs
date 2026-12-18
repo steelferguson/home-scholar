@@ -55,7 +55,7 @@ for (const list of [runNow, fresh]) {
   for (const dep of ['seed_science.sql', 'seed_social.sql']) assert.ok(at(list, dep) < at(list, 'seed_science_social_practice.sql'), dep)
   for (const dep of ['setup_review.sql', 'setup_skills.sql']) assert.ok(at(list, dep) < at(list, 'setup_review_rating.sql'), dep)
   assert.ok(at(list, 'setup_review.sql') < at(list, 'setup_investigation_log.sql'))
-  for (const dep of ['daily_plan_v2.sql', 'setup_checkpoints.sql', 'seed_math_practice_2.sql', 'seed_grammar_writing_2.sql']) assert.ok(at(list, dep) < at(list, 'setup_plan_order.sql'), dep)
+  for (const dep of ['daily_plan_v2.sql', 'setup_checkpoints.sql', 'seed_math_practice_2.sql', 'seed_grammar_writing_2.sql', 'seed_science_social_practice.sql']) assert.ok(at(list, dep) < at(list, 'setup_plan_order.sql'), dep)
   for (const dep of ['daily_plan_v2.sql', 'setup_skills.sql', 'setup_review.sql', 'setup_reading.sql']) assert.ok(at(list, dep) < at(list, 'setup_engagement.sql'), dep)
 }
 assert.ok(at(fresh, 'daily_plan.sql') < at(fresh, 'daily_plan_v2.sql'))
@@ -105,7 +105,7 @@ async function check(db, label) {
   for (const [slug, n] of Object.entries(GRADE2).filter(([slug]) => slug !== 'math-facts'))
     assert.equal((await rows(db, `SELECT lesson_count FROM courses WHERE slug=$1`, [slug]))[0].lesson_count, n, `${label}: ${slug} lesson_count`)
   // Plan order: set for the appended lessons only, and the kind check keeps investigation.
-  assert.equal((await rows(db, `SELECT count(*)::int AS n FROM lessons WHERE plan_order IS NOT NULL`))[0].n, 50, `${label}: plan_order values`)
+  assert.equal((await rows(db, `SELECT count(*)::int AS n FROM lessons WHERE plan_order IS NOT NULL`))[0].n, 114, `${label}: plan_order values`)
   assert.match((await rows(db, `SELECT pg_get_constraintdef(oid) AS d FROM pg_constraint WHERE conname='work_items_kind_check'`))[0].d, /investigation/)
   const check = (await rows(db, `SELECT pg_get_constraintdef(oid) AS d FROM pg_constraint WHERE conrelid='public.lessons'::regclass AND contype='c' AND pg_get_constraintdef(oid) ILIKE '%lesson_type%'`))
   assert.equal(check.length, 1, JSON.stringify(check))
@@ -141,12 +141,14 @@ async function week(db, id) {
   }
   return out
 }
-// Mon to Fri: math, reading, words, explore. Grammar day opens with Grammar
-// Ideas lesson 1 (plan order before grammar round 1); science and social
-// studies open with their concept lesson 1 (it wins the tie with round 1).
-const ROTATE = { 1: ['math-ideas', 'reading-skills', 'word-work-2', 'science-2'], 2: ['math-practice', 'reading-2', 'writing-2', 'mind-quest'],
-  3: ['math-ideas', 'reading-skills', 'word-work-2', 'social-2'], 4: ['math-practice', 'reading-2', 'writing-2', 'typing-1'],
-  5: ['math-ideas', 'reading-skills', 'grammar-ideas', 'spanish-kids-1'] }
+// Mon to Fri: math, reading, words, explore. Grammar days (Tue, Fri) open
+// with Grammar Ideas lesson 1 (plan order before grammar round 1); science
+// (Mon, Tue) and social studies (Wed, Thu) open with concept lesson 1 (round
+// 1 comes after concept lesson 2); Friday's enrichment group starts with
+// Mind Quest (nothing planned from it yet, first in the group).
+const ROTATE = { 1: ['math-ideas', 'reading-skills', 'word-work-2', 'science-2'], 2: ['math-practice', 'reading-2', 'grammar-ideas', 'science-2'],
+  3: ['math-ideas', 'reading-skills', 'word-work-2', 'social-2'], 4: ['math-practice', 'reading-2', 'writing-2', 'social-2'],
+  5: ['math-ideas', 'reading-skills', 'grammar-ideas', 'mind-quest'] }
 function checkWeek(days, label) {
   for (const [day, steps] of Object.entries(days)) {
     const [math, reading, words, explore] = ROTATE[isoDow(day)]

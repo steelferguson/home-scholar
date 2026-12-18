@@ -122,13 +122,18 @@ _Last updated: 2026-12-18_
     checkpoint, wallet, review, reports, engagement, investigation), and the browser suites
     `node tests/profiles-serve.mjs` then `node tests/<name>-browser.mjs`
     (`parent-audio-browser` fails on `main` too and still needs a fix)
-  - Not built: printables, audio stories. A parent should skim lesson text
+  - Printables (weekly plan checklist, practice sheets) are at `/parent/print`.
+    Not built: audio stories. A parent should skim lesson text
     before each unit is used
 - Second grade default day: placement check-up once, four paid Math Facts
   sets, math, reading (Reading Detective Mon, Wed, Fri until done), review,
-  word work, writing or grammar (Grammar Ideas just before their rounds), one
-  weekday course (Science and Social Studies alternate lesson and practice
-  round), book log and handwriting cards; daily app time card on the plan.
+  words (Mon, Wed Word Work; Tue, Fri Grammar, Grammar Ideas just before
+  their rounds; Thu Writing), explore (Mon, Tue Science; Wed, Thu Social
+  Studies, a practice round after every second lesson; Fri Mind Quest,
+  Typing or Spanish Quest in turn, a rotation group), book log and
+  handwriting cards; daily app time card on the plan. In an 18 week
+  simulation every core course that fits finishes: Math Ideas, Word Work,
+  Reading Detective, Grammar Ideas, Science and Social Studies lessons.
   Lessons appended to a course are planned at their week (`lessons.plan_order`,
   `scripts/setup_plan_order.sql`). SQL is in
   the repo, not yet run on production: follow `scripts/README.md` (list A),

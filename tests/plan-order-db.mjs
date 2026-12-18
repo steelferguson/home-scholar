@@ -1,7 +1,8 @@
 // Offline Postgres test for lesson order and the rotation options in the daily
 // plan: lessons.plan_order (daily_plan_v2.sql, setup_checkpoints.sql's
 // plan_next_lesson, scripts/setup_plan_order.sql), rotate drop_finished and
-// rotate pairs (plan_slot_lesson), the kept-step match for paired courses,
+// rotate pairs and groups (plan_slot_lesson), the kept-step match for paired
+// and grouped courses,
 // and save_plan_template's checks of the new keys. The offline fixture
 // (tests/fixtures/daily-plan.js) mirrors these rules; plan-browser checks it.
 // Usage: node tests/plan-order-db.mjs [/abs/path/package.json with @electric-sql/pglite]
@@ -43,6 +44,8 @@ try {
   await course('math-practice', 'Math Practice', 85, 'skill_practice')
   await course('writing-2', 'Writing', 42, 'writing_prompt')
   await course('grammar-ideas', 'Grammar Ideas', 17, 'visual')
+  await course('science-practice', 'Science Practice', 31, 'quiz_game')
+  await course('social-practice', 'Social Studies Practice', 33, 'quiz_game')
   await db.exec(`UPDATE lessons l SET plan_order = 99.5 FROM courses c WHERE c.id=l.course_id AND c.slug='writing-2' AND l.lesson_number=1`)
   await db.exec(order); await db.exec(order)
   const sequence = async slug => (await rows(`SELECT l.lesson_number AS n FROM lessons l JOIN courses c ON c.id=l.course_id WHERE c.slug=$1
@@ -51,8 +54,13 @@ try {
     const n = (await sequence(slug)).length
     assert.deepEqual(await sequence(slug), planSequence(slug, Array.from({ length: n }, (_, i) => i + 1)), `${slug}: SQL order is the JS order`)
   }
-  assert.equal((await rows(`SELECT count(*)::int AS n FROM lessons WHERE plan_order IS NOT NULL`))[0].n, 50, 'only the listed lessons carry a value')
-  assert.deepEqual((await sequence('writing-2')).slice(0, 6), [37, 1, 2, 38, 3, 4], 'the stray value is cleared; sentence building opens weeks 1 and 2')
+  assert.equal((await rows(`SELECT count(*)::int AS n FROM lessons WHERE plan_order IS NOT NULL`))[0].n, 114, 'only the listed lessons carry a value')
+  assert.deepEqual((await sequence('writing-2')).slice(0, 6), [37, 1, 38, 2, 39, 3], 'the stray value is cleared; sentence building on writing days 1, 3, 5')
+  assert.deepEqual((await sequence('science-practice')).slice(0, 3), [1, 2, 3])
+  // The full-size practice courses only served the check above; the pairs
+  // tests below make small ones.
+  await db.exec(`DELETE FROM lessons l USING courses c WHERE c.id=l.course_id AND c.slug IN ('science-practice','social-practice');
+    DELETE FROM courses WHERE slug IN ('science-practice','social-practice')`)
 
   // 2. next_lesson follows plan order, day after day (finished lessons drop out).
   const a = await kid('A')
@@ -70,7 +78,7 @@ try {
     return out
   }
   await rows('SELECT save_plan_template($1,$2)', [a, JSON.stringify([{ kind: 'next_lesson', config: { course: 'writing-2' } }])])
-  assert.deepEqual((await run(a, 8, s => s[0].n)), [37, 1, 2, 38, 3, 4, 39, 5], 'appended writing lessons come in their week')
+  assert.deepEqual((await run(a, 8, s => s[0].n)), [37, 1, 38, 2, 39, 3, 40, 4], 'sentence building first, the first revising prompt on writing day 7')
 
   // 3. setup_checkpoints.sql's plan_next_lesson keeps the reading start and plan order.
   await course('reading-2', 'Reading', 12, 'reading_passage')
@@ -137,6 +145,10 @@ try {
   await rows('SELECT save_plan_template($1,$2)', [g, JSON.stringify([{ kind: 'rotate', config: { courses: ['grammar-2'], pairs: { 'grammar-2': 'grammar-ideas' } } }])])
   assert.deepEqual(await run(g, 6, s => (s[0].slug === 'grammar-2' ? 'R' : 'I') + s[0].n), ['I1', 'I2', 'R1', 'I3', 'R2', 'R3'])
   await db.exec(order) // restore the real values
+  // Sections 5 and 6 test the pairs mechanism one to one: no plan order on
+  // the small practice course (section 6b tests the default spacing).
+  const oneToOne = `UPDATE lessons l SET plan_order = NULL FROM courses c WHERE c.id=l.course_id AND c.slug='science-practice'`
+  await db.exec(oneToOne)
 
   // 6. Weekday rotation with a pair (the default explore slot's shape): the
   // paired course's days stream, the other days are untouched; a kept step of
@@ -150,6 +162,33 @@ try {
   assert.equal(await db.query('SELECT plan_build_steps($1,$2::date) AS n', [h, day]).then(r => r.rows[0].n), 0, 'the finished round holds the slot: nothing added')
   await db.query(`DELETE FROM child_daily_steps WHERE profile_id=$1 AND school_day=$2::date`, [h, day])
 
+  // 6b. The default explore shape: Mon, Tue science; Wed, Thu social
+  // studies; Friday a group (Mind Quest, Typing, Spanish Quest) that takes
+  // turns, a finished course leaving the turn, all of them again once every
+  // one is finished. Practice rounds come after every second concept lesson
+  // (setup_plan_order.sql values on the small courses: round N at 2N + 0.5).
+  await db.exec(order)
+  await course('social-2', 'Social Studies', 3, 'visual')
+  await course('social-practice', 'Social Studies Practice', 3, 'quiz_game')
+  await course('typing-1', 'Typing', 2, 'typing_practice')
+  await course('spanish-kids-1', 'Spanish Quest', 1, 'quiz_game')
+  await db.exec(`INSERT INTO lessons(course_id,lesson_number,title,lesson_type) SELECT id,3,'Mind Quest 3','cog_practice' FROM courses WHERE slug='mind-quest'`)
+  await db.exec(order)
+  const j = await kid('J')
+  const week = { kind: 'rotate', config: { courses: ['science-2', 'science-2', 'social-2', 'social-2', ['mind-quest', 'typing-1', 'spanish-kids-1']], mode: 'weekday',
+    pairs: { 'science-2': 'science-practice', 'social-2': 'social-practice' } } }
+  await rows('SELECT save_plan_template($1,$2)', [j, JSON.stringify([week])])
+  const tag = s => ({ 'science-2': 'C', 'science-practice': 'P', 'social-2': 'S', 'social-practice': 'Q', 'mind-quest': 'M', 'typing-1': 'T', 'spanish-kids-1': 'E' })[s[0].slug] + s[0].n
+  const eight = await run(j, 40, tag)
+  const weekday = d => eight.filter((_, i) => i % 5 === d)
+  assert.deepEqual(eight.filter((_, i) => i % 5 < 2).slice(0, 8), ['C1', 'C2', 'P1', 'C3', 'P2', 'P3', 'P4', 'P5'], 'science: a round after every second concept lesson')
+  assert.deepEqual(eight.filter((_, i) => i % 5 === 2 || i % 5 === 3).slice(0, 6), ['S1', 'S2', 'Q1', 'S3', 'Q2', 'Q3'], 'social studies the same')
+  assert.deepEqual(weekday(4), ['M1', 'T1', 'E1', 'M2', 'T2', 'M3', 'E1', 'T1'], 'Fridays take turns; finished ones leave the turn; all finished: in turn again')
+  // A kept group step holds the slot on a rebuild.
+  const friday = days[4]
+  assert.equal(await db.query('SELECT plan_build_steps($1,$2::date) AS n', [j, friday]).then(r => r.rows[0].n), 0, 'the finished Mind Quest step holds the slot')
+  await db.exec(oneToOne)
+
   // 7. save_plan_template checks the new keys.
   const bad = [
     [{ kind: 'rotate', config: { courses: ['science-2'], drop_finished: 'yes' } }, /drop_finished/],
@@ -159,6 +198,11 @@ try {
     [{ kind: 'rotate', config: { courses: ['science-2'], pairs: { 'science-2': 7 } } }, /pairs/],
     [{ kind: 'rotate', config: { courses: ['science-2'], pairs: ['science-practice'] } }, /pairs/],
     [{ kind: 'next_lesson', config: { course: 'science-2', pairs: { 'science-2': 'science-practice' } } }, /pairs/],
+    [{ kind: 'rotate', config: { courses: ['science-2', []] } }, /rotate/],
+    [{ kind: 'rotate', config: { courses: ['science-2', ['mind-quest', 7]] } }, /rotate/],
+    [{ kind: 'rotate', config: { courses: [['mind-quest', ['typing-1']]] } }, /rotate/],
+    [{ kind: 'rotate', config: { courses: [Array(11).fill('typing-1')] } }, /rotate/],
+    [{ kind: 'rotate', config: { courses: [['science-2', 'mind-quest']], pairs: { 'science-2': 'science-practice' } } }, /pairs/],
   ]
   for (const [slot, msg] of bad) await assert.rejects(rows('SELECT save_plan_template($1,$2)', [h, JSON.stringify([slot])]), msg, JSON.stringify(slot))
   // The default template passes its own checks.
@@ -167,6 +211,6 @@ try {
 
   // 8. Grants: the helpers are internal.
   const priv = async sig => (await rows(`SELECT has_function_privilege('authenticated',$1,'execute') AS ok`, [sig]))[0].ok
-  for (const sig of ['plan_slot_lesson(uuid,text,jsonb,date)', 'plan_lesson_done(uuid,uuid)']) assert.equal(await priv(sig), false, sig)
-  console.log('PASS: setup_plan_order.sql (twice, either side of daily_plan_v2.sql) gives the JS plan order; next_lesson and the reading start follow it; drop_finished hands a finished course\'s days to the rest; pairs alternate concept and practice without practice getting ahead, merge grammar ideas before their rounds, hold the slot on rebuild; new keys validated; helpers not granted')
+  for (const sig of ['plan_slot_lesson(uuid,text,jsonb,date)', 'plan_lesson_done(uuid,uuid)', 'plan_entry_courses(jsonb)', 'plan_rotate_slugs(jsonb)', 'plan_course_open(uuid,text,date,text)']) assert.equal(await priv(sig), false, sig)
+  console.log('PASS: setup_plan_order.sql (twice, either side of daily_plan_v2.sql) gives the JS plan order; next_lesson and the reading start follow it; drop_finished hands a finished course\'s days to the rest; pairs alternate concept and practice without practice getting ahead, merge grammar ideas before their rounds, hold the slot on rebuild; practice spaced after every second concept lesson; a weekday group takes turns and drops finished courses; new keys validated; helpers not granted')
 } finally { await db.close() }

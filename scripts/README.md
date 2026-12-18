@@ -45,10 +45,11 @@ later script). Everything else is safe to re-run.
   plus the reading start, so both must keep the `coalesce(plan_order,
   lesson_number)` ordering (and the reading start compares lesson numbers).
   `setup_plan_order.sql` sets the values and comes **after
-  `seed_math_practice_2.sql` and `seed_grammar_writing_2.sql`**; re-run it
-  after re-running any seed of math-practice, writing-2 or grammar-ideas. It
-  owns plan_order for those three courses (values not in its table go back
-  to NULL). The Course page and the path stay in `lesson_number` order.
+  `seed_math_practice_2.sql`, `seed_grammar_writing_2.sql` and
+  `seed_science_social_practice.sql`**; re-run it after re-running any seed
+  of math-practice, writing-2, grammar-ideas, science-practice or
+  social-practice. It owns plan_order for those five courses (values not in
+  its table go back to NULL). The Course page and the path stay in `lesson_number` order.
 - **`setup_engagement.sql` after `daily_plan_v2.sql`, `setup_skills.sql`,
   `setup_review.sql` and `setup_reading.sql`.** `setup_reports.sql` after
   `daily_plan_v2.sql` (and `setup_skills.sql`).

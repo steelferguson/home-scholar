@@ -1,5 +1,5 @@
 // The weekly plan checklist and the personalized math sheet. Pure.
-import { DEFAULT_PLAN, rotationPick, WEEKDAY_NAMES } from '../dailyPlan.js'
+import { DEFAULT_PLAN, rotationPick, rotationCourses, entryName, WEEKDAY_NAMES } from '../dailyPlan.js'
 import { hasSkill } from '../mathgen/index.js'
 import { isReviewDue } from '../skills.js'
 
@@ -9,6 +9,8 @@ export const COURSE_NAMES = {
   checkups: 'Getting started', 'math-facts': 'Math Facts', 'math-ideas': 'Math Ideas', 'math-practice': 'Math Practice',
   'reading-2': 'Reading', 'word-work-2': 'Word Work', 'writing-2': 'Writing', 'grammar-2': 'Grammar', 'science-2': 'Science',
   'mind-quest': 'Mind Quest', 'social-2': 'Social Studies', 'typing-1': 'Typing', 'spanish-kids-1': 'Spanish Quest',
+  'reading-skills': 'Reading Detective', 'grammar-ideas': 'Grammar Ideas', 'science-practice': 'Science Practice',
+  'social-practice': 'Social Studies Practice',
 }
 export const SCHOOL_DAYS = WEEKDAY_NAMES.slice(0, 5)
 
@@ -30,8 +32,8 @@ export function planWeek(slots = DEFAULT_PLAN, names = COURSE_NAMES) {
     } else if (slot.kind === 'rotate') {
       const list = c.courses || []
       cells = (c.mode || 'weekday') === 'weekday'
-        ? SCHOOL_DAYS.map((_, i) => { const slug = rotationPick(list, i + 1); return slug ? title(slug) : null })
-        : SCHOOL_DAYS.map(() => list.map(title).join(' or '))
+        ? SCHOOL_DAYS.map((_, i) => { const entry = rotationPick(list, i + 1); return entry ? entryName(entry, title) : null })
+        : SCHOOL_DAYS.map(() => rotationCourses(list).map(title).join(' or '))
       label = slot.label || [...new Set(cells.filter(Boolean))].join(', ')
     } else if (slot.kind === 'offline') {
       label = slot.label || c.title || 'Off-screen'

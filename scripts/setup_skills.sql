@@ -284,9 +284,7 @@ BEGIN
       AND CASE t.kind
         WHEN 'offline' THEN s.title IS NOT DISTINCT FROM trim(t.config->>'title')
         WHEN 'review' THEN true
-        WHEN 'rotate' THEN jsonb_typeof(t.config->'courses') = 'array' AND (t.config->'courses' ? coalesce(s.course_slug, '')
-          OR (jsonb_typeof(t.config->'pairs') = 'object' AND EXISTS (SELECT FROM jsonb_each(t.config->'pairs') p
-            WHERE p.value = to_jsonb(s.course_slug))))
+        WHEN 'rotate' THEN coalesce(s.course_slug, '') = ANY(public.plan_rotate_slugs(t.config))
         WHEN 'course_lesson' THEN s.course_slug IS NOT DISTINCT FROM t.config->>'course' AND EXISTS (SELECT FROM public.lessons l
           WHERE l.id = s.lesson_id AND l.lesson_number::text = t.config->>'lesson_number')
         ELSE s.course_slug IS NOT DISTINCT FROM t.config->>'course' END

@@ -3,7 +3,7 @@
 // the real rule; keep this in step with it.
 import { courses, lessons } from './supabase'
 import { chicagoDate } from '../../src/lib/wallet'
-import { DEFAULT_PLAN } from '../../src/lib/dailyPlan'
+import { DEFAULT_PLAN, entryCourses, rotationCourses } from '../../src/lib/dailyPlan'
 import { planKey } from '../../src/lib/planOrder'
 
 const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback } catch { return fallback } }
@@ -52,19 +52,30 @@ function nextLesson(id, course, day, planned) {
     .sort((a, b) => (done(a) - done(b)) || last(a).localeCompare(last(b)) || key(a) - key(b) || a.lesson_number - b.lesson_number)[0] || null
 }
 
-// Mirrors plan_slot_lesson() for rotations: drop_finished, then the pick, then pairs.
+// Mirrors plan_slot_lesson() for rotations: entries (a course, or a group of
+// courses that takes turns), drop_finished, the pick, the group's turn, then
+// pairs.
 function rotateLesson(id, slot, day, planned, weekday) {
-  let ready = (slot.config.courses || []).map(courseBySlug).filter(c => c && lessonsOf(c).length)
+  const usable = slug => { const c = courseBySlug(slug); return c && lessonsOf(c).length ? c : null }
+  const open = c => { const l = nextLesson(id, c, day, planned); return Boolean(l && !lessonDone(id, l)) }
+  const last = c => allSteps(id).filter(step => step.slug === c.slug && step.day < day).map(step => step.day).sort().pop() || ''
+  let ready = (slot.config.courses || []).map(entry => ({ group: Array.isArray(entry), list: entryCourses(entry).map(usable).filter(Boolean) }))
+    .filter(entry => entry.list.length)
   if (!ready.length) return null
   if (slot.config.drop_finished === true) {
-    const open = ready.filter(c => { const l = nextLesson(id, c, day, planned); return l && !lessonDone(id, l) })
-    if (open.length) ready = open
+    const stillOpen = ready.filter(entry => entry.list.some(open))
+    if (stillOpen.length) ready = stillOpen
   }
-  let course
+  let entry
   if (slot.config.mode === 'round_robin') {
-    const last = c => allSteps(id).filter(step => step.slug === c.slug && step.day < day).map(step => step.day).sort().pop() || ''
-    course = ready.slice().sort((a, b) => last(a).localeCompare(last(b)))[0]
-  } else course = ready[(weekday - 1) % ready.length]
+    const latest = e => e.list.map(last).sort().pop() || ''
+    entry = ready.slice().sort((a, b) => latest(a).localeCompare(latest(b)))[0]
+  } else entry = ready[(weekday - 1) % ready.length]
+  let course = entry.list[0]
+  if (entry.group) {
+    const turn = entry.list.filter(open).length ? entry.list.filter(open) : entry.list
+    course = turn.slice().sort((a, b) => last(a).localeCompare(last(b)))[0]
+  }
   let lesson = nextLesson(id, course, day, planned)
   const partner = courseBySlug(slot.config.pairs?.[course.slug])
   if (partner && partner.slug !== course.slug) {
@@ -78,7 +89,7 @@ function rotateLesson(id, slot, day, planned, weekday) {
 
 const sameContent = (step, slot) => step.kind === slot.kind && (
   slot.kind === 'offline' ? step.title === slot.config.title?.trim()
-    : slot.kind === 'rotate' ? (slot.config.courses || []).includes(step.slug) || Object.values(slot.config.pairs || {}).includes(step.slug)
+    : slot.kind === 'rotate' ? rotationCourses(slot.config.courses).includes(step.slug) || Object.values(slot.config.pairs || {}).includes(step.slug)
       : slot.kind === 'course_lesson' ? step.slug === slot.config.course && step.lesson_number === Number(slot.config.lesson_number)
         : step.slug === slot.config.course)
 

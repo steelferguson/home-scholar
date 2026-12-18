@@ -13,12 +13,18 @@
 --   next_lesson    {"course": "reading-2", "lesson_type": "visual"?}
 --                  the child's next lesson not yet done; when all are done,
 --                  the least recently done one (as the Spanish slot did)
---   rotate         {"courses": ["a", "b"], "mode": "weekday" | "round_robin",
+--   rotate         {"courses": ["a", "b", ["c", "d"]], "mode": "weekday" | "round_robin",
 --                   "drop_finished": true?, "pairs": {"a": "a-practice"}?}
---                  picks one course (by weekday, or the least recently planned),
---                  then next_lesson within it.
+--                  picks one entry (by weekday, or the least recently planned),
+--                  then next_lesson within it. An entry is a course slug or a
+--                  group (an array of 1 to 10 slugs): a picked group takes
+--                  turns among its courses, least recently planned first,
+--                  skipping courses the child has finished (all of them again
+--                  once every one is finished), so a weekday can rotate on
+--                  its own. Pairs key on single-course entries only.
 --                  drop_finished: a course whose every lesson the child has
---                  finished leaves the list before the pick (so a weekday
+--                  finished (a group: every course in it) leaves the list
+--                  before the pick (so a weekday
 --                  rotation re-wraps over the rest); when every course is
 --                  finished the full list is used again (the replay rule).
 --                  pairs: a picked course with a partner is one stream with
@@ -125,20 +131,24 @@ ALTER TABLE public.child_daily_steps ADD CONSTRAINT child_daily_steps_lesson_nee
 -- SECOND_GRADE_PLAN.md section 3, about 45 to 60 minutes in the app. Four paid
 -- Math Facts sets as before (Steel, 2026-12-17), every other slot unpaid.
 -- Rotations by ISO weekday (Mon = first course, list wraps; courses that do
--- not exist are dropped before counting):
+-- not exist are dropped before counting). Core subjects first (Texas asks for
+-- reading, spelling, grammar, math and good citizenship), so the 18 week
+-- semester covers them; enrichment gets Fridays:
 --   math     Mon, Wed, Fri Math Ideas; Tue, Thu Math Practice
 --   reading  Mon, Wed, Fri Reading Detective (reading-skills) and Tue, Thu a
 --            passage until its 13 lessons are done (about week 5); then a
 --            passage every day (drop_finished)
---   words    Mon, Wed Word Work; Tue, Thu Writing; Fri Grammar, where each
---            Grammar Ideas lesson comes just before the first grammar round
---            that uses it (pairs, plan order from setup_plan_order.sql)
---   explore  Mon Science, Tue Mind Quest, Wed Social Studies, Thu Typing,
---            Fri Spanish Quest. Science and Social Studies each take turns
---            with their practice course (pairs): concept lesson N, then
---            practice round N, so a round never gets ahead of the lessons
---            that teach its skills; rounds past the last concept lesson
---            follow once the concept course is finished.
+--   words    Mon, Wed Word Work; Tue, Fri Grammar, where each Grammar Ideas
+--            lesson comes just before the first grammar round that uses it
+--            (pairs, plan order from setup_plan_order.sql); Thu Writing
+--   explore  Mon, Tue Science; Wed, Thu Social Studies; each takes turns with
+--            its practice course (pairs), a practice round after every
+--            second concept lesson (plan order), so a round never gets ahead
+--            of the lessons that teach its skills and the 20 concept lessons
+--            fit the semester; rounds left over follow once the concept
+--            course is finished. Fri one enrichment course in turn (a
+--            group): Mind Quest, Typing, Spanish Quest, a finished one
+--            leaving the turn.
 -- The placement check (checkups lesson 1) comes first, once (see "once").
 -- src/lib/dailyPlan.js DEFAULT_PLAN and tests/fixtures/daily-plan.js mirror
 -- this list; tests/daily-plan.test.js checks they agree with it.
@@ -154,8 +164,8 @@ LANGUAGE sql IMMUTABLE SET search_path = '' AS $$
     (6, 'rotate', '{"courses":["math-ideas","math-practice"],"mode":"weekday"}'::jsonb, false, NULL),
     (7, 'rotate', '{"courses":["reading-skills","reading-2"],"mode":"weekday","drop_finished":true}'::jsonb, false, NULL),
     (8, 'review', '{}'::jsonb, false, NULL),
-    (9, 'rotate', '{"courses":["word-work-2","writing-2","word-work-2","writing-2","grammar-2"],"mode":"weekday","pairs":{"grammar-2":"grammar-ideas"}}'::jsonb, false, NULL),
-    (10, 'rotate', '{"courses":["science-2","mind-quest","social-2","typing-1","spanish-kids-1"],"mode":"weekday","pairs":{"science-2":"science-practice","social-2":"social-practice"}}'::jsonb, false, NULL),
+    (9, 'rotate', '{"courses":["word-work-2","grammar-2","word-work-2","writing-2","grammar-2"],"mode":"weekday","pairs":{"grammar-2":"grammar-ideas"}}'::jsonb, false, NULL),
+    (10, 'rotate', '{"courses":["science-2","science-2","social-2","social-2",["mind-quest","typing-1","spanish-kids-1"]],"mode":"weekday","pairs":{"science-2":"science-practice","social-2":"social-practice"}}'::jsonb, false, NULL),
     (11, 'offline', '{"title":"Read a real book for 20 minutes","note":"Any book you like. When you finish, tap Log my book and write down what you read.","form":"reading_log"}'::jsonb, false, 'Reading time'),
     (12, 'offline', '{"title":"Handwriting on paper","note":"Copy a sentence in your best handwriting, or practice your cursive letters. Show a grown-up."}'::jsonb, false, 'Handwriting')
 $$;
@@ -217,6 +227,42 @@ RETURNS boolean LANGUAGE sql STABLE SET search_path = '' AS $$
       WHERE s.profile_id = p_profile_id AND s.lesson_id = p_lesson_id AND s.completed)
 $$;
 
+-- The courses of one rotation entry (a slug, or a group: an array of slugs)
+-- that exist and have lessons, in list order.
+CREATE OR REPLACE FUNCTION public.plan_entry_courses(p_entry jsonb)
+RETURNS text[] LANGUAGE sql STABLE SET search_path = '' AS $$
+  SELECT array_agg(c.slug ORDER BY m.i)
+  FROM jsonb_array_elements_text(CASE jsonb_typeof(p_entry) WHEN 'array' THEN p_entry
+      WHEN 'string' THEN jsonb_build_array(p_entry) ELSE '[]'::jsonb END) WITH ORDINALITY m(slug, i)
+  JOIN public.courses c ON c.slug = m.slug
+  WHERE EXISTS (SELECT FROM public.lessons l WHERE l.course_id = c.id)
+$$;
+
+-- Every course slug a rotation can plan: listed courses, group members and
+-- pair partners. A kept step from earlier today matches the slot by these.
+CREATE OR REPLACE FUNCTION public.plan_rotate_slugs(p_config jsonb)
+RETURNS text[] LANGUAGE sql IMMUTABLE SET search_path = '' AS $$
+  SELECT coalesce(array_agg(x.slug), '{}') FROM (
+    SELECT e.value #>> '{}' AS slug FROM jsonb_array_elements(CASE WHEN jsonb_typeof(p_config->'courses') = 'array' THEN p_config->'courses' ELSE '[]'::jsonb END) e
+    WHERE jsonb_typeof(e.value) = 'string'
+    UNION ALL
+    SELECT g.value #>> '{}' FROM jsonb_array_elements(CASE WHEN jsonb_typeof(p_config->'courses') = 'array' THEN p_config->'courses' ELSE '[]'::jsonb END) e
+    CROSS JOIN LATERAL jsonb_array_elements(CASE WHEN jsonb_typeof(e.value) = 'array' THEN e.value ELSE '[]'::jsonb END) g
+    WHERE jsonb_typeof(g.value) = 'string'
+    UNION ALL
+    SELECT p.value #>> '{}' FROM jsonb_each(CASE WHEN jsonb_typeof(p_config->'pairs') = 'object' THEN p_config->'pairs' ELSE '{}'::jsonb END) p
+    WHERE jsonb_typeof(p.value) = 'string') x
+$$;
+
+-- Does the child still have an unfinished lesson in this course? (A course is
+-- finished when its next lesson is one already done.)
+CREATE OR REPLACE FUNCTION public.plan_course_open(p_profile_id uuid, p_slug text, p_day date, p_lesson_type text)
+RETURNS boolean LANGUAGE sql STABLE SET search_path = '' AS $$
+  SELECT coalesce((SELECT nl.id IS NOT NULL AND NOT public.plan_lesson_done(p_profile_id, nl.id)
+    FROM public.courses c CROSS JOIN LATERAL (SELECT public.plan_next_lesson(p_profile_id, c.id, p_day, p_lesson_type) AS id) nl
+    WHERE c.slug = p_slug), false)
+$$;
+
 -- The course and lesson a lesson slot plans (course_lesson, next_lesson,
 -- rotate with drop_finished and pairs; see the slot kinds at the top). No row
 -- when the slot has nothing to plan. Both copies of plan_build_steps() (here
@@ -227,8 +273,11 @@ LANGUAGE plpgsql STABLE SET search_path = '' AS $$
 #variable_conflict use_column
 DECLARE
   v_type text := nullif(p_config->>'lesson_type', '');
+  v_entries jsonb[];
+  v_open jsonb[];
+  v_entry jsonb;
   v_slugs text[];
-  v_open text[];
+  v_members text[];
   v_pick text;
   v_n integer;
   v_id uuid; v_slug text; v_title text; v_lesson uuid;
@@ -236,29 +285,43 @@ DECLARE
   v_done boolean; v_pdone boolean;
 BEGIN
   IF p_kind = 'rotate' THEN
-    SELECT array_agg(c.slug ORDER BY o.i) INTO v_slugs
-    FROM jsonb_array_elements_text(CASE WHEN jsonb_typeof(p_config->'courses') = 'array' THEN p_config->'courses' ELSE '[]'::jsonb END)
-      WITH ORDINALITY o(slug, i)
-    JOIN public.courses c ON c.slug = o.slug
-    WHERE EXISTS (SELECT FROM public.lessons l WHERE l.course_id = c.id);
-    IF coalesce(cardinality(v_slugs), 0) = 0 THEN RETURN; END IF;
+    -- Entries are course slugs or groups (arrays of slugs); an entry with no
+    -- course that has lessons is dropped before counting.
+    SELECT array_agg(e.value ORDER BY e.i) INTO v_entries
+    FROM jsonb_array_elements(CASE WHEN jsonb_typeof(p_config->'courses') = 'array' THEN p_config->'courses' ELSE '[]'::jsonb END)
+      WITH ORDINALITY e(value, i)
+    WHERE coalesce(cardinality(public.plan_entry_courses(e.value)), 0) > 0;
+    IF coalesce(cardinality(v_entries), 0) = 0 THEN RETURN; END IF;
     IF p_config->>'drop_finished' = 'true' THEN
-      -- A course is finished when its next lesson is one already done.
-      SELECT array_agg(x.slug ORDER BY x.i) INTO v_open
-      FROM unnest(v_slugs) WITH ORDINALITY x(slug, i)
-      JOIN public.courses c ON c.slug = x.slug
-      CROSS JOIN LATERAL (SELECT public.plan_next_lesson(p_profile_id, c.id, p_day, v_type) AS id) nl
-      WHERE nl.id IS NOT NULL AND NOT public.plan_lesson_done(p_profile_id, nl.id);
-      IF coalesce(cardinality(v_open), 0) > 0 THEN v_slugs := v_open; END IF;
+      -- An entry is finished when every course in it is.
+      SELECT array_agg(x.e ORDER BY x.i) INTO v_open
+      FROM unnest(v_entries) WITH ORDINALITY x(e, i)
+      WHERE EXISTS (SELECT FROM unnest(public.plan_entry_courses(x.e)) m(slug)
+        WHERE public.plan_course_open(p_profile_id, m.slug, p_day, v_type));
+      IF coalesce(cardinality(v_open), 0) > 0 THEN v_entries := v_open; END IF;
     END IF;
-    v_n := cardinality(v_slugs);
+    v_n := cardinality(v_entries);
     IF p_config->>'mode' = 'round_robin' THEN
-      SELECT x.slug INTO v_pick FROM unnest(v_slugs) WITH ORDINALITY x(slug, i)
+      SELECT x.e INTO v_entry FROM unnest(v_entries) WITH ORDINALITY x(e, i)
       ORDER BY (SELECT max(s.school_day) FROM public.child_daily_steps s
-        WHERE s.profile_id = p_profile_id AND s.course_slug = x.slug AND s.school_day < p_day) NULLS FIRST, x.i
+        WHERE s.profile_id = p_profile_id AND s.course_slug = ANY(public.plan_entry_courses(x.e)) AND s.school_day < p_day) NULLS FIRST, x.i
       LIMIT 1;
     ELSE
-      v_pick := v_slugs[((extract(isodow FROM p_day)::integer - 1) % v_n) + 1];
+      v_entry := v_entries[((extract(isodow FROM p_day)::integer - 1) % v_n) + 1];
+    END IF;
+    v_slugs := public.plan_entry_courses(v_entry);
+    IF jsonb_typeof(v_entry) = 'array' THEN
+      -- A group takes turns: its unfinished courses (all of them once every
+      -- one is finished), least recently planned first, then list order.
+      SELECT array_agg(m.slug ORDER BY m.i) INTO v_members FROM unnest(v_slugs) WITH ORDINALITY m(slug, i)
+      WHERE public.plan_course_open(p_profile_id, m.slug, p_day, v_type);
+      IF coalesce(cardinality(v_members), 0) > 0 THEN v_slugs := v_members; END IF;
+      SELECT m.slug INTO v_pick FROM unnest(v_slugs) WITH ORDINALITY m(slug, i)
+      ORDER BY (SELECT max(s.school_day) FROM public.child_daily_steps s
+        WHERE s.profile_id = p_profile_id AND s.course_slug = m.slug AND s.school_day < p_day) NULLS FIRST, m.i
+      LIMIT 1;
+    ELSE
+      v_pick := v_slugs[1];
     END IF;
   ELSE
     v_pick := p_config->>'course';
@@ -318,9 +381,7 @@ BEGIN
       AND NOT s.slot = ANY(v_matched)
       AND CASE t.kind
         WHEN 'offline' THEN s.title IS NOT DISTINCT FROM trim(t.config->>'title')
-        WHEN 'rotate' THEN jsonb_typeof(t.config->'courses') = 'array' AND (t.config->'courses' ? coalesce(s.course_slug, '')
-          OR (jsonb_typeof(t.config->'pairs') = 'object' AND EXISTS (SELECT FROM jsonb_each(t.config->'pairs') p
-            WHERE p.value = to_jsonb(s.course_slug))))
+        WHEN 'rotate' THEN coalesce(s.course_slug, '') = ANY(public.plan_rotate_slugs(t.config))
         WHEN 'course_lesson' THEN s.course_slug IS NOT DISTINCT FROM t.config->>'course' AND EXISTS (SELECT FROM public.lessons l
           WHERE l.id = s.lesson_id AND l.lesson_number::text = t.config->>'lesson_number')
         ELSE s.course_slug IS NOT DISTINCT FROM t.config->>'course' END
@@ -486,7 +547,9 @@ BEGIN
       RAISE EXCEPTION 'Slot %: choose a lesson number', item.n; END IF;
     IF v_kind = 'rotate' AND (jsonb_typeof(v_config->'courses') IS DISTINCT FROM 'array'
       OR jsonb_array_length(v_config->'courses') NOT BETWEEN 1 AND 10
-      OR EXISTS (SELECT FROM jsonb_array_elements(v_config->'courses') c WHERE jsonb_typeof(c) <> 'string')) THEN
+      OR EXISTS (SELECT FROM jsonb_array_elements(v_config->'courses') c WHERE NOT (jsonb_typeof(c) = 'string'
+        OR (jsonb_typeof(c) = 'array' AND jsonb_array_length(c) BETWEEN 1 AND 10
+          AND NOT EXISTS (SELECT FROM jsonb_array_elements(c) g WHERE jsonb_typeof(g) <> 'string'))))) THEN
       RAISE EXCEPTION 'Slot %: choose one to ten courses to rotate', item.n; END IF;
     IF v_kind = 'rotate' AND coalesce(v_config->>'mode', 'weekday') NOT IN ('weekday','round_robin') THEN
       RAISE EXCEPTION 'Slot %: rotate by weekday or round_robin', item.n; END IF;
@@ -568,7 +631,8 @@ END $$;
 
 REVOKE ALL ON FUNCTION public.default_plan_template(), public.plan_template_rows(uuid), public.plan_slot_payable(text, jsonb),
   public.plan_once_retired(uuid, uuid, date), public.plan_lesson_done(uuid, uuid),
-  public.plan_slot_lesson(uuid, text, jsonb, date),
+  public.plan_slot_lesson(uuid, text, jsonb, date), public.plan_entry_courses(jsonb), public.plan_rotate_slugs(jsonb),
+  public.plan_course_open(uuid, text, date, text),
   public.plan_next_lesson(uuid, uuid, date, text), public.plan_build_steps(uuid, date), public.plan_child_user(uuid),
   public.daily_plan(uuid), public.finish_daily_step(uuid, date, integer, uuid), public.plan_template(uuid),
   public.save_plan_template(uuid, jsonb), public.set_plan_any_order(uuid, boolean), public.skip_plan_step(uuid, integer, boolean),

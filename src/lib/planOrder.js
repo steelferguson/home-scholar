@@ -10,11 +10,24 @@
 // comes right after the last practice lesson of a skill it reviews (the
 // original 1 to 50 do not follow the weeks exactly, so that is the end of
 // its block in this course); the strand spirals (78 to 85) stay at the end.
-// writing-2 37 to 42 carry a content "week": sentence building at the start
-// of weeks 1 to 3, revising after the week's two prompts in weeks 6, 9, 12.
+// writing-2 37 to 42: the default plan has one writing day a week (18 in the
+// semester), so sentence building comes in the first five writing days (37,
+// 38, 39 before story prompts 1, 2, 3) and the three revising prompts are
+// spread through the semester, on writing days 7, 12 and 17, each after a few
+// drafts to revise. Story prompts 1 to 36 keep their own order.
+// science-practice and social-practice: round N right after concept lesson
+// 2N (key 2N + 0.5), so the paired slot serves two concept lessons, then a
+// practice round, and the 20 concept lessons fit the semester's 36 days; a
+// round never comes before the lessons that teach its skills (round N uses
+// lessons 1 to N). Rounds 11 on follow once the concept course is finished.
 // grammar-ideas: each concept lesson just before the first grammar-2 round
 // that practises its skill (the daily plan pairs the two courses, so these
 // values are on grammar-2's lesson_number scale).
+// Round N of a practice course right after concept lesson 2N.
+function everySecond(rounds) {
+  return Object.fromEntries(Array.from({ length: rounds }, (_, i) => [i + 1, 2 * (i + 1) + 0.5]))
+}
+
 export const PLAN_ORDER = {
   'math-practice': {
     51: 22.1, // Cents Sign, after the coin lessons (weeks 13 to 14)
@@ -31,9 +44,11 @@ export const PLAN_ORDER = {
     77: 48.9, // Review: Weeks 13 to 18, after the last new skill, before the Big Mix
   },
   'writing-2': {
-    37: 0.5, 38: 2.5, 39: 4.5, // sentence building, weeks 1 to 3
-    40: 12.5, 41: 18.5, 42: 24.5, // revising, weeks 6, 9 and 12
+    37: 0.5, 38: 1.5, 39: 2.5, // sentence building, writing days 1, 3, 5
+    40: 3.5, 41: 7.5, 42: 11.5, // revising, writing days 7, 12, 17
   },
+  'science-practice': everySecond(31),
+  'social-practice': everySecond(33),
   'grammar-ideas': {
     1: 0.1, 2: 0.2, 6: 0.3, // sentences, end marks, capitals: round 1
     3: 1.1, // nouns: round 2

@@ -47,12 +47,34 @@ test('math-practice: appended gap skills sit with their strand, block reviews cl
   assert.deepEqual(seq.slice(-8), [78, 79, 80, 81, 82, 83, 84, 85], 'strand spirals at the end')
 })
 
-test('writing-2: every prompt in content week order, sentence building first in its week, revising last', () => {
+test('writing-2: one writing day a week, sentence building first, revising spread through the semester', () => {
+  // The default plan has Writing on Thursdays: 18 writing days in the semester.
   const seq = planSequence('writing-2', numbers('writing-2'))
-  const weeks = seq.map(n => content('writing-2', n).week)
-  assert.deepEqual(weeks, weeks.slice().sort((a, b) => a - b), 'weeks never go backwards')
-  for (const n of [37, 38, 39]) assert.equal(content('writing-2', seq[seq.indexOf(n) + 1]).week, content('writing-2', n).week, `${n} opens its week`)
-  for (const n of [40, 41, 42]) assert.equal(content('writing-2', seq[seq.indexOf(n) - 1]).week, content('writing-2', n).week, `${n} closes its week`)
+  const semester = seq.slice(0, 18)
+  const day = n => semester.indexOf(n) + 1
+  const skill = n => content('writing-2', n).skill
+  assert.deepEqual(seq.filter(n => n <= 36), Array.from({ length: 36 }, (_, i) => i + 1), 'prompts 1 to 36 keep their order')
+  for (const n of [37, 38, 39]) assert.equal(skill(n), 'write.sentences')
+  for (const n of [40, 41, 42]) assert.equal(skill(n), 'write.revise')
+  assert.deepEqual([37, 38, 39].map(day), [1, 3, 5], 'sentence building in the first five writing days, a prompt between')
+  const revising = [40, 41, 42].map(day)
+  assert.ok(revising.every(d => d > 5 && d <= 18), `every revising prompt is in the semester and after sentence building: ${revising}`)
+  for (let i = 1; i < 3; i++) assert.ok(revising[i] - revising[i - 1] >= 4, `revising prompts spread out: ${revising}`)
+  assert.ok(revising[2] >= 15, `the last revising prompt late in the semester: ${revising}`)
+  for (const n of [40, 41, 42]) assert.ok(semester.slice(0, day(n) - 1).filter(m => m <= 36).length >= 3, `${n}: drafts to revise before it`)
+})
+
+test('science and social practice: a round after every second concept lesson, never ahead of its lessons', () => {
+  for (const [practice, concepts] of [['science-practice', 20], ['social-practice', 20]]) {
+    for (const n of numbers(practice)) {
+      const key = planKey(practice, n)
+      assert.equal(key, 2 * n + 0.5, `${practice} ${n}`)
+      assert.ok(key > n, `${practice} round ${n} comes after concept lesson ${n}`)
+    }
+    // Paired with the concept course (keys 1 to 20) on 36 days: the 20 concept lessons fit.
+    const stream = [...Array.from({ length: concepts }, (_, i) => i + 1), ...numbers(practice).map(n => planKey(practice, n))].sort((a, b) => a - b)
+    assert.ok(stream.indexOf(concepts) < 36, `${practice}: concept lesson 20 on day ${stream.indexOf(concepts) + 1}`)
+  }
 })
 
 test('grammar-ideas: each concept lesson comes before the first grammar-2 round that uses its skill', () => {

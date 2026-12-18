@@ -3,7 +3,7 @@ import { supabase } from '../../supabaseClient'
 import { queryData } from '../../hooks/useQuery'
 import {
   SLOT_KINDS, KIND_LABELS, canPay, newSlot, changeKind, moveSlot, slotProblem,
-  fromTemplateRows, toTemplateJson, describeSlot, weekdayRotation, PRACTICE_PARTNERS,
+  fromTemplateRows, toTemplateJson, describeSlot, weekdayRotation, PRACTICE_PARTNERS, rotationCourses, isGroup,
 } from '../../lib/dailyPlan'
 
 // Config without a rotation pair (or without any key).
@@ -13,6 +13,13 @@ function unpair(config, slug) {
   const pairs = { ...config.pairs }
   delete pairs[slug]
   return Object.keys(pairs).length ? { ...config, pairs } : withoutKey(config, 'pairs')
+}
+// Take a course out of a rotation: its own entries, and out of any group
+// (a group left empty goes).
+function dropCourse(config, slug) {
+  const courses = (config.courses || []).map(entry => isGroup(entry) ? entry.filter(s => s !== slug) : entry)
+    .filter(entry => isGroup(entry) ? entry.length > 0 : entry !== slug)
+  return unpair({ ...config, courses }, slug)
 }
 
 // Parent controls for one child's daily plan: the template (from tomorrow, or
@@ -113,10 +120,11 @@ export default function PlanEditor({ child, courses }) {
           <input type="number" min="1" step="1" value={slot.config.lesson_number ?? ''} onChange={event => setConfig(index, { lesson_number: event.target.value })} /></label>}
         {slot.kind === 'rotate' && <div className="plan-rotate">
           <span className="plan-slot-note">Courses to rotate (missing ones are skipped)</span>
-          {[...courseChoices, ...[...new Set(slot.config.courses || [])].filter(s => !courseChoices.some(c => c.slug === s)).map(s => ({ slug: s, title: `${s} (not added yet)` }))].map(course =>
-            <label className="plan-check" key={course.slug}><input type="checkbox" checked={(slot.config.courses || []).includes(course.slug)}
-              onChange={event => replaceConfig(index, event.target.checked ? { ...slot.config, courses: [...(slot.config.courses || []), course.slug] } : unpair({ ...slot.config, courses: (slot.config.courses || []).filter(s => s !== course.slug) }, course.slug))} />{course.title}</label>)}
-          {[...new Set(slot.config.courses || [])].filter(slug => PRACTICE_PARTNERS[slug] || slot.config.pairs?.[slug]).map(slug => {
+          {[...courseChoices, ...rotationCourses(slot.config.courses).filter(s => !courseChoices.some(c => c.slug === s)).map(s => ({ slug: s, title: `${s} (not added yet)` }))].map(course =>
+            <label className="plan-check" key={course.slug}><input type="checkbox" checked={rotationCourses(slot.config.courses).includes(course.slug)}
+              onChange={event => replaceConfig(index, event.target.checked ? { ...slot.config, courses: [...(slot.config.courses || []), course.slug] } : dropCourse(slot.config, course.slug))} />{course.title}</label>)}
+          {(slot.config.courses || []).some(isGroup) && <span className="plan-slot-note">Courses grouped on one day take turns there, one a day, skipping finished ones.</span>}
+          {[...new Set((slot.config.courses || []).filter(entry => !isGroup(entry)))].filter(slug => PRACTICE_PARTNERS[slug] || slot.config.pairs?.[slug]).map(slug => {
             const partner = slot.config.pairs?.[slug] || PRACTICE_PARTNERS[slug]
             const title = s => courses.find(c => c.slug === s)?.title || s
             return <label className="plan-check" key={`pair-${slug}`}><input type="checkbox" checked={Boolean(slot.config.pairs?.[slug])} data-testid={`pair-${child.name}-${index + 1}-${slug}`}
