@@ -53,7 +53,7 @@ try {
     await page.setViewportSize(SIZES.wide)
   }
 
-  await page.goto(`${base}/parent`)
+  await page.goto(`${base}/parent/family`)
   await page.evaluate(() => {
     localStorage.clear()
     localStorage.setItem('fixture:grade2', '1')

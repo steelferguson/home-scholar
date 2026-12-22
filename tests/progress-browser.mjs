@@ -178,7 +178,7 @@ async function finishKidLesson(preview, page) {
   for (let step = 0; step < 30; step++) {
     const next = preview.getByTestId('kid-next')
     for (let tries = 0; tries < 120 && await next.getAttribute('data-locked') === 'yes'; tries++) {
-      const buttons = preview.locator('main button:enabled')
+      const buttons = preview.locator('main button:enabled:not([data-hear-word])') // not the words he can tap to hear
       const count = await buttons.count()
       if (count) await buttons.nth(tries % count).click({ timeout: 1000 }).catch(() => {})
       await page.waitForTimeout(30)
