@@ -5,7 +5,7 @@ export const SECTIONS = [
   { id: 'today', path: '/parent', nav: 'Today', title: 'Today', main: true, perChild: true },
   { id: 'week', path: '/parent/week', nav: 'This week', title: 'This week', lead: 'The week in one page: what got done, what is new, and what to do next.', main: true, perChild: true },
   { id: 'review', path: '/parent/review', nav: 'Review', title: 'Review work', main: true },
-  { id: 'progress', path: '/parent/progress', nav: 'Progress', title: 'Progress', lead: 'How each subject is coming along over time.', main: true, perChild: true },
+  { id: 'progress', path: '/parent/progress', nav: 'Progress', title: 'Progress', lead: 'Where each child is in every subject, what comes next, and the answers.', main: true, perChild: true },
   { id: 'plan', path: '/parent/plan', nav: 'Plan', title: 'Daily plans', lead: 'Each child’s day is built from a plan template the first time it is opened. Coins (🪙) mark steps that pay.', perChild: true },
   { id: 'reports', path: '/parent/reports', nav: 'Reports', title: 'Reports', lead: 'The weekly report, skills covered, math facts, records to keep, and settings.', perChild: true },
   { id: 'checkups', path: '/parent/checkups', nav: 'Check-ups', title: 'Check-ups and fluency' },

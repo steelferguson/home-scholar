@@ -164,3 +164,6 @@
   .pd-main > *, .pd-main > .family-panel { max-width: none; }
   body:has(.parent-report) .pd-title { display: none; }
 }
+
+/* The section title above already says Progress. */
+.pd-shell .parent-progress .pg-head { display: none; }
