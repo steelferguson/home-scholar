@@ -130,13 +130,15 @@ export default function ReadingPassage({ content, onExit, onFinish, waitForSave 
       </div>}
       {(question.type === 'choice' || question.type === 'vocab_context') && <ChoiceAnswer question={question} state={state} missed={missed} onCheck={check} />}
       {question.type === 'in_text' && <InTextAnswer question={question} state={state} missed={missed} onCheck={check} />}
+      {/* His order was cleared, so say why right where he looks. */}
+      {question.type === 'sequence' && state === 'retry' && <Feedback question={question} state={state} passage={content.passage} onLook={() => setLookBack(true)} />}
       {question.type === 'sequence' && <SequenceAnswer question={question} state={state} onCheck={check} />}
       {question.type === 'short_response' && <ShortResponse onSave={text => { session.answer(text); advance() }} />}
 
-      <Feedback question={question} state={state} passage={content.passage} revealSentence={revealSentence} onLook={() => setLookBack(true)} onNext={advance} />
+      {!(question.type === 'sequence' && state === 'retry') && <Feedback question={question} state={state} passage={content.passage} revealSentence={revealSentence} onLook={() => setLookBack(true)} onNext={advance} />}
     </main>
 
-    {lookBack && <LookBack content={content} glossary={glossary} highlight={highlight} reveal={revealSentence} retry={state === 'retry'} onClose={() => setLookBack(false)} />}
+    {lookBack && <LookBack content={content} glossary={glossary} highlight={highlight} reveal={revealSentence} retry={state === 'retry'} check={question.type === 'in_text'} onClose={() => setLookBack(false)} />}
   </div>
 }
 
@@ -219,7 +221,9 @@ function Feedback({ question, state, passage, revealSentence, onLook, onNext }) 
   </div>
   if (state === 'retry') {
     if (question.type === 'find_evidence') return null // the picker shows its own hint
-    const where = evidenceParagraph(question) ? 'Look back at the yellow part of the text, then try once more.'
+    const where = question.type === 'sequence' ? 'Look back at the text. What happened first? Then try once more.'
+      : question.type === 'in_text' ? 'Read the yellow part again. Does it say that? Then try once more.'
+      : evidenceParagraph(question) ? 'Look back at the yellow part of the text, then try once more.'
       : 'Look back at the text, then try once more.'
     return <div className="rounded-2xl bg-white/15 p-4 flex flex-col sm:flex-row items-center gap-3" role="status">
       <p className="text-xl font-bold flex-1 text-center sm:text-left">Not quite. {where}</p>
@@ -239,8 +243,10 @@ function Feedback({ question, state, passage, revealSentence, onLook, onNext }) 
 }
 
 // The passage, one tap away during questions. After a miss, the paragraph
-// holding the evidence is yellow and scrolled into view.
-export function LookBack({ content, glossary, highlight, reveal, retry, onClose }) {
+// holding the evidence is yellow and scrolled into view. check: the question is
+// "Does the text say this?", where the answer may be that it does not, so the
+// yellow part is a place to check, not where the answer sits.
+export function LookBack({ content, glossary, highlight, reveal, retry, check = false, onClose }) {
   useEffect(() => {
     const before = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -249,7 +255,7 @@ export function LookBack({ content, glossary, highlight, reveal, retry, onClose 
   return <div className="fixed inset-0 z-30 bg-purple-900/70 flex justify-center" role="dialog" aria-modal="true" aria-label="The text">
     <div className="w-full max-w-2xl h-full flex flex-col bg-amber-50 text-stone-900 sm:my-4 sm:h-auto sm:rounded-3xl shadow-2xl overflow-hidden">
       <div className="flex items-center justify-between gap-3 px-4 py-3 bg-white border-b border-amber-200">
-        <p className="text-lg font-bold text-purple-900">{retry && highlight ? 'The answer is in the yellow part.' : content.title}</p>
+        <p className="text-lg font-bold text-purple-900">{retry && highlight ? (check ? 'Read the yellow part. Does it say that?' : 'The answer is in the yellow part.') : content.title}</p>
         <button type="button" onClick={onClose} className="shrink-0 bg-purple-700 text-white font-extrabold text-lg rounded-full px-5 py-3">Back to the question</button>
       </div>
       <div className="flex-1 overflow-y-auto p-6 sm:p-8">

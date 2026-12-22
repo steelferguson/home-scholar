@@ -44,6 +44,7 @@
       ],
       "answer": 1,
       "explain": "- means take away.",
+      "hint": "Look back at 8 - 3 = 5. Did we get more or less?",
       "skill": "facts.sub.meaning",
       "say": "What does - mean?"
     },
@@ -68,6 +69,7 @@
       "question": "10 - 4 = ?",
       "answer": 6,
       "explain": "6 fish are left.",
+      "hint": "Start at 10. Count back 4: 9, 8, ...",
       "skill": "facts.sub.meaning",
       "say": "10 - 4 = ?"
     },
@@ -94,6 +96,7 @@
       "question": "9 - 5 = ?",
       "answer": 4,
       "explain": "4 are left.",
+      "hint": "Start at 9. Count back 5: 8, 7, ...",
       "skill": "facts.sub.meaning",
       "say": "9 - 5 = ?"
     },
@@ -125,6 +128,7 @@
       ],
       "answer": 2,
       "explain": "Take away all of them and 0 are left.",
+      "hint": "She had 6. She gave away every one.",
       "skill": "facts.sub.meaning",
       "say": "Mia has 6 stickers. She gives away all 6. How many are left?"
     },

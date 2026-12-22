@@ -114,6 +114,7 @@ export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onS
         goTo={goTo}
         isCompleted={isCompleted}
         onMarkComplete={onMarkComplete}
+        memoryKey={profileId ? `kid-lesson:${profileId}:${lesson.id}` : null}
         onExit={onExit}
         onSkillResults={results => reportSkills(profileId, lesson.id, results)}
         log={{

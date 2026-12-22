@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* An iPad on its side: wide but short. Kid lessons use it to go side by side
+   so the answer buttons never hide under the Next bar. */
+@custom-variant wide (@media (min-width: 900px) and (max-height: 850px));
+
 /* Typography plugin wraps inline code in literal backticks by default */
 .prose code::before,
 .prose code::after {

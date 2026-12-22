@@ -55,5 +55,6 @@ export default function WritingPromptLesson({ lesson, onExit, onComplete, finish
   if (!content) return <div className={shell}><div className="text-3xl animate-bounce">✏️ Loading...</div></div>
 
   return <WritingPrompt content={content} onExit={onExit} onFinish={onFinish}
-    waitForSave={Boolean(finishPlan || freeFinish)} allowReplay={!finishPlan || Boolean(extraPractice)} pieces={pieces} />
+    waitForSave={Boolean(finishPlan || freeFinish)} allowReplay={!finishPlan || Boolean(extraPractice)} pieces={pieces}
+    draftKey={profileId ? `writing-draft:${profileId}:${lesson.id}` : undefined} />
 }

@@ -44,6 +44,7 @@ export function placeInDirection(mapId, ofId, dir) {
 export function nameOfHit(mapId, hit) {
   const map = getMap(mapId)
   if (hit === 'title') return `the title: ${map.title}`
+  if (hit === 'legend') return 'the legend'
   if (hit.startsWith('compass:')) return `${DIRECTIONS[hit.slice(8)]}`
   if (hit.startsWith('legend:')) return KINDS[hit.slice(7)] || hit.slice(7)
   if (hit.startsWith('place:')) return map.places.find(p => `place:${p.id}` === hit)?.name ?? ''

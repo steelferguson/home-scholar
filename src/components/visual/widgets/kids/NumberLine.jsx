@@ -4,7 +4,7 @@ import { tapProps } from './tap'
 import { KidButton, Sentence, WidgetBox } from './ui'
 
 const PAD = 28
-const MIN_SPACING = 30
+const MIN_SPACING = 24 // 0 to 20 fits an iPad without scrolling
 const LINE_Y = 150
 
 // A frog hops along a number line. Each hop is drawn as an arc with its

@@ -250,6 +250,9 @@ function ReadingSection({ section, results, header, exitButton, gotIt, locked, l
   }, [lesson, section, loadPassage])
   const content = loaded.lesson === lesson ? loaded.content : null
   const questions = useMemo(() => checkQuestions(content), [content])
+  // Each question starts at its top (he has just scrolled down a passage).
+  const answered = reading ? reading.answers.length : -1
+  useEffect(() => { window.scrollTo(0, 0) }, [lesson, answered])
 
   if (loaded.lesson === lesson && loaded.failed) return <div className={shells.reading}>{header}
     <main className="flex-1 flex flex-col items-center justify-center gap-5 px-6 text-center">

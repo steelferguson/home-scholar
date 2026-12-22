@@ -45,7 +45,9 @@ adult player, only bigger, and adds one type:
 
 The child types the answer on the big keypad (`components/math/Keypad.jsx`,
 two digits, so answers are 0 to 99). After one miss the `hint` shows; after
-two misses the answer shows and the child types it to go on. Steps of an
+two misses the answer shows and the child types it to go on. A `quiz` step
+takes a `hint` too: it shows after a wrong tap, so write what to look at, not
+the answer. Steps of an
 unknown type show a friendly "needs a newer app" note and never lock Next.
 
 ## The goal contract
@@ -54,7 +56,7 @@ A step can hold the Next button until the child has done something.
 
 | Step | Next unlocks when |
 |---|---|
-| `quiz` | the right choice is tapped (wrong choices wiggle and dim) |
+| `quiz` | the right choice is tapped (a wrong choice is crossed out and the `hint` shows) |
 | `number` | the right number is typed |
 | `widget` with a `goal` this app knows | the widget's state meets the goal |
 | anything else | at once (never locked) |
@@ -75,7 +77,8 @@ How it works:
    asks that widget's logic module `goalMet(goal, state)`.
 3. Once met, the step stays unlocked (undoing does not relock it, and going
    Back and forward keeps it open). A "Great job!" line shows.
-4. Tapping a locked Next wiggles it, shows the `hint` and reads it aloud.
+4. Tapping a locked Next wiggles it and shows the `hint`. It is read aloud only
+   in lessons that use `say` (reading lessons never speak).
 5. `isGated(step)` is false when the widget id or goal type is unknown to
    this app version, so newer content can never soft-lock an older app.
 

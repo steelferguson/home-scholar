@@ -4,7 +4,7 @@ export default function RewardBar({ coins, streak, onExit }) {
       <button
         disabled={!onExit}
         onClick={onExit}
-        className="bg-white/20 hover:bg-white/30 text-white rounded-full w-10 h-10 text-xl font-bold"
+        className="bg-white/20 hover:bg-white/30 text-white rounded-full w-12 h-12 text-xl font-bold"
         aria-label="Exit"
       >
         ✕

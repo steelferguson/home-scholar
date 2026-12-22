@@ -10,6 +10,16 @@ const shell = 'min-h-screen bg-gradient-to-b from-orange-400 to-rose-600 text-wh
 const bigButton = 'bg-yellow-300 hover:bg-yellow-200 text-rose-950 text-2xl font-extrabold rounded-full px-10 py-4 shadow-xl transition active:scale-95'
 const quietButton = 'text-white font-bold text-lg underline underline-offset-4 px-4 py-3'
 
+// His plan and typed words are kept on the device until he finishes, so a
+// tapped X or a closed app never loses them.
+function readDraft(key) {
+  try { const saved = key && JSON.parse(localStorage.getItem(key)); return saved && typeof saved === 'object' ? saved : {} } catch { return {} }
+}
+function writeDraft(key, value) {
+  if (!key) return
+  try { if (value) localStorage.setItem(key, JSON.stringify(value)); else localStorage.removeItem(key) } catch { /* private mode */ }
+}
+
 // A writing prompt: read it -> plan (optional) -> write on paper (default) or
 // type it -> tick the checklist -> done. Never graded and never blocked; the
 // parent reads it later in the review queue. Presentational: no Supabase here,
@@ -25,11 +35,13 @@ const quietButton = 'text-white font-bold text-lg underline underline-offset-4 p
 //   pieces       for `"revise": "own"` prompts: his earlier typed pieces
 //                [{ id, title, body }] to pick one to make better (optional;
 //                without them he finds a piece on paper)
-export default function WritingPrompt({ content, onExit, onFinish, waitForSave = false, allowReplay = true, pieces = [] }) {
-  const [screen, setScreen] = useState('prompt') // prompt | plan | write | check | done
-  const [plan, setPlan] = useState(() => plannerFor(content).map(() => ''))
-  const [mode, setMode] = useState('paper') // paper | typed
-  const [body, setBody] = useState('')
+//   draftKey     where to keep his unfinished words on this device (optional)
+export default function WritingPrompt({ content, onExit, onFinish, waitForSave = false, allowReplay = true, pieces = [], draftKey }) {
+  const [kept] = useState(() => readDraft(draftKey))
+  const [screen, setScreen] = useState(['plan', 'write', 'check'].includes(kept.screen) ? kept.screen : 'prompt') // prompt | plan | write | check | done
+  const [plan, setPlan] = useState(() => plannerFor(content).map((_, i) => String(kept.plan?.[i] ?? '')))
+  const [mode, setMode] = useState(kept.mode === 'typed' ? 'typed' : 'paper') // paper | typed
+  const [body, setBody] = useState(typeof kept.body === 'string' ? kept.body : '')
   const [checked, setChecked] = useState(() => checklistFor(content).map(() => false))
   const [save, setSave] = useState({ status: 'idle', earned: null })
   const [chosen, setChosen] = useState(null) // id of the earlier piece he is making better
@@ -39,6 +51,9 @@ export default function WritingPrompt({ content, onExit, onFinish, waitForSave =
   const examples = examplesFor(content)
 
   useEffect(() => { window.scrollTo(0, 0) }, [screen])
+  // Keep the draft while he works; it goes away once the piece is saved.
+  const saved = save.status === 'done'
+  useEffect(() => { writeDraft(draftKey, saved || (screen === 'prompt' && !body && plan.every(box => !box)) ? null : { screen: screen === 'done' ? 'check' : screen, plan, mode, body }) }, [draftKey, saved, screen, plan, mode, body])
 
   const finish = async () => {
     const record = workItemFor(content, { mode, body, plan, checked, draft: draftText })
@@ -134,7 +149,7 @@ export default function WritingPrompt({ content, onExit, onFinish, waitForSave =
     return <div className={shell}>{header}
       <main className="flex-1 w-full max-w-2xl mx-auto px-4 pb-10 flex flex-col gap-4">
         <details className="rounded-2xl bg-white/15 px-4 py-3">
-          <summary className="text-lg font-bold cursor-pointer">The prompt{filled.length ? ' and your plan' : ''}</summary>
+          <summary className="min-h-11 content-center text-lg font-bold cursor-pointer">The prompt{filled.length ? ' and your plan' : ''}</summary>
           <p className="text-xl mt-2">{content.prompt}</p>
           {content.starter && <p className="text-xl italic mt-2">{content.starter}</p>}
           {draftText && mode === 'typed' && <p className="text-xl mt-2 whitespace-pre-line"><b>The draft:</b> {draftText}</p>}

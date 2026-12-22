@@ -11,7 +11,7 @@ const keyProps = (press, key) => ({
   style: { touchAction: 'manipulation', WebkitUserSelect: 'none', userSelect: 'none' },
 })
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✓']
-const keyClass = (key) => `h-14 sm:h-20 rounded-2xl text-3xl sm:text-4xl font-extrabold shadow-md active:translate-y-0.5 active:bg-yellow-100 disabled:opacity-40 ${key === '✓' ? 'bg-yellow-300 text-teal-900' : 'bg-white text-teal-900'}`
+const keyClass = (key) => `h-14 sm:h-20 wide:h-16 rounded-2xl text-3xl sm:text-4xl font-extrabold shadow-md active:translate-y-0.5 active:bg-yellow-100 disabled:opacity-40 ${key === '✓' ? 'bg-yellow-300 text-teal-900' : 'bg-white text-teal-900'}`
 
 // The Math Facts keypad, with room for numbers up to 1,200 (Keypad stops at two digits).
 export function NumberPad({ value, onChange, onSubmit, maxLength = 4, disabled }) {
@@ -21,7 +21,7 @@ export function NumberPad({ value, onChange, onSubmit, maxLength = 4, disabled }
     else if (key === '✓') { if (value !== '') onSubmit() }
     else if (value.length < maxLength) onChange(value === '0' ? key : value + key)
   }
-  return <div className="grid grid-cols-3 gap-2.5 sm:gap-3 w-full max-w-sm" role="group" aria-label="Number keypad">
+  return <div className="grid grid-cols-3 gap-2.5 sm:gap-3 wide:gap-2 w-full max-w-sm" role="group" aria-label="Number keypad">
     {KEYS.map((key) => <button key={key} {...keyProps(press, key)} disabled={disabled || (key === '✓' && value === '')}
       aria-label={key === '⌫' ? 'Delete' : key === '✓' ? 'Check answer' : key} className={keyClass(key)}>{key}</button>)}
   </div>
@@ -33,9 +33,12 @@ export function TimePad({ value, onChange, onSubmit, disabled }) {
   const { hour = '', minute = '', field = 'hour' } = value
   const set = (patch) => onChange({ hour, minute, field, ...patch })
   const ready = Number(hour) >= 1 && Number(hour) <= 12 && minute.length === 2 && Number(minute) < 60
+  // "1 0 5" for 1:05 lands as 10:5_ (the 1 waits for a 10, 11 or 12). Then ✓
+  // shows it as 1:05, and the next ✓ sends it; he is never stuck.
+  const early = hour.length === 2 && minute.length === 1
   const press = (key) => {
     if (disabled) return
-    if (key === '✓') { if (ready) onSubmit(); return }
+    if (key === '✓') { if (ready) onSubmit(); else if (early) set({ hour: hour[0], minute: hour[1] + minute }); return }
     if (key === '⌫') {
       if (field === 'minute' && minute) set({ minute: minute.slice(0, -1) })
       else if (field === 'minute') set({ field: 'hour', hour: hour.slice(0, -1) })
@@ -57,8 +60,8 @@ export function TimePad({ value, onChange, onSubmit, disabled }) {
     <div className="flex items-center gap-2" data-testid="time-entry">
       {box('hour', hour, 'w-24')}<span className="text-5xl font-black">:</span>{box('minute', minute, 'w-28')}
     </div>
-    <div className="grid grid-cols-3 gap-2.5 sm:gap-3 w-full" role="group" aria-label="Time keypad">
-      {KEYS.map((key) => <button key={key} {...keyProps(press, key)} disabled={disabled || (key === '✓' && !ready)}
+    <div className="grid grid-cols-3 gap-2.5 sm:gap-3 wide:gap-2 w-full" role="group" aria-label="Time keypad">
+      {KEYS.map((key) => <button key={key} {...keyProps(press, key)} disabled={disabled || (key === '✓' && !ready && !early)}
         aria-label={key === '⌫' ? 'Delete' : key === '✓' ? 'Check answer' : key} className={keyClass(key)}>{key}</button>)}
     </div>
   </div>

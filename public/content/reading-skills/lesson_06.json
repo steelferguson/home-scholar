@@ -28,6 +28,7 @@
       ],
       "answer": 1,
       "explain": "Next he waited for it to boil. Then he dropped in the noodles.",
+      "hint": "Find the word boil. What comes next?",
       "skill": "info.order"
     },
     {
@@ -44,6 +45,7 @@
       ],
       "answer": 1,
       "explain": "After lunch means lunch came first.",
+      "hint": "After lunch means lunch was already over.",
       "skill": "info.order"
     },
     {
@@ -92,6 +94,7 @@
       ],
       "answer": 2,
       "explain": "Finally means last.",
+      "hint": "Which word sounds like finish?",
       "skill": "info.order"
     },
     {
@@ -104,6 +107,7 @@
       ],
       "answer": 0,
       "explain": "A retell tells what happened, in order. Adding new parts would be making it up.",
+      "hint": "Remember: only tell what the text says.",
       "skill": "comp.retell"
     },
     {

@@ -69,7 +69,7 @@ function SpellStep({ step, returning, counter, prompt, apostrophe, keyboard, onN
       <p className="text-lg font-bold text-orange-800">Look at the word. Then hide it and spell it.</p>
       <p className="text-6xl font-extrabold tracking-wide" data-testid="peek-word">{step.word}</p>
       <p className="text-xl">{step.sentence}</p>
-      <button type="button" onClick={() => setPeek(false)} className="bg-orange-500 text-white text-2xl font-extrabold rounded-full px-10 py-3 shadow-lg">Hide it</button>
+      <button type="button" onClick={() => setPeek(false)} className="bg-orange-700 text-white text-2xl font-extrabold rounded-full px-10 py-3 shadow-lg">Hide it</button>
     </div> : <>
       {audio && <button type="button" onClick={() => sayWord(step)} data-testid="hear"
         className="self-center flex items-center gap-3 bg-white text-orange-800 rounded-full pl-5 pr-7 py-3 text-2xl font-extrabold shadow-lg active:scale-95">
@@ -103,7 +103,7 @@ function SpellingFix({ word, result, returning, onNext }) {
         className={`w-12 h-14 sm:w-14 sm:h-16 flex items-center justify-center rounded-xl text-4xl font-extrabold ${result.wrong.includes(i) ? 'bg-yellow-300 ring-4 ring-yellow-400 text-orange-950' : 'bg-white text-stone-800 shadow'}`}>{letter}</span>)}
     </div>
     <p className="text-lg">{result.wrong.length ? 'Look at the yellow letters. ' : ''}{returning ? 'Keep it in mind for next time.' : 'You will spell it again soon.'}</p>
-    <button type="button" onClick={onNext} autoFocus data-testid="next" className="bg-orange-500 text-white text-2xl font-extrabold rounded-full px-12 py-3 shadow-lg">Got it</button>
+    <button type="button" onClick={onNext} autoFocus data-testid="next" className="bg-orange-700 text-white text-2xl font-extrabold rounded-full px-12 py-3 shadow-lg">Got it</button>
   </div>
 }
 
@@ -266,7 +266,11 @@ export function AbcOrderActivity({ activity, rng, track, onProgress, onDone }) {
 
 function AbcStep({ step, counter, prompt, rng, onNext }) {
   const answer = useMemo(() => abcSorted(step.words), [step])
-  const [cards] = useState(() => scramble(step.words, rng))
+  const [cards] = useState(() => {
+    const mixed = scramble(step.words, rng)
+    // Never deal them already in ABC order.
+    return mixed.length > 1 && mixed.every((word, i) => word === answer[i]) ? [...mixed.slice(1), mixed[0]] : mixed
+  })
   const [placed, setPlaced] = useState([])
   const [strikes, setStrikes] = useState(0) // wrong taps at this position
   const [missedAny, setMissedAny] = useState(false)

@@ -58,7 +58,7 @@
       "id": "q2",
       "type": "in_text",
       "skill": "comp.evidence",
-      "statement": "Nora made a shadow cat on the blanket.",
+      "statement": "Nora's wobbly shadow animal was a cat.",
       "answer": "no",
       "evidence": "p3.s3"
     },

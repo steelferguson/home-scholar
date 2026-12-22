@@ -88,7 +88,7 @@ function KidQuiz({ step, onSolved, onAnswer }) {
     if (i === step.answer) { setRight(true); onSolved?.() } else if (!wrong.includes(i)) setWrong([...wrong, i])
   }
   const short = choices.every(c => String(c).length <= 12)
-  return <div className="flex flex-col gap-4">
+  return <div className="flex flex-col gap-4 wide:gap-3">
     <KidMarkdown md={step.md} />
     <p className="text-2xl font-extrabold text-slate-800 sm:text-3xl">{step.question}</p>
     <Big text={step.big} />
@@ -99,13 +99,13 @@ function KidQuiz({ step, onSolved, onAnswer }) {
         return <button key={i} type="button" data-choice={i} onClick={() => choose(i)} disabled={right && !isRight}
           style={{ touchAction: 'manipulation' }}
           className={`min-h-16 rounded-2xl border-4 px-4 py-3 text-2xl font-extrabold transition active:translate-y-1 ${short ? 'text-center' : 'text-left'}
-            ${isRight ? 'border-emerald-500 bg-emerald-100 text-emerald-900' : isWrong ? 'border-slate-200 bg-slate-100 text-slate-400' : 'border-sky-200 bg-white text-slate-800 shadow-[0_4px_0_#BAE6FD]'}
+            ${isRight ? 'border-emerald-500 bg-emerald-100 text-emerald-900' : isWrong ? 'border-slate-200 bg-slate-100 text-slate-500 line-through' : 'border-sky-200 bg-white text-slate-800 shadow-[0_4px_0_#BAE6FD]'}
             ${isWrong && last === i ? 'animate-shake' : ''}`}>{c}</button>
       })}
     </div>
     <div aria-live="polite" className="min-h-8 text-xl font-bold">
       {right && <p className="text-emerald-700">Yes! {step.explain}</p>}
-      {!right && last !== null && <p className="text-amber-700">Not quite. Try again!</p>}
+      {!right && last !== null && <p className="text-amber-700">Not quite. {step.hint || 'Read it again and try another one.'}</p>}
     </div>
   </div>
 }
@@ -122,7 +122,8 @@ function KidNumber({ step, onSolved, onAnswer }) {
     onAnswer?.(Number(typed) === step.answer)
     if (Number(typed) === step.answer) { setRight(true); onSolved?.() } else { setMisses(m => m + 1); setShake(s => s + 1); setTyped('') }
   }
-  return <div className="flex flex-col items-center gap-4">
+  return <div className={`flex flex-col items-center gap-4 ${right ? '' : 'wide:grid wide:grid-cols-2 wide:items-center wide:gap-8'}`}>
+    <div className="flex w-full flex-col items-center gap-4">
     <div className="w-full"><KidMarkdown md={step.md} /></div>
     <p className="w-full text-2xl font-extrabold text-slate-800 sm:text-3xl">{step.question}</p>
     <Big text={step.big} />
@@ -133,6 +134,7 @@ function KidNumber({ step, onSolved, onAnswer }) {
       {right && <p className="text-emerald-700">Yes! {step.explain}</p>}
       {!right && misses === 1 && <p className="text-amber-700">Not quite. {step.hint || 'Look again and try once more.'}</p>}
       {!right && misses >= 2 && <p className="text-amber-700">It is {step.answer}. Type {step.answer} to go on.</p>}
+    </div>
     </div>
     {!right && <Keypad value={typed} onChange={setTyped} onSubmit={check} />}
   </div>

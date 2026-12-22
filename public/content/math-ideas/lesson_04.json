@@ -49,6 +49,7 @@
       ],
       "answer": 0,
       "explain": "5 tens is 50. 50 and 2 is 52.",
+      "hint": "Count 5 tens: 10, 20, 30, 40, 50. Then add 2 ones.",
       "skill": "add2.place-value",
       "say": "What number is 5 tens and 2 ones?"
     },
@@ -86,6 +87,7 @@
       "question": "2 tens and 3 tens. How many tens now?",
       "answer": 5,
       "explain": "2 tens + 3 tens = 5 tens.",
+      "hint": "Count the tens. Start at 2, then 3 more.",
       "skill": "add2.place-value",
       "say": "2 tens and 3 tens. How many tens now?"
     },
@@ -94,6 +96,7 @@
       "question": "21 + 34 = ?",
       "answer": 55,
       "explain": "5 tens and 5 ones is 55.",
+      "hint": "Tens first: 2 + 3. Then ones: 1 + 4.",
       "skill": "add2.place-value",
       "say": "21 + 34 = ?"
     },
@@ -125,6 +128,7 @@
       "question": "43 + 25 = ?",
       "answer": 68,
       "explain": "6 tens and 8 ones is 68.",
+      "hint": "Tens first: 4 + 2. Then ones: 3 + 5.",
       "skill": "add2.place-value",
       "say": "43 + 25 = ?"
     },
@@ -138,6 +142,7 @@
       ],
       "answer": 1,
       "explain": "4 tens and 3 tens make 7 tens. That is 70.",
+      "hint": "4 tens and 3 more tens. How many tens is that?",
       "skill": "add2.place-value",
       "say": "Which is the same as 40 + 30?"
     },

@@ -87,6 +87,7 @@
       ],
       "answer": 1,
       "explain": "The word I is always a capital, and it starts the sentence.",
+      "hint": "Look at the word I.",
       "skill": "gram.capitals",
       "say": "Which one is right? i like tacos. or I like tacos.?"
     },
@@ -100,6 +101,7 @@
       ],
       "answer": 0,
       "explain": "We is the first word, so it needs a capital: We.",
+      "hint": "Look at the first word.",
       "skill": "gram.capitals",
       "say": "Which word needs a capital? \"we went to the zoo.\" we, went, or zoo?"
     },
@@ -112,6 +114,7 @@
       ],
       "answer": 0,
       "explain": "Months start with a capital letter.",
+      "hint": "Look at the name of the month.",
       "skill": "gram.capitals",
       "say": "Which one is right? My birthday is in August. or My birthday is in august.?"
     },

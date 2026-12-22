@@ -18,6 +18,7 @@
     },
     {
       "type": "quiz",
+      "md": "> Cactus plants are made for dry places. Their thick stems hold water. Sharp spines keep animals from biting them. Long roots spread out to soak up rain.",
       "question": "Which one is a DETAIL from the cactus text?",
       "choices": [
         "Thick stems hold water.",
@@ -26,6 +27,7 @@
       ],
       "answer": 0,
       "explain": "It is one small fact. Rain forests are not in the text at all.",
+      "hint": "A detail is one small fact. The main idea is what it is all about.",
       "skill": "info.central_idea"
     },
     {
@@ -73,6 +75,7 @@
       ],
       "answer": 2,
       "explain": "A title often tells the main idea. \"Frogs Are Green\" is only one detail.",
+      "hint": "Which title tells about growing?",
       "skill": "info.central_idea"
     },
     {
@@ -86,10 +89,12 @@
       ],
       "answer": 2,
       "explain": "Hot summers is one detail. The text never says storms are scary.",
+      "hint": "Which one fits all four sentences?",
       "skill": "info.central_idea"
     },
     {
       "type": "quiz",
+      "md": "> Cactus plants are made for dry places. Their thick stems hold water. Sharp spines keep animals from biting them. Long roots spread out to soak up rain.",
       "question": "Main idea or detail? \"Sharp spines keep animals from biting a cactus.\"",
       "choices": [
         "Main idea",
@@ -97,6 +102,7 @@
       ],
       "answer": 1,
       "explain": "It tells one small fact about cactus plants, so it is a detail.",
+      "hint": "Is it one small fact, or what the whole text is about?",
       "skill": "info.central_idea"
     },
     {

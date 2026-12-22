@@ -34,6 +34,7 @@
       "question": "How many blue did you add to make 10?",
       "answer": 3,
       "explain": "7 + 3 = 10.",
+      "hint": "Start at 7. Count up to 10. How many did you count?",
       "skill": "facts.add.make10",
       "say": "How many blue did you add to make 10?",
       "big": "7 + ? = 10"
@@ -83,6 +84,7 @@
       ],
       "answer": 1,
       "explain": "2 + 8 = 10. They are ten buddies.",
+      "hint": "Add each pair. Which one gets to 10?",
       "skill": "facts.add.make10",
       "say": "Which pair makes 10?"
     },
@@ -144,6 +146,7 @@
       ],
       "answer": 1,
       "explain": "Move 1 from the 6 to the 9. Now it is 10 + 5.",
+      "hint": "Give 1 from the 6 to the 9. What is left of the 6?",
       "skill": "facts.add.make10",
       "say": "9 + 6 is the same as..."
     },
