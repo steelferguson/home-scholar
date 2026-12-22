@@ -396,7 +396,7 @@ async function playVisual(w, content, { log = true, upTo = Infinity } = {}) {
       await page.getByTestId('investigation-saved').waitFor()
       await w.snap('science log saved')
     }
-    if (String(step.skill || '').startsWith('gram.') && await page.locator('main').getByRole('button', { name: 'Hear it' }).count()) w.note(`step ${at}: a grammar question can be read out loud`)
+    if (String(step.skill || '').startsWith('gram.') && await page.locator('main').getByRole('button', { name: 'Hear it', exact: true }).count()) w.note(`step ${at}: a grammar question can be read out loud`)
     if (content?.unit === 'Reading Detective' && (await spoken()).length) w.note(`step ${at}: a reading lesson spoke out loud`)
     if (!(await unlocked(page))) throw new Error(`step ${at} (${step.widget || step.type}) never unlocked Next`)
     if (at === 3) await w.turn()
