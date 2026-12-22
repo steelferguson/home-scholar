@@ -3,6 +3,7 @@
 // child_screen_time_today, with believable sample weeks for Rush. Pure at
 // import, so tests/report.test.js can use sampleWeekReport() under node.
 //   localStorage 'fixture:report' = 'missing'  every report RPC fails (script not run)
+//   localStorage 'fixture:semester' = 'missing'  semester dates are refused (scripts/setup_semester.sql not run)
 import { addDays, chicagoDate } from '../../src/lib/skills.js'
 
 const IDEAS = ['What Adding Means', 'Make Ten', 'Adding on a Number Line', 'Adding Tens and Ones', 'Regrouping: Trade Ten Ones for a Ten',
@@ -146,6 +147,7 @@ export function reportRpc(name, args) {
   if (name === 'child_settings_get') return { data: readSettings(id) }
   if (name === 'child_settings_set') {
     const patch = args.p_settings || {}
+    if ('semester_start' in patch && localStorage.getItem('fixture:semester') === 'missing') return { error: { message: 'Unknown setting semester_start' } }
     const b = patch.daily_minutes_budget
     if (b !== undefined && b !== null && !(Number.isInteger(b) && b >= 10 && b <= 240)) return { error: { message: 'daily_minutes_budget must be 10 to 240 minutes, or none' } }
     const stored = JSON.parse(localStorage.getItem(settingsKey(id)) || '{}')

@@ -113,6 +113,57 @@ only the open tab, as a clean page.
 If a tab says "Reports need the database update (scripts/setup_reports.sql)",
 the database has not been updated yet; nothing is lost.
 
+## Progress and the lesson library
+
+**Progress** answers four questions: where is he in each subject, will he
+finish in time, what is in tomorrow's lesson, and what are the right answers.
+It has three tabs.
+
+### Courses and pace
+
+One card per course: lessons done, the next lesson (tap it for its answers),
+the last day one was finished, and an estimate of when the course ends. The
+estimate walks the daily plan forward, one weekday at a time, with every step
+done. Holidays, sick days and skipped steps push the date later.
+
+Set your own dates with **Change dates**. Until you do, the semester is 18
+school weeks from the first Monday on or after January 4. Saving dates needs
+`scripts/setup_semester.sql` on the database; without it the dates work until
+you leave the page.
+
+| Label | What it means |
+|---|---|
+| On pace | every lesson is done by the end date |
+| Enough for the semester | there are lessons left over, but every skill in the course comes up in time; that is fine |
+| Some practice left over | some skills will not get practice here in time, though another course teaches them |
+| Will not finish in time | some skills or idea lessons would be missed; the card says how many more days a week would fix it |
+| Every day | the same sets daily (Math Facts); nothing to finish |
+| Not in the plan | it only moves as extra practice |
+
+### Skills
+
+**What changed this week** comes first: skills newly mastered, slipped back,
+and stuck (under 70 percent first try over two weeks). Below it is every skill
+by subject and strand. Tap a state, such as **Due for review**, to see only
+those. Tap a skill for what it means, something to do at home, its Texas
+standard code, recent sessions, the next review, and the lessons that teach
+and practice it.
+
+### Lesson library
+
+- **Next school day** lists what the plan should bring next, if today's plan
+  gets done. It is an estimate; the real day is set when it is first opened.
+- Below it is every course. Search by title or skill, pick a subject, or show
+  only lessons not done yet.
+- Tap a lesson for its **parent view**: a passage with every answer and the
+  sentence that proves it, quiz answers, word lists, a writing prompt with what
+  to look for when you rate it, each step of an idea lesson, the materials for
+  a home activity, or what each part of a check-up checks. Math practice, math
+  facts and Mind Quest make new problems every time, so you see three samples;
+  **Show other samples** makes three more.
+- **Try it like (name) sees it** opens the real lesson. Nothing in it is saved,
+  paid or counted.
+
 ## The review queue
 
 Writing pieces (typed or done on paper) and typed answers to reading

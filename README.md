@@ -4,7 +4,7 @@ A web app for self-paced audio learning — language courses, music theory, and 
 
 ## Status
 
-_Last updated: 2026-12-18_
+_Last updated: 2026-12-22_
 
 **Live** (database migrated + seeded on the production Supabase project):
 - **Jett's courses** (age 5, free choice): `easy-math` (addition 0-5, ten
@@ -118,6 +118,12 @@ _Last updated: 2026-12-18_
     configurable daily plan (only Math Facts slots pay), streak, weekly quest,
     badges, reading log, fluency check, parent weekly report and records
     (`docs/PARENT_GUIDE.md`), placement check and six-week check-ups
+  - Parent progress (`src/components/family/progress/`): course pace against
+    the semester dates (`lib/planForecast.js` walks the plan), skills
+    drill-down, and a lesson library with answer keys (`lib/lessonKey.js`) and
+    a preview that records nothing. Saving semester dates needs
+    `scripts/setup_semester.sql`. Checks: `node tests/semester-db.mjs`,
+    `node tests/progress-browser.mjs`
   - Checks: `npm test` (all unit and content tests), the PGlite suites
     `node tests/<name>-db.mjs` (full-setup, daily-plan-v2, plan-order, skills,
     checkpoint, wallet, review, reports, engagement, investigation), and the browser suites
