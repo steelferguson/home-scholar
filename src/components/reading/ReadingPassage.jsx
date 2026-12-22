@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
 import EarnedBanner from '../wallet/EarnedBanner'
 import PassageText from './PassageText'
+import { GlossaryText } from '../kid/HearWord'
 import { ChoiceAnswer, InTextAnswer, SequenceAnswer, ShortResponse, WordInSentence } from './QuestionViews'
 import {
   createReadingSession, passageWordCount, IN_TEXT_OPTIONS, readingLockMs, evidenceParagraph, evidenceSentence, sentenceText,
@@ -120,7 +121,7 @@ export default function ReadingPassage({ content, onExit, onFinish, waitForSave 
     </div>}
 
     <main key={`${round}-${session.index}`} className="flex-1 w-full max-w-2xl mx-auto px-4 pb-10 flex flex-col gap-4">
-      <h1 className="text-2xl sm:text-3xl font-extrabold leading-snug drop-shadow-sm">{promptFor(question)}</h1>
+      <h1 className="text-2xl sm:text-3xl font-extrabold leading-snug drop-shadow-sm"><GlossaryText text={promptFor(question)} glossary={glossary} look="light" withMeaning={false} /></h1>
       {question.type === 'in_text' && <blockquote className="rounded-2xl bg-white text-stone-900 px-5 py-4 text-2xl font-bold shadow-md">“{question.statement}”</blockquote>}
       {question.type === 'vocab_context' && <WordInSentence passage={content.passage} word={question.word} />}
 

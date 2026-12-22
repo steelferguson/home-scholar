@@ -7,6 +7,16 @@
     "soc.civ.leaders",
     "soc.civ.voting"
   ],
+  "glossary": {
+    "citizens": "people who belong to a town, state or country",
+    "government": "the people who make the laws and run a town, state or country",
+    "leaders": "the people others follow, who help them decide",
+    "governor": "the leader of a state",
+    "president": "the leader of a country",
+    "mayor": "the leader of a town or city",
+    "capital": "the city where the leaders of a state or country work",
+    "election": "a day when people vote to pick a leader"
+  },
   "steps": [
     {
       "type": "text",

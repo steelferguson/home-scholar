@@ -6,6 +6,11 @@
   "skills": [
     "meas.length"
   ],
+  "glossary": {
+    "measure": "to find out how long or how big something is",
+    "unit": "the size you measure with, like an inch or a foot",
+    "estimate": "a smart guess about how many or how long"
+  },
   "steps": [
     {
       "type": "text",

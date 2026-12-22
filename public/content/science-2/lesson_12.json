@@ -7,6 +7,11 @@
   "skills": [
     "sci.earth.moon-stars"
   ],
+  "glossary": {
+    "moonlight": "the light we see from the moon at night",
+    "amounts": "how much there is of something",
+    "faraway": "a long way from here"
+  },
   "steps": [
     {
       "type": "text",

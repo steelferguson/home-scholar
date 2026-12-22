@@ -7,6 +7,14 @@
     "soc.geo.map-parts",
     "soc.geo.map-use"
   ],
+  "glossary": {
+    "legend": "the part of a map that tells what its little pictures mean",
+    "compass": "a tool or drawing that shows north, south, east and west",
+    "symbol": "a picture or thing that stands for something else",
+    "symbols": "pictures or things that stand for something else",
+    "title": "the name of something, like a map or a book",
+    "directions": "the ways you can go, like north or south"
+  },
   "steps": [
     {
       "type": "text",

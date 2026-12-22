@@ -6,6 +6,12 @@
   "skills": [
     "frac.name"
   ],
+  "glossary": {
+    "fourths": "4 equal parts of a whole",
+    "eighth": "one of 8 equal parts",
+    "eighths": "8 equal parts of a whole",
+    "shrink": "to get smaller"
+  },
   "steps": [
     {
       "type": "text",

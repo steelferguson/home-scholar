@@ -6,6 +6,13 @@
   "skills": [
     "soc.geo.continents-oceans"
   ],
+  "glossary": {
+    "continent": "one of the seven biggest pieces of land on Earth",
+    "continents": "the seven biggest pieces of land on Earth",
+    "Antarctica": "the icy continent at the bottom of the world",
+    "Asia": "the biggest continent",
+    "oceans": "the biggest bodies of salt water on Earth"
+  },
   "steps": [
     {
       "type": "text",

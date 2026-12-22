@@ -6,6 +6,10 @@
   "skills": [
     "gram.nouns"
   ],
+  "glossary": {
+    "noun": "a word that names a person, place, animal or thing",
+    "nouns": "words that name people, places, animals or things"
+  },
   "steps": [
     {
       "type": "text",

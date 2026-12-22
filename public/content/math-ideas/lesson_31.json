@@ -6,6 +6,9 @@
   "skills": [
     "money.count"
   ],
+  "glossary": {
+    "worth": "how much money something is equal to"
+  },
   "steps": [
     {
       "type": "text",

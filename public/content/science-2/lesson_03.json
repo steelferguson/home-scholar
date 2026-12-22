@@ -7,6 +7,14 @@
   "skills": [
     "sci.matter.heat-cool"
   ],
+  "glossary": {
+    "liquid": "something wet that flows and can be poured, like milk",
+    "opposite": "as different as can be, like hot and cold",
+    "melting": "turning from a solid into a liquid because of heat",
+    "freezing": "turning from a liquid into a solid because of cold",
+    "freezes": "turns from a liquid into a solid because of cold",
+    "firm": "hard enough to keep its shape"
+  },
   "steps": [
     {
       "type": "text",

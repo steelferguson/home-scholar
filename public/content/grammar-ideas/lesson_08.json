@@ -6,6 +6,10 @@
   "skills": [
     "gram.tense"
   ],
+  "glossary": {
+    "verbs": "words that tell what someone does",
+    "future": "the time that has not happened yet"
+  },
   "steps": [
     {
       "type": "text",

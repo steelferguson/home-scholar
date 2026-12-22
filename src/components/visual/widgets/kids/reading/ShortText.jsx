@@ -1,7 +1,10 @@
 // The short text a reading widget shows, as a "page" of sentences. When
 // onTap is given every sentence is tappable (it wraps mid-line like normal
 // text). marks: { [index]: 'found' | 'clue' | 'wrong' | 'reveal' }.
-// Nothing here speaks: the child reads the text himself.
+// The child reads the text himself. Only the lesson's glossary words speak: in
+// the text when sentences are not tappable, else as a row of buttons under it.
+import { GlossaryText, WordRow } from '../../../../kid/HearWord'
+
 const LOOK = {
   found: 'bg-emerald-200 ring-2 ring-emerald-500',
   clue: 'bg-amber-200 ring-2 ring-amber-500',
@@ -16,7 +19,7 @@ export default function ShortText({ title, sentences = [], onTap, marks = {}, sh
       {sentences.map((s, i) => {
         const look = LOOK[marks[i]] || ''
         const space = i < sentences.length - 1 ? ' ' : ''
-        if (!onTap) return <span key={i} className={`rounded-md box-decoration-clone ${look}`}>{s}{space}</span>
+        if (!onTap) return <span key={i} className={`rounded-md box-decoration-clone ${look}`}><GlossaryText text={s} />{space}</span>
         return <span key={i}>
           <span role="button" tabIndex={0} data-sentence={i} aria-pressed={marks[i] === 'found' || marks[i] === 'clue'}
             onClick={() => onTap(i)}
@@ -28,6 +31,7 @@ export default function ShortText({ title, sentences = [], onTap, marks = {}, sh
         </span>
       })}
     </p>
+    {onTap && <div className="mt-2 empty:hidden"><WordRow text={sentences.join(' ')} /></div>}
   </div>
 }
 

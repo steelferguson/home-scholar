@@ -6,6 +6,11 @@
   "skills": [
     "soc.hist.then-now"
   ],
+  "glossary": {
+    "electric": "using power that comes through wires or a battery",
+    "invented": "made something that no one had made before",
+    "schoolhouse": "a small building used as a school long ago"
+  },
   "steps": [
     {
       "type": "text",

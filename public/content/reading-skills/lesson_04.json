@@ -8,6 +8,11 @@
     "comp.key_details",
     "comp.evidence"
   ],
+  "glossary": {
+    "text": "the words on the page",
+    "sunscreen": "a lotion that keeps the sun from burning your skin",
+    "blueberry": "a small, round, blue fruit"
+  },
   "steps": [
     {
       "type": "text",

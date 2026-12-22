@@ -6,6 +6,10 @@
   "skills": [
     "facts.add.make10"
   ],
+  "glossary": {
+    "adding": "putting numbers together",
+    "frame": "a box with squares to fill"
+  },
   "steps": [
     {
       "type": "text",

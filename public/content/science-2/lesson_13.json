@@ -8,6 +8,14 @@
     "sci.earth.rocks",
     "sci.earth.resources"
   ],
+  "glossary": {
+    "texture": "how something feels when you touch it",
+    "textures": "the ways things feel when you touch them",
+    "boulder": "a very big rock",
+    "natural": "made by nature, not by people",
+    "resource": "something useful that people need, like water or wood",
+    "grains": "tiny bits, like bits of sand"
+  },
   "steps": [
     {
       "type": "text",

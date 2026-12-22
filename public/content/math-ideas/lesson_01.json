@@ -6,6 +6,10 @@
   "skills": [
     "facts.add.meaning"
   ],
+  "glossary": {
+    "adding": "putting numbers together",
+    "counters": "small round pieces that help you count"
+  },
   "steps": [
     {
       "type": "text",

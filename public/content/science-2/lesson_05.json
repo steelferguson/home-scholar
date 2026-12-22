@@ -9,6 +9,14 @@
     "sci.matter.properties",
     "sci.earth.resources"
   ],
+  "glossary": {
+    "properties": "words that tell what a thing is like, such as its color, size or feel",
+    "rigid": "stiff and hard to bend",
+    "materials": "the things something is made from, like wood or cloth",
+    "material": "what something is made from, like wood or cloth",
+    "combine": "to put things together",
+    "cement": "a powder mixed with water that dries as hard as rock"
+  },
   "steps": [
     {
       "type": "text",

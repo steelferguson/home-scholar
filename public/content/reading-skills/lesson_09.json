@@ -7,6 +7,14 @@
   "skills": [
     "lit.setting"
   ],
+  "glossary": {
+    "detective": "a person who looks for clues to find out what happened",
+    "text": "the words on the page",
+    "crunched": "made a loud, crackly sound",
+    "crackled": "made small, snapping sounds, like a fire",
+    "hooted": "made a sound like an owl",
+    "gulls": "white and gray birds that live near the sea"
+  },
   "steps": [
     {
       "type": "text",

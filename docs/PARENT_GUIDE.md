@@ -222,6 +222,27 @@ to 42 practice revising: a weak draft to fix up, a draft that needs juicy
 details, and **Make My Story Better**, where your child picks one of their own
 earlier typed pieces (or one on paper) and improves it. The piece you review
 shows the draft they started from under the prompt.
+
+## Words he asked to hear
+
+Your child does the reading: in Reading lessons the app never reads a
+passage, a question or an answer aloud. Harder words are underlined. One tap
+says that word and shows what it means; **Slow** (or a second tap) says it
+slowly. If the iPad cannot say it, the card shows the word in parts with a
+plain "sounds like" line. In a question the word is only spoken, since the
+meaning could give away the answer.
+
+**Words (name) asked to hear** lists the words tapped **This week** and **Most
+often**, each with its meaning, the lesson, and how many times. A word tapped
+once is normal. A word that keeps coming back is worth a minute together.
+**Print a practice list** makes a sheet of up to 20 words, this week's first,
+with three boxes to tick on days your child reads the word without help.
+
+The list needs `scripts/setup_word_taps.sql` on the database. Until then the
+words still speak, but taps are not saved. If the voice sounds poor, try
+downloading an Enhanced US voice on the iPad (Settings, Accessibility, Spoken
+Content, Voices, English); the app uses it when the iPad offers it to apps.
+
 ## Printables
 
 For off-screen days, paper practice and the handwriting block. On the

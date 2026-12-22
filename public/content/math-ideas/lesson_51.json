@@ -6,6 +6,11 @@
   "skills": [
     "wp.add_sub"
   ],
+  "glossary": {
+    "compare": "to find out which has more and which has less",
+    "unknown": "the number you need to find",
+    "bond": "a picture that shows a whole and its parts"
+  },
   "steps": [
     {
       "type": "text",

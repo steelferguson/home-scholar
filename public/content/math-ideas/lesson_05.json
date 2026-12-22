@@ -6,6 +6,10 @@
   "skills": [
     "add2.regroup"
   ],
+  "glossary": {
+    "trade": "to give one thing and get another",
+    "worth": "how much money something is equal to"
+  },
   "steps": [
     {
       "type": "text",

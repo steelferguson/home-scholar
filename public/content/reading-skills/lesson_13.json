@@ -8,6 +8,16 @@
     "info.text_features",
     "comp.evidence"
   ],
+  "glossary": {
+    "echolocation": "finding things by listening to sounds bounce back",
+    "features": "special parts of a page, like headings and labels",
+    "heading": "a title for one part of a page",
+    "headings": "titles for the parts of a page",
+    "caption": "words by a picture that tell about it",
+    "captions": "words by pictures that tell about them",
+    "diagram": "a drawing with labels that name its parts",
+    "labels": "words that name the parts of a picture"
+  },
   "steps": [
     {
       "type": "text",

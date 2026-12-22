@@ -6,6 +6,10 @@
   "skills": [
     "facts.mult.2-5-10"
   ],
+  "glossary": {
+    "doubles": "two of the same number, like 4 and 4",
+    "multiply": "to add equal groups in a fast way"
+  },
   "steps": [
     {
       "type": "text",

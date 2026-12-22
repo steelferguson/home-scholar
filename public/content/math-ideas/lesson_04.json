@@ -6,6 +6,10 @@
   "skills": [
     "add2.place-value"
   ],
+  "glossary": {
+    "rod": "a long stick; here it stands for 1 ten",
+    "cube": "a small block; here it stands for 1 one"
+  },
   "steps": [
     {
       "type": "text",

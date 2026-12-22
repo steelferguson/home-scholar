@@ -7,6 +7,13 @@
   "skills": [
     "comp.evidence"
   ],
+  "glossary": {
+    "detective": "a person who looks for clues to find out what happened",
+    "proof": "something that shows an answer is true",
+    "proves": "shows that something is true",
+    "text": "the words on the page",
+    "tossed": "threw something with an easy throw"
+  },
   "steps": [
     {
       "type": "text",

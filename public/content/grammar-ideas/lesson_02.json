@@ -6,6 +6,12 @@
   "skills": [
     "gram.end_marks"
   ],
+  "glossary": {
+    "sentence": "words that tell a whole idea",
+    "question": "a sentence that asks something",
+    "exclamation": "a sentence that shows a strong feeling",
+    "period": "the dot at the end of a telling sentence"
+  },
   "steps": [
     {
       "type": "text",

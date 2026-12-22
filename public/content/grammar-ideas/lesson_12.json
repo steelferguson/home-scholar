@@ -6,6 +6,13 @@
   "skills": [
     "gram.adverbs"
   ],
+  "glossary": {
+    "verb": "a word that tells what someone does",
+    "adjective": "a word that tells what a noun is like",
+    "describes": "tells what something is like",
+    "adverb": "a word that tells how, when or where something is done",
+    "adverbs": "words that tell how, when or where something is done"
+  },
   "steps": [
     {
       "type": "text",

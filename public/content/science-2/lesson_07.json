@@ -7,6 +7,11 @@
   "skills": [
     "sci.force.strength"
   ],
+  "glossary": {
+    "force": "a push or a pull",
+    "direction": "the way something is going",
+    "strength": "how strong something is"
+  },
   "steps": [
     {
       "type": "text",

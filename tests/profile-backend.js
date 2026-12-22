@@ -5,6 +5,7 @@ import { planRpc } from './fixtures/daily-plan'
 import { skillRpc } from './fixtures/skills'
 import { engagementRpc, workItemsFrom } from './fixtures/engagement'
 import { reportRpc } from './fixtures/report'
+import { wordTapRpc } from './fixtures/word-taps'
 const user = { id: 'family', email: 'parent@example.test' }
 const initial = [{ id: 'zinc', free_choice_profiles: { profile_id: 'zinc' }, user_id: 'family', name: 'Zinc', role: 'child' }, { id: 'rush', user_id: 'family', name: 'Rush', role: 'child' }, { id: 'parent', user_id: 'family', name: 'Parent', role: 'parent' }]
 const listeners = new Set()
@@ -40,6 +41,8 @@ export const supabase = {
       return { data: profiles.filter(p => p.role === 'child').map(p => ({ profile_id: p.id, balance: rows.filter(r => r.profile_id === p.id).reduce((sum, r) => sum + r.cents, 0), earned_today: today(p.id), cap: 50 })) }
     }
     // Engagement RPCs mirror scripts/setup_engagement.sql (tests/fixtures/engagement.js).
+    const tapped = wordTapRpc(name, args) // scripts/setup_word_taps.sql
+    if (tapped) return tapped
     const engaged = engagementRpc(name, args)
     if (engaged) return engaged
     // Skill RPCs mirror scripts/setup_skills.sql (tests/fixtures/skills.js).

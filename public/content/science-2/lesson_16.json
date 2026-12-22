@@ -8,6 +8,12 @@
     "sci.life.needs",
     "sci.life.seasons"
   ],
+  "glossary": {
+    "hibernation": "sleeping through the cold winter, as some animals do",
+    "migration": "traveling to a warmer place when the seasons change",
+    "nonliving": "not alive, like a rock or a toy",
+    "shelter": "a safe place to live or stay out of the weather"
+  },
   "steps": [
     {
       "type": "text",

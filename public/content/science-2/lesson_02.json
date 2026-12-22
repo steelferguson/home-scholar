@@ -7,6 +7,15 @@
   "skills": [
     "sci.matter.states"
   ],
+  "glossary": {
+    "matter": "anything that takes up space, like a rock, water or air",
+    "solid": "something that keeps its own shape, like a block",
+    "solids": "things that keep their own shape, like blocks",
+    "liquid": "something wet that flows and can be poured, like milk",
+    "liquids": "wet things that flow and can be poured, like milk",
+    "container": "something that holds things, like a cup or a box",
+    "flow": "to move along smoothly, like water in a river"
+  },
   "steps": [
     {
       "type": "text",

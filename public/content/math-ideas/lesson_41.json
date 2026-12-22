@@ -6,6 +6,13 @@
   "skills": [
     "geo.shapes"
   ],
+  "glossary": {
+    "vertices": "the corners of a shape",
+    "hexagon": "a shape with 6 sides",
+    "heptagon": "a shape with 7 sides",
+    "octagon": "a shape with 8 sides",
+    "decagon": "a shape with 10 sides"
+  },
   "steps": [
     {
       "type": "text",

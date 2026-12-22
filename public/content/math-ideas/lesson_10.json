@@ -6,6 +6,13 @@
   "skills": [
     "alg.fact-family"
   ],
+  "glossary": {
+    "adding": "putting numbers together",
+    "subtract": "to take away",
+    "subtracting": "taking away",
+    "family": "in math, facts that use the same three numbers",
+    "doubles": "two of the same number, like 4 and 4"
+  },
   "steps": [
     {
       "type": "text",

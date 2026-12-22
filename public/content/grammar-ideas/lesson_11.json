@@ -6,6 +6,14 @@
   "skills": [
     "gram.adjectives"
   ],
+  "glossary": {
+    "noun": "a word that names a person, place, animal or thing",
+    "adjective": "a word that tells what a noun is like",
+    "adjectives": "words that tell what a noun is like",
+    "compare": "to tell how things are alike or different",
+    "compares": "tells how things are alike or different",
+    "describes": "tells what something is like"
+  },
   "steps": [
     {
       "type": "text",

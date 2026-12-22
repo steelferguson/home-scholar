@@ -4,18 +4,31 @@ import MathBlock from './MathBlock'
 import Keypad from '../math/Keypad'
 import ActivityCard from './ActivityCard'
 import { WIDGETS } from './widgets'
+import HearWord, { GlossaryText } from '../kid/HearWord'
+import { useHearWords } from '../kid/hearWords'
 import { canSpeak, speakEnglish } from '../../lib/speech'
+import { markGlossary } from '../../lib/hardWords'
 
 // Kid theme step renderer: big type, one idea per screen. Steps that hold
 // the Next button (quiz, number, widget with a goal) call onSolved() or
 // onState(); the player decides when Next unlocks (widgets/kids/goals.js).
 // Quiz and number steps also call onAnswer(correct) on every answer; the
 // player keeps the first one per step for the skill map.
+// Words in the lesson's "glossary" are tappable: hear the word, see what it
+// means. In a question he only hears it (the meaning could be the answer).
 
-export function KidMarkdown({ md }) {
+function MarkedWord({ word, children }) {
+  const { glossary } = useHearWords()
+  return <HearWord word={word} meaning={glossary?.[word]}>{children}</HearWord>
+}
+const MARKED = { 'hear-word': MarkedWord }
+const MARKED_SOUND_ONLY = { 'hear-word': ({ word, children }) => <HearWord word={word}>{children}</HearWord> }
+
+export function KidMarkdown({ md, soundOnly = false }) {
+  const { glossary } = useHearWords()
   if (!md) return null
   return <div className="prose prose-lg max-w-none text-slate-700 sm:prose-xl prose-headings:font-black prose-headings:text-slate-800 prose-headings:mb-3 prose-p:my-2 prose-strong:font-black prose-strong:text-slate-900">
-    <ReactMarkdown>{md}</ReactMarkdown>
+    <ReactMarkdown rehypePlugins={glossary ? [[markGlossary, { glossary }]] : undefined} components={soundOnly ? MARKED_SOUND_ONLY : MARKED}>{md}</ReactMarkdown>
   </div>
 }
 
@@ -89,8 +102,8 @@ function KidQuiz({ step, onSolved, onAnswer }) {
   }
   const short = choices.every(c => String(c).length <= 12)
   return <div className="flex flex-col gap-4">
-    <KidMarkdown md={step.md} />
-    <p className="text-2xl font-extrabold text-slate-800 sm:text-3xl">{step.question}</p>
+    <KidMarkdown md={step.md} soundOnly />
+    <p className="text-2xl font-extrabold text-slate-800 sm:text-3xl"><GlossaryText text={step.question} look="question" withMeaning={false} /></p>
     <Big text={step.big} />
     <div className={`grid gap-3 ${short ? 'grid-cols-2' : 'grid-cols-1'}`} role="group" aria-label="Answers">
       {choices.map((c, i) => {
@@ -123,8 +136,8 @@ function KidNumber({ step, onSolved, onAnswer }) {
     if (Number(typed) === step.answer) { setRight(true); onSolved?.() } else { setMisses(m => m + 1); setShake(s => s + 1); setTyped('') }
   }
   return <div className="flex flex-col items-center gap-4">
-    <div className="w-full"><KidMarkdown md={step.md} /></div>
-    <p className="w-full text-2xl font-extrabold text-slate-800 sm:text-3xl">{step.question}</p>
+    <div className="w-full"><KidMarkdown md={step.md} soundOnly /></div>
+    <p className="w-full text-2xl font-extrabold text-slate-800 sm:text-3xl"><GlossaryText text={step.question} look="question" withMeaning={false} /></p>
     <Big text={step.big} />
     <div key={shake} className={`flex min-h-20 min-w-32 items-center justify-center rounded-3xl border-4 px-6 text-5xl font-black tabular-nums ${right ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : misses ? 'animate-shake border-amber-400 bg-white text-slate-800' : 'border-sky-300 bg-white text-slate-800'}`} data-testid="number-answer">
       {right ? step.answer : typed || '\u00a0'}

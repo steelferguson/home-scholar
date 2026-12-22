@@ -6,6 +6,9 @@
   "skills": [
     "time.read"
   ],
+  "glossary": {
+    "minutes": "short bits of time; 60 of them make an hour"
+  },
   "steps": [
     {
       "type": "text",

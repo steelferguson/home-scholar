@@ -6,6 +6,12 @@
   "skills": [
     "geo.compose"
   ],
+  "glossary": {
+    "hexagon": "a shape with 6 sides",
+    "trapezoid": "a shape with 4 sides, and just 2 of them run the same way",
+    "trapezoids": "shapes with 4 sides, and just 2 of them run the same way",
+    "rhombuses": "slanted shapes with 4 sides that are all the same length"
+  },
   "steps": [
     {
       "type": "text",

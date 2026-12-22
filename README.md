@@ -128,9 +128,13 @@ _Last updated: 2026-12-22_
   - Weekly parent summary (`src/components/family/summary`): one page per
     child and week that prints, copies as text and opens the share sheet; no
     new SQL (it reads what the reports, review queue and plan already keep)
+  - Hard words are tappable with sound in passages, check-ups and kid visual
+    lessons (`docs/KID_WIDGETS.md`); taps are saved for the parent page by
+    `scripts/setup_word_taps.sql`. The native shell has no speak message yet,
+    so the sound is the web view's own voice (`src/lib/speech.js`)
   - Checks: `npm test` (all unit and content tests), the PGlite suites
     `node tests/<name>-db.mjs` (full-setup, daily-plan-v2, plan-order, skills,
-    checkpoint, wallet, review, reports, engagement, investigation, weekly-summary), and the browser suites
+    checkpoint, wallet, review, reports, engagement, investigation, weekly-summary, word-taps), and the browser suites
     `node tests/profiles-serve.mjs` then `node tests/<name>-browser.mjs`
     (all pass, including `printables-browser`)
   - Printables (weekly plan checklist, practice sheets) are at `/parent/print`.

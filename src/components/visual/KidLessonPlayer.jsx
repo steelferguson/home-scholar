@@ -1,7 +1,8 @@
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
 import KidStep, { SayButton } from './KidStep'
 import { isGated, checkGoal } from './widgets/kids/goals'
+import { HearWordsContext } from '../kid/hearWords'
 import { speakEnglish } from '../../lib/speech'
 import { kidLessonSkillResults } from '../../lib/skillResults'
 
@@ -14,14 +15,18 @@ const DEFAULT_HINT = 'Do the activity first, then tap Next.'
 // onSkillResults(results) is called once, on the first Finish of this visit,
 // with the first answer on each quiz and number step that carries a skill
 // (kidLessonSkillResults). "Look again" and a second Finish do not repeat it.
+// glossary: the lesson's { word: meaning } map, tappable in the text;
+// onHear(word, meaning) is called when he taps one.
 // log is passed to the activity card's science log (InvestigationLog).
-export default function KidLessonPlayer({ title, steps, current, goTo, isCompleted, onMarkComplete, onExit, onSkillResults, log }) {
+export default function KidLessonPlayer({ title, steps, current, goTo, isCompleted, onMarkComplete, onExit, onSkillResults, log, glossary, onHear }) {
   const [met, setMet] = useState(() => new Set())
   const [nudge, setNudge] = useState(0) // bumps when a locked Next is tapped
   const [finished, setFinished] = useState(false)
   const [saving, setSaving] = useState(false)
   const firstTries = useRef({}) // step index -> first answer right?
   const skillsSent = useRef(false)
+
+  const hearWords = useMemo(() => ({ glossary: glossary || null, onHear }), [glossary, onHear])
 
   const step = steps[current]
   const gated = isGated(step)
@@ -64,7 +69,7 @@ export default function KidLessonPlayer({ title, steps, current, goTo, isComplet
     </div>
   }
 
-  return <div className={shell} data-testid="kid-lesson">
+  return <HearWordsContext.Provider value={hearWords}><div className={shell} data-testid="kid-lesson">
     <div className="mx-auto flex min-h-full max-w-2xl flex-col px-3 pb-4 pt-3 sm:px-6">
       <header className="flex items-center gap-3">
         {onExit && <button type="button" onClick={onExit} aria-label="Exit lesson" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/80 text-2xl font-bold text-slate-500 shadow">✕</button>}
@@ -103,5 +108,5 @@ export default function KidLessonPlayer({ title, steps, current, goTo, isComplet
         </div>
       </footer>
     </div>
-  </div>
+  </div></HearWordsContext.Provider>
 }

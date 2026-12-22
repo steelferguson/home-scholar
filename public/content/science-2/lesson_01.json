@@ -7,6 +7,15 @@
   "skills": [
     "sci.matter.properties"
   ],
+  "glossary": {
+    "matter": "anything that takes up space, like a rock, water or air",
+    "properties": "words that tell what a thing is like, such as its color, size or feel",
+    "texture": "how something feels when you touch it",
+    "flexible": "able to bend without breaking",
+    "rigid": "stiff and hard to bend",
+    "compare": "to look at how things are alike and different",
+    "senses": "seeing, hearing, smelling, tasting and touching"
+  },
   "steps": [
     {
       "type": "text",

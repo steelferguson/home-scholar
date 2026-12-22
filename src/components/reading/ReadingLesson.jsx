@@ -1,11 +1,13 @@
-import { useRef } from 'react'
+import { useMemo, useRef } from 'react'
 import { useFreeChoiceFinish } from '../../hooks/useFreeChoiceFinish'
 import { useLessonContent } from '../../hooks/useLessonContent'
 import { useFamily } from '../../hooks/useFamily'
+import { useWordTapLog } from '../../hooks/useWordTapLog'
 import { useWallet } from '../../hooks/useWallet'
 import { supabase } from '../../supabaseClient'
 import { recordSkillResults } from '../../lib/recordSkills'
 import { readingSkillResults } from '../../lib/skills'
+import { HearWordsContext } from '../kid/hearWords'
 import ReadingPassage from './ReadingPassage'
 
 const shell = 'min-h-screen bg-gradient-to-b from-violet-500 to-purple-800 text-white flex flex-col items-center justify-center gap-4'
@@ -30,6 +32,8 @@ async function saveReadingResults(profile, lessonId, attemptId, summary) {
 export default function ReadingLesson({ lesson, onExit, onComplete, finishPlan, extraPractice }) {
   const { content, error } = useLessonContent(lesson.content_url)
   const { active } = useFamily()
+  const onHear = useWordTapLog(active, lesson.id)
+  const hearWords = useMemo(() => ({ glossary: content?.glossary || null, onHear }), [content, onHear])
   const wallet = useWallet()
   const freeFinish = useFreeChoiceFinish()
   const attempt = useRef(null)
@@ -59,6 +63,6 @@ export default function ReadingLesson({ lesson, onExit, onComplete, finishPlan, 
   </div>
   if (!content) return <div className={shell}><div className="text-3xl animate-bounce">📖 Loading...</div></div>
 
-  return <ReadingPassage content={content} onExit={onExit} onFinish={onFinish}
-    waitForSave={Boolean(finishPlan || freeFinish)} allowReplay={!finishPlan || Boolean(extraPractice)} />
+  return <HearWordsContext.Provider value={hearWords}><ReadingPassage content={content} onExit={onExit} onFinish={onFinish}
+    waitForSave={Boolean(finishPlan || freeFinish)} allowReplay={!finishPlan || Boolean(extraPractice)} /></HearWordsContext.Provider>
 }
