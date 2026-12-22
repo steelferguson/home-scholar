@@ -3,6 +3,8 @@ import { initSort, select, drop, inBin, allSorted } from './sortBins'
 import { CardPicture } from './Pics'
 import { WidgetBox } from '../ui'
 
+// A card that is a whole phrase ("Ran home.") is quoted; a thing is "the key".
+const named = card => (card.emoji || card.pic ? `the ${card.label}` : `“${card.label}”`)
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1)
 
 // Sort cards into bins with two taps: tap a card, then tap its bin. No
@@ -23,10 +25,10 @@ export default function SortBins({ bins = [], cards = [], onState }) {
   // Three bins share a phone's width: sorted cards show as pictures only there.
   const narrow = bins.length === 3 && cards.every(c => c.emoji || c.pic)
   const message = last && !last.ok
-    ? `Not that box. Where does the ${cards[last.card].label} go?`
+    ? `Not that box. Where does ${named(cards[last.card])} go?`
     : allSorted(state) ? 'All sorted! Great job.'
     : last?.ok ? cards[last.card].why || `Yes! ${cap(cards[last.card].label)}: ${bins.find(b => b.id === last.bin)?.label}.`
-      : picked ? `Where does the ${picked.label} go? Tap a box.`
+      : picked ? `Where does ${named(picked)} go? Tap a box.`
         : 'Tap a card. Then tap the box it goes in.'
   return <WidgetBox>
     {pool.length > 0 && <div className="flex min-h-24 w-full flex-wrap justify-center gap-2" role="group" aria-label="Cards to sort" data-testid="sort-pool">

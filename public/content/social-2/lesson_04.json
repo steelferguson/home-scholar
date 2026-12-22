@@ -20,7 +20,7 @@
     {
       "type": "text",
       "md": "## Landforms\n\nA **landform** is a shape of the land. Mountains, hills, valleys, plains, and islands are all landforms.",
-      "say": "Landforms A landform is a shape of the land. Mountains, hills, valleys, plains, and islands are all landforms."
+      "say": "Landforms. A landform is a shape of the land. Mountains, hills, valleys, plains, and islands are all landforms."
     },
     {
       "type": "text",
@@ -42,13 +42,14 @@
       ],
       "answer": 1,
       "explain": "A mountain is a shape of the land.",
+      "hint": "Landforms are land, not water.",
       "skill": "soc.geo.landforms",
       "say": "Which one is a landform? A lake, A mountain, or A river?"
     },
     {
       "type": "text",
       "md": "## Bodies of water\n\nAn **ocean** is huge salt water. A **lake** is water with land all around it. A **river** is water that flows across the land.",
-      "say": "Bodies of water An ocean is huge salt water. A lake is water with land all around it. A river is water that flows across the land."
+      "say": "Bodies of water. An ocean is huge salt water. A lake is water with land all around it. A river is water that flows across the land."
     },
     {
       "type": "text",
@@ -155,6 +156,7 @@
       ],
       "answer": 0,
       "explain": "A lake has land all around it.",
+      "hint": "You can walk all the way around it.",
       "skill": "soc.geo.landforms",
       "say": "Water with land all around it is a... lake, gulf, or river?"
     },
@@ -168,6 +170,7 @@
       ],
       "answer": 1,
       "explain": "An island has water all around it.",
+      "hint": "You need a boat to get there.",
       "skill": "soc.geo.landforms",
       "say": "Land with water all around it is an... ocean, island, or valley?"
     },

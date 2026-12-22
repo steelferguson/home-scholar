@@ -74,6 +74,7 @@
       ],
       "answer": 2,
       "explain": "That sentence has the word orange. It is the proof.",
+      "hint": "Look for the word orange.",
       "skill": "comp.evidence"
     },
     {
@@ -86,6 +87,7 @@
       ],
       "answer": 2,
       "explain": "Go back to the text. If no sentence says it, the answer is made up.",
+      "hint": "A detective always checks the text.",
       "skill": "comp.evidence"
     },
     {
@@ -135,6 +137,7 @@
       ],
       "answer": 1,
       "explain": "The proof: \"she sat in the front seat.\" Her friend is not in the text at all.",
+      "hint": "Read the last sentence again.",
       "skill": "comp.evidence"
     },
     {

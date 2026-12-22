@@ -62,7 +62,7 @@
       "id": "q3",
       "type": "find_evidence",
       "skill": "comp.evidence",
-      "prompt": "How does an armadillo find its food? Tap the sentence that tells you.",
+      "prompt": "What does an armadillo use to find food? Tap the sentence that tells you.",
       "answer": "p3.s4"
     },
     {

@@ -8,11 +8,11 @@ import { GlossaryText, WordRow } from '../../../../kid/HearWord'
 const LOOK = {
   found: 'bg-emerald-200 ring-2 ring-emerald-500',
   clue: 'bg-amber-200 ring-2 ring-amber-500',
-  wrong: 'bg-slate-200 text-slate-500',
+  wrong: 'bg-slate-200 text-slate-600',
   reveal: 'bg-yellow-100 ring-4 ring-yellow-400 animate-pulse',
 }
 
-export default function ShortText({ title, sentences = [], onTap, marks = {}, shake }) {
+export default function ShortText({ title, sentences = [], onTap, marks = {} }) {
   return <div className="w-full rounded-2xl border-4 border-amber-100 bg-amber-50/60 px-4 py-3 text-left" data-testid="short-text">
     {title && <p className="mb-1 text-lg font-black text-slate-800">{title}</p>}
     <p className="text-xl leading-loose text-slate-900 sm:text-2xl">
@@ -25,7 +25,7 @@ export default function ShortText({ title, sentences = [], onTap, marks = {}, sh
             onClick={() => onTap(i)}
             onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap(i) } }}
             style={{ touchAction: 'manipulation' }}
-            className={`cursor-pointer rounded-md py-0.5 box-decoration-clone transition-colors ${look || 'hover:bg-sky-100 active:bg-sky-100'} ${marks[i] === 'wrong' && shake ? 'animate-shake inline-block' : ''}`}>
+            className={`cursor-pointer rounded-md py-0.5 box-decoration-clone transition-colors ${look || 'hover:bg-sky-100 active:bg-sky-100'}`}>
             {s}
           </span>{space}
         </span>

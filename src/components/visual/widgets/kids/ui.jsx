@@ -51,8 +51,8 @@ export function Item({ shape = 'circle', x = 0, y = 0, r = 20, color, crossed = 
 const tones = {
   go: 'bg-amber-400 text-amber-950 shadow-[0_4px_0_#B45309]',
   calm: 'bg-white text-slate-800 border-2 border-slate-200 shadow-[0_4px_0_#CBD5E1]',
-  blue: 'bg-sky-500 text-white shadow-[0_4px_0_#0369A1]',
-  green: 'bg-emerald-500 text-white shadow-[0_4px_0_#047857]',
+  blue: 'bg-sky-700 text-white shadow-[0_4px_0_#0C4A6E]',
+  green: 'bg-emerald-700 text-white shadow-[0_4px_0_#064E3B]',
   picked: 'bg-sky-100 text-sky-900 border-2 border-sky-500 shadow-[0_4px_0_#0369A1]',
 }
 

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import confetti from 'canvas-confetti'
 import EarnedBanner from '../wallet/EarnedBanner'
 import { KeyboardDiagram, Hands } from './KeyboardDiagram'
@@ -56,9 +57,9 @@ export default function TypingPractice({ content, onExit, onFinish, waitForSave 
   const start = useCallback(() => {
     const fresh = createTypingState(content.lines)
     stateRef.current = fresh
-    setState(fresh); setSummary(null); setSave({ status: 'idle', earned: null }); setScreen('play')
-    // Phones need a focused text box to show their keyboard.
-    if (window.matchMedia?.('(pointer: coarse)').matches) setTimeout(() => inputRef.current?.focus(), 0)
+    // An iPad or phone opens its keyboard only for a box focused inside the tap itself.
+    flushSync(() => { setState(fresh); setSummary(null); setSave({ status: 'idle', earned: null }); setScreen('play') })
+    inputRef.current?.focus({ preventScroll: true })
   }, [content.lines])
 
   // Physical keys, wherever focus is.
@@ -149,7 +150,7 @@ export default function TypingPractice({ content, onExit, onFinish, waitForSave 
             </span>
           })}
         </p>
-        {lines[state.line + 1] && <p className="mt-2 text-center font-mono text-lg sm:text-2xl text-slate-300 truncate" aria-label="Next line">{lines[state.line + 1]}</p>}
+        {lines[state.line + 1] && <p className="mt-2 text-center font-mono text-lg sm:text-2xl text-slate-500 truncate" aria-label="Next line">{lines[state.line + 1]}</p>}
       </div>
 
       <p className="text-center text-xl sm:text-2xl font-bold min-h-8" data-testid="typing-tip">
@@ -160,6 +161,8 @@ export default function TypingPractice({ content, onExit, onFinish, waitForSave 
           {target.shift && <span className="block text-lg font-semibold opacity-90">Hold the {target.shift} Shift key with your {target.shift} pinky</span>}
         </>}
       </p>
+
+      <p className="hidden pointer-coarse:block text-center text-base font-semibold opacity-80">No keyboard? Tap the white box.</p>
 
       <KeyboardDiagram target={target} />
       <Hands target={target} />

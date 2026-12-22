@@ -19,7 +19,7 @@
     {
       "type": "text",
       "md": "## A map is a picture of a place\n\nA map shows a place from **above**, like a bird flying high in the sky looks down.",
-      "say": "A map is a picture of a place A map shows a place from above, like a bird flying high in the sky looks down."
+      "say": "A map is a picture of a place. A map shows a place from above, like a bird flying high in the sky looks down."
     },
     {
       "type": "text",
@@ -68,6 +68,7 @@
       ],
       "answer": 0,
       "explain": "The title tells what the map is about.",
+      "hint": "Think of the title of a book. What does it tell you?",
       "skill": "soc.geo.map-parts",
       "say": "What does the title of a map tell you? What the map shows, Which way is north, or What the symbols mean?"
     },
@@ -113,6 +114,7 @@
       ],
       "answer": 2,
       "explain": "The compass rose shows the directions.",
+      "hint": "It has the letters N, S, E and W.",
       "skill": "soc.geo.map-parts",
       "say": "Which map part shows north, south, east, and west? The title, The legend, or The compass rose?"
     },
@@ -126,6 +128,7 @@
       ],
       "answer": 0,
       "explain": "The legend is also called the map key. It unlocks what the symbols mean!",
+      "hint": "It opens up what the symbols mean.",
       "skill": "soc.geo.map-parts",
       "say": "Another name for the legend is the... map key, map door, or map title?"
     },

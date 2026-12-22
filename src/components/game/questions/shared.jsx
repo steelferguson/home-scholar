@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react'
+
 // Pieces shared by the grammar question types. None of them speak: these are
 // English reading tasks, so the child reads the prompt and the sentence.
 
@@ -8,8 +10,14 @@ export function Prompt({ children }) {
 // After the answer: what was right, why, and a big Next button. Grammar
 // answers come with a reason worth reading, so the round waits for a tap.
 export function Explain({ good, answer, why, onNext }) {
-  return <div role="status" className="mt-6 rounded-3xl bg-white text-stone-900 p-5 shadow-xl animate-bounce-in flex flex-col gap-3">
-    <p className={`text-2xl font-black ${good ? 'text-green-700' : 'text-indigo-800'}`}>{good ? 'Yes! 🎉' : 'Here is the answer.'}</p>
+  // Bring the whole card, Next included, onto the screen once it has popped in.
+  const card = useRef(null)
+  useEffect(() => {
+    const timer = setTimeout(() => card.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }), 480)
+    return () => clearTimeout(timer)
+  }, [])
+  return <div ref={card} role="status" className="mt-6 rounded-3xl bg-white text-stone-900 p-5 shadow-xl animate-bounce-in flex flex-col gap-3 scroll-mb-3">
+    <p className={`text-2xl font-black ${good ? 'text-green-700' : 'text-indigo-800'}`}>{good ? 'Yes! 🎉' : answer ? 'Here is the answer.' : 'You got there!'}</p>
     {answer && <p className="text-2xl font-bold leading-snug bg-green-100 border-l-8 border-green-400 rounded-xl px-4 py-3">{answer}</p>}
     {why && <p className="text-xl leading-snug">{why}</p>}
     <button type="button" onClick={onNext} autoFocus

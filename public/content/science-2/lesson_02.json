@@ -37,6 +37,7 @@
       ],
       "answer": 0,
       "explain": "A liquid takes the shape of the container it is in.",
+      "hint": "What is the juice inside of?",
       "skill": "sci.matter.states",
       "say": "Juice in a glass takes the shape of the... glass. table. straw."
     },
@@ -120,6 +121,7 @@
       ],
       "answer": 0,
       "explain": "Each grain of sand keeps its own shape, so sand is a solid.",
+      "hint": "Look at one tiny grain. Does it keep its own shape?",
       "skill": "sci.matter.states",
       "say": "Sand can be poured. Is sand a solid or a liquid? a solid. a liquid."
     },
@@ -138,6 +140,7 @@
       ],
       "answer": 2,
       "explain": "Syrup flows and takes the shape of its bottle.",
+      "hint": "Which one can you pour?",
       "skill": "sci.matter.states",
       "say": "Which one is a liquid? a crayon. a coin. syrup."
     },
@@ -151,6 +154,7 @@
       ],
       "answer": 0,
       "explain": "A solid keeps its shape. A liquid flows.",
+      "hint": "Think of a block. What happens when you put it in a cup?",
       "skill": "sci.matter.states",
       "say": "A solid... keeps its own shape. always flows. takes the shape of its cup."
     },
@@ -169,6 +173,7 @@
       ],
       "answer": 1,
       "explain": "Air is a gas. It spreads out to fill the balloon.",
+      "hint": "You blow it in. You cannot see it.",
       "skill": "sci.matter.states",
       "say": "When you blow up a balloon, what fills it? sand. air. milk."
     },

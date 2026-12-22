@@ -40,7 +40,7 @@ export default function PickOne({ question, onDone }) {
         </button>
       })}
     </div>
-    {!answered && <Hint>{wrong.length ? 'Not that one. Try again!' : null}</Hint>}
+    {!answered && <Hint>{wrong.length ? 'Not that one. Read the question again, then pick.' : null}</Hint>}
     {answered && <Explain good={good}
       answer={good ? null : [choices[question.answer]?.emoji, choices[question.answer]?.label].filter(Boolean).join(' ')}
       why={question.why} onNext={() => onDone(good)} />}

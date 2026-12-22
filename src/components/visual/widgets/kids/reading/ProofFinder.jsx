@@ -43,8 +43,9 @@ export default function ProofFinder({ title, sentences = [], mode = 'find', ques
     else { tone = 'oops'; message = current.inText ? 'Look again. Can you find a sentence that says it?' : 'Can you find a sentence that says that? If not, the text does not say it.' }
   }
 
-  return <WidgetBox>
-    <ShortText title={title} sentences={sentences} marks={marks} shake={wiggle}
+  const feedback = <Feedback tone={tone}>{message || '\u00a0'}</Feedback>
+  return <WidgetBox className="wide:max-w-3xl wide:gap-2">
+    <ShortText title={title} sentences={sentences} marks={marks}
       onTap={mode === 'find' && !done ? i => update(tapSentence(state, i, props)) : undefined} />
     {done
       ? <Prompt tone="done">{mode === 'find' ? 'You proved every answer! 🔎' : 'All sorted! You checked the text. 🔎'}</Prompt>
@@ -53,6 +54,7 @@ export default function ProofFinder({ title, sentences = [], mode = 'find', ques
         : <>
           <p className="text-base font-bold text-slate-500">Statement {state.at + 1} of {items.length}</p>
           <p key={`s-${state.at}-${wiggle}`} className={`w-full rounded-2xl border-4 border-sky-300 bg-white px-4 py-3 text-center text-xl font-extrabold text-slate-800 shadow-[0_4px_0_#7DD3FC] sm:text-2xl ${last && !last.ok ? 'animate-shake' : 'animate-bounce-in'}`} data-testid="statement">“{current.text}”</p>
+          {feedback}
           <div className="grid w-full grid-cols-2 gap-3" role="group" aria-label="Is it in the text?">
             {BINS.map(b => <button key={b.id} type="button" data-bin={b.id} onClick={() => update(sortStatement(state, b.id, props))}
               style={{ touchAction: 'manipulation' }}
@@ -61,7 +63,7 @@ export default function ProofFinder({ title, sentences = [], mode = 'find', ques
             </button>)}
           </div>
         </>}
-    <Feedback tone={tone}>{message || '\u00a0'}</Feedback>
+    {(done || mode === 'find') && feedback}
     {mode === 'sort' && state.finished > 0 && <div className="grid w-full grid-cols-2 gap-3 text-left text-base" data-testid="sorted">
       {BINS.map(b => <div key={b.id} className="rounded-2xl bg-slate-50 p-2">
         <p className="mb-1 font-black text-slate-700">{b.emoji} {b.label}</p>

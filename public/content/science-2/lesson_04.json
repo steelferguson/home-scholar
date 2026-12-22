@@ -49,6 +49,7 @@
       ],
       "answer": 0,
       "explain": "Cutting changes the shape, not the stuff.",
+      "hint": "What was the big sheet made of?",
       "skill": "sci.matter.shape-change",
       "say": "You cut a paper heart out of a sheet of paper. The heart is made of... paper. plastic. cloth."
     },
@@ -79,6 +80,7 @@
       ],
       "answer": 1,
       "explain": "Folding changes the shape. It is still clay, and still the same color.",
+      "hint": "Think of the before and after pictures. What looks different?",
       "skill": "sci.matter.shape-change",
       "say": "You fold a ball of clay in half. What changed? what it is made of. its shape. its color."
     },
@@ -117,6 +119,7 @@
       ],
       "answer": 2,
       "explain": "Sanding changes the texture. It is still wood.",
+      "hint": "Sanding rubs off rough bits. Did it turn into something new?",
       "skill": "sci.matter.shape-change",
       "say": "After sanding, the block is... now metal. now paper. still wood."
     },
@@ -130,6 +133,7 @@
       ],
       "answer": 0,
       "explain": "You can roll clay back into a ball. You cannot unsand wood or unslice an apple.",
+      "hint": "Which one can you squish and roll again?",
       "skill": "sci.matter.shape-change",
       "say": "Which one can go back the way it was? folded clay. sanded wood. apple slices."
     },

@@ -18,7 +18,7 @@
     {
       "type": "text",
       "md": "## A sentence is a complete thought\n\nIt tells **who** (or what) and **what happens**.",
-      "say": "A sentence is a complete thought It tells who (or what) and what happens."
+      "say": "A sentence is a complete thought. It tells who (or what) and what happens."
     },
     {
       "type": "text",
@@ -90,6 +90,7 @@
       ],
       "answer": 1,
       "explain": "It tells who (the tall tree) and what happened (fell down).",
+      "hint": "Find the one that tells who and what happens.",
       "skill": "gram.sentences",
       "say": "Which one is a complete sentence? The tall tree., The tall tree fell down., or Fell down.?"
     },
@@ -107,6 +108,7 @@
       ],
       "answer": 0,
       "explain": "We know what happened, but not who jumped.",
+      "hint": "Ask: who did it? Does it say?",
       "skill": "gram.sentences",
       "say": "What is missing here? \"Jumped in the lake.\" Who jumped or What happened?"
     },
@@ -119,6 +121,7 @@
       ],
       "answer": 1,
       "explain": "We know who, but not what my best friend did.",
+      "hint": "Ask: what did my best friend do? Does it say?",
       "skill": "gram.sentences",
       "say": "What is missing here? \"My best friend.\" Who it is about or What happened?"
     }

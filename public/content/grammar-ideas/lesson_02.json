@@ -16,7 +16,7 @@
     {
       "type": "text",
       "md": "## Every sentence needs an end mark\n\nThere are three end marks. Each one tells you how to read the sentence.",
-      "say": "Every sentence needs an end mark There are three end marks. Each one tells you how to read the sentence."
+      "say": "Every sentence needs an end mark. There are three end marks. Each one tells you how to read the sentence."
     },
     {
       "type": "text",
@@ -86,6 +86,7 @@
       ],
       "answer": 1,
       "explain": "It asks something, so it needs a question mark.",
+      "hint": "Read it again. Is it telling you or asking you?",
       "skill": "gram.end_marks",
       "say": "Which end mark does this need? \"Do frogs have teeth\" ., ?, or !?"
     },
@@ -104,6 +105,7 @@
       ],
       "answer": 0,
       "explain": "It tells something, so it needs a period.",
+      "hint": "Read it again. Is it telling you or asking you?",
       "skill": "gram.end_marks",
       "say": "Which end mark does this need? \"My hat is red\" ., ?, or !?"
     },
@@ -116,6 +118,7 @@
       ],
       "answer": 1,
       "explain": "Oh no shows a big feeling, so it needs an exclamation point.",
+      "hint": "Read it with a big feeling. Is it asking you something?",
       "skill": "gram.end_marks",
       "say": "Which end mark does this need? \"Oh no, the milk spilled\" ? or !?"
     }

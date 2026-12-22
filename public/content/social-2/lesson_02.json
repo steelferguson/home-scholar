@@ -18,7 +18,7 @@
     {
       "type": "text",
       "md": "## Four directions\n\nThe four main directions are **north**, **south**, **east**, and **west**.",
-      "say": "Four directions The four main directions are north, south, east, and west."
+      "say": "Four directions. The four main directions are north, south, east, and west."
     },
     {
       "type": "text",
@@ -66,6 +66,7 @@
       ],
       "answer": 1,
       "explain": "North is at the top of most maps.",
+      "hint": "Think of the compass rose. Where is the N?",
       "skill": "soc.geo.directions",
       "say": "On most maps, north points... down, up, or to the right?"
     },
@@ -118,7 +119,7 @@
     },
     {
       "type": "quiz",
-      "question": "In Bluebonnet Park, the garden is ___ of the pond.",
+      "question": "On the park map, the garden is to the right of the pond. So the garden is ___ of the pond.",
       "choices": [
         "west",
         "north",
@@ -126,8 +127,9 @@
       ],
       "answer": 2,
       "explain": "The garden is to the right of the pond. Right is east.",
+      "hint": "Right is E on the compass rose.",
       "skill": "soc.geo.directions",
-      "say": "In Bluebonnet Park, the garden is ___ of the pond. west, north, or east?"
+      "say": "On the park map, the garden is to the right of the pond. So the garden is ___ of the pond. west, north, or east?"
     },
     {
       "type": "widget",
@@ -162,7 +164,7 @@
     },
     {
       "type": "quiz",
-      "question": "You walk from the hill to the stock pond. Which way do you go?",
+      "question": "On the ranch map, the stock pond is to the right of the hill. You walk from the hill to the pond. Which way do you go?",
       "choices": [
         "East",
         "West",
@@ -170,8 +172,9 @@
       ],
       "answer": 0,
       "explain": "The pond is to the right of the hill. Right is east.",
+      "hint": "Right is E on the compass rose.",
       "skill": "soc.geo.directions",
-      "say": "You walk from the hill to the stock pond. Which way do you go? East, West, or North?"
+      "say": "On the ranch map, the stock pond is to the right of the hill. You walk from the hill to the pond. Which way do you go? East, West, or North?"
     },
     {
       "type": "text",
@@ -180,8 +183,8 @@
     },
     {
       "type": "text",
-      "md": "## Try it at home\n\nGo outside in the morning with a grown up. The sun comes up in the **east**. Face the sun, then point north (to your left), south (to your right), and west (behind you).",
-      "say": "Try it at home. Go outside in the morning with a grown up. The sun comes up in the east. Face the sun, then point north (to your left), south (to your right), and west (behind you)."
+      "md": "## Try it at home\n\nGo outside in the morning with a grown-up. The sun comes up in the **east**. Face the sun, then point north (to your left), south (to your right), and west (behind you).",
+      "say": "Try it at home. Go outside in the morning with a grown-up. The sun comes up in the east. Face the sun, then point north (to your left), south (to your right), and west (behind you)."
     }
   ]
 }

@@ -70,6 +70,7 @@
       ],
       "answer": 2,
       "explain": "Heat from the sun melts it.",
+      "hint": "The sun is hot. What does heat do to ice?",
       "skill": "sci.matter.heat-cool",
       "say": "An ice pop left out in the hot sun will... freeze. grow. melt."
     },
@@ -83,6 +84,7 @@
       ],
       "answer": 0,
       "explain": "Water freezes when it gets very cold.",
+      "hint": "Where do you put water to make ice?",
       "skill": "sci.matter.heat-cool",
       "say": "What turns water into ice? cooling it. heating it. stirring it."
     },
@@ -113,6 +115,7 @@
       ],
       "answer": 1,
       "explain": "Melting changes how it looks and feels. It is still chocolate.",
+      "hint": "Think of the after picture. Did it turn into something new?",
       "skill": "sci.matter.heat-cool",
       "say": "Melted chocolate is still... water. chocolate. milk."
     },
@@ -136,6 +139,7 @@
       ],
       "answer": 2,
       "explain": "Heat melts butter.",
+      "hint": "Think of a warm pan.",
       "skill": "sci.matter.heat-cool",
       "say": "Which one can make butter melt? freezing it. folding it. heating it."
     },

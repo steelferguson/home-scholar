@@ -24,7 +24,7 @@ export function FeedbackBar({ tone, title, children, actionLabel, onAction }) {
         {children && <div className="text-lg mt-1">{children}</div>}
       </div>
       {onAction && <button type="button" onClick={onAction} autoFocus data-testid="next"
-        className={`shrink-0 text-2xl font-extrabold rounded-full px-10 py-3 shadow-lg ${good ? 'bg-green-600 text-white' : 'bg-orange-500 text-white'}`}>{actionLabel || 'Next'}</button>}
+        className={`shrink-0 text-2xl font-extrabold rounded-full px-10 py-3 shadow-lg ${good ? 'bg-green-700 text-white' : 'bg-orange-700 text-white'}`}>{actionLabel || 'Next'}</button>}
     </div>
   </div>
 }

@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* An iPad on its side: wide but short. Kid lessons use it to go side by side
+   so the answer buttons never hide under the Next bar. */
+@custom-variant wide (@media (min-width: 900px) and (max-height: 850px));
+
 /* Typography plugin wraps inline code in literal backticks by default */
 .prose code::before,
 .prose code::after {
@@ -274,7 +278,9 @@ a { text-decoration: none; }
 .family-plan .plan-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* The kid path (/path): one winding row of big skill nodes per subject. */
-.path-page { --c: #10b981; --c-dark: #047857; --c-soft: #e8faf2; background: var(--c-soft); }
+.path-page { --c: #10b981; --c-dark: #047857; --c-soft: #e8faf2; background: var(--c-soft);
+  /* behind white words: dark enough to read */
+  --c-fill: color-mix(in srgb, var(--c) 35%, var(--c-dark)); }
 .path-reading { --c: #8b5cf6; --c-dark: #6d28d9; --c-soft: #f3efff; }
 .path-words { --c: #f97316; --c-dark: #c2410c; --c-soft: #fff3ea; }
 .path-grammar { --c: #0ea5e9; --c-dark: #0369a1; --c-soft: #eaf7fe; }
@@ -285,12 +291,12 @@ a { text-decoration: none; }
 .path-title { font-size: 34px; font-weight: 800; letter-spacing: -.8px; margin: 4px 0 12px; color: #222326; }
 .path-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; margin: 0 -2px 6px; scrollbar-width: none; }
 .path-tab { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 52px; padding: 10px 18px; border-radius: 999px; background: #ffffff; border: 2px solid #d9dbe0; font-size: 18px; font-weight: 700; color: #3e424a; }
-.path-tab[aria-pressed="true"] { background: var(--c); border-color: var(--c-dark); color: #ffffff; box-shadow: 0 4px 0 var(--c-dark); }
+.path-tab[aria-pressed="true"] { background: var(--c-fill); border-color: var(--c-dark); color: #ffffff; box-shadow: 0 4px 0 var(--c-dark); }
 .path-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .path-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 999px; background: #ffffff; font-size: 16px; font-weight: 700; color: #3e424a; border: 2px solid #ece7d3; }
 .path-chip.is-review { background: #fff4d6; border-color: #f5c400; color: #7a5a00; }
 .path-units { display: grid; gap: 18px; }
-.path-unit-banner { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 14px 18px; border-radius: 20px; background: var(--c); color: #ffffff; box-shadow: 0 5px 0 var(--c-dark); }
+.path-unit-banner { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 14px 18px; border-radius: 20px; background: var(--c-fill); color: #ffffff; box-shadow: 0 5px 0 var(--c-dark); }
 .path-unit-number { grid-column: 1; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; opacity: .85; }
 .path-unit-banner h2 { grid-column: 1; font-size: 22px; font-weight: 800; line-height: 1.2; }
 .path-unit-stars { grid-column: 2; grid-row: 1 / span 2; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.22); font-size: 15px; font-weight: 800; white-space: nowrap; }

@@ -37,6 +37,7 @@
       ],
       "answer": 1,
       "explain": "You needed all three sentences. Cheese is not in the text.",
+      "hint": "Read all three sentences. Count the foods.",
       "skill": "comp.key_details"
     },
     {
@@ -80,6 +81,7 @@
     },
     {
       "type": "quiz",
+      "md": "> Pablo packed a bag for the beach. First he put in a towel. Next he added sunscreen. Last he packed a shovel for the sand. His sister said he forgot his hat.",
       "question": "\"What three things did Pablo pack?\" Is that right there, or think and search?",
       "choices": [
         "Right there",
@@ -87,10 +89,12 @@
       ],
       "answer": 1,
       "explain": "The three things are in three different sentences, so you search.",
+      "hint": "Is the whole answer in one sentence? Count the sentences you need.",
       "skill": "comp.key_details"
     },
     {
       "type": "quiz",
+      "md": "> Pablo packed a bag for the beach. First he put in a towel. Next he added sunscreen. Last he packed a shovel for the sand. His sister said he forgot his hat.",
       "question": "\"What did Pablo forget?\" Is that right there, or think and search?",
       "choices": [
         "Right there",
@@ -98,6 +102,7 @@
       ],
       "answer": 0,
       "explain": "One sentence tells it: \"His sister said he forgot his hat.\"",
+      "hint": "Look for the word forgot. Is the whole answer in one sentence?",
       "skill": "comp.key_details"
     },
     {
@@ -111,6 +116,7 @@
       ],
       "answer": 2,
       "explain": "His sister said he FORGOT his hat. He did not pack it.",
+      "hint": "Look for each thing in the text. Read what it says about the hat.",
       "skill": "comp.evidence"
     },
     {
