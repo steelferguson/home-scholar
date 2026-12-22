@@ -97,7 +97,7 @@ function SectionBody({ id, children, planned, shownPlanned, chosen, first, onSig
   if (id === 'print') return <Printables />
   if (id === 'guide') return <GuideSection />
   return <div className="family-panel">
-    {id === 'week' && <WeeklySummary client={supabase} profiles={shownPlanned} />}
+    {id === 'week' && <WeeklySummary client={supabase} profiles={shownPlanned} links={{ review: sectionPath('review'), checkups: sectionPath('checkups'), fluency: sectionPath('checkups') }} />}
     {id === 'progress' && <ParentProgress client={supabase} profiles={shownPlanned} />}
     {id === 'plan' && <PlanSection profiles={shownPlanned} />}
     {id === 'review' && <ReviewQueue client={supabase} profiles={children} />}

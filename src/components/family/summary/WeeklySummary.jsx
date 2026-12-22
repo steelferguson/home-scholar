@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal, flushSync } from 'react-dom'
+import { Link } from 'react-router-dom'
 import { currentWeekStart, shiftWeek, weekLabel, canGoForward, centsText } from '../../../lib/report'
 import { summaryText, itemsText, minutesText, readingLines, possessive } from '../../../lib/weeklySummary'
 import { useLoad } from '../report/reportApi'
@@ -116,12 +117,12 @@ function SummarySections({ summary: s, links = null, limits = null }) {
     {s.work.length > 0 && <Block title={`${possessive(s.name)} work`} id={tid('summary-work')}>
       <ul className="ws-list">{cut(s.work, limits?.work).map(w => <li key={w.key}><b>{w.title || w.kind}</b> <span className="ws-muted">{w.kind}{w.paper ? ', on paper' : ''}</span>
         {w.excerpt && <><br /><q>{w.excerpt}</q></>}
-        {w.reviewed ? (w.sticker || w.note) && <><br />{w.sticker} {w.note && <>Your note: {w.note}</>}</> : links && <><br /><a href={links.review}>Look at it and leave a sticker</a></>}
+        {w.reviewed ? (w.sticker || w.note) && <><br />{w.sticker} {w.note && <>Your note: {w.note}</>}</> : links && <><br /><Go to={links.review}>Look at it and leave a sticker</Go></>}
       </li>)}{rest(s.work, limits?.work)}</ul>
     </Block>}
 
     {s.waiting.length > 0 && <Block title="Waiting on you" id={tid('summary-waiting')}>
-      <ul className="ws-list">{s.waiting.map(w => <li key={w.id}>{links ? <a href={links[w.id]}>{w.text}</a> : w.text}</li>)}</ul>
+      <ul className="ws-list">{s.waiting.map(w => <li key={w.id}>{links ? <Go to={links[w.id]}>{w.text}</Go> : w.text}</li>)}</ul>
     </Block>}
 
     {s.ask.length > 0 && <Block title={`A question to ask ${s.name}`} id={tid('summary-ask')}>
@@ -171,4 +172,10 @@ function PrintPage({ summary }) {
     <div className="ws-grid"><SummarySections summary={summary} limits={PRINT_LIMITS} /></div>
     <p className="ws-foot">Printed from Home Scholar</p>
   </div></div>
+}
+
+// In-app paths go through the router (a page load would lock parent controls
+// again); anything else is a plain link.
+function Go({ to, children }) {
+  return to?.startsWith('/') ? <Link to={to}>{children}</Link> : <a href={to}>{children}</a>
 }
