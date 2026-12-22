@@ -175,7 +175,7 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
             <button
               disabled={pending}
               onClick={onExit}
-              className="text-indigo-100 hover:text-white font-bold py-2"
+              className="min-h-12 text-lg text-white font-bold py-2"
             >
               All done for today
             </button>

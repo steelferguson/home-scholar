@@ -6,7 +6,9 @@
 // leaving part way (visual lesson, check-up, writing) picks up where he was.
 //   PORT=5205 node tests/profiles-serve.mjs &
 //   BASE_URL=http://127.0.0.1:5205 node tests/walkthrough-weeks.mjs [days=10]
-// SCREENSHOT_DIR keeps the pictures. Ten days take about half an hour.
+// SCREENSHOT_DIR keeps the pictures. Ten days take about an hour; with
+// SKIP=checkups,math-facts the steps of those courses are ticked, not played,
+// and FROM=6 ticks the days before day 6.
 import { createRequire } from 'node:module'
 import { readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -19,6 +21,7 @@ const dir = process.env.SCREENSHOT_DIR || `${tmpdir()}/walkthrough-weeks`
 const plan = await firstWeeks(Number(process.argv[2]) || 10)
 const REPORTS = new Set(['math_practice', 'skill_practice', 'visual', 'reading_passage', 'word_work', 'quiz_game']) // the others keep their own records
 const problems = []
+const SKIP = (process.env.SKIP || '').split(',').filter(Boolean)
 const browser = await chromium.launch()
 const { context, page, errors } = await kidPage(browser)
 page.setDefaultTimeout(12000)
@@ -74,6 +77,10 @@ try {
     await page.goto(`${base}${day.schoolDay === 1 ? '/parent' : '/'}`)
     if (day.schoolDay === 1) await page.getByRole('button', { name: /^Rush/ }).tap()
     await page.getByTestId('plan-progress').waitFor()
+    if (day.schoolDay < (Number(process.env.FROM) || 1)) {
+      await page.evaluate(key => localStorage.setItem(key, JSON.stringify(JSON.parse(localStorage.getItem(key)).map(s => ({ ...s, completed: true })))), `fixture:plan:rush:${day.date}`)
+      continue
+    }
     w.label = `day-${day.schoolDay}-plan`; await w.snap('morning')
     let minutes = 0
     console.log(`Day ${day.schoolDay}`)
@@ -82,6 +89,11 @@ try {
       if (!(await row.innerText()).includes(step.title)) { wrong(`day ${day.schoolDay} step ${i + 1} should be ${step.title}: ${(await row.innerText()).replace(/\n/g, ' ')}`); break }
       w.label = `day-${day.schoolDay}-${step.slug ? `${step.slug}-${step.lesson}` : `card-${i}`}`
       w.turned = day.schoolDay > 2 && step.slug === 'math-facts'; w.seconds = 0; w.asked = 0; w.wrong = 0
+      if (SKIP.includes(step.slug)) {
+        await page.evaluate(([key, i]) => { const steps = JSON.parse(localStorage.getItem(key)); steps[i].completed = true; localStorage.setItem(key, JSON.stringify(steps)) }, [`fixture:plan:rush:${day.date}`, i])
+        await page.reload(); await page.getByTestId('plan-progress').waitFor()
+        continue
+      }
       const events = (await stored('fixture:skill_events', [])).length
       const paid = (await stored('fixture:wallet_entries', [])).length
       if (step.kind === 'offline') {

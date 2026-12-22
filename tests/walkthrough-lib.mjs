@@ -354,12 +354,13 @@ async function tapRegion(w, id) {
 async function playVisual(w, content, { log = true, upTo = Infinity } = {}) {
   const { page } = w
   await page.getByTestId('kid-lesson').waitFor()
+  await page.evaluate(() => { window.__spoken = [] }) // only what this lesson says counts
   const spoken = () => page.evaluate(() => (window.__spoken || []).splice(0))
   for (let i = 0; i < 40; i++) {
     const at = Number(await page.getByRole('progressbar', { name: 'Lesson progress' }).getAttribute('aria-valuenow'))
     const last = at === Number(await page.getByRole('progressbar', { name: 'Lesson progress' }).getAttribute('aria-valuemax'))
     if (at > upTo) return
-    const step = await prop(page.locator('main .flex-1 > :last-child'), 'step')
+    const step = await prop(page.locator('[data-testid=kid-lesson] main .flex-1 > :last-child'), 'step')
     await w.snap(`step ${at} ${step.widget || step.type}`)
     await w.onScreen(next(page), 'Next')
     if (!(await unlocked(page))) {
@@ -370,7 +371,7 @@ async function playVisual(w, content, { log = true, upTo = Infinity } = {}) {
       w.think(5)
       if (w.missThis()) {
         await w.tap(page.locator(`button[data-choice="${(step.answer + 1) % step.choices.length}"]`), 2); await w.snap(`step ${at} miss`)
-        if (/^Not quite\. Try again!$/.test((await page.locator('main [aria-live=polite]').last().innerText()).trim())) w.note(`step ${at}: a wrong answer gives no help`)
+        if (/^Not quite\. Try again!$/.test((await page.locator('[data-testid=kid-lesson] main [aria-live=polite]').last().innerText()).trim())) w.note(`step ${at}: a wrong answer gives no help`)
       }
       await w.tap(page.locator(`button[data-choice="${step.answer}"]`), 2)
       await w.snap(`step ${at} right`)
@@ -561,6 +562,7 @@ async function playWords(w) {
 /* ---------- Quiz games (grammar, science and social practice, Spanish) ---------- */
 async function playQuiz(w, content) {
   const { page } = w
+  await page.getByRole('button', { name: /Let.s go/ }).or(page.locator('.max-w-xl, .max-w-md')).first().waitFor()
   const inApp = await page.getByRole('button', { name: /Let.s go/ }).count()
   if (inApp) { await w.snap('intro'); await w.tap(page.getByRole('button', { name: /Let.s go/ })) }
   const kinds = new Set()
