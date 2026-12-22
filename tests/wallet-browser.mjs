@@ -6,6 +6,7 @@ import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
 const require = createRequire(process.argv[2] || import.meta.url)
 const { chromium } = require('playwright')
+const base = process.env.BASE_URL || 'http://127.0.0.1:5191'
 const shots = process.env.SCREENSHOT_DIR || '/private/tmp'
 const browser = await chromium.launch({ headless: true, channel: 'chrome' })
 const errors = []
@@ -14,7 +15,7 @@ try {
   await context.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort())
   const page = await context.newPage()
   page.on('pageerror', error => errors.push(error.message)); page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('CONSOLE', m.type(), m.text().slice(0, 200)) })
-  await page.goto('http://127.0.0.1:5191/parent')
+  await page.goto(`${base}/parent/family`)
   await page.evaluate(() => localStorage.clear()); await page.reload()
   await page.getByRole('button', { name: /^Rush/ }).click()
   await page.getByRole('heading', { name: 'My money' }).waitFor()
@@ -35,13 +36,13 @@ try {
     }
     await page.getByRole('heading', { name: 'Set complete!' }).waitFor()
   }
-  await page.goto('http://127.0.0.1:5191/course/math-facts/lesson/1')
+  await page.goto(`${base}/course/math-facts/lesson/1`)
   await playSet()
   await page.getByTestId('earned').waitFor()
   assert.equal(await page.getByTestId('earned').innerText(), '+10¢ 💵')
   await page.screenshot({ path: `${shots}/home-scholar-wallet-earned.png` })
   await page.getByRole('button', { name: 'Done' }).click()
-  await page.goto('http://127.0.0.1:5191/')
+  await page.goto(`${base}/`)
   await page.getByText('Today: 10¢ of 50¢').waitFor()
   assert.equal(await page.getByTestId('wallet-balance').innerText(), '$0.10')
   await page.getByText('Practice set').first().waitFor()
@@ -53,7 +54,7 @@ try {
     rows.push({ id: 'seed', user_id: 'family', profile_id: 'rush', cents: 25, kind: 'practice', created_at: new Date().toISOString() })
     localStorage.setItem('fixture:wallet_entries', JSON.stringify(rows))
   })
-  await page.goto('http://127.0.0.1:5191/course/math-facts/lesson/2'); await playSet()
+  await page.goto(`${base}/course/math-facts/lesson/2`); await playSet()
   await page.getByTestId('earned').waitFor()
   assert.equal(await page.getByTestId('earned').innerText(), '+10¢ 💵')
   await page.getByRole('button', { name: 'Done' }).click(); await page.getByRole('link',{ name: 'Start' }).click(); await playSet()
@@ -63,7 +64,7 @@ try {
   await page.getByTestId('earned').waitFor()
   assert.match(await page.getByTestId('earned').innerText(), /Daily goal reached/)
   await page.screenshot({ path: `${shots}/home-scholar-wallet-capped.png` })
-  await page.goto('http://127.0.0.1:5191/')
+  await page.goto(`${base}/`)
   await page.getByText('Daily goal reached! Come back tomorrow.').waitFor()
 
   // Parent adjusts with a reason.
@@ -71,9 +72,10 @@ try {
   await page.getByLabel('Parent password').waitFor()
   await page.getByLabel('Parent password').fill('test-parent-password')
   await page.getByRole('button', { name: 'Unlock parent controls' }).click()
-  await page.getByRole('heading', { name: 'Family profiles' }).or(page.getByRole('alert')).first().waitFor()
+  await page.getByTestId('needs-you').waitFor()
   if (await page.getByRole('alert').count()) console.log('ALERT:', await page.getByRole('alert').first().innerText())
-  await page.locator('#family-money-heading').waitFor()
+  await page.getByRole('navigation', { name: 'Parent sections' }).getByRole('link', { name: 'Money' }).click()
+  await page.getByRole('heading', { name: 'Money', exact: true }).waitFor()
   const before = await page.getByTestId('balance-Rush').innerText()
   const money = page.locator('.family-money fieldset', { has: page.locator('legend', { hasText: 'Rush' }) })
   await money.getByLabel(/^Change/).fill('-20'); await money.getByLabel('Reason').fill('bought a toy')
@@ -85,7 +87,7 @@ try {
   // A reload relocks parent controls (parent authorization is in memory only).
   await page.reload(); await page.getByLabel('Parent password').waitFor()
   await page.getByLabel('Parent password').fill('test-parent-password'); await page.getByRole('button', { name: 'Unlock parent controls' }).click()
-  await page.locator('#family-money-heading').waitFor()
+  await page.getByRole('heading', { name: 'Money', exact: true }).waitFor()
   assert.equal(await page.getByTestId('balance-Rush').innerText(), after, 'adjustment persists')
   assert.deepEqual(errors, [])
   console.log('PASS: practice set pays 10, card shows balance and goal, cap trims then stops, parent adjustment with reason persists; no page errors')

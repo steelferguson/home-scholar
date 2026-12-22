@@ -52,6 +52,19 @@ export const supabase = {
       ? supabase.rpc('award_wallet', { p_profile_id: args.p_profile_id, p_lesson_id: args.p_lesson_id, p_kind: kind })
       : { earnedToday: today(args.p_profile_id) })
     if (planned) return planned
+    // Check-up runs (scripts/setup_checkpoints.sql): localStorage 'fixture:checkpoint_runs:<child>', none by default.
+    if (name === 'checkpoint_runs_for') return { data: JSON.parse(localStorage.getItem(`fixture:checkpoint_runs:${args.p_profile_id}`) || '[]') }
+    if (name === 'apply_placement') {
+      for (const id of ['rush', 'zinc']) {
+        const runKey = `fixture:checkpoint_runs:${id}`, runs = JSON.parse(localStorage.getItem(runKey) || '[]')
+        const run = runs.find(r => r.id === args.p_run_id)
+        if (!run) continue
+        Object.assign(run, { applied: true, applied_at: new Date().toISOString() })
+        localStorage.setItem(runKey, JSON.stringify(runs))
+        return { data: (run.outcome?.skills || []).map(s => ({ skill_id: s.skill, changed: true })) }
+      }
+      return { error: { message: 'Check-up not found' } }
+    }
     if (name === 'award_wallet') {
       const paid = rows.some(r => r.profile_id === args.p_profile_id && r.lesson_id === args.p_lesson_id && r.kind === 'lesson')
       const result = awardCents({ kind: args.p_kind, alreadyPaidLesson: args.p_kind === 'lesson' && paid, earnedToday: today(args.p_profile_id) })

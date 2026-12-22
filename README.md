@@ -4,9 +4,16 @@ A web app for self-paced audio learning — language courses, music theory, and 
 
 ## Status
 
-_Last updated: 2026-12-18_
+_Last updated: 2026-12-22_
 
 **Live** (database migrated + seeded on the production Supabase project):
+- **Parent dashboard** (built, live with the next deploy; no SQL): `/parent` is a dashboard
+  with a section per URL (`src/components/family/shell/`, list in
+  `sections.js`), all behind the parent lock in `ParentPage.jsx`. Today shows
+  each child's plan and a Needs you list (rules in `needs.js`); it reads
+  `child_week_report()`, never `daily_plan()`, because that one builds the
+  child's day. The Guide section renders `docs/PARENT_GUIDE.md`.
+  Offline check: `node tests/profiles-serve.mjs` then `node tests/parent-shell-browser.mjs`.
 - **Jett's courses** (age 5, free choice): `easy-math` (addition 0-5, ten
   questions, counting dots on set 1), `spanish-easy` (colors, numbers, family,
   food; three picture choices), `sight-words` (all 87 Dolch first and second

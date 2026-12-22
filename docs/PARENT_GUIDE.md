@@ -1,8 +1,43 @@
 # Parent guide
 
 A short guide to running a homeschool day with Home Scholar. Everything here
-is on the **Parent** page: open it, enter the family password, and the
-sections below appear.
+is on the **Parent** page: open it, enter the family password, and pick a
+section from the menu.
+
+## The Parent page
+
+The page opens on **Today**. At the top, **Needs you** lists what is waiting on
+you, and each line opens the right place: work to review, a finished check-up
+whose starting points are not applied, a plan that was not opened or not
+finished on the last three school days, skills your child is stuck on, a
+reading fluency check when there has been none for three weeks, and from Friday
+to Sunday the weekly summary. When nothing is waiting, it says so.
+
+Below that is each child on a daily plan: today's steps (done, skipped or to
+do), minutes in the app (an estimate from when steps were finished), cents
+earned today, the streak and the weekly quest. It updates every minute while
+it is open. Looking at Today never starts your child's plan: until your child
+opens the app it says **Not opened yet**. A free-choice child has a short card
+with their balance and what they earned money for today.
+
+The other sections:
+
+- **This week**: the weekly summary.
+- **Review**: writing and typed answers waiting for a sticker or a note.
+- **Progress**: how each subject is coming along.
+- **Plan**: change the daily plan, or skip a step today.
+- **Reports**: the weekly report, coverage, facts, records and settings.
+- **Check-ups**: check-up results and starting points, and the one minute
+  reading **Fluency check**.
+- **Money**: balances, and changes with a reason.
+- **Printables**: worksheets and other paper pages.
+- **Family**: choose who uses this iPad, add a child, sign out.
+- **Guide**: this guide.
+
+On a phone the first four are along the bottom and the rest are under **More**.
+**Lock** closes the parent page from any section; **Back to (name)** locks it
+and returns to your child's plan. Each section has its own address, so you can
+bookmark it; the password is still asked for.
 
 ## The daily plan
 
@@ -54,7 +89,7 @@ day; nothing is locked.
 
 ## Editing the plan
 
-Under **Daily plans**, tap **Edit (name)'s plan**. You can:
+In **Plan**, tap **Edit (name)'s plan**. You can:
 
 - See which course a rotating step gives on each weekday (shown under it).
 - Add, remove and reorder steps. A step can be a set lesson, "the next lesson
@@ -83,7 +118,7 @@ until right does not move a skill forward.
 
 ## The reports
 
-Under **Reports** there are five tabs. **Print** (Cmd+P or Ctrl+P) prints
+**Reports** has five tabs. **Print** (Cmd+P or Ctrl+P) prints
 only the open tab, as a clean page.
 
 - **This week.** Four numbers at the top: plan steps done, the streak
@@ -116,7 +151,7 @@ the database has not been updated yet; nothing is lost.
 ## The review queue
 
 Writing pieces (typed or done on paper) and typed answers to reading
-questions land in **To review**, newest first. Read each one, pick a sticker
+questions land in **Review**, newest first. Read each one, pick a sticker
 or write a short note, and save. Your child sees your latest stickers and
 notes in the app. Reviewed work stays in the history under each child.
 

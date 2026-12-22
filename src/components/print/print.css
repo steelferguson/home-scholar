@@ -147,7 +147,7 @@
 
 @media print {
   html:has(.print-root), body:has(.print-root) { background: #fff !important; }
-  #root:has(.print-root) > :not(.print-root) { display: none !important; }
+  #root:has(.print-root) > :not(.print-root, :has(.print-root)) { display: none !important; }
   .print-root { padding: 0; background: #fff; min-height: 0; }
   .print-controls { display: none !important; }
   .print-page { margin: 0; box-shadow: none; break-after: page; }

@@ -2,16 +2,23 @@ import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
 const require = createRequire(process.argv[2] || import.meta.url)
 const { chromium } = require('playwright')
+const base = process.env.BASE_URL || 'http://127.0.0.1:5191'
+// The profile switcher, sign-out and add a child are in the Family section.
+const family = async () => {
+  await page.getByRole('navigation', { name: 'Parent sections' }).getByRole('link', { name: 'Family' }).click()
+  await page.getByRole('heading', { name: 'Family profiles' }).waitFor()
+}
+let page
 const browser = await chromium.launch({ headless: true, channel: 'chrome' })
 try {
   const context = await browser.newContext({ viewport: { width: 810, height: 1080 }, hasTouch: true })
   await context.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort())
-  const page = await context.newPage()
+  page = await context.newPage()
   const errors = []; page.on('pageerror', error => errors.push(error.message))
-  await page.goto('http://127.0.0.1:5191/')
+  await page.goto(`${base}/`)
   await page.getByRole('heading', { name: 'Your courses' }).waitFor()
   assert.equal(await page.locator('.account-email').innerText(), 'Parent')
-  await page.getByRole('link', { name: 'Parent', exact: true }).click()
+  await page.getByRole('link', { name: 'Parent', exact: true }).click(); await family()
   await page.getByRole('button', { name: /^Zinc/ }).click()
   await page.getByRole('link', { name: 'Parent', exact: true }).click()
   await page.getByLabel('Parent password').fill('wrong')
@@ -21,7 +28,8 @@ try {
   const unlock = async () => {
     await page.getByLabel('Parent password').fill('test-parent-password')
     await page.getByRole('button', { name: 'Unlock parent controls' }).click()
-    await page.getByRole('heading', { name: 'Family profiles' }).waitFor()
+    await page.getByRole('heading', { name: 'Today', exact: true }).waitFor()
+    await family()
   }
   await unlock()
   await page.getByRole('button', { name: /^Zinc/ }).click()
@@ -31,7 +39,7 @@ try {
   await page.getByRole('heading', { name: 'Your courses' }).waitFor()
   assert.equal(await page.locator('.account-email').innerText(), 'Zinc')
   await page.screenshot({ path: '/private/tmp/home-scholar-child-profile.png', fullPage: true })
-  await page.goto('http://127.0.0.1:5191/parent')
+  await page.goto(`${base}/parent`)
   await page.getByLabel('Parent password').waitFor()
   assert.equal(await page.getByRole('button', { name: 'Sign out of family account' }).count(), 0)
   await unlock()
@@ -47,8 +55,7 @@ try {
   await page.reload()
   await page.getByRole('heading', { name: 'Your courses' }).waitFor()
   assert.equal(await page.locator('.account-email').innerText(), 'Parent')
-  await page.getByRole('link', { name: 'Parent', exact: true }).click()
-  await page.getByRole('heading', { name: 'Family profiles' }).waitFor()
+  await page.getByRole('link', { name: 'Parent', exact: true }).click(); await family()
   await page.getByRole('button', { name: /^Rush/ }).click()
   await page.getByRole('link', { name: 'Parent', exact: true }).click()
   await unlock()
