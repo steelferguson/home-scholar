@@ -74,7 +74,7 @@ try {
   await page.evaluate(() => { localStorage.clear(); localStorage.setItem('fixture:grade2', '1') })
   for (const day of plan) {
     await page.evaluate(date => { localStorage.setItem('walk:shift', String(new Date(`${date}T15:00:00Z`).getTime() - (window.performance.timeOrigin + window.performance.now()))) }, day.date)
-    await page.goto(`${base}${day.schoolDay === 1 ? '/parent' : '/'}`)
+    await page.goto(`${base}${day.schoolDay === 1 ? '/parent/family' : '/'}`)
     if (day.schoolDay === 1) await page.getByRole('button', { name: /^Rush/ }).tap()
     await page.getByTestId('plan-progress').waitFor()
     if (day.schoolDay < (Number(process.env.FROM) || 1)) {
