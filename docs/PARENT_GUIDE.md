@@ -148,6 +148,37 @@ only the open tab, as a clean page.
 If a tab says "Reports need the database update (scripts/setup_reports.sql)",
 the database has not been updated yet; nothing is lost.
 
+## Weekly summary
+
+**This week** is one page about your child's week, ready to read from Friday
+to Sunday (it fills in as the week goes). **Prev** and **Next** move between
+weeks; with more than one child on a daily plan, pick the child at the top.
+
+- **The first lines** say how many school days were finished, what was newly
+  mastered, and the one thing to watch. A day you skipped (a sick day) does
+  not count against the week.
+- **The week at a glance.** Days and steps done, app time (an estimate from
+  when steps were finished), the streak, and money earned.
+- **By subject.** The lessons done, by name, and how many questions were
+  right on the first try.
+- **Reading.** Passages read, how often the proof was found on the first try
+  against the week before, books logged, and the latest fluency check.
+- **Newly mastered** and what slipped back.
+- **Where to help.** Each stuck skill with one thing to do at home: five
+  minutes, no screen.
+- **Your child's work.** Writing and science logs with a few lines of each and
+  your sticker or note.
+- **Waiting on you.** Work to look at, a check-up to apply, or a fluency check
+  (due two weeks after the last one). This is always as of today.
+- **A question to ask.** Taken from a passage, lesson or book of the week,
+  with the answer when there is one.
+- **Next week.** The lessons the plan should bring each day if every step gets
+  done. It is a preview: it moves when a day is missed or you edit the plan.
+
+**Print** makes one clean page. **Copy as text** puts the whole summary on the
+clipboard to paste into a message; on an iPad or phone **Share** opens the
+share sheet, so you can send it to the other parent. The app does not email it.
+
 ## The review queue
 
 Writing pieces (typed or done on paper) and typed answers to reading
