@@ -12,6 +12,7 @@ import './shell.css'
 const TodayView = lazy(() => import('./TodayView'))
 const WeeklySummary = lazy(() => import('../summary/WeeklySummary'))
 const ParentProgress = lazy(() => import('../progress/ParentProgress'))
+const WordsHeard = lazy(() => import('../words/WordsHeard'))
 const PlanSection = lazy(() => import('./PlanSection'))
 const ReviewQueue = lazy(() => import('../ReviewQueue'))
 const ParentReport = lazy(() => import('../report/ParentReport'))
@@ -98,7 +99,7 @@ function SectionBody({ id, children, planned, shownPlanned, chosen, first, onSig
   if (id === 'guide') return <GuideSection />
   return <div className="family-panel">
     {id === 'week' && <WeeklySummary client={supabase} profiles={shownPlanned} links={{ review: sectionPath('review'), checkups: sectionPath('checkups'), fluency: sectionPath('checkups') }} />}
-    {id === 'progress' && <ParentProgress client={supabase} profiles={shownPlanned} />}
+    {id === 'progress' && <><ParentProgress client={supabase} profiles={shownPlanned} /><WordsHeard client={supabase} profiles={shownPlanned} /></>}
     {id === 'plan' && <PlanSection profiles={shownPlanned} />}
     {id === 'review' && <ReviewQueue client={supabase} profiles={children} />}
     {id === 'reports' && <ParentReport client={supabase} profiles={shownPlanned} />}
