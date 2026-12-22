@@ -415,7 +415,7 @@ async function playVisual(w, content, { log = true, upTo = Infinity } = {}) {
 /* ---------- Reading passages ---------- */
 export async function answerReading(w, question, miss) {
   const { page } = w
-  const pick = async i => { await w.tap(page.locator('main').getByRole('button').nth(i), 2); await w.tap(button(page, 'Check')) }
+  const pick = async i => { await w.tap(page.locator('main button:not([data-hear-word])').nth(i), 2); await w.tap(button(page, 'Check')) }
   if (question.type === 'choice' || question.type === 'vocab_context') return pick(miss ? (question.answer + 1) % question.choices.length : question.answer)
   if (question.type === 'in_text') { const order = ['yes', 'no', 'not_said'], i = order.indexOf(question.answer); return pick(miss ? (i + 1) % 3 : i) }
   if (question.type === 'find_evidence') {
@@ -451,7 +451,7 @@ async function playReading(w) {
       await w.snap(`question ${i + 1} typed`)
       await w.tap(button(page, 'Save')); await page.waitForTimeout(150); continue
     }
-    const question = await prop(page.locator('main h1 ~ * button, main [data-sentence]'), 'question') ?? await prop(page.locator('main').getByRole('button', { name: 'Check' }), 'question')
+    const question = await prop(page.locator('main h1 ~ * button:not([data-hear-word]), main [data-sentence]'), 'question') ?? await prop(page.locator('main').getByRole('button', { name: 'Check' }), 'question')
     const q = question ?? await findEvidenceQuestion(w)
     w.think(6)
     if (i === 1 && await button(page, 'Look back', false).count()) { await w.tap(button(page, 'Look back', false)); await w.snap('look back'); await w.tap(button(page, 'Back to the question')) }
@@ -459,8 +459,8 @@ async function playReading(w) {
     for (let m = 0; m < style; m++) {
       if (m === 1 && q.type !== 'sequence') { // a second, different wrong pick
         const wrong2 = { ...q }
-        if (q.choices) { await w.tap(page.locator('main').getByRole('button').nth((q.answer + 2) % q.choices.length)); await w.tap(button(page, 'Check')) }
-        else if (q.type === 'in_text') { await w.tap(page.locator('main').getByRole('button').nth((['yes', 'no', 'not_said'].indexOf(wrong2.answer) + 2) % 3)); await w.tap(button(page, 'Check')) }
+        if (q.choices) { await w.tap(page.locator('main button:not([data-hear-word])').nth((q.answer + 2) % q.choices.length)); await w.tap(button(page, 'Check')) }
+        else if (q.type === 'in_text') { await w.tap(page.locator('main button:not([data-hear-word])').nth((['yes', 'no', 'not_said'].indexOf(wrong2.answer) + 2) % 3)); await w.tap(button(page, 'Check')) }
         else break
       } else await answerReading(w, q, true)
       await page.waitForTimeout(200)
@@ -757,7 +757,7 @@ async function playCheckup(w, content, { stopAfterPart = false, right = () => tr
       const type = await main.getAttribute('data-type')
       await w.snap(`reading ${i} ${type}`)
       w.think(6)
-      const q = type === 'find_evidence' ? await evidenceFromFiber(page) : await prop(main.getByRole('button').last(), 'question')
+      const q = type === 'find_evidence' ? await evidenceFromFiber(page) : await prop(main.locator('button:not([data-hear-word])').last(), 'question')
       await answerReading(w, q, !right(title, i))
     }
   }

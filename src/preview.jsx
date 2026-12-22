@@ -165,7 +165,7 @@ function Preview() {
         {roundResult ? (
           <div className="text-center text-white pt-16">
             <p className="text-4xl font-black mb-2">Round done!</p>
-            <p className="text-2xl">{roundResult.correct}/{roundResult.total} — +{roundResult.coins} 🪙</p>
+            <p className="text-2xl">{roundResult.correct}/{roundResult.total}, +{roundResult.coins} 🪙</p>
           </div>
         ) : (
           <QuestionRound
