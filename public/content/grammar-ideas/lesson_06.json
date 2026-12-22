@@ -6,6 +6,10 @@
   "skills": [
     "gram.capitals"
   ],
+  "glossary": {
+    "sentence": "words that tell a whole idea",
+    "capital": "a big letter, like A, B or C"
+  },
   "steps": [
     {
       "type": "text",

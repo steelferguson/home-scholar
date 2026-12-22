@@ -4,7 +4,7 @@ A web app for self-paced audio learning — language courses, music theory, and 
 
 ## Status
 
-_Last updated: 2026-12-18_
+_Last updated: 2026-12-22_
 
 **Live** (database migrated + seeded on the production Supabase project):
 - **Jett's courses** (age 5, free choice): `easy-math` (addition 0-5, ten
@@ -118,9 +118,13 @@ _Last updated: 2026-12-18_
     configurable daily plan (only Math Facts slots pay), streak, weekly quest,
     badges, reading log, fluency check, parent weekly report and records
     (`docs/PARENT_GUIDE.md`), placement check and six-week check-ups
+  - Hard words are tappable with sound in passages, check-ups and kid visual
+    lessons (`docs/KID_WIDGETS.md`); taps are saved for the parent page by
+    `scripts/setup_word_taps.sql`. The native shell has no speak message yet,
+    so the sound is the web view's own voice (`src/lib/speech.js`)
   - Checks: `npm test` (all unit and content tests), the PGlite suites
     `node tests/<name>-db.mjs` (full-setup, daily-plan-v2, plan-order, skills,
-    checkpoint, wallet, review, reports, engagement, investigation), and the browser suites
+    checkpoint, wallet, review, reports, engagement, investigation, word-taps), and the browser suites
     `node tests/profiles-serve.mjs` then `node tests/<name>-browser.mjs`
     (all pass, including `printables-browser`)
   - Printables (weekly plan checklist, practice sheets) are at `/parent/print`.

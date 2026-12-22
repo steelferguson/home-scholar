@@ -7,6 +7,13 @@
   "skills": [
     "craft.point_of_view"
   ],
+  "glossary": {
+    "detective": "a person who looks for clues to find out what happened",
+    "character": "a person or animal in a story",
+    "narrator": "the one who tells the story",
+    "calendar": "a chart of the days and months",
+    "lettuce": "a green, leafy plant you eat in salad"
+  },
   "steps": [
     {
       "type": "text",

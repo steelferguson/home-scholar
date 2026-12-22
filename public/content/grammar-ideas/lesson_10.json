@@ -6,6 +6,11 @@
   "skills": [
     "gram.apostrophes"
   ],
+  "glossary": {
+    "apostrophe": "the little mark in words like can't and Sam's",
+    "contraction": "two words made into one short word, like don't",
+    "tricky": "not easy, so watch out"
+  },
   "steps": [
     {
       "type": "text",

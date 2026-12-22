@@ -7,6 +7,10 @@
   "skills": [
     "sci.matter.shape-change"
   ],
+  "glossary": {
+    "sanding": "rubbing with rough paper to make something smooth",
+    "sandpaper": "rough paper you rub on wood to make it smooth"
+  },
   "steps": [
     {
       "type": "text",

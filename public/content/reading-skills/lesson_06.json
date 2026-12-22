@@ -8,6 +8,13 @@
     "info.order",
     "comp.retell"
   ],
+  "glossary": {
+    "detective": "a person who looks for clues to find out what happened",
+    "text": "the words on the page",
+    "retell": "to tell a story again in your own words",
+    "events": "the things that happen in a story",
+    "envelope": "a paper cover for a letter"
+  },
   "steps": [
     {
       "type": "text",

@@ -6,6 +6,10 @@
   "skills": [
     "money.save"
   ],
+  "glossary": {
+    "goal": "something you want and work for",
+    "spend": "to use money to buy something"
+  },
   "steps": [
     {
       "type": "text",

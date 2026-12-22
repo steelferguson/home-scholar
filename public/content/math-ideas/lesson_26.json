@@ -6,6 +6,11 @@
   "skills": [
     "time.read"
   ],
+  "glossary": {
+    "equal": "the same amount",
+    "minutes": "short bits of time; 60 of them make an hour",
+    "quarter": "one of four equal parts"
+  },
   "steps": [
     {
       "type": "text",

@@ -6,6 +6,14 @@
   "skills": [
     "money.produce"
   ],
+  "glossary": {
+    "producer": "a person who makes things or does work to sell",
+    "producers": "people who make things or do work to sell",
+    "consumer": "a person who buys and uses things",
+    "consumers": "people who buy and use things",
+    "cost": "how much money you have to pay",
+    "profit": "the money left after you pay your costs"
+  },
   "steps": [
     {
       "type": "text",

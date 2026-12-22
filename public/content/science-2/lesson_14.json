@@ -8,6 +8,14 @@
     "sci.earth.water-land",
     "sci.earth.resources"
   ],
+  "glossary": {
+    "natural": "made by nature, not by people",
+    "resource": "something useful that people need, like water or wood",
+    "canyon": "a deep valley with steep rock sides",
+    "carve": "to cut a shape into something, bit by bit",
+    "dunes": "big hills of sand made by the wind",
+    "faucet": "the part of a sink you turn to get water"
+  },
   "steps": [
     {
       "type": "text",

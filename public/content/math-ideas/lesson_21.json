@@ -7,6 +7,11 @@
     "pv.order",
     "pv.number_line"
   ],
+  "glossary": {
+    "compare": "to find out which has more and which has less",
+    "least": "the smallest",
+    "greatest": "the biggest"
+  },
   "steps": [
     {
       "type": "text",

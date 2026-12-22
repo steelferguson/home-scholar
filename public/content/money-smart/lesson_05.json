@@ -6,6 +6,12 @@
   "skills": [
     "money.borrow"
   ],
+  "glossary": {
+    "borrow": "to use something for a while and then give it back",
+    "borrowed": "used something that has to be given back",
+    "borrows": "uses something and must give it back",
+    "lend": "to let someone use something and give it back later"
+  },
   "steps": [
     {
       "type": "text",

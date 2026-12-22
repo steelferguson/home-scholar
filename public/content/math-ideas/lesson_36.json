@@ -6,6 +6,15 @@
   "skills": [
     "meas.length"
   ],
+  "glossary": {
+    "measure": "to find out how long or how big something is",
+    "centimeters": "small units for length, each about as wide as your pinky",
+    "centimeter": "a small unit for length, about as wide as your pinky",
+    "meters": "units for length, each a little longer than a yardstick",
+    "metric": "a way to measure that uses centimeters and meters",
+    "yardstick": "a stick 3 feet long for measuring",
+    "unit": "the size you measure with, like an inch or a foot"
+  },
   "steps": [
     {
       "type": "text",

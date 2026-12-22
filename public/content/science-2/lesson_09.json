@@ -7,6 +7,13 @@
   "skills": [
     "sci.force.sound"
   ],
+  "glossary": {
+    "vibrations": "very fast shakes, back and forth",
+    "vibrate": "to shake back and forth very fast",
+    "vibrates": "shakes back and forth very fast",
+    "vibrating": "shaking back and forth very fast",
+    "pluck": "to pull a string and let it go fast"
+  },
   "steps": [
     {
       "type": "text",

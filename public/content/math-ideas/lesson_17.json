@@ -7,6 +7,16 @@
     "div.concept.inverse",
     "alg.fact-family"
   ],
+  "glossary": {
+    "subtract": "to take away",
+    "family": "in math, facts that use the same three numbers",
+    "equal": "the same amount",
+    "multiply": "to add equal groups in a fast way",
+    "multiplying": "adding equal groups in a fast way",
+    "divide": "to share into equal groups",
+    "dividing": "sharing into equal groups",
+    "undo": "to put something back the way it was"
+  },
   "steps": [
     {
       "type": "text",

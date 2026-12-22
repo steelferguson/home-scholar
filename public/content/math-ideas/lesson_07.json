@@ -7,6 +7,10 @@
     "sub2.numberline",
     "facts.sub.count-up"
   ],
+  "glossary": {
+    "subtract": "to take away",
+    "difference": "how much more one number is than another"
+  },
   "steps": [
     {
       "type": "text",

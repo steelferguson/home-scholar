@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFreeChoiceFinish } from '../../hooks/useFreeChoiceFinish'
 import { useLessonContent } from '../../hooks/useLessonContent'
 import { useFamily } from '../../hooks/useFamily'
+import { useWordTapLog } from '../../hooks/useWordTapLog'
 import { supabase } from '../../supabaseClient'
+import { HearWordsContext } from '../kid/hearWords'
 import Checkpoint from './Checkpoint'
 
 const shell = 'min-h-screen bg-gradient-to-b from-sky-500 to-indigo-700 text-white flex flex-col items-center justify-center gap-4'
@@ -18,6 +20,8 @@ export default function CheckpointLesson({ lesson, onExit, onComplete, finishPla
   const { content, error } = useLessonContent(lesson.content_url)
   const { active } = useFamily()
   const freeFinish = useFreeChoiceFinish()
+  const onHear = useWordTapLog(active, lesson.id)
+  const hearWords = useMemo(() => ({ glossary: null, onHear }), [onHear])
   const profileId = active?.role === 'child' ? active.id : null
   const [start, setStart] = useState(null) // { results } once the resume check is done
   const runId = useRef(null)
@@ -67,6 +71,6 @@ export default function CheckpointLesson({ lesson, onExit, onComplete, finishPla
   </div>
   if (!content || !start) return <div className={shell}><div className="text-3xl animate-bounce">🧭 Loading...</div></div>
 
-  return <Checkpoint definition={content} title={lesson.title} initialResults={start.results}
-    onSave={results => { void persist(results) }} onFinish={onFinish} onExit={onExit} />
+  return <HearWordsContext.Provider value={hearWords}><Checkpoint definition={content} title={lesson.title} initialResults={start.results}
+    onSave={results => { void persist(results) }} onFinish={onFinish} onExit={onExit} /></HearWordsContext.Provider>
 }

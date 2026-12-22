@@ -7,6 +7,15 @@
   "skills": [
     "sci.force.push-pull"
   ],
+  "glossary": {
+    "force": "a push or a pull",
+    "forces": "pushes and pulls",
+    "motion": "moving from one place to another",
+    "direction": "the way something is going",
+    "magnets": "things that pull some metals toward them",
+    "magnet": "something that pulls some metals toward it",
+    "goalie": "the player who keeps the ball out of the goal"
+  },
   "steps": [
     {
       "type": "text",

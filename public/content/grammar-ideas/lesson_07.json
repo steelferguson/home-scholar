@@ -6,6 +6,9 @@
   "skills": [
     "gram.verbs"
   ],
+  "glossary": {
+    "verb": "a word that tells what someone does"
+  },
   "steps": [
     {
       "type": "text",

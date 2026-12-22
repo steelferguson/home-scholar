@@ -6,6 +6,9 @@
   "skills": [
     "meas.length"
   ],
+  "glossary": {
+    "measure": "to find out how long or how big something is"
+  },
   "steps": [
     {
       "type": "text",

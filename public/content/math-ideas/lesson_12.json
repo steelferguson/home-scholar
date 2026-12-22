@@ -6,6 +6,9 @@
   "skills": [
     "mult.concept.arrays"
   ],
+  "glossary": {
+    "array": "things lined up in even rows"
+  },
   "steps": [
     {
       "type": "text",

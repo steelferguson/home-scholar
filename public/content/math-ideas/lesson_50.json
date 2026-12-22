@@ -6,6 +6,12 @@
   "skills": [
     "data.graph"
   ],
+  "glossary": {
+    "compare": "to find out which has more and which has less",
+    "pictograph": "a graph that uses pictures to show how many",
+    "graph": "a picture that shows how many",
+    "data": "facts and numbers you collect"
+  },
   "steps": [
     {
       "type": "text",

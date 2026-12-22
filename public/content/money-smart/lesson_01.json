@@ -6,6 +6,10 @@
   "skills": [
     "money.earn"
   ],
+  "glossary": {
+    "limit": "the most you can have or do",
+    "earn": "to get money by working"
+  },
   "steps": [
     {
       "type": "text",

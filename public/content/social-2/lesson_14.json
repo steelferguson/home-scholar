@@ -6,6 +6,12 @@
   "skills": [
     "soc.hist.figures"
   ],
+  "glossary": {
+    "president": "the leader of a country",
+    "history": "the story of what happened long ago",
+    "independence": "being free to make your own rules",
+    "difference": "a change that makes things better"
+  },
   "steps": [
     {
       "type": "text",

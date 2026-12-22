@@ -8,6 +8,15 @@
     "lit.character",
     "comp.inference"
   ],
+  "glossary": {
+    "detective": "a person who looks for clues to find out what happened",
+    "text": "the words on the page",
+    "character": "a person or animal in a story",
+    "author": "the person who wrote the story",
+    "authors": "people who write stories",
+    "stomped": "walked with hard, loud steps",
+    "slammed": "shut something hard with a bang"
+  },
   "steps": [
     {
       "type": "text",

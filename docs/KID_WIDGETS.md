@@ -30,7 +30,37 @@ schema change is needed.
   in math lessons. Do not put it on reading passages.
 - Any text, widget, quiz or number step may carry `"big"`: one line of math
   shown huge, such as `"8 + 5 = 13"`.
+- `"glossary"` (top level, optional) maps hard words to kid meanings; see
+  below. He reads the lesson himself, and these are the words he can hear.
 - Arrow keys do not move kid lessons (a step can hold Next until it is done).
+
+### Hard words he can tap
+
+```json
+{ "type": "visual", "theme": "kid", "title": "Pushes and Pulls",
+  "glossary": { "force": "a push or a pull", "motion": "moving from one place to another" },
+  "steps": [] }
+```
+
+- The first use of each word in a step is underlined. A tap says that one word
+  and opens a small card with the meaning, **Hear it again** and **Slow**
+  (`components/kid/HearWord.jsx`). Nothing else is read aloud.
+- Marked in step text (`md`), in quiz and number questions, and in the short
+  texts of the reading widgets. A word in a question is sound only, because
+  the meaning could be the answer. Answer choices are never marked.
+- Where a tap on a sentence already means something (proof finder, clue and
+  know, "tap the sentence" questions), the words are a row of buttons beside
+  the text, so hearing a word never picks a sentence.
+- Pick the 3 to 8 words a 7 year old would stumble on, written exactly as in
+  the text (`forces` needs its own entry next to `force`). Meanings are one
+  short phrase, under 20 words. Leave out a word the lesson asks him to work
+  out from clues.
+- `node scripts/find_hard_words.mjs <course>` lists likely hard words with no
+  entry (easy words: `scripts/data/common_words.json`). Each glossary word also
+  needs a line in `src/lib/respell.js`, shown when no sound comes out.
+  `tests/hard-words.test.js` checks all of this.
+- Recorded audio: put `<slug>.mp3` in `public/audio/words/` and its slug in
+  `manifest.json` there; it is used instead of the device's voice.
 
 ### Kid step types
 

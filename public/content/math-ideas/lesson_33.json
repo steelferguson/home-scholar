@@ -6,6 +6,10 @@
   "skills": [
     "money.count"
   ],
+  "glossary": {
+    "amount": "how much there is",
+    "decimal": "the decimal point is the dot between dollars and cents"
+  },
   "steps": [
     {
       "type": "text",

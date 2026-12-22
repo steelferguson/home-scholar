@@ -6,6 +6,11 @@
   "skills": [
     "facts.sub.meaning"
   ],
+  "glossary": {
+    "subtract": "to take away",
+    "subtracting": "taking away",
+    "counters": "small round pieces that help you count"
+  },
   "steps": [
     {
       "type": "text",

@@ -6,6 +6,12 @@
   "skills": [
     "pv.compare"
   ],
+  "glossary": {
+    "compare": "to find out which has more and which has less",
+    "equal": "the same amount",
+    "hundreds": "groups of one hundred",
+    "greater": "bigger"
+  },
   "steps": [
     {
       "type": "text",

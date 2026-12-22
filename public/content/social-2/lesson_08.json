@@ -7,6 +7,16 @@
     "soc.civ.government",
     "soc.civ.community-helpers"
   ],
+  "glossary": {
+    "community": "the people who live and work near each other",
+    "government": "the people who make the laws and run a town, state or country",
+    "laws": "rules that everyone in a place must follow",
+    "taxes": "money people pay so a town can have roads, schools and parks",
+    "librarian": "a person who works in a library",
+    "officers": "people whose job is to keep others safe",
+    "deliver": "to bring something to a place",
+    "services": "work that people do for others"
+  },
   "steps": [
     {
       "type": "text",

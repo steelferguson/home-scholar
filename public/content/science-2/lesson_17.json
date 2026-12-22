@@ -7,6 +7,12 @@
   "skills": [
     "sci.life.food-chains"
   ],
+  "glossary": {
+    "energy": "the power living things need to move and grow",
+    "producers": "living things that make their own food, like plants",
+    "producer": "a living thing that makes its own food, like a plant",
+    "consumers": "living things that eat plants or animals"
+  },
   "steps": [
     {
       "type": "text",

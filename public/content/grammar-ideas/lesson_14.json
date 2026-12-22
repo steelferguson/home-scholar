@@ -6,6 +6,12 @@
   "skills": [
     "gram.commas_dates_letters"
   ],
+  "glossary": {
+    "comma": "a mark that tells you to take a small stop",
+    "commas": "marks that tell you to take a small stop",
+    "greeting": "the hello part of a letter",
+    "closing": "the goodbye part of a letter"
+  },
   "steps": [
     {
       "type": "text",

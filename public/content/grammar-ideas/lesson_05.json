@@ -6,6 +6,11 @@
   "skills": [
     "gram.plurals"
   ],
+  "glossary": {
+    "nouns": "words that name people, places, animals or things",
+    "plural": "more than one",
+    "consonant": "any letter that is not a, e, i, o or u"
+  },
   "steps": [
     {
       "type": "text",

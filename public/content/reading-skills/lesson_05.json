@@ -7,6 +7,15 @@
   "skills": [
     "info.central_idea"
   ],
+  "glossary": {
+    "detective": "a person who looks for clues to find out what happened",
+    "text": "the words on the page",
+    "cactus": "a desert plant with sharp spines",
+    "detail": "a small fact that tells more about the big idea",
+    "details": "small facts that tell more about the big idea",
+    "beavers": "animals with flat tails that build homes from sticks in water",
+    "lodge": "the home a beaver builds"
+  },
   "steps": [
     {
       "type": "text",

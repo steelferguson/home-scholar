@@ -6,6 +6,10 @@
   "skills": [
     "gram.agreement"
   ],
+  "glossary": {
+    "sentence": "words that tell a whole idea",
+    "verb": "a word that tells what someone does"
+  },
   "steps": [
     {
       "type": "text",

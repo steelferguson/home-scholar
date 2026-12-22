@@ -6,6 +6,12 @@
   "skills": [
     "soc.econ.needs-wants"
   ],
+  "glossary": {
+    "earn": "to get money by working",
+    "needs": "things you must have to live",
+    "wants": "things that are nice to have, but you can live without",
+    "clothes": "things you wear, like shirts and socks"
+  },
   "steps": [
     {
       "type": "text",

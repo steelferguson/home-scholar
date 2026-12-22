@@ -6,6 +6,11 @@
   "skills": [
     "facts.sub.compare"
   ],
+  "glossary": {
+    "subtracting": "taking away",
+    "difference": "how much more one number is than another",
+    "comparing": "finding out which has more and which has less"
+  },
   "steps": [
     {
       "type": "text",

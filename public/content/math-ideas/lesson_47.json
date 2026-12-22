@@ -6,6 +6,11 @@
   "skills": [
     "frac.name"
   ],
+  "glossary": {
+    "halves": "2 equal parts of a whole",
+    "fourths": "4 equal parts of a whole",
+    "eighths": "8 equal parts of a whole"
+  },
   "steps": [
     {
       "type": "text",

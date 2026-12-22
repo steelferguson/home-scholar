@@ -6,6 +6,16 @@
   "skills": [
     "soc.geo.landforms"
   ],
+  "glossary": {
+    "oceans": "the biggest bodies of salt water on Earth",
+    "landforms": "shapes of the land, like hills and valleys",
+    "landform": "a shape of the land, like a hill or a valley",
+    "valley": "low land between hills or mountains",
+    "valleys": "low lands between hills or mountains",
+    "gulf": "a big part of the ocean with land around most of it",
+    "gulfs": "big parts of the ocean with land around most of them",
+    "coast": "the land next to the ocean"
+  },
   "steps": [
     {
       "type": "text",
