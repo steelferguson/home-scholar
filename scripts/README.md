@@ -54,6 +54,9 @@ later script). Everything else is safe to re-run.
   `setup_review.sql` and `setup_reading.sql`.** `setup_reports.sql` after
   `daily_plan_v2.sql` (and `setup_skills.sql`). `setup_word_taps.sql` after
   `daily_plan_v2.sql`.
+- **`setup_semester.sql` after `setup_reports.sql`**, and again after any
+  re-run of it: it replaces `child_settings_get()` and `child_settings_set()`
+  with versions that also know the semester dates.
 - **`free_choice.sql` needs the family's profiles** (Rush and Zinc) to exist
   the first time, and `seed_jett_courses.sql` needs Rush. On a fresh database,
   sign in and add the children on the parent page before running them.
@@ -116,30 +119,31 @@ content first, so every `content_url` the seeds add already loads.
 9. `setup_investigation_log.sql` - science log work items
 10. `setup_engagement.sql` - streaks, weekly quest, reading log, fluency
 11. `setup_reports.sql` - reports, child settings, screen time
-12. `setup_word_taps.sql` - words he tapped to hear
-13. `setup_cog.sql` - Mind Quest progress
-14. `seed_math_facts_2.sql`
-15. `seed_math_ideas.sql`
-16. `seed_math_ideas_2.sql`
-17. `seed_math_practice.sql`
-18. `seed_math_practice_2.sql` - math practice 51 to 85
-19. `seed_reading.sql`
-20. `seed_reading_2.sql`
-21. `seed_reading_3.sql`
-22. `seed_reading_4.sql`
-23. `seed_reading_5.sql`
-24. `seed_reading_6.sql` - passages 91 to 120
-25. `seed_reading_skills.sql` - Reading Detective
-26. `seed_word_work.sql`
-27. `seed_grammar_writing.sql`
-28. `seed_grammar_writing_2.sql` - grammar 19 to 36, writing 37 to 42, Grammar Ideas
-29. `seed_science.sql`
-30. `seed_social.sql`
-31. `seed_science_social_practice.sql` - Science Practice, Social Studies Practice
-32. `seed_enrichment.sql`
-33. `seed_checkups.sql`
-34. `setup_plan_order.sql` - where appended lessons come in the plan
-35. `seed_communication_course.sql` - adult course (README: in progress)
+12. `setup_semester.sql` - semester dates for the Progress section (after `setup_reports.sql`)
+13. `setup_word_taps.sql` - words he tapped to hear
+14. `setup_cog.sql` - Mind Quest progress
+15. `seed_math_facts_2.sql`
+16. `seed_math_ideas.sql`
+17. `seed_math_ideas_2.sql`
+18. `seed_math_practice.sql`
+19. `seed_math_practice_2.sql` - math practice 51 to 85
+20. `seed_reading.sql`
+21. `seed_reading_2.sql`
+22. `seed_reading_3.sql`
+23. `seed_reading_4.sql`
+24. `seed_reading_5.sql`
+25. `seed_reading_6.sql` - passages 91 to 120
+26. `seed_reading_skills.sql` - Reading Detective
+27. `seed_word_work.sql`
+28. `seed_grammar_writing.sql`
+29. `seed_grammar_writing_2.sql` - grammar 19 to 36, writing 37 to 42, Grammar Ideas
+30. `seed_science.sql`
+31. `seed_social.sql`
+32. `seed_science_social_practice.sql` - Science Practice, Social Studies Practice
+33. `seed_enrichment.sql`
+34. `seed_checkups.sql`
+35. `setup_plan_order.sql` - where appended lessons come in the plan
+36. `seed_communication_course.sql` - adult course (README: in progress)
 
 ## B. A fresh database
 
@@ -166,38 +170,39 @@ content first, so every `content_url` the seeds add already loads.
 21. `setup_investigation_log.sql`
 22. `setup_engagement.sql`
 23. `setup_reports.sql`
-24. `setup_word_taps.sql`
-25. `setup_cog.sql`
-26. `seed_math_facts_2.sql`
-27. `seed_math_ideas.sql`
-28. `seed_math_ideas_2.sql`
-29. `seed_math_practice.sql`
-30. `seed_math_practice_2.sql`
-31. `seed_reading.sql`
-32. `seed_reading_2.sql`
-33. `seed_reading_3.sql`
-34. `seed_reading_4.sql`
-35. `seed_reading_5.sql`
-36. `seed_reading_6.sql`
-37. `seed_reading_skills.sql`
-38. `seed_word_work.sql`
-39. `seed_grammar_writing.sql`
-40. `seed_grammar_writing_2.sql`
-41. `seed_science.sql`
-42. `seed_social.sql`
-43. `seed_science_social_practice.sql`
-44. `seed_enrichment.sql`
-45. `seed_checkups.sql`
-46. `setup_plan_order.sql`
-47. `seed_communication_course.sql`
-48. `seed_ai_systems_design.sql`
-49. `seed_coding_with_ai.sql`
-50. `seed_llm_training_scale.sql`
-51. `seed_mle_coding_refresh.sql`
-52. `seed_pipeline_craft.sql`
-53. `seed_practical_python.sql`
-54. `seed_pytorch_speedrun.sql`
-55. `seed_reddit_coding.sql`
+24. `setup_semester.sql`
+25. `setup_word_taps.sql`
+26. `setup_cog.sql`
+27. `seed_math_facts_2.sql`
+28. `seed_math_ideas.sql`
+29. `seed_math_ideas_2.sql`
+30. `seed_math_practice.sql`
+31. `seed_math_practice_2.sql`
+32. `seed_reading.sql`
+33. `seed_reading_2.sql`
+34. `seed_reading_3.sql`
+35. `seed_reading_4.sql`
+36. `seed_reading_5.sql`
+37. `seed_reading_6.sql`
+38. `seed_reading_skills.sql`
+39. `seed_word_work.sql`
+40. `seed_grammar_writing.sql`
+41. `seed_grammar_writing_2.sql`
+42. `seed_science.sql`
+43. `seed_social.sql`
+44. `seed_science_social_practice.sql`
+45. `seed_enrichment.sql`
+46. `seed_checkups.sql`
+47. `setup_plan_order.sql`
+48. `seed_communication_course.sql`
+49. `seed_ai_systems_design.sql`
+50. `seed_coding_with_ai.sql`
+51. `seed_llm_training_scale.sql`
+52. `seed_mle_coding_refresh.sql`
+53. `seed_pipeline_craft.sql`
+54. `seed_practical_python.sql`
+55. `seed_pytorch_speedrun.sql`
+56. `seed_reddit_coding.sql`
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.

@@ -132,6 +132,12 @@ _Last updated: 2026-12-22_
     lessons (`docs/KID_WIDGETS.md`); taps are saved for the parent page by
     `scripts/setup_word_taps.sql`. The native shell has no speak message yet,
     so the sound is the web view's own voice (`src/lib/speech.js`)
+  - Parent progress (`src/components/family/progress/`): course pace against
+    the semester dates (`lib/planForecast.js` walks the plan), skills
+    drill-down, and a lesson library with answer keys (`lib/lessonKey.js`) and
+    a preview that records nothing. Saving semester dates needs
+    `scripts/setup_semester.sql`. Checks: `node tests/semester-db.mjs`,
+    `node tests/progress-browser.mjs`
   - Checks: `npm test` (all unit and content tests), the PGlite suites
     `node tests/<name>-db.mjs` (full-setup, daily-plan-v2, plan-order, skills,
     checkpoint, wallet, review, reports, engagement, investigation, weekly-summary, word-taps), and the browser suites
