@@ -157,7 +157,7 @@ try {
   await page.getByText('This lesson did not load. Check the connection.').waitFor()
   await context.unroute('**/content/reading-2/lesson_02.json')
   await page.getByRole('button', { name: 'Try again' }).click()
-  await key.getByText('How does an armadillo find its food?').waitFor()
+  await key.getByText('What does an armadillo use to find food?', { exact: false }).waitFor()
 
   // 6. Without the scripts: a plain line, and everything else still works.
   await open({ ...seeded, 'fixture:semester': 'missing', 'fixture:skills': 'missing', 'fixture:report': '' })
