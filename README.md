@@ -118,9 +118,12 @@ _Last updated: 2026-12-18_
     configurable daily plan (only Math Facts slots pay), streak, weekly quest,
     badges, reading log, fluency check, parent weekly report and records
     (`docs/PARENT_GUIDE.md`), placement check and six-week check-ups
+  - Weekly parent summary (`src/components/family/summary`): one page per
+    child and week that prints, copies as text and opens the share sheet; no
+    new SQL (it reads what the reports, review queue and plan already keep)
   - Checks: `npm test` (all unit and content tests), the PGlite suites
     `node tests/<name>-db.mjs` (full-setup, daily-plan-v2, plan-order, skills,
-    checkpoint, wallet, review, reports, engagement, investigation), and the browser suites
+    checkpoint, wallet, review, reports, engagement, investigation, weekly-summary), and the browser suites
     `node tests/profiles-serve.mjs` then `node tests/<name>-browser.mjs`
     (all pass, including `printables-browser`)
   - Printables (weekly plan checklist, practice sheets) are at `/parent/print`.

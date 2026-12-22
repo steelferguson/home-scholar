@@ -47,6 +47,8 @@ export const supabase = {
     if (reported) return reported
     const skilled = skillRpc(name, args)
     if (skilled) return skilled
+    // Check-up runs (scripts/setup_checkpoints.sql), only when a test stores some.
+    if (name === 'checkpoint_runs_for' && localStorage.getItem('fixture:checkpoint_runs')) return { data: JSON.parse(localStorage.getItem('fixture:checkpoint_runs')).filter(run => run.profile_id === args.p_profile_id) }
     // Daily plan RPCs mirror scripts/daily_plan_v2.sql (tests/fixtures/daily-plan.js).
     const planned = await planRpc(name, args, kind => kind
       ? supabase.rpc('award_wallet', { p_profile_id: args.p_profile_id, p_lesson_id: args.p_lesson_id, p_kind: kind })

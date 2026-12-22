@@ -1,0 +1,85 @@
+/* Weekly summary (src/components/family/summary). Plain CSS that wins over
+   .family-panel button, in the report tab style. The page printed on paper
+   (.ws-print) sits under <body> only while printing. */
+.weekly-summary { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; container-type: inline-size; }
+.weekly-summary .ws-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.weekly-summary h2 { font-size: 22px; font-weight: 650; }
+.weekly-summary .ws-children, .weekly-summary .ws-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.weekly-summary .ws-pill { min-height: 44px; padding: 8px 16px; border: 1px solid #d1d2d4; border-radius: 999px; background: #ffffff; font-weight: 600; font-size: 15px; }
+.weekly-summary .ws-pill[aria-pressed=true] { background: #222326; border-color: #222326; color: #ffffff; }
+.weekly-summary .ws-btn { min-height: 44px; padding: 8px 14px; border: 1px solid #b5b8c0; border-radius: 8px; background: #ffffff; font-weight: 600; font-size: 15px; }
+.weekly-summary .ws-btn.is-primary { background: #222326; border-color: #222326; color: #ffffff; }
+.weekly-summary .ws-weeknav { display: flex; align-items: center; gap: 8px; }
+.weekly-summary .ws-weektitle { flex: 1; text-align: center; font-size: 18px; font-weight: 650; }
+.weekly-summary .ws-headline { font-size: 19px; line-height: 1.45; font-weight: 550; max-width: 44em; }
+.weekly-summary .ws-share { display: grid; gap: 6px; }
+.weekly-summary .ws-share textarea { width: 100%; padding: 10px; border: 1px solid #aaa; border-radius: 8px; background: #ffffff; font-size: 14px; }
+.weekly-summary .rp-note { padding: 10px 12px; border-radius: 10px; background: #fff8e6; border: 1px solid #f0d58a; font-size: 14px; }
+.weekly-summary .rp-link { min-height: 0; padding: 0; border: 0; text-decoration: underline; font-weight: 600; background: none; }
+.ws-muted { color: #57595f; font-size: 14px; }
+.ws-share .ws-muted:empty { display: none; }
+
+.ws-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.ws-block { padding: 12px 14px; border: 1px solid #d1d2d4; border-radius: 12px; background: #ffffff; min-width: 0; font-size: 15px; line-height: 1.45; }
+.ws-block h4 { font-size: 16px; font-weight: 650; margin-bottom: 6px; }
+.ws-block a { text-decoration: underline; font-weight: 600; }
+.ws-block small { font-size: 12px; color: #57595f; font-weight: 400; }
+.ws-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 8px 14px; }
+.ws-tiles dt { font-size: 13px; color: #57595f; font-weight: 600; }
+.ws-tiles dd { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.ws-tiles small { display: block; }
+.ws-days { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ws-days li { padding: 3px 10px; border: 1px solid #d1d2d4; border-radius: 999px; font-size: 14px; }
+.ws-days .is-done { background: #e8f5ea; border-color: #9fd0a8; }
+.ws-days .is-partial, .ws-days .is-open { background: #fff8e6; border-color: #f0d58a; }
+.ws-days .is-none, .ws-days .is-off { border-style: dashed; }
+.ws-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ws-table th, .ws-table td { text-align: left; vertical-align: top; padding: 6px 8px 6px 0; border-bottom: 1px solid #ececee; }
+.ws-table thead th { font-size: 12px; color: #57595f; font-weight: 700; }
+.ws-table tbody th { font-weight: 600; white-space: nowrap; }
+.ws-table tr:last-child > * { border-bottom: 0; }
+.ws-table th:last-child, .ws-table td:last-child { text-align: right; padding-right: 0; }
+.ws-table .ws-num { font-variant-numeric: tabular-nums; font-weight: 600; }
+.ws-list { display: grid; gap: 8px; }
+.ws-list q { font-style: italic; color: #3c3f45; }
+.ws-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ws-chips li { padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #e8f5ea; color: #14532d; border: 1px solid #9fd0a8; }
+.ws-slipped { margin-top: 8px; font-size: 14px; color: #7a4b00; }
+.ws-next { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 8px 0; }
+.ws-next li { font-size: 14px; padding: 3px 0; }
+.ws-next li span { display: block; font-size: 12px; color: #57595f; }
+.ws-everyday { font-size: 14px; }
+@container (min-width: 620px) {
+  .weekly-summary .ws-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .weekly-summary .ws-block.is-wide { grid-column: 1 / -1; }
+  .weekly-summary .ws-next { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+}
+
+/* On screen the print copy is only there to be measured. */
+.ws-print { position: absolute; left: -10000px; top: 0; }
+/* No transitions: the reduced motion rule in index.css gives everything a
+   tiny one, and the fit-to-page measuring would read the old size. */
+.ws-print-page { transition: none !important; width: 706px; color: #000000; background: #ffffff; font-size: 11px; line-height: 1.35; }
+.ws-print h1 { font-size: 18px; font-weight: 700; }
+.ws-print .ws-headline { font-size: 13px; margin: 4px 0 8px; }
+.ws-print .ws-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
+.ws-print .ws-block { padding: 5px 0 0; border: 0; border-top: 1px solid #000000; border-radius: 0; font-size: 11px; line-height: 1.35; }
+.ws-print .ws-block.is-wide { grid-column: 1 / -1; }
+.ws-print .ws-block h4 { font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+.ws-print :is(.ws-muted, small, .ws-table, .ws-table thead th, .ws-list q, .ws-slipped, .ws-everyday, .ws-chips li, .ws-days li, .ws-next li, .ws-next li span, .ws-tiles dt) { font-size: 10.5px; color: #000000; }
+.ws-print .ws-tiles { grid-template-columns: repeat(5, 1fr); }
+.ws-print .ws-tiles dd { font-size: 14px; }
+.ws-print .ws-days { margin-top: 4px; }
+.ws-print .ws-days li, .ws-print .ws-chips li { padding: 0 6px; background: none; border: 1px solid #777777; }
+.ws-print .ws-table :is(th, td) { padding: 1.5px 8px 1.5px 0; }
+.ws-print .ws-list { gap: 3px; }
+.ws-print .ws-next { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 2px 0; }
+.ws-print .ws-next li { padding: 1px 0; }
+.ws-print .ws-foot { margin-top: 6px; font-size: 9px; }
+
+@media print {
+  @page weeklysummary { size: letter; margin: 14mm; }
+  body:has(> .ws-print) { background: #ffffff !important; }
+  body:has(> .ws-print) > :not(.ws-print) { display: none !important; }
+  .ws-print { position: static; page: weeklysummary; }
+}
