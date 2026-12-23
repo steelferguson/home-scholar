@@ -42,10 +42,11 @@ INSERT INTO public.flashcard_decks (slug, title, description, category, card_cou
 VALUES ('math-facts', 'Math Facts (0-9)', 'Addition 0+0..9+9 and matching subtraction', 'math', 200, 0)
 ON CONFLICT (slug) DO NOTHING;
 
--- 5. Give every child the course (same shape as seed_kids_course_assignments.sql).
+-- 5. Give every family child the course (same shape as seed_kids_course_assignments.sql;
+--    needs setup_public_access.sql).
 INSERT INTO public.course_assignments (profile_id, course_id)
 SELECT p.id, c.id FROM public.profiles p JOIN public.courses c ON c.slug = 'math-facts'
-WHERE p.role = 'child'
+WHERE p.role = 'child' AND public.is_family_account(p.user_id) -- family only (setup_public_access.sql)
 ON CONFLICT (profile_id, course_id) DO NOTHING;
 
 -- Check.
