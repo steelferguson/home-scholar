@@ -51,12 +51,46 @@ export function sceneSvg(step, { view, steps, frame = frameFor(steps || [step]),
       + `<polygon points="${b.x},${b.y} ${tip.join(' ')}" fill="#F97316" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>`
   }
 
-  if (marks) (step.marks || []).forEach((mark, i) => {
-    const p = resolvePoint(mark.at, solved)
-    if (!p) return
-    const c = at(p), r = Math.min(Math.max(11, scale * 0.055), 22)
-    svg += `<circle cx="${c.x}" cy="${c.y}" r="${r1(r)}" fill="#FDE047" stroke="#1F2937" stroke-width="2.5"/>`
-      + `<text x="${c.x}" y="${r1(c.y + r * 0.38)}" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="${r1(r * 1.15)}" fill="#1F2937">${i + 1}</text>`
-  })
+  // Marks: a small dot on the body part and the number on a short leader
+  // beside it, so the number never covers the hand or knee it names. Labels
+  // lean away from the middle of the picture and are nudged apart.
+  if (marks) {
+    const r = 15, reach = 44
+    const all = Object.values(solved).flatMap(f => Object.values(f.joints)).map(at)
+    const mx = all.reduce((t, p) => t + p.x, 0) / (all.length || 1), my = all.reduce((t, p) => t + p.y, 0) / (all.length || 1)
+    const labels = (step.marks || []).map((mark, i) => {
+      const p = resolvePoint(mark.at, solved)
+      if (!p) return null
+      const dot = at(p)
+      const dx = dot.x - mx, dy = dot.y - my, l = Math.hypot(dx, dy)
+      const ux = l > 1 ? dx / l : 0, uy = l > 1 ? dy / l : -1
+      return { n: i + 1, dot, x: dot.x + ux * reach, y: dot.y + uy * reach }
+    }).filter(Boolean)
+    for (let pass = 0; pass < 12; pass++) {
+      for (const a of labels) for (const b of labels) {
+        if (a === b) continue
+        const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, gap = r * 2 + 6
+        if (d < gap) { const k = (gap - d) / 2 / d; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k }
+      }
+      // A label keeps clear of the other marks' dots and stays inside the picture.
+      for (const a of labels) {
+        for (const b of labels) {
+          if (a === b) continue
+          const dx = a.x - b.dot.x, dy = a.y - b.dot.y, d = Math.hypot(dx, dy) || 0.01
+          if (d < r + 10) { a.x += dx / d * (r + 10 - d); a.y += dy / d * (r + 10 - d) }
+        }
+        a.x = Math.min(Math.max(a.x, r + 3), width - r - 3); a.y = Math.min(Math.max(a.y, r + 3), height - r - 3)
+      }
+    }
+    for (const { dot, x, y } of labels) {
+      svg += `<line x1="${dot.x}" y1="${dot.y}" x2="${r1(x)}" y2="${r1(y)}" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>`
+        + `<line x1="${dot.x}" y1="${dot.y}" x2="${r1(x)}" y2="${r1(y)}" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>`
+        + `<circle cx="${dot.x}" cy="${dot.y}" r="5.5" fill="#FDE047" stroke="#1F2937" stroke-width="2.5"/>`
+    }
+    for (const { n, x, y } of labels) {
+      svg += `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="#FDE047" stroke="#1F2937" stroke-width="2.5"/>`
+        + `<text x="${r1(x)}" y="${r1(y + r * 0.38)}" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="${r1(r * 1.15)}" fill="#1F2937">${n}</text>`
+    }
+  }
   return svg
 }
