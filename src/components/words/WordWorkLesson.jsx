@@ -6,6 +6,7 @@ import { useFamily } from '../../hooks/useFamily'
 import { useWallet } from '../../hooks/useWallet'
 import { recordSkillResults } from '../../lib/recordSkills'
 import { wordWorkSkillResults } from '../../lib/skillResults'
+import { attemptMemoryKey } from '../../lib/lessonMemory'
 import WordWork from './WordWork'
 
 const shell = 'min-h-screen bg-gradient-to-b from-orange-400 to-rose-600 text-white flex flex-col items-center justify-center gap-4'
@@ -25,14 +26,14 @@ export default function WordWorkLesson({ lesson, onExit, onComplete, finishPlan,
   const savedFor = useRef(null)
   const skillsSent = useRef(false)
 
-  const onFinish = async summary => {
+  const onFinish = async (summary, { again, replay } = {}) => {
     attempt.current ??= crypto.randomUUID()
     // Stats once per attempt, even if paying needs a retry. They only steer
     // which words come up next, so a failure never blocks finishing.
     if (savedFor.current !== attempt.current) {
       savedFor.current = attempt.current
-      if (!skillsSent.current) { skillsSent.current = true; void recordSkillResults(active?.id, lesson.id, wordWorkSkillResults(summary)) }
-      try { await spelling.record(summary.spelling) } catch { /* optional */ }
+      if (!again && !replay && !skillsSent.current) { skillsSent.current = true; void recordSkillResults(active?.id, lesson.id, wordWorkSkillResults(summary)) }
+      if (!again) try { await spelling.record(summary.spelling) } catch { /* optional */ }
     }
     let earned
     if (freeFinish) earned = await freeFinish(lesson.id, attempt.current)
@@ -50,5 +51,6 @@ export default function WordWorkLesson({ lesson, onExit, onComplete, finishPlan,
   if (!content || !spelling.ready) return <div className={shell}><div className="text-3xl animate-bounce">🔤 Loading...</div></div>
 
   return <WordWork content={content} stats={spelling.stats} onExit={onExit} onFinish={onFinish}
-    waitForSave={Boolean(finishPlan || freeFinish)} allowReplay={!finishPlan || Boolean(extraPractice)} />
+    waitForSave={Boolean(finishPlan || freeFinish)} allowReplay={!finishPlan || Boolean(extraPractice)}
+    memoryKey={attemptMemoryKey(active, lesson.id, { finishPlan, extraPractice })} />
 }

@@ -6,6 +6,8 @@
 // the item comes back ONCE at the end of its activity. A second miss on the
 // return shows the answer again and moves on, so nobody gets stuck.
 
+import { isCount, isIndexList } from './lessonMemory.js'
+
 export const EM_DASH = '\u2014'
 export const DECK_SLUG = 'spelling-2'
 export const ACTIVITY_KINDS = ['spell', 'build', 'sort', 'word_parts', 'match', 'abc_order', 'context']
@@ -80,12 +82,15 @@ export function checkSpelling(typed, word) {
 
 // A queue of steps for one activity. answer(correct) records the outcome for
 // the current step. A first miss sends the step to the end of the queue; a
-// miss on its return does not send it back again.
-export function createStepSession(steps, keyOf = step => step.key) {
-  const queue = steps.map(step => ({ step, returning: false }))
+// miss on its return does not send it back again. `saved` is a snapshot() of
+// the same steps; one that does not fit is ignored.
+export function createStepSession(steps, keyOf = step => step.key, saved = null) {
+  const kept = stepQueueFits(steps, saved) ? saved.queue : null
+  const queue = kept ? kept.map(([i, returning]) => ({ step: steps[i], returning: Boolean(returning) })) : steps.map(step => ({ step, returning: false }))
   const results = {} // key -> { correct: first-try boolean, misses }
-  let answered = 0
+  let answered = steps.length - queue.length
   return {
+    snapshot: () => ({ queue: queue.map(q => [steps.indexOf(q.step), q.returning ? 1 : 0]) }),
     get current() { return queue[0]?.step || null },
     get returning() { return queue[0]?.returning || false },
     get total() { return steps.length },
@@ -109,15 +114,21 @@ export function createStepSession(steps, keyOf = step => step.key) {
   }
 }
 
+const stepQueueFits = (steps, saved) => Array.isArray(saved?.queue) && saved.queue.length > 0
+  && saved.queue.every(q => Array.isArray(q) && (q[1] === 0 || q[1] === 1)) && isIndexList(saved.queue.map(q => q[0]), steps.length)
+
 // Collects first-try results across a whole lesson (with the skill each
 // answer practises, when given). Keys are namespaced by
-// activity so the same word in two activities counts twice (once each).
-export function createTracker() {
-  const results = {} // key -> { kind, word, correct, misses }
+// activity so the same word in two activities counts twice (once each). The
+// first answer to a key settles `correct`, so asking it again after a start
+// over can neither wipe a miss nor spoil a right answer.
+export function createTracker(saved) {
+  const results = structuredClone(saved || {}) // key -> { kind, word, correct, misses }
   return {
+    get results() { return results },
     record(key, { kind, word, correct, skill }) {
-      const entry = results[key] ||= { kind, word, ...(skill ? { skill } : {}), correct: true, misses: 0 }
-      if (!correct) { entry.correct = false; entry.misses++ }
+      const entry = results[key] ||= { kind, word, ...(skill ? { skill } : {}), correct: Boolean(correct), misses: 0 }
+      if (!correct) entry.misses++
       return entry
     },
     summary() {
@@ -175,6 +186,33 @@ export function pickWords(items, stats = {}, size = items.length, rng = Math.ran
     picked.push(pool.splice(index, 1)[0].item)
   }
   return picked
+}
+
+// ---------- dealing and resuming a lesson ----------
+
+// The order things come in for every activity of one play: positions into its
+// list. Decided once at the start, so a lesson left partway (or started over)
+// asks the same words in the same order.
+const listOf = activity => activity.words || activity.items || activity.pairs || activity.sets || []
+export function dealLesson(activities, stats = {}, rng = Math.random) {
+  return activities.map(activity => {
+    const list = listOf(activity), all = list.map((_, i) => i)
+    if (activity.kind === 'spell') return pickWords(activity.words, stats, activity.count, rng).map(word => list.indexOf(word))
+    return activity.kind === 'sort' || activity.kind === 'match' ? scramble(all, rng) : all
+  })
+}
+
+// Checks what was saved of a lesson: { orders, index, part, results }, or null
+// when it does not fit these activities. `part` (inside the current activity)
+// is checked by the activity itself.
+export function restoreLesson(activities, saved) {
+  try {
+    const { orders, index, part, results } = saved
+    const fits = orders.length === activities.length && orders.every((order, i) => order.length > 0 && isIndexList(order, listOf(activities[i]).length))
+      && isCount(index, activities.length)
+      && Object.values(results).every(r => typeof r.kind === 'string' && typeof r.word === 'string' && typeof r.correct === 'boolean' && isCount(r.misses))
+    return fits ? { orders, index, part: part && typeof part === 'object' ? part : null, results } : null
+  } catch { return null }
 }
 
 // ---------- sentences ----------

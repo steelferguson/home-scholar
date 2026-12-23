@@ -25,6 +25,11 @@ _Last updated: 2026-12-23_
   six stories of five chapters with `series` and `recap`. What the review of the
   120 passages changed: `docs/READING_REVIEW.md`. Offline check:
   `node tests/profiles-serve.mjs` then `node tests/reading-coach-browser.mjs`.
+- **Lessons go on where he left them** (built, live with the next deploy; no
+  SQL): a Math Facts set, practice set, Word Work lesson, quiz round, Mind
+  Quest or typing lesson left partway continues the same school day with the
+  same questions and first tries (`src/lib/lessonMemory.js`, on the device).
+  Check: `node tests/resume-browser.mjs`.
 - **Parent dashboard** (built, live with the next deploy; no SQL): `/parent` is a dashboard
   with a section per URL (`src/components/family/shell/`, list in
   `sections.js`), all behind the parent lock in `ParentPage.jsx`. Today shows

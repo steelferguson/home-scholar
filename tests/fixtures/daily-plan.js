@@ -150,6 +150,7 @@ export async function planRpc(name, args, award) {
   const fail = message => ({ error: { message } })
   if (name === 'daily_plan') return { data: rows(id) }
   if (name === 'finish_daily_step') {
+    if (localStorage.getItem('fixture:fail-plan-finish')) return fail('offline')
     const steps = today(id)
     const step = steps.find(s => s.school_day === args.p_day && s.slot === args.p_slot && (s.lesson_id ?? null) === (args.p_lesson_id ?? null))
     if (!step) return fail('Open the next step')

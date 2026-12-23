@@ -7,6 +7,7 @@ import { generateItem, IMPLEMENTED, SUBTESTS } from './cog/index.js'
 import { createProgress, recordAttempt, settleBite } from './cog/progress.js'
 import { clampLevel } from './cog/levels.js'
 import { hashString } from './cog/rng.js'
+import { fingerprint, isCount } from './lessonMemory.js'
 
 export const DEFAULT_QUESTIONS = 8
 export const MAX_QUESTIONS = 20
@@ -84,7 +85,9 @@ export function buildPracticeSet(content, { levels = null, seed = 0 } = {}) {
 }
 
 // A running set. Mutable on purpose, like the reading and math sessions: the
-// player bumps a counter to re-render after each call.
+// player bumps a counter to re-render after each call. restart() shows the
+// same puzzles again from the top; a puzzle's first answer is the one that
+// counts, so it is recorded once and never brings back a second extra.
 export function createCogSession(items, { seed = 0, maxExtra = MAX_EXTRA } = {}) {
   const queue = items.map(item => ({ item, extra: false }))
   const used = new Set(items.map(i => i.id))
@@ -102,6 +105,7 @@ export function createCogSession(items, { seed = 0, maxExtra = MAX_EXTRA } = {})
       const entry = queue[index]
       if (!entry) return null
       const correct = choiceIndex === entry.item.answer
+      if (index < results.length) return { correct, answer: entry.item.answer } // seen before a start over
       results.push({ item: entry.item, choiceIndex, correct, seconds, extra: entry.extra })
       if (!correct && extras < maxExtra) {
         extras++
@@ -111,6 +115,12 @@ export function createCogSession(items, { seed = 0, maxExtra = MAX_EXTRA } = {})
       return { correct, answer: entry.item.answer }
     },
     next() { if (index < queue.length) index++ },
+    get started() { return results.length > 0 },
+    restart() { index = 0 },
+    // `open`: the puzzle on screen is answered and only its Next is missing.
+    snapshot(open = false) {
+      return { items: fingerprint(items.map(i => i.id)), answers: results.map(r => [r.choiceIndex, r.seconds]), index: index + (open ? 1 : 0) }
+    },
     summary() {
       const main = results.filter(r => !r.extra)
       return {
@@ -130,6 +140,24 @@ export function createCogSession(items, { seed = 0, maxExtra = MAX_EXTRA } = {})
     },
   }
   return session
+}
+
+// The session a snapshot came from, over the same `items` (rebuilt from the
+// saved seed and levels): the answers are given again, which also brings back
+// the same extras. Null when it does not fit; then the set starts fresh.
+export function restoreCogSession(items, saved, options) {
+  try {
+    if (!items.length || saved.items !== fingerprint(items.map(i => i.id)) || !isCount(saved.index)) return null
+    const session = createCogSession(items, options)
+    for (const [choice, seconds] of saved.answers) {
+      if (!isCount(choice) || !Number.isFinite(seconds) || !session.answer(choice, seconds)) return null
+      session.next()
+    }
+    if (saved.index > saved.answers.length) return null
+    session.restart()
+    for (let i = 0; i < saved.index; i++) session.next()
+    return session
+  } catch { return null }
 }
 
 // Stored progress from the database may be missing, from an older engine (no

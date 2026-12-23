@@ -128,4 +128,6 @@ second per tap, one answer in three wrong.
 3. **Two meanings of 🪙.** On the plan it means money; in grammar and practice
    rounds it means arcade coins. (Fixed: arcade points now show as 💎.)
 4. **Leaving in the middle** of a Math Facts set, a practice set, a passage or
-   Word Work starts that one over (3 to 8 minutes of work).
+   Word Work started that one over (3 to 8 minutes of work). Fixed since: they
+   go on from the same question the same day (`src/lib/lessonMemory.js`,
+   `tests/resume-browser.mjs`; passages in `tests/reading-coach-browser.mjs`).

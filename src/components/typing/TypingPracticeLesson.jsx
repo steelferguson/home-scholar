@@ -3,6 +3,7 @@ import { useFreeChoiceFinish } from '../../hooks/useFreeChoiceFinish'
 import { useLessonContent } from '../../hooks/useLessonContent'
 import { useFamily } from '../../hooks/useFamily'
 import { useWallet } from '../../hooks/useWallet'
+import { attemptMemoryKey } from '../../lib/lessonMemory'
 import TypingPractice from './TypingPractice'
 
 const shell = 'min-h-screen bg-gradient-to-b from-slate-700 to-slate-900 text-white flex flex-col items-center justify-center gap-4'
@@ -34,5 +35,6 @@ export default function TypingPracticeLesson({ lesson, onExit, onComplete, finis
   if (!content) return <div className={shell}><div className="text-3xl animate-bounce">⌨️ Loading...</div></div>
 
   return <TypingPractice content={content} onExit={onExit} onFinish={onFinish}
-    waitForSave={Boolean(finishPlan || freeFinish)} allowReplay={!finishPlan || Boolean(extraPractice)} />
+    waitForSave={Boolean(finishPlan || freeFinish)} allowReplay={!finishPlan || Boolean(extraPractice)}
+    memoryKey={attemptMemoryKey(active, lesson.id, { finishPlan, extraPractice })} />
 }

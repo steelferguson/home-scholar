@@ -9,6 +9,8 @@
 //   strategy           a named subset of facts plus a hint shown after a miss
 //   form: "missing"    7 + _ = 12 questions, recorded against the same fact key
 // Keys: "3+4" and "7-4" as always, "3x4" and "12/4" for times and division.
+import { isCount, isIndexList } from './lessonMemory.js'
+
 export const SET_SIZE = 20
 export const DECK_SLUG = 'math-facts'
 export const FAST_MS = 4000 // a first-try right answer quicker than this is "fast"
@@ -151,9 +153,9 @@ export function toQuestion(fact, form, rng = Math.random) {
   const ambiguous = blank => (fact.op === 'x' && ((blank === 'a' && fact.b === 0) || (blank === 'b' && fact.a === 0)))
     || (fact.op === '/' && blank === 'b' && fact.a === 0)
   const blanks = ['a', 'b', 'c'].filter(blank => !ambiguous(blank))
-  const blank = blanks[Math.min(blanks.length - 1, Math.floor(rng() * blanks.length))]
-  return { ...fact, fact, blank, result: fact.answer, answer: blank === 'a' ? fact.a : blank === 'b' ? fact.b : fact.answer }
+  return withBlank(fact, blanks[Math.min(blanks.length - 1, Math.floor(rng() * blanks.length))])
 }
+const withBlank = (fact, blank) => ({ ...fact, fact, blank, result: fact.answer, answer: blank === 'a' ? fact.a : blank === 'b' ? fact.b : fact.answer })
 
 // What to show: five parts (a, sign, b, =, result) and which one is the box.
 export function questionParts(question) {
@@ -193,24 +195,32 @@ export function buildSet(facts, stats = {}, size = SET_SIZE, rng = Math.random) 
 // A session walks the set; a wrong answer shows the right one and sends the
 // fact to the end of the queue. The set is done when every fact is answered.
 // `ms` (optional) is how long the child took; only the first try is kept.
-export function createSession(set) {
-  const queue = [...set]
-  const results = {} // key -> { correct: first-try boolean, misses, ms? }
-  let answered = 0
+// snapshot() and restoreSession() carry a set over a closed app; restart()
+// asks the same set again from the top. The first answer to a fact is the one
+// that counts, so neither can wipe a miss (rules in lib/lessonMemory.js).
+export function createSession(set, from) {
+  let queue = from ? from.queue.map(i => set[i]) : [...set]
+  const results = from ? structuredClone(from.results) : {} // key -> { correct: first-try boolean, misses, ms? }
+  let answered = from ? set.length - queue.length : 0
   return {
     get current() { return queue[0] || null },
     get total() { return set.length },
     get answered() { return answered },
     get done() { return queue.length === 0 },
+    get started() { return Object.keys(results).length > 0 },
+    restart() { queue = [...set]; answered = 0 },
+    snapshot() {
+      return { set: set.map(q => (q.blank ? [q.key, q.blank] : [q.key])), queue: queue.map(q => set.indexOf(q)), results: structuredClone(results) }
+    },
     answer(value, ms) {
       const fact = queue.shift()
       if (!fact) return null
       const correct = checkAnswer(fact, value)
       const first = !results[fact.key]
-      const entry = results[fact.key] ||= { correct: true, misses: 0 }
+      const entry = results[fact.key] ||= { correct, misses: 0 }
       if (first && ms !== undefined) entry.ms = ms
       if (correct) answered++
-      else { entry.correct = false; entry.misses++; queue.push(fact) }
+      else { entry.misses++; queue.push(fact) }
       return { fact, correct }
     },
     summary() {
@@ -218,6 +228,23 @@ export function createSession(set) {
       return { total: set.length, firstTry: keys.filter(key => results[key].correct).length, results }
     },
   }
+}
+
+// The session a snapshot came from, or null when it does not fit these facts
+// (changed content, a damaged entry): then the set starts fresh.
+export function restoreSession(facts, saved) {
+  try {
+    const byKey = new Map(facts.map(fact => [fact.key, fact]))
+    const set = saved.set.map(([key, blank]) => {
+      const fact = byKey.get(key)
+      if (!fact || (blank !== undefined && !['a', 'b', 'c'].includes(blank))) throw new Error('changed')
+      return blank ? withBlank(fact, blank) : fact
+    })
+    const keys = new Set(set.map(q => q.key))
+    const fits = set.length && isIndexList(saved.queue, set.length)
+      && Object.entries(saved.results).every(([key, r]) => keys.has(key) && typeof r.correct === 'boolean' && isCount(r.misses) && (r.ms === undefined || Number.isFinite(r.ms)))
+    return fits ? createSession(set, saved) : null
+  } catch { return null }
 }
 
 // Merge a session's results into stored stats rows for upsert. With `day`

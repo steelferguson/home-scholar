@@ -9,7 +9,7 @@ import { checkAnswer as checkReading, passageWordCount } from '../../lib/reading
 import { loadSkillMap } from '../../lib/skillMap'
 import {
   checkpointParts, newResults, nextPosition, partsDone, sectionById, sectionResult, factsQuestions, answerFact,
-  ladderItem, answerLadder, readingState, startPassage, answerReading, checkQuestions, passageUrl, answerSurvey, placementOutcome,
+  ladderItem, answerLadder, readingState, startPassage, answerReading, checkQuestions, passageUrl, answerSurvey, surveyProgress, placementOutcome,
 } from '../../lib/checkpoint'
 import { feel } from '../../lib/feedback'
 import SoundToggle from '../kid/SoundToggle'
@@ -143,7 +143,8 @@ export default function Checkpoint({ definition, title, initialResults, seed, on
     onAnswer={(value, ms) => respond(answerFact(section, results, value, ms), FACT_GOT_IT_MS)} />
   else if (section.kind === 'skill_ladder') body = <LadderSection key={section.id} section={section} results={results} locked={gotIt} debug={debug}
     onAnswer={response => respond(answerLadder(section, results, response))} />
-  else if (section.kind === 'survey') body = <SurveySection key={section.id} section={section} onDone={answers => respond(answerSurvey(section, results, answers))} />
+  else if (section.kind === 'survey') body = <SurveySection key={section.id} section={section} saved={sectionResult(results, section.id)}
+    onProgress={(answers, at) => { const next = surveyProgress(section, results, answers, at); onSave?.(next); setResults(next) }} onDone={answers => respond(answerSurvey(section, results, answers))} />
   else if (section.kind === 'reading_ladder') {
     return <ReadingSection key={section.id} section={section} results={results} header={header} exitButton={exitButton} locked={gotIt}
       gotIt={gotIt} loadPassage={loadPassage} debug={debug} onResults={respond} onSkip={next => { onSave?.(next); setResults(next) }} />
@@ -178,6 +179,12 @@ function FactsSection({ section, results, locked, onAnswer, debug }) {
   const [lastAnswered, setLastAnswered] = useState(answered)
   if (lastAnswered !== answered) { setLastAnswered(answered); setTyped('') }
   useEffect(() => { shownAt.current = now() }, [answered])
+  // Time away does not make him slower: the clock starts again when he is back.
+  useEffect(() => {
+    const back = () => { if (document.visibilityState !== 'hidden') shownAt.current = now() }
+    document.addEventListener('visibilitychange', back)
+    return () => document.removeEventListener('visibilitychange', back)
+  }, [])
   expose(debug, { kind: 'facts', answer: question?.answer })
   if (!question) return null
   const { parts, blank } = questionParts(question)
@@ -203,13 +210,16 @@ function LadderSection({ section, results, locked, onAnswer, debug }) {
   </div>
 }
 
-function SurveySection({ section, onDone }) {
-  const [index, setIndex] = useState(0)
-  const [answers, setAnswers] = useState({})
+function SurveySection({ section, saved, onProgress, onDone }) {
+  const [index, setIndex] = useState(() => Math.min(Number.isInteger(saved.at) ? saved.at : 0, section.questions.length - 1))
+  const [answers, setAnswers] = useState(() => saved.answers || {})
   const question = section.questions[index]
   const picked = answers[question.id] || []
   const toggle = id => setAnswers(a => ({ ...a, [question.id]: question.multi ? (picked.includes(id) ? picked.filter(x => x !== id) : [...picked, id]) : [id] }))
-  const next = () => (index + 1 < section.questions.length ? setIndex(index + 1) : onDone(answers))
+  const next = () => {
+    if (index + 1 >= section.questions.length) { onDone(answers); return }
+    setIndex(index + 1); onProgress(answers, index + 1)
+  }
   return <main className="flex-1 w-full max-w-2xl mx-auto px-4 pb-8 flex flex-col gap-5" data-testid="survey">
     <h1 className="text-3xl font-extrabold leading-snug text-center pt-2">{question.prompt}</h1>
     <p className="text-lg text-center opacity-90">{question.multi ? 'Tap all you like.' : 'Tap one.'}</p>

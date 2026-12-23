@@ -1,8 +1,11 @@
 import { useRef, useState, useMemo } from 'react'
 import confetti from 'canvas-confetti'
 import { useLessonContent } from '../../hooks/useLessonContent'
+import { useKeepLesson, useSavedLesson } from '../../hooks/useLessonMemory'
+import { fingerprint } from '../../lib/lessonMemory'
 import EarnedBanner from '../wallet/EarnedBanner'
-import { answerDigits, buildFamilySet, buildSet, createSession, factsFor, gridKindFor, questionParts, strategyHint, toQuestion } from '../../lib/mathFacts'
+import WelcomeBack from '../kid/WelcomeBack'
+import { answerDigits, buildFamilySet, buildSet, createSession, factsFor, gridKindFor, questionParts, restoreSession, strategyHint, toQuestion } from '../../lib/mathFacts'
 import Keypad from './Keypad'
 import FactGrid from './FactGrid'
 import { feelAnswer, feel } from '../../lib/feedback'
@@ -21,7 +24,8 @@ const now = () => (typeof performance !== 'undefined' ? performance.now() : Date
 //   completes: call onComplete after saving; canReplay: show Play again
 //   onResults(summary, content): optional, called once when a set is finished
 //   factGrid: false hides the fact grid even when content asks for it
-export default function MathSet({ lesson, stats, finishRound, waitsForSave, completes = true, canReplay = true, onExit, onComplete, factGrid = true, onResults }) {
+//   memoryKey: where to keep an unfinished set (lib/lessonMemory.js); none = not kept
+export default function MathSet({ memoryKey = null, lesson, stats, finishRound, waitsForSave, completes = true, canReplay = true, onExit, onComplete, factGrid = true, onResults }) {
   const { content, error } = useLessonContent(lesson.content_url)
   const attempt = useRef(null)
   const shownAt = useRef(0) // when the current question appeared; feeds the quiet speed measure
@@ -35,8 +39,12 @@ export default function MathSet({ lesson, stats, finishRound, waitsForSave, comp
   const [, setTick] = useState(0) // the session object mutates; bump to re-render
   const [summary, setSummary] = useState(null)
   const facts = useMemo(() => (content ? factsFor(content) : null), [content])
+  const saved = useSavedLesson(memoryKey)
+  const [settled, setSettled] = useState(false) // this set is saved and paid
   const session = useMemo(() => {
     if (!facts || !stats.ready) return null
+    const kept = round === 0 && saved?.fits === fingerprint(content) ? restoreSession(facts, saved.session) : null
+    if (kept) return kept
     const size = content.questions || 20
     const set = content.strategy === 'fact_family' ? buildFamilySet(facts, stats.stats, size) : buildSet(facts, stats.stats, size)
     return createSession(set.map(fact => toQuestion(fact, content.form)))
@@ -45,18 +53,26 @@ export default function MathSet({ lesson, stats, finishRound, waitsForSave, comp
   const digits = useMemo(() => (facts ? answerDigits(facts, content.form) : 2), [facts, content])
   const showClock = () => { shownAt.current = now() }
 
-  const finish = async () => {
+  useKeepLesson(memoryKey, () => {
+    if (!session || screen === 'intro') return undefined
+    if (settled) return null
+    return { fits: fingerprint(content), session: session.snapshot(), sent: screen === 'results' }
+  }, { onReturn: showClock })
+
+  // again: he finished this set before, only the save was missing.
+  const finish = async (again = false) => {
     const result = session.summary()
-    feel('complete')
+    if (!again) feel('complete') // he heard it the first time
     setSummary(result); setScreen('results'); setEarned(null); setEarnError(null)
     confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } })
-    onResults?.(result, content) // once per set (skill progress); saving below may be retried
+    if (!again) onResults?.(result, content) // once per set (skill progress); saving below may be retried
     await saveResult(result)
   }
   const saveResult = async result => {
     setEarnError(null)
     attempt.current ??= crypto.randomUUID()
     try { setEarned(await finishRound(attempt.current)) } catch { setEarnError('Couldn’t save this step.'); return }
+    setSettled(true)
     try { await stats.record(result) } catch { /* stats only steer the next set */ }
     try { if (completes) await onComplete() } catch { /* progress notice shows the failure */ }
   }
@@ -74,7 +90,8 @@ export default function MathSet({ lesson, stats, finishRound, waitsForSave, comp
   }
   const next = () => { setFeedback(null); setTick(t => t + 1); showClock() }
   const start = () => { setScreen('practice'); showClock() }
-  const playAgain = () => { attempt.current = null; setSummary(null); setTyped(''); setFeedback(null); setRound(r => r + 1); start() }
+  const startOver = () => { session.restart(); start() }
+  const playAgain = () => { attempt.current = null; setSettled(false); setSummary(null); setTyped(''); setFeedback(null); setRound(r => r + 1); start() }
 
   const pending = waitsForSave && screen === 'results' && !earned && !earnError
   if (error) return <div className={`${shell} items-center justify-center gap-4`}>
@@ -96,8 +113,12 @@ export default function MathSet({ lesson, stats, finishRound, waitsForSave, comp
     <div className="flex-1 flex flex-col items-center justify-center gap-6 px-6 text-center">
       <p className="text-6xl">🔢</p>
       <h1 className="text-4xl font-extrabold">{lesson.title}</h1>
-      <p className="text-xl opacity-90">{session.total} questions. {content.form === 'missing' ? 'Find the missing number' : 'Type each answer'}, then press ✓.</p>
-      <button onClick={start} className="bg-yellow-300 text-teal-900 text-2xl font-extrabold rounded-full px-12 py-4 shadow-lg">Start</button>
+      {session.started
+        ? <WelcomeBack at={session.answered + 1} total={session.total} finished={session.done} onKeep={session.done ? () => finish(saved.sent) : start} onStartOver={startOver} />
+        : <>
+          <p className="text-xl opacity-90">{session.total} questions. {content.form === 'missing' ? 'Find the missing number' : 'Type each answer'}, then press ✓.</p>
+          <button onClick={start} className="bg-yellow-300 text-teal-900 text-2xl font-extrabold rounded-full px-12 py-4 shadow-lg">Start</button>
+        </>}
     </div>
   </div>
 

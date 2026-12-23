@@ -6,7 +6,7 @@ import { feelAnswer } from '../../../lib/feedback'
 
 // sentence-or-not: is this a complete sentence? With two answers a second
 // try is a giveaway, so a miss shows the answer and the reason right away.
-export default function SentenceOrNot({ question, onDone }) {
+export default function SentenceOrNot({ question, onMiss, onDone }) {
   const [pick, setPick] = useState(null) // true | false once answered
   const answered = pick !== null
   const good = answered && isRightSentenceCall(question, pick)
@@ -15,7 +15,7 @@ export default function SentenceOrNot({ question, onDone }) {
     if (answered) return
     setPick(saysYes)
     if (isRightSentenceCall(question, saysYes)) smallBurst()
-    else feelAnswer(false)
+    else { onMiss?.(); feelAnswer(false) }
   }
 
   const options = [

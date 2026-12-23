@@ -8,7 +8,7 @@ const HINT_AFTER = 3 // wrong taps before the mistake glows
 
 // fix-sentence: tap the word that is wrong, then pick its fix. Each word
 // carries its own punctuation, so "home" -> "home." fixes a missing period.
-export default function FixSentence({ question, onDone }) {
+export default function FixSentence({ question, onMiss, onDone }) {
   const tokens = tokenize(question.sentence)
   const fixes = question.fixes || []
   const [done, setDone] = useState([]) // fix numbers already fixed
@@ -28,7 +28,7 @@ export default function FixSentence({ question, onDone }) {
     shake(`t${index}`)
     feelAnswer(false)
     setMissTaps(n => n + 1)
-    setMistakes(n => n + 1)
+    setMistakes(n => n + 1); onMiss?.()
     setOpen(-1)
     setHint('That word is fine. Look again.')
   }
@@ -44,7 +44,7 @@ export default function FixSentence({ question, onDone }) {
       shake(`c${choice}`)
       feelAnswer(false)
       setWrongChoices(w => [...w, choice])
-      setMistakes(n => n + 1)
+      setMistakes(n => n + 1); onMiss?.()
       setHint('Not that one. Try another.')
     }
   }

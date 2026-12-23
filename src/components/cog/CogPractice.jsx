@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
+import { useKeepLesson, useSavedLesson } from '../../hooks/useLessonMemory'
+import { fingerprint } from '../../lib/lessonMemory'
 import EarnedBanner from '../wallet/EarnedBanner'
+import WelcomeBack from '../kid/WelcomeBack'
 import { ItemPrompt, ItemChoice } from './ItemView'
-import { buildPracticeSet, createCogSession, playableSubtests, kidSubtest, kidExplain, cheerFor } from '../../lib/cogPractice'
+import { buildPracticeSet, createCogSession, restoreCogSession, playableSubtests, kidSubtest, kidExplain, cheerFor } from '../../lib/cogPractice'
 import { canSpeak, speakEnglish } from '../../lib/speech'
 import { feelAnswer, feel } from '../../lib/feedback'
 import SoundToggle from '../kid/SoundToggle'
@@ -22,15 +25,26 @@ const newSeed = () => Math.floor(Math.random() * 1000000)
 //   levels       { subtest: level } stored for this child (used when the
 //                lesson gives no level); null means level 1
 //   onExit()     leave the lesson
-//   onFinish(summary) -> Promise<earned | null>  pay and save; throw to offer a retry
+//   onFinish(summary, { again }) -> Promise<earned | null>  pay and save; throw to offer a retry
+//                again: he finished before and only paying was missing, so do not record twice
 //   waitForSave  block leaving while onFinish runs (daily plan, free choice)
 //   allowReplay  offer "Play again" on the results screen
+//   memoryKey    where to keep an unfinished set (lib/lessonMemory.js); none = not kept
 //   seed         fixed seed for the first set (tests); random when omitted
-export default function CogPractice({ content, levels = null, onExit, onFinish, waitForSave = false, allowReplay = true, seed: firstSeed }) {
-  const [seed, setSeed] = useState(() => firstSeed ?? newSeed())
+export default function CogPractice({ content, levels: storedLevels = null, onExit, onFinish, waitForSave = false, allowReplay = true, seed: firstSeed, memoryKey = null }) {
+  const saved = useSavedLesson(memoryKey)
+  const [fits] = useState(() => fingerprint(content))
+  // The set he left: the same seed and levels deal the same puzzles.
+  const [kept] = useState(() => {
+    if (saved?.fits !== fits || !Number.isInteger(saved.seed)) return null
+    try { return restoreCogSession(buildPracticeSet(content, { levels: saved.levels, seed: saved.seed }), saved.session, { seed: saved.seed }) } catch { return null }
+  })
+  const [seed, setSeed] = useState(() => (kept ? saved.seed : firstSeed ?? newSeed()))
+  const [replayed, setReplayed] = useState(false)
+  const levels = kept && !replayed ? saved.levels : storedLevels
   const session = useMemo(
-    () => createCogSession(buildPracticeSet(content, { levels, seed }), { seed }),
-    [content, levels, seed],
+    () => (kept && !replayed ? kept : createCogSession(buildPracticeSet(content, { levels, seed }), { seed })),
+    [content, levels, seed, kept, replayed],
   )
   const [screen, setScreen] = useState('intro') // intro | play | results
   const [picked, setPicked] = useState(null) // the choice tapped for this puzzle
@@ -45,9 +59,15 @@ export default function CogPractice({ content, levels = null, onExit, onFinish, 
   // The feedback sits under the answers; bring it (and Next) into view.
   useEffect(() => { if (outcome) feedbackRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }) }, [outcome])
 
-  const finish = async result => {
+  useKeepLesson(memoryKey, () => {
+    if (screen === 'intro') return undefined
+    if (save.status === 'done') return null
+    return { fits, seed, levels, session: session.snapshot(Boolean(outcome)), sent: screen === 'results' }
+  }, { onReturn: () => { shownAt.current = now() } })
+
+  const finish = async (result, again = false) => {
     setSave({ status: 'saving', earned: null })
-    try { setSave({ status: 'done', earned: await onFinish?.(result) ?? null }) }
+    try { setSave({ status: 'done', earned: await onFinish?.(result, { again }) ?? null }) }
     catch { setSave({ status: 'error', earned: null }) }
   }
 
@@ -67,19 +87,21 @@ export default function CogPractice({ content, levels = null, onExit, onFinish, 
     session.next()
     setPicked(null); setOutcome(null); setTick(t => t + 1)
     shownAt.current = now()
-    if (session.done) {
-      const result = session.summary()
-      setSummary(result); setScreen('results')
-      feel('complete')
-      confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } })
-      finish(result)
-    }
+    if (session.done) toResults()
   }
+  const toResults = (again = false) => {
+    const result = session.summary()
+    setSummary(result); setScreen('results')
+    if (!again) feel('complete') // he heard it the first time
+    confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } })
+    finish(result, again)
+  }
+  const startOver = () => { session.restart(); start() }
 
   const replay = () => {
     setSummary(null); setSave({ status: 'idle', earned: null })
     setPicked(null); setOutcome(null)
-    setSeed(newSeed()); setScreen('intro')
+    setReplayed(true); setSeed(newSeed()); setScreen('intro')
   }
 
   const pending = waitForSave && save.status === 'saving'
@@ -91,11 +113,14 @@ export default function CogPractice({ content, levels = null, onExit, onFinish, 
     <div className="flex-1 flex flex-col items-center justify-center gap-5 px-6 text-center pb-10">
       <p className="text-6xl" aria-hidden="true">🧠</p>
       <h1 className="text-4xl font-extrabold">{content.title || 'Mind Quest'}</h1>
+      {session.started && <WelcomeBack what="puzzle" at={session.index + 1} total={session.total} finished={session.done} onKeep={() => (session.done ? toResults(saved.sent) : start())} onStartOver={startOver} />}
+      {!session.started && <>
       <p className="text-xl opacity-90">{session.total} puzzles. Take your time and look closely.</p>
       <ul className="flex flex-wrap justify-center gap-2 max-w-md">
         {kinds.map(s => <li key={s} className="rounded-full bg-white/15 px-4 py-2 text-lg font-bold"><span aria-hidden="true">{kidSubtest(s).icon}</span> {kidSubtest(s).name}</li>)}
       </ul>
       <button type="button" onClick={start} className="bg-yellow-300 text-indigo-950 text-2xl font-extrabold rounded-full px-12 py-4 shadow-lg">Start</button>
+      </>}
     </div>
   </div>
 
