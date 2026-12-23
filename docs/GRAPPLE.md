@@ -80,7 +80,9 @@ high it is (`0` level, `90` straight down). A step may carry its own `view`.
 A mark or arrow end is a point `[x, y, z]` or a body part: `blue.` or `red.`
 plus `head`, `chest`, `hips`, `lh`, `rh`, `le`, `re`, `lk`, `rk`, `lf`,
 `rf`, `lsh`, `rsh`, `lhip`, `rhip`. Marks are numbered in order and listed
-under the picture. Use at most four per step.
+under the picture: a small dot sits on the body part and the number sits
+beside it on a short leader, so it never covers the hand or knee. Use at most
+four per step.
 
 A step may carry `"zoom": { "at": "red.rh", "r": 0.45 }`: the picture then
 shows a close-up of radius `r` meters around that point or body part instead
@@ -105,6 +107,21 @@ Each step is drawn three times: the lesson view, the same from the far side,
 and from above. Pose problems print to the terminal and show in red.
 The `pos-*.json` move files (closed guard, half guard, side control, knee on
 belly, mount, back mount, turtle) are checked starting shapes for new moves.
+
+### The blind test
+
+```
+node scripts/jiu_jitsu/render.mjs --blind /tmp/out.png scripts/jiu_jitsu/moves/trap-and-roll.json
+```
+
+`--blind` draws only what the child sees, one large picture per step, with
+no words. Show it to someone (or a fresh agent) who knows jiu jitsu but not
+which move it is, and ask what each picture shows. A picture they cannot
+read is not done, whatever the pose numbers say. What the first round of
+blind tests taught: keep one camera side through a move (a mirrored view
+reads as a new step), look at bodies lying across each other from above,
+never let heads overlap, make consecutive steps visibly different, start
+arrows on the part that moves, and use close-ups only after a wide picture.
 
 ## The widgets
 
