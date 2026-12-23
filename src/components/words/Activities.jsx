@@ -4,6 +4,7 @@ import { checkSpelling, findWordInSentence, pickWords, scramble, abcSorted } fro
 import LetterKeyboard from './LetterKeyboard'
 import useStepDriver from './useStepDriver'
 import { Prompt, FeedbackBar, Choices } from './parts'
+import { feelAnswer } from '../../lib/feedback'
 
 // One component per activity kind. Every activity gets:
 //   activity    its content entry
@@ -57,6 +58,7 @@ function SpellStep({ step, returning, counter, prompt, apostrophe, keyboard, onN
     if (result || !typed) return
     const check = checkSpelling(typed, step.word)
     setResult({ ...check, typed })
+    feelAnswer(check.correct)
     if (check.correct) timer.current = setTimeout(() => onNext(true), 900)
   }
 
@@ -119,7 +121,7 @@ function BuildStep({ step, returning, counter, prompt, rng, onNext }) {
   const [placed, setPlaced] = useState([]) // tile ids in order
   const [result, setResult] = useState(null) // true | false
   const built = placed.map(id => bank[id].text).join('')
-  const check = () => setResult(built === step.word)
+  const check = () => { setResult(built === step.word); feelAnswer(built === step.word) }
   const toggle = id => {
     if (result !== null) return
     setPlaced(list => list.includes(id) ? list.filter(x => x !== id) : [...list, id])
@@ -175,6 +177,7 @@ export function SortActivity({ activity, rng, track, onProgress, onDone }) {
     const card = cards[selected]
     const right = card.bin === binId
     track(card.word, card.word, right)
+    feelAnswer(right)
     if (right) { place(card, binId); setNote(null); setSelected(null); return }
     const count = (misses[card.id] || 0) + 1
     setMisses(m => ({ ...m, [card.id]: count }))
@@ -229,6 +232,7 @@ export function MatchActivity({ activity, rng, track, onProgress, onDone }) {
     const pair = activity.pairs[next.left]
     const ok = right[next.right].pair === next.left
     track(pair[0], pair[0], ok)
+    feelAnswer(ok)
     if (ok) {
       const done = [...matched, next.left]
       setMatched(done); onProgress?.(done.length / total)
@@ -280,6 +284,7 @@ function AbcStep({ step, counter, prompt, rng, onNext }) {
   const tap = word => {
     if (done || placed.includes(word)) return
     const want = answer[placed.length]
+    feelAnswer(word === want)
     if (word === want) { setPlaced(p => [...p, word]); setStrikes(0); setHint(null); return }
     setMissedAny(true)
     setStrikes(s => s + 1)
@@ -329,7 +334,7 @@ function ContextStep({ step, returning, counter, prompt, onNext }) {
     </p>
     <p className="text-xl sm:text-2xl font-bold">{step.question || <>What does <span className="border-b-4 border-white box-decoration-clone">{step.word}</span> mean here?</>}</p>
     <Choices choices={step.choices} right={got || missed !== null ? step.answer : null} missed={missed} locked={got || missed !== null}
-      onPick={i => { if (i === step.answer) setGot(true); else setMissed(i) }} />
+      onPick={i => { feelAnswer(i === step.answer); if (i === step.answer) setGot(true); else setMissed(i) }} />
     {got && <FeedbackBar tone="good" title="Yes! 🎉" onAction={() => onNext(true)} />}
     {missed !== null && <FeedbackBar tone="oops" title="The answer is in green." onAction={() => onNext(false)} actionLabel="Got it">
       {step.why || 'Read the sentence again with that meaning. It makes sense!'} {returning ? '' : 'You will see this one again.'}
@@ -369,12 +374,12 @@ function WordPartsStep({ step, returning, counter, prompt, rng, onNext }) {
     {phase === 'build' && <>
       <p className="text-xl sm:text-2xl font-bold">Which word do they make?</p>
       <Choices choices={choices} right={built || buildMiss !== null ? answerIndex : null} missed={buildMiss} locked={built || buildMiss !== null}
-        onPick={i => { if (i === answerIndex) setBuilt(true); else setBuildMiss(i) }} />
+        onPick={i => { feelAnswer(i === answerIndex); if (i === answerIndex) setBuilt(true); else setBuildMiss(i) }} />
     </>}
     {phase === 'meaning' && <>
       <p className="text-xl sm:text-2xl font-bold">What does <span className="border-b-4 border-white box-decoration-clone">{step.result}</span> mean?</p>
       <Choices choices={step.meaning_choices} right={meant || meaningMiss !== null ? step.meaning_answer : null} missed={meaningMiss} locked={meant || meaningMiss !== null}
-        onPick={i => { if (i === step.meaning_answer) setMeant(true); else setMeaningMiss(i) }} />
+        onPick={i => { feelAnswer(i === step.meaning_answer); if (i === step.meaning_answer) setMeant(true); else setMeaningMiss(i) }} />
     </>}
     {phase === 'build' && built && <FeedbackBar tone="good" title={`Yes! ${step.result}`} onAction={() => setPhase('meaning')} />}
     {phase === 'build' && buildMiss !== null && <FeedbackBar tone="oops" title={`It is ${step.result}.`} onAction={() => setPhase('meaning')}>

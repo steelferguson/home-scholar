@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { isRightBin, promptFor } from '../../../lib/grammar'
 import { smallBurst, useShake } from './helpers'
 import { Prompt, Explain, Hint } from './shared'
+import { feelAnswer } from '../../../lib/feedback'
 
 const BIN_COLORS = ['bg-sky-100 border-sky-400', 'bg-orange-100 border-orange-400', 'bg-lime-100 border-lime-500']
 
@@ -23,6 +24,7 @@ export default function SortWords({ question, onDone }) {
       if (next.length === order.length) smallBurst()
     } else {
       shake(bin)
+      feelAnswer(false)
       setMistakes(n => n + 1)
       setHint(`Not "${bin}". Try another box.`)
     }

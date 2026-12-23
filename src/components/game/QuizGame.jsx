@@ -10,7 +10,8 @@ import { quizSkillResults } from '../../lib/skillResults'
 import EarnedBanner from '../wallet/EarnedBanner'
 import RewardBar from './RewardBar'
 import QuestionRound from './QuestionRound'
-import { DEFAULT_COIN_PER_CORRECT, DEFAULT_ARCADE_COST, DEFAULT_ARCADE_SECONDS } from './constants'
+import { ARCADE_GEM, DEFAULT_COIN_PER_CORRECT, DEFAULT_ARCADE_COST, DEFAULT_ARCADE_SECONDS } from './constants'
+import { feel } from '../../lib/feedback'
 
 // The arcade pulls in the kaplay game engine — only load it when a round is won
 const ArcadeGame = lazy(() => import('./ArcadeGame'))
@@ -46,6 +47,7 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
     // Replays are practice: results still celebrate, but coins bank only once
     const banked = !coinsBanked
     setRoundResult({ correct, total, coinsEarned, banked })
+    feel('complete')
     setScreen('results'); setEarned(null); setEarnError(null)
     confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } })
     // Real money: the database pays 10 cents the first time and 5 for a replay, under the daily cap.
@@ -63,8 +65,8 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
   const pending = (finishPlan || freeFinish) && screen === 'results' && !earned && !earnError
   const startArcade = async () => {
     try {
-      if (await spendCoins(arcadeCost)) setScreen('arcade')
-    } catch { setSaveError('Your coins could not be loaded or saved. Please try again.') }
+      if (await spendCoins(arcadeCost)) { feel('unlock'); setScreen('arcade') }
+    } catch { setSaveError('Your gems could not be loaded or saved. Please try again.') }
   }
 
   if (error) {
@@ -113,7 +115,7 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
           <h1 className="text-4xl font-black text-white drop-shadow mb-3">{content.title}</h1>
           <p className="text-indigo-100 text-xl mb-2">{content.questions.length} questions</p>
           <p className="text-indigo-100 text-lg mb-10">
-            Earn 🪙 for each answer. Then play the arcade!
+            Earn {ARCADE_GEM} for each answer. Then play the arcade!
           </p>
           <button
             onClick={() => setScreen('round')}
@@ -147,7 +149,7 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
             {roundResult.correct} / {roundResult.total} first try
           </p>
           {roundResult.banked && !saveError ? (
-            <p className="text-yellow-300 text-3xl font-black mb-10 animate-pop">+{roundResult.coinsEarned} 🪙</p>
+            <p className="text-yellow-300 text-3xl font-black mb-10 animate-pop">+{roundResult.coinsEarned} {ARCADE_GEM}</p>
           ) : (
             <p className="text-indigo-100 text-xl font-bold mb-10">Great practice! 💪</p>
           )}
@@ -161,10 +163,10 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
               disabled={pending || playerState.coins < arcadeCost}
               className="bg-yellow-400 hover:bg-yellow-300 disabled:opacity-50 disabled:hover:bg-yellow-400 text-yellow-900 text-xl font-black rounded-full px-8 py-4 shadow-xl transition hover:scale-105"
             >
-              🕹 Play Arcade! ({arcadeCost} 🪙)
+              🕹 Play Arcade! ({arcadeCost} {ARCADE_GEM})
             </button>
             {playerState.coins < arcadeCost && (
-              <p className="text-indigo-100 text-sm">Earn {arcadeCost - playerState.coins} more 🪙 to unlock the arcade</p>
+              <p className="text-indigo-100 text-sm">Earn {arcadeCost - playerState.coins} more {ARCADE_GEM} to unlock the arcade</p>
             )}
             {(!finishPlan || extraPractice) && <button
               disabled={pending} onClick={() => { attempt.current = null; setScreen('round'); setRoundResult(null) }}

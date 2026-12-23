@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { splitBlank, isRightChoice, fillBlank, promptFor } from '../../../lib/grammar'
 import { smallBurst, useShake } from './helpers'
 import { Prompt, Explain, Hint } from './shared'
+import { feelAnswer } from '../../../lib/feedback'
 
 // choose-word: a sentence with one blank and two or three words to fill it.
 export default function ChooseWord({ question, onDone }) {
@@ -13,7 +14,7 @@ export default function ChooseWord({ question, onDone }) {
   const pick = i => {
     if (answered) return
     if (isRightChoice(question, i)) { setAnswered(true); smallBurst() }
-    else { setWrong(w => [...w, i]); shake(i) }
+    else { setWrong(w => [...w, i]); shake(i); feelAnswer(false) }
   }
 
   return <div className="max-w-xl mx-auto">

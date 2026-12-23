@@ -16,6 +16,8 @@ import TimeBudgetCard from '../components/family/TimeBudgetCard'
 import { stepForm } from '../lib/engagement'
 import Lesson from './Lesson'
 import Course from './Course'
+import { feel } from '../lib/feedback'
+import SoundToggle from '../components/kid/SoundToggle'
 
 // Today's plan comes from daily_plan() (scripts/daily_plan_v2.sql): the
 // subjects, titles and order are data, fixed when first opened that day.
@@ -92,13 +94,14 @@ export default function ChildPlan({ user }) {
     setTicking(step.slot); setTickError(null)
     try {
       await queryData(supabase.rpc('finish_daily_step', { p_profile_id: active.id, p_day: step.school_day, p_slot: step.slot, p_lesson_id: null }))
+      feel('step')
       setReload(value => value + 1)
-    } catch { setTickError('Couldn’t save that. Try again.') }
+    } catch { feel('error'); setTickError('Couldn’t save that. Try again.') }
     finally { setTicking(null) }
   }
 
   return <div className="app-page"><AppHeader user={user} /><main className="dashboard-main plan-main">
-    <h1 className="plan-heading">Today’s learning plan</h1>
+    <div className="flex items-start justify-between gap-3"><h1 className="plan-heading">Today’s learning plan</h1><SoundToggle /></div>
     {screenTime && !budgetOk && <TimeBudgetCard budgetMinutes={screenTime.daily_minutes_budget} completedAt={screenTime.completed_at || []} name={active.name} onClose={closeBudget} />}
     <Link to="/path" className="path-link"><span aria-hidden="true">🗺️</span> My path</Link>
     <MyBooks client={supabase} profile={active} />

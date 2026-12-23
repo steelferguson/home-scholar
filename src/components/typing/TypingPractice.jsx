@@ -4,6 +4,8 @@ import confetti from 'canvas-confetti'
 import EarnedBanner from '../wallet/EarnedBanner'
 import { KeyboardDiagram, Hands } from './KeyboardDiagram'
 import { FINGERS, DEFAULT_GOAL, createTypingState, pressKey, expectedChar, keyFor, keyLabel, typingSummary } from '../../lib/typing'
+import { feel } from '../../lib/feedback'
+import SoundToggle from '../kid/SoundToggle'
 
 const shell = 'min-h-screen bg-gradient-to-b from-slate-700 to-slate-900 text-white flex flex-col'
 const STAGE_TIP = {
@@ -46,6 +48,7 @@ export default function TypingPractice({ content, onExit, onFinish, waitForSave 
     setState(nextState)
     if (result === 'wrong') setShake(s => s + 1)
     setMiss(result === 'wrong')
+    feel(result === 'done' ? 'complete' : result === 'wrong' ? 'wrong' : 'tap', { quiet: result !== 'done' })
     if (result === 'done') {
       const sum = typingSummary(nextState, goal)
       setSummary(sum); setScreen('results')
@@ -134,6 +137,7 @@ export default function TypingPractice({ content, onExit, onFinish, waitForSave 
         <div className="h-full bg-yellow-300 transition-all" style={{ width: `${(state.line + state.pos / Math.max(1, line.length)) / lines.length * 100}%` }} />
       </div>
       <span className="text-lg font-bold tabular-nums">{state.line + 1} / {lines.length}</span>
+      <SoundToggle onDark />
     </div>
 
     <main className="flex-1 w-full max-w-3xl mx-auto px-3 sm:px-4 pb-6 flex flex-col gap-4">

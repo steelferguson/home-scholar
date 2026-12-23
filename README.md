@@ -4,9 +4,16 @@ A web app for self-paced audio learning — language courses, music theory, and 
 
 ## Status
 
-_Last updated: 2026-12-22_
+_Last updated: 2026-12-23_
 
 **Live** (database migrated + seeded on the production Supabase project):
+- **Sound and vibration** (built, live with the next deploy; no SQL): short
+  synthesized sounds for answers, finished lessons, money and mastery, a speaker
+  button for the child and switches in the parent's Family section
+  (`src/lib/feedback/`, rules in `docs/FEEL.md`). Vibration on iPhones and the
+  shell's own voice for tapped words need shell build 1.1.0. Arcade points now
+  show as 💎; 🪙 is real money only. Offline check:
+  `node tests/profiles-serve.mjs` then `node tests/feel-browser.mjs`.
 - **Parent dashboard** (built, live with the next deploy; no SQL): `/parent` is a dashboard
   with a section per URL (`src/components/family/shell/`, list in
   `sections.js`), all behind the parent lock in `ParentPage.jsx`. Today shows

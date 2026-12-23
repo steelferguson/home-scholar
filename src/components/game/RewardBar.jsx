@@ -1,3 +1,6 @@
+import { ARCADE_GEM } from './constants'
+import SoundToggle from '../kid/SoundToggle'
+
 export default function RewardBar({ coins, streak, onExit }) {
   return (
     <div className="flex items-center justify-between px-4 py-3">
@@ -16,8 +19,9 @@ export default function RewardBar({ coins, streak, onExit }) {
           </span>
         )}
         <span className="bg-yellow-400 text-yellow-900 rounded-full px-4 py-1.5 text-lg font-bold shadow">
-          🪙 {coins}
+          {ARCADE_GEM} {coins}
         </span>
+        <SoundToggle onDark />
       </div>
     </div>
   )

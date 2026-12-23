@@ -294,6 +294,28 @@ words still speak, but taps are not saved. If the voice sounds poor, try
 downloading an Enhanced US voice on the iPad (Settings, Accessibility, Spoken
 Content, Voices, English); the app uses it when the iPad offers it to apps.
 
+## Sound and vibration
+
+The app makes short sounds: a bright one for a right answer (a little higher for
+each one in a row), a soft low one for a miss, a fanfare when a lesson is done, and
+a coin when money is really paid. Skills he masters get the biggest sound. Sounds
+stay out of the way while a word is being spoken.
+
+He can turn sounds on and off himself with the speaker button on the plan page and
+at the top of a lesson. For the switches that are yours, open the **Family**
+section, **Sound and vibration**:
+
+- **Sound effects.** Off also takes away his speaker button. Tapping a word to hear
+  it still works.
+- **Vibration.** A small buzz with each sound, on phones that can do it. iPads have
+  no vibration motor, so on an iPad there is only sound. On an iPhone it needs the
+  Home Scholar app, version 1.1.0 or later.
+
+Both are kept on the device you set them on. No sound at all? Check that the iPad is
+not in silent mode and that the volume is up.
+
+A coin 🪙 always means real money. Points for the arcade show as gems 💎.
+
 ## Printables
 
 For off-screen days, paper practice and the handwriting block. On the

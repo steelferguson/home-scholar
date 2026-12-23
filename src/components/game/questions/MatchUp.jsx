@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { isPair, promptFor } from '../../../lib/practice'
 import { smallBurst, useShake } from './helpers'
 import { Prompt, Explain, Hint, CardFace } from './shared'
+import { feelAnswer } from '../../../lib/feedback'
 
 // match-up: words on the left, meanings or pictures on the right (mixed up).
 // Tap a word, then its partner. A wrong partner shakes and counts as a miss.
@@ -21,7 +22,7 @@ export default function MatchUp({ question, onDone }) {
       const next = [...matched, index]
       setMatched(next); setSelected(null)
       if (next.length === pairs.length) smallBurst()
-    } else { shake(`r${index}`); setMistakes(n => n + 1) }
+    } else { shake(`r${index}`); setMistakes(n => n + 1); feelAnswer(false) }
   }
 
   return <div className="max-w-xl mx-auto">

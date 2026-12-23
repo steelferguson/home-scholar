@@ -4,6 +4,8 @@ import EarnedBanner from '../wallet/EarnedBanner'
 import { ItemPrompt, ItemChoice } from './ItemView'
 import { buildPracticeSet, createCogSession, playableSubtests, kidSubtest, kidExplain, cheerFor } from '../../lib/cogPractice'
 import { canSpeak, speakEnglish } from '../../lib/speech'
+import { feelAnswer, feel } from '../../lib/feedback'
+import SoundToggle from '../kid/SoundToggle'
 
 const shell = 'min-h-screen bg-gradient-to-b from-sky-500 to-indigo-700 text-white flex flex-col'
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now())
@@ -56,6 +58,7 @@ export default function CogPractice({ content, levels = null, onExit, onFinish, 
     const before = session.total
     const out = session.answer(i, Math.round((now() - shownAt.current) / 1000))
     setPicked(i)
+    feelAnswer(out.correct)
     setOutcome({ ...out, extra: session.total > before })
     if (out.correct) confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } })
   }
@@ -67,6 +70,7 @@ export default function CogPractice({ content, levels = null, onExit, onFinish, 
     if (session.done) {
       const result = session.summary()
       setSummary(result); setScreen('results')
+      feel('complete')
       confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } })
       finish(result)
     }
@@ -130,6 +134,7 @@ export default function CogPractice({ content, levels = null, onExit, onFinish, 
         <div className="h-full bg-yellow-300 transition-all" style={{ width: `${session.index / session.total * 100}%` }} />
       </div>
       <span className="text-lg font-bold tabular-nums">{session.index + 1} / {session.total}</span>
+      <SoundToggle onDark />
     </div>
 
     <main key={`${seed}-${session.index}`} className="flex-1 w-full max-w-2xl mx-auto px-4 pb-10 flex flex-col gap-4">

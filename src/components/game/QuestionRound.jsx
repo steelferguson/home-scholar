@@ -2,6 +2,8 @@ import { useState, useEffect, useCallback, useMemo } from 'react'
 import confetti from 'canvas-confetti'
 import { speakSpanish, speakEnglish, canSpeak } from '../../lib/speech'
 import { ENGLISH_QUESTIONS } from './questions'
+import { feelAnswer } from '../../lib/feedback'
+import { ARCADE_GEM } from './constants'
 
 const SUPPORTED_TYPES = new Set(['tap-picture', 'listen-choose', 'match-pairs', 'word-order', 'sight-word', ...Object.keys(ENGLISH_QUESTIONS)])
 
@@ -14,7 +16,7 @@ function shuffle(arr) {
   return a
 }
 
-const smallBurst = () => confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } })
+const smallBurst = () => { feelAnswer(true); confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } }) }
 
 /* ---------- Tap the picture / Listen and choose ---------- */
 function TapPicture({ question, hidePromptText, onDone }) {
@@ -36,6 +38,7 @@ function TapPicture({ question, hidePromptText, onDone }) {
       smallBurst()
       setTimeout(() => onDone(wrong.length === 0), 1100)
     } else {
+      feelAnswer(false)
       setWrong(w => [...w, i])
       speakSpanish(question.prompt_es, question.audio_url)
     }
@@ -91,6 +94,7 @@ function SightWord({ question, onDone }) {
       smallBurst()
       setTimeout(() => onDone(wrong.length === 0), 1100)
     } else {
+      feelAnswer(false)
       setWrong(w => [...w, choice])
       play()
     }
@@ -141,6 +145,7 @@ function MatchPairs({ question, onDone }) {
         setTimeout(() => onDone(mistakes === 0), 1100)
       }
     } else {
+      feelAnswer(false)
       setMistakes(m => m + 1)
       setShakeEmoji(emoji)
       setTimeout(() => setShakeEmoji(null), 450)
@@ -219,6 +224,7 @@ function WordOrder({ question, lang, onDone }) {
       setTimeout(() => onDone(mistakes === 0), 1300)
     } else {
       setStatus('wrong')
+      feelAnswer(false)
       setMistakes(m => m + 1)
     }
   }
@@ -320,7 +326,7 @@ export default function QuestionRound({ questions: allQuestions, coinPerCorrect,
             style={{ width: `${(index / questions.length) * 100}%` }}
           />
         </div>
-        <span className={`text-white font-black text-lg ${coinPop ? 'animate-pop' : ''}`}>+{coins} 🪙</span>
+        <span className={`text-white font-black text-lg ${coinPop ? 'animate-pop' : ''}`}>+{coins} {ARCADE_GEM}</span>
       </div>
 
       {question.type === 'tap-picture' && (

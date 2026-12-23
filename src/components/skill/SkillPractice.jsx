@@ -9,6 +9,8 @@ import { lessonEntries } from '../../lib/mathgen/lesson.js'
 import { buildSkillSet, createSkillSession } from '../../lib/mathgen/session.js'
 import { clockText, cents } from '../../lib/mathgen/item.js'
 import { canSpeak, speakEnglish } from '../../lib/speech'
+import { feelAnswer, feel } from '../../lib/feedback'
+import SoundToggle from '../kid/SoundToggle'
 
 const shell = 'min-h-screen bg-gradient-to-b from-emerald-400 to-teal-700 text-white flex flex-col'
 const CHEER_MS = 700
@@ -54,6 +56,7 @@ export default function SkillPractice({ content, title, onExit, onFinish, waitFo
     if (session.done) {
       const result = session.summary()
       setSummary(result); setScreen('results')
+      feel('complete')
       confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } })
       finish(result)
     }
@@ -62,6 +65,7 @@ export default function SkillPractice({ content, title, onExit, onFinish, waitFo
     if (feedback || session.done) return
     const outcome = session.answer(response)
     if (!outcome) return
+    feelAnswer(outcome.correct)
     setFeedback({ ...outcome, response })
     if (outcome.correct) timer.current = setTimeout(advance, CHEER_MS)
   }
@@ -129,6 +133,7 @@ export default function SkillPractice({ content, title, onExit, onFinish, waitFo
         <div className="h-full bg-yellow-300 transition-all" style={{ width: `${(progress / session.total) * 100}%` }} />
       </div>
       <span className="text-lg font-bold tabular-nums">{progress} / {session.total}</span>
+      <SoundToggle onDark />
     </div>
     {/* Keyed by item id and attempt, so input state never leaks between problems. */}
     <Problem key={`${round}-${item.id}-${session.returning && !feedback ? 'again' : 'first'}`} item={item} feedback={feedback} returning={session.returning && !feedback} onRespond={respond} onNext={advance} />

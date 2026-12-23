@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { isRightPick, promptFor } from '../../../lib/practice'
 import { smallBurst, useShake } from './helpers'
 import { Prompt, Explain, Hint, Picture, CardFace } from './shared'
+import { feelAnswer } from '../../../lib/feedback'
 
 // pick-one: a question (with an optional picture) and two to four picture
 // cards. A miss can be tried again, except with two cards, where a second
@@ -18,7 +19,7 @@ export default function PickOne({ question, onDone }) {
     if (answered || wrong.includes(i)) return
     if (isRightPick(question, i)) { setAnswered(true); smallBurst() }
     else {
-      setWrong(w => [...w, i]); shake(i)
+      setWrong(w => [...w, i]); shake(i); feelAnswer(false)
       if (two) setAnswered(true)
     }
   }

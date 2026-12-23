@@ -52,6 +52,8 @@ from `SECOND_GRADE_PLAN.md`.
   `glossary` (passages and kid visual lessons), sound from `speakWord()` in
   `lib/speech.js` (recording, else the device voice, else syllables from
   `lib/respell.js`); taps are saved by `lib/wordTaps.js`
+- Sound and touch: `feel(event)` and `feelAnswer(correct)` in `lib/feedback/`;
+  see `docs/FEEL.md`. `coin` and 🪙 mean real money only, arcade points are 💎
 - Visual lessons = JSON step arrays (text | image | math | quiz | widget |
   video). Widgets are React components registered by id in
   `components/visual/widgets/index.js`; content JSON never contains code

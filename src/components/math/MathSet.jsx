@@ -5,6 +5,8 @@ import EarnedBanner from '../wallet/EarnedBanner'
 import { answerDigits, buildFamilySet, buildSet, createSession, factsFor, gridKindFor, questionParts, strategyHint, toQuestion } from '../../lib/mathFacts'
 import Keypad from './Keypad'
 import FactGrid from './FactGrid'
+import { feelAnswer, feel } from '../../lib/feedback'
+import SoundToggle from '../kid/SoundToggle'
 
 const shell = 'min-h-screen bg-gradient-to-b from-emerald-400 to-teal-700 text-white flex flex-col'
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now())
@@ -45,6 +47,7 @@ export default function MathSet({ lesson, stats, finishRound, waitsForSave, comp
 
   const finish = async () => {
     const result = session.summary()
+    feel('complete')
     setSummary(result); setScreen('results'); setEarned(null); setEarnError(null)
     confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } })
     onResults?.(result, content) // once per set (skill progress); saving below may be retried
@@ -60,6 +63,7 @@ export default function MathSet({ lesson, stats, finishRound, waitsForSave, comp
   const submit = () => {
     if (typed === '' || feedback) return
     const outcome = { ...session.answer(typed, Math.round(now() - shownAt.current)), typed }
+    feelAnswer(outcome.correct)
     setTyped('')
     if (outcome.correct) {
       // Move on at once so the next taps are never dropped; the flash is only a cheer.
@@ -85,6 +89,7 @@ export default function MathSet({ lesson, stats, finishRound, waitsForSave, comp
       <div className="h-full bg-yellow-300 transition-all" style={{ width: `${session.answered / session.total * 100}%` }} />
     </div>}
     {screen === 'practice' && <span className="text-lg font-bold tabular-nums">{session.answered} / {session.total}</span>}
+    {screen === 'practice' && <SoundToggle onDark className="ml-3" />}
   </div>
 
   if (screen === 'intro') return <div className={shell}>{header}
