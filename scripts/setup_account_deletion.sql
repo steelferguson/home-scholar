@@ -16,6 +16,11 @@
 --       fail (nothing is deleted); one that reads CASCADE loses that app's
 --       rows for the account. After the script every Home Scholar table reads
 --       CASCADE.
+--       After the script has run, any row for a Home Scholar table that does
+--       not read CASCADE means stop and report. Rows for other apps' tables
+--       (sidney_*, hub_*, memories, transcripts, data_question_answers) must
+--       NOT read CASCADE from auth.users: if one does, stop and report before
+--       going live, because deleting an account would remove that app's rows.
 --
 --   SELECT c.conrelid::regclass AS table_name, c.conname AS constraint_name,
 --     c.confrelid::regclass AS points_at,
@@ -29,7 +34,9 @@
 --
 --   (b) Confirm your own row is there (the script refuses to install if the
 --       list is empty):  SELECT * FROM public.family_accounts;
---   (c) Expect true:  SELECT has_table_privilege('postgres', 'auth.users', 'DELETE');
+--   (c) Expect true for both:
+--         SELECT has_table_privilege('postgres', 'auth.users', 'DELETE');
+--         SELECT has_table_privilege('postgres', 'auth.users', 'REFERENCES');
 --   (d) Then run this script.
 
 -- 0. Never install while nobody is family: the family account could then delete itself.
@@ -45,7 +52,8 @@ END $$;
 --    dropped, and a cascading one is added unless one is already there (so
 --    no second link beside one with another name). A column that had no link
 --    at all (the July tables may not) gets it NOT VALID: rows already there
---    are not checked, new ones are.
+--    are not checked, new ones are. learning_plans (a July table, not made
+--    in this repo) is skipped where it does not exist.
 DO $$
 DECLARE
   v_link record;
@@ -56,9 +64,11 @@ BEGIN
   FOR v_link IN SELECT * FROM (VALUES
       ('profiles', 'user_id', 'auth.users'), ('user_progress', 'profile_id', 'public.profiles'),
       ('player_state', 'profile_id', 'public.profiles'), ('quiz_results', 'profile_id', 'public.profiles'),
-      ('course_assignments', 'profile_id', 'public.profiles'), ('flashcard_progress', 'profile_id', 'public.profiles')
+      ('course_assignments', 'profile_id', 'public.profiles'), ('flashcard_progress', 'profile_id', 'public.profiles'),
+      ('learning_plans', 'profile_id', 'public.profiles')
     ) AS l(tbl, col, target)
   LOOP
+    IF v_link.tbl = 'learning_plans' AND to_regclass('public.learning_plans') IS NULL THEN CONTINUE; END IF;
     v_had_link := false;
     v_cascades := false;
     FOR v_con IN SELECT c.conname, c.confdeltype FROM pg_catalog.pg_constraint c
@@ -96,7 +106,7 @@ BEGIN
       AND (a.attname = 'user_id' OR EXISTS (SELECT FROM pg_catalog.pg_constraint c WHERE c.conrelid = t.oid AND c.contype = 'f'
         AND c.confrelid = 'auth.users'::regclass AND a.attnum = ANY (c.conkey)))
   LOOP
-    EXECUTE format('SELECT EXISTS (SELECT FROM public.%I WHERE %I = $1)', v_table, v_column) INTO v_found USING v_user;
+    EXECUTE format('SELECT EXISTS (SELECT FROM public.%I WHERE %I::text = $1::text)', v_table, v_column) INTO v_found USING v_user;
     IF v_found THEN RAISE EXCEPTION 'This account is also used by another app; contact support'; END IF;
   END LOOP;
   DELETE FROM auth.users WHERE id = v_user;

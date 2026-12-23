@@ -40,6 +40,7 @@ const SEEDS = {
   free_choice_profiles: (u, c) => [`insert into free_choice_profiles(profile_id) values ($1)`, [c]],
   flashcard_progress: (u, c, l, course, deck) => [`insert into flashcard_progress(profile_id, deck_id, card_key) values ($1, $2, '1+1')`, [c, deck]],
   wallet_entries: (u, c) => [`insert into wallet_entries(user_id, profile_id, cents, kind) values ($1, $2, 10, 'practice')`, [u, c]],
+  learning_plans: (u, c) => [`insert into learning_plans(profile_id) values ($1)`, [c]],
 }
 
 // ---- The README's fresh list, as tests/full-setup-db.mjs applies it ----
@@ -82,6 +83,8 @@ try {
       CREATE POLICY assignments_delete_own ON public.course_assignments FOR DELETE USING (${own});`)
     if (file === 'setup_public_access.sql') await db.query(`INSERT INTO public.family_accounts(user_id) VALUES ($1)`, [family])
   }
+  // Stand-in for the July learning_plans table, linked to profiles with NO ACTION: the script must make it cascade.
+  await db.exec(`CREATE TABLE public.learning_plans (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), profile_id uuid REFERENCES public.profiles(id))`)
 
   const su = (sql, args) => db.query(sql, args)
   const as = uid => db.exec(`SELECT set_config('test.uid', '${uid}', false)`)
@@ -182,7 +185,14 @@ try {
   assert.equal((await su(`SELECT count(*)::int AS n FROM family_accounts WHERE user_id = $1`, [family])).rows[0].n, 1)
 
   // ---- An account the Sidney app also uses is refused, not half deleted ----
-  await db.exec(`CREATE TABLE public.sidney_profiles (user_id uuid); CREATE TABLE public.sidney_notes (owner uuid REFERENCES auth.users(id))`)
+  await db.exec(`CREATE TABLE public.sidney_profiles (user_id uuid); CREATE TABLE public.sidney_notes (owner uuid REFERENCES auth.users(id));
+    CREATE TABLE public.sidney_sessions (user_id text)`)
+  // A Sidney table whose user_id is text, as it may be on production: compared as text, not refused for every account.
+  await su(`INSERT INTO public.sidney_sessions VALUES ($1::text)`, [shared])
+  await as(shared)
+  await assert.rejects(q(`select delete_my_account()`), /This account is also used by another app; contact support/, 'found in a text user_id column')
+  await as('')
+  await su(`DELETE FROM public.sidney_sessions`)
   await su(`INSERT INTO public.sidney_profiles VALUES ($1)`, [shared])
   await as(shared)
   await assert.rejects(q(`select delete_my_account()`), /This account is also used by another app; contact support/)
@@ -202,5 +212,5 @@ try {
   for (const t of tables) assert.equal(await rowsFor(t, strangerB), 0, `${t}: the second account's rows are gone`)
   assert.deepEqual(await snapshot(family), before[family], 'the family still keeps everything')
 
-  console.log(`PASS: ${SCRIPT} applies twice after the fresh list; ${tables.length} per-family tables found from the database, every owner link cascades; a public account deletes its sign-in record and every row, nobody else's; the family account is refused by the function; a signed-out caller cannot run it; an account with Sidney rows is refused and kept whole`)
+  console.log(`PASS: ${SCRIPT} applies twice after the fresh list; ${tables.length} per-family tables found from the database, every owner link cascades; a public account deletes its sign-in record and every row, nobody else's; the family account is refused by the function; a signed-out caller cannot run it; an account with Sidney rows (uuid or text user_id) is refused and kept whole; learning_plans is made to cascade`)
 } finally { await db.close() }

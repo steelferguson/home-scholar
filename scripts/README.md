@@ -74,6 +74,11 @@ later script). Everything else is safe to re-run.
   `setup_wallet.sql`, `free_choice.sql` and `daily_plan_v2.sql` look for
   `family_accounts` each time they are called (a public account gets no
   wallet, no pay and no daily plan), so for them the order does not matter.
+  The same holds for the reports (`child_week_report`, `child_records` in
+  `setup_reports.sql`), check-up results (`checkpoint_runs_for` in
+  `setup_checkpoints.sql`) and short-response review
+  (`review_short_response` in `setup_review.sql`): not available to a public
+  account. Their positions above are unchanged.
 
 ## Who gets the second grade courses
 
@@ -160,8 +165,8 @@ content first, so every `content_url` the seeds add already loads.
 35. `seed_checkups.sql`
 36. `setup_plan_order.sql` - where appended lessons come in the plan
 37. `seed_communication_course.sql` - adult course (README: in progress)
-38. `setup_account_deletion.sql` - delete account; follow the four steps in its header first (it refuses to install while `family_accounts` is empty)
-39. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
+38. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
+39. `setup_account_deletion.sql` - delete account; follow the four steps in its header first (it refuses to install while `family_accounts` is empty)
 
 ## B. A fresh database
 
@@ -220,8 +225,8 @@ content first, so every `content_url` the seeds add already loads.
 53. `seed_practical_python.sql`
 54. `seed_pytorch_speedrun.sql`
 55. `seed_reddit_coding.sql`
-56. `setup_account_deletion.sql` - needs the family account row from step 7
-57. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
+56. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
+57. `setup_account_deletion.sql` - needs the family account row from step 7
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.

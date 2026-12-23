@@ -9,6 +9,9 @@
 -- once with your own user id (Authentication > Users in the dashboard), or the
 -- family account sees only the free courses too:
 --   INSERT INTO public.family_accounts (user_id) VALUES ('<your user id>') ON CONFLICT DO NOTHING;
+-- Then run this read-only check. The result must be exactly the family's
+-- sign-in email or emails, nothing else:
+--   select u.email from public.family_accounts f join auth.users u on u.id = f.user_id;
 
 -- 1. Who is family. Row security on and no policies or grants: only
 --    is_family_account() and the SQL editor read it. A signed-in caller can

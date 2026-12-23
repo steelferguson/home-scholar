@@ -206,6 +206,20 @@ try {
   assert.equal(count(await su(`select 1 from skill_events where profile_id = $1`, [familyChild])), 0, 'nothing recorded for the family child')
   assert.equal(count(await su(`select 1 from work_items where id = $1 and sticker is null and rating is null`, [item])), 1, 'the work item is untouched')
   assert.equal(count(await su(`select 1 from work_items where source_id = $1`, [answer])), 0, 'the reading answer is not reviewed')
+  // Reports, check-up results and the review queue are family features. A public child with old
+  // rows pointing at a family lesson (from before launch) gets 'not available', never the title.
+  await su(`insert into child_daily_steps(profile_id, school_day, slot, kind, lesson_id) values ($1, ${today}, 1, 'course_lesson', $2)`, [strangerChild, familyLesson])
+  await su(`insert into checkpoint_runs(profile_id, lesson_id) values ($1, $2)`, [strangerChild, familyLesson])
+  await su(`insert into user_progress(user_id, profile_id, lesson_id, status, completed_at) values ($1, $2, $3, 'completed', now()) on conflict do nothing`, [stranger, strangerChild, familyLesson])
+  const ownAnswer = (await su(`insert into reading_responses(profile_id, lesson_id, question_id, response) values ($1, $2, 'q1', 'Mine') returning id`, [strangerChild, familyLesson])).rows[0].id
+  const familyOnly = [
+    [`select child_week_report($1, ${today})`, [strangerChild]],
+    [`select * from child_records($1, ${today} - 7, ${today})`, [strangerChild]],
+    [`select * from checkpoint_runs_for($1)`, [strangerChild]],
+    [`select * from review_short_response($1, 'star', 'x')`, [ownAnswer]],
+  ]
+  for (const [call, args] of familyOnly) await assert.rejects(q(call, args), /not available/, `${call}: not available for a public account's own child`)
+  assert.equal(count(await su(`select 1 from work_items where source_id = $1`, [ownAnswer])), 0, "the public child's answer is not reviewed")
   // Free courses use skills: a stranger still records them for its own child.
   assert.equal(count(await q(`select * from record_skill_results($1, $2, '[{"skill":"math.add","correct":1,"attempts":1}]')`, [strangerChild, freeLesson])), 1)
   assert.equal(count(await q(`select * from skill_progress_for($1)`, [strangerChild])), 1)
@@ -224,7 +238,8 @@ try {
   ]
   for (const [call, args] of familyReads) await q(call, args).catch(error => assert.fail(`${call}: ${error.message}`))
   assert.ok(count(await q(`select * from checkpoint_runs_for($1)`, [familyChild])) > 0, "the family reads its child's check-up run")
+  assert.equal(count(await q(`select * from review_short_response($1, 'star', 'x')`, [answer])), 1, "the family reviews its child's reading answer")
   assert.match(JSON.stringify((await q(`select fluency_checks_for($1) as v`, [familyChild])).rows[0].v), new RegExp(fluency), "the family reads its child's fluency check")
   await as('')
-  console.log('PASS: setup_public_access.sql applies twice; strangers see free courses only and assign only free courses to their own children; decks signed-in only, family_accounts closed, is_family_account answers only for the caller; the family sees everything; is_planned_child is family only; public children finish free lessons with no wallet and no daily plan; strangers cannot reach the family child through any profile function, while the family reads every one and Rush is still paid')
+  console.log('PASS: setup_public_access.sql applies twice; strangers see free courses only and assign only free courses to their own children; decks signed-in only, family_accounts closed, is_family_account answers only for the caller; the family sees everything; is_planned_child is family only; public children finish free lessons with no wallet and no daily plan; reports, check-up results and short-response review are not available to a public account even for its own child; strangers cannot reach the family child through any profile function, while the family reads every one and Rush is still paid')
 } finally { await db.close() }
