@@ -4,13 +4,13 @@
   "situation": "I have side control and I want to get to mount.",
   "when": "Mount is a better spot than side control. Slide your knee across while they are flat and stuck.",
   "view": {
-    "az": -10,
-    "el": 60
+    "az": -90,
+    "el": 55
   },
   "steps": [
     {
       "title": "Crossface and block the hip",
-      "cue": "Keep your chest heavy. Crossface hand holds their far shoulder. Hip-side hand blocks their near hip so they cannot turn in.",
+      "cue": "Keep your chest heavy. Crossface arm goes under their head, hand on their far shoulder. Hip-side hand blocks their near hip so they cannot turn in.",
       "figures": {
         "blue": {
           "pelvis": [
@@ -29,8 +29,8 @@
             -1
           ],
           "head": [
-            0.3,
-            -0.3,
+            0.2,
+            -0.32,
             0.25
           ],
           "look": [
@@ -39,24 +39,24 @@
             -1
           ],
           "lh": [
-            0.5,
-            -0.25,
-            0.05
+            0.47,
+            -0.2,
+            0.07
           ],
           "le": [
-            0.8,
-            0.15,
+            0.78,
+            0.12,
             0.0
           ],
           "rh": [
-            0.06,
-            0.12,
-            0.2
+            0.02,
+            0.18,
+            0.1
           ],
           "re": [
-            0.12,
-            0.05,
-            0.45
+            0.1,
+            0.3,
+            0.4
           ],
           "lf": [
             0.56,
@@ -116,14 +116,14 @@
             0.8
           ],
           "lh": [
-            0.44,
-            -0.64,
-            0.05
+            0.14,
+            0.02,
+            0.26
           ],
           "le": [
-            0.66,
-            -0.45,
-            0.05
+            0.22,
+            -0.28,
+            0.14
           ],
           "rh": [
             0.3,
@@ -170,7 +170,7 @@
     },
     {
       "title": "Slide the knee across",
-      "cue": "Hips up, chest still heavy. Slide your knee across their belly, low and tight, toward the mat on the other side.",
+      "cue": "Hips up, chest still heavy, hand still blocking their hip. Slide your knee across their belly, low and tight, to the mat on the other side.",
       "figures": {
         "blue": {
           "pelvis": [
@@ -179,8 +179,8 @@
             0.46
           ],
           "chest": [
-            0.42,
-            -0.02,
+            0.36,
+            -0.06,
             0.42
           ],
           "front": [
@@ -189,9 +189,9 @@
             -1
           ],
           "head": [
-            0.5,
-            -0.25,
-            0.36
+            0.26,
+            -0.32,
+            0.34
           ],
           "look": [
             0.3,
@@ -199,9 +199,9 @@
             -1
           ],
           "lh": [
-            0.5,
-            -0.25,
-            0.05
+            0.47,
+            -0.2,
+            0.07
           ],
           "le": [
             0.72,
@@ -209,14 +209,14 @@
             0.0
           ],
           "rh": [
-            0.3,
-            -0.36,
-            0.04
+            0.02,
+            0.18,
+            0.1
           ],
           "re": [
+            0.1,
             0.3,
-            -0.5,
-            0.3
+            0.4
           ],
           "lf": [
             0.0,
@@ -276,14 +276,14 @@
             0.8
           ],
           "lh": [
-            0.44,
-            -0.64,
-            0.05
+            0.14,
+            0.02,
+            0.26
           ],
           "le": [
-            0.66,
-            -0.45,
-            0.05
+            0.22,
+            -0.28,
+            0.14
           ],
           "rh": [
             0.3,
@@ -323,12 +323,16 @@
           "label": "Knee slides low across their belly"
         },
         {
-          "at": "blue.chest",
+          "at": [
+            0.28,
+            0.08,
+            0.44
+          ],
           "label": "Chest stays heavy on them"
         },
         {
           "at": "blue.rh",
-          "label": "Hand posts on the far side for balance"
+          "label": "Hand keeps blocking their hip"
         }
       ],
       "arrows": [
@@ -349,18 +353,18 @@
     },
     {
       "title": "Land in mount",
-      "cue": "Knee down on the mat on the far side. Sit your hips on their belly and post your hands wide for balance.",
+      "cue": "Knee down on the mat on the far side. Sit your hips on their belly, knees tight to their sides. Hands ready to post if they bridge.",
       "figures": {
         "blue": {
           "pelvis": [
-            0.18,
+            0.22,
             0,
-            0.3
+            0.25
           ],
           "chest": [
-            0.6,
+            0.3,
             0,
-            0.42
+            0.67
           ],
           "front": [
             0.2,
@@ -368,54 +372,54 @@
             -1
           ],
           "head": [
-            0.7,
-            0.2,
-            0.56
+            0.34,
+            0,
+            0.9
           ],
           "look": [
-            0.6,
-            0.2,
-            -1
+            1,
+            0,
+            -0.4
           ],
           "lh": [
-            0.7,
-            0.42,
-            0.04
+            0.46,
+            0.2,
+            0.2
           ],
           "le": [
-            0.6,
-            0.6,
-            0.3
+            0.4,
+            0.45,
+            0.4
           ],
           "rh": [
-            0.7,
-            -0.42,
-            0.04
+            0.46,
+            -0.2,
+            0.2
           ],
           "re": [
-            0.6,
-            -0.6,
-            0.3
+            0.4,
+            -0.45,
+            0.4
           ],
           "lf": [
-            -0.06,
-            0.26,
-            0.08
+            0.1,
+            0.22,
+            0.05
           ],
           "lk": [
-            0.4,
-            0.8,
-            -0.3
+            0.46,
+            0.27,
+            0.04
           ],
           "rf": [
-            -0.06,
-            -0.26,
-            0.08
+            0.1,
+            -0.22,
+            0.05
           ],
           "rk": [
-            0.4,
-            -0.8,
-            -0.3
+            0.46,
+            -0.27,
+            0.04
           ],
           "lt": [
             -1,
@@ -480,9 +484,9 @@
             0.05
           ],
           "lk": [
-            -0.4,
+            -0.3,
             -0.2,
-            0.3
+            1
           ],
           "rf": [
             -0.69,
@@ -490,9 +494,9 @@
             0.05
           ],
           "rk": [
-            -0.4,
+            -0.3,
             0.2,
-            0.3
+            1
           ]
         }
       },
@@ -502,17 +506,21 @@
           "label": "Knee lands on the mat on the far side"
         },
         {
-          "at": "blue.hips",
+          "at": [
+            0.18,
+            -0.07,
+            0.25
+          ],
           "label": "Hips sit on their belly"
         },
         {
           "at": "blue.rh",
-          "label": "Hands post wide for balance"
+          "label": "Hands ready to post"
         }
       ],
       "view": {
-        "az": -30,
-        "el": 35
+        "az": -90,
+        "el": 55
       }
     }
   ],

@@ -49,14 +49,14 @@
             0.9
           ],
           "lh": [
-            0.12,
+            0.14,
             0.25,
-            0.76
+            0.93
           ],
           "le": [
             -0.15,
-            0.4,
-            0.7
+            0.42,
+            0.8
           ],
           "lf": [
             -0.14,
@@ -116,14 +116,14 @@
             -0.05
           ],
           "rh": [
-            -0.05,
-            0.22,
-            0.8
+            -0.1,
+            0.08,
+            1.05
           ],
           "re": [
             0.2,
-            0.32,
-            0.74
+            0.34,
+            0.8
           ],
           "lh": [
             -0.1,
@@ -187,7 +187,7 @@
       }
     },
     {
-      "title": "Step beside, shoulder to shoulder",
+      "title": "Step beside, chest to chest",
       "cue": "Step your front foot beside their foot. Pull the sleeve down, push the collar back. Chest to chest.",
       "figures": {
         "blue": {
@@ -415,9 +415,9 @@
             0.85
           ],
           "lh": [
-            0.18,
-            0.45,
-            0.86
+            0.26,
+            0.43,
+            0.88
           ],
           "le": [
             0.2,
@@ -435,14 +435,14 @@
             0.45
           ],
           "rf": [
-            0.74,
-            0,
-            0.46
+            0.75,
+            0.22,
+            0.5
           ],
           "rk": [
-            0.45,
-            0.04,
-            0.85
+            0.4,
+            0.32,
+            0.75
           ],
           "lt": [
             1,
@@ -458,13 +458,13 @@
         "red": {
           "pelvis": [
             0.44,
-            0.04,
+            0.06,
             0.7
           ],
           "chest": [
-            0.6,
+            0.7,
             0.04,
-            1.08
+            1.02
           ],
           "front": [
             -1,
@@ -472,9 +472,9 @@
             0.45
           ],
           "head": [
-            0.68,
+            0.8,
             0.04,
-            1.28
+            1.18
           ],
           "look": [
             -1,
@@ -482,9 +482,9 @@
             0.5
           ],
           "rh": [
-            0.22,
-            0.42,
-            0.86
+            0.3,
+            0.4,
+            0.88
           ],
           "re": [
             0.4,
@@ -512,13 +512,13 @@
             0.42
           ],
           "rf": [
-            0.32,
-            0.32,
-            0.32
+            0.2,
+            0.35,
+            0.3
           ],
           "rk": [
-            0.25,
-            0.34,
+            0.35,
+            0.3,
             0.6
           ],
           "lt": [
@@ -551,14 +551,14 @@
         {
           "from": "blue.rf",
           "to": [
-            0.35,
-            0,
-            0.25
+            0.3,
+            0.22,
+            0.15
           ],
           "via": [
             0.62,
-            0,
-            0.22
+            0.22,
+            0.18
           ]
         }
       ],
@@ -569,7 +569,7 @@
     },
     {
       "title": "Hold the sleeve, safe landing",
-      "cue": "Keep hold of their sleeve so they land softly. They breakfall: chin tucked, slap the mat. Never slam.",
+      "cue": "Keep hold of their sleeve so they land softly. They breakfall: chin tucked, slap the mat. Never slam. Only practice with a coach.",
       "figures": {
         "blue": {
           "pelvis": [
@@ -670,9 +670,9 @@
             0.4
           ],
           "look": [
-            -0.7,
+            -1,
             0,
-            1
+            0.5
           ],
           "rh": [
             0.56,
@@ -685,13 +685,13 @@
             0.4
           ],
           "lh": [
-            0.75,
-            -0.58,
+            0.53,
+            -0.45,
             0.04
           ],
           "le": [
-            0.82,
-            -0.38,
+            0.62,
+            -0.45,
             0.1
           ],
           "lf": [
@@ -737,12 +737,12 @@
         },
         {
           "at": "red.lh",
-          "label": "Their free arm slaps the mat"
+          "label": "Their free arm slaps the mat, out to the side"
         }
       ],
       "view": {
         "az": 65,
-        "el": 45
+        "el": 75
       }
     }
   ],

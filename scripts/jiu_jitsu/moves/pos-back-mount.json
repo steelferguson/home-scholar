@@ -10,7 +10,7 @@
  "steps": [
   {
    "title": "Top: seatbelt and hooks",
-   "cue": "Chest glued to their back. One arm over the shoulder, one under the arm, hands together. Heels hook inside the thighs, feet not crossed.",
+   "cue": "The top person sits behind you, chest glued to your back. One arm goes over your shoulder, one under your arm, hands together. Heels hook inside your thighs, feet not crossed.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -36,7 +36,7 @@
      "look": [
       1,
       0.1,
-      -0.55
+      -0.1
      ],
      "lf": [
       0.64,
@@ -69,24 +69,24 @@
       1
      ],
      "lh": [
-      0.07,
-      0.05,
-      0.42
+      0.14,
+      0.3,
+      0.14
      ],
      "le": [
-      0,
-      0.3,
-      0.22
+      -0.05,
+      0.36,
+      0.3
      ],
      "rh": [
-      0.03,
-      -0.04,
-      0.46
+      0.14,
+      -0.3,
+      0.14
      ],
      "re": [
-      0,
-      -0.3,
-      0.22
+      -0.05,
+      -0.36,
+      0.3
      ]
     },
     "red": {
@@ -96,9 +96,9 @@
       0.13
      ],
      "chest": [
-      -0.38,
+      -0.3,
       -0.02,
-      0.56
+      0.58
      ],
      "front": [
       1,
@@ -146,22 +146,22 @@
       0.2
      ],
      "rh": [
-      0.02,
-      0.1,
-      0.38
+      0.04,
+      0.0,
+      0.47
      ],
      "re": [
-      -0.14,
-      -0.24,
-      0.66
+      -0.06,
+      -0.22,
+      0.74
      ],
      "lh": [
-      0.02,
-      0.06,
-      0.33
+      0.05,
+      0.05,
+      0.41
      ],
      "le": [
-      -0.14,
+      -0.1,
       0.32,
       0.3
      ]
@@ -170,25 +170,25 @@
    "marks": [
     {
      "at": "red.re",
-     "label": "Seatbelt: this arm goes over the shoulder"
+     "label": "Seatbelt: their arm over your shoulder"
     },
     {
      "at": "red.head",
-     "label": "Head on the same side as the top arm"
+     "label": "Their head on the same side as the top arm"
     },
     {
      "at": "red.rf",
-     "label": "Heel hooks inside the thigh"
+     "label": "Their heel hooks inside your thigh"
     },
     {
-     "at": "red.lk",
-     "label": "Other leg hooks too"
+     "at": "red.lh",
+     "label": "Their hands clasp on your chest"
     }
    ]
   },
   {
    "title": "Bottom: protect the neck",
-   "cue": "Your job: chin down, two hands on the arm across your chest, and pull it down. Then work your back to the mat.",
+   "cue": "You are the one held from behind. Chin down, two hands on the arm across your chest, pull it down. Then slide your back to the mat on their bottom arm side.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -214,7 +214,7 @@
      "look": [
       1,
       0.1,
-      -0.55
+      -0.7
      ],
      "lf": [
       0.64,
@@ -248,23 +248,23 @@
      ],
      "lh": [
       0.07,
-      0.05,
-      0.42
+      0.03,
+      0.44
      ],
      "le": [
-      0,
-      0.3,
-      0.22
+      -0.04,
+      0.26,
+      0.28
      ],
      "rh": [
-      0.03,
       -0.04,
-      0.46
+      -0.12,
+      0.6
      ],
      "re": [
-      0,
+      -0.08,
       -0.3,
-      0.22
+      0.4
      ]
     },
     "red": {
@@ -274,9 +274,9 @@
       0.13
      ],
      "chest": [
-      -0.38,
+      -0.3,
       -0.02,
-      0.56
+      0.58
      ],
      "front": [
       1,
@@ -324,22 +324,22 @@
       0.2
      ],
      "rh": [
-      0.02,
-      0.1,
-      0.38
+      0.04,
+      0.0,
+      0.47
      ],
      "re": [
-      -0.14,
-      -0.24,
-      0.66
+      -0.06,
+      -0.22,
+      0.74
      ],
      "lh": [
-      0.02,
-      0.06,
-      0.33
+      0.05,
+      0.05,
+      0.41
      ],
      "le": [
-      -0.14,
+      -0.1,
       0.32,
       0.3
      ]
@@ -348,7 +348,7 @@
    "marks": [
     {
      "at": "blue.rh",
-     "label": "Two hands on the top arm"
+     "label": "Two hands on their top arm"
     },
     {
      "at": "blue.head",
@@ -361,16 +361,16 @@
    ],
    "arrows": [
     {
-     "from": "blue.rh",
+     "from": "blue.lh",
      "to": [
-      0.14,
-      -0.02,
-      0.22
+      0.16,
+      0.02,
+      0.26
      ],
      "via": [
-      0.16,
-      -0.08,
-      0.36
+      0.18,
+      0.08,
+      0.38
      ]
     }
    ]

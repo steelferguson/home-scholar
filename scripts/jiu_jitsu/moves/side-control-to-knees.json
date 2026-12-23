@@ -39,14 +39,14 @@
             1
           ],
           "lh": [
-            0.33,
-            -0.17,
-            0.36
+            0.08,
+            -0.3,
+            0.3
           ],
           "le": [
-            0.38,
-            -0.44,
-            0.16
+            0.45,
+            -0.42,
+            0.2
           ],
           "rh": [
             0.14,
@@ -173,8 +173,8 @@
           "label": "Near arm under their arm, hand on their back"
         },
         {
-          "at": "blue.le",
-          "label": "Far forearm still frames their neck"
+          "at": "blue.lh",
+          "label": "Far forearm still frames under their jaw, never on the throat"
         }
       ]
     },
@@ -365,72 +365,72 @@
     },
     {
       "title": "Turn in and come up",
-      "cue": "Turn toward them and come up. Bottom leg slides forward, top leg reaches back. Keep the underhook.",
+      "cue": "Turn toward them onto your knee. Scissor your legs: top leg kicks back, bottom knee comes under you. Keep the underhook.",
       "figures": {
         "blue": {
           "pelvis": [
-            -0.32,
+            -0.42,
             -0.22,
-            0.38
+            0.4
           ],
           "chest": [
-            -0.1,
-            -0.02,
-            0.52
+            -0.12,
+            -0.06,
+            0.45
           ],
           "front": [
             0.4,
-            0.4,
-            -0.8
+            0.3,
+            -0.85
           ],
           "head": [
-            0.02,
             -0.14,
-            0.55
-          ],
-          "look": [
-            0.7,
-            0.2,
-            -0.4
-          ],
-          "lh": [
-            -0.02,
-            -0.14,
-            0.16
-          ],
-          "le": [
-            -0.25,
-            -0.3,
-            0.3
-          ],
-          "rh": [
             0.1,
-            0.15,
             0.52
           ],
+          "look": [
+            0.5,
+            0.6,
+            -0.5
+          ],
+          "rh": [
+            0.14,
+            0.22,
+            0.62
+          ],
           "re": [
-            -0.05,
             0.0,
-            0.3
+            -0.1,
+            0.35
+          ],
+          "lh": [
+            -0.12,
+            0.18,
+            0.05
+          ],
+          "le": [
+            -0.2,
+            0.25,
+            0.25
           ],
           "rf": [
-            -0.62,
+            -0.74,
             -0.3,
             0.05
           ],
           "rk": [
-            0.1,
+            -0.4,
             -0.3,
-            0.2
+            -0.1
           ],
           "lf": [
-            -0.88,
-            -0.18,
-            0.05
+            -1.08,
+            -0.02,
+            0.06
           ],
           "lk": [
-            -0.62,
-            -0.2,
+            -0.8,
+            -0.04,
             0.4
           ],
           "rt": [
@@ -446,48 +446,48 @@
         },
         "red": {
           "pelvis": [
-            0.1,
-            0.32,
-            0.38
+            0.08,
+            0.38,
+            0.36
           ],
           "chest": [
             0.18,
-            0.05,
-            0.7
+            0.0,
+            0.52
           ],
           "front": [
             0,
-            -0.7,
-            -0.7
+            -0.5,
+            -0.85
           ],
           "head": [
-            0.3,
-            -0.1,
-            0.85
+            0.33,
+            -0.25,
+            0.5
           ],
           "look": [
-            0,
+            0.2,
             -0.6,
             -0.8
           ],
           "lk": [
-            0.24,
-            0.15,
+            0.27,
+            0.2,
             0.05
           ],
           "lf": [
-            0.25,
-            0.62,
+            0.28,
+            0.66,
             0.05
           ],
           "rk": [
-            -0.02,
-            0.15,
+            -0.05,
+            0.2,
             0.05
           ],
           "rf": [
-            0.0,
-            0.62,
+            -0.06,
+            0.66,
             0.05
           ],
           "lt": [
@@ -501,129 +501,129 @@
             -0.2
           ],
           "lh": [
-            0.35,
-            -0.1,
-            0.3
+            0.48,
+            -0.2,
+            0.05
           ],
           "le": [
-            0.5,
-            0.2,
-            0.45
+            0.6,
+            0.05,
+            0.35
           ],
           "rh": [
-            0.02,
-            -0.1,
-            0.42
+            -0.22,
+            -0.12,
+            0.55
           ],
           "re": [
-            -0.1,
-            0.1,
-            0.5
+            -0.05,
+            0.0,
+            0.75
           ]
         }
       },
       "view": {
         "az": -90,
-        "el": 35
+        "el": 30
       },
       "marks": [
         {
-          "at": "blue.re",
-          "label": "Underhook stays tight"
+          "at": "blue.rh",
+          "label": "Underhook: hand on their back"
         },
         {
-          "at": "blue.rf",
-          "label": "Bottom leg slides forward"
+          "at": "blue.rk",
+          "label": "Bottom knee comes under you"
         },
         {
           "at": "blue.lf",
-          "label": "Top leg reaches back"
+          "label": "Top leg kicks back"
         }
       ],
       "arrows": [
         {
-          "from": "blue.hips",
+          "from": "blue.lf",
           "to": [
-            -0.12,
-            -0.05,
-            0.6
+            -1.4,
+            -0.02,
+            0.08
           ],
           "via": [
-            -0.28,
-            -0.2,
-            0.6
+            -1.28,
+            0.0,
+            0.32
           ]
         }
       ]
     },
     {
       "title": "On your knees",
-      "cue": "Now you are on your knees beside them. Keep the underhook tight so they cannot get behind you.",
+      "cue": "Now you are on your knees beside them, head tight to their side. Keep the underhook so they cannot get behind you.",
       "figures": {
         "blue": {
           "pelvis": [
-            -0.3,
-            0.05,
+            -0.45,
+            -0.1,
             0.42
           ],
           "chest": [
-            -0.14,
-            0.07,
-            0.8
+            -0.22,
+            0.0,
+            0.74
           ],
           "front": [
-            1,
-            0,
-            -0.2
+            0.75,
+            0.3,
+            -0.5
           ],
           "head": [
-            0.12,
-            0.1,
-            0.72
+            -0.1,
+            0.18,
+            0.62
           ],
           "look": [
-            1,
-            0.2,
+            0.5,
+            0.7,
             -0.4
           ],
           "rh": [
-            0.04,
-            0.36,
-            0.72
+            0.18,
+            0.25,
+            0.68
           ],
           "re": [
-            -0.02,
             0.0,
-            0.62
+            -0.12,
+            0.5
           ],
           "lh": [
-            0.0,
-            0.3,
-            0.42
+            -0.06,
+            0.24,
+            0.32
           ],
           "le": [
-            -0.2,
-            0.4,
-            0.55
+            -0.25,
+            0.3,
+            0.4
           ],
           "lk": [
-            -0.15,
-            0.17,
-            0.0
+            -0.42,
+            0.0,
+            -0.1
           ],
           "lf": [
-            -0.62,
-            0.17,
+            -0.78,
+            0.0,
             0.05
           ],
           "rk": [
-            -0.15,
-            -0.07,
-            0.0
+            -0.42,
+            -0.2,
+            -0.1
           ],
           "rf": [
-            -0.62,
-            -0.07,
+            -0.78,
+            -0.2,
             0.05
           ],
           "lt": [
@@ -639,48 +639,48 @@
         },
         "red": {
           "pelvis": [
-            0.12,
-            0.32,
+            0.1,
+            0.42,
             0.42
           ],
           "chest": [
-            0.16,
-            0.24,
-            0.84
+            0.17,
+            0.04,
+            0.57
           ],
           "front": [
             0,
-            -1,
-            -0.1
+            -0.55,
+            -0.8
           ],
           "head": [
-            0.17,
-            0.2,
-            1.05
+            0.33,
+            -0.22,
+            0.62
           ],
           "look": [
-            -0.3,
-            -1,
-            -0.2
+            0.2,
+            -0.6,
+            -0.7
           ],
           "lk": [
-            0.24,
-            0.12,
+            0.27,
+            0.2,
             0.05
           ],
           "lf": [
-            0.25,
-            0.6,
+            0.28,
+            0.68,
             0.05
           ],
           "rk": [
-            0.0,
-            0.12,
+            -0.05,
+            0.2,
             0.05
           ],
           "rf": [
-            0.0,
-            0.6,
+            -0.06,
+            0.68,
             0.05
           ],
           "lt": [
@@ -694,39 +694,43 @@
             -0.3
           ],
           "lh": [
-            0.3,
+            0.42,
             -0.05,
-            0.5
+            0.05
           ],
           "le": [
-            0.45,
-            0.2,
-            0.55
+            0.6,
+            0.05,
+            0.35
           ],
           "rh": [
-            -0.05,
+            -0.48,
             0.0,
-            0.85
+            0.7
           ],
           "re": [
+            -0.1,
             0.0,
-            0.25,
-            0.6
+            0.95
           ]
         }
       },
       "view": {
         "az": -90,
-        "el": 35
+        "el": 30
       },
       "marks": [
         {
-          "at": "blue.re",
-          "label": "Underhook: your arm under their arm and around their back"
+          "at": "blue.rh",
+          "label": "Underhook: your arm under their arm, hand on their back"
         },
         {
           "at": "blue.rk",
-          "label": "On your knees"
+          "label": "Both knees on the mat"
+        },
+        {
+          "at": "blue.head",
+          "label": "Head tight to their side"
         }
       ]
     }

@@ -29,14 +29,14 @@
       -0.6
      ],
      "head": [
-      0.16,
-      -0.1,
-      1.04
+      0.06,
+      -0.15,
+      1.0
      ],
      "look": [
-      0.2,
+      -0.4,
       -1,
-      -0.1
+      -0.4
      ],
      "lf": [
       -0.25,
@@ -203,14 +203,14 @@
       -0.3
      ],
      "head": [
-      0.12,
-      -0.1,
-      1.0
+      0.06,
+      -0.16,
+      0.94
      ],
      "look": [
-      0.1,
+      -0.4,
       -1,
-      0
+      -0.4
      ],
      "lf": [
       -0.3,
@@ -344,7 +344,7 @@
    "marks": [
     {
      "at": "blue.lk",
-     "label": "Knees bent, feet wide"
+     "label": "Get low: knees bent, feet wide"
     },
     {
      "at": "blue.rh",
@@ -354,21 +354,22 @@
    "arrows": [
     {
      "from": [
-      -0.12,
-      0.1,
-      0.78
+      -0.3,
+      0.3,
+      0.82
      ],
      "to": [
-      -0.12,
-      0.1,
-      0.58
+      -0.3,
+      0.3,
+      0.56
      ]
     }
-   ]
+   ],
+   "ghost": "red"
   },
   {
    "title": "Leg behind",
-   "cue": "Step the leg next to them behind both of their legs. Pull them back over it.",
+   "cue": "Step the leg next to them behind both of their legs. Pull their hip back over it, slowly.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -387,14 +388,14 @@
       -0.3
      ],
      "head": [
-      0.11,
-      -0.12,
-      0.98
+      0.05,
+      -0.17,
+      0.92
      ],
      "look": [
-      0.1,
+      -0.4,
       -1,
-      0
+      -0.4
      ],
      "lf": [
       -0.3,
@@ -570,7 +571,7 @@
   },
   {
    "title": "Sit them down, hold",
-   "cue": "Sit them down and land on top in side control. Keep your head forward. Hold them, no hitting.",
+   "cue": "Sit them down slowly, only with a partner who can breakfall. Land in side control. Still caught? Keep your head tight, then pull it free. Hold, no hitting.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -728,7 +729,7 @@
     },
     {
      "at": "blue.head",
-     "label": "Head forward, stay calm and hold"
+     "label": "Head forward, chin tucked, stay calm and hold"
     }
    ],
    "view": {

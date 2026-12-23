@@ -5,7 +5,7 @@
  "when": "A frame uses your bones to hold space, so you don't get tired. Then your hips move away and your knee fills the space.",
  "view": {
   "az": -150.0,
-  "el": 48.0
+  "el": 68.0
  },
  "steps": [
   {
@@ -170,27 +170,18 @@
    "marks": [
     {
      "at": "blue.lh",
-     "label": "Forearm on their neck"
+     "label": "Frame on their neck"
     },
     {
      "at": "blue.rh",
-     "label": "Forearm on their hip"
+     "label": "Frame on their hip"
     },
     {
      "at": "blue.rf",
      "label": "This foot pushes next"
     }
    ],
-   "arrows": [
-    {
-     "from": "blue.hips",
-     "to": [
-      -0.14,
-      -0.42,
-      0.15
-     ]
-    }
-   ]
+   "arrows": []
   },
   {
    "title": "Shrimp, knee in",
@@ -198,17 +189,17 @@
    "figures": {
     "blue": {
      "pelvis": [
-      -0.12,
-      -0.34,
+      0.14,
+      -0.5,
       0.15
      ],
      "chest": [
-      0.3,
-      -0.2,
+      0.4,
+      -0.16,
       0.2
      ],
      "front": [
-      0.25,
+      -0.5,
       1,
       0.35
      ],
@@ -223,29 +214,29 @@
       0.5
      ],
      "lf": [
-      -0.3,
-      0.14,
+      -0.28,
+      -0.2,
       0.1
      ],
      "lk": [
       0.05,
-      0.35,
-      0.22
+      -0.08,
+      0.28
      ],
      "lt": [
       -1,
-      0.2,
+      0,
       0
      ],
      "rf": [
-      -0.5,
-      -0.72,
+      -0.42,
+      -0.9,
       0.05
      ],
      "rk": [
-      -0.25,
-      -0.75,
-      0.12
+      -0.1,
+      -0.85,
+      0.15
      ],
      "rt": [
       -1,
@@ -353,8 +344,12 @@
    },
    "marks": [
     {
-     "at": "blue.hips",
-     "label": "Hips slid away"
+     "at": [
+      0.17,
+      -0.58,
+      0.12
+     ],
+     "label": "Hips slid away from them"
     },
     {
      "at": "blue.lk",
@@ -365,7 +360,33 @@
      "label": "Frames stay in place"
     }
    ],
-   "arrows": []
+   "arrows": [
+    {
+     "from": [
+      -0.05,
+      -0.12,
+      0.15
+     ],
+     "to": [
+      0.1,
+      -0.6,
+      0.12
+     ],
+     "via": [
+      -0.16,
+      -0.45,
+      0.12
+     ]
+    },
+    {
+     "from": "blue.lk",
+     "to": [
+      0.02,
+      0.1,
+      0.3
+     ]
+    }
+   ]
   }
  ],
  "mistakes": [

@@ -10,18 +10,18 @@
  "steps": [
   {
    "title": "Squat low",
-   "cue": "Squat down low with your arms out in front. Here you will fall to your left.",
+   "cue": "Squat down low with your arms out in front. Here you will fall to your left, the way the arrow shows.",
    "figures": {
     "blue": {
      "pelvis": [
-      -0.12,
+      -0.16,
       0,
-      0.32
+      0.22
      ],
      "chest": [
-      0.02,
+      0.0,
       0,
-      0.72
+      0.6
      ],
      "front": [
       1,
@@ -29,9 +29,9 @@
       0
      ],
      "head": [
-      0.12,
+      0.1,
       0,
-      0.88
+      0.76
      ],
      "look": [
       1,
@@ -39,24 +39,24 @@
       -0.5
      ],
      "lh": [
-      0.42,
+      0.4,
       0.16,
-      0.78
+      0.68
      ],
      "le": [
       0.2,
       0.3,
-      0.6
+      0.5
      ],
      "rh": [
-      0.42,
+      0.4,
       -0.16,
-      0.78
+      0.68
      ],
      "re": [
       0.2,
       -0.3,
-      0.6
+      0.5
      ],
      "lf": [
       0.05,
@@ -66,7 +66,7 @@
      "lk": [
       0.45,
       0.22,
-      0.5
+      0.6
      ],
      "lt": [
       1,
@@ -81,7 +81,7 @@
      "rk": [
       0.45,
       -0.22,
-      0.5
+      0.6
      ],
      "rt": [
       1,
@@ -92,12 +92,31 @@
    },
    "marks": [
     {
-     "at": "blue.hips",
+     "at": [
+      -0.32,
+      0.0,
+      0.18
+     ],
      "label": "Hips low, close to the mat"
     },
     {
      "at": "blue.head",
      "label": "Chin tucked"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "blue.lhip",
+     "to": [
+      -0.3,
+      0.5,
+      0.1
+     ],
+     "via": [
+      -0.25,
+      0.4,
+      0.3
+     ]
     }
    ]
   },
@@ -107,14 +126,14 @@
    "figures": {
     "blue": {
      "pelvis": [
-      -0.15,
-      0.04,
-      0.26
+      -0.17,
+      0.05,
+      0.19
      ],
      "chest": [
-      -0.02,
-      0.1,
-      0.66
+      -0.05,
+      0.12,
+      0.6
      ],
      "front": [
       1,
@@ -122,9 +141,9 @@
       0
      ],
      "head": [
-      0.1,
-      0.04,
-      0.8
+      0.06,
+      0.08,
+      0.75
      ],
      "look": [
       0.5,
@@ -132,24 +151,24 @@
       -0.4
      ],
      "lh": [
-      0.2,
-      -0.1,
-      0.48
+      0.05,
+      0.33,
+      0.3
      ],
      "le": [
-      0.25,
-      0.15,
-      0.35
+      -0.1,
+      0.4,
+      0.45
      ],
      "rh": [
-      0.12,
-      -0.08,
-      0.78
+      0.1,
+      -0.06,
+      0.68
      ],
      "re": [
-      0.1,
+      0.08,
       -0.3,
-      0.55
+      0.45
      ],
      "lf": [
       0.32,
@@ -190,11 +209,11 @@
     },
     {
      "at": "blue.head",
-     "label": "Chin tucked, head turned away from the fall"
+     "label": "Chin tucked"
     },
     {
      "at": "blue.lh",
-     "label": "This arm gets ready to slap"
+     "label": "Left arm (the falling side) gets ready to slap"
     }
    ],
    "arrows": [
@@ -231,12 +250,12 @@
      "front": [
       0,
       1,
-      0.1
+      0.4
      ],
      "head": [
       -0.68,
       0.3,
-      0.21
+      0.3
      ],
      "look": [
       0.2,
@@ -329,7 +348,7 @@
    ],
    "view": {
     "az": 90,
-    "el": 28
+    "el": 20
    }
   }
  ],

@@ -114,7 +114,7 @@
      "chest": [
       0.36,
       -0.03,
-      0.4
+      0.46
      ],
      "front": [
       0,
@@ -122,9 +122,9 @@
       -1
      ],
      "head": [
-      0.5,
+      0.52,
       0.1,
-      0.36
+      0.44
      ],
      "look": [
       -0.7,
@@ -132,8 +132,8 @@
       -0.2
      ],
      "lh": [
-      0.66,
-      0.26,
+      0.55,
+      0.22,
       0.04
      ],
      "le": [
@@ -142,14 +142,14 @@
       0.4
      ],
      "rh": [
-      0.56,
+      0.5,
       -0.06,
       0.04
      ],
      "re": [
-      0.5,
-      -0.6,
-      0.75
+      0.12,
+      -0.45,
+      0.35
      ],
      "lf": [
       -0.4,
@@ -186,13 +186,17 @@
    "marks": [
     {
      "at": "blue.re",
-     "label": "Wheel arm: elbow bent out, fingers point back"
+     "label": "Wheel arm: elbow bends out to the side"
     },
     {
      "at": "blue.head",
      "label": "Chin tucked, look under your other arm. Head stays off the mat"
     }
-   ]
+   ],
+   "view": {
+    "az": -75,
+    "el": 30
+   }
   },
   {
    "title": "Roll across your back",
@@ -298,15 +302,11 @@
    "arrows": [
     {
      "from": "blue.rsh",
-     "to": [
-      0.95,
-      0.34,
-      0.1
-     ],
+     "to": "blue.lhip",
      "via": [
       0.62,
-      0.12,
-      0.12
+      0.0,
+      0.3
      ]
     }
    ],

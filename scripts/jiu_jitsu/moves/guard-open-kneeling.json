@@ -169,8 +169,8 @@
    },
    "marks": [
     {
-     "at": "blue.rh",
-     "label": "Both hands press their hips down"
+     "at": "blue.lh",
+     "label": "Both hands press their hips down, inside their legs"
     },
     {
      "at": "blue.le",
@@ -358,7 +358,7 @@
    "marks": [
     {
      "at": "blue.lk",
-     "label": "This knee goes right under their tailbone"
+     "label": "This knee pushes in under their bottom"
     }
    ],
    "arrows": [
@@ -378,7 +378,7 @@
   },
   {
    "title": "Other knee back and out",
-   "cue": "Slide your other knee back and out wide, like the corner of a square. Press their thigh down with that hand.",
+   "cue": "Slide your other knee back and out, like the corner of a square. Keep that knee on the mat and both hands pressing their hips down.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -417,14 +417,14 @@
       0.45
      ],
      "rh": [
-      -0.2,
-      -0.2,
-      0.45
+      -0.14,
+      -0.14,
+      0.4
      ],
      "re": [
       -0.42,
-      -0.4,
-      0.42
+      -0.3,
+      0.45
      ],
      "lf": [
       -0.44,
@@ -442,18 +442,18 @@
       -0.62
      ],
      "rf": [
-      -0.88,
-      -0.3,
+      -0.82,
+      -0.2,
       0.1
      ],
      "rk": [
-      -0.55,
-      -0.42,
+      -0.5,
+      -0.38,
       0.01
      ],
      "rt": [
-      0.47,
-      -0.16,
+      0.5,
+      -0.1,
       -0.62
      ]
     },
@@ -538,11 +538,11 @@
    "marks": [
     {
      "at": "blue.rk",
-     "label": "Knee slides back and out"
+     "label": "Knee slides back and out, still on the mat"
     },
     {
      "at": "blue.lh",
-     "label": "This hand keeps their hips down"
+     "label": "Hands keep their hips down"
     }
    ],
    "arrows": [
@@ -550,19 +550,19 @@
      "from": [
       -0.2,
       -0.3,
-      0.08
+      0.06
      ],
      "to": [
-      -0.52,
-      -0.42,
-      0.08
+      -0.48,
+      -0.4,
+      0.06
      ]
     }
    ]
   },
   {
    "title": "Sit back to open",
-   "cue": "Sit your hips back until their feet come apart. Pull that hand out from between their legs right away.",
+   "cue": "Sit your hips back until their feet come apart. Then pull your hands out from between their legs right away.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -591,24 +591,24 @@
       0.05
      ],
      "lh": [
-      -0.1,
-      0.1,
-      0.35
+      -0.42,
+      0.15,
+      0.42
      ],
      "le": [
-      -0.42,
-      0.24,
-      0.45
+      -0.6,
+      0.3,
+      0.6
      ],
      "rh": [
-      -0.22,
-      -0.37,
-      0.43
+      -0.36,
+      -0.24,
+      0.5
      ],
      "re": [
-      -0.45,
-      -0.45,
-      0.5
+      -0.55,
+      -0.32,
+      0.4
      ],
      "lf": [
       -0.5,
@@ -626,18 +626,18 @@
       -0.62
      ],
      "rf": [
-      -0.95,
-      -0.32,
+      -0.88,
+      -0.22,
       0.1
      ],
      "rk": [
-      -0.62,
-      -0.43,
+      -0.56,
+      -0.4,
       0.01
      ],
      "rt": [
-      0.47,
-      -0.16,
+      0.5,
+      -0.1,
       -0.62
      ]
     },
@@ -727,6 +727,10 @@
     {
      "at": "red.rf",
      "label": "Their feet come apart"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Hands come out from between their legs"
     }
    ],
    "arrows": [
@@ -745,6 +749,18 @@
       -0.4,
       0.5,
       0.4
+     ]
+    },
+    {
+     "from": [
+      -0.1,
+      0.1,
+      0.42
+     ],
+     "to": [
+      -0.38,
+      0.15,
+      0.44
      ]
     }
    ]
@@ -798,7 +814,7 @@
    "Both hands press their hips down.",
    "One knee into their tailbone.",
    "Other knee back and out, then sit back.",
-   "Pull your hand out from between their legs."
+   "Pull your hands out from between their legs."
   ]
  },
  "practice": "With a partner holding closed guard, do the kneeling break slowly 8 times, then 8 times with the other knee in front.",

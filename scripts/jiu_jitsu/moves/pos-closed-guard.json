@@ -4,8 +4,8 @@
  "situation": "You are on your back with your legs wrapped around your partner.",
  "when": "Closed guard is a good spot for the person on the bottom. Your legs hold your partner, so you can attack and sweep. Nobody scores points here.",
  "view": {
-  "az": -130,
-  "el": 34
+  "az": -70,
+  "el": 28
  },
  "steps": [
   {
@@ -44,9 +44,9 @@
       0.42
      ],
      "lk": [
-      -0.12,
-      -0.42,
-      0.75
+      -0.2,
+      -0.4,
+      0.5
      ],
      "rf": [
       -0.47,
@@ -54,9 +54,9 @@
       0.46
      ],
      "rk": [
-      -0.12,
-      0.42,
-      0.75
+      -0.2,
+      0.4,
+      0.5
      ],
      "lt": [
       0,
@@ -69,23 +69,23 @@
       0
      ],
      "lh": [
-      0.02,
+      0.3,
       -0.12,
-      0.34
+      0.3
      ],
      "le": [
       0.22,
-      -0.33,
+      -0.3,
       0.1
      ],
      "rh": [
-      0.02,
+      0.3,
       0.12,
-      0.34
+      0.3
      ],
      "re": [
       0.22,
-      0.33,
+      0.3,
       0.1
      ]
     },
@@ -146,9 +146,9 @@
       0.32
      ],
      "le": [
-      -0.18,
-      0.3,
-      0.3
+      -0.2,
+      0.2,
+      0.42
      ],
      "rh": [
       0.02,
@@ -156,9 +156,9 @@
       0.32
      ],
      "re": [
-      -0.18,
-      -0.3,
-      0.3
+      -0.2,
+      -0.2,
+      0.42
      ]
     }
    },
@@ -179,18 +179,18 @@
   },
   {
    "title": "Bottom: break posture",
-   "cue": "Your first job: pull them down. Keep your ankles crossed, pull your knees toward your chest, and grab their sleeves.",
+   "cue": "Your first job: pull them down. Keep your ankles crossed, pull your knees toward your chest, and grab their sleeves so their head comes low.",
    "figures": {
     "blue": {
      "pelvis": [
-      -0.02,
+      -0.04,
       0,
-      0.24
+      0.26
      ],
      "chest": [
-      0.4,
+      0.38,
       0,
-      0.13
+      0.14
      ],
      "front": [
       0,
@@ -198,34 +198,34 @@
       1
      ],
      "head": [
-      0.62,
+      0.6,
       0,
-      0.2
+      0.24
      ],
      "look": [
-      -0.5,
-      -0.2,
+      -0.6,
+      0,
       1
      ],
      "lf": [
-      -0.47,
-      0.07,
-      0.42
+      -0.36,
+      0.06,
+      0.56
      ],
      "lk": [
-      -0.12,
-      -0.42,
-      0.75
+      0.0,
+      -0.4,
+      0.8
      ],
      "rf": [
-      -0.47,
-      -0.07,
-      0.46
+      -0.36,
+      -0.06,
+      0.6
      ],
      "rk": [
-      -0.12,
-      0.42,
-      0.75
+      0.0,
+      0.4,
+      0.8
      ],
      "lt": [
       0,
@@ -238,46 +238,46 @@
       0
      ],
      "lh": [
-      0.02,
-      -0.12,
-      0.34
+      0.17,
+      -0.15,
+      0.37
      ],
      "le": [
-      0.22,
-      -0.33,
-      0.1
+      0.25,
+      -0.32,
+      0.12
      ],
      "rh": [
-      0.02,
-      0.12,
-      0.34
+      0.17,
+      0.15,
+      0.37
      ],
      "re": [
-      0.22,
-      0.33,
-      0.1
+      0.25,
+      0.32,
+      0.12
      ]
     },
     "red": {
      "pelvis": [
-      -0.3,
+      -0.25,
       0,
-      0.36
+      0.3
      ],
      "chest": [
-      -0.18,
+      0.06,
       0,
-      0.76
+      0.56
      ],
      "front": [
-      1,
+      0.55,
       0,
-      0
+      -0.84
      ],
      "look": [
-      0.8,
-      -0.5,
-      -0.1
+      0.5,
+      -0.2,
+      -1
      ],
      "lk": [
       -0.1,
@@ -310,39 +310,72 @@
       -0.1
      ],
      "lh": [
-      0.02,
-      0.1,
-      0.32
+      0.2,
+      0.13,
+      0.29
      ],
      "le": [
-      -0.18,
-      0.3,
-      0.3
-     ],
-     "rh": [
       0.02,
-      -0.1,
+      0.33,
       0.32
      ],
+     "rh": [
+      0.2,
+      -0.13,
+      0.29
+     ],
      "re": [
-      -0.18,
-      -0.3,
-      0.3
+      0.02,
+      -0.33,
+      0.32
+     ],
+     "head": [
+      0.24,
+      0,
+      0.52
      ]
     }
    },
    "marks": [
     {
      "at": "blue.lf",
-     "label": "Ankles crossed behind their back"
-    },
-    {
-     "at": "blue.lk",
-     "label": "Knees squeeze and pull them in"
+     "label": "Legs wrap their back, ankles crossed"
     },
     {
      "at": "blue.lh",
-     "label": "Grab a sleeve or wrist"
+     "label": "Grab a sleeve"
+    },
+    {
+     "at": "red.head",
+     "label": "Their head comes down"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "blue.lh",
+     "to": [
+      0.3,
+      -0.15,
+      0.3
+     ],
+     "via": [
+      0.25,
+      -0.2,
+      0.42
+     ]
+    },
+    {
+     "from": "blue.lk",
+     "to": [
+      0.15,
+      -0.32,
+      0.55
+     ],
+     "via": [
+      0.05,
+      -0.42,
+      0.75
+     ]
     }
    ]
   }

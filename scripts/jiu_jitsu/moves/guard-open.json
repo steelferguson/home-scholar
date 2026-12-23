@@ -5,7 +5,7 @@
  "when": "Use this standing guard break once your posture is good. It opens their legs so you can start passing.",
  "view": {
   "az": -100,
-  "el": 28
+  "el": 36
  },
  "steps": [
   {
@@ -19,7 +19,7 @@
       0.3
      ],
      "chest": [
-      -0.28,
+      -0.22,
       0,
       0.72
      ],
@@ -29,7 +29,7 @@
       0
      ],
      "head": [
-      -0.25,
+      -0.2,
       0,
       1.1
      ],
@@ -39,9 +39,9 @@
       0.05
      ],
      "rh": [
+      0.05,
       -0.04,
-      -0.03,
-      0.38
+      0.32
      ],
      "re": [
       -0.3,
@@ -49,9 +49,9 @@
       0.45
      ],
      "lh": [
-      -0.16,
+      -0.12,
       0.15,
-      0.34
+      0.3
      ],
      "le": [
       -0.42,
@@ -170,11 +170,11 @@
    "marks": [
     {
      "at": "blue.rh",
-     "label": "This hand grips their collar"
+     "label": "This hand grips their collar, pulled down low"
     },
     {
      "at": "blue.lh",
-     "label": "This hand holds their belt or hip"
+     "label": "Other hand on their hip"
     },
     {
      "at": "blue.head",
@@ -184,7 +184,7 @@
   },
   {
    "title": "Stand up",
-   "cue": "Hips forward, shoulders back, and stand up. Keep pulling on the collar so you stay close and balanced.",
+   "cue": "Hips forward, shoulders back, and stand up. Keep pulling the collar to stay close. Never lift or slam your partner.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -234,22 +234,22 @@
      ],
      "rf": [
       -0.36,
-      -0.3,
+      -0.36,
       0.05
      ],
      "rk": [
       0.0,
-      -0.45,
+      -0.5,
       0.4
      ],
      "lf": [
       -0.36,
-      0.3,
+      0.36,
       0.05
      ],
      "lk": [
       0.0,
-      0.45,
+      0.5,
       0.4
      ],
      "rt": [
@@ -347,7 +347,7 @@
      "label": "Keep pulling the collar"
     },
     {
-     "at": "blue.lf",
+     "at": "blue.rf",
      "label": "Feet wide, knees bent"
     }
    ],
@@ -356,12 +356,12 @@
      "from": [
       -0.4,
       0,
-      0.32
+      0.3
      ],
      "to": [
       -0.44,
       0,
-      0.5
+      0.52
      ]
     }
    ]
@@ -533,10 +533,6 @@
     {
      "at": "blue.rf",
      "label": "Foot right under that knee"
-    },
-    {
-     "at": "blue.rh",
-     "label": "Still holding the collar"
     }
    ],
    "arrows": [

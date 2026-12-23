@@ -39,24 +39,24 @@
       1
      ],
      "lk": [
-      -0.2,
-      -0.75,
-      0.8
+      -0.3,
+      -0.7,
+      0.9
      ],
      "rk": [
-      -0.2,
-      0.75,
-      0.8
+      -0.3,
+      0.7,
+      0.9
      ],
      "lf": [
-      -0.58,
-      0.07,
-      0.38
+      -0.6,
+      0.15,
+      0.5
      ],
      "rf": [
-      -0.58,
-      -0.07,
-      0.42
+      -0.6,
+      -0.15,
+      0.55
      ],
      "lt": [
       0,
@@ -204,24 +204,24 @@
       0.3
      ],
      "lk": [
-      -0.2,
-      -0.75,
-      0.8
+      -0.3,
+      -0.7,
+      0.9
      ],
      "rk": [
-      -0.2,
-      0.75,
-      0.8
+      -0.3,
+      0.7,
+      0.9
      ],
      "lf": [
-      -0.58,
-      0.07,
-      0.38
+      -0.6,
+      0.15,
+      0.5
      ],
      "rf": [
-      -0.58,
-      -0.07,
-      0.42
+      -0.6,
+      -0.15,
+      0.55
      ],
      "lt": [
       0,
@@ -234,9 +234,9 @@
       0.2
      ],
      "lh": [
-      -0.06,
-      -0.36,
-      0.46
+      -0.03,
+      -0.23,
+      0.43
      ],
      "le": [
       0.15,
@@ -341,7 +341,11 @@
      "at": "blue.lh",
      "label": "Their sleeve, near the wrist"
     }
-   ]
+   ],
+   "view": {
+    "az": -125,
+    "el": 62
+   }
   },
   {
    "title": "Knees to your chest",
@@ -514,27 +518,30 @@
    ],
    "arrows": [
     {
-     "from": [
-      -0.36,
-      -0.02,
-      0.88
-     ],
-     "via": [
-      0.05,
-      -0.02,
-      0.85
-     ],
+     "from": "blue.lk",
      "to": [
-      0.28,
-      0,
-      0.6
+      0.12,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "from": "blue.rh",
+     "to": [
+      0.32,
+      -0.04,
+      0.34
      ]
     }
-   ]
+   ],
+   "view": {
+    "az": -125,
+    "el": 28
+   }
   },
   {
    "title": "Hug head and arm",
-   "cue": "Wrap one arm behind their head and hug their arm with the other. Hold them tight so they cannot sit up.",
+   "cue": "Wrap one arm over their head and shoulder, not the neck. Hug their arm with the other. Hold them tight so they cannot sit up.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -603,13 +610,13 @@
       0.2
      ],
      "rh": [
-      0.33,
-      0.02,
-      0.52
+      0.24,
+      0.24,
+      0.42
      ],
      "re": [
-      0.5,
       0.45,
+      0.1,
       0.6
      ]
     },
@@ -694,7 +701,7 @@
    "marks": [
     {
      "at": "blue.rh",
-     "label": "This arm wraps behind their head"
+     "label": "Arm over their head and shoulder, not the neck"
     },
     {
      "at": "blue.lh",

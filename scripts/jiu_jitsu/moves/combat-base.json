@@ -4,8 +4,8 @@
  "situation": "I am on my knees and want a strong, ready position.",
  "when": "Use this when you are on your knees in front of your partner, like when they are on their back. It keeps you balanced and lets you stand up fast.",
  "view": {
-  "az": -80,
-  "el": 12
+  "az": 75,
+  "el": 14
  },
  "steps": [
   {
@@ -111,7 +111,7 @@
   },
   {
    "title": "Use it in front of your partner",
-   "cue": "Your up knee points at your partner like a shield. Hands on their knees. Keep your back toes curled under (live toes) so you can push and stand up fast.",
+   "cue": "Sit tall: back straight, head up. Your up knee points at your partner like a shield. Hands on their knees. Back toes curled under (live toes) so you can stand up fast.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -120,9 +120,9 @@
       0.44
      ],
      "chest": [
-      0.24,
+      0.07,
       0,
-      0.8
+      0.86
      ],
      "front": [
       1,
@@ -130,43 +130,43 @@
       0
      ],
      "head": [
-      0.32,
+      0.09,
       0,
-      1.0
+      1.08
      ],
      "look": [
       1,
       0,
-      -0.3
+      -0.2
      ],
      "lh": [
-      0.6,
-      0.16,
-      0.46
+      0.37,
+      0.25,
+      0.47
      ],
      "le": [
-      0.3,
-      0.32,
-      0.62
+      0.15,
+      0.4,
+      0.6
      ],
      "rh": [
-      0.6,
-      -0.16,
-      0.46
+      0.37,
+      -0.25,
+      0.47
      ],
      "re": [
-      0.3,
-      -0.32,
-      0.62
+      0.15,
+      -0.4,
+      0.6
      ],
      "lf": [
-      0.46,
-      0.24,
+      0.3,
+      0.12,
       0.05
      ],
      "lk": [
-      0.52,
-      0.26,
+      0.4,
+      0.13,
       0.75
      ],
      "lt": [
@@ -192,12 +192,12 @@
     },
     "red": {
      "pelvis": [
-      0.82,
+      0.5199999999999999,
       0,
       0.11
      ],
      "chest": [
-      1.24,
+      0.9400000000000001,
       0,
       0.12
      ],
@@ -207,7 +207,7 @@
       1
      ],
      "head": [
-      1.44,
+      1.14,
       0,
       0.2
      ],
@@ -217,24 +217,24 @@
       1
      ],
      "lf": [
-      0.6,
-      0.12,
+      0.3,
+      -0.3,
       0.05
      ],
      "lk": [
-      0.66,
-      0.16,
-      0.8
+      0.36,
+      -0.4,
+      0.9
      ],
      "rf": [
-      0.6,
-      -0.12,
+      0.3,
+      0.3,
       0.05
      ],
      "rk": [
-      0.66,
-      -0.16,
-      0.8
+      0.36,
+      0.4,
+      0.9
      ],
      "lt": [
       -0.3,
@@ -247,23 +247,23 @@
       1
      ],
      "lh": [
-      1.08,
-      0.32,
-      0.05
-     ],
-     "le": [
-      1.02,
-      0.4,
-      0.1
-     ],
-     "rh": [
-      1.08,
+      0.7800000000000001,
       -0.32,
       0.05
      ],
-     "re": [
-      1.02,
+     "le": [
+      0.7200000000000001,
       -0.4,
+      0.1
+     ],
+     "rh": [
+      0.7800000000000001,
+      0.32,
+      0.05
+     ],
+     "re": [
+      0.7200000000000001,
+      0.4,
       0.1
      ]
     }
@@ -271,7 +271,7 @@
    "marks": [
     {
      "at": "blue.lk",
-     "label": "Up knee points at your partner"
+     "label": "Up knee points at your partner, hands on their knees"
     },
     {
      "at": "blue.rf",

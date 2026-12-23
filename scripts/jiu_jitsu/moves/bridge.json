@@ -4,8 +4,8 @@
  "situation": "I am on my back and want to lift someone off me.",
  "when": "The bridge lifts your hips hard and high. It is how you bump someone off you, like in the trap and roll escape from mount.",
  "view": {
-  "az": -80,
-  "el": 16
+  "az": -110,
+  "el": 45
  },
  "steps": [
   {
@@ -59,7 +59,7 @@
       0.1
      ],
      "lf": [
-      -0.3,
+      -0.25,
       -0.1,
       0.05
      ],
@@ -74,7 +74,7 @@
       0
      ],
      "rf": [
-      -0.3,
+      -0.25,
       0.1,
       0.05
      ],
@@ -103,13 +103,13 @@
   },
   {
    "title": "Hips high, over the shoulder",
-   "cue": "Push off the balls of your feet. Drive your hips up and over one shoulder, not straight up. Look that way.",
+   "cue": "Feet planted, push hard through them. Drive your hips up and over your left shoulder, not straight up. Look left.",
    "figures": {
     "blue": {
      "pelvis": [
       0.05,
       -0.06,
-      0.4
+      0.48
      ],
      "chest": [
       0.42,
@@ -132,14 +132,14 @@
       0.15
      ],
      "lh": [
-      0.1,
-      -0.3,
-      0.04
+      0.12,
+      -0.1,
+      0.42
      ],
      "le": [
-      0.2,
-      -0.35,
-      0.2
+      0.1,
+      -0.28,
+      0.25
      ],
      "rh": [
       0.52,
@@ -186,42 +186,42 @@
    "marks": [
     {
      "at": "blue.hips",
-     "label": "Hips high, toward the ceiling"
+     "label": "Hips high"
     },
     {
-     "at": "blue.lsh",
-     "label": "Weight goes onto this shoulder"
+     "at": "blue.head",
+     "label": "Look left, the way you go"
     },
     {
      "at": "blue.re",
-     "label": "Other arm reaches across, past your ear, not your throat"
+     "label": "Right arm reaches across, past your ear, not your throat"
     }
    ],
    "arrows": [
     {
      "from": "blue.hips",
      "to": [
-      0.3,
-      -0.32,
-      0.6
+      0.42,
+      -0.4,
+      0.45
      ],
      "via": [
-      0.08,
-      -0.18,
-      0.68
+      0.15,
+      -0.25,
+      0.72
      ]
     }
    ]
   },
   {
    "title": "Then the other side",
-   "cue": "Lower your hips slowly and bring your hands back to your chest. Then bridge over the other shoulder.",
+   "cue": "Lower your hips slowly and bring your arm back to your chest. Then bridge over your right shoulder, left arm reaching across.",
    "figures": {
     "blue": {
      "pelvis": [
       0.05,
       0.06,
-      0.4
+      0.48
      ],
      "chest": [
       0.42,
@@ -244,14 +244,14 @@
       0.15
      ],
      "rh": [
+      0.12,
       0.1,
-      0.3,
-      0.04
+      0.42
      ],
      "re": [
-      0.2,
-      0.35,
-      0.2
+      0.1,
+      0.28,
+      0.25
      ],
      "lh": [
       0.52,
@@ -301,22 +301,26 @@
      "label": "Hips high again"
     },
     {
-     "at": "blue.rsh",
-     "label": "Now over this shoulder"
+     "at": "blue.head",
+     "label": "Now look right"
+    },
+    {
+     "at": "blue.le",
+     "label": "Left arm reaches across, past your ear"
     }
    ],
    "arrows": [
     {
      "from": "blue.hips",
      "to": [
-      0.3,
-      0.32,
-      0.6
+      0.42,
+      0.4,
+      0.45
      ],
      "via": [
-      0.08,
-      0.18,
-      0.68
+      0.15,
+      0.25,
+      0.72
      ]
     }
    ]

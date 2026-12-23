@@ -4,13 +4,13 @@
  "situation": "We are both standing up.",
  "when": "Use this any time you are on your feet. It keeps you balanced and ready to move, so you are hard to push over.",
  "view": {
-  "az": -70,
-  "el": 14
+  "az": -45,
+  "el": 16
  },
  "steps": [
   {
    "title": "Ready stance",
-   "cue": "Feet wide, one foot a little forward. Bend your knees, back straight, head up, hands up.",
+   "cue": "Feet wider than your shoulders, one foot a little forward. Knees bent, weight on the balls of your feet. Back straight, head up, hands up.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -44,9 +44,9 @@
       1.06
      ],
      "le": [
-      0.18,
-      0.24,
-      0.84
+      0.2,
+      0.14,
+      0.75
      ],
      "rh": [
       0.38,
@@ -55,17 +55,17 @@
      ],
      "re": [
       0.2,
-      -0.22,
-      0.82
+      -0.14,
+      0.75
      ],
      "lf": [
       0.24,
-      0.24,
+      0.29,
       0.05
      ],
      "lk": [
-      0.5,
-      0.3,
+      0.55,
+      0.35,
       0.45
      ],
      "lt": [
@@ -74,19 +74,19 @@
       0
      ],
      "rf": [
-      -0.24,
       -0.22,
-      0.05
+      -0.28,
+      0.13
      ],
      "rk": [
       0.1,
-      -0.3,
+      -0.35,
       0.45
      ],
      "rt": [
       1,
       -0.2,
-      0
+      -0.9
      ]
     },
     "red": {
@@ -137,12 +137,12 @@
      ],
      "lf": [
       1.26,
-      -0.24,
+      -0.29,
       0.05
      ],
      "lk": [
-      1.0,
-      -0.3,
+      0.95,
+      -0.35,
       0.45
      ],
      "lt": [
@@ -152,18 +152,18 @@
      ],
      "rf": [
       1.74,
-      0.22,
-      0.05
+      0.28,
+      0.09
      ],
      "rk": [
       1.4,
-      0.3,
+      0.35,
       0.45
      ],
      "rt": [
       -1,
       0.2,
-      0
+      -0.45
      ]
     }
    },
@@ -174,11 +174,11 @@
     },
     {
      "at": "blue.lk",
-     "label": "Knees bent, weight on the balls of your feet"
+     "label": "Knees bent"
     },
     {
-     "at": "blue.lh",
-     "label": "Hands up in front, elbows in"
+     "at": "blue.re",
+     "label": "Elbows in, hands up in front"
     },
     {
      "at": "blue.head",

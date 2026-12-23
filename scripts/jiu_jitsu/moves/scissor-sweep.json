@@ -180,7 +180,7 @@
   },
   {
    "title": "Hip out",
-   "cue": "Open your legs and put your right foot flat. Push off it and slide your hips out to the right. Now you are on your side.",
+   "cue": "Open your legs and put your right foot flat. Push off it and slide your hips out to the right. Now you are on your left side.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -214,33 +214,33 @@
       0.6
      ],
      "rf": [
-      -0.1,
-      0.5,
+      0.02,
+      0.45,
       0.05
      ],
      "rk": [
-      0.05,
-      0.6,
-      0.6
+      -0.15,
+      0.5,
+      0.7
      ],
      "rt": [
-      -1,
-      0,
-      0
+      0.3,
+      1,
+      -0.1
      ],
      "lf": [
-      -0.55,
-      -0.22,
-      0.22
+      -0.5,
+      -0.32,
+      0.12
      ],
      "lk": [
-      -0.3,
-      -0.5,
-      0.5
+      -0.25,
+      -0.4,
+      0.9
      ],
      "lt": [
+      -1,
       0,
-      1,
       0
      ],
      "rh": [
@@ -339,24 +339,28 @@
    },
    "marks": [
     {
+     "at": "blue.rf",
+     "label": "Right foot flat on the mat"
+    },
+    {
      "at": "blue.hips",
-     "label": "Right foot flat, hips slide out, onto your side"
+     "label": "Hips slide out to the right, onto your left side"
     }
    ],
    "arrows": [
     {
-     "from": [
-      -0.16,
-      -0.05,
-      0.16
-     ],
+     "from": "blue.hips",
      "to": [
       -0.16,
-      0.22,
+      0.42,
       0.16
      ]
     }
-   ]
+   ],
+   "view": {
+    "az": -60,
+    "el": 58
+   }
   },
   {
    "title": "Shin across, then pull",
@@ -364,17 +368,17 @@
    "figures": {
     "blue": {
      "pelvis": [
-      -0.12,
+      -0.2,
       0.18,
-      0.14
+      0.16
      ],
      "chest": [
-      0.18,
-      0,
-      0.32
+      0.12,
+      0.02,
+      0.3
      ],
      "bend": [
-      0.12,
+      0.05,
       0.2,
       0.05
      ],
@@ -394,14 +398,14 @@
       0.6
      ],
      "rk": [
-      -0.2,
-      -0.4,
-      0.8
+      -0.25,
+      -0.1,
+      0.7
      ],
      "rf": [
-      -0.36,
-      0.25,
-      0.5
+      -0.42,
+      0.3,
+      0.42
      ],
      "rt": [
       0,
@@ -519,7 +523,11 @@
    },
    "marks": [
     {
-     "at": "blue.rk",
+     "at": [
+      -0.35,
+      0.16,
+      0.45
+     ],
      "label": "Shin across their belly, knee high"
     },
     {
@@ -553,21 +561,21 @@
   },
   {
    "title": "Scissor!",
-   "cue": "Top leg kicks them over. Bottom leg chops their knee. Keep the sleeve so they cannot catch themselves.",
+   "cue": "Top leg kicks them over. Bottom leg chops low, behind their knee. Keep the sleeve so they cannot catch themselves.",
    "figures": {
     "blue": {
      "pelvis": [
-      -0.12,
+      -0.2,
       0.18,
-      0.14
+      0.16
      ],
      "chest": [
-      0.18,
-      0,
-      0.32
+      0.12,
+      0.02,
+      0.3
      ],
      "bend": [
-      0.12,
+      0.05,
       0.2,
       0.05
      ],
@@ -587,13 +595,13 @@
       0.6
      ],
      "rk": [
-      -0.2,
-      -0.4,
-      0.8
+      -0.25,
+      -0.1,
+      0.7
      ],
      "rf": [
-      -0.36,
-      0.25,
+      -0.44,
+      0.2,
       0.5
      ],
      "rt": [
@@ -645,8 +653,8 @@
      ],
      "chest": [
       -0.36,
-      -0.02,
-      0.7
+      -0.18,
+      0.66
      ],
      "front": [
       1,
@@ -689,9 +697,9 @@
       -0.3
      ],
      "lh": [
-      -0.08,
-      0.2,
-      0.32
+      -0.12,
+      0.1,
+      0.34
      ],
      "le": [
       -0.3,
@@ -709,9 +717,9 @@
       0.6
      ],
      "head": [
-      0,
       -0.1,
-      0.8
+      -0.3,
+      0.75
      ]
     }
    },
@@ -722,7 +730,7 @@
     },
     {
      "at": "blue.lf",
-     "label": "Bottom leg chops their knee"
+     "label": "Bottom leg chops low, behind their knee"
     },
     {
      "at": "blue.lh",
@@ -731,31 +739,23 @@
    ],
    "arrows": [
     {
-     "from": [
-      -0.45,
-      -0.1,
-      1.05
-     ],
+     "from": "blue.rf",
      "via": [
       -0.5,
-      -0.55,
+      0.0,
       0.95
      ],
      "to": [
-      -0.45,
-      -0.8,
-      0.35
+      -0.5,
+      -0.6,
+      0.7
      ]
     },
     {
-     "from": [
-      -0.5,
-      -0.5,
-      0.06
-     ],
+     "from": "blue.lf",
      "to": [
-      -0.5,
-      -0.24,
+      -0.42,
+      -0.12,
       0.06
      ]
     }
@@ -767,9 +767,9 @@
    "figures": {
     "blue": {
      "pelvis": [
-      -0.184,
-      -0.131,
-      0.31
+      -0.22,
+      -0.14,
+      0.3
      ],
      "chest": [
       0.048,
@@ -787,23 +787,23 @@
       -0.2
      ],
      "lk": [
-      0.073,
-      0.131,
+      -0.1,
+      0.17,
       0.06
      ],
      "lf": [
-      -0.271,
-      0.161,
+      -0.45,
+      0.14,
       0.05
      ],
      "rk": [
-      -0.093,
-      -0.487,
+      -0.1,
+      -0.46,
       0.06
      ],
      "rf": [
-      -0.406,
-      -0.341,
+      -0.45,
+      -0.42,
       0.05
      ],
      "lt": [
@@ -817,9 +817,9 @@
       -0.4
      ],
      "lh": [
-      0.198,
-      -0.057,
-      0.22
+      0.12,
+      -0.02,
+      0.3
      ],
      "le": [
       0.119,
@@ -904,9 +904,9 @@
       0.06
      ],
      "rh": [
-      0.061,
-      -0.145,
-      0.27
+      0.12,
+      -0.02,
+      0.3
      ],
      "re": [
       -0.083,
@@ -921,7 +921,7 @@
      "label": "Knees on the mat by their ribs"
     },
     {
-     "at": "blue.lh",
+     "at": "red.rh",
      "label": "Still holding the sleeve"
     }
    ]

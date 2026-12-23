@@ -199,8 +199,8 @@
      ],
      "front": [
       0,
-      0.85,
-      0.5
+      1,
+      0.25
      ],
      "head": [
       0.58,
@@ -348,7 +348,7 @@
     },
     {
      "at": "blue.head",
-     "label": "Head close to their chest"
+     "label": "Head inside, close to them"
     },
     {
      "at": "blue.hips",
@@ -358,7 +358,7 @@
   },
   {
    "title": "Or: knee shield",
-   "cue": "No underhook? Put your top knee and shin across their belly like a seat belt. Your other arm blocks their arm.",
+   "cue": "No underhook? Put your top shin across their belly like a seat belt. Top hand grips their collar. Bottom arm blocks the arm that pushes your face.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -387,14 +387,14 @@
       0.3
      ],
      "lk": [
-      0.05,
-      0.2,
-      0.7
+      0.0,
+      0.1,
+      0.8
      ],
      "lf": [
-      -0.2,
-      0.12,
-      0.42
+      -0.22,
+      0.1,
+      0.4
      ],
      "lt": [
       0,
@@ -517,22 +517,26 @@
    },
    "marks": [
     {
-     "at": "blue.lk",
-     "label": "Knee and shin across their belly"
+     "at": [
+      -0.07,
+      0.04,
+      0.48
+     ],
+     "label": "Shin across their belly, like a seat belt"
     },
     {
      "at": "blue.lh",
-     "label": "Grip their collar"
+     "label": "Top hand grips their collar"
     },
     {
      "at": "blue.rh",
-     "label": "Block the arm that pushes your face"
+     "label": "Bottom arm blocks their arm"
     }
    ]
   },
   {
    "title": "Shrimp, knee in",
-   "cue": "Hold their sleeves. Use your knee as a frame and shrimp your hips away. Pull your bottom leg out from under their leg.",
+   "cue": "Keep blocking their arm. Use your knee as a frame and shrimp your hips away. Pull your bottom leg out from under their leg.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -561,14 +565,14 @@
       0.3
      ],
      "lk": [
-      0,
-      0.1,
-      0.7
+      -0.1,
+      -0.15,
+      0.9
      ],
      "lf": [
-      -0.22,
-      0.05,
-      0.42
+      -0.42,
+      0.06,
+      0.32
      ],
      "lt": [
       0,
@@ -767,14 +771,14 @@
       0.8
      ],
      "lf": [
-      -0.62,
-      -0.17,
-      0.4
+      -0.5,
+      -0.12,
+      0.56
      ],
      "rf": [
-      -0.62,
-      -0.31,
-      0.44
+      -0.5,
+      -0.36,
+      0.6
      ],
      "lt": [
       0,

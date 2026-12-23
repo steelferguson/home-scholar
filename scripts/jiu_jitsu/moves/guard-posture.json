@@ -5,12 +5,12 @@
  "when": "Use this every time you end up inside someone's closed guard. Good posture keeps you safe from sweeps, chokes and armbars while you get ready to open the guard.",
  "view": {
   "az": -100,
-  "el": 26
+  "el": 38
  },
  "steps": [
   {
    "title": "Sit tall",
-   "cue": "Knees wide, hips sitting toward your heels, back straight and head up. Hands on their hips or belt, elbows in.",
+   "cue": "Knees wide and close to their bottom, hips sitting toward your heels, back straight and head up. Hands on their hips or belt, elbows in.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -39,8 +39,8 @@
       0.05
      ],
      "lh": [
-      -0.12,
-      0.1,
+      -0.1,
+      0.12,
       0.36
      ],
      "le": [
@@ -49,8 +49,8 @@
       0.45
      ],
      "rh": [
-      -0.12,
       -0.1,
+      -0.12,
       0.36
      ],
      "re": [
@@ -60,12 +60,12 @@
      ],
      "lf": [
       -0.5,
-      0.22,
+      0.26,
       0.1
      ],
      "lk": [
       -0.1,
-      0.27,
+      0.32,
       0.01
      ],
      "lt": [
@@ -75,12 +75,12 @@
      ],
      "rf": [
       -0.5,
-      -0.22,
+      -0.26,
       0.1
      ],
      "rk": [
       -0.1,
-      -0.27,
+      -0.32,
       0.01
      ],
      "rt": [
@@ -174,11 +174,11 @@
     },
     {
      "at": "blue.re",
-     "label": "Elbows tucked in by your ribs"
+     "label": "Elbows in close to your sides"
     },
     {
      "at": "blue.rk",
-     "label": "Knees wide, right up against their bottom"
+     "label": "Knees wide on the mat"
     },
     {
      "at": "blue.head",
@@ -386,20 +386,21 @@
       0.95
      ]
     }
-   ]
+   ],
+   "verdict": "wrong"
   },
   {
    "title": "Sit back, head up",
-   "cue": "Sit your hips back toward your heels and lift your head. Push their belly down with both hands. Now you are tall again.",
+   "cue": "Sit your hips back toward your heels and lift your head. Both hands push their hips down. Now you are tall again.",
    "figures": {
     "blue": {
      "pelvis": [
-      -0.34,
+      -0.37,
       0,
-      0.3
+      0.29
      ],
      "chest": [
-      -0.31,
+      -0.34,
       0,
       0.72
      ],
@@ -409,7 +410,7 @@
       0
      ],
      "head": [
-      -0.29,
+      -0.32,
       0,
       1.1
      ],
@@ -419,8 +420,8 @@
       0.05
      ],
      "lh": [
-      -0.12,
-      0.1,
+      -0.1,
+      0.12,
       0.36
      ],
      "le": [
@@ -429,8 +430,8 @@
       0.45
      ],
      "rh": [
-      -0.12,
       -0.1,
+      -0.12,
       0.36
      ],
      "re": [
@@ -440,12 +441,12 @@
      ],
      "lf": [
       -0.5,
-      0.22,
+      0.26,
       0.1
      ],
      "lk": [
       -0.1,
-      0.27,
+      0.32,
       0.01
      ],
      "lt": [
@@ -455,12 +456,12 @@
      ],
      "rf": [
       -0.5,
-      -0.22,
+      -0.26,
       0.1
      ],
      "rk": [
       -0.1,
-      -0.27,
+      -0.32,
       0.01
      ],
      "rt": [
@@ -549,16 +550,12 @@
    },
    "marks": [
     {
-     "at": "blue.hips",
-     "label": "Hips sit back toward your heels"
-    },
-    {
      "at": "blue.head",
      "label": "Head up, eyes forward"
     },
     {
      "at": "blue.rh",
-     "label": "Hands push their belly down, never the mat"
+     "label": "Hands push their hips down, never the mat"
     }
    ],
    "arrows": [
@@ -577,6 +574,18 @@
       -0.02,
       0,
       0.92
+     ]
+    },
+    {
+     "from": [
+      -0.2,
+      -0.2,
+      0.36
+     ],
+     "to": [
+      -0.42,
+      -0.2,
+      0.3
      ]
     }
    ]
@@ -598,7 +607,7 @@
  ],
  "cues": [
   "Sit tall.",
-  "Elbows in, hands on the belly.",
+  "Elbows in, hands on their hips.",
   "Head up."
  ],
  "quiz": [
