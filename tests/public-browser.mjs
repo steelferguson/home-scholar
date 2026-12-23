@@ -176,6 +176,17 @@ try {
     assert.ok(!labels.some(label => /\bname\b/i.test(label)), `no field is labelled name: ${labels.join(', ')}`)
   }
   await signIn('newcomer')
+  // A failed course list says so and offers a retry; Add stays off until the list loads.
+  await page.evaluate(() => localStorage.setItem('fixture:fail-courses', '1'))
+  await page.goto(`${base}/parent`)
+  await card.getByRole('alert').filter({ hasText: /^We couldn’t load the courses\./ }).waitFor()
+  assert.equal(await card.getByRole('checkbox').count(), 0)
+  assert.ok(await card.getByRole('button', { name: 'Add', exact: true }).isDisabled(), 'no child without courses because the list failed')
+  await page.screenshot({ path: `${shots}/home-scholar-public-courses-failed.png`, fullPage: true })
+  await page.evaluate(() => localStorage.removeItem('fixture:fail-courses'))
+  await card.getByRole('button', { name: 'Try again' }).click()
+  await expectFreshCard()
+  assert.equal(await card.getByRole('alert').count(), 0)
   await page.goto(`${base}/parent`)
   await expectFreshCard()
   assert.ok(await cardIsFirst(), 'with no children the card comes first')

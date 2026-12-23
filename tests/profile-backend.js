@@ -103,6 +103,11 @@ export const supabase = {
   from(table) {
     touch(table)
     if (table === 'work_items') return workItemsFrom()
+    // fixture:fail-courses makes a public account's courses query fail until removed.
+    if (stranger && table === 'courses' && localStorage.getItem('fixture:fail-courses')) {
+      const failed = { select: () => failed, order: () => failed, then: resolve => Promise.resolve({ data: null, error: { message: 'fixture: courses down' } }).then(resolve) }
+      return failed
+    }
     if (stranger && ['courses', 'lessons'].includes(table)) return freeOnly(table)
     if (!['profiles','user_progress','player_state','quiz_results','course_assignments','flashcard_decks','flashcard_progress','wallet_entries'].includes(table)) return coursesBackend.from(table)
     const key = `fixture:${table}`

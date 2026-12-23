@@ -34,13 +34,14 @@ export default function ParentPage({ user, onSignOut }) {
   const children = profiles.filter(p => p.role === 'child')
   const planned = children.filter(child => isPlanned(child, isFamily))
   const [courses, setCourses] = useState(null)
+  const [coursesFailed, setCoursesFailed] = useState(false)
   useEffect(() => {
-    if (!unlocked || (isFamily && !planned.length) || courses) return
+    if (!unlocked || (isFamily && !planned.length) || courses || coursesFailed) return
     let live = true
     supabase.from('courses').select('id,slug,title,audience').order('sort_order')
-      .then(({ data }) => { if (live && data) setCourses(data) }, () => {})
+      .then(({ data, error }) => { if (live) error || !data ? setCoursesFailed(true) : setCourses(data) }, () => { if (live) setCoursesFailed(true) })
     return () => { live = false }
-  }, [unlocked, isFamily, planned.length, courses])
+  }, [unlocked, isFamily, planned.length, courses, coursesFailed])
   const run = async action => {
     setBusy(true); setError(null)
     try { await action() } catch (err) { setError(err.message || 'Please try again.') }
@@ -55,6 +56,7 @@ export default function ParentPage({ user, onSignOut }) {
     }) }}>
     <h2 id="who-is-learning-heading">Who is learning?</h2>
     <label htmlFor="child-nickname">Nickname</label><input id="child-nickname" maxLength={60} required value={name} onChange={event => setName(event.target.value)} />
+    {coursesFailed && <div className="inline-notice" role="alert">We couldn’t load the courses. <button type="button" onClick={() => setCoursesFailed(false)}>Try again</button></div>}
     <CourseTicks courses={courses || []} disabled={busy} isTicked={id => !unticked.includes(id)}
       onTick={(id, ticked) => setUnticked(ticked ? unticked.filter(other => other !== id) : [...unticked, id])} />
     <button disabled={busy || !courses}>Add</button>
