@@ -4,6 +4,8 @@ import EarnedBanner from '../wallet/EarnedBanner'
 import { createTracker, playableActivities } from '../../lib/wordWork'
 import { wordWorkSkillFor } from '../../lib/skillResults'
 import { SpellActivity, BuildActivity, SortActivity, MatchActivity, AbcOrderActivity, ContextActivity, WordPartsActivity } from './Activities'
+import { feel } from '../../lib/feedback'
+import SoundToggle from '../kid/SoundToggle'
 
 const shell = 'min-h-screen bg-gradient-to-b from-orange-400 to-rose-600 text-white flex flex-col'
 const VIEWS = {
@@ -46,6 +48,7 @@ export default function WordWork({ content, stats = {}, onExit, onFinish, waitFo
   }
 
   const nextActivity = () => {
+    feel(index + 1 < activities.length ? 'step' : 'complete')
     if (index + 1 < activities.length) { setIndex(index + 1); setShare(0); return }
     const result = tracker.summary()
     setSummary(result); setScreen('results')
@@ -108,6 +111,7 @@ export default function WordWork({ content, stats = {}, onExit, onFinish, waitFo
         <div className="h-full bg-yellow-300 transition-all" style={{ width: `${overall * 100}%` }} />
       </div>
       <span className="text-lg font-bold tabular-nums" aria-label={`Part ${index + 1} of ${activities.length}`}>{ICONS[activity.kind]} {index + 1}/{activities.length}</span>
+      <SoundToggle onDark />
     </div>
     <View key={`${round}-${index}`} activity={activity} stats={stats} rng={rng}
       track={(key, word, correct) => tracker.record(`${index}:${activity.kind}:${key}`, { kind: activity.kind, word, correct, skill: wordWorkSkillFor(activity, word) })}

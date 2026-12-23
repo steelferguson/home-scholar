@@ -60,6 +60,8 @@ from `SECOND_GRADE_PLAN.md`.
   `lib/photoOutbox.js` keeps them on the device and sends them,
   `lib/paperPhotos.js` holds the rules, paths and signed links. The bucket is
   private; `work_items.photos` holds paths only (`scripts/setup_paper_photos.sql`)
+- Sound and touch: `feel(event)` and `feelAnswer(correct)` in `lib/feedback/`;
+  see `docs/FEEL.md`. `coin` and 🪙 mean real money only, arcade points are 💎
 - Visual lessons = JSON step arrays (text | image | math | quiz | widget |
   video). Widgets are React components registered by id in
   `components/visual/widgets/index.js`; content JSON never contains code

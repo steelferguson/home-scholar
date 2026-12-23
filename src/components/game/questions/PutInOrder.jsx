@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { isNextInOrder, promptFor } from '../../../lib/practice'
 import { smallBurst, useShake } from './helpers'
 import { Prompt, Explain, Hint, CardFace } from './shared'
+import { feelAnswer } from '../../../lib/feedback'
 
 // put-in-order: the cards are mixed up; tap them in order, first to last.
 // A wrong tap shakes and counts as a miss; the card stays to try again.
@@ -19,7 +20,7 @@ export default function PutInOrder({ question, onDone }) {
       const next = placed + 1
       setPlaced(next)
       if (next === items.length) smallBurst()
-    } else { shake(index); setMistakes(n => n + 1) }
+    } else { shake(index); setMistakes(n => n + 1); feelAnswer(false) }
   }
 
   return <div className="max-w-xl mx-auto">

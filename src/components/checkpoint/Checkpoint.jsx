@@ -11,6 +11,8 @@ import {
   checkpointParts, newResults, nextPosition, partsDone, sectionById, sectionResult, factsQuestions, answerFact,
   ladderItem, answerLadder, readingState, startPassage, answerReading, checkQuestions, passageUrl, answerSurvey, placementOutcome,
 } from '../../lib/checkpoint'
+import { feel } from '../../lib/feedback'
+import SoundToggle from '../kid/SoundToggle'
 
 const shells = {
   calm: 'min-h-screen bg-gradient-to-b from-sky-500 to-indigo-700 text-white flex flex-col',
@@ -66,12 +68,14 @@ export default function Checkpoint({ definition, title, initialResults, seed, on
     if (gotIt) return
     onSave?.(next)
     setGotIt(true)
+    feel('step') // the same for every answer: a check-up never says right or wrong
     clearTimeout(timer.current)
     timer.current = setTimeout(() => {
       setGotIt(false)
       const before = nextPosition(definition, results)
       const after = nextPosition(definition, next)
       setResults(next)
+      if (!after) feel('complete')
       if (!after) { setScreen('end'); finish(next); confetti({ particleCount: 80, spread: 80, origin: { y: 0.6 } }) }
       else if (before && after.part !== before.part) setScreen('break')
     }, ms)
@@ -132,6 +136,7 @@ export default function Checkpoint({ definition, title, initialResults, seed, on
     {exitButton}
     <span className="flex-1 min-w-0 text-lg font-bold truncate" data-testid="section-title">{section.title}</span>
     {dots}
+    <SoundToggle onDark />
   </div>
   let body = null
   if (section.kind === 'facts') body = <FactsSection key={section.id} section={section} results={results} locked={gotIt} debug={debug}

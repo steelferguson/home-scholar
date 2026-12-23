@@ -126,6 +126,6 @@ second per tap, one answer in three wrong.
    the question when tapped, which plan decision 3 allows. Say so if you want
    it gone there too.
 3. **Two meanings of 🪙.** On the plan it means money; in grammar and practice
-   rounds it means arcade coins.
+   rounds it means arcade coins. (Fixed: arcade points now show as 💎.)
 4. **Leaving in the middle** of a Math Facts set, a practice set, a passage or
    Word Work starts that one over (3 to 8 minutes of work).

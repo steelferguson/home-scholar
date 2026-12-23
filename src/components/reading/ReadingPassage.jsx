@@ -7,6 +7,8 @@ import { ChoiceAnswer, InTextAnswer, SequenceAnswer, ShortResponse, WordInSenten
 import {
   createReadingSession, passageWordCount, IN_TEXT_OPTIONS, readingLockMs, evidenceParagraph, evidenceSentence, sentenceText,
 } from '../../lib/reading'
+import { feelAnswer, feel } from '../../lib/feedback'
+import SoundToggle from '../kid/SoundToggle'
 
 const shell = 'min-h-screen bg-gradient-to-b from-violet-500 to-purple-800 text-white flex flex-col'
 const GENRE_ICON = { realistic: '🏡', fable: '🦊', folktale: '🌳', informational: '🔎', poem: '🎵', how_to: '🛠️', play: '🎭', drama: '🎭', persuasive: '📣', letter: '✉️', biography: '🧑', paired: '📚' }
@@ -52,6 +54,7 @@ export default function ReadingPassage({ content, onExit, onFinish, waitForSave 
     if (session.done) {
       const result = session.summary()
       setSummary(result); setScreen('results')
+      feel('complete')
       confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } })
       finish(result)
     }
@@ -60,6 +63,7 @@ export default function ReadingPassage({ content, onExit, onFinish, waitForSave 
   const check = response => {
     const outcome = session.answer(response)
     if (!outcome) return
+    feelAnswer(outcome.outcome === 'correct')
     if (outcome.outcome === 'correct') { setState('correct'); confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } }) }
     else {
       setMissed(m => [...m, response])
@@ -113,6 +117,7 @@ export default function ReadingPassage({ content, onExit, onFinish, waitForSave 
         <div className="h-full bg-yellow-300 transition-all" style={{ width: `${session.index / session.total * 100}%` }} />
       </div>
       <span className="text-lg font-bold tabular-nums">{session.index + 1} / {session.total}</span>
+      <SoundToggle onDark />
     </div>
     {!isEvidence && <div className="px-4 pb-2 flex justify-end max-w-2xl w-full mx-auto">
       <button type="button" onClick={() => setLookBack(true)} className="flex items-center gap-2 bg-white text-purple-900 font-extrabold text-lg rounded-full px-5 py-3 shadow-lg">

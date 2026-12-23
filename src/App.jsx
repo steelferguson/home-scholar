@@ -18,6 +18,7 @@ import WalletProvider from './components/wallet/WalletProvider'
 import { useFamily } from './hooks/useFamily'
 import { hasFreeChoice } from './lib/courseAccess'
 import { stop } from './lib/playbackStore'
+import { useTapTicks } from './hooks/useFeedback'
 
 // Shell only: audio keeps playing after you leave the lesson page
 const MiniPlayer = lazy(() => import('./components/audio/MiniPlayer'))
@@ -29,6 +30,7 @@ function NativeAudioSync({ userId }) {
 
 function FamilyApp({ user, signOut }) {
   const { active, loading, store } = useFamily()
+  useTapTicks(active?.role === 'child')
   const planned = active?.role === 'child' && !hasFreeChoice(active)
   const handleSignOut = async () => {
     stop()

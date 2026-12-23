@@ -7,6 +7,13 @@
 export const isNativeShell =
   typeof window !== 'undefined' && !!window.ReactNativeWebView && !!window.__HS_SHELL__
 
+// What this build of the shell can do ('haptics', 'speak'). An older shell sends
+// no list, so it supports nothing extra and the web app uses its own ways.
+export function shellSupports(name) {
+  const list = isNativeShell ? window.__HS_SHELL__.capabilities : null
+  return Array.isArray(list) && list.includes(name)
+}
+
 export function postToNative(message) {
   if (!isNativeShell) return
   window.ReactNativeWebView.postMessage(JSON.stringify(message))

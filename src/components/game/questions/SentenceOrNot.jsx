@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { isRightSentenceCall, promptFor } from '../../../lib/grammar'
 import { smallBurst } from './helpers'
 import { Prompt, Explain } from './shared'
+import { feelAnswer } from '../../../lib/feedback'
 
 // sentence-or-not: is this a complete sentence? With two answers a second
 // try is a giveaway, so a miss shows the answer and the reason right away.
@@ -14,6 +15,7 @@ export default function SentenceOrNot({ question, onDone }) {
     if (answered) return
     setPick(saysYes)
     if (isRightSentenceCall(question, saysYes)) smallBurst()
+    else feelAnswer(false)
   }
 
   const options = [

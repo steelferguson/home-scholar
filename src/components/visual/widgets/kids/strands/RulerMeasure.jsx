@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Ruler from '../../../../skill/displays/Ruler'
 import { initRuler, slide, dropAt, aligned, endMark, inchesToCm, unitWord, CM_PER_INCH } from './rulerMeasure'
 import { KidButton, Sentence, WidgetBox } from '../ui'
+import { feel } from '../../../../../lib/feedback'
 
 // Same geometry as the practice ruler (displays/Ruler): a 360 wide picture,
 // the 0 mark at x = 22 and the last mark at x = 338.
@@ -31,9 +32,9 @@ function ObjectArt({ shape = 'pencil', color = '#facc15', x0, x1, y = 8, h = 24 
 function useDrag(onMove, onDrop) {
   const start = useRef(null)
   return {
-    onPointerDown: e => { start.current = { x: e.clientX, id: e.pointerId, w: e.currentTarget.getBoundingClientRect().width }; e.currentTarget.setPointerCapture?.(e.pointerId) },
+    onPointerDown: e => { feel('drag-pick'); start.current = { x: e.clientX, id: e.pointerId, w: e.currentTarget.getBoundingClientRect().width }; e.currentTarget.setPointerCapture?.(e.pointerId) },
     onPointerMove: e => { if (start.current?.id === e.pointerId) onMove((e.clientX - start.current.x) / start.current.w) },
-    onPointerUp: e => { if (start.current?.id === e.pointerId) { onDrop((e.clientX - start.current.x) / start.current.w); start.current = null } },
+    onPointerUp: e => { if (start.current?.id === e.pointerId) { feel('drag-drop'); onDrop((e.clientX - start.current.x) / start.current.w); start.current = null } },
     onPointerCancel: () => { start.current = null; onMove(0) },
   }
 }

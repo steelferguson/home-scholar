@@ -6,6 +6,8 @@ import {
   GENRE_ICONS, GENRE_LABELS, plannerFor, checklistFor, workItemFor, countWords, MAX_BODY, MAX_PLAN_BOX,
   examplesFor, draftFor, revisesOwn,
 } from '../../lib/writing'
+import { feel } from '../../lib/feedback'
+import SoundToggle from '../kid/SoundToggle'
 
 const shell = 'min-h-screen bg-gradient-to-b from-orange-400 to-rose-600 text-white flex flex-col'
 const bigButton = 'bg-yellow-300 hover:bg-yellow-200 text-rose-950 text-2xl font-extrabold rounded-full px-10 py-4 shadow-xl transition active:scale-95'
@@ -68,6 +70,7 @@ export default function WritingPrompt({ content, onExit, onFinish, waitForSave =
   }
   const toDone = () => {
     setScreen('done')
+    feel('complete')
     confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } })
     finish()
   }
@@ -86,6 +89,7 @@ export default function WritingPrompt({ content, onExit, onFinish, waitForSave =
     {screen !== 'done' && <ol className="ml-auto flex gap-1.5" aria-label="Steps">
       {steps.map((s, i) => <li key={s} className={`w-3 h-3 rounded-full ${steps.indexOf(screen) >= i ? 'bg-yellow-300' : 'bg-white/30'}`} />)}
     </ol>}
+    {screen !== 'done' && <SoundToggle onDark />}
   </div>
   const card = 'rounded-3xl bg-amber-50 text-stone-900 p-6 sm:p-8 shadow-2xl'
   const draftCard = text => <div className="rounded-2xl bg-white border-l-8 border-sky-400 px-5 py-4" data-testid="writing-draft">

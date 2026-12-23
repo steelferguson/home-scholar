@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { isRightCall, promptFor } from '../../../lib/practice'
 import { smallBurst } from './helpers'
 import { Prompt, Explain } from './shared'
+import { feelAnswer } from '../../../lib/feedback'
 
 // true-or-not: is this sentence true? Two answers, so a miss shows the
 // answer and the reason right away.
@@ -14,6 +15,7 @@ export default function TrueOrNot({ question, onDone }) {
     if (answered) return
     setPick(saysTrue)
     if (isRightCall(question, saysTrue)) smallBurst()
+    else feelAnswer(false)
   }
 
   const options = [
