@@ -68,7 +68,7 @@ export function createFamilyStore(client, user, storage) {
       storage.setItem(key, active.id)
       publish({ active, unlocked: active.role === 'parent' })
     },
-    async create(name, role = 'child') {
+    async create(name, role = 'child', courseIds = []) {
       if (!state.unlocked) throw new Error('Parent sign-in required.')
       if (!name.trim() || !['parent', 'child'].includes(role)) throw new Error('Enter a name.')
       const attempt = generation
@@ -76,6 +76,8 @@ export function createFamilyStore(client, user, storage) {
       if (error || !data) throw new Error('Could not add this profile. Please try again.')
       if (attempt === generation) publish({ profiles: [...state.profiles, data] })
       else await this.load()
+      try { for (const courseId of courseIds) await this.assign(data.id, courseId, true) }
+      catch { throw new Error('Added, but we could not add the courses. Tick them below.') }
     },
     async assign(profileId, courseId, assigned) {
       if (!state.unlocked) throw new Error('Parent sign-in required.')

@@ -134,6 +134,30 @@ test('an assignments load failure keeps the family locked and visible as an erro
   client.from = table => table === 'course_assignments' ? { select: () => ({ then: resolve => Promise.resolve({ error: true }).then(resolve) }) } : real(table)
   const store = create(); await store.load(); assert.ok(store.getSnapshot().error); assert.equal(store.getSnapshot().active, null)
 })
+test('creating a child assigns the given courses; a failed assignment keeps the child', async () => {
+  const { create, client, assignments } = fixture('zinc', [])
+  const real = client.from
+  const inserted = []
+  client.from = table => table === 'profiles'
+    ? { ...real(table), insert: row => ({ select: () => ({ single: async () => { inserted.push(row); return { data: { id: 'sam', ...row } } } }) }) }
+    : real(table)
+  const store = create(); await store.load(); await store.unlock('test-parent-password')
+  await store.create('Sam', 'child', ['c1', 'c2'])
+  assert.equal(inserted.length, 1)
+  assert.deepEqual(assignments, [{ profile_id: 'sam', course_id: 'c1' }, { profile_id: 'sam', course_id: 'c2' }])
+  assert.deepEqual(store.getSnapshot().assignments.sam, ['c1', 'c2'])
+
+  const failing = fixture('zinc', []); const failingReal = failing.client.from; let writes = 0
+  failing.client.from = table => table === 'profiles'
+    ? { ...failingReal(table), insert: row => ({ select: () => ({ single: async () => ({ data: { id: 'ava', ...row } }) }) }) }
+    : table === 'course_assignments' && writes++ > 0
+      ? { insert: () => ({ then: resolve => Promise.resolve({ error: true }).then(resolve) }) }
+      : failingReal(table)
+  const other = failing.create(); await other.load(); await other.unlock('test-parent-password'); writes = 0
+  await assert.rejects(other.create('Ava', 'child', ['c1', 'c2']), { message: 'Added, but we could not add the courses. Tick them below.' })
+  assert.ok(other.getSnapshot().profiles.some(p => p.id === 'ava'))
+  assert.deepEqual(other.getSnapshot().assignments.ava, ['c1'])
+})
 test('the family flag loads with the profiles; a failed check is a load error, never a default', async () => {
   for (const [answer, expected] of [[true, true], [false, false]]) {
     const store = fixture('zinc', undefined, { data: answer }).create(); await store.load()

@@ -2,7 +2,8 @@
 // money, wallet, plan, printables, reports, check-ups or review queue anywhere;
 // the child lands on the course dashboard with only the free courses; a Math
 // Facts set earns 10 coins, a repeat 5, and a Spanish Quest round only its own
-// game coins. Then the mirror for the family account: Rush on the plan page,
+// game coins. A brand-new public account adds a child by nickname with the free
+// courses ticked, and the sign-up view shows the privacy line. Then the mirror for the family account: Rush on the plan page,
 // Zinc's wallet card and cents. The fixture mirrors setup_public_access.sql and
 // the public branch of finish_free_choice() (tests/profile-backend.js).
 // Usage: node tests/profiles-serve.mjs & node tests/public-browser.mjs [/abs/path/package.json with playwright]
@@ -36,7 +37,8 @@ try {
         // An account from the open web sign-up: an old wallet row and a family course ticked.
         localStorage.setItem('fixture:wallet_entries', JSON.stringify([{ id: 'old', user_id: 'stranger', profile_id: 'sam', cents: 25, kind: 'practice', created_at: new Date().toISOString() }]))
         localStorage.setItem('fixture:course_assignments', JSON.stringify([{ profile_id: 'sam', course_id: 'kids' }, { profile_id: 'sam', course_id: 'math' }, { profile_id: 'sam', course_id: 'harmony' }]))
-      } else localStorage.setItem('fixture:course_assignments', JSON.stringify([{ profile_id: 'zinc', course_id: 'kids' }, { profile_id: 'zinc', course_id: 'math' }]))
+      } else if (account === 'newcomer') localStorage.setItem('fixture:account', 'newcomer')
+      else localStorage.setItem('fixture:course_assignments', JSON.stringify([{ profile_id: 'zinc', course_id: 'kids' }, { profile_id: 'zinc', course_id: 'math' }]))
     }, account)
     await page.reload()
     await page.getByRole('heading', { name: 'Family profiles' }).or(page.getByRole('heading', { name: 'Your courses' })).first().waitFor()
@@ -154,6 +156,71 @@ try {
     assert.ok(!touched.includes(name), `public account loaded ${name}: ${touched.join(', ')}`)
   assert.ok(touched.includes('rpc:finish_free_choice') && touched.includes('player_state'), `finish and coins went through: ${touched.join(', ')}`)
 
+  // A brand-new public family: "Who is learning?" comes first, the five free courses ticked.
+  const FREE_TITLES = ['Spanish Quest', 'Math Facts', 'Times Tables', 'Easy Math', 'Easy Spanish']
+  const card = page.getByRole('form', { name: 'Who is learning?' })
+  const cardIsFirst = () => page.evaluate(() => {
+    const card = document.querySelector('[aria-labelledby="who-is-learning-heading"]')
+    const intro = [...document.querySelectorAll('p')].find(p => p.textContent.startsWith('Choose who will use this iPad'))
+    return Boolean(card.compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING)
+  })
+  const expectFreshCard = async () => {
+    await card.waitFor()
+    assert.equal(await card.getByLabel('Nickname').inputValue(), '')
+    const boxes = card.getByRole('checkbox')
+    await boxes.nth(4).waitFor()
+    assert.deepEqual(await card.locator('label:has(input[type=checkbox])').allInnerTexts(), FREE_TITLES)
+    for (let i = 0; i < 5; i++) assert.ok(await boxes.nth(i).isChecked(), `${FREE_TITLES[i]} is ticked`)
+    await card.getByRole('button', { name: 'Add', exact: true }).waitFor()
+    const labels = await page.locator('label').allInnerTexts()
+    assert.ok(!labels.some(label => /\bname\b/i.test(label)), `no field is labelled name: ${labels.join(', ')}`)
+  }
+  await signIn('newcomer')
+  await page.goto(`${base}/parent`)
+  await expectFreshCard()
+  assert.ok(await cardIsFirst(), 'with no children the card comes first')
+  await noFamilyWords('new public parent page')
+  await page.screenshot({ path: `${shots}/home-scholar-public-who-is-learning.png`, fullPage: true })
+  await card.getByLabel('Nickname').fill('Ava')
+  await card.getByRole('button', { name: 'Add', exact: true }).click()
+  await page.getByRole('button', { name: /^Ava/ }).waitFor()
+  assert.equal(await page.getByRole('alert').count(), 0)
+  await expectFreshCard()
+  assert.equal(await cardIsFirst(), false, 'with a child, the card moves below the profiles')
+  // Each child's courses can be changed later from the same list.
+  const avaCourses = page.getByRole('group', { name: 'Ava' })
+  for (const title of FREE_TITLES) assert.ok(await avaCourses.getByLabel(title).isChecked(), `Ava has ${title}`)
+  await page.getByRole('button', { name: /^Ava/ }).click()
+  await page.getByRole('heading', { name: 'Your courses' }).waitFor()
+  await page.locator('.course-button h2').nth(4).waitFor()
+  assert.deepEqual((await page.locator('.course-button h2').allTextContents()).sort(), [...FREE_TITLES].sort())
+  await page.goto(`${base}/parent`)
+  await page.getByLabel('Parent password').fill('test-parent-password')
+  await page.getByRole('button', { name: 'Unlock parent controls' }).click()
+  await expectFreshCard()
+  await card.getByLabel('Nickname').fill('Leo')
+  await card.getByLabel('Easy Spanish').uncheck()
+  await card.getByRole('button', { name: 'Add', exact: true }).click()
+  await page.getByRole('button', { name: /^Leo/ }).waitFor()
+  const leoCourses = page.getByRole('group', { name: 'Leo' })
+  assert.equal(await leoCourses.getByLabel('Easy Spanish').isChecked(), false)
+  await leoCourses.getByLabel('Math Facts').click()
+  await leoCourses.locator('label:has-text("Math Facts") input:not(:checked)').waitFor()
+  await page.screenshot({ path: `${shots}/home-scholar-public-two-children.png`, fullPage: true })
+  const leoIds = await page.evaluate(() => { const leo = JSON.parse(localStorage.getItem('fixture:profiles')).find(p => p.name === 'Leo').id
+    return JSON.parse(localStorage.getItem('fixture:course_assignments')).filter(r => r.profile_id === leo).map(r => r.course_id).sort() })
+  assert.deepEqual(leoIds, ['easy-math', 'kids', 'times-tables'])
+  // Sign-up shows the privacy line; sign-in does not.
+  await page.getByRole('button', { name: 'Sign out of family account' }).click()
+  await page.getByRole('heading', { name: 'Sign in' }).waitFor()
+  assert.equal(await page.getByText('By creating an account').count(), 0)
+  await page.getByRole('button', { name: 'Sign up', exact: true }).click()
+  await page.getByRole('heading', { name: 'Create an account' }).waitFor()
+  assert.equal(await page.getByText('By creating an account you agree to our Privacy Policy.').innerText(), 'By creating an account you agree to our Privacy Policy.')
+  assert.equal(await page.getByRole('link', { name: 'Privacy Policy' }).getAttribute('href'), '/privacy.html')
+  await page.screenshot({ path: `${shots}/home-scholar-sign-up.png`, fullPage: true })
+  assert.deepEqual(errors, [])
+
   // Family mirror: nothing changed.
   await signIn('family')
   await page.goto(`${base}/parent`)
@@ -176,5 +243,5 @@ try {
   assert.ok(familyTouched.includes('rpc:wallet_summary') && familyTouched.includes('rpc:daily_plan'), 'the family still loads its wallet and plan')
 
   assert.deepEqual(errors, [])
-  console.log('PASS: public account sees no money, wallet, plan, printables, reports, check-ups or review queue; child lands on free courses; Math Facts +10 then +5 coins; Spanish Quest only its own round coins; a public parent set saves unpaid; no wallet or plan loads; family unchanged (Rush plan, Zinc cents); no page errors')
+  console.log('PASS: public account sees no money, wallet, plan, printables, reports, check-ups or review queue; child lands on free courses; Math Facts +10 then +5 coins; Spanish Quest only its own round coins; a public parent set saves unpaid; no wallet or plan loads; a new public family adds children by nickname with the five free courses ticked and can change them; sign-up shows the privacy line; family unchanged (Rush plan, Zinc cents); no page errors')
 } finally { await browser.close() }

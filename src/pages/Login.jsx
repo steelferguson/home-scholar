@@ -69,6 +69,7 @@ export default function Login({ onEmailSignIn, onEmailSignUp, onGoogleSignIn }) 
           >
             {loading ? 'One moment…' : isSignUp ? 'Sign Up' : 'Sign In'}
           </button>
+          {isSignUp && <p className="text-center text-sm text-gray-500">By creating an account you agree to our <a href="/privacy.html" className="text-blue-600 hover:underline">Privacy Policy</a>.</p>}
 
           {/* Google refuses OAuth from an embedded webview
               (disallowed_useragent), so the shell is email/password only */}

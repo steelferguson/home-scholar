@@ -7,12 +7,19 @@ import { engagementRpc, workItemsFrom } from './fixtures/engagement'
 import { reportRpc } from './fixtures/report'
 // localStorage fixture:account = "stranger" (then reload) signs in a public
 // account: one child, Sam, and only the free courses (setup_public_access.sql).
-const stranger = localStorage.getItem('fixture:account') === 'stranger'
-const user = stranger ? { id: 'stranger', email: 'stranger@example.test' } : { id: 'family', email: 'parent@example.test' }
-const initial = stranger
-  ? [{ id: 'sam', user_id: 'stranger', name: 'Sam', role: 'child' }, { id: 'stranger-parent', user_id: 'stranger', name: 'Parent', role: 'parent' }]
+// "newcomer" is a brand-new public account with no profiles yet.
+const account = localStorage.getItem('fixture:account')
+const stranger = account === 'stranger' || account === 'newcomer'
+const user = stranger ? { id: account, email: `${account}@example.test` } : { id: 'family', email: 'parent@example.test' }
+const initial = account === 'newcomer' ? []
+  : stranger ? [{ id: 'sam', user_id: 'stranger', name: 'Sam', role: 'child' }, { id: 'stranger-parent', user_id: 'stranger', name: 'Parent', role: 'parent' }]
   : [{ id: 'zinc', free_choice_profiles: { profile_id: 'zinc' }, user_id: 'family', name: 'Zinc', role: 'child' }, { id: 'rush', user_id: 'family', name: 'Rush', role: 'child' }, { id: 'parent', user_id: 'family', name: 'Parent', role: 'parent' }]
 const FREE_SLUGS = ['math-facts', 'times-tables', 'easy-math', 'spanish-kids-1', 'spanish-easy']
+// The other three free courses, so a public account sees all five (titles from scripts/).
+if (stranger) courses.push(
+  { id: 'times-tables', slug: 'times-tables', title: 'Times Tables', audience: 'kids' },
+  { id: 'easy-math', slug: 'easy-math', title: 'Easy Math', audience: 'kids' },
+  { id: 'spanish-easy', slug: 'spanish-easy', title: 'Easy Spanish', audience: 'kids' })
 const freeCourseIds = courses.filter(c => FREE_SLUGS.includes(c.slug)).map(c => c.id)
 const freeLesson = id => lessons.some(l => l.id === id && freeCourseIds.includes(l.course_id))
 const FAMILY_ONLY_RPCS = ['award_wallet', 'daily_plan', 'finish_daily_step', 'plan_template', 'save_plan_template', 'set_plan_any_order', 'skip_plan_step', 'rebuild_today_plan']
@@ -100,7 +107,7 @@ export const supabase = {
     if (!['profiles','user_progress','player_state','quiz_results','course_assignments','flashcard_decks','flashcard_progress','wallet_entries'].includes(table)) return coursesBackend.from(table)
     const key = `fixture:${table}`
     let rows = JSON.parse(localStorage.getItem(key) || 'null') || (table === 'profiles' ? initial : table === 'flashcard_decks' ? [{ id: 'deck-math', slug: 'math-facts' }]
-      : stranger && table === 'course_assignments' ? [{ profile_id: 'sam', course_id: 'kids' }, { profile_id: 'sam', course_id: 'math' }] : [])
+      : account === 'stranger' && table === 'course_assignments' ? [{ profile_id: 'sam', course_id: 'kids' }, { profile_id: 'sam', course_id: 'math' }] : [])
     let filters = [], payload, single = false, remove = false
     const query = {
       select: () => query, order: () => query, limit: () => query,
@@ -120,7 +127,7 @@ export const supabase = {
           rows = rows.filter(row => !filters.every(([k,v]) => row[k] === v)); localStorage.setItem(key, JSON.stringify(rows))
         } else if (payload) {
           for (const item of Array.isArray(payload) ? payload : [payload]) {
-            rows = rows.filter(row => !(row.profile_id === item.profile_id && (item.card_key ? row.card_key === item.card_key : row.lesson_id === item.lesson_id) && table !== 'profiles'))
+            rows = rows.filter(row => !(row.profile_id === item.profile_id && (item.card_key ? row.card_key === item.card_key : row.lesson_id === item.lesson_id && row.course_id === item.course_id) && table !== 'profiles'))
             rows.push(item)
           }
           localStorage.setItem(key, JSON.stringify(rows))
