@@ -2,7 +2,8 @@
 -- A family account (a row in family_accounts) sees every course, as today.
 -- Any other signed-in account sees only the free courses (courses.tier =
 -- 'free') and their lessons, and can assign only those courses to its own
--- children. Flashcard decks (slug and title only) are readable when signed in. Full order: scripts/README.md.
+-- children. Flashcard decks (slug and title only) are readable when signed
+-- in. Full order: scripts/README.md.
 --
 -- This file adds nobody to family_accounts. Right after running it, run this
 -- once with your own user id (Authentication > Users in the dashboard), or the
@@ -52,7 +53,7 @@ CREATE TRIGGER courses_free_tier BEFORE INSERT ON public.courses
 DROP POLICY IF EXISTS courses_public_read ON public.courses;
 DROP POLICY IF EXISTS courses_read_by_tier ON public.courses;
 CREATE POLICY courses_read_by_tier ON public.courses FOR SELECT TO authenticated
-  USING (tier = 'free' OR public.is_family_account());
+  USING (tier = 'free' OR (SELECT public.is_family_account()));
 
 -- A lesson is readable when its course is (the courses policy applies inside).
 DROP POLICY IF EXISTS lessons_public_read ON public.lessons;

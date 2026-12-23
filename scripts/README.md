@@ -65,7 +65,15 @@ later script). Everything else is safe to re-run.
   `daily_plan_v2.sql` (and `setup_skills.sql`).
 - **`free_choice.sql` needs the family's profiles** (Rush and Zinc) to exist
   the first time, and `seed_jett_courses.sql` needs Rush. On a fresh database,
-  sign in and add the children on the parent page before running them.
+  sign in and add the children on the parent page before running them. Once
+  `setup_public_access.sql` has run, both look for those names in family
+  accounts only.
+- **`setup_wallet.sql` after `setup_public_access.sql`.** The wallet
+  adjustment policy is written when `setup_wallet.sql` runs: run after it,
+  only a family account can adjust a wallet. The functions in
+  `setup_wallet.sql`, `free_choice.sql` and `daily_plan_v2.sql` look for
+  `family_accounts` each time they are called (a public account gets no
+  wallet, no pay and no daily plan), so for them the order does not matter.
 
 ## Who gets the second grade courses
 
@@ -118,38 +126,40 @@ content first, so every `content_url` the seeds add already loads.
 1. `setup_fact_speed.sql` - fact speed columns (if not run yet)
 2. `setup_lesson_types.sql` - full lesson type check, `is_planned_child()`
 3. `setup_public_access.sql` - free and family courses; then add the family account (its header)
-4. `setup_reading.sql` - reading responses
-5. `daily_plan_v2.sql` - configurable plan; keeps today's five-slot day
-6. `setup_skills.sql` - skill progress, the Review slot
-7. `setup_checkpoints.sql` - check-ups, placement, reading start
-8. `setup_review.sql` - parent review queue
-9. `setup_review_rating.sql` - parent rating of reviewed work feeds mastery
-10. `setup_investigation_log.sql` - science log work items
-11. `setup_engagement.sql` - streaks, weekly quest, reading log, fluency
-12. `setup_reports.sql` - reports, child settings, screen time
-13. `setup_cog.sql` - Mind Quest progress
-14. `seed_math_facts_2.sql`
-15. `seed_math_ideas.sql`
-16. `seed_math_ideas_2.sql`
-17. `seed_math_practice.sql`
-18. `seed_math_practice_2.sql` - math practice 51 to 85
-19. `seed_reading.sql`
-20. `seed_reading_2.sql`
-21. `seed_reading_3.sql`
-22. `seed_reading_4.sql`
-23. `seed_reading_5.sql`
-24. `seed_reading_6.sql` - passages 91 to 120
-25. `seed_reading_skills.sql` - Reading Detective
-26. `seed_word_work.sql`
-27. `seed_grammar_writing.sql`
-28. `seed_grammar_writing_2.sql` - grammar 19 to 36, writing 37 to 42, Grammar Ideas
-29. `seed_science.sql`
-30. `seed_social.sql`
-31. `seed_science_social_practice.sql` - Science Practice, Social Studies Practice
-32. `seed_enrichment.sql`
-33. `seed_checkups.sql`
-34. `setup_plan_order.sql` - where appended lessons come in the plan
-35. `seed_communication_course.sql` - adult course (README: in progress)
+4. `setup_wallet.sql` - again: no wallet for an account outside the family
+5. `free_choice.sql` - again: public children finish free lessons with no pay
+6. `setup_reading.sql` - reading responses
+7. `daily_plan_v2.sql` - configurable plan; keeps today's five-slot day
+8. `setup_skills.sql` - skill progress, the Review slot
+9. `setup_checkpoints.sql` - check-ups, placement, reading start
+10. `setup_review.sql` - parent review queue
+11. `setup_review_rating.sql` - parent rating of reviewed work feeds mastery
+12. `setup_investigation_log.sql` - science log work items
+13. `setup_engagement.sql` - streaks, weekly quest, reading log, fluency
+14. `setup_reports.sql` - reports, child settings, screen time
+15. `setup_cog.sql` - Mind Quest progress
+16. `seed_math_facts_2.sql`
+17. `seed_math_ideas.sql`
+18. `seed_math_ideas_2.sql`
+19. `seed_math_practice.sql`
+20. `seed_math_practice_2.sql` - math practice 51 to 85
+21. `seed_reading.sql`
+22. `seed_reading_2.sql`
+23. `seed_reading_3.sql`
+24. `seed_reading_4.sql`
+25. `seed_reading_5.sql`
+26. `seed_reading_6.sql` - passages 91 to 120
+27. `seed_reading_skills.sql` - Reading Detective
+28. `seed_word_work.sql`
+29. `seed_grammar_writing.sql`
+30. `seed_grammar_writing_2.sql` - grammar 19 to 36, writing 37 to 42, Grammar Ideas
+31. `seed_science.sql`
+32. `seed_social.sql`
+33. `seed_science_social_practice.sql` - Science Practice, Social Studies Practice
+34. `seed_enrichment.sql`
+35. `seed_checkups.sql`
+36. `setup_plan_order.sql` - where appended lessons come in the plan
+37. `seed_communication_course.sql` - adult course (README: in progress)
 
 ## B. A fresh database
 

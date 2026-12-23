@@ -33,25 +33,35 @@ JOIN (VALUES
 ) AS v(slug, n, title, kind, url) ON v.slug = c.slug
 ON CONFLICT (course_id, lesson_number) DO NOTHING;
 
--- 3. Jett: created in Rush's family if a parent has not added him yet.
-INSERT INTO public.profiles (user_id, name, role)
-SELECT rush.user_id, 'Jett', 'child' FROM public.profiles rush
-WHERE lower(trim(rush.name)) = 'rush' AND rush.role = 'child'
-  AND NOT EXISTS (SELECT FROM public.profiles j WHERE j.user_id = rush.user_id AND j.role = 'child' AND lower(trim(j.name)) = 'jett');
+-- 3 and 4. Jett, in the family of a child named Rush: created if a parent has
+-- not added him yet, then his three courses and free choice (pay: 10¢ per set
+-- or new lesson, 5¢ replay, 50¢ a day). Once setup_public_access.sql has run,
+-- only a family account's Rush counts, so a namesake elsewhere is ignored.
+DO $$
+DECLARE rush_ids uuid[];
+BEGIN
+  EXECUTE 'SELECT coalesce(array_agg(p.id), ''{}'') FROM public.profiles p WHERE lower(trim(p.name)) = ''rush'' AND p.role = ''child'''
+    || CASE WHEN to_regclass('public.family_accounts') IS NOT NULL THEN ' AND public.is_family_account(p.user_id)' ELSE '' END
+  INTO rush_ids;
 
--- 4. Jett gets the three courses and free choice (pay: 10¢ per set or new lesson, 5¢ replay, 50¢ a day).
-INSERT INTO public.course_assignments (profile_id, course_id)
-SELECT j.id, c.id FROM public.profiles j
-JOIN public.profiles rush ON rush.user_id = j.user_id AND lower(trim(rush.name)) = 'rush' AND rush.role = 'child'
-JOIN public.courses c ON c.slug IN ('easy-math', 'spanish-easy', 'sight-words')
-WHERE lower(trim(j.name)) = 'jett' AND j.role = 'child'
-ON CONFLICT (profile_id, course_id) DO NOTHING;
+  INSERT INTO public.profiles (user_id, name, role)
+  SELECT rush.user_id, 'Jett', 'child' FROM public.profiles rush
+  WHERE rush.id = ANY(rush_ids)
+    AND NOT EXISTS (SELECT FROM public.profiles j WHERE j.user_id = rush.user_id AND j.role = 'child' AND lower(trim(j.name)) = 'jett');
 
-INSERT INTO public.free_choice_profiles (profile_id)
-SELECT j.id FROM public.profiles j
-JOIN public.profiles rush ON rush.user_id = j.user_id AND lower(trim(rush.name)) = 'rush' AND rush.role = 'child'
-WHERE lower(trim(j.name)) = 'jett' AND j.role = 'child'
-ON CONFLICT (profile_id) DO NOTHING;
+  INSERT INTO public.course_assignments (profile_id, course_id)
+  SELECT j.id, c.id FROM public.profiles j
+  JOIN public.profiles rush ON rush.user_id = j.user_id AND rush.id = ANY(rush_ids)
+  JOIN public.courses c ON c.slug IN ('easy-math', 'spanish-easy', 'sight-words')
+  WHERE lower(trim(j.name)) = 'jett' AND j.role = 'child'
+  ON CONFLICT (profile_id, course_id) DO NOTHING;
+
+  INSERT INTO public.free_choice_profiles (profile_id)
+  SELECT j.id FROM public.profiles j
+  JOIN public.profiles rush ON rush.user_id = j.user_id AND rush.id = ANY(rush_ids)
+  WHERE lower(trim(j.name)) = 'jett' AND j.role = 'child'
+  ON CONFLICT (profile_id) DO NOTHING;
+END $$;
 
 COMMIT;
 

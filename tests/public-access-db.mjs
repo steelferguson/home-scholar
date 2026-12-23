@@ -92,12 +92,117 @@ try {
   assert.equal(count(await q(`select 1 from flashcard_decks`)), 1)
   await q(`insert into course_assignments values ($1,$2)`, [familyChild, familyCourse])
   assert.equal((await q(`select is_family_account()`)).rows[0].is_family_account, true)
+  await as('')
+  // The seeds call is_planned_child with no signed-in user.
   assert.equal(await planned(strangerChild), false, 'a stranger child gets no second grade seed')
   assert.equal(await planned(familyChild), true, 'the family child still does')
-  await as('')
   assert.equal(count(await q(`select 1 from flashcard_decks`, [], 'anon')), 0, 'signed out: no decks')
   assert.equal(count(await q(`select 1 from courses`, [], 'anon')), 0, 'signed out: no courses')
   assert.equal((await db.query(`select is_family_account($1)`, [family])).rows[0].is_family_account, true, 'no signed-in user (seeds): answers for any id')
   assert.equal((await db.query(`select is_family_account($1)`, [stranger])).rows[0].is_family_account, false)
-  console.log('PASS: setup_public_access.sql applies twice; strangers see free courses only and assign only free courses to their own children; decks signed-in only, family_accounts closed, is_family_account answers only for the caller; the family sees everything; is_planned_child is family only')
+
+  // ---- Finishing and paying (Task 2) ----
+  // A third account copies the family's names: free_choice.sql and
+  // seed_jett_courses.sql must pick the family's Zinc and Rush only.
+  const copycat = id(3)
+  await db.exec(`INSERT INTO auth.users VALUES ('${copycat}')`)
+  const zinc = await person(family, 'Zinc', 'child')
+  const copyRush = await person(copycat, 'Rush', 'child'); const copyZinc = await person(copycat, 'Zinc', 'child')
+  const su = (sql, args) => db.query(sql, args)
+  const lessonOf = async course => (await su(`SELECT id FROM lessons WHERE course_id = $1`, [course])).rows[0].id
+  const freeLesson = await lessonOf(freeCourse), familyLesson = await lessonOf(familyCourse)
+  const wallet = await read('setup_wallet.sql'); await db.exec(wallet); await db.exec(wallet)
+  const freeChoice = await read('free_choice.sql'); await db.exec(freeChoice); await db.exec(freeChoice)
+  assert.deepEqual((await su(`SELECT profile_id FROM free_choice_profiles`)).rows.map(r => r.profile_id), [zinc], "free choice picks the family's Zinc only")
+  const jett = await read('seed_jett_courses.sql'); await db.exec(jett); await db.exec(jett)
+  assert.deepEqual((await su(`SELECT user_id FROM profiles WHERE name = 'Jett'`)).rows.map(r => r.user_id), [family], 'Jett is added to the family only')
+  assert.equal(count(await su(`SELECT 1 FROM course_assignments WHERE profile_id IN ($1, $2)`, [copyRush, copyZinc])), 0, 'the copycat gets no course')
+
+  const attempt = n => id(100 + n)
+  const finish = async (profile, lesson, attemptId) => (await q(`select finish_free_choice($1,$2,$3) as v`, [profile, lesson, attemptId])).rows[0].v
+  await as(stranger)
+  assert.equal(await finish(strangerChild, freeLesson, attempt(1)), 0, 'first finish')
+  assert.equal(await finish(strangerChild, freeLesson, attempt(1)), 0, 'same attempt is idempotent')
+  assert.equal(await finish(strangerChild, freeLesson, attempt(2)), -1, 'repeat')
+  assert.equal(await finish(strangerChild, freeLesson, attempt(2)), -1, 'a replayed repeat is still a repeat')
+  assert.equal(await finish(strangerChild, freeLesson, attempt(1)), 0, 'the first attempt replayed after a repeat is still a first finish')
+  await assert.rejects(finish(strangerChild, familyLesson, attempt(3)), /not available/, 'not a free course')
+  await assert.rejects(finish(familyChild, freeLesson, attempt(4)), /unavailable/, 'not their child')
+  assert.equal(count(await su(`select 1 from user_progress where profile_id = $1 and lesson_id = $2 and status = 'completed'`, [strangerChild, freeLesson])), 1, 'the finish is recorded')
+  assert.equal(count(await su(`select 1 from wallet_entries where profile_id = $1`, [strangerChild])), 0, 'no wallet row')
+  await assert.rejects(q(`select * from award_wallet($1,'practice',null)`, [strangerChild]), /not available/)
+  await assert.rejects(q(`insert into wallet_entries(user_id,profile_id,cents,kind,reason) values ($1,$2,500,'adjustment','x')`, [stranger, strangerChild]), /row-level security/)
+  assert.equal(count(await q(`select * from wallet_summary()`)), 0, 'no wallet for a public account')
+
+  // The family: award_wallet (open until a daily plan exists), adjustments
+  // and the summary still work, and Zinc is still paid on free choice.
+  await as(family)
+  assert.equal((await q(`select * from award_wallet($1,'practice',null)`, [familyChild])).rows[0].cents, 10, 'award_wallet still pays the family')
+  await q(`insert into wallet_entries(user_id,profile_id,cents,kind,reason) values ($1,$2,25,'adjustment','birthday')`, [family, zinc])
+  assert.equal(count(await q(`select * from wallet_summary()`)), 3, 'a row per family child')
+  await as('')
+  await db.exec(await read('setup_reading.sql'))
+  await db.exec(await read('daily_plan.sql'))
+  await as(family)
+  assert.equal(await finish(zinc, familyLesson, attempt(5)), 10, 'family free choice still pays 10 cents')
+  assert.equal(await finish(zinc, familyLesson, attempt(5)), 10, 'and a replayed attempt returns the same')
+  assert.equal(count(await su(`select 1 from wallet_entries where profile_id = $1 and cents = 10 and kind = 'lesson'`, [zinc])), 1)
+
+  // The daily plan, then every family feature script that takes a profile id.
+  await as('')
+  const v2 = await read('daily_plan_v2.sql'); await db.exec(v2); await db.exec(v2)
+  for (const file of ['setup_skills.sql', 'setup_checkpoints.sql', 'setup_review.sql', 'setup_review_rating.sql', 'setup_engagement.sql', 'setup_reports.sql'])
+    await db.exec(await read(file))
+  const today = `(now() AT TIME ZONE 'America/Chicago')::date`
+  const planCalls = [`select * from daily_plan($1)`, `select * from finish_daily_step($1, ${today}, 1, null)`, `select * from plan_template($1)`,
+    `select save_plan_template($1, null)`, `select set_plan_any_order($1, true)`, `select skip_plan_step($1, 1)`, `select rebuild_today_plan($1)`]
+  await as(stranger)
+  for (const call of planCalls) await assert.rejects(q(call, [strangerChild]), /not available/, `${call}: no daily plan for a public child`)
+  assert.equal(count(await su(`select 1 from child_daily_steps where profile_id = $1`, [strangerChild])), 0, 'no plan rows for a public child')
+  await as(family)
+  assert.ok(count(await q(`select * from daily_plan($1)`, [familyChild])) > 0, 'Rush still lands on the daily plan')
+
+  // A stranger cannot read or write the family child's data through any of
+  // them. Rows for the family to aim at: a check-up run, a fluency check, a
+  // work item and a reading answer.
+  const run = (await q(`select checkpoint_save($1, $2, null, '{}') as v`, [familyChild, familyLesson])).rows[0].v
+  await q(`select checkpoint_finish($1, $2, '{}', '{"suggest": []}')`, [familyChild, run])
+  const fluency = (await q(`select save_fluency_check($1, null, 'p1', 'Passage', 50, 2) as v`, [familyChild])).rows[0].v.id
+  const item = (await su(`insert into work_items(profile_id, kind, title, reviewed_at, skill) values ($1, 'writing', 'Story', now(), 'writing.sentences') returning id`, [familyChild])).rows[0].id
+  const answer = (await su(`insert into reading_responses(profile_id, lesson_id, question_id, response) values ($1, $2, 'q1', 'An answer') returning id`, [familyChild, familyLesson])).rows[0].id
+  const strangerCalls = [
+    [`select * from record_skill_results($1, $2, '[{"skill":"math.add","correct":1,"attempts":1}]')`, [familyChild, freeLesson]],
+    [`select * from skill_progress_for($1)`, [familyChild]],
+    [`select * from checkpoint_resume($1, $2)`, [familyChild, familyLesson]],
+    [`select checkpoint_save($1, $2, null, '{}')`, [familyChild, familyLesson]],
+    [`select checkpoint_finish($1, $2, '{}', '{}')`, [familyChild, run]],
+    [`select * from checkpoint_runs_for($1)`, [familyChild]],
+    [`select * from apply_placement($1)`, [run]],
+    [`select child_engagement($1)`, [familyChild]],
+    [`select save_fluency_check($1, null, 'p1', 'Passage', 50, 2)`, [familyChild]],
+    [`select fluency_checks_for($1)`, [familyChild]],
+    [`select delete_fluency_check($1, $2)`, [familyChild, fluency]],
+    [`select child_week_report($1, ${today})`, [familyChild]],
+    [`select * from child_records($1, ${today} - 7, ${today})`, [familyChild]],
+    [`select child_settings_get($1)`, [familyChild]],
+    [`select child_settings_set($1, '{}')`, [familyChild]],
+    [`select child_screen_time_today($1)`, [familyChild]],
+    [`select * from review_work_item($1, 'star', 'x')`, [item]],
+    [`select * from review_short_response($1, 'star', 'x')`, [answer]],
+    [`select * from rate_work_item($1, 'got_it')`, [item]],
+  ]
+  await as(stranger)
+  for (const [call, args] of strangerCalls) await assert.rejects(q(call, args), /unavailable|not your/, `${call}: refused for another family's child`)
+  // wallet_today runs as the caller, so row security hides the family's rows.
+  assert.equal((await q(`select wallet_today($1) as v`, [zinc])).rows[0].v, 0, "another family's wallet reads as 0")
+  assert.ok((await su(`select wallet_today($1) as v`, [zinc])).rows[0].v > 0, 'while Zinc has earned today')
+  assert.equal(count(await su(`select 1 from fluency_checks where id = $1`, [fluency])), 1, 'the family fluency check is still there')
+  assert.equal(count(await su(`select 1 from skill_events where profile_id = $1`, [familyChild])), 0, 'nothing recorded for the family child')
+  assert.equal(count(await su(`select 1 from work_items where id = $1 and sticker is null and rating is null`, [item])), 1, 'the work item is untouched')
+  assert.equal(count(await su(`select 1 from work_items where source_id = $1`, [answer])), 0, 'the reading answer is not reviewed')
+  // Free courses use skills: a stranger still records them for its own child.
+  assert.equal(count(await q(`select * from record_skill_results($1, $2, '[{"skill":"math.add","correct":1,"attempts":1}]')`, [strangerChild, freeLesson])), 1)
+  assert.equal(count(await q(`select * from skill_progress_for($1)`, [strangerChild])), 1)
+  await as('')
+  console.log('PASS: setup_public_access.sql applies twice; strangers see free courses only and assign only free courses to their own children; decks signed-in only, family_accounts closed, is_family_account answers only for the caller; the family sees everything; is_planned_child is family only; public children finish free lessons with no wallet and no daily plan; strangers cannot reach the family child through any profile function')
 } finally { await db.close() }
