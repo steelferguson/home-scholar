@@ -17,7 +17,7 @@ export function stepBox(step, steps, view, body = BODY) {
   return boundsFor(steps || [step], view, body)
 }
 
-// step: { figures: { blue, red }, marks: [{ at, label }], arrows: [{ from, to, via }], ghost: 'red' }
+// step: { figures: { blue, red }, marks: [{ at, label }], arrows: [{ from, to, via }], ghost: 'red', verdict: 'wrong' }
 // steps: every step of the move (they set the zoom); view: { az, el }.
 export function sceneSvg(step, { view, steps, frame = frameFor(steps || [step]), width = 600, height = 400, body = BODY, marks = true, ghost = step.ghost, box = stepBox(step, steps, view, body) }) {
   const { shapes, solved, cam } = sceneShapes(step.figures || {}, view, body)
@@ -91,6 +91,14 @@ export function sceneSvg(step, { view, steps, frame = frameFor(steps || [step]),
       svg += `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="#FDE047" stroke="#1F2937" stroke-width="2.5"/>`
         + `<text x="${r1(x)}" y="${r1(y + r * 0.38)}" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="${r1(r * 1.15)}" fill="#1F2937">${n}</text>`
     }
+  }
+  // A mistake picture carries a red cross, its fix a green tick, so the pair
+  // reads as "not like this, like this" without any words.
+  if (step.verdict === 'wrong' || step.verdict === 'right') {
+    const good = step.verdict === 'right', x = width - 46, y = 46
+    svg += `<circle cx="${x}" cy="${y}" r="30" fill="${good ? '#16A34A' : '#DC2626'}" stroke="#FFFFFF" stroke-width="5"/>`
+      + (good ? `<path d="M${x - 14},${y + 1} l9,10 l18,-21" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`
+        : `<path d="M${x - 12},${y - 12} l24,24 M${x + 12},${y - 12} l-24,24" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>`)
   }
   return svg
 }

@@ -1,979 +1,954 @@
 {
- "id": "side-control-escape",
- "title": "Side Control Escape to Guard",
- "situation": "Someone is lying across my chest from the side.",
- "when": "Use this when your partner is in side control. Frames make space, a shrimp moves your hips out, and your knee comes back in so you can get your guard.",
- "view": {
-  "az": -70,
-  "el": 20
- },
- "steps": [
-  {
-   "title": "Block and frame",
-   "cue": "Before they settle, get your frames in. Forearm on their neck, hand on their hip. Frame, don't push.",
-   "figures": {
-    "blue": {
-     "pelvis": [
-      0,
-      0,
-      0.11
-     ],
-     "chest": [
-      0.42,
-      0,
-      0.12
-     ],
-     "front": [
-      0,
-      0,
-      1
-     ],
-     "head": [
-      0.62,
-      -0.02,
-      0.2
-     ],
-     "look": [
-      0.3,
-      0.3,
-      1
-     ],
-     "lh": [
-      0.27,
-      0.1,
-      0.47
-     ],
-     "le": [
-      0.75,
-      -0.25,
-      0.25
-     ],
-     "rh": [
-      -0.02,
-      0.3,
-      0.28
-     ],
-     "re": [
-      0.15,
-      0.4,
-      -0.05
-     ],
-     "lf": [
-      -0.36,
-      -0.15,
-      0.05
-     ],
-     "lk": [
-      -0.2,
-      -0.22,
-      1
-     ],
-     "rf": [
-      -0.36,
-      0.15,
-      0.05
-     ],
-     "rk": [
-      -0.2,
-      0.22,
-      1
-     ],
-     "lt": [
-      -1,
-      0,
-      0
-     ],
-     "rt": [
-      -1,
-      0,
-      0
-     ]
-    },
-    "red": {
-     "pelvis": [
-      0.04,
-      0.42,
-      0.29
-     ],
-     "chest": [
-      0.3,
-      0.06,
-      0.66
-     ],
-     "front": [
-      0,
-      0,
-      -1
-     ],
-     "head": [
-      0.38,
-      -0.15,
-      0.64
-     ],
-     "look": [
-      0.2,
-      -0.5,
-      -0.8
-     ],
-     "lh": [
-      0.56,
-      0.2,
-      0.12
-     ],
-     "le": [
-      0.62,
-      0.45,
-      0.4
-     ],
-     "rh": [
-      -0.18,
-      -0.1,
-      0.2
-     ],
-     "re": [
-      -0.28,
-      0.1,
-      0.5
-     ],
-     "lf": [
-      0.42,
-      0.74,
-      0.06
-     ],
-     "lk": [
-      0.46,
-      0.35,
-      0.06
-     ],
-     "rf": [
-      -0.12,
-      0.74,
-      0.06
-     ],
-     "rk": [
-      -0.1,
-      0.35,
-      0.2
-     ],
-     "lt": [
-      0,
-      1,
-      -0.2
-     ],
-     "rt": [
-      0,
-      1,
-      -0.2
-     ]
-    }
-   },
-   "marks": [
-    {
-     "at": "blue.lh",
-     "label": "Far forearm across their neck, like a wedge under the chin"
-    },
-    {
-     "at": "blue.rh",
-     "label": "Near hand on their hip"
-    }
-   ],
-   "view": {
-    "az": -120,
-    "el": 60
-   },
-   "ghost": "red"
-  },
-  {
-   "title": "Bridge into them",
-   "cue": "Feet flat, then bridge up and a little toward them so they lift.",
-   "figures": {
-    "blue": {
-     "pelvis": [
-      0.02,
-      0.06,
-      0.3
-     ],
-     "chest": [
-      0.42,
-      0.0,
-      0.14
-     ],
-     "front": [
-      0,
-      0,
-      1
-     ],
-     "head": [
-      0.62,
-      -0.02,
-      0.2
-     ],
-     "look": [
-      0.3,
-      0.3,
-      1
-     ],
-     "lh": [
-      0.27,
-      0.13,
-      0.52
-     ],
-     "le": [
-      0.75,
-      -0.25,
-      0.25
-     ],
-     "rh": [
-      0.02,
-      0.33,
-      0.37
-     ],
-     "re": [
-      0.22,
-      0.3,
-      0.0
-     ],
-     "lf": [
-      -0.3,
-      -0.15,
-      0.05
-     ],
-     "lk": [
-      -0.1,
-      -0.22,
-      1
-     ],
-     "rf": [
-      -0.3,
-      0.15,
-      0.05
-     ],
-     "rk": [
-      -0.1,
-      0.22,
-      1
-     ],
-     "lt": [
-      -1,
-      0,
-      0
-     ],
-     "rt": [
-      -1,
-      0,
-      0
-     ]
-    },
-    "red": {
-     "pelvis": [
-      0.04,
-      0.45999999999999996,
-      0.35
-     ],
-     "chest": [
-      0.3,
-      0.1,
-      0.72
-     ],
-     "front": [
-      0,
-      0,
-      -1
-     ],
-     "head": [
-      0.38,
-      -0.10999999999999999,
-      0.7
-     ],
-     "look": [
-      0.2,
-      -0.5,
-      -0.8
-     ],
-     "lh": [
-      0.56,
-      0.24,
-      0.14
-     ],
-     "le": [
-      0.62,
-      0.49,
-      0.4
-     ],
-     "rh": [
-      -0.16,
-      -0.06,
-      0.3
-     ],
-     "re": [
-      -0.28,
-      0.14,
-      0.5
-     ],
-     "lf": [
-      0.42,
-      0.78,
-      0.06
-     ],
-     "lk": [
-      0.46,
-      0.38999999999999996,
-      0.06
-     ],
-     "rf": [
-      -0.12,
-      0.78,
-      0.06
-     ],
-     "rk": [
-      -0.1,
-      0.38999999999999996,
-      0.2
-     ],
-     "lt": [
-      0,
-      1,
-      -0.2
-     ],
-     "rt": [
-      0,
-      1,
-      -0.2
-     ]
-    }
-   },
-   "marks": [
-    {
-     "at": "blue.hips",
-     "label": "Hips up, toward them"
-    },
-    {
-     "at": "blue.lf",
-     "label": "Feet flat, close to your bottom"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "blue.hips",
-     "to": [
-      0.04,
-      0.24,
-      0.5
-     ],
-     "via": [
-      0.0,
-      0.12,
-      0.48
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Shrimp away",
-   "cue": "As you come down, turn on your side to face them and push your hips away. Keep the frames locked.",
-   "figures": {
-    "blue": {
-     "pelvis": [
-      -0.14,
-      -0.38,
-      0.14
-     ],
-     "chest": [
-      0.14,
-      -0.12,
-      0.2
-     ],
-     "bend": [
-      0.04,
-      -0.62,
-      0.16
-     ],
-     "front": [
-      0,
-      1,
-      0.25
-     ],
-     "head": [
-      0.3,
-      0.04,
-      0.24
-     ],
-     "look": [
-      0.1,
-      1,
-      0.3
-     ],
-     "lh": [
-      0.26,
-      0.06,
-      0.45
-     ],
-     "le": [
-      0.5,
-      -0.15,
-      0.55
-     ],
-     "rh": [
-      0.04,
-      0.25,
-      0.26
-     ],
-     "re": [
-      0.15,
-      0.05,
-      0.05
-     ],
-     "lf": [
-      -0.46,
-      -0.14,
-      0.05
-     ],
-     "lk": [
-      -0.1,
-      0.2,
-      0.4
-     ],
-     "rf": [
-      -0.44,
-      -0.32,
-      0.05
-     ],
-     "rk": [
-      -0.15,
-      0.15,
-      0.1
-     ],
-     "lt": [
-      -1,
-      0,
-      0
-     ],
-     "rt": [
-      -1,
-      0,
-      0
-     ]
-    },
-    "red": {
-     "pelvis": [
-      0.04,
-      0.38,
-      0.29
-     ],
-     "chest": [
-      0.3,
-      0.04,
-      0.6
-     ],
-     "front": [
-      0,
-      0,
-      -1
-     ],
-     "head": [
-      0.38,
-      -0.14,
-      0.56
-     ],
-     "look": [
-      0.2,
-      -0.5,
-      -0.8
-     ],
-     "lh": [
-      0.56,
-      0.18,
-      0.1
-     ],
-     "le": [
-      0.62,
-      0.42,
-      0.4
-     ],
-     "rh": [
-      -0.2,
-      -0.12,
-      0.22
-     ],
-     "re": [
-      -0.28,
-      0.08,
-      0.5
-     ],
-     "lf": [
-      0.42,
-      0.72,
-      0.06
-     ],
-     "lk": [
-      0.46,
-      0.35,
-      0.06
-     ],
-     "rf": [
-      -0.12,
-      0.72,
-      0.06
-     ],
-     "rk": [
-      -0.1,
-      0.35,
-      0.15
-     ],
-     "lt": [
-      0,
-      1,
-      -0.2
-     ],
-     "rt": [
-      0,
-      1,
-      -0.2
-     ]
-    }
-   },
-   "marks": [
-    {
-     "at": "blue.hips",
-     "label": "Hips slide away from them"
-    },
-    {
-     "at": "blue.rf",
-     "label": "Push off your feet"
-    },
-    {
-     "at": "blue.lh",
-     "label": "Frames stay strong"
-    }
-   ],
-   "view": {
-    "az": -108,
-    "el": 58
-   },
-   "arrows": [
-    {
-     "from": [
-      -0.13,
-      -0.44,
-      0.24
-     ],
-     "to": [
-      -0.18,
-      -0.64,
-      0.2
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Knee in",
-   "cue": "Slide your bottom knee into the space, up toward their shoulder, so they cannot flatten you.",
-   "figures": {
-    "blue": {
-     "pelvis": [
-      -0.1,
-      -0.3,
-      0.14
-     ],
-     "chest": [
-      0.28,
-      -0.12,
-      0.22
-     ],
-     "bend": [
-      0.1,
-      -0.45,
-      0.16
-     ],
-     "front": [
-      0,
-      1,
-      0.25
-     ],
-     "head": [
-      0.48,
-      -0.06,
-      0.24
-     ],
-     "look": [
-      0.1,
-      1,
-      0.3
-     ],
-     "lh": [
-      0.26,
-      0.06,
-      0.45
-     ],
-     "le": [
-      0.5,
-      -0.15,
-      0.55
-     ],
-     "rh": [
-      0.04,
-      0.25,
-      0.26
-     ],
-     "re": [
-      0.15,
-      0.05,
-      0.05
-     ],
-     "lf": [
-      -0.55,
-      -0.1,
-      0.05
-     ],
-     "lk": [
-      -0.3,
-      0.05,
-      0.4
-     ],
-     "rf": [
-      -0.16,
-      0.22,
-      0.24
-     ],
-     "rk": [
-      0.2,
-      0.05,
-      0.3
-     ],
-     "lt": [
-      -1,
-      0,
-      0
-     ],
-     "rt": [
-      0,
-      1,
-      0.2
-     ]
-    },
-    "red": {
-     "pelvis": [
-      0.04,
-      0.38,
-      0.29
-     ],
-     "chest": [
-      0.3,
-      0.04,
-      0.6
-     ],
-     "front": [
-      0,
-      0,
-      -1
-     ],
-     "head": [
-      0.38,
-      -0.14,
-      0.56
-     ],
-     "look": [
-      0.2,
-      -0.5,
-      -0.8
-     ],
-     "lh": [
-      0.56,
-      0.18,
-      0.1
-     ],
-     "le": [
-      0.62,
-      0.42,
-      0.4
-     ],
-     "rh": [
-      -0.2,
-      -0.12,
-      0.22
-     ],
-     "re": [
-      -0.28,
-      0.08,
-      0.5
-     ],
-     "lf": [
-      0.42,
-      0.72,
-      0.06
-     ],
-     "lk": [
-      0.46,
-      0.35,
-      0.06
-     ],
-     "rf": [
-      -0.12,
-      0.72,
-      0.06
-     ],
-     "rk": [
-      -0.1,
-      0.35,
-      0.15
-     ],
-     "lt": [
-      0,
-      1,
-      -0.2
-     ],
-     "rt": [
-      0,
-      1,
-      -0.2
-     ]
-    }
-   },
-   "marks": [
-    {
-     "at": "blue.rk",
-     "label": "Bottom knee slides in front of their hips"
-    },
-    {
-     "at": "blue.rf",
-     "label": "Shin across their belly"
-    }
-   ],
-   "view": {
-    "az": -130,
+  "id": "side-control-escape",
+  "title": "Side Control Escape to Guard",
+  "situation": "Someone is lying across my chest from the side.",
+  "when": "Use this when your partner is in side control. Frames make space, a shrimp moves your hips out, and your knee comes back in so you can get your guard.",
+  "view": {
+    "az": -90,
     "el": 50
-   }
   },
-  {
-   "title": "Back to guard",
-   "cue": "Swing your other leg over their back, turn to face them, and lock your ankles. You have your guard back.",
-   "figures": {
-    "blue": {
-     "pelvis": [
-      0.1,
-      0.0,
-      0.3
-     ],
-     "chest": [
-      0.1,
-      -0.4,
-      0.15
-     ],
-     "front": [
-      0.0,
-      0.0,
-      1
-     ],
-     "head": [
-      0.1,
-      -0.65,
-      0.33
-     ],
-     "look": [
-      -0.0,
-      0.7,
-      0.7
-     ],
-     "lf": [
-      0.17,
-      0.39,
-      0.42
-     ],
-     "lk": [
-      -0.6,
-      0.2,
-      0.6
-     ],
-     "rf": [
-      0.05,
-      0.39,
-      0.46
-     ],
-     "rk": [
-      0.8,
-      0.2,
-      0.6
-     ],
-     "lt": [
-      1.0,
-      0.0,
-      0.2
-     ],
-     "rt": [
-      -1.0,
-      -0.0,
-      0.2
-     ],
-     "lh": [
-      -0.02,
-      -0.1,
-      0.4
-     ],
-     "le": [
-      -0.3,
-      -0.35,
-      0.1
-     ],
-     "rh": [
-      0.22,
-      -0.1,
-      0.4
-     ],
-     "re": [
-      0.5,
-      -0.35,
-      0.1
-     ]
-    },
-    "red": {
-     "pelvis": [
-      0.1,
-      0.22,
-      0.3
-     ],
-     "chest": [
-      0.1,
-      0.12,
-      0.72
-     ],
-     "front": [
-      0.0,
-      -1.0,
-      0.2
-     ],
-     "look": [
-      0.0,
-      -1.0,
-      -0.1
-     ],
-     "lk": [
-      0.34,
-      -0.03,
-      0.07
-     ],
-     "lf": [
-      0.3,
-      0.32,
-      0.13
-     ],
-     "rk": [
-      -0.14,
-      -0.03,
-      0.07
-     ],
-     "rf": [
-      -0.1,
-      0.32,
-      0.13
-     ],
-     "lt": [
-      0.0,
-      -0.3,
-      -1
-     ],
-     "rt": [
-      0.0,
-      -0.3,
-      -1
-     ],
-     "lh": [
-      0.2,
-      -0.15,
-      0.36
-     ],
-     "le": [
-      0.45,
-      0.05,
-      0.3
-     ],
-     "rh": [
-      0.0,
-      -0.15,
-      0.36
-     ],
-     "re": [
-      -0.25,
-      0.05,
-      0.3
-     ]
-    }
-   },
-   "marks": [
+  "steps": [
     {
-     "at": "blue.lf",
-     "label": "Ankles locked behind their back"
+      "title": "Block and frame",
+      "cue": "Before they settle, get your frames in. Forearm on their neck, hand on their hip. Frame, don't push.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            0,
+            0,
+            0.11
+          ],
+          "chest": [
+            0.42,
+            0,
+            0.12
+          ],
+          "front": [
+            0,
+            0,
+            1
+          ],
+          "head": [
+            0.62,
+            -0.03,
+            0.18
+          ],
+          "look": [
+            0.2,
+            -0.4,
+            1
+          ],
+          "lh": [
+            0.33,
+            -0.17,
+            0.36
+          ],
+          "le": [
+            0.38,
+            -0.44,
+            0.16
+          ],
+          "rh": [
+            0.05,
+            0.2,
+            0.43
+          ],
+          "re": [
+            0.2,
+            0.3,
+            0.05
+          ],
+          "lf": [
+            -0.36,
+            -0.15,
+            0.05
+          ],
+          "lk": [
+            -0.2,
+            -0.22,
+            1
+          ],
+          "rf": [
+            -0.36,
+            0.12,
+            0.05
+          ],
+          "rk": [
+            -0.2,
+            0.18,
+            1
+          ],
+          "lt": [
+            -1,
+            0,
+            0
+          ],
+          "rt": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.05,
+            0.3,
+            0.3
+          ],
+          "chest": [
+            0.21,
+            -0.1,
+            0.4
+          ],
+          "front": [
+            0,
+            0,
+            -1
+          ],
+          "head": [
+            0.17,
+            -0.72,
+            0.15
+          ],
+          "look": [
+            0,
+            -0.5,
+            -0.9
+          ],
+          "lk": [
+            0.29,
+            0.22,
+            0.05
+          ],
+          "lf": [
+            0.31,
+            0.64,
+            0.06
+          ],
+          "rk": [
+            -0.15,
+            0.24,
+            0.05
+          ],
+          "rf": [
+            -0.17,
+            0.64,
+            0.06
+          ],
+          "lt": [
+            0,
+            1,
+            -0.2
+          ],
+          "rt": [
+            0,
+            1,
+            -0.2
+          ],
+          "lh": [
+            0.48,
+            0.25,
+            0.08
+          ],
+          "le": [
+            0.58,
+            0.1,
+            0.35
+          ],
+          "rh": [
+            0.01,
+            0.1,
+            0.05
+          ],
+          "re": [
+            -0.17,
+            0.0,
+            0.3
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.le",
+          "label": "Far forearm across their neck, like a wedge under the chin"
+        },
+        {
+          "at": "blue.rh",
+          "label": "Near hand on their hip"
+        }
+      ]
     },
     {
-     "at": "blue.head",
-     "label": "Facing them now"
+      "title": "Bridge into them",
+      "cue": "Feet flat, then bridge up and a little toward them so they lift.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            0.04,
+            0.05,
+            0.32
+          ],
+          "chest": [
+            0.44,
+            0.0,
+            0.14
+          ],
+          "front": [
+            0,
+            0,
+            1
+          ],
+          "head": [
+            0.62,
+            -0.03,
+            0.18
+          ],
+          "look": [
+            0.2,
+            -0.4,
+            1
+          ],
+          "lh": [
+            0.33,
+            -0.15,
+            0.42
+          ],
+          "le": [
+            0.38,
+            -0.42,
+            0.22
+          ],
+          "rh": [
+            0.07,
+            0.22,
+            0.48
+          ],
+          "re": [
+            0.2,
+            0.3,
+            0.05
+          ],
+          "lf": [
+            -0.28,
+            -0.15,
+            0.05
+          ],
+          "lk": [
+            -0.05,
+            -0.22,
+            1
+          ],
+          "rf": [
+            -0.28,
+            0.12,
+            0.05
+          ],
+          "rk": [
+            -0.05,
+            0.18,
+            1
+          ],
+          "lt": [
+            -1,
+            0,
+            0
+          ],
+          "rt": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.05,
+            0.33,
+            0.38
+          ],
+          "chest": [
+            0.21,
+            -0.07,
+            0.48
+          ],
+          "front": [
+            0,
+            0,
+            -1
+          ],
+          "head": [
+            0.17,
+            -0.69,
+            0.23
+          ],
+          "look": [
+            0,
+            -0.5,
+            -0.9
+          ],
+          "lk": [
+            0.36,
+            0.25,
+            0.05
+          ],
+          "lf": [
+            0.38,
+            0.66,
+            0.06
+          ],
+          "rk": [
+            -0.08,
+            0.27,
+            0.05
+          ],
+          "rf": [
+            -0.1,
+            0.66,
+            0.06
+          ],
+          "lt": [
+            0,
+            1,
+            -0.2
+          ],
+          "rt": [
+            0,
+            1,
+            -0.2
+          ],
+          "lh": [
+            0.55,
+            0.28,
+            0.12
+          ],
+          "le": [
+            0.58,
+            0.13,
+            0.43
+          ],
+          "rh": [
+            0.08,
+            0.13,
+            0.08
+          ],
+          "re": [
+            -0.17,
+            0.03,
+            0.38
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.hips",
+          "label": "Hips up, toward them"
+        },
+        {
+          "at": "blue.lf",
+          "label": "Feet flat, close to your bottom"
+        }
+      ],
+      "arrows": [
+        {
+          "from": "blue.hips",
+          "to": [
+            0.05,
+            0.2,
+            0.62
+          ],
+          "via": [
+            0.03,
+            0.08,
+            0.55
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Shrimp away",
+      "cue": "As you come down, turn on your side to face them and push your hips away. Keep the frames locked.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            0.02,
+            -0.3,
+            0.13
+          ],
+          "chest": [
+            0.38,
+            -0.11,
+            0.2
+          ],
+          "bend": [
+            0.18,
+            -0.36,
+            0.18
+          ],
+          "front": [
+            0,
+            0.85,
+            0.5
+          ],
+          "head": [
+            0.75,
+            -0.05,
+            0.2
+          ],
+          "look": [
+            0.1,
+            1,
+            0.4
+          ],
+          "lh": [
+            0.33,
+            -0.17,
+            0.36
+          ],
+          "le": [
+            0.42,
+            -0.42,
+            0.2
+          ],
+          "rh": [
+            0.05,
+            0.2,
+            0.43
+          ],
+          "re": [
+            0.12,
+            0.0,
+            0.05
+          ],
+          "lf": [
+            -0.5,
+            -0.2,
+            0.05
+          ],
+          "lk": [
+            -0.3,
+            -0.05,
+            0.6
+          ],
+          "rf": [
+            -0.52,
+            -0.42,
+            0.05
+          ],
+          "rk": [
+            -0.3,
+            -0.25,
+            0.1
+          ],
+          "lt": [
+            -1,
+            0,
+            0
+          ],
+          "rt": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.05,
+            0.3,
+            0.3
+          ],
+          "chest": [
+            0.21,
+            -0.1,
+            0.4
+          ],
+          "front": [
+            0,
+            0,
+            -1
+          ],
+          "head": [
+            0.17,
+            -0.72,
+            0.15
+          ],
+          "look": [
+            0,
+            -0.5,
+            -0.9
+          ],
+          "lk": [
+            0.29,
+            0.22,
+            0.05
+          ],
+          "lf": [
+            0.31,
+            0.64,
+            0.06
+          ],
+          "rk": [
+            -0.15,
+            0.24,
+            0.05
+          ],
+          "rf": [
+            -0.17,
+            0.64,
+            0.06
+          ],
+          "lt": [
+            0,
+            1,
+            -0.2
+          ],
+          "rt": [
+            0,
+            1,
+            -0.2
+          ],
+          "lh": [
+            0.48,
+            0.25,
+            0.08
+          ],
+          "le": [
+            0.58,
+            0.1,
+            0.35
+          ],
+          "rh": [
+            0.08,
+            0.1,
+            0.05
+          ],
+          "re": [
+            -0.1,
+            0.0,
+            0.3
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.hips",
+          "label": "Hips slide away from them"
+        },
+        {
+          "at": "blue.lf",
+          "label": "Push off your top foot"
+        }
+      ],
+      "arrows": [
+        {
+          "from": "blue.hips",
+          "to": [
+            -0.22,
+            -0.8,
+            0.12
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Knee in",
+      "cue": "Slide your bottom knee into the space, up toward their shoulder, so they cannot flatten you.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            0.02,
+            -0.3,
+            0.13
+          ],
+          "chest": [
+            0.38,
+            -0.11,
+            0.2
+          ],
+          "bend": [
+            0.18,
+            -0.36,
+            0.18
+          ],
+          "front": [
+            0,
+            0.85,
+            0.5
+          ],
+          "head": [
+            0.75,
+            -0.05,
+            0.2
+          ],
+          "look": [
+            0.1,
+            1,
+            0.4
+          ],
+          "lh": [
+            0.33,
+            -0.17,
+            0.36
+          ],
+          "le": [
+            0.42,
+            -0.42,
+            0.2
+          ],
+          "rh": [
+            0.05,
+            0.2,
+            0.43
+          ],
+          "re": [
+            0.12,
+            0.0,
+            0.05
+          ],
+          "lf": [
+            -0.56,
+            -0.15,
+            0.05
+          ],
+          "lk": [
+            -0.35,
+            0.0,
+            0.5
+          ],
+          "rf": [
+            -0.2,
+            0.18,
+            0.14
+          ],
+          "rk": [
+            0.05,
+            -0.02,
+            0.45
+          ],
+          "lt": [
+            -1,
+            0,
+            0
+          ],
+          "rt": [
+            0,
+            1,
+            0.2
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.05,
+            0.3,
+            0.3
+          ],
+          "chest": [
+            0.21,
+            -0.1,
+            0.4
+          ],
+          "front": [
+            0,
+            0,
+            -1
+          ],
+          "head": [
+            0.17,
+            -0.72,
+            0.15
+          ],
+          "look": [
+            0,
+            -0.5,
+            -0.9
+          ],
+          "lk": [
+            0.29,
+            0.22,
+            0.05
+          ],
+          "lf": [
+            0.31,
+            0.64,
+            0.06
+          ],
+          "rk": [
+            -0.15,
+            0.24,
+            0.05
+          ],
+          "rf": [
+            -0.17,
+            0.64,
+            0.06
+          ],
+          "lt": [
+            0,
+            1,
+            -0.2
+          ],
+          "rt": [
+            0,
+            1,
+            -0.2
+          ],
+          "lh": [
+            0.48,
+            0.25,
+            0.08
+          ],
+          "le": [
+            0.58,
+            0.1,
+            0.35
+          ],
+          "rh": [
+            0.08,
+            0.1,
+            0.05
+          ],
+          "re": [
+            -0.1,
+            0.0,
+            0.3
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.rk",
+          "label": "Bottom knee slides into the space"
+        },
+        {
+          "at": "blue.rf",
+          "label": "Shin across their belly"
+        }
+      ]
+    },
+    {
+      "title": "Back to guard",
+      "cue": "Swing your other leg over their back, turn to face them, and lock your ankles. You have your guard back.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            0.1,
+            -0.15,
+            0.3
+          ],
+          "chest": [
+            0.5,
+            -0.15,
+            0.15
+          ],
+          "front": [
+            0.0,
+            0.0,
+            1
+          ],
+          "head": [
+            0.75,
+            -0.15,
+            0.33
+          ],
+          "look": [
+            -0.7,
+            0.0,
+            0.7
+          ],
+          "lf": [
+            -0.29,
+            -0.08,
+            0.42
+          ],
+          "lk": [
+            -0.1,
+            -0.85,
+            0.6
+          ],
+          "rf": [
+            -0.29,
+            -0.2,
+            0.46
+          ],
+          "rk": [
+            -0.1,
+            0.55,
+            0.6
+          ],
+          "lt": [
+            0.0,
+            1.0,
+            0.2
+          ],
+          "rt": [
+            0.0,
+            -1.0,
+            0.2
+          ],
+          "lh": [
+            0.2,
+            -0.27,
+            0.4
+          ],
+          "le": [
+            0.45,
+            -0.55,
+            0.1
+          ],
+          "rh": [
+            0.2,
+            -0.03,
+            0.4
+          ],
+          "re": [
+            0.45,
+            0.25,
+            0.1
+          ]
+        },
+        "red": {
+          "pelvis": [
+            -0.12,
+            -0.15,
+            0.3
+          ],
+          "chest": [
+            -0.02,
+            -0.15,
+            0.72
+          ],
+          "front": [
+            1.0,
+            0.0,
+            0.2
+          ],
+          "look": [
+            1.0,
+            0.0,
+            -0.1
+          ],
+          "lk": [
+            0.13,
+            0.09,
+            0.07
+          ],
+          "lf": [
+            -0.22,
+            0.05,
+            0.13
+          ],
+          "rk": [
+            0.13,
+            -0.39,
+            0.07
+          ],
+          "rf": [
+            -0.22,
+            -0.35,
+            0.13
+          ],
+          "lt": [
+            0.3,
+            0.0,
+            -1
+          ],
+          "rt": [
+            0.3,
+            0.0,
+            -1
+          ],
+          "lh": [
+            0.25,
+            -0.05,
+            0.36
+          ],
+          "le": [
+            0.05,
+            0.2,
+            0.3
+          ],
+          "rh": [
+            0.25,
+            -0.25,
+            0.36
+          ],
+          "re": [
+            0.05,
+            -0.5,
+            0.3
+          ]
+        }
+      },
+      "view": {
+        "az": -90,
+        "el": 35
+      },
+      "marks": [
+        {
+          "at": "blue.lk",
+          "label": "Legs wrapped around them, ankles locked behind their back"
+        }
+      ]
     }
-   ],
-   "view": {
-    "az": -20,
-    "el": 25
-   }
-  }
- ],
- "mistakes": [
-  {
-   "wrong": "Pushing with straight arms.",
-   "fix": "Frames are bent arms and bones. Hold the space, then move your hips."
+  ],
+  "mistakes": [
+    {
+      "wrong": "Pushing with straight arms.",
+      "fix": "Frames are bent arms and bones. Hold the space, then move your hips."
+    },
+    {
+      "wrong": "Shrimping without a bridge.",
+      "fix": "Bridge first to make space, then shrimp."
+    },
+    {
+      "wrong": "Bringing your knee in low across their belt.",
+      "fix": "Slide the knee up toward their near shoulder."
+    }
+  ],
+  "cues": [
+    "Frame. Hips away. Back to guard.",
+    "Bridge, then shrimp.",
+    "Knee in."
+  ],
+  "quiz": [
+    {
+      "question": "Where does your far forearm go?",
+      "choices": [
+        "Flat on the mat",
+        "Across their neck, like a wedge",
+        "Around your own head"
+      ],
+      "answer": 1,
+      "explain": "The forearm on their neck keeps their chest and head off you."
+    },
+    {
+      "question": "After you shrimp, what goes into the space?",
+      "choices": [
+        "Your head",
+        "Your hand",
+        "Your bottom knee"
+      ],
+      "answer": 2,
+      "explain": "The knee in the space stops them from flattening you, so you can get your guard back."
+    }
+  ],
+  "card": {
+    "step": 0,
+    "q": "Your partner is lying across your chest in side control. What do you do?",
+    "a": [
+      "Frame: forearm on the neck, hand on the hip.",
+      "Bridge into them.",
+      "Turn to face them and shrimp your hips away.",
+      "Knee in, then back to guard."
+    ]
   },
-  {
-   "wrong": "Shrimping without a bridge.",
-   "fix": "Bridge first to make space, then shrimp."
-  },
-  {
-   "wrong": "Bringing your knee in low across their belt.",
-   "fix": "Slide the knee up toward their near shoulder."
+  "practice": "Start in side control and do 5 slow escapes to each side; your partner gives light pressure only.",
+  "sources": [
+    "https://www.grapplearts.com/how-to-escape-side-control/",
+    "https://kidsprofessor.squarespace.com/shrimp-recompose-guard",
+    "https://institute.graciebarra.com/blog/week-2-escape-from-bottom-side-mount-with-master-carlos-gracie-jr",
+    "https://jiujitsu.com/blogs/jiujitsu/how-to-escape-side-control-bjj"
+  ],
+  "video": {
+    "title": "BJJ Fundamentals - Side Control - Bottom - Shrimp Escape",
+    "url": "https://www.youtube.com/watch?v=sL_NqnM-LQI"
   }
- ],
- "cues": [
-  "Frame. Hips away. Back to guard.",
-  "Bridge, then shrimp.",
-  "Knee in."
- ],
- "quiz": [
-  {
-   "question": "Where does your far forearm go?",
-   "choices": [
-    "Flat on the mat",
-    "Across their neck, like a wedge",
-    "Around your own head"
-   ],
-   "answer": 1,
-   "explain": "The forearm on their neck keeps their chest and head off you."
-  },
-  {
-   "question": "After you shrimp, what goes into the space?",
-   "choices": [
-    "Your head",
-    "Your hand",
-    "Your bottom knee"
-   ],
-   "answer": 2,
-   "explain": "The knee in the space stops them from flattening you, so you can get your guard back."
-  }
- ],
- "card": {
-  "step": 0,
-  "q": "Your partner is lying across your chest in side control. What do you do?",
-  "a": [
-   "Frame: forearm on the neck, hand on the hip.",
-   "Bridge into them.",
-   "Turn to face them and shrimp your hips away.",
-   "Knee in, then back to guard."
-  ]
- },
- "practice": "Start in side control and do 5 slow escapes to each side; your partner gives light pressure only.",
- "sources": [
-  "https://www.grapplearts.com/how-to-escape-side-control/",
-  "https://kidsprofessor.squarespace.com/shrimp-recompose-guard",
-  "https://institute.graciebarra.com/blog/week-2-escape-from-bottom-side-mount-with-master-carlos-gracie-jr",
-  "https://jiujitsu.com/blogs/jiujitsu/how-to-escape-side-control-bjj"
- ],
- "video": {
-  "title": "BJJ Fundamentals - Side Control - Bottom - Shrimp Escape",
-  "url": "https://www.youtube.com/watch?v=sL_NqnM-LQI"
- }
 }

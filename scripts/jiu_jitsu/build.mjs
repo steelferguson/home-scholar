@@ -8,7 +8,7 @@ import { COURSE, LESSONS } from './plan.mjs'
 const root = new URL('../../', import.meta.url)
 const moveFile = id => new URL(`scripts/jiu_jitsu/moves/${id}.json`, root)
 const load = id => (existsSync(moveFile(id)) ? JSON.parse(readFileSync(moveFile(id), 'utf8')) : null)
-const scene = (move, step) => ({ figures: step.figures, view: step.view || move.view, marks: step.marks, arrows: step.arrows, ghost: step.ghost, zoom: step.zoom })
+const scene = (move, step) => ({ figures: step.figures, view: step.view || move.view, marks: step.marks, arrows: step.arrows, ghost: step.ghost, zoom: step.zoom, verdict: step.verdict })
 const clean = o => JSON.parse(JSON.stringify(o))
 
 function moveSteps(move) {

@@ -161,7 +161,7 @@
       0.43
      ],
      "re": [
-      0.0,
+      0,
       -0.5,
       0.6
      ]
@@ -339,7 +339,7 @@
       0.43
      ],
      "re": [
-      0.0,
+      0,
       -0.5,
       0.6
      ]
@@ -347,16 +347,27 @@
    },
    "marks": [
     {
-     "at": "blue.rh",
-     "label": "Hands push their knee down"
-    },
-    {
-     "at": "blue.re",
-     "label": "Elbows bent, arms close"
+     "at": "blue.lh",
+     "label": "Hands push their knee down, elbows bent"
     },
     {
      "at": "blue.hips",
-     "label": "Shrimp your hips away"
+     "label": "Then shrimp your hips away"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "red.lk",
+     "to": [
+      0.1,
+      -0.25,
+      0.12
+     ],
+     "via": [
+      0.1,
+      -0.05,
+      0.4
+     ]
     }
    ]
   }

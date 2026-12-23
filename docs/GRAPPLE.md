@@ -89,6 +89,9 @@ shows a close-up of radius `r` meters around that point or body part instead
 of both whole bodies. Use it for small details (a grip, a figure four,
 crossed wrists). The camera glides in and out, and the child can tap Zoom out.
 
+A step may carry `"verdict": "wrong"` or `"right"`: a red cross or a green
+tick in the corner, for a mistake picture and its fix.
+
 A step may also carry `"ghost": "red"` (or `"blue"`): that figure is drawn
 faded so the body behind it shows through. Use it when one body hides the
 detail the step is about. The child can switch it with the See through button.

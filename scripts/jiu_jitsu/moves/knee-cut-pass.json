@@ -4,8 +4,8 @@
  "situation": "Their guard is open and I'm in combat base between their legs.",
  "when": "Use this right after you open the guard. Your knee slices across their thigh so you get past their legs to side control.",
  "view": {
-  "az": -95,
-  "el": 30
+  "az": -100,
+  "el": 50
  },
  "steps": [
   {
@@ -175,10 +175,6 @@
     {
      "at": "blue.rk",
      "label": "Front knee up, your shield"
-    },
-    {
-     "at": "blue.lh",
-     "label": "Hands control their knees"
     }
    ]
   },
@@ -188,12 +184,12 @@
    "figures": {
     "blue": {
      "pelvis": [
-      -0.37,
+      -0.31,
       0.06,
       0.42
      ],
      "chest": [
-      -0.19,
+      -0.13,
       0.05,
       0.79
      ],
@@ -203,7 +199,7 @@
       0
      ],
      "head": [
-      -0.15,
+      -0.09,
       0.04,
       1.2
      ],
@@ -213,8 +209,8 @@
       -0.25
      ],
      "rf": [
-      -0.16,
-      -0.06,
+      -0.08,
+      -0.04,
       0.05
      ],
      "rk": [
@@ -290,14 +286,14 @@
       1
      ],
      "lf": [
-      -0.26,
-      -0.42,
+      -0.24,
+      -0.5,
       0.05
      ],
      "lk": [
-      -0.05,
-      -0.55,
-      0.6
+      -0.02,
+      -0.6,
+      0.55
      ],
      "rf": [
       -0.32,
@@ -354,13 +350,13 @@
    "arrows": [
     {
      "from": [
-      -0.3,
-      -0.18,
+      -0.34,
+      -0.2,
       0.06
      ],
      "to": [
-      -0.18,
-      -0.07,
+      -0.1,
+      -0.05,
       0.06
      ]
     }
@@ -548,19 +544,7 @@
       0.17
      ]
     }
-   ],
-   "view": {
-    "az": -40,
-    "el": 25
-   },
-   "zoom": {
-    "at": [
-     0.15,
-     0.0,
-     0.4
-    ],
-    "r": 0.55
-   }
+   ]
   },
   {
    "title": "Cut the knee",
@@ -729,31 +713,31 @@
     {
      "at": "blue.lf",
      "label": "Back leg steps back for balance"
-    },
-    {
-     "at": "blue.head",
-     "label": "Head low, near their ear"
     }
    ],
    "arrows": [
     {
      "from": [
-      -0.12,
-      -0.12,
-      0.3
+      0.16,
+      -0.06,
+      0.4
      ],
      "to": [
-      0.02,
-      -0.36,
+      0.16,
+      -0.44,
       0.1
      ],
      "via": [
-      -0.04,
-      -0.22,
-      0.28
+      0.2,
+      -0.28,
+      0.42
      ]
     }
-   ]
+   ],
+   "view": {
+    "az": -100,
+    "el": 68
+   }
   },
   {
    "title": "Side control",
@@ -941,7 +925,11 @@
       0.1
      ]
     }
-   ]
+   ],
+   "view": {
+    "az": -100,
+    "el": 68
+   }
   }
  ],
  "mistakes": [

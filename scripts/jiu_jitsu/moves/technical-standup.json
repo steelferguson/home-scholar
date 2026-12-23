@@ -4,8 +4,8 @@
  "situation": "I am sitting on the mat and want to stand up safely.",
  "when": "Use this any time you need to get up from the mat with your partner in front of you. You stand up in your stance, balanced and with your face protected.",
  "view": {
-  "az": -70,
-  "el": 18
+  "az": -60,
+  "el": 20
  },
  "steps": [
   {
@@ -74,18 +74,18 @@
       0
      ],
      "rf": [
-      0.12,
-      -0.02,
+      0.08,
+      0.02,
       0.05
      ],
      "rk": [
-      0.3,
-      -0.42,
+      0.4,
+      -0.32,
       0.06
      ],
      "rt": [
-      0.5,
-      0.8,
+      0.3,
+      1,
       0
      ]
     }
@@ -226,9 +226,9 @@
    "figures": {
     "blue": {
      "pelvis": [
-      -0.05,
-      -0.05,
-      0.42
+      -0.08,
+      -0.06,
+      0.44
      ],
      "chest": [
       -0.33,
@@ -286,14 +286,14 @@
       0
      ],
      "rf": [
-      -0.52,
-      -0.38,
+      -0.62,
+      -0.4,
       0.05
      ],
      "rk": [
       -0.3,
       -0.5,
-      0.12
+      0.15
      ],
      "rt": [
       1,
@@ -305,40 +305,32 @@
    "marks": [
     {
      "at": "blue.rf",
-     "label": "Foot lands behind your hand, far back"
+     "label": "Foot lands far behind your hand"
     },
     {
      "at": "blue.rh",
      "label": "Hand still on the mat"
     },
     {
-     "at": "blue.head",
-     "label": "Eyes on your partner"
+     "at": "blue.lf",
+     "label": "This foot stays planted"
     }
    ],
    "arrows": [
     {
      "from": [
-      -0.1,
-      -0.32,
-      0.12
-     ],
-     "to": [
-      -0.48,
-      -0.4,
+      0.02,
+      -0.12,
       0.1
      ],
+     "to": "blue.rf",
      "via": [
       -0.3,
-      -0.34,
-      0.26
+      -0.22,
+      0.2
      ]
     }
-   ],
-   "view": {
-    "az": -100,
-    "el": 35
-   }
+   ]
   },
   {
    "title": "Stand in your stance",

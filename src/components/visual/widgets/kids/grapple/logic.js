@@ -15,6 +15,7 @@ export function sceneErrors(scene, where = 'scene') {
     else errors.push(...poseProblems(pose).map(p => `${where} ${who}: ${p}`))
   }
   if (scene.zoom && !(pointOk(scene.zoom.at, figures) && scene.zoom.r >= 0.2 && scene.zoom.r <= 1.5)) errors.push(`${where}: zoom needs a point and a radius from 0.2 to 1.5`)
+  if (scene.verdict !== undefined && scene.verdict !== 'wrong' && scene.verdict !== 'right') errors.push(`${where}: verdict must be wrong or right`)
   if (scene.ghost !== undefined && scene.ghost !== null && !(FIGURES.has(scene.ghost) && figures[scene.ghost])) errors.push(`${where}: ghost must be a figure in the picture`)
   for (const [i, mark] of (scene.marks || []).entries()) {
     if (!isText(mark?.label)) errors.push(`${where} mark ${i + 1} needs a label`)

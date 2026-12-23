@@ -4,8 +4,8 @@
  "situation": "Someone grabs my head from the side while we are standing.",
  "when": "Use this if someone puts you in a side headlock standing up. You protect your air, get low and take them down so you end on top.",
  "view": {
-  "az": 60,
-  "el": 22
+  "az": -20,
+  "el": 15
  },
  "steps": [
   {
@@ -175,15 +175,15 @@
     {
      "at": "blue.lh",
      "label": "Pull the wrist of their headlock arm down"
+    },
+    {
+     "at": "red.le",
+     "label": "Their arm is wrapped around your neck"
     }
    ]
   },
   {
    "title": "Get low, hug their back",
-   "view": {
-    "az": -130,
-    "el": 18
-   },
    "cue": "Bend your knees, feet wide, hips under your shoulders. Wrap the arm next to them behind their back to their far hip.",
    "figures": {
     "blue": {
@@ -368,10 +368,6 @@
   },
   {
    "title": "Leg behind",
-   "view": {
-    "az": -130,
-    "el": 18
-   },
    "cue": "Step the leg next to them behind both of their legs. Pull them back over it.",
    "figures": {
     "blue": {
@@ -431,9 +427,9 @@
       0
      ],
      "lh": [
-      0.248,
-      -0.053,
-      0.817
+      0.19,
+      -0.06,
+      0.84
      ],
      "le": [
       0.1,
@@ -453,14 +449,14 @@
     },
     "red": {
      "pelvis": [
-      -0.04,
+      -0.06,
       -0.3,
-      0.72
+      0.71
      ],
      "chest": [
-      -0.03,
-      -0.28,
-      1.14
+      -0.17,
+      -0.29,
+      1.1
      ],
      "front": [
       1,
@@ -468,14 +464,14 @@
       0.1
      ],
      "head": [
-      -0.02,
-      -0.27,
-      1.55
+      -0.25,
+      -0.28,
+      1.48
      ],
      "look": [
       1,
       0.3,
-      0.1
+      0.3
      ],
      "lf": [
       0.12,
@@ -513,14 +509,14 @@
       1.077
      ],
      "lh": [
-      0.248,
-      -0.103,
-      0.857
+      0.2,
+      -0.1,
+      0.88
      ],
      "rh": [
-      0.268,
-      -0.163,
-      0.857
+      0.2,
+      -0.16,
+      0.87
      ],
      "re": [
       0.3,
@@ -558,21 +554,22 @@
      ]
     },
     {
-     "from": "red.chest",
+     "from": "red.head",
      "to": [
+      -0.6,
+      -0.3,
+      1.0
+     ],
+     "via": [
       -0.5,
       -0.3,
-      0.8
+      1.45
      ]
     }
    ]
   },
   {
    "title": "Sit them down, hold",
-   "view": {
-    "az": 15,
-    "el": 45
-   },
    "cue": "Sit them down and land on top in side control. Keep your head forward. Hold them, no hitting.",
    "figures": {
     "blue": {
@@ -733,7 +730,11 @@
      "at": "blue.head",
      "label": "Head forward, stay calm and hold"
     }
-   ]
+   ],
+   "view": {
+    "az": -20,
+    "el": 65
+   }
   }
  ],
  "mistakes": [

@@ -1,793 +1,790 @@
 {
- "id": "side-control-to-knees",
- "title": "Side Control: Underhook to Knees",
- "situation": "Someone is in side control and I can get my arm under theirs.",
- "when": "Another way out of side control. Instead of putting them back in your guard, you get an underhook and come up to your knees beside them.",
- "view": {
-  "az": -140,
-  "el": 45
- },
- "steps": [
-  {
-   "title": "Get the underhook",
-   "cue": "Slide your near arm under their arm, the one by your hip. Hand on their back.",
-   "figures": {
-    "blue": {
-     "pelvis": [
-      0,
-      0,
-      0.11
-     ],
-     "chest": [
-      0.42,
-      0,
-      0.12
-     ],
-     "front": [
-      0,
-      0,
-      1
-     ],
-     "head": [
-      0.62,
-      -0.02,
-      0.2
-     ],
-     "look": [
-      0.3,
-      0.3,
-      1
-     ],
-     "lh": [
-      0.36,
-      0.02,
-      0.38
-     ],
-     "le": [
-      0.6,
-      -0.1,
-      0.3
-     ],
-     "rh": [
-      0.22,
-      0.06,
-      0.5
-     ],
-     "re": [
-      0.3,
-      0.35,
-      0.0
-     ],
-     "lf": [
-      -0.36,
-      -0.15,
-      0.05
-     ],
-     "lk": [
-      -0.2,
-      -0.22,
-      1
-     ],
-     "rf": [
-      -0.36,
-      0.15,
-      0.05
-     ],
-     "rk": [
-      -0.2,
-      0.22,
-      1
-     ],
-     "lt": [
-      -1,
-      0,
-      0
-     ],
-     "rt": [
-      -1,
-      0,
-      0
-     ]
-    },
-    "red": {
-     "pelvis": [
-      0.14,
-      0.42,
-      0.29
-     ],
-     "chest": [
-      0.4,
-      0.04,
-      0.46
-     ],
-     "front": [
-      0,
-      0,
-      -1
-     ],
-     "head": [
-      0.48,
-      -0.16,
-      0.44
-     ],
-     "look": [
-      0.2,
-      -0.5,
-      -0.8
-     ],
-     "lh": [
-      0.62,
-      0.22,
-      0.08
-     ],
-     "le": [
-      0.72,
-      0.45,
-      0.4
-     ],
-     "rh": [
-      -0.04,
-      0.12,
-      0.06
-     ],
-     "re": [
-      -0.15,
-      -0.02,
-      0.3
-     ],
-     "lf": [
-      0.5,
-      0.72,
-      0.06
-     ],
-     "lk": [
-      0.55,
-      0.35,
-      0.06
-     ],
-     "rf": [
-      -0.04,
-      0.72,
-      0.06
-     ],
-     "rk": [
-      0.0,
-      0.35,
-      0.3
-     ],
-     "lt": [
-      0,
-      1,
-      -0.2
-     ],
-     "rt": [
-      0,
-      1,
-      -0.2
-     ]
-    }
-   },
-   "marks": [
-    {
-     "at": "blue.rh",
-     "label": "Near arm under their arm, hand on their back"
-    },
-    {
-     "at": "blue.le",
-     "label": "Far forearm still frames their neck"
-    }
-   ]
+  "id": "side-control-to-knees",
+  "title": "Side Control: Underhook to Knees",
+  "situation": "Someone is in side control and I can get my arm under theirs.",
+  "when": "Another way out of side control. Instead of putting them back in your guard, you get an underhook and come up to your knees beside them.",
+  "view": {
+    "az": -90,
+    "el": 64
   },
-  {
-   "title": "Bridge and hip escape",
-   "cue": "Bridge, then turn on your side to face them and push your hips away to make room.",
-   "figures": {
-    "blue": {
-     "pelvis": [
-      -0.1,
-      -0.3,
-      0.14
-     ],
-     "chest": [
-      0.28,
-      -0.12,
-      0.22
-     ],
-     "bend": [
-      0.1,
-      -0.45,
-      0.16
-     ],
-     "front": [
-      0,
-      0.9,
-      0.45
-     ],
-     "head": [
-      0.48,
-      -0.06,
-      0.25
-     ],
-     "look": [
-      0.1,
-      1,
-      0.3
-     ],
-     "lh": [
-      0.36,
-      -0.01,
-      0.37
-     ],
-     "le": [
-      0.6,
-      -0.15,
-      0.4
-     ],
-     "rh": [
-      0.28,
-      0.12,
-      0.54
-     ],
-     "re": [
-      0.1,
-      0.2,
-      0.2
-     ],
-     "lf": [
-      -0.5,
-      -0.12,
-      0.05
-     ],
-     "lk": [
-      -0.25,
-      0.0,
-      0.45
-     ],
-     "rf": [
-      -0.5,
-      -0.32,
-      0.05
-     ],
-     "rk": [
-      -0.28,
-      -0.05,
-      0.1
-     ],
-     "lt": [
-      -1,
-      0,
-      0
-     ],
-     "rt": [
-      -1,
-      0,
-      0
-     ]
+  "steps": [
+    {
+      "title": "Get the underhook",
+      "cue": "Slide your near arm under their arm, the one by your hip. Hand on their back.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            0,
+            0,
+            0.11
+          ],
+          "chest": [
+            0.42,
+            0,
+            0.12
+          ],
+          "front": [
+            0,
+            0,
+            1
+          ],
+          "head": [
+            0.62,
+            -0.03,
+            0.18
+          ],
+          "look": [
+            0.2,
+            -0.4,
+            1
+          ],
+          "lh": [
+            0.33,
+            -0.17,
+            0.36
+          ],
+          "le": [
+            0.38,
+            -0.44,
+            0.16
+          ],
+          "rh": [
+            0.14,
+            0.05,
+            0.54
+          ],
+          "re": [
+            0.08,
+            0.1,
+            0.22
+          ],
+          "lf": [
+            -0.36,
+            -0.15,
+            0.05
+          ],
+          "lk": [
+            -0.2,
+            -0.22,
+            1
+          ],
+          "rf": [
+            -0.36,
+            0.12,
+            0.05
+          ],
+          "rk": [
+            -0.2,
+            0.18,
+            1
+          ],
+          "lt": [
+            -1,
+            0,
+            0
+          ],
+          "rt": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.05,
+            0.3,
+            0.3
+          ],
+          "chest": [
+            0.21,
+            -0.1,
+            0.4
+          ],
+          "front": [
+            0,
+            0,
+            -1
+          ],
+          "head": [
+            0.17,
+            -0.72,
+            0.15
+          ],
+          "look": [
+            0,
+            -0.5,
+            -0.9
+          ],
+          "lk": [
+            0.29,
+            0.22,
+            0.05
+          ],
+          "lf": [
+            0.31,
+            0.64,
+            0.06
+          ],
+          "rk": [
+            -0.15,
+            0.24,
+            0.05
+          ],
+          "rf": [
+            -0.17,
+            0.64,
+            0.06
+          ],
+          "lt": [
+            0,
+            1,
+            -0.2
+          ],
+          "rt": [
+            0,
+            1,
+            -0.2
+          ],
+          "lh": [
+            0.48,
+            0.25,
+            0.08
+          ],
+          "le": [
+            0.58,
+            0.1,
+            0.35
+          ],
+          "rh": [
+            -0.08,
+            0.2,
+            0.05
+          ],
+          "re": [
+            -0.1,
+            -0.1,
+            0.3
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.rh",
+          "label": "Near arm under their arm, hand on their back"
+        },
+        {
+          "at": "blue.le",
+          "label": "Far forearm still frames their neck"
+        }
+      ]
     },
-    "red": {
-     "pelvis": [
-      0.14,
-      0.4,
-      0.29
-     ],
-     "chest": [
-      0.4,
-      0.04,
-      0.45
-     ],
-     "front": [
-      0,
-      0,
-      -1
-     ],
-     "head": [
-      0.48,
-      -0.16,
-      0.43
-     ],
-     "look": [
-      0.2,
-      -0.5,
-      -0.8
-     ],
-     "lh": [
-      0.62,
-      0.22,
-      0.08
-     ],
-     "le": [
-      0.72,
-      0.45,
-      0.4
-     ],
-     "rh": [
-      -0.08,
-      0.02,
-      0.06
-     ],
-     "re": [
-      -0.15,
-      -0.1,
-      0.35
-     ],
-     "lf": [
-      0.5,
-      0.72,
-      0.06
-     ],
-     "lk": [
-      0.55,
-      0.35,
-      0.06
-     ],
-     "rf": [
-      -0.04,
-      0.72,
-      0.06
-     ],
-     "rk": [
-      0.0,
-      0.35,
-      0.3
-     ],
-     "lt": [
-      0,
-      1,
-      -0.2
-     ],
-     "rt": [
-      0,
-      1,
-      -0.2
-     ]
-    }
-   },
-   "marks": [
     {
-     "at": "blue.hips",
-     "label": "Hips slide away"
+      "title": "Bridge and hip escape",
+      "cue": "Bridge, then turn on your side to face them and push your hips away to make room.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            0.09,
+            -0.3,
+            0.13
+          ],
+          "chest": [
+            0.45,
+            -0.11,
+            0.2
+          ],
+          "bend": [
+            0.25,
+            -0.36,
+            0.18
+          ],
+          "front": [
+            0,
+            0.85,
+            0.5
+          ],
+          "head": [
+            0.82,
+            -0.05,
+            0.2
+          ],
+          "look": [
+            0.1,
+            1,
+            0.4
+          ],
+          "lh": [
+            0.4,
+            -0.17,
+            0.36
+          ],
+          "le": [
+            0.49,
+            -0.42,
+            0.2
+          ],
+          "rh": [
+            0.13,
+            0.05,
+            0.5
+          ],
+          "re": [
+            0.07,
+            0.05,
+            0.22
+          ],
+          "lf": [
+            -0.43,
+            -0.2,
+            0.05
+          ],
+          "lk": [
+            -0.23,
+            -0.05,
+            0.6
+          ],
+          "rf": [
+            -0.45,
+            -0.42,
+            0.05
+          ],
+          "rk": [
+            -0.23,
+            -0.25,
+            0.1
+          ],
+          "lt": [
+            -1,
+            0,
+            0
+          ],
+          "rt": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.05,
+            0.3,
+            0.3
+          ],
+          "chest": [
+            0.21,
+            -0.1,
+            0.4
+          ],
+          "front": [
+            0,
+            0,
+            -1
+          ],
+          "head": [
+            0.17,
+            -0.72,
+            0.15
+          ],
+          "look": [
+            0,
+            -0.5,
+            -0.9
+          ],
+          "lk": [
+            0.29,
+            0.22,
+            0.05
+          ],
+          "lf": [
+            0.31,
+            0.64,
+            0.06
+          ],
+          "rk": [
+            -0.15,
+            0.24,
+            0.05
+          ],
+          "rf": [
+            -0.17,
+            0.64,
+            0.06
+          ],
+          "lt": [
+            0,
+            1,
+            -0.2
+          ],
+          "rt": [
+            0,
+            1,
+            -0.2
+          ],
+          "lh": [
+            0.48,
+            0.25,
+            0.08
+          ],
+          "le": [
+            0.58,
+            0.1,
+            0.35
+          ],
+          "rh": [
+            -0.08,
+            0.2,
+            0.05
+          ],
+          "re": [
+            -0.1,
+            -0.1,
+            0.3
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.hips",
+          "label": "Hips slide away"
+        },
+        {
+          "at": "blue.rh",
+          "label": "Keep the underhook, hand on their back"
+        }
+      ],
+      "arrows": [
+        {
+          "from": "blue.hips",
+          "to": [
+            -0.18,
+            -0.75,
+            0.12
+          ]
+        }
+      ]
     },
     {
-     "at": "blue.rh",
-     "label": "Keep the underhook, hand on their back"
-    }
-   ],
-   "arrows": [
+      "title": "Turn in and come up",
+      "cue": "Turn toward them and come up. Bottom leg slides forward, top leg reaches back. Keep the underhook.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            -0.32,
+            -0.22,
+            0.38
+          ],
+          "chest": [
+            -0.1,
+            -0.02,
+            0.52
+          ],
+          "front": [
+            0.4,
+            0.4,
+            -0.8
+          ],
+          "head": [
+            0.02,
+            -0.14,
+            0.55
+          ],
+          "look": [
+            0.7,
+            0.2,
+            -0.4
+          ],
+          "lh": [
+            -0.02,
+            -0.14,
+            0.16
+          ],
+          "le": [
+            -0.25,
+            -0.3,
+            0.3
+          ],
+          "rh": [
+            0.1,
+            0.15,
+            0.52
+          ],
+          "re": [
+            -0.05,
+            0.0,
+            0.3
+          ],
+          "rf": [
+            -0.62,
+            -0.3,
+            0.05
+          ],
+          "rk": [
+            0.1,
+            -0.3,
+            0.2
+          ],
+          "lf": [
+            -0.88,
+            -0.18,
+            0.05
+          ],
+          "lk": [
+            -0.62,
+            -0.2,
+            0.4
+          ],
+          "rt": [
+            -1,
+            0,
+            -0.3
+          ],
+          "lt": [
+            -1,
+            0,
+            -0.3
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.1,
+            0.32,
+            0.38
+          ],
+          "chest": [
+            0.18,
+            0.05,
+            0.7
+          ],
+          "front": [
+            0,
+            -0.7,
+            -0.7
+          ],
+          "head": [
+            0.3,
+            -0.1,
+            0.85
+          ],
+          "look": [
+            0,
+            -0.6,
+            -0.8
+          ],
+          "lk": [
+            0.24,
+            0.15,
+            0.05
+          ],
+          "lf": [
+            0.25,
+            0.62,
+            0.05
+          ],
+          "rk": [
+            -0.02,
+            0.15,
+            0.05
+          ],
+          "rf": [
+            0.0,
+            0.62,
+            0.05
+          ],
+          "lt": [
+            0,
+            1,
+            -0.2
+          ],
+          "rt": [
+            0,
+            1,
+            -0.2
+          ],
+          "lh": [
+            0.35,
+            -0.1,
+            0.3
+          ],
+          "le": [
+            0.5,
+            0.2,
+            0.45
+          ],
+          "rh": [
+            0.02,
+            -0.1,
+            0.42
+          ],
+          "re": [
+            -0.1,
+            0.1,
+            0.5
+          ]
+        }
+      },
+      "view": {
+        "az": -90,
+        "el": 35
+      },
+      "marks": [
+        {
+          "at": "blue.re",
+          "label": "Underhook stays tight"
+        },
+        {
+          "at": "blue.rf",
+          "label": "Bottom leg slides forward"
+        },
+        {
+          "at": "blue.lf",
+          "label": "Top leg reaches back"
+        }
+      ],
+      "arrows": [
+        {
+          "from": "blue.hips",
+          "to": [
+            -0.12,
+            -0.05,
+            0.6
+          ],
+          "via": [
+            -0.28,
+            -0.2,
+            0.6
+          ]
+        }
+      ]
+    },
     {
-     "from": [
-      0.02,
-      0.0,
-      0.2
-     ],
-     "to": [
-      -0.12,
-      -0.42,
-      0.2
-     ]
+      "title": "On your knees",
+      "cue": "Now you are on your knees beside them. Keep the underhook tight so they cannot get behind you.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            -0.3,
+            0.05,
+            0.42
+          ],
+          "chest": [
+            -0.14,
+            0.07,
+            0.8
+          ],
+          "front": [
+            1,
+            0,
+            -0.2
+          ],
+          "head": [
+            0.12,
+            0.1,
+            0.72
+          ],
+          "look": [
+            1,
+            0.2,
+            -0.4
+          ],
+          "rh": [
+            0.04,
+            0.36,
+            0.72
+          ],
+          "re": [
+            -0.02,
+            0.0,
+            0.62
+          ],
+          "lh": [
+            0.0,
+            0.3,
+            0.42
+          ],
+          "le": [
+            -0.2,
+            0.4,
+            0.55
+          ],
+          "lk": [
+            -0.15,
+            0.17,
+            0.0
+          ],
+          "lf": [
+            -0.62,
+            0.17,
+            0.05
+          ],
+          "rk": [
+            -0.15,
+            -0.07,
+            0.0
+          ],
+          "rf": [
+            -0.62,
+            -0.07,
+            0.05
+          ],
+          "lt": [
+            -1,
+            0,
+            -0.3
+          ],
+          "rt": [
+            -1,
+            0,
+            -0.3
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.12,
+            0.32,
+            0.42
+          ],
+          "chest": [
+            0.16,
+            0.24,
+            0.84
+          ],
+          "front": [
+            0,
+            -1,
+            -0.1
+          ],
+          "head": [
+            0.17,
+            0.2,
+            1.05
+          ],
+          "look": [
+            -0.3,
+            -1,
+            -0.2
+          ],
+          "lk": [
+            0.24,
+            0.12,
+            0.05
+          ],
+          "lf": [
+            0.25,
+            0.6,
+            0.05
+          ],
+          "rk": [
+            0.0,
+            0.12,
+            0.05
+          ],
+          "rf": [
+            0.0,
+            0.6,
+            0.05
+          ],
+          "lt": [
+            0,
+            1,
+            -0.3
+          ],
+          "rt": [
+            0,
+            1,
+            -0.3
+          ],
+          "lh": [
+            0.3,
+            -0.05,
+            0.5
+          ],
+          "le": [
+            0.45,
+            0.2,
+            0.55
+          ],
+          "rh": [
+            -0.05,
+            0.0,
+            0.85
+          ],
+          "re": [
+            0.0,
+            0.25,
+            0.6
+          ]
+        }
+      },
+      "view": {
+        "az": -90,
+        "el": 35
+      },
+      "marks": [
+        {
+          "at": "blue.re",
+          "label": "Underhook: your arm under their arm and around their back"
+        },
+        {
+          "at": "blue.rk",
+          "label": "On your knees"
+        }
+      ]
     }
-   ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "Letting the underhook go as you come up.",
+      "fix": "Keep it tight the whole time. It stops them from getting on your back."
+    },
+    {
+      "wrong": "Trying to come up with no hip escape first.",
+      "fix": "Bridge and shrimp to make room, then turn in."
+    },
+    {
+      "wrong": "Lifting your chin as you turn.",
+      "fix": "Keep your chin tucked the whole time."
+    }
+  ],
+  "cues": [
+    "Underhook. Bridge. Hips away.",
+    "Keep the underhook tight.",
+    "Come up to your knees."
+  ],
+  "quiz": [
+    {
+      "question": "Which arm gets the underhook?",
+      "choices": [
+        "Your near arm, under their arm by your hip",
+        "Your far arm, around their head",
+        "Neither, both hands push"
+      ],
+      "answer": 0,
+      "explain": "The near arm swims under their arm that is by your hip."
+    },
+    {
+      "question": "What makes room before you come up to your knees?",
+      "choices": [
+        "Pulling their head down",
+        "A bridge and a hip escape",
+        "Lying flat and waiting"
+      ],
+      "answer": 1,
+      "explain": "Bridge, then move your hips away. That space lets you turn in and come up."
+    }
+  ],
+  "card": {
+    "step": 0,
+    "q": "You are in side control and your near arm can slide under their arm. What can you do?",
+    "a": [
+      "Get the underhook, hand on their back.",
+      "Bridge and hip escape.",
+      "Turn in and come up to your knees.",
+      "Keep the underhook tight."
+    ]
   },
-  {
-   "title": "Turn in and come up",
-   "cue": "Turn toward them and come up. Bottom leg slides forward, top leg reaches back. Keep the underhook.",
-   "figures": {
-    "blue": {
-     "pelvis": [
-      -0.32,
-      -0.2,
-      0.3
-     ],
-     "chest": [
-      -0.05,
-      -0.07,
-      0.5
-     ],
-     "front": [
-      0.15,
-      0.7,
-      -0.7
-     ],
-     "head": [
-      0.08,
-      0.0,
-      0.55
-     ],
-     "look": [
-      0.3,
-      0.7,
-      -0.6
-     ],
-     "rh": [
-      0.26,
-      0.14,
-      0.54
-     ],
-     "re": [
-      0.1,
-      -0.2,
-      0.3
-     ],
-     "lh": [
-      -0.15,
-      0.02,
-      0.07
-     ],
-     "le": [
-      -0.35,
-      0.2,
-      0.3
-     ],
-     "rf": [
-      0.08,
-      -0.36,
-      0.05
-     ],
-     "rk": [
-      -0.1,
-      -0.5,
-      0.25
-     ],
-     "rt": [
-      0.3,
-      -0.2,
-      1
-     ],
-     "lf": [
-      -0.75,
-      -0.05,
-      0.05
-     ],
-     "lk": [
-      -0.5,
-      0.0,
-      -0.1
-     ],
-     "lt": [
-      -1,
-      0,
-      -0.3
-     ]
-    },
-    "red": {
-     "pelvis": [
-      0.08,
-      0.44,
-      0.31
-     ],
-     "chest": [
-      0.27,
-      0.05,
-      0.44
-     ],
-     "front": [
-      0,
-      0,
-      -1
-     ],
-     "head": [
-      0.34,
-      -0.13,
-      0.42
-     ],
-     "look": [
-      0.2,
-      -0.5,
-      -0.8
-     ],
-     "lh": [
-      0.5,
-      0.08,
-      0.05
-     ],
-     "le": [
-      0.62,
-      0.3,
-      0.3
-     ],
-     "rh": [
-      -0.04,
-      -0.06,
-      0.4
-     ],
-     "re": [
-      -0.1,
-      0.15,
-      0.2
-     ],
-     "lf": [
-      0.42,
-      0.72,
-      0.06
-     ],
-     "lk": [
-      0.46,
-      0.35,
-      0.06
-     ],
-     "rf": [
-      -0.12,
-      0.72,
-      0.06
-     ],
-     "rk": [
-      -0.1,
-      0.35,
-      0.15
-     ],
-     "lt": [
-      0,
-      1,
-      -0.2
-     ],
-     "rt": [
-      0,
-      1,
-      -0.2
-     ]
-    }
-   },
-   "marks": [
-    {
-     "at": "blue.rh",
-     "label": "Underhook stays tight"
-    },
-    {
-     "at": "blue.rf",
-     "label": "Bottom leg slides forward"
-    },
-    {
-     "at": "blue.lf",
-     "label": "Top leg reaches back"
-    }
-   ],
-   "arrows": [
-    {
-     "from": [
-      -0.16,
-      -0.12,
-      0.62
-     ],
-     "to": [
-      -0.22,
-      -0.06,
-      0.86
-     ]
-    }
-   ],
-   "view": {
-    "az": 180,
-    "el": 22
-   }
-  },
-  {
-   "title": "On your knees",
-   "cue": "Now you are on your knees beside them. Keep the underhook tight so they cannot get behind you.",
-   "figures": {
-    "blue": {
-     "pelvis": [
-      -0.44,
-      0.12,
-      0.46
-     ],
-     "chest": [
-      -0.16,
-      0.1,
-      0.66
-     ],
-     "front": [
-      0.6,
-      0,
-      -0.8
-     ],
-     "head": [
-      -0.02,
-      0.12,
-      0.6
-     ],
-     "look": [
-      0.6,
-      0.2,
-      -0.7
-     ],
-     "lh": [
-      -0.02,
-      0.34,
-      0.32
-     ],
-     "le": [
-      -0.2,
-      0.45,
-      0.3
-     ],
-     "rh": [
-      0.2,
-      0.06,
-      0.46
-     ],
-     "re": [
-      0.0,
-      -0.08,
-      0.35
-     ],
-     "lf": [
-      -0.78,
-      0.22,
-      0.05
-     ],
-     "lk": [
-      -0.42,
-      0.22,
-      -0.3
-     ],
-     "rf": [
-      -0.78,
-      0.0,
-      0.05
-     ],
-     "rk": [
-      -0.42,
-      0.0,
-      -0.3
-     ],
-     "lt": [
-      -1,
-      0,
-      -0.3
-     ],
-     "rt": [
-      -1,
-      0,
-      -0.3
-     ]
-    },
-    "red": {
-     "pelvis": [
-      0.1,
-      0.46,
-      0.33
-     ],
-     "chest": [
-      0.25,
-      0.06,
-      0.33
-     ],
-     "front": [
-      0,
-      0,
-      -1
-     ],
-     "head": [
-      0.33,
-      -0.12,
-      0.3
-     ],
-     "look": [
-      0.2,
-      -0.4,
-      -0.9
-     ],
-     "lh": [
-      0.5,
-      0.02,
-      0.05
-     ],
-     "le": [
-      0.62,
-      0.25,
-      0.3
-     ],
-     "rh": [
-      -0.14,
-      0.1,
-      0.74
-     ],
-     "re": [
-      0.0,
-      -0.05,
-      0.6
-     ],
-     "lf": [
-      0.42,
-      0.72,
-      0.06
-     ],
-     "lk": [
-      0.46,
-      0.35,
-      0.06
-     ],
-     "rf": [
-      -0.12,
-      0.72,
-      0.06
-     ],
-     "rk": [
-      -0.1,
-      0.35,
-      0.15
-     ],
-     "lt": [
-      0,
-      1,
-      -0.2
-     ],
-     "rt": [
-      0,
-      1,
-      -0.2
-     ]
-    }
-   },
-   "marks": [
-    {
-     "at": "blue.rh",
-     "label": "Underhook tight around their back"
-    },
-    {
-     "at": "blue.lk",
-     "label": "On your knees"
-    }
-   ],
-   "view": {
-    "az": -95,
-    "el": 22
-   }
-  }
- ],
- "mistakes": [
-  {
-   "wrong": "Letting the underhook go as you come up.",
-   "fix": "Keep it tight the whole time. It stops them from getting on your back."
-  },
-  {
-   "wrong": "Trying to come up with no hip escape first.",
-   "fix": "Bridge and shrimp to make room, then turn in."
-  },
-  {
-   "wrong": "Lifting your chin as you turn.",
-   "fix": "Keep your chin tucked the whole time."
-  }
- ],
- "cues": [
-  "Underhook. Bridge. Hips away.",
-  "Keep the underhook tight.",
-  "Come up to your knees."
- ],
- "quiz": [
-  {
-   "question": "Which arm gets the underhook?",
-   "choices": [
-    "Your near arm, under their arm by your hip",
-    "Your far arm, around their head",
-    "Neither, both hands push"
-   ],
-   "answer": 0,
-   "explain": "The near arm swims under their arm that is by your hip."
-  },
-  {
-   "question": "What makes room before you come up to your knees?",
-   "choices": [
-    "Pulling their head down",
-    "A bridge and a hip escape",
-    "Lying flat and waiting"
-   ],
-   "answer": 1,
-   "explain": "Bridge, then move your hips away. That space lets you turn in and come up."
-  }
- ],
- "card": {
-  "step": 0,
-  "q": "You are in side control and your near arm can slide under their arm. What can you do?",
-  "a": [
-   "Get the underhook, hand on their back.",
-   "Bridge and hip escape.",
-   "Turn in and come up to your knees.",
-   "Keep the underhook tight."
+  "practice": "From side control, do 5 slow underhook escapes to your knees on each side; your partner gives light pressure.",
+  "sources": [
+    "https://www.bjjee.com/articles/the-underhook-escape-is-a-great-side-control-escape-option/",
+    "https://www.grapplearts.com/how-to-escape-side-control/"
   ]
- },
- "practice": "From side control, do 5 slow underhook escapes to your knees on each side; your partner gives light pressure.",
- "sources": [
-  "https://www.bjjee.com/articles/the-underhook-escape-is-a-great-side-control-escape-option/",
-  "https://www.grapplearts.com/how-to-escape-side-control/"
- ]
 }
