@@ -7,6 +7,7 @@ import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
 const require = createRequire(process.argv[2] || import.meta.url)
 const { chromium } = require('playwright')
+const base = process.env.BASE_URL || 'http://127.0.0.1:5191'
 const shots = process.env.SCREENSHOT_DIR || '/private/tmp'
 const browser = await chromium.launch({ headless: true, channel: 'chrome' })
 const errors = []
@@ -15,7 +16,7 @@ try {
   await context.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort())
   const page = await context.newPage()
   page.on('pageerror', error => errors.push(error.message))
-  await page.goto('http://127.0.0.1:5191/parent')
+  await page.goto(`${base}/parent/family`)
   await page.evaluate(() => localStorage.clear()); await page.reload()
   await page.evaluate(async () => {
     const { chicagoDate } = await import('/src/lib/wallet.js')
@@ -24,7 +25,7 @@ try {
   await page.getByRole('button', { name: /^Rush/ }).click()
   await page.getByRole('heading', { name: 'My money' }).waitFor()
 
-  await page.goto('http://127.0.0.1:5191/course/spanish-kids-1/lesson/1')
+  await page.goto(`${base}/course/spanish-kids-1/lesson/1`)
   await page.getByRole('button', { name: /Let.s go/ }).click()
   for (const emoji of ['🐱', '🐶']) {
     await page.getByRole('button', { name: emoji }).first().waitFor()
@@ -58,7 +59,7 @@ try {
   const air = await at()
   assert.ok(air.y < rest.y - 10, `player jumped: ${rest.y} -> ${air.y}`)
   assert.equal(await page.getByText('space to jump').count(), 0, 'keyboard hint hidden on touch devices')
-  await page.goto('http://127.0.0.1:5191/')
+  await page.goto(`${base}/`)
   // Step 6 is the reading card (it opens the reading log), step 7 a plain tick.
   await page.getByRole('button', { name: 'Log my book' }).click()
   const sheet = page.getByTestId('reading-log-sheet')

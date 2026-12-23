@@ -14,6 +14,6 @@ export default function Keypad({ value, disabled, onChange, onSubmit, maxLength 
       onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); press(key) } }}
       aria-label={key === '⌫' ? 'Delete' : key === '✓' ? 'Check answer' : key}
       style={{ touchAction: 'manipulation', WebkitUserSelect: 'none', userSelect: 'none' }}
-      className={`h-20 rounded-2xl text-4xl font-extrabold shadow-md active:translate-y-0.5 active:bg-yellow-100 disabled:opacity-40 ${key === '✓' ? 'bg-yellow-300 text-teal-900' : 'bg-white text-teal-900'}`}>{key}</button>)}
+      className={`h-20 wide:h-[4.5rem] rounded-2xl text-4xl font-extrabold shadow-md active:translate-y-0.5 active:bg-yellow-100 disabled:opacity-40 ${key === '✓' ? 'bg-yellow-300 text-teal-900' : 'bg-white text-teal-900'}`}>{key}</button>)}
   </div>
 }

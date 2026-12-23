@@ -675,6 +675,14 @@ test('place names agree in number: 1 ten, 2 tens', () => {
   }
 })
 
+test('story problems read right: 1 is, on the shelf', () => {
+  for (const x of of('wp.add_sub')) {
+    const text = `${x.item.display.text} ${x.item.display.question}`
+    assert.doesNotMatch(text, /(^|\D)1 are /, where(x))
+    assert.doesNotMatch(text, /in the shelf/, where(x))
+  }
+})
+
 test('no item text says undefined or NaN, and there are no em dashes', () => {
   for (const x of ALL) {
     const raw = JSON.stringify(x.item)

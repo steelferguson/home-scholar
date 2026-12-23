@@ -22,14 +22,6 @@ import { stop } from './lib/playbackStore'
 
 // Shell only: audio keeps playing after you leave the lesson page
 const MiniPlayer = lazy(() => import('./components/audio/MiniPlayer'))
-// Parent-only printables: behind the same parent lock as the parent page
-const Printables = lazy(() => import('./pages/Printables'))
-
-function ParentPrint({ user, onSignOut }) {
-  const { unlocked, isFamily } = useFamily()
-  if (!unlocked || !isFamily) return <ParentPage user={user} onSignOut={onSignOut} />
-  return <Suspense fallback={<p role="status">Loading printables…</p>}><Printables /></Suspense>
-}
 
 function NativeAudioSync({ userId }) {
   const retry = useNativeAudioSync(userId)
@@ -56,16 +48,12 @@ function FamilyApp({ user, signOut }) {
   }
   if (loading) return <p role="status">Loading your family…</p>
   return <BrowserRouter>
-    {!active ? <Routes>
-        <Route path="/parent/print" element={<ParentPrint user={user} onSignOut={handleSignOut} />} />
-        <Route path="*" element={<ParentPage user={user} onSignOut={handleSignOut} />} />
-      </Routes> :
+    {!active ? <FamilyWallet userId={user.id}><ParentPage user={user} onSignOut={handleSignOut} /></FamilyWallet> :
       <ProgressProvider key={active.id} userId={user.id} profileId={active.id}>
         <FamilyWallet userId={user.id}>
         <NativeAudioSync userId={user.id} />
         <Routes>
-          <Route path="/parent" element={<ParentPage user={user} onSignOut={handleSignOut} />} />
-          <Route path="/parent/print" element={<ParentPrint user={user} onSignOut={handleSignOut} />} />
+          <Route path="/parent/*" element={<ParentPage user={user} onSignOut={handleSignOut} />} />
           <Route path="/" element={planned ? <ChildPlan user={user} /> : <Dashboard user={user} />} />
           <Route path="/path" element={isFamily ? <Path user={user} /> : <Navigate to="/" replace />} />
           <Route path="/course/:slug" element={planned ? <ChildPlan user={user} /> : <Course user={user} />} />

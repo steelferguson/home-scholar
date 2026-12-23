@@ -7,6 +7,12 @@
   "skills": [
     "comp.evidence"
   ],
+  "glossary": {
+    "detective": "a person who looks for clues to find out what happened",
+    "proof": "something that shows an answer is true",
+    "text": "the words on the page",
+    "leash": "a strap for walking a dog"
+  },
   "steps": [
     {
       "type": "text",
@@ -31,6 +37,7 @@
       ],
       "answer": 0,
       "explain": "You can point to it: \"The wind is strong.\" The other two are not in the words.",
+      "hint": "Point to the words in the box. Which one can you point to?",
       "skill": "comp.evidence"
     },
     {
@@ -90,6 +97,7 @@
     },
     {
       "type": "quiz",
+      "md": "> Rosa planted beans in a box. She watered them every morning. After a week, small green leaves came up. Rosa smiled and showed her grandpa.",
       "question": "Sam says, \"Rosa loves plants more than anything.\" Does the text say that?",
       "choices": [
         "Yes, the text says it.",
@@ -97,6 +105,7 @@
       ],
       "answer": 1,
       "explain": "The text says Rosa smiled. It never says she loves plants more than anything.",
+      "hint": "Read about Rosa again. Can you point to those words?",
       "skill": "comp.evidence"
     },
     {
@@ -110,6 +119,7 @@
       ],
       "answer": 2,
       "explain": "The text never tells the puppy's name. Biscuit is made up.",
+      "hint": "Two of these are in the box. Which one is not?",
       "skill": "comp.evidence"
     },
     {

@@ -7,6 +7,16 @@
   "skills": [
     "sci.earth.weather"
   ],
+  "glossary": {
+    "thermometer": "a tool that tells how hot or cold it is",
+    "hurricanes": "huge, strong storms that start over the ocean",
+    "thunderstorms": "storms with rain, thunder and lightning",
+    "tornado": "a very fast, spinning wind shaped like a funnel",
+    "tornadoes": "very fast, spinning winds shaped like funnels",
+    "severe": "very strong and dangerous",
+    "gauge": "a tool that measures how much",
+    "warning": "a message that danger may be coming"
+  },
   "steps": [
     {
       "type": "text",

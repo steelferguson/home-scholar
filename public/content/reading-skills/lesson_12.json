@@ -7,6 +7,13 @@
   "skills": [
     "vocab.context"
   ],
+  "glossary": {
+    "detective": "a person who looks for clues to find out what happened",
+    "reptiles": "animals with scaly skin, like snakes and lizards",
+    "opposite": "as different as can be, like hot and cold",
+    "examples": "things that show what a word means",
+    "danger": "something that could hurt you"
+  },
   "steps": [
     {
       "type": "text",

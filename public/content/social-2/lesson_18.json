@@ -6,6 +6,15 @@
   "skills": [
     "soc.econ.producers-consumers"
   ],
+  "glossary": {
+    "goods": "things people make or grow to sell",
+    "services": "work that people do for others",
+    "producer": "a person who makes or grows things to sell",
+    "producers": "people who make or grow things to sell",
+    "consumer": "a person who buys or uses things",
+    "consumers": "people who buy or use things",
+    "barber": "a person whose job is to cut hair"
+  },
   "steps": [
     {
       "type": "text",

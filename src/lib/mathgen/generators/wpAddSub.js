@@ -71,12 +71,12 @@ export function generateWpAddSub({ level, rng }) {
     case 'part_whole:whole': {
       const [c1, c2] = rng.pick(COLORS)
       story = `A ${thing.place} has ${fmt(small)} ${c1} ${thing.many} and ${fmt(diff)} ${c2} ${thing.many}.`
-      question = `How many ${thing.many} are in the ${thing.place}?`
+      question = `How many ${thing.many} are ${thing.place === 'shelf' ? 'on' : 'in'} the ${thing.place}?`
       answer = big; equation = [small, '+', diff, big]; operation = 'add'; break
     }
     case 'part_whole:part': {
       const [c1, c2] = rng.pick(COLORS)
-      story = `A ${thing.place} has ${N(big)}. ${fmt(small)} are ${c1}. The rest are ${c2}.`
+      story = `A ${thing.place} has ${N(big)}. ${fmt(small)} ${small === 1 ? 'is' : 'are'} ${c1}. The rest are ${c2}.`
       question = `How many ${thing.many} are ${c2}?`
       answer = diff; equation = [small, '+', diff, big]; operation = 'sub'; break
     }

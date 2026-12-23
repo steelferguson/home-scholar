@@ -6,6 +6,12 @@
   "skills": [
     "gram.prepositions"
   ],
+  "glossary": {
+    "between": "in the middle of two things",
+    "through": "in one side and out the other",
+    "behind": "at the back of something",
+    "couch": "a long, soft seat for more than one person"
+  },
   "steps": [
     {
       "type": "text",

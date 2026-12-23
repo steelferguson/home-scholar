@@ -59,7 +59,10 @@
       "type": "find_evidence",
       "skill": "lit.character",
       "prompt": "Tap the sentence that shows the lion did not think the mouse could help him.",
-      "answer": "p2.s4"
+      "answer": [
+        "p2.s4",
+        "p2.s3"
+      ]
     },
     {
       "id": "q3",

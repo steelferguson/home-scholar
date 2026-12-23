@@ -29,7 +29,7 @@ try {
   const node = name => page.locator('.path-node', { has: page.locator('.path-node-name', { hasText: new RegExp(`^${name}$`) }) })
   const label = async name => node(name).getAttribute('aria-label')
 
-  await page.goto(`${base}/parent`)
+  await page.goto(`${base}/parent/family`)
   await page.evaluate(() => { localStorage.clear(); localStorage.setItem('fixture:skill-courses', '1'); localStorage.setItem('fixture:skills', 'sample') })
   await page.reload()
   await page.getByRole('button', { name: /^Rush/ }).click()

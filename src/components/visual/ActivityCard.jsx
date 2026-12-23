@@ -7,7 +7,7 @@ import { hasLog } from '../../lib/investigation'
 export default function ActivityCard({ activity, log }) {
   const a = activity || {}
   return <div className="flex flex-col gap-3" data-testid="activity-card">
-    <p className="text-base font-extrabold uppercase tracking-widest text-emerald-600">Try it at home</p>
+    <p className="text-base font-extrabold uppercase tracking-widest text-emerald-700">Try it at home</p>
     <h2 className="text-3xl font-black text-slate-800">{a.title}</h2>
     {a.time && <p className="text-lg font-bold text-slate-500">About {a.time}. Ask a grown-up to help.</p>}
     {Array.isArray(a.materials) && a.materials.length > 0 && <section className="rounded-2xl bg-amber-50 p-3">
@@ -18,7 +18,7 @@ export default function ActivityCard({ activity, log }) {
     </section>}
     <ol className="flex flex-col gap-2">
       {(a.steps || []).map((s, i) => <li key={i} className="flex gap-3 text-lg font-semibold text-slate-700">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-500 text-base font-black text-white">{i + 1}</span>
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-700 text-base font-black text-white">{i + 1}</span>
         <span>{s}</span>
       </li>)}
     </ol>

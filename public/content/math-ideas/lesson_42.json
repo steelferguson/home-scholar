@@ -6,6 +6,16 @@
   "skills": [
     "geo.solids"
   ],
+  "glossary": {
+    "vertices": "the corners of a shape",
+    "solid": "a shape you can hold, like a ball or a box",
+    "solids": "shapes you can hold, like balls and boxes",
+    "prism": "a solid with flat sides and two matching ends",
+    "sphere": "a solid that is round like a ball",
+    "cone": "a solid with a round bottom and a point on top",
+    "rectangular": "shaped like a rectangle",
+    "triangular": "shaped like a triangle"
+  },
   "steps": [
     {
       "type": "text",

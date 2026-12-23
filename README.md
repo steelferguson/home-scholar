@@ -4,9 +4,18 @@ A web app for self-paced audio learning — language courses, music theory, and 
 
 ## Status
 
-_Last updated: 2026-12-18_
+_Last updated: 2026-12-22_
 
 **Live** (database migrated + seeded on the production Supabase project):
+- **Parent dashboard** (built, live with the next deploy; no SQL): `/parent` is a dashboard
+  with a section per URL (`src/components/family/shell/`, list in
+  `sections.js`), all behind the parent lock in `ParentPage.jsx`. Today shows
+  each child's plan and a Needs you list (rules in `needs.js`); it reads
+  `child_week_report()`, never `daily_plan()`, because that one builds the
+  child's day. The Guide section renders `docs/PARENT_GUIDE.md`. A public
+  account (not in `family_accounts`) gets only Family, Account and Support
+  (`sectionsFor()`); every other `/parent` URL lands on Family.
+  Offline check: `node tests/profiles-serve.mjs` then `node tests/parent-shell-browser.mjs`.
 - **Jett's courses** (age 5, free choice): `easy-math` (addition 0-5, ten
   questions, counting dots on set 1), `spanish-easy` (colors, numbers, family,
   food; three picture choices), `sight-words` (all 87 Dolch first and second
@@ -118,9 +127,22 @@ _Last updated: 2026-12-18_
     configurable daily plan (only Math Facts slots pay), streak, weekly quest,
     badges, reading log, fluency check, parent weekly report and records
     (`docs/PARENT_GUIDE.md`), placement check and six-week check-ups
+  - Weekly parent summary (`src/components/family/summary`): one page per
+    child and week that prints, copies as text and opens the share sheet; no
+    new SQL (it reads what the reports, review queue and plan already keep)
+  - Hard words are tappable with sound in passages, check-ups and kid visual
+    lessons (`docs/KID_WIDGETS.md`); taps are saved for the parent page by
+    `scripts/setup_word_taps.sql`. The native shell has no speak message yet,
+    so the sound is the web view's own voice (`src/lib/speech.js`)
+  - Parent progress (`src/components/family/progress/`): course pace against
+    the semester dates (`lib/planForecast.js` walks the plan), skills
+    drill-down, and a lesson library with answer keys (`lib/lessonKey.js`) and
+    a preview that records nothing. Saving semester dates needs
+    `scripts/setup_semester.sql`. Checks: `node tests/semester-db.mjs`,
+    `node tests/progress-browser.mjs`
   - Checks: `npm test` (all unit and content tests), the PGlite suites
     `node tests/<name>-db.mjs` (full-setup, daily-plan-v2, plan-order, skills,
-    checkpoint, wallet, review, reports, engagement, investigation), and the browser suites
+    checkpoint, wallet, review, reports, engagement, investigation, weekly-summary, word-taps), and the browser suites
     `node tests/profiles-serve.mjs` then `node tests/<name>-browser.mjs`
     (all pass, including `printables-browser`)
   - Printables (weekly plan checklist, practice sheets) are at `/parent/print`.

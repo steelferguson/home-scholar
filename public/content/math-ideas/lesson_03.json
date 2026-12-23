@@ -36,6 +36,7 @@
       "question": "5 + 3 = ?",
       "answer": 8,
       "explain": "Hoppy landed on 8.",
+      "hint": "Start at 5. Hop 3 times: 6, 7, ...",
       "skill": "add2.numberline",
       "say": "5 + 3 = ?"
     },
@@ -75,6 +76,7 @@
       ],
       "answer": 0,
       "explain": "10 + 4 = 14.",
+      "hint": "Start at 10. Count 4 hops: 11, 12, ...",
       "skill": "add2.numberline",
       "say": "Hoppy is on 10 and hops 4 to the right. Where does Hoppy land?"
     },
@@ -109,6 +111,7 @@
       "question": "23 + 22 = ?",
       "answer": 45,
       "explain": "23, 33, 43, 44, 45.",
+      "hint": "Start at 23. Add 2 tens: 33, 43. Then add 2 ones.",
       "skill": "add2.numberline",
       "say": "23 + 22 = ?"
     },
@@ -138,6 +141,7 @@
       "question": "36 + 23 = ?",
       "answer": 59,
       "explain": "36, 46, 56, 57, 58, 59.",
+      "hint": "Start at 36. Add 2 tens: 46, 56. Then add 3 ones.",
       "skill": "add2.numberline",
       "say": "36 + 23 = ?"
     },

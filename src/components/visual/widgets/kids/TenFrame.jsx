@@ -31,7 +31,7 @@ export default function TenFrame({ frames, start, fixed = true, add, showSentenc
         <svg width="28" height="28" viewBox="-14 -14 28 28" aria-hidden="true"><Item r={13} color={KID_COLORS[k]} /></svg>{KID_COLORS[k].name}
       </KidButton>)}
     </div>}
-    <svg viewBox={`0 0 ${width} ${height}`} className="w-full" style={{ maxWidth: 440 }} data-testid="ten-frame">
+    <svg viewBox={`0 0 ${width} ${height}`} className="w-full wide:max-h-[44vh]" style={{ maxWidth: 440 }} data-testid="ten-frame">
       {Array.from({ length: n }, (_, f) => <g key={f} transform={`translate(0 ${f * (frameH + 16)})`}>
         <rect x={1} y={1} width={width - 2} height={frameH - 2} rx={14} fill="#FEF3C7" stroke="#92400E" strokeWidth={3} />
         {Array.from({ length: 10 }, (_, k) => {

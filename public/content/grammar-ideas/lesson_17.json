@@ -6,6 +6,10 @@
   "skills": [
     "gram.conjunctions"
   ],
+  "glossary": {
+    "joining": "putting two things together",
+    "choice": "something you pick"
+  },
   "steps": [
     {
       "type": "text",

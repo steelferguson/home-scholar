@@ -151,7 +151,7 @@ try {
   // The daily plan, then every family feature script that takes a profile id.
   await as('')
   const v2 = await read('daily_plan_v2.sql'); await db.exec(v2); await db.exec(v2)
-  for (const file of ['setup_skills.sql', 'setup_checkpoints.sql', 'setup_review.sql', 'setup_review_rating.sql', 'setup_engagement.sql', 'setup_reports.sql'])
+  for (const file of ['setup_skills.sql', 'setup_checkpoints.sql', 'setup_review.sql', 'setup_review_rating.sql', 'setup_engagement.sql', 'setup_reports.sql', 'setup_semester.sql', 'setup_word_taps.sql'])
     await db.exec(await read(file))
   const today = `(now() AT TIME ZONE 'America/Chicago')::date`
   const planCalls = [`select * from daily_plan($1)`, `select * from finish_daily_step($1, ${today}, 1, null)`, `select * from plan_template($1)`,
@@ -192,7 +192,10 @@ try {
     [`select * from child_records($1, ${today} - 7, ${today})`, [familyChild]],
     [`select child_settings_get($1)`, [familyChild]],
     [`select child_settings_set($1, '{}')`, [familyChild]],
+    [`select child_settings_set($1, '{"semester_start": "2027-01-04"}')`, [familyChild]],
     [`select child_screen_time_today($1)`, [familyChild]],
+    [`select log_word_tap($1, $2, 'cat', null)`, [familyChild, familyLesson]],
+    [`select child_word_taps($1)`, [familyChild]],
     [`select * from review_work_item($1, 'star', 'x')`, [item]],
     [`select * from review_short_response($1, 'star', 'x')`, [answer]],
     [`select * from rate_work_item($1, 'got_it')`, [item]],
@@ -206,6 +209,12 @@ try {
   assert.equal(count(await su(`select 1 from skill_events where profile_id = $1`, [familyChild])), 0, 'nothing recorded for the family child')
   assert.equal(count(await su(`select 1 from work_items where id = $1 and sticker is null and rating is null`, [item])), 1, 'the work item is untouched')
   assert.equal(count(await su(`select 1 from work_items where source_id = $1`, [answer])), 0, 'the reading answer is not reviewed')
+  assert.equal(count(await su(`select 1 from word_taps where profile_id = $1`, [familyChild])), 0, 'no word saved for the family child')
+  assert.equal(count(await su(`select 1 from child_settings where profile_id = $1 and extra ? 'semester_start'`, [familyChild])), 0, 'no semester set for the family child')
+  // word_taps: row security on, no policies, no table access; only its two functions reach it.
+  assert.deepEqual((await su(`select relrowsecurity as on, (select count(*)::int from pg_policies where tablename = 'word_taps') as policies from pg_class where oid = 'public.word_taps'::regclass`)).rows[0], { on: true, policies: 0 })
+  for (const sql of [`select * from word_taps`, `insert into word_taps(profile_id, word, lesson_id, school_day) values ('${familyChild}', 'cat', '${familyLesson}', current_date)`])
+    await assert.rejects(q(sql), /permission denied/, `${sql}: no table access`)
   // Reports, check-up results and the review queue are family features. A public child with old
   // rows pointing at a family lesson (from before launch) gets 'not available', never the title.
   await su(`insert into child_daily_steps(profile_id, school_day, slot, kind, lesson_id) values ($1, ${today}, 1, 'course_lesson', $2)`, [strangerChild, familyLesson])
@@ -217,12 +226,15 @@ try {
     [`select * from child_records($1, ${today} - 7, ${today})`, [strangerChild]],
     [`select * from checkpoint_runs_for($1)`, [strangerChild]],
     [`select * from review_short_response($1, 'star', 'x')`, [ownAnswer]],
+    [`select child_word_taps($1)`, [strangerChild]],
   ]
   for (const [call, args] of familyOnly) await assert.rejects(q(call, args), /not available/, `${call}: not available for a public account's own child`)
   assert.equal(count(await su(`select 1 from work_items where source_id = $1`, [ownAnswer])), 0, "the public child's answer is not reviewed")
   // Free courses use skills: a stranger still records them for its own child.
   assert.equal(count(await q(`select * from record_skill_results($1, $2, '[{"skill":"math.add","correct":1,"attempts":1}]')`, [strangerChild, freeLesson])), 1)
   assert.equal(count(await q(`select * from skill_progress_for($1)`, [strangerChild])), 1)
+  // Lesson players save word taps for any child; only the family reads them back.
+  assert.equal((await q(`select log_word_tap($1, $2, 'gato', null) as v`, [strangerChild, freeLesson])).rows[0].v, 1, 'a public child tap is saved')
   // The same reads succeed for the family's own child, so each refusal above is about whose child it is.
   await as(family)
   const familyReads = [
@@ -235,11 +247,15 @@ try {
     [`select child_settings_get($1)`, [familyChild]],
     [`select child_screen_time_today($1)`, [familyChild]],
     [`select * from skill_progress_for($1)`, [familyChild]],
+    [`select log_word_tap($1, $2, 'cat', null)`, [familyChild, familyLesson]],
+    [`select child_settings_set($1, '{"semester_start": "2027-01-04"}')`, [familyChild]],
   ]
   for (const [call, args] of familyReads) await q(call, args).catch(error => assert.fail(`${call}: ${error.message}`))
   assert.ok(count(await q(`select * from checkpoint_runs_for($1)`, [familyChild])) > 0, "the family reads its child's check-up run")
   assert.equal(count(await q(`select * from review_short_response($1, 'star', 'x')`, [answer])), 1, "the family reviews its child's reading answer")
   assert.match(JSON.stringify((await q(`select fluency_checks_for($1) as v`, [familyChild])).rows[0].v), new RegExp(fluency), "the family reads its child's fluency check")
+  assert.deepEqual((await q(`select child_word_taps($1) as v`, [familyChild])).rows[0].v.map(w => w.word), ['cat'], "the family reads its child's word taps")
+  assert.equal((await q(`select child_settings_get($1) as v`, [familyChild])).rows[0].v.semester_start, '2027-01-04', "the family sets its child's semester")
   await as('')
-  console.log('PASS: setup_public_access.sql applies twice; strangers see free courses only and assign only free courses to their own children; decks signed-in only, family_accounts closed, is_family_account answers only for the caller; the family sees everything; is_planned_child is family only; public children finish free lessons with no wallet and no daily plan; reports, check-up results and short-response review are not available to a public account even for its own child; strangers cannot reach the family child through any profile function, while the family reads every one and Rush is still paid')
+  console.log('PASS: setup_public_access.sql applies twice; strangers see free courses only and assign only free courses to their own children; decks signed-in only, family_accounts closed, is_family_account answers only for the caller; the family sees everything; is_planned_child is family only; public children finish free lessons with no wallet and no daily plan; reports, check-up results, short-response review and word taps read back are not available to a public account even for its own child; strangers cannot reach the family child through any profile function (word taps and semester settings included; word_taps has no table access), while the family reads every one and Rush is still paid')
 } finally { await db.close() }

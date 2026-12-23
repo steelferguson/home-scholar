@@ -6,6 +6,12 @@
   "skills": [
     "alg.even_odd"
   ],
+  "glossary": {
+    "digit": "one of the number signs from 0 to 9",
+    "even": "an even number can be put in pairs with none left over",
+    "odd": "an odd number has one left over when you make pairs",
+    "partner": "the other one in a pair"
+  },
   "steps": [
     {
       "type": "text",

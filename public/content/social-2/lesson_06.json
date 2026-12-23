@@ -6,6 +6,14 @@
   "skills": [
     "soc.civ.good-citizen"
   ],
+  "glossary": {
+    "citizen": "a person who belongs to a town, state or country",
+    "citizens": "people who belong to a town, state or country",
+    "respect": "being kind and polite because others matter",
+    "responsible": "doing the jobs you should do, so people can count on you",
+    "community": "the people who live and work near each other",
+    "accident": "something that happens that you did not mean to do"
+  },
   "steps": [
     {
       "type": "text",

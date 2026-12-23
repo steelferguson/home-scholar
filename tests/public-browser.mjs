@@ -3,7 +3,7 @@
 // the child lands on the course dashboard with only the free courses; a Math
 // Facts set earns 10 coins, a repeat 5, and a Spanish Quest round only its own
 // game coins. A brand-new public account adds a child by nickname with the free
-// courses ticked, the sign-in view sends one neutral "Forgot password?" link, and the sign-up view shows the privacy line. Delete account needs the password and ends on sign-in. The unlocked parent page (never the locked Parent access screen or a child screen) links Privacy and Help, and both static pages load. Then the mirror for the family account (no delete): Rush on the plan page,
+// courses ticked, the sign-in view sends one neutral "Forgot password?" link, and the sign-up view shows the privacy line. Delete account needs the password and ends on sign-in. The parent page is main's shell with only Family, Account and Support for a public account; every family section's URL typed directly lands on Family. The unlocked parent page (Support for a public account, the Guide for the family; never the locked Parent access screen or a child screen) links Privacy and Help, and both static pages load. Then the mirror for the family account (no delete): Rush on the plan page,
 // Zinc's wallet card and cents. The fixture mirrors setup_public_access.sql and
 // the public branch of finish_free_choice() (tests/profile-backend.js).
 // Usage: node tests/profiles-serve.mjs & node tests/public-browser.mjs [/abs/path/package.json with playwright]
@@ -41,11 +41,11 @@ try {
       else localStorage.setItem('fixture:course_assignments', JSON.stringify([{ profile_id: 'zinc', course_id: 'kids' }, { profile_id: 'zinc', course_id: 'math' }]))
     }, account)
     await page.reload()
-    await page.getByRole('heading', { name: 'Family profiles' }).or(page.getByRole('heading', { name: 'Your courses' })).first().waitFor()
+    await page.getByRole('heading', { name: 'Family profiles' }).or(page.getByRole('heading', { name: 'Your courses' })).or(page.getByRole('heading', { level: 1, name: 'Today', exact: true })).first().waitFor()
     await page.evaluate(() => localStorage.removeItem('fixture:touched')); await page.reload()
   }
   const openChild = async name => {
-    await page.goto(`${base}/parent`)
+    await page.goto(`${base}/parent/family`)
     await page.getByRole('button', { name: new RegExp(`^${name}`) }).click()
   }
   const finishMathFactsSet = async ({ fromIntro = true } = {}) => {
@@ -67,12 +67,36 @@ try {
   // Public account: the parent page has none of the family features.
   await signIn('stranger')
   await page.goto(`${base}/parent`)
+  await page.waitForURL(`${base}/parent/family`)
   await page.getByRole('heading', { name: 'Family profiles' }).waitFor()
   await page.waitForTimeout(500)
   await noFamilyWords('public parent page')
   for (const heading of ['Money', 'Daily plans']) assert.equal(await page.getByRole('heading', { name: heading }).count(), 0, `no ${heading} section`)
+  const sections = page.getByRole('navigation', { name: 'Parent sections' })
+  assert.deepEqual(await sections.getByRole('link').allInnerTexts(), ['Family', 'Account', 'Support'], 'only the public sections')
+  assert.equal(await sections.getByRole('button', { name: 'More' }).count(), 0, 'nothing under More')
   const helpLinks = () => Promise.all(['Privacy', 'Help'].map(name => page.getByRole('link', { name, exact: true }).count()))
-  assert.deepEqual(await helpLinks(), [1, 1], 'the parent page links Privacy and Help')
+  assert.deepEqual(await helpLinks(), [0, 0], 'the links sit in Support, not Family')
+  // Every family section, and anything else under /parent, typed directly lands on Family.
+  for (const path of ['/parent', '/parent/week', '/parent/review', '/parent/progress', '/parent/plan', '/parent/reports', '/parent/checkups', '/parent/money', '/parent/print', '/parent/guide', '/parent/today', '/parent/nope']) {
+    await page.goto(`${base}${path}`)
+    await page.getByRole('heading', { name: 'Family profiles' }).or(page.getByRole('heading', { name: 'Parent access' })).first().waitFor()
+    if (await page.getByRole('heading', { name: 'Parent access' }).count()) {
+      await page.getByLabel('Parent password').fill('test-parent-password')
+      await page.getByRole('button', { name: 'Unlock parent controls' }).click()
+    }
+    await page.waitForURL(`${base}/parent/family`)
+    await page.getByRole('heading', { name: 'Family profiles' }).waitFor()
+    await page.waitForTimeout(300)
+    await noFamilyWords(`${path} for a public parent`)
+  }
+  for (const [nav, heading] of [['Account', 'Your account'], ['Support', 'Privacy and help']]) {
+    await sections.getByRole('link', { name: nav, exact: true }).click()
+    await page.getByRole('heading', { level: 1, name: heading }).waitFor()
+    await page.getByRole('button', { name: 'Delete account' }).or(page.getByRole('link', { name: 'Privacy', exact: true })).first().waitFor()
+    await noFamilyWords(`public ${nav} section`)
+  }
+  assert.deepEqual(await helpLinks(), [1, 1], 'Support links Privacy and Help')
   assert.equal(await page.getByRole('link', { name: 'Privacy', exact: true }).getAttribute('href'), '/privacy.html')
   assert.equal(await page.getByRole('link', { name: 'Help', exact: true }).getAttribute('href'), '/support.html')
   await page.screenshot({ path: `${shots}/home-scholar-public-parent.png`, fullPage: true })
@@ -95,6 +119,7 @@ try {
   assert.deepEqual(await helpLinks(), [0, 0], 'the locked Parent access screen has no Privacy or Help link')
   await page.getByLabel('Parent password').fill('test-parent-password')
   await page.getByRole('button', { name: 'Unlock parent controls' }).click()
+  await page.waitForURL(`${base}/parent/family`)
   await page.getByRole('heading', { name: 'Family profiles' }).waitFor()
   await page.waitForTimeout(300)
   await noFamilyWords('/parent/print for a public parent')
@@ -158,7 +183,9 @@ try {
 
   // Nothing on a public screen loaded the wallet or a plan.
   const touched = await page.evaluate(() => JSON.parse(localStorage.getItem('fixture:touched') || '[]'))
-  for (const name of ['wallet_entries', 'rpc:wallet_summary', 'rpc:award_wallet', 'rpc:daily_plan', 'rpc:plan_template'])
+  for (const name of ['wallet_entries', 'rpc:wallet_summary', 'rpc:award_wallet', 'rpc:daily_plan', 'rpc:plan_template', 'work_items',
+    'rpc:child_word_taps', 'rpc:child_settings_get', 'rpc:child_week_report', 'rpc:child_records', 'rpc:child_screen_time_today',
+    'rpc:checkpoint_runs_for', 'rpc:fluency_checks_for', 'rpc:child_engagement'])
     assert.ok(!touched.includes(name), `public account loaded ${name}: ${touched.join(', ')}`)
   assert.ok(touched.includes('rpc:finish_free_choice') && touched.includes('player_state'), `finish and coins went through: ${touched.join(', ')}`)
 
@@ -269,6 +296,7 @@ try {
   await page.goto(`${base}/parent`)
   await page.getByLabel('Parent password').fill('test-parent-password')
   await page.getByRole('button', { name: 'Unlock parent controls' }).click()
+  await page.getByRole('navigation', { name: 'Parent sections' }).getByRole('link', { name: 'Account', exact: true }).click()
   await page.getByRole('heading', { name: 'Your account' }).waitFor()
   assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('home-scholar:')).sort()),
     ['home-scholar:child:stranger', 'home-scholar:profile:stranger'])
@@ -282,7 +310,7 @@ try {
   await page.getByLabel('Password', { exact: true }).fill('wrong-password')
   await page.getByRole('button', { name: 'Delete everything' }).click()
   await page.getByRole('alert').filter({ hasText: 'Check your password and try again.' }).waitFor()
-  await page.getByRole('heading', { name: 'Family profiles' }).waitFor()
+  await page.getByRole('heading', { name: 'Your account' }).waitFor()
   await page.screenshot({ path: `${shots}/home-scholar-public-delete-account.png`, fullPage: true })
   assert.ok(!(await page.evaluate(() => localStorage.getItem('fixture:touched') || '')).includes('rpc:delete_my_account'), 'a wrong password calls nothing')
   await page.getByLabel('Password', { exact: true }).fill('test-parent-password')
@@ -295,7 +323,18 @@ try {
   // Family mirror: nothing changed.
   await signIn('family')
   await page.goto(`${base}/parent`)
+  await page.getByTestId('needs-you').waitFor()
+  const familyNav = page.getByRole('navigation', { name: 'Parent sections' })
+  assert.deepEqual(await familyNav.getByRole('link').allTextContents(), ['Today', 'This week', 'Review', 'Progress', 'Plan', 'Reports', 'Check-ups', 'Money', 'Printables', 'Family', 'Guide'], "main's sections, nothing added")
+  for (const path of ['/parent/account', '/parent/help']) {
+    await page.evaluate(path => { history.pushState({}, '', path); dispatchEvent(new PopStateEvent('popstate')) }, path)
+    await page.waitForURL(`${base}/parent`)
+    await page.getByTestId('needs-you').waitFor()
+  }
+  await familyNav.getByRole('link', { name: 'Money', exact: true }).click()
   await page.getByRole('heading', { name: 'Money' }).waitFor()
+  await familyNav.getByRole('link', { name: 'Family', exact: true }).click()
+  await page.getByRole('heading', { name: 'Family profiles' }).waitFor()
   assert.equal(await page.getByRole('button', { name: 'Delete account' }).count(), 0, 'a family account cannot be deleted here')
   assert.equal(await page.getByRole('form', { name: 'Who is learning?' }).count(), 0, 'no Who is learning? card for the family')
   assert.equal(await page.getByRole('heading', { name: 'Courses' }).count(), 0, 'no course tick list for the family')
@@ -303,7 +342,12 @@ try {
   await page.getByLabel('Nickname').waitFor()
   assert.equal(await page.getByRole('heading', { name: 'Your account' }).count(), 0)
   await page.getByRole('link', { name: /^Printables/ }).waitFor()
-  assert.deepEqual(await helpLinks(), [1, 1], 'the family parent page links Privacy and Help')
+  assert.deepEqual(await helpLinks(), [0, 0], 'the family Family section has no links')
+  await familyNav.getByRole('link', { name: 'Guide', exact: true }).click()
+  await page.getByRole('heading', { name: 'Parent guide' }).waitFor()
+  await page.getByRole('link', { name: 'Privacy', exact: true }).waitFor()
+  assert.deepEqual(await helpLinks(), [1, 1], 'the family Guide links Privacy and Help')
+  assert.equal(await page.getByRole('link', { name: 'Privacy', exact: true }).getAttribute('href'), '/privacy.html')
   await openChild('Rush')
   await page.getByTestId('plan-progress').waitFor()
   assert.deepEqual(await helpLinks(), [0, 0], 'a family child screen has no Privacy or Help link')
@@ -328,5 +372,5 @@ try {
   }
 
   assert.deepEqual(errors, [])
-  console.log('PASS: public account sees no money, wallet, plan, printables, reports, check-ups or review queue; child lands on free courses; Math Facts +10 then +5 coins; Spanish Quest only its own round coins; a public parent set saves unpaid; no wallet or plan loads; a new public family adds children by nickname with the five free courses ticked and can change them; sign-up shows the privacy line; Forgot password? sends one neutral reset link (empty email sends nothing, failure says so); delete account needs the password and ends on sign-in with no local state; family unchanged (no delete, Rush plan, Zinc cents); Privacy and Help on both unlocked parent pages, never the locked Parent access screen or a child screen; /privacy.html and /support.html are the static pages; no page errors')
+  console.log('PASS: public account sees no money, wallet, plan, printables, reports, check-ups or review queue; child lands on free courses; Math Facts +10 then +5 coins; Spanish Quest only its own round coins; a public parent set saves unpaid; no wallet or plan loads; a new public family adds children by nickname with the five free courses ticked and can change them; sign-up shows the privacy line; Forgot password? sends one neutral reset link (empty email sends nothing, failure says so); delete account needs the password and ends on sign-in with no local state; public parent shell has Family, Account and Support only, every family section URL lands on Family; family unchanged (main sections, no delete, Rush plan, Zinc cents); Privacy and Help in Support (public) and the Guide (family), never the locked Parent access screen or a child screen; /privacy.html and /support.html are the static pages; no page errors')
 } finally { await browser.close() }

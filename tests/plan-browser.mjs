@@ -30,7 +30,7 @@ try {
     const { chicagoDate } = await import('/src/lib/wallet.js')
     localStorage.setItem('fixture:plan:rush:' + chicagoDate(), JSON.stringify(receipts))
   }, receipts)
-  await page.goto(`${base}/parent`)
+  await page.goto(`${base}/parent/family`)
   await page.evaluate(() => localStorage.clear()); await page.reload()
   await seed([10, 10, 10])
   await page.getByRole('button', { name: /^Rush/ }).click()
@@ -47,9 +47,10 @@ try {
   const unlock = async () => {
     await page.getByLabel('Parent password').fill('test-parent-password')
     await page.getByRole('button', { name: 'Unlock parent controls' }).click()
-    await page.getByRole('heading', { name: 'Family profiles' }).waitFor()
+    await page.getByRole('heading', { name: 'Today', exact: true }).waitFor()
   }
   await page.getByRole('link', { name: 'Parent', exact: true }).click(); await unlock()
+  await page.getByRole('navigation', { name: 'Parent sections' }).getByRole('link', { name: 'Plan' }).click()
   await page.getByRole('heading', { name: 'Daily plans' }).waitFor()
   assert.equal(await page.getByRole('button', { name: 'Edit Zinc’s plan' }).count(), 0, 'free-choice children have no plan')
   await page.getByRole('button', { name: 'Edit Rush’s plan' }).click()
@@ -78,6 +79,7 @@ try {
   assert.match(await editor.getByTestId('today-Rush-7').innerText(), /Build a block tower/)
 
   // Back to Rush: the skipped step does not count, any order opens the cards.
+  await page.getByRole('navigation', { name: 'Parent sections' }).getByRole('link', { name: 'Family' }).click()
   await page.getByRole('button', { name: /^Rush/ }).click()
   await page.getByTestId('plan-progress').waitFor()
   assert.equal(await page.getByTestId('plan-progress').innerText(), '3 of 7 done')

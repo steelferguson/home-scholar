@@ -6,6 +6,10 @@
   "skills": [
     "div.concept.group"
   ],
+  "glossary": {
+    "divide": "to share into equal groups",
+    "dividing": "sharing into equal groups"
+  },
   "steps": [
     {
       "type": "text",

@@ -7,6 +7,15 @@
   "skills": [
     "sci.matter.properties"
   ],
+  "glossary": {
+    "matter": "anything that takes up space, like a rock, water or air",
+    "properties": "words that tell what a thing is like, such as its color, size or feel",
+    "texture": "how something feels when you touch it",
+    "flexible": "able to bend without breaking",
+    "rigid": "stiff and hard to bend",
+    "compare": "to look at how things are alike and different",
+    "senses": "seeing, hearing, smelling, tasting and touching"
+  },
   "steps": [
     {
       "type": "text",
@@ -89,6 +98,7 @@
       ],
       "answer": 0,
       "explain": "A pillow squishes when you press it.",
+      "hint": "Which one would squish if you squeeze it?",
       "skill": "sci.matter.properties",
       "say": "Which one is soft? a pillow. a rock. a spoon."
     },
@@ -166,6 +176,7 @@
       ],
       "answer": 1,
       "explain": "Rough tells how it feels. Red is a color and round is a shape.",
+      "hint": "Texture is how it feels when you touch it.",
       "skill": "sci.matter.properties",
       "say": "Which word tells about texture? red. rough. round."
     },
@@ -179,6 +190,7 @@
       ],
       "answer": 2,
       "explain": "Red is the color. Hard tells how it feels. Round tells its shape.",
+      "hint": "Color is what you see, like blue or green.",
       "skill": "sci.matter.properties",
       "say": "Sam has a ball that is red, hard and round. Which word tells its color? hard. round. red."
     },

@@ -5,6 +5,8 @@ import { planRpc } from './fixtures/daily-plan'
 import { skillRpc } from './fixtures/skills'
 import { engagementRpc, workItemsFrom } from './fixtures/engagement'
 import { reportRpc } from './fixtures/report'
+import { wordTapRpc } from './fixtures/word-taps'
+import { checkpointRpc } from './fixtures/checkpoint'
 // localStorage fixture:account = "stranger" (then reload) signs in a public
 // account: one child, Sam, and only the free courses (setup_public_access.sql).
 // "newcomer" is a brand-new public account with no profiles yet.
@@ -22,7 +24,7 @@ if (stranger) courses.push(
   { id: 'spanish-easy', slug: 'spanish-easy', title: 'Easy Spanish', audience: 'kids' })
 const freeCourseIds = courses.filter(c => FREE_SLUGS.includes(c.slug)).map(c => c.id)
 const freeLesson = id => lessons.some(l => l.id === id && freeCourseIds.includes(l.course_id))
-const FAMILY_ONLY_RPCS = ['award_wallet', 'daily_plan', 'finish_daily_step', 'plan_template', 'save_plan_template', 'set_plan_any_order', 'skip_plan_step', 'rebuild_today_plan']
+const FAMILY_ONLY_RPCS = ['award_wallet', 'child_word_taps', 'daily_plan', 'finish_daily_step', 'plan_template', 'save_plan_template', 'set_plan_any_order', 'skip_plan_step', 'rebuild_today_plan']
 // Every table and rpc touched since localStorage was cleared, so a test can
 // prove a screen never loaded one (fixture:touched).
 const touch = name => {
@@ -88,18 +90,37 @@ export const supabase = {
       return { data: profiles.filter(p => p.role === 'child').map(p => ({ profile_id: p.id, balance: rows.filter(r => r.profile_id === p.id).reduce((sum, r) => sum + r.cents, 0), earned_today: today(p.id), cap: 50 })) }
     }
     // Engagement RPCs mirror scripts/setup_engagement.sql (tests/fixtures/engagement.js).
+    const tapped = wordTapRpc(name, args) // scripts/setup_word_taps.sql
+    if (tapped) return tapped
     const engaged = engagementRpc(name, args)
     if (engaged) return engaged
+    const checked = checkpointRpc(name, args)
+    if (checked) return checked
     // Skill RPCs mirror scripts/setup_skills.sql (tests/fixtures/skills.js).
     const reported = reportRpc(name, args)
     if (reported) return reported
     const skilled = skillRpc(name, args)
     if (skilled) return skilled
+    // Check-up runs (scripts/setup_checkpoints.sql), only when a test stores some.
+    if (name === 'checkpoint_runs_for' && localStorage.getItem('fixture:checkpoint_runs')) return { data: JSON.parse(localStorage.getItem('fixture:checkpoint_runs')).filter(run => run.profile_id === args.p_profile_id) }
     // Daily plan RPCs mirror scripts/daily_plan_v2.sql (tests/fixtures/daily-plan.js).
     const planned = await planRpc(name, args, kind => kind
       ? supabase.rpc('award_wallet', { p_profile_id: args.p_profile_id, p_lesson_id: args.p_lesson_id, p_kind: kind })
       : { earnedToday: today(args.p_profile_id) })
     if (planned) return planned
+    // Check-up runs (scripts/setup_checkpoints.sql): localStorage 'fixture:checkpoint_runs:<child>', none by default.
+    if (name === 'checkpoint_runs_for') return { data: JSON.parse(localStorage.getItem(`fixture:checkpoint_runs:${args.p_profile_id}`) || '[]') }
+    if (name === 'apply_placement') {
+      for (const id of ['rush', 'zinc']) {
+        const runKey = `fixture:checkpoint_runs:${id}`, runs = JSON.parse(localStorage.getItem(runKey) || '[]')
+        const run = runs.find(r => r.id === args.p_run_id)
+        if (!run) continue
+        Object.assign(run, { applied: true, applied_at: new Date().toISOString() })
+        localStorage.setItem(runKey, JSON.stringify(runs))
+        return { data: (run.outcome?.skills || []).map(s => ({ skill_id: s.skill, changed: true })) }
+      }
+      return { error: { message: 'Check-up not found' } }
+    }
     if (name === 'award_wallet') {
       const paid = rows.some(r => r.profile_id === args.p_profile_id && r.lesson_id === args.p_lesson_id && r.kind === 'lesson')
       const result = awardCents({ kind: args.p_kind, alreadyPaidLesson: args.p_kind === 'lesson' && paid, earnedToday: today(args.p_profile_id) })

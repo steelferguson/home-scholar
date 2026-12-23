@@ -46,6 +46,9 @@ function contentUrlFor(content) {
   return URL.createObjectURL(new Blob([JSON.stringify(content)], { type: 'application/json' }))
 }
 
+// Any lesson opens straight from the URL too: /preview.html?lesson=math-ideas/lesson_01
+const lessonFromUrl = () => LESSONS.find(l => l.key === new URLSearchParams(window.location.search).get('lesson')) || null
+
 // Math sets keep per-fact stats in memory here (fast days count per real day).
 function useMemoryFactStats() {
   const [stats, setStats] = useState({})
@@ -58,7 +61,7 @@ function useMemoryFactStats() {
 
 function Preview() {
   const mathStats = useMemoryFactStats()
-  const [selected, setSelected] = useState(skillFromUrl)
+  const [selected, setSelected] = useState(() => skillFromUrl() || lessonFromUrl())
   const [gallery, setGallery] = useState(false)
   const [review, setReview] = useState(false)
   const [arcade, setArcade] = useState(false)
@@ -162,7 +165,7 @@ function Preview() {
         {roundResult ? (
           <div className="text-center text-white pt-16">
             <p className="text-4xl font-black mb-2">Round done!</p>
-            <p className="text-2xl">{roundResult.correct}/{roundResult.total} — +{roundResult.coins} 🪙</p>
+            <p className="text-2xl">{roundResult.correct}/{roundResult.total}, +{roundResult.coins} 🪙</p>
           </div>
         ) : (
           <QuestionRound

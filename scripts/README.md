@@ -62,7 +62,11 @@ later script). Everything else is safe to re-run.
   its table go back to NULL). The Course page and the path stay in `lesson_number` order.
 - **`setup_engagement.sql` after `daily_plan_v2.sql`, `setup_skills.sql`,
   `setup_review.sql` and `setup_reading.sql`.** `setup_reports.sql` after
-  `daily_plan_v2.sql` (and `setup_skills.sql`).
+  `daily_plan_v2.sql` (and `setup_skills.sql`). `setup_word_taps.sql` after
+  `daily_plan_v2.sql`.
+- **`setup_semester.sql` after `setup_reports.sql`**, and again after any
+  re-run of it: it replaces `child_settings_get()` and `child_settings_set()`
+  with versions that also know the semester dates.
 - **`free_choice.sql` needs the family's profiles** (Rush and Zinc) to exist
   the first time, and `seed_jett_courses.sql` needs Rush. On a fresh database,
   sign in and add the children on the parent page before running them. Once
@@ -142,31 +146,33 @@ content first, so every `content_url` the seeds add already loads.
 12. `setup_investigation_log.sql` - science log work items
 13. `setup_engagement.sql` - streaks, weekly quest, reading log, fluency
 14. `setup_reports.sql` - reports, child settings, screen time
-15. `setup_cog.sql` - Mind Quest progress
-16. `seed_math_facts_2.sql`
-17. `seed_math_ideas.sql`
-18. `seed_math_ideas_2.sql`
-19. `seed_math_practice.sql`
-20. `seed_math_practice_2.sql` - math practice 51 to 85
-21. `seed_reading.sql`
-22. `seed_reading_2.sql`
-23. `seed_reading_3.sql`
-24. `seed_reading_4.sql`
-25. `seed_reading_5.sql`
-26. `seed_reading_6.sql` - passages 91 to 120
-27. `seed_reading_skills.sql` - Reading Detective
-28. `seed_word_work.sql`
-29. `seed_grammar_writing.sql`
-30. `seed_grammar_writing_2.sql` - grammar 19 to 36, writing 37 to 42, Grammar Ideas
-31. `seed_science.sql`
-32. `seed_social.sql`
-33. `seed_science_social_practice.sql` - Science Practice, Social Studies Practice
-34. `seed_enrichment.sql`
-35. `seed_checkups.sql`
-36. `setup_plan_order.sql` - where appended lessons come in the plan
-37. `seed_communication_course.sql` - adult course (README: in progress)
-38. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
-39. `setup_account_deletion.sql` - delete account; follow the four steps in its header first (it refuses to install while `family_accounts` is empty)
+15. `setup_semester.sql` - semester dates for the Progress section (after `setup_reports.sql`)
+16. `setup_word_taps.sql` - words he tapped to hear
+17. `setup_cog.sql` - Mind Quest progress
+18. `seed_math_facts_2.sql`
+19. `seed_math_ideas.sql`
+20. `seed_math_ideas_2.sql`
+21. `seed_math_practice.sql`
+22. `seed_math_practice_2.sql` - math practice 51 to 85
+23. `seed_reading.sql`
+24. `seed_reading_2.sql`
+25. `seed_reading_3.sql`
+26. `seed_reading_4.sql`
+27. `seed_reading_5.sql`
+28. `seed_reading_6.sql` - passages 91 to 120
+29. `seed_reading_skills.sql` - Reading Detective
+30. `seed_word_work.sql`
+31. `seed_grammar_writing.sql`
+32. `seed_grammar_writing_2.sql` - grammar 19 to 36, writing 37 to 42, Grammar Ideas
+33. `seed_science.sql`
+34. `seed_social.sql`
+35. `seed_science_social_practice.sql` - Science Practice, Social Studies Practice
+36. `seed_enrichment.sql`
+37. `seed_checkups.sql`
+38. `setup_plan_order.sql` - where appended lessons come in the plan
+39. `seed_communication_course.sql` - adult course (README: in progress)
+40. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
+41. `setup_account_deletion.sql` - delete account; follow the four steps in its header first (it refuses to install while `family_accounts` is empty)
 
 ## B. A fresh database
 
@@ -194,39 +200,41 @@ content first, so every `content_url` the seeds add already loads.
 22. `setup_investigation_log.sql`
 23. `setup_engagement.sql`
 24. `setup_reports.sql`
-25. `setup_cog.sql`
-26. `seed_math_facts_2.sql`
-27. `seed_math_ideas.sql`
-28. `seed_math_ideas_2.sql`
-29. `seed_math_practice.sql`
-30. `seed_math_practice_2.sql`
-31. `seed_reading.sql`
-32. `seed_reading_2.sql`
-33. `seed_reading_3.sql`
-34. `seed_reading_4.sql`
-35. `seed_reading_5.sql`
-36. `seed_reading_6.sql`
-37. `seed_reading_skills.sql`
-38. `seed_word_work.sql`
-39. `seed_grammar_writing.sql`
-40. `seed_grammar_writing_2.sql`
-41. `seed_science.sql`
-42. `seed_social.sql`
-43. `seed_science_social_practice.sql`
-44. `seed_enrichment.sql`
-45. `seed_checkups.sql`
-46. `setup_plan_order.sql`
-47. `seed_communication_course.sql`
-48. `seed_ai_systems_design.sql`
-49. `seed_coding_with_ai.sql`
-50. `seed_llm_training_scale.sql`
-51. `seed_mle_coding_refresh.sql`
-52. `seed_pipeline_craft.sql`
-53. `seed_practical_python.sql`
-54. `seed_pytorch_speedrun.sql`
-55. `seed_reddit_coding.sql`
-56. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
-57. `setup_account_deletion.sql` - needs the family account row from step 7
+25. `setup_semester.sql`
+26. `setup_word_taps.sql`
+27. `setup_cog.sql`
+28. `seed_math_facts_2.sql`
+29. `seed_math_ideas.sql`
+30. `seed_math_ideas_2.sql`
+31. `seed_math_practice.sql`
+32. `seed_math_practice_2.sql`
+33. `seed_reading.sql`
+34. `seed_reading_2.sql`
+35. `seed_reading_3.sql`
+36. `seed_reading_4.sql`
+37. `seed_reading_5.sql`
+38. `seed_reading_6.sql`
+39. `seed_reading_skills.sql`
+40. `seed_word_work.sql`
+41. `seed_grammar_writing.sql`
+42. `seed_grammar_writing_2.sql`
+43. `seed_science.sql`
+44. `seed_social.sql`
+45. `seed_science_social_practice.sql`
+46. `seed_enrichment.sql`
+47. `seed_checkups.sql`
+48. `setup_plan_order.sql`
+49. `seed_communication_course.sql`
+50. `seed_ai_systems_design.sql`
+51. `seed_coding_with_ai.sql`
+52. `seed_llm_training_scale.sql`
+53. `seed_mle_coding_refresh.sql`
+54. `seed_pipeline_craft.sql`
+55. `seed_practical_python.sql`
+56. `seed_pytorch_speedrun.sql`
+57. `seed_reddit_coding.sql`
+58. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
+59. `setup_account_deletion.sql` - needs the family account row from step 7
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.

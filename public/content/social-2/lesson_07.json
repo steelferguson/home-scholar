@@ -6,6 +6,12 @@
   "skills": [
     "soc.civ.rules-laws"
   ],
+  "glossary": {
+    "consequence": "what happens because of something you did",
+    "government": "the people who make the laws and run a town, state or country",
+    "laws": "rules that everyone in a place must follow",
+    "leaders": "the people others follow, who help them decide"
+  },
   "steps": [
     {
       "type": "text",

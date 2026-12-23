@@ -5,6 +5,7 @@ import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
 const require = createRequire(process.argv[2] || import.meta.url)
 const { chromium } = require('playwright')
+const base = process.env.BASE_URL || 'http://127.0.0.1:5191'
 const shots = process.env.SCREENSHOT_DIR || '/private/tmp'
 const browser = await chromium.launch({ headless: true, channel: 'chrome' })
 try {
@@ -12,7 +13,7 @@ try {
   await context.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort())
   const page = await context.newPage()
   const errors = []; page.on('pageerror', error => errors.push(error.message))
-  await page.goto('http://127.0.0.1:5191/parent')
+  await page.goto(`${base}/parent/family`)
   await page.evaluate(() => localStorage.clear()); await page.reload()
   await page.getByRole('button', { name: /^Rush/ }).click()
   await page.getByRole('link', { name: 'Start' }).click()

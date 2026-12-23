@@ -6,6 +6,10 @@
   "skills": [
     "soc.hist.time-words"
   ],
+  "glossary": {
+    "present": "the time that is happening now",
+    "future": "the time that has not happened yet"
+  },
   "steps": [
     {
       "type": "text",

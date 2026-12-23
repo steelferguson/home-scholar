@@ -2,9 +2,10 @@
 // sheets, spelling, handwriting, reading and the weekly plan, as clean US
 // Letter pages. Settings live in the URL and every generated sheet carries a
 // sheet number (its seed), so the same sheet can be printed again.
-// Lazy-loaded from App.jsx; the parent lock is checked there.
+// A lazy section of the parent page (family/shell/ParentShell.jsx), which
+// holds the parent lock and the page around it.
 import { useCallback, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
 import { useFamily } from '../hooks/useFamily'
 import { useQuery } from '../hooks/useQuery'
@@ -240,11 +241,11 @@ export default function Printables() {
     body = plan.loading ? <p role="status">Loading the plan…</p> : <PlanSheet name={child?.name} slots={plan.data?.slots || DEFAULT_PLAN} names={plan.data?.names || COURSE_NAMES} />
   }
 
-  return <main className="print-root">
+  return <div className="print-root">
     <div className="print-controls">
       <div className="pc-row" style={{ justifyContent: 'space-between' }}>
         <h1>Printables</h1>
-        <div className="pc-row"><Link className="pc-link" to="/parent">Back to parent page</Link><button type="button" className="pc-primary" onClick={() => window.print()}>Print</button></div>
+        <div className="pc-row"><button type="button" className="pc-primary" onClick={() => window.print()}>Print</button></div>
       </div>
       <div className="pc-tabs" role="group" aria-label="Kind of sheet">
         {SHEETS.map(s => <button key={s.id} type="button" aria-pressed={sheet === s.id} onClick={() => setParams(s.id === 'math' ? {} : { sheet: s.id }, { replace: true })}>{s.label}</button>)}
@@ -253,5 +254,5 @@ export default function Printables() {
       <p className="pc-note">Prints on US Letter in black and white. In the print dialog choose 100% scale (or "Actual size"). Answer keys and the grown-up's pages come last.</p>
     </div>
     <div className="print-sheets" data-sheet={sheet}>{body}</div>
-  </main>
+  </div>
 }

@@ -18,7 +18,7 @@ const SCRIPT = 'setup_account_deletion.sql'
 const JULY = ['setup_profiles.sql', 'setup_learning_plans.sql']
 // The brief's list: the derived list must hold every one of these.
 const BRIEF_TABLES = ['profiles', 'course_assignments', 'user_progress', 'player_state', 'quiz_results', 'work_items', 'reading_responses', 'cog_progress',
-  'skill_progress', 'skill_events', 'child_daily_steps', 'free_choice_completions', 'checkpoint_runs', 'engagement_badges', 'fluency_checks', 'child_settings']
+  'skill_progress', 'skill_events', 'child_daily_steps', 'free_choice_completions', 'checkpoint_runs', 'engagement_badges', 'fluency_checks', 'child_settings', 'word_taps']
 // One row for an account's child: [sql, args] from (user, child, lesson, course, deck).
 const SEEDS = {
   course_assignments: (u, c, l, course) => [`insert into course_assignments(profile_id, course_id) values ($1, $2)`, [c, course]],
@@ -36,6 +36,7 @@ const SEEDS = {
   engagement_badges: (u, c) => [`insert into engagement_badges(profile_id, week_start) values ($1, date_trunc('week', now())::date)`, [c]],
   fluency_checks: (u, c) => [`insert into fluency_checks(profile_id, school_day, seconds, words_read, errors, wcpm, accuracy) values ($1, current_date, 60, 50, 0, 50, 100)`, [c]],
   child_settings: (u, c) => [`insert into child_settings(profile_id) values ($1)`, [c]],
+  word_taps: (u, c, l) => [`insert into word_taps(profile_id, word, lesson_id, school_day) values ($1, 'cat', $2, current_date)`, [c, l]],
   daily_plan_templates: (u, c) => [`insert into daily_plan_templates(profile_id, position, kind) values ($1, 1, 'offline')`, [c]],
   free_choice_profiles: (u, c) => [`insert into free_choice_profiles(profile_id) values ($1)`, [c]],
   flashcard_progress: (u, c, l, course, deck) => [`insert into flashcard_progress(profile_id, deck_id, card_key) values ($1, $2, '1+1')`, [c, deck]],

@@ -72,8 +72,9 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice, exi
     setReceipt(null)
     setFinishError(false)
   }
+  // Resolves to false when the save failed (the kid player offers another try).
   const handleMarkComplete = async () => {
-    if (!lesson || saving) return
+    if (!lesson || saving) return undefined
     setSaving(true)
     try {
       if (freeFinish) {
@@ -90,7 +91,8 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice, exi
         setReceipt({ ...earned, lessonId: lesson.id })
         setFinishError(false)
       } else await markComplete(lesson.id)
-    } catch { setFinishError(true) }
+      return true
+    } catch { setFinishError(true); return false }
     finally { setSaving(false) }
   }
 

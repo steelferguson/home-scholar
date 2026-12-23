@@ -7,6 +7,10 @@
   "skills": [
     "sci.earth.sun"
   ],
+  "glossary": {
+    "sunscreen": "a lotion that keeps the sun from burning your skin",
+    "closest": "the nearest one"
+  },
   "steps": [
     {
       "type": "text",

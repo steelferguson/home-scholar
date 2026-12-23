@@ -4,6 +4,7 @@ import StepRenderer from './StepRenderer'
 import KidLessonPlayer from './KidLessonPlayer'
 import { lessonSteps } from './activity'
 import { useFamily } from '../../hooks/useFamily'
+import { useWordTapLog } from '../../hooks/useWordTapLog'
 
 // Kid lessons report quiz results to the skill map (docs/SKILLS.md). Loaded on
 // demand so /preview.html (no family, no Supabase settings) never loads the client.
@@ -23,7 +24,9 @@ async function saveInvestigation(profileId, lessonId, activity, fields) {
 
 export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onSaveStep, onMarkComplete, onExit }) {
   const { content, error } = useLessonContent(lesson.content_url)
-  const profileId = useFamily()?.active?.id
+  const active = useFamily()?.active
+  const profileId = active?.id
+  const onHear = useWordTapLog(active, lesson.id)
   const [stepIndex, setStepIndex] = useState(0)
   const restoredRef = useRef(false)
   const [logSaved, setLogSaved] = useState(false)
@@ -114,7 +117,10 @@ export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onS
         goTo={goTo}
         isCompleted={isCompleted}
         onMarkComplete={onMarkComplete}
+        memoryKey={profileId ? `kid-lesson:${profileId}:${lesson.id}` : null}
         onExit={onExit}
+        glossary={content.glossary}
+        onHear={onHear}
         onSkillResults={results => reportSkills(profileId, lesson.id, results)}
         log={{
           saved: logSaved,

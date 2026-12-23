@@ -6,6 +6,16 @@
   "skills": [
     "soc.hist.holidays"
   ],
+  "glossary": {
+    "Mexico": "the country just south of Texas",
+    "presidents": "the leaders of a country",
+    "Juneteenth": "June 19, the day the last enslaved people in Texas learned they were free",
+    "memorial": "something that helps us remember people who died",
+    "veterans": "people who served in the military",
+    "military": "the people trained to protect a country",
+    "enslaved": "owned by another person and made to work, with no freedom",
+    "celebrate": "to do something special for a happy day"
+  },
   "steps": [
     {
       "type": "text",

@@ -6,6 +6,12 @@
   "skills": [
     "soc.hist.timelines"
   ],
+  "glossary": {
+    "timeline": "a line that shows when things happened, in order",
+    "timelines": "lines that show when things happened, in order",
+    "history": "the story of what happened long ago",
+    "event": "something that happens"
+  },
   "steps": [
     {
       "type": "text",

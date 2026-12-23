@@ -7,6 +7,12 @@
   "skills": [
     "comp.key_details"
   ],
+  "glossary": {
+    "detective": "a person who looks for clues to find out what happened",
+    "proof": "something that shows an answer is true",
+    "text": "the words on the page",
+    "action": "something a person does"
+  },
   "steps": [
     {
       "type": "text",
@@ -30,6 +36,7 @@
       ],
       "answer": 0,
       "explain": "Where asks for a place, like a park or a kitchen.",
+      "hint": "Think: \"Where are my shoes?\" What would you say?",
       "skill": "comp.key_details"
     },
     {
@@ -77,6 +84,7 @@
       ],
       "answer": 0,
       "explain": "Why asks for a reason. Look for because or so.",
+      "hint": "The answer to this question word often starts with because.",
       "skill": "comp.key_details"
     },
     {
@@ -90,6 +98,7 @@
       ],
       "answer": 2,
       "explain": "When asks for a time. At night is a time. Over the field is a place.",
+      "hint": "When asks for a time.",
       "skill": "comp.key_details"
     },
     {
@@ -103,6 +112,7 @@
       ],
       "answer": 2,
       "explain": "Where asks for a place: over the field.",
+      "hint": "Where asks for a place.",
       "skill": "comp.key_details"
     },
     {
@@ -116,6 +126,7 @@
       ],
       "answer": 0,
       "explain": "The text tells the reason: to hunt for mice. It never says it is cold.",
+      "hint": "Why asks for a reason. What does the owl want?",
       "skill": "comp.key_details"
     },
     {
