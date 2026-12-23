@@ -3,7 +3,7 @@
 // the child lands on the course dashboard with only the free courses; a Math
 // Facts set earns 10 coins, a repeat 5, and a Spanish Quest round only its own
 // game coins. A brand-new public account adds a child by nickname with the free
-// courses ticked, and the sign-up view shows the privacy line. Delete account needs the password and ends on sign-in. The parent page (never a child screen) links Privacy and Help, and both static pages load. Then the mirror for the family account (no delete): Rush on the plan page,
+// courses ticked, the sign-in view sends one neutral "Forgot password?" link, and the sign-up view shows the privacy line. Delete account needs the password and ends on sign-in. The parent page (never a child screen) links Privacy and Help, and both static pages load. Then the mirror for the family account (no delete): Rush on the plan page,
 // Zinc's wallet card and cents. The fixture mirrors setup_public_access.sql and
 // the public branch of finish_free_choice() (tests/profile-backend.js).
 // Usage: node tests/profiles-serve.mjs & node tests/public-browser.mjs [/abs/path/package.json with playwright]
@@ -239,7 +239,22 @@ try {
   await page.getByRole('button', { name: 'Sign out of family account' }).click()
   await page.getByRole('heading', { name: 'Sign in' }).waitFor()
   assert.equal(await page.getByText('By creating an account').count(), 0)
+  // Forgot password? on the sign-in view: the same setup link as the parent page, one neutral reply.
+  const resetEmails = () => page.evaluate(() => JSON.parse(localStorage.getItem('fixture:reset-emails') || '[]'))
+  await page.getByRole('button', { name: 'Forgot password?' }).click()
+  await page.getByRole('alert').filter({ hasText: 'Enter your email first.' }).waitFor()
+  assert.deepEqual(await resetEmails(), [], 'no email typed: nothing sent')
+  await page.getByLabel('Email').fill('parent@example.test')
+  await page.getByRole('button', { name: 'Forgot password?' }).click()
+  await page.getByRole('status').filter({ hasText: 'If that email has an account, we sent a link to reset your password.' }).waitFor()
+  assert.deepEqual(await resetEmails(), [['parent@example.test', { redirectTo: `${base}/` }]], 'one reset with the typed email and the root callback')
+  await page.screenshot({ path: `${shots}/home-scholar-forgot-password.png`, fullPage: true })
+  await page.evaluate(() => localStorage.setItem('fixture:fail-reset', '1'))
+  await page.getByRole('button', { name: 'Forgot password?' }).click()
+  await page.getByRole('alert').filter({ hasText: 'We couldn’t send the link. Please try again.' }).waitFor()
+  await page.evaluate(() => localStorage.removeItem('fixture:fail-reset'))
   await page.getByRole('button', { name: 'Sign up', exact: true }).click()
+  assert.equal(await page.getByRole('button', { name: 'Forgot password?' }).count(), 0, 'not on the sign-up view')
   await page.getByRole('heading', { name: 'Create an account' }).waitFor()
   assert.equal(await page.getByText('By creating an account you agree to our Privacy Policy.').innerText(), 'By creating an account you agree to our Privacy Policy.')
   assert.equal(await page.getByRole('link', { name: 'Privacy Policy' }).getAttribute('href'), '/privacy.html')
@@ -312,5 +327,5 @@ try {
   }
 
   assert.deepEqual(errors, [])
-  console.log('PASS: public account sees no money, wallet, plan, printables, reports, check-ups or review queue; child lands on free courses; Math Facts +10 then +5 coins; Spanish Quest only its own round coins; a public parent set saves unpaid; no wallet or plan loads; a new public family adds children by nickname with the five free courses ticked and can change them; sign-up shows the privacy line; delete account needs the password and ends on sign-in with no local state; family unchanged (no delete, Rush plan, Zinc cents); Privacy and Help on both parent pages, never a child screen; /privacy.html and /support.html are the static pages; no page errors')
+  console.log('PASS: public account sees no money, wallet, plan, printables, reports, check-ups or review queue; child lands on free courses; Math Facts +10 then +5 coins; Spanish Quest only its own round coins; a public parent set saves unpaid; no wallet or plan loads; a new public family adds children by nickname with the five free courses ticked and can change them; sign-up shows the privacy line; Forgot password? sends one neutral reset link (empty email sends nothing, failure says so); delete account needs the password and ends on sign-in with no local state; family unchanged (no delete, Rush plan, Zinc cents); Privacy and Help on both parent pages, never a child screen; /privacy.html and /support.html are the static pages; no page errors')
 } finally { await browser.close() }

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { supabase } from '../supabaseClient'
-import { createAuthStore } from '../lib/authStore'
+import { createAuthStore, sendParentPasswordLink } from '../lib/authStore'
 
 // Subscribe during module initialization, before the recovery callback can finish.
 const store = createAuthStore(supabase)
@@ -15,6 +15,7 @@ export function useAuth() {
     signUpWithEmail: (email, password) => supabase.auth.signUp({ email, password }),
     signInWithGoogle: () => supabase.auth.signInWithOAuth({ provider: 'google' }),
     signOut: () => supabase.auth.signOut(),
+    sendPasswordResetLink: email => sendParentPasswordLink(supabase, email, window.location.origin),
     setRecoveryPassword: store.setRecoveryPassword,
     cancelRecovery: store.cancelRecovery,
   }

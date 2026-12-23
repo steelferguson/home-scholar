@@ -40,6 +40,12 @@ export const supabase = {
       return { data: { user, session: { user } } }
     },
     signOut: async () => { listeners.forEach(fn => fn('SIGNED_OUT', null)); return {} },
+    // Records each reset request in fixture:reset-emails; fixture:fail-reset makes the call reject like a network failure.
+    resetPasswordForEmail: async (email, options) => {
+      if (localStorage.getItem('fixture:fail-reset')) throw new TypeError('Failed to fetch')
+      localStorage.setItem('fixture:reset-emails', JSON.stringify([...JSON.parse(localStorage.getItem('fixture:reset-emails') || '[]'), [email, options]]))
+      return {}
+    },
   },
   // Mirrors award_wallet() and wallet_summary() from scripts/setup_wallet.sql.
   rpc: async (name, args = {}) => {

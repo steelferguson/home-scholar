@@ -79,9 +79,9 @@ function FamilyApp({ user, signOut }) {
 }
 
 export default function App() {
-  const { user, loading, signInWithEmail, signUpWithEmail, signInWithGoogle, signOut, recoveryUserId, setRecoveryPassword, cancelRecovery } = useAuth()
+  const { user, loading, signInWithEmail, signUpWithEmail, signInWithGoogle, sendPasswordResetLink, signOut, recoveryUserId, setRecoveryPassword, cancelRecovery } = useAuth()
   if (loading) return <div className="login-page" role="status"><Brand large /><p>Opening your learning space…</p></div>
   if (recoveryUserId) return <PasswordSetup onSave={setRecoveryPassword} onCancel={cancelRecovery} />
-  if (!user) return <Login onEmailSignIn={signInWithEmail} onEmailSignUp={signUpWithEmail} onGoogleSignIn={signInWithGoogle} />
+  if (!user) return <Login onEmailSignIn={signInWithEmail} onEmailSignUp={signUpWithEmail} onGoogleSignIn={signInWithGoogle} onForgotPassword={sendPasswordResetLink} />
   return <FamilyProvider key={user.id} user={user}><FamilyApp user={user} signOut={signOut} /></FamilyProvider>
 }
