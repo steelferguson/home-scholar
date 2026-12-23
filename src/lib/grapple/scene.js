@@ -77,15 +77,19 @@ export function sceneSvg(step, { view, steps, frame = frameFor(steps || [step]),
         for (const b of labels) {
           if (a === b) continue
           const dx = a.x - b.dot.x, dy = a.y - b.dot.y, d = Math.hypot(dx, dy) || 0.01
-          if (d < r + 10) { a.x += dx / d * (r + 10 - d); a.y += dy / d * (r + 10 - d) }
+          if (d < r + 16) { a.x += dx / d * (r + 16 - d); a.y += dy / d * (r + 16 - d) }
         }
         a.x = Math.min(Math.max(a.x, r + 3), width - r - 3); a.y = Math.min(Math.max(a.y, r + 3), height - r - 3)
       }
     }
+    // The body part gets a hollow yellow ring (it stays visible inside) and
+    // a solid line out to its number, so nobody reads the number's own spot
+    // as the thing being pointed at.
     for (const { dot, x, y } of labels) {
-      svg += `<line x1="${dot.x}" y1="${dot.y}" x2="${r1(x)}" y2="${r1(y)}" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>`
-        + `<line x1="${dot.x}" y1="${dot.y}" x2="${r1(x)}" y2="${r1(y)}" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>`
-        + `<circle cx="${dot.x}" cy="${dot.y}" r="5.5" fill="#FDE047" stroke="#1F2937" stroke-width="2.5"/>`
+      svg += `<line x1="${dot.x}" y1="${dot.y}" x2="${r1(x)}" y2="${r1(y)}" stroke="#1F2937" stroke-width="7" stroke-linecap="round"/>`
+        + `<line x1="${dot.x}" y1="${dot.y}" x2="${r1(x)}" y2="${r1(y)}" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>`
+        + `<circle cx="${dot.x}" cy="${dot.y}" r="12" fill="none" stroke="#1F2937" stroke-width="7"/>`
+        + `<circle cx="${dot.x}" cy="${dot.y}" r="12" fill="none" stroke="#FDE047" stroke-width="3.5"/>`
     }
     for (const { n, x, y } of labels) {
       svg += `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="#FDE047" stroke="#1F2937" stroke-width="2.5"/>`
