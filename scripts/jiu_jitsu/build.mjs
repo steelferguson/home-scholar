@@ -24,7 +24,8 @@ function moveSteps(move) {
 }
 
 function cardSteps(moves) {
-  const cards = moves.filter(m => m.card).map(m => ({ ...scene(m, m.steps[m.card.step] || m.steps[0]), q: m.card.q, a: m.card.a }))
+  // A card never shows the wrong or right badge: that would answer it.
+  const cards = moves.filter(m => m.card).map(m => ({ ...scene(m, m.steps[m.card.step] || m.steps[0]), verdict: undefined, q: m.card.q, a: m.card.a }))
   const out = []
   for (let i = 0; i < cards.length; i += 6) {
     const pile = cards.slice(i, i + 6)

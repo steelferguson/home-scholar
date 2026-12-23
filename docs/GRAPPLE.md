@@ -80,8 +80,8 @@ high it is (`0` level, `90` straight down). A step may carry its own `view`.
 A mark or arrow end is a point `[x, y, z]` or a body part: `blue.` or `red.`
 plus `head`, `chest`, `hips`, `lh`, `rh`, `le`, `re`, `lk`, `rk`, `lf`,
 `rf`, `lsh`, `rsh`, `lhip`, `rhip`. Marks are numbered in order and listed
-under the picture: a small dot sits on the body part and the number sits
-beside it on a short leader, so it never covers the hand or knee. Use at most
+under the picture: a hollow yellow ring sits on the body part and a line joins
+it to its number, so the number never covers the hand or knee. Use at most
 four per step.
 
 A step may carry `"zoom": { "at": "red.rh", "r": 0.45 }`: the picture then
@@ -128,7 +128,7 @@ arrows on the part that moves, and use close-ups only after a wide picture.
 
 ## The widgets
 
-A scene is `figures`, `marks`, `arrows`, `view`, `zoom` and `ghost`. A card and
+A scene is `figures`, `marks`, `arrows`, `view`, `zoom`, `ghost` and `verdict`. A card and
 a quiz are each one scene; a move is a list of them. With no `view` the
 widgets look from az -65, el 22 (`render.mjs` uses az -90, el 18), so give
 every move a `view`. A widget that cannot draw its content shows a note and

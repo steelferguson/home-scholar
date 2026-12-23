@@ -69,8 +69,11 @@ export function sceneSvg(step, { view, steps, frame = frameFor(steps || [step]),
     for (let pass = 0; pass < 12; pass++) {
       for (const a of labels) for (const b of labels) {
         if (a === b) continue
-        const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, gap = r * 2 + 6
-        if (d < gap) { const k = (gap - d) / 2 / d; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k }
+        let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy)
+        // Two labels on the very same spot get pushed apart along a fixed direction.
+        if (d < 1e-6) { dx = Math.cos(a.n); dy = Math.sin(a.n); d = 1 }
+        const gap = r * 2 + 6
+        if (d < gap) { const k = (gap - Math.min(d, gap)) / 2 / d; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k }
       }
       // A label keeps clear of the other marks' dots and stays inside the picture.
       for (const a of labels) {
