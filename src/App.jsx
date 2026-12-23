@@ -67,7 +67,7 @@ function FamilyApp({ user, signOut }) {
           <Route path="/parent" element={<ParentPage user={user} onSignOut={handleSignOut} />} />
           <Route path="/parent/print" element={<ParentPrint user={user} onSignOut={handleSignOut} />} />
           <Route path="/" element={planned ? <ChildPlan user={user} /> : <Dashboard user={user} />} />
-          <Route path="/path" element={<Path user={user} />} />
+          <Route path="/path" element={isFamily ? <Path user={user} /> : <Navigate to="/" replace />} />
           <Route path="/course/:slug" element={planned ? <ChildPlan user={user} /> : <Course user={user} />} />
           <Route path="/course/:slug/lesson/:number" element={planned ? <ChildPlan user={user} /> : <Lesson user={user} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
