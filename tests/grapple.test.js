@@ -85,6 +85,22 @@ test('the picture holds every step of a move at one zoom', () => {
   assert.doesNotMatch(sceneSvg(steps[0], { view: { az: 0, el: 90 }, steps }), /NaN/)
 })
 
+test('real photos and videos are checked before they are shown', () => {
+  const photo = { src: '/content/jiu-jitsu/photos/mount.jpg', caption: 'Mount.', credit: 'Someone, CC BY 2.0' }
+  const video = { id: 'YNhX_TOZUT8', title: 'Back control', by: 'A coach' }
+  assert.deepEqual(validateWidget('real-look', { photos: [photo], video }), [])
+  assert.deepEqual(validateWidget('real-look', { video }), [])
+  assert.match(validateWidget('real-look', {}).join(), /needs a photo or a video/)
+  // Only the app's own photo folder and a bare YouTube id get through.
+  assert.match(validateWidget('real-look', { photos: [{ ...photo, src: 'https://example.com/x.jpg' }] }).join(), /photo 1/)
+  assert.match(validateWidget('real-look', { photos: [{ ...photo, src: '/content/jiu-jitsu/photos/../../x.jpg' }] }).join(), /photo 1/)
+  assert.match(validateWidget('real-look', { photos: [{ ...photo, credit: '' }] }).join(), /photo 1/)
+  assert.match(validateWidget('real-look', { video: { ...video, id: 'x" onload="alert(1)' } }).join(), /video/)
+  assert.match(validateWidget('real-look', { video: { ...video, id: 'https://youtu.be/YNhX_TOZUT8' } }).join(), /video/)
+  assert.match(validateWidget('real-look', { video: { ...video, start: -5 } }).join(), /video/)
+  assert.equal(isGated({ type: 'widget', widget: 'real-look', props: { video }, goal: { type: 'seen-all' } }), false)
+})
+
 test('marks, badges and the belt', () => {
   const step = { figures: { blue: lying } }
   const view = { az: -65, el: 22 }

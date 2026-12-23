@@ -142,5 +142,14 @@ never holds Next.
 - `grapple-quiz`: `{ ...scene, question, choices, answer, explain }`. Goal
   `solved`. Marks stay hidden until the answer is right.
 
+- `real-look`: `{ photos: [{ src, caption, credit }], video: { id, title, by, start } }`.
+  The "See it for real" step: real photographs of the position and a real
+  coach teaching the move. Photos are files under
+  `public/content/jiu-jitsu/photos/`; a video is a bare YouTube id, shown as a
+  plain play tile until tapped (nothing loads from YouTube before that), then
+  played in YouTube's privacy-enhanced player, sandboxed so its links cannot
+  leave the app. It never holds Next. `scripts/jiu_jitsu/media.json` says which move
+  gets what, and `scripts/jiu_jitsu/MEDIA.md` lists every source and license.
+
 Drag the picture sideways to walk around it; Top view looks straight down;
 See through fades the partner, then you, then neither.

@@ -30,6 +30,14 @@ export function sceneSvg(step, { view, steps, frame = frameFor(steps || [step]),
   const m = frame.radius * 4, [x0, y0] = frame.center
   const mat = [[-m, -m], [m, -m], [m, m], [-m, m]].map(([dx, dy]) => at([x0 + dx, y0 + dy, 0]))
   let svg = `<polygon points="${mat.map(p => `${p.x},${p.y}`).join(' ')}" fill="#E8F0F7" stroke="#CBD8E4" stroke-width="2" stroke-linejoin="round"/>`
+  // Faint mat lines every half meter: they show which way is "along the mat",
+  // so a body lying down does not read as one standing up.
+  const span = Math.min(Math.ceil(frame.radius * 2) / 2 + 0.5, 3)
+  const gx = Math.round(x0 * 2) / 2, gy = Math.round(y0 * 2) / 2
+  for (let k = -span; k <= span + 1e-9; k += 0.5) {
+    const a = at([gx + k, gy - span, 0]), b = at([gx + k, gy + span, 0]), c = at([gx - span, gy + k, 0]), d = at([gx + span, gy + k, 0])
+    svg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#D9E5F0" stroke-width="1.5"/><line x1="${c.x}" y1="${c.y}" x2="${d.x}" y2="${d.y}" stroke="#D9E5F0" stroke-width="1.5"/>`
+  }
   // A see-through figure is drawn last, as one faded layer, so the body
   // behind it shows through.
   const faded = ghost && Object.hasOwn(solved, ghost) && Object.keys(solved).length > 1 ? ghost : null

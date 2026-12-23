@@ -34,10 +34,13 @@ _Last updated: 2026-12-23_
   to Rush; parents see it too): falling, standing up, the shrimp and bridge,
   the map of positions, escapes, guard, passing, staying on top, the arm
   locks and chokes that are legal for kids, takedowns, and flash card reviews
-  ending in one "What do I do when..." cheat sheet. No image files: every
-  picture is two posed figures (blue is you, red is your partner) drawn by
+  ending in one "What do I do when..." cheat sheet. Every move has a
+  drawn picture of two posed figures (blue is you, red is your partner) drawn by
   `src/lib/grapple/`, so a move plays step by step, the view turns by drag and
-  marks sit on the exact hand or knee. Sources are in each move file under
+  marks sit on the exact hand or knee. Most moves also have a "See it for real"
+  step: a credited real photograph and an embedded coach video (YouTube, chosen
+  by title and channel, not watched: `scripts/jiu_jitsu/MEDIA.md`; a parent
+  should watch each once). Sources are in each move file under
   `scripts/jiu_jitsu/moves/`; edit those and run
   `node scripts/jiu_jitsu/build.mjs`. See `docs/GRAPPLE.md`. A coach should
   skim it: it was built from published curricula, not checked by a black belt.
