@@ -28,6 +28,7 @@
       ],
       "answer": 0,
       "explain": "153 has the fewest hundreds. Then 315 and 351.",
+      "hint": "Look at the hundreds first. The number with the fewest hundreds goes first.",
       "skill": "pv.order",
       "say": "Least to greatest: 315, 153, 351"
     },
@@ -41,6 +42,7 @@
       ],
       "answer": 1,
       "explain": "280 has 8 tens, 208 has 0 tens, and 82 has no hundreds.",
+      "hint": "Start with the biggest number. Look at the hundreds, then the tens.",
       "skill": "pv.order",
       "say": "Greatest to least: 208, 280, 82"
     },
@@ -80,6 +82,7 @@
       ],
       "answer": 1,
       "explain": "350 is half way from 300 to 400.",
+      "hint": "How far is 350 from 300? How far is it from 400?",
       "skill": "pv.number_line",
       "say": "On a line from 300 to 400, where is 350?"
     },
@@ -114,6 +117,7 @@
       ],
       "answer": 2,
       "explain": "482 is more than 470 and less than 490.",
+      "hint": "It has to be more than 470 and also less than 490.",
       "skill": "pv.number_line",
       "say": "Which number is between 470 and 490?"
     },
@@ -122,6 +126,7 @@
       "question": "What number is half way between 40 and 60?",
       "answer": 50,
       "explain": "40, 50, 60. 50 is in the middle.",
+      "hint": "Hop by tens from 40 to 60. Where do you land first?",
       "skill": "pv.number_line",
       "say": "What number is half way between 40 and 60?"
     },
@@ -135,6 +140,7 @@
       ],
       "answer": 0,
       "explain": "950 has no thousand. 1,005 has no tens, 1,050 has 5 tens.",
+      "hint": "A number with no thousand is the smallest. Then look at the tens.",
       "skill": "pv.order",
       "say": "Least to greatest: 1,005, 950, 1,050"
     },

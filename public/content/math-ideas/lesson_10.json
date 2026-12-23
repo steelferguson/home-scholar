@@ -46,6 +46,7 @@
       ],
       "answer": 1,
       "explain": "8 - 5 = 3 uses 3, 5 and 8.",
+      "hint": "The three numbers must be 3, 5 and 8, with no other number.",
       "skill": "alg.fact-family",
       "say": "Which fact is in the 3, 5, 8 family?"
     },
@@ -89,6 +90,7 @@
       "question": "7 + 5 = 12. So 12 - 7 = ?",
       "answer": 5,
       "explain": "Same family! 12 - 7 = 5.",
+      "hint": "Use the fact you know. 7 and what make 12?",
       "skill": "alg.fact-family",
       "say": "7 + 5 = 12. So 12 - 7 = ?"
     },
@@ -103,6 +105,7 @@
       "question": "13 - 9 = ? Think: 9 + what = 13.",
       "answer": 4,
       "explain": "9 + 4 = 13, so 13 - 9 = 4.",
+      "hint": "Start at 9 and count up to 13. How many steps?",
       "skill": "alg.fact-family",
       "say": "13 - 9 = ? Think: 9 + what = 13."
     },
@@ -133,6 +136,7 @@
       ],
       "answer": 1,
       "explain": "9 + 6 = 15.",
+      "hint": "Start at 9 and count up to 15. How many steps?",
       "skill": "alg.fact-family",
       "say": "Which number is missing? 9 + __ = 15"
     },

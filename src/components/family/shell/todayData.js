@@ -37,16 +37,18 @@ export async function loadToday(client, children) {
     }),
     Promise.all(children.map(async ({ child, planned }) => {
       const none = { status: 'ready', data: null }
-      const [runs, week, lastWeek, checks, screen, engagement] = await Promise.all([
+      const [runs, week, lastWeek, checks, screen, engagement, facts, template] = await Promise.all([
         part(() => rpc(client, 'checkpoint_runs_for', child.id)),
         ...(planned ? [
           report(child.id, start), report(child.id, shiftWeek(start, -1)),
           part(() => rpc(client, 'fluency_checks_for', child.id)),
           part(() => rpc(client, 'child_screen_time_today', child.id)),
           loadEngagement(client, child.id),
-        ] : [none, none, none, none, null]),
+          // For the times tables suggestion: his skills, and whether the plan has them already (read only).
+          part(() => rpc(client, 'skill_progress_for', child.id)), part(() => rpc(client, 'plan_template', child.id)),
+        ] : [none, none, none, none, null, none, none]),
       ])
-      return { child, planned, runs, week, lastWeek, checks, screen, engagement }
+      return { child, planned, runs, week, lastWeek, checks, screen, engagement, facts, template }
     })),
   ])
   const parts = [review, ...rows.flatMap(r => [r.runs, r.week, r.lastWeek, r.checks])]

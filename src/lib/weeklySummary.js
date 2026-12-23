@@ -369,10 +369,9 @@ export function waitingList({ items = [], runs = [], fluency = [], today }) {
 //   courses     [{ slug, title, lessons: [{ id, lesson_number, title, lesson_type, plan_order }] }]
 //   done        { [lessonId]: 'YYYY-MM-DD' } finished lessons and the last day each was done
 //   planned     { [courseSlug]: 'YYYY-MM-DD' } the last day each course was in a plan
-//   retired     lesson ids a "once" slot no longer plans (skipped on an earlier day)
 //   reviews     [{ name, due }] mastered skills with a review date
 // Returns [{ day, steps: [{ kind, label, course, courseTitle, lesson, title, subject, everyDay }] }].
-export function previewDays({ slots = DEFAULT_PLAN, courses = [], done = {}, planned = {}, retired = [], reviews = [], readingStart = 0, days = [] }) {
+export function previewDays({ slots = DEFAULT_PLAN, courses = [], done = {}, planned = {}, reviews = [], readingStart = 0, days = [] }) {
   const bySlug = new Map(courses.filter(c => c.lessons?.length).map(c => [c.slug, c]))
   const finished = new Map(Object.entries(done)), lastPlanned = new Map(Object.entries(planned))
   const queue = list(reviews).filter(r => r.due).sort((a, b) => a.due.localeCompare(b.due))
@@ -434,7 +433,7 @@ export function previewDays({ slots = DEFAULT_PLAN, courses = [], done = {}, pla
       }
       if (!picked) continue
       const { course, lesson } = picked
-      if (c.once === true && (finished.has(lesson.id) || retired.includes(lesson.id))) continue
+      if (c.once === true && finished.has(lesson.id)) continue
       used.add(lesson.id)
       steps.push({ kind: slot.kind, label: slot.label || course.title, course: course.slug, courseTitle: course.title, lessonId: lesson.id, lesson: lesson.lesson_number,
         title: lesson.title, subject: subjectForCourse(course.slug), everyDay: slot.kind === 'course_lesson' && c.once !== true })
