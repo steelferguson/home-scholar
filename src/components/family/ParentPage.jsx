@@ -151,6 +151,6 @@ export default function ParentPage({ user, onSignOut }) {
     </>}
     {error && <p role="alert">{error}</p>}
     {active && <Link to="/" onClick={() => { if (active.role === 'child') store.lock() }}>Back to {active.name}’s courses</Link>}
-    <nav className="parent-links" aria-label="Privacy and help"><a className="quiet-button" href="/privacy.html">Privacy</a><a className="quiet-button" href="/support.html">Help</a></nav>
+    {unlocked && <nav className="parent-links" aria-label="Privacy and help"><a className="quiet-button" href="/privacy.html">Privacy</a><a className="quiet-button" href="/support.html">Help</a></nav>}
   </section></main>
 }

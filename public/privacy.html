@@ -30,11 +30,12 @@
 
   <h2>What we store</h2>
   <ul>
-    <li>The parent's email address and password. Our sign-in provider handles the password. We never see it.</li>
+    <li>The parent's email address and password. Our sign-in provider stores it in a scrambled form. We cannot read it.</li>
     <li>A nickname for each child, typed in the "Nickname" field.</li>
     <li>Which lessons each child has finished.</li>
     <li>Practice results, such as how many answers in a set were right, and how many days in a row a child has played.</li>
     <li>Coins each child has earned in the app.</li>
+    <li>Like any website, our hosting and database providers keep short-term technical logs, such as IP address and device type, to keep the service running and secure.</li>
   </ul>
   <p>If you sign in with Google on the website, Google tells our sign-in provider your email address so you can sign in.</p>
 
@@ -50,9 +51,9 @@
   <ul>
     <li>Supabase stores the database and handles sign-in, in the United States.</li>
     <li>Vercel hosts the app.</li>
-    <li>Cloudflare serves the audio files for lessons.</li>
+    <li>Cloudflare serves audio files for lessons that have audio.</li>
   </ul>
-  <p>The kids' Spanish game reads words aloud with your device's built-in text to speech. That runs on the device.</p>
+  <p>The Spanish game reads words aloud with your device's built-in text to speech. That runs on the device.</p>
 
   <h2>How long we keep it</h2>
   <p>We keep your data until you delete your account.</p>

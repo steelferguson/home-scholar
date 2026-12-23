@@ -3,7 +3,7 @@
 // the child lands on the course dashboard with only the free courses; a Math
 // Facts set earns 10 coins, a repeat 5, and a Spanish Quest round only its own
 // game coins. A brand-new public account adds a child by nickname with the free
-// courses ticked, the sign-in view sends one neutral "Forgot password?" link, and the sign-up view shows the privacy line. Delete account needs the password and ends on sign-in. The parent page (never a child screen) links Privacy and Help, and both static pages load. Then the mirror for the family account (no delete): Rush on the plan page,
+// courses ticked, the sign-in view sends one neutral "Forgot password?" link, and the sign-up view shows the privacy line. Delete account needs the password and ends on sign-in. The unlocked parent page (never the locked Parent access screen or a child screen) links Privacy and Help, and both static pages load. Then the mirror for the family account (no delete): Rush on the plan page,
 // Zinc's wallet card and cents. The fixture mirrors setup_public_access.sql and
 // the public branch of finish_free_choice() (tests/profile-backend.js).
 // Usage: node tests/profiles-serve.mjs & node tests/public-browser.mjs [/abs/path/package.json with playwright]
@@ -92,6 +92,7 @@ try {
   // Typed URLs: printables stays behind the parent lock; the path and a family course show nothing family.
   await page.goto(`${base}/parent/print`)
   await page.getByRole('heading', { name: 'Parent access' }).waitFor()
+  assert.deepEqual(await helpLinks(), [0, 0], 'the locked Parent access screen has no Privacy or Help link')
   await page.getByLabel('Parent password').fill('test-parent-password')
   await page.getByRole('button', { name: 'Unlock parent controls' }).click()
   await page.getByRole('heading', { name: 'Family profiles' }).waitFor()
@@ -327,5 +328,5 @@ try {
   }
 
   assert.deepEqual(errors, [])
-  console.log('PASS: public account sees no money, wallet, plan, printables, reports, check-ups or review queue; child lands on free courses; Math Facts +10 then +5 coins; Spanish Quest only its own round coins; a public parent set saves unpaid; no wallet or plan loads; a new public family adds children by nickname with the five free courses ticked and can change them; sign-up shows the privacy line; Forgot password? sends one neutral reset link (empty email sends nothing, failure says so); delete account needs the password and ends on sign-in with no local state; family unchanged (no delete, Rush plan, Zinc cents); Privacy and Help on both parent pages, never a child screen; /privacy.html and /support.html are the static pages; no page errors')
+  console.log('PASS: public account sees no money, wallet, plan, printables, reports, check-ups or review queue; child lands on free courses; Math Facts +10 then +5 coins; Spanish Quest only its own round coins; a public parent set saves unpaid; no wallet or plan loads; a new public family adds children by nickname with the five free courses ticked and can change them; sign-up shows the privacy line; Forgot password? sends one neutral reset link (empty email sends nothing, failure says so); delete account needs the password and ends on sign-in with no local state; family unchanged (no delete, Rush plan, Zinc cents); Privacy and Help on both unlocked parent pages, never the locked Parent access screen or a child screen; /privacy.html and /support.html are the static pages; no page errors')
 } finally { await browser.close() }
