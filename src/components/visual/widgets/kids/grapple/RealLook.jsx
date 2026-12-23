@@ -21,7 +21,7 @@ export default function RealLook({ photos, video }) {
     {clip && <figure className="w-full" data-testid="real-video">
       <div className="relative w-full overflow-hidden rounded-3xl border-2 border-slate-200 bg-slate-900" style={{ aspectRatio: '16 / 9' }}>
         {playing
-          ? <iframe title={clip.title} className="absolute inset-0 h-full w-full" allowFullScreen
+          ? <iframe title={clip.title} className="absolute inset-0 h-full w-full" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"
             allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
             src={`https://www.youtube-nocookie.com/embed/${clip.id}?autoplay=1&rel=0&playsinline=1&modestbranding=1${clip.start ? `&start=${Math.floor(clip.start)}` : ''}`} />
           : <button type="button" onClick={() => setPlaying(true)} aria-label={`Play video: ${clip.title}`} style={{ touchAction: 'manipulation' }}
