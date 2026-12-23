@@ -1,0 +1,426 @@
+{
+ "id": "tap",
+ "title": "How to Tap",
+ "situation": "My partner is holding me and something hurts, feels scary, or I can't breathe well.",
+ "when": "Tap any time, for any reason. Tapping means \"I want to stop.\" It keeps you and your partner safe so you can keep training.",
+ "view": {
+  "az": -80,
+  "el": 24
+ },
+ "steps": [
+  {
+   "title": "Tap, tap, tap",
+   "cue": "Open, flat hand. Tap your partner two or three times so they feel it. Or say \"Tap!\" out loud.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      -0.02,
+      0.15
+     ],
+     "look": [
+      0,
+      -0.6,
+      0.8
+     ],
+     "lh": [
+      0.36,
+      0.14,
+      0.5
+     ],
+     "le": [
+      0.4,
+      -0.35,
+      0.35
+     ],
+     "rh": [
+      0.2,
+      0.28,
+      0.24
+     ],
+     "re": [
+      0.3,
+      0.3,
+      0.1
+     ],
+     "lf": [
+      -0.36,
+      -0.13,
+      0.05
+     ],
+     "lk": [
+      -0.25,
+      -0.15,
+      1
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rf": [
+      -0.36,
+      0.13,
+      0.05
+     ],
+     "rk": [
+      -0.25,
+      0.15,
+      1
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.35,
+      0.42,
+      0.32
+     ],
+     "chest": [
+      0.35,
+      0,
+      0.34
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      0.35,
+      -0.2,
+      0.3
+     ],
+     "look": [
+      0,
+      -0.3,
+      -1
+     ],
+     "lh": [
+      0.62,
+      -0.12,
+      0.06
+     ],
+     "le": [
+      0.6,
+      0.05,
+      0.45
+     ],
+     "rh": [
+      0.05,
+      -0.18,
+      0.06
+     ],
+     "re": [
+      0.05,
+      0.05,
+      0.45
+     ],
+     "lf": [
+      0.55,
+      0.55,
+      0.05
+     ],
+     "lk": [
+      0.5,
+      0.15,
+      0.06
+     ],
+     "lt": [
+      0,
+      1,
+      -0.3
+     ],
+     "rf": [
+      0.1,
+      0.55,
+      0.05
+     ],
+     "rk": [
+      0.15,
+      0.15,
+      0.06
+     ],
+     "rt": [
+      0,
+      1,
+      -0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Flat, open hand taps their back: tap, tap, tap"
+    },
+    {
+     "at": "blue.head",
+     "label": "Can't reach? Say \"Tap!\" or tap the mat or your foot"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0.36,
+      0.14,
+      0.78
+     ],
+     "to": [
+      0.36,
+      0.14,
+      0.56
+     ]
+    }
+   ],
+   "view": {
+    "az": -115,
+    "el": 62
+   }
+  },
+  {
+   "title": "They let go",
+   "cue": "Your partner lets go right away. Sit up, check \"You OK?\", then start again.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.2
+     ],
+     "chest": [
+      0.02,
+      0,
+      0.62
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      0.04,
+      0,
+      0.82
+     ],
+     "look": [
+      1,
+      0,
+      0
+     ],
+     "lh": [
+      0.22,
+      0.12,
+      0.26
+     ],
+     "le": [
+      0.05,
+      0.25,
+      0.3
+     ],
+     "rh": [
+      0.22,
+      -0.12,
+      0.26
+     ],
+     "re": [
+      0.05,
+      -0.25,
+      0.3
+     ],
+     "lf": [
+      -0.02,
+      0.09,
+      0.06
+     ],
+     "lk": [
+      0.4,
+      0.1,
+      0.06
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.15
+     ],
+     "rf": [
+      -0.02,
+      -0.09,
+      0.06
+     ],
+     "rk": [
+      0.4,
+      -0.1,
+      0.06
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.15
+     ]
+    },
+    "red": {
+     "pelvis": [
+      1.0,
+      0,
+      0.2
+     ],
+     "chest": [
+      0.98,
+      0,
+      0.62
+     ],
+     "front": [
+      -1,
+      0,
+      0
+     ],
+     "head": [
+      0.96,
+      0,
+      0.82
+     ],
+     "look": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.78,
+      -0.12,
+      0.26
+     ],
+     "le": [
+      0.95,
+      -0.25,
+      0.3
+     ],
+     "rh": [
+      0.78,
+      0.12,
+      0.26
+     ],
+     "re": [
+      0.95,
+      0.25,
+      0.3
+     ],
+     "lf": [
+      1.02,
+      -0.09,
+      0.06
+     ],
+     "lk": [
+      0.6,
+      -0.1,
+      0.06
+     ],
+     "lt": [
+      1,
+      0,
+      -0.15
+     ],
+     "rf": [
+      1.02,
+      0.09,
+      0.06
+     ],
+     "rk": [
+      0.6,
+      0.1,
+      0.06
+     ],
+     "rt": [
+      1,
+      0,
+      -0.15
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "red.rh",
+     "label": "Partner: hands open, let go right away"
+    },
+    {
+     "at": "blue.head",
+     "label": "Sit up and ask \"You OK?\""
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Waiting too long to tap because you don't want to lose.",
+   "fix": "Tap early. Tapping is not losing, it is learning."
+  },
+  {
+   "wrong": "Tapping so softly your partner can't feel it.",
+   "fix": "Tap their body firmly two or three times, or say \"Tap!\" out loud."
+  },
+  {
+   "wrong": "Keeping your grip after your partner taps.",
+   "fix": "The second you feel or hear a tap, open your hands and let go."
+  }
+ ],
+ "cues": [
+  "Tap early, tap often.",
+  "When they tap, you let go.",
+  "Tap, tap, tap or say STOP."
+ ],
+ "quiz": [
+  {
+   "question": "Your partner taps you. What do you do?",
+   "choices": [
+    "Squeeze a little more to finish",
+    "Let go right away",
+    "Ask if they are sure"
+   ],
+   "answer": 1,
+   "explain": "The rule is to stop the instant you feel or hear a tap."
+  },
+  {
+   "question": "Both of your hands are stuck. How can you tap?",
+   "choices": [
+    "Say \"Tap!\" out loud or tap the mat with your foot",
+    "You can't tap, so wait",
+    "Bite your partner"
+   ],
+   "answer": 0,
+   "explain": "Saying \"Tap!\" or \"Stop!\" or tapping with your foot all count."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "Your partner is holding you and it hurts or feels scary. What do you do?",
+  "a": [
+   "Tap their body with a flat hand: tap, tap, tap.",
+   "Or say \"Tap!\" out loud.",
+   "They let go right away. Sit up and check you are both OK."
+  ]
+ },
+ "practice": "With a partner holding you gently, practice tapping their back with a flat hand 3 times, then switch. Do it 5 times each.",
+ "sources": [
+  "https://kidsprofessor.squarespace.com/taping-out",
+  "https://the-agogecom.squarespace.com/kids-mat-rules",
+  "https://graciebarra.com/?p=549"
+ ]
+}

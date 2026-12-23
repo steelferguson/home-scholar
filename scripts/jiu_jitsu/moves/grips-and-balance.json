@@ -1,0 +1,605 @@
+{
+  "id": "grips-and-balance",
+  "title": "Grips and Breaking Balance",
+  "situation": "We are both standing and want to grab hold.",
+  "when": "Every standing move starts here. Good grips and a good stance let you move your partner, and a partner who is off balance is easy to take down.",
+  "view": {
+    "az": -76,
+    "el": 20
+  },
+  "steps": [
+    {
+      "title": "Ready stance",
+      "cue": "Feet wide, one foot a little forward. Knees bent, back straight, hands up.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            -0.42,
+            0,
+            0.68
+          ],
+          "chest": [
+            -0.34,
+            0,
+            1.09
+          ],
+          "front": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            -0.31,
+            0,
+            1.3
+          ],
+          "look": [
+            1,
+            0,
+            -0.05
+          ],
+          "lh": [
+            -0.12,
+            0.12,
+            1.04
+          ],
+          "le": [
+            -0.27,
+            0.3,
+            0.8
+          ],
+          "rh": [
+            -0.14,
+            -0.12,
+            1
+          ],
+          "re": [
+            -0.29,
+            -0.3,
+            0.8
+          ],
+          "lf": [
+            -0.24,
+            0.2,
+            0.05
+          ],
+          "lk": [
+            0.08,
+            0.3,
+            0.45
+          ],
+          "rf": [
+            -0.62,
+            -0.2,
+            0.05
+          ],
+          "rk": [
+            -0.32,
+            -0.3,
+            0.45
+          ],
+          "lt": [
+            1,
+            0.15,
+            0
+          ],
+          "rt": [
+            1,
+            -0.3,
+            0
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.42,
+            0,
+            0.68
+          ],
+          "chest": [
+            0.34,
+            0,
+            1.09
+          ],
+          "front": [
+            -1,
+            0,
+            0
+          ],
+          "head": [
+            0.31,
+            0,
+            1.3
+          ],
+          "look": [
+            -1,
+            0,
+            -0.05
+          ],
+          "lh": [
+            0.12,
+            -0.12,
+            1.04
+          ],
+          "le": [
+            0.27,
+            -0.3,
+            0.8
+          ],
+          "rh": [
+            0.14,
+            0.12,
+            1
+          ],
+          "re": [
+            0.29,
+            0.3,
+            0.8
+          ],
+          "lf": [
+            0.24,
+            -0.2,
+            0.05
+          ],
+          "lk": [
+            -0.08,
+            -0.3,
+            0.45
+          ],
+          "rf": [
+            0.62,
+            0.2,
+            0.05
+          ],
+          "rk": [
+            0.32,
+            0.3,
+            0.45
+          ],
+          "lt": [
+            -1,
+            -0.15,
+            0
+          ],
+          "rt": [
+            -1,
+            0.3,
+            0
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.lf",
+          "label": "Feet wide, one a little forward"
+        },
+        {
+          "at": "blue.lk",
+          "label": "Knees bent"
+        },
+        {
+          "at": "blue.lh",
+          "label": "Hands up in front"
+        }
+      ]
+    },
+    {
+      "title": "Collar and sleeve",
+      "cue": "One hand grabs their collar on the same side. The other hand grabs their sleeve at the elbow.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            -0.27,
+            0,
+            0.68
+          ],
+          "chest": [
+            -0.19,
+            0,
+            1.09
+          ],
+          "front": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            -0.16,
+            0,
+            1.3
+          ],
+          "look": [
+            1,
+            0,
+            -0.05
+          ],
+          "lh": [
+            0.2,
+            0.24,
+            0.86
+          ],
+          "le": [
+            -0.1,
+            0.4,
+            0.6
+          ],
+          "rh": [
+            0.15,
+            -0.07,
+            1.06
+          ],
+          "re": [
+            -0.1,
+            -0.3,
+            0.6
+          ],
+          "lf": [
+            -0.09,
+            0.2,
+            0.05
+          ],
+          "lk": [
+            0.2,
+            0.3,
+            0.45
+          ],
+          "rf": [
+            -0.47,
+            -0.2,
+            0.05
+          ],
+          "rk": [
+            -0.2,
+            -0.3,
+            0.45
+          ],
+          "lt": [
+            1,
+            0.15,
+            0
+          ],
+          "rt": [
+            1,
+            -0.3,
+            0
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.3,
+            0,
+            0.68
+          ],
+          "chest": [
+            0.22,
+            0,
+            1.09
+          ],
+          "front": [
+            -1,
+            0,
+            0
+          ],
+          "head": [
+            0.19,
+            0,
+            1.3
+          ],
+          "look": [
+            -1,
+            0,
+            -0.05
+          ],
+          "lh": [
+            0.1,
+            -0.14,
+            0.82
+          ],
+          "le": [
+            0.3,
+            -0.3,
+            0.75
+          ],
+          "rh": [
+            0.12,
+            0.12,
+            0.8
+          ],
+          "re": [
+            0.3,
+            0.32,
+            0.75
+          ],
+          "lf": [
+            0.12,
+            -0.2,
+            0.05
+          ],
+          "lk": [
+            -0.2,
+            -0.3,
+            0.45
+          ],
+          "rf": [
+            0.5,
+            0.2,
+            0.05
+          ],
+          "rk": [
+            0.2,
+            0.3,
+            0.45
+          ],
+          "lt": [
+            -1,
+            -0.15,
+            0
+          ],
+          "rt": [
+            -1,
+            0.3,
+            0
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.rh",
+          "label": "This hand grabs their collar, straight across from it"
+        },
+        {
+          "at": "blue.lh",
+          "label": "This hand grabs their sleeve at the elbow"
+        },
+        {
+          "at": "blue.re",
+          "label": "Elbows down, not flapping out"
+        }
+      ],
+      "view": {
+        "az": -60,
+        "el": 15
+      }
+    },
+    {
+      "title": "Pull them off balance",
+      "cue": "Step back and pull with both hands, like rowing a boat. Their weight tips onto their toes.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            -0.36,
+            0,
+            0.64
+          ],
+          "chest": [
+            -0.36,
+            0,
+            1.06
+          ],
+          "front": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            -0.36,
+            0,
+            1.28
+          ],
+          "look": [
+            1,
+            0,
+            -0.05
+          ],
+          "lh": [
+            -0.08,
+            0.194,
+            0.949
+          ],
+          "le": [
+            -0.4,
+            0.35,
+            0.8
+          ],
+          "rh": [
+            -0.002,
+            -0.067,
+            1.003
+          ],
+          "re": [
+            -0.4,
+            -0.35,
+            0.8
+          ],
+          "lf": [
+            -0.2,
+            0.22,
+            0.05
+          ],
+          "lk": [
+            0.2,
+            0.3,
+            0.45
+          ],
+          "rf": [
+            -0.64,
+            -0.22,
+            0.05
+          ],
+          "rk": [
+            -0.35,
+            -0.3,
+            0.45
+          ],
+          "lt": [
+            1,
+            0.15,
+            0
+          ],
+          "rt": [
+            1,
+            -0.3,
+            0
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.27,
+            0,
+            0.72
+          ],
+          "chest": [
+            0.1,
+            0,
+            1.1
+          ],
+          "front": [
+            -1,
+            0,
+            0
+          ],
+          "head": [
+            0,
+            0,
+            1.28
+          ],
+          "look": [
+            -1,
+            0,
+            -0.35
+          ],
+          "lh": [
+            -0.168,
+            -0.184,
+            0.92
+          ],
+          "le": [
+            0,
+            -0.4,
+            0.8
+          ],
+          "rh": [
+            -0.26,
+            0.068,
+            0.96
+          ],
+          "re": [
+            0,
+            0.4,
+            0.8
+          ],
+          "lf": [
+            0.1,
+            -0.2,
+            0.09
+          ],
+          "lk": [
+            -0.3,
+            -0.3,
+            0.5
+          ],
+          "rf": [
+            0.46,
+            0.2,
+            0.09
+          ],
+          "rk": [
+            -0.1,
+            0.3,
+            0.5
+          ],
+          "lt": [
+            -0.6,
+            -0.1,
+            -0.8
+          ],
+          "rt": [
+            -0.6,
+            0.1,
+            -0.8
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.re",
+          "label": "Pull your elbows back to your ribs"
+        },
+        {
+          "at": "red.lf",
+          "label": "Their heels come up. They are on their toes"
+        },
+        {
+          "at": "blue.rf",
+          "label": "Your back foot steps back"
+        }
+      ],
+      "arrows": [
+        {
+          "from": "red.chest",
+          "to": [
+            -0.202,
+            0,
+            1.023
+          ]
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Pulling with straight arms and your back bent over.",
+      "fix": "Keep your back straight and pull your elbows back to your ribs."
+    },
+    {
+      "wrong": "Standing tall with your feet close together.",
+      "fix": "Feet wide and knees bent, so they cannot pull you off balance first."
+    },
+    {
+      "wrong": "Letting go of your grips when they pull.",
+      "fix": "Hold tight with your whole hand and move your feet instead."
+    }
+  ],
+  "cues": [
+    "Collar and sleeve.",
+    "Elbows down.",
+    "Pull them onto their toes."
+  ],
+  "quiz": [
+    {
+      "question": "Where does your sleeve hand grab?",
+      "choices": [
+        "Their wrist only",
+        "Their belt",
+        "Their sleeve, near the elbow"
+      ],
+      "answer": 2,
+      "explain": "Holding the sleeve at the elbow lets you steer their whole arm."
+    },
+    {
+      "question": "You want your partner off balance. What do you do?",
+      "choices": [
+        "Step back and pull so they tip onto their toes",
+        "Stand still and push with straight arms",
+        "Let go and wait"
+      ],
+      "answer": 0,
+      "explain": "Pulling with your feet and elbows tips their weight forward, so they are easy to move."
+    }
+  ],
+  "card": {
+    "step": 0,
+    "q": "You are standing face to face with your partner. How do you grip and get them off balance?",
+    "a": [
+      "Get in your stance: feet wide, knees bent.",
+      "Grab their collar on the same side and their sleeve at the elbow.",
+      "Step back and pull so they tip onto their toes."
+    ]
+  },
+  "practice": "Take collar and sleeve grips with a partner and walk around the mat together, gently pulling and pushing. Take turns, 3 rounds of 30 seconds.",
+  "sources": [
+    "https://kidsprofessor.squarespace.com/pull-guard",
+    "https://kidsprofessor.squarespace.com/o-soto-gari",
+    "https://kidsprofessor.squarespace.com/double-leg",
+    "https://en.wikipedia.org/wiki/O_goshi"
+  ]
+}

@@ -1,0 +1,832 @@
+{
+ "id": "armbar-guard",
+ "title": "Armbar from Closed Guard",
+ "situation": "My partner is in my closed guard and pushes on my chest with a straight arm.",
+ "when": "Use it from closed guard when they push on your chest or reach with a straight arm. Turn your body to an angle, trap the arm between your legs and straighten it slowly.",
+ "view": {
+  "az": 100,
+  "el": 40
+ },
+ "steps": [
+  {
+   "title": "Control the arm",
+   "cue": "They push on your chest. Hold their arm just above the elbow with the hand on the same side and keep it there.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      -0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      -0.62,
+      0,
+      0.18
+     ],
+     "look": [
+      0.6,
+      0,
+      1
+     ],
+     "lf": [
+      0.62,
+      0.06,
+      0.36
+     ],
+     "lk": [
+      0.25,
+      0.4,
+      0.45
+     ],
+     "rf": [
+      0.62,
+      -0.06,
+      0.39
+     ],
+     "rk": [
+      0.25,
+      -0.4,
+      0.45
+     ],
+     "lt": [
+      0,
+      -1,
+      0
+     ],
+     "rt": [
+      0,
+      1,
+      0
+     ],
+     "lh": [
+      -0.1,
+      0.14,
+      0.42
+     ],
+     "le": [
+      -0.3,
+      0.45,
+      0.2
+     ],
+     "rh": [
+      -0.2,
+      -0.1,
+      0.3
+     ],
+     "re": [
+      -0.3,
+      -0.4,
+      0.1
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.4,
+      0,
+      0.36
+     ],
+     "chest": [
+      0.06,
+      0,
+      0.6
+     ],
+     "front": [
+      -0.6,
+      0,
+      -0.8
+     ],
+     "head": [
+      -0.05,
+      0,
+      0.75
+     ],
+     "look": [
+      -1,
+      0,
+      -0.5
+     ],
+     "lf": [
+      0.72,
+      -0.16,
+      0.05
+     ],
+     "lk": [
+      0.3,
+      -0.2,
+      0.1
+     ],
+     "rf": [
+      0.72,
+      0.16,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      0.2,
+      0.1
+     ],
+     "lt": [
+      1,
+      0,
+      -0.3
+     ],
+     "rt": [
+      1,
+      0,
+      -0.3
+     ],
+     "rh": [
+      -0.3,
+      0.08,
+      0.24
+     ],
+     "re": [
+      -0.1,
+      0.35,
+      0.5
+     ],
+     "lh": [
+      0.05,
+      -0.22,
+      0.32
+     ],
+     "le": [
+      0.15,
+      -0.4,
+      0.4
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "red.rh",
+     "label": "Their hand pushes your chest"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Your hand holds above their elbow"
+    }
+   ]
+  },
+  {
+   "title": "Leg grab, ear to knee",
+   "cue": "Open your guard and put a foot on their hip. Reach under their far leg and pull to spin your head toward their knee.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.04,
+      0.08,
+      0.12
+     ],
+     "chest": [
+      -0.17,
+      -0.28,
+      0.13
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      -0.28,
+      -0.42,
+      0.2
+     ],
+     "look": [
+      0.6,
+      0.3,
+      1
+     ],
+     "lf": [
+      0.3,
+      0.32,
+      0.55
+     ],
+     "lk": [
+      0.1,
+      0.45,
+      0.6
+     ],
+     "lt": [
+      0,
+      -1,
+      0
+     ],
+     "rf": [
+      0.38,
+      -0.15,
+      0.34
+     ],
+     "rk": [
+      0.2,
+      -0.3,
+      0.5
+     ],
+     "rt": [
+      0,
+      0,
+      1
+     ],
+     "lh": [
+      -0.12,
+      0.08,
+      0.42
+     ],
+     "le": [
+      -0.4,
+      0.15,
+      0.2
+     ],
+     "rh": [
+      0.33,
+      -0.25,
+      0.2
+     ],
+     "re": [
+      0.1,
+      -0.5,
+      0.1
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.4,
+      0,
+      0.36
+     ],
+     "chest": [
+      0.04,
+      0,
+      0.56
+     ],
+     "front": [
+      -0.6,
+      0,
+      -0.8
+     ],
+     "head": [
+      -0.08,
+      0,
+      0.68
+     ],
+     "look": [
+      -1,
+      0,
+      -0.5
+     ],
+     "lf": [
+      0.72,
+      -0.16,
+      0.05
+     ],
+     "lk": [
+      0.3,
+      -0.2,
+      0.1
+     ],
+     "rf": [
+      0.72,
+      0.16,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      0.2,
+      0.1
+     ],
+     "lt": [
+      1,
+      0,
+      -0.3
+     ],
+     "rt": [
+      1,
+      0,
+      -0.3
+     ],
+     "rh": [
+      -0.28,
+      -0.05,
+      0.22
+     ],
+     "re": [
+      -0.1,
+      0.35,
+      0.5
+     ],
+     "lh": [
+      0.05,
+      -0.22,
+      0.32
+     ],
+     "le": [
+      0.15,
+      -0.4,
+      0.4
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rh",
+     "label": "Hand under their far leg, palm up"
+    },
+    {
+     "at": "blue.head",
+     "label": "Spin so your ear goes toward their knee"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Keep holding their arm"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.52,
+      -0.1,
+      0.22
+     ],
+     "to": "blue.head",
+     "via": [
+      -0.45,
+      -0.3,
+      0.24
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Leg over, chop and pinch",
+   "cue": "Swing your leg over the back of their head. Chop it down toward the mat and pinch your knees around their arm.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.04,
+      0.24,
+      0.14
+     ],
+     "chest": [
+      0.02,
+      -0.18,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.02,
+      -0.4,
+      0.16
+     ],
+     "look": [
+      0.3,
+      -0.2,
+      1
+     ],
+     "lf": [
+      -0.1,
+      -0.22,
+      0.32
+     ],
+     "lk": [
+      -0.4,
+      0.2,
+      0.6
+     ],
+     "lt": [
+      0,
+      -1,
+      -0.6
+     ],
+     "rf": [
+      0.46,
+      -0.12,
+      0.44
+     ],
+     "rk": [
+      0.25,
+      0.25,
+      0.6
+     ],
+     "rt": [
+      0,
+      -1,
+      0
+     ],
+     "lh": [
+      0.02,
+      -0.22,
+      0.29
+     ],
+     "le": [
+      -0.25,
+      -0.3,
+      0.2
+     ],
+     "rh": [
+      0.06,
+      -0.08,
+      0.34
+     ],
+     "re": [
+      0.35,
+      -0.2,
+      0.2
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.42,
+      0,
+      0.36
+     ],
+     "chest": [
+      0,
+      0.07,
+      0.36
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      -0.2,
+      0.05,
+      0.22
+     ],
+     "look": [
+      -0.5,
+      0,
+      -1
+     ],
+     "lf": [
+      0.72,
+      -0.16,
+      0.05
+     ],
+     "lk": [
+      0.3,
+      -0.2,
+      0.1
+     ],
+     "rf": [
+      0.72,
+      0.16,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      0.2,
+      0.1
+     ],
+     "lt": [
+      1,
+      0,
+      -0.3
+     ],
+     "rt": [
+      1,
+      0,
+      -0.3
+     ],
+     "lh": [
+      0.32,
+      -0.32,
+      0.05
+     ],
+     "le": [
+      0.3,
+      -0.4,
+      0.3
+     ],
+     "rh": [
+      0.04,
+      -0.24,
+      0.26
+     ],
+     "re": [
+      0,
+      0,
+      0.6
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lk",
+     "label": "This leg goes over the back of their head"
+    },
+    {
+     "at": "blue.rk",
+     "label": "Other leg stays high by their armpit"
+    },
+    {
+     "at": "red.re",
+     "label": "Their arm is trapped between your knees"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "blue.lf",
+     "to": [
+      -0.1,
+      -0.24,
+      0.16
+     ]
+    }
+   ],
+   "view": {
+    "az": 80,
+    "el": 20
+   },
+   "zoom": {
+    "at": [
+     0.05,
+     0,
+     0.3
+    ],
+    "r": 0.55
+   }
+  },
+  {
+   "title": "Thumb up, hips up slowly",
+   "cue": "Hold their wrist with the thumb pointing up. Lift your hips a little, slowly. Their arm is already straight, so stop the moment they tap.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.04,
+      0.22,
+      0.24
+     ],
+     "chest": [
+      0.02,
+      -0.2,
+      0.13
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.02,
+      -0.4,
+      0.16
+     ],
+     "look": [
+      0.3,
+      -0.2,
+      1
+     ],
+     "lf": [
+      -0.1,
+      -0.22,
+      0.36
+     ],
+     "lk": [
+      -0.4,
+      0.2,
+      0.6
+     ],
+     "lt": [
+      0,
+      -1,
+      -0.6
+     ],
+     "rf": [
+      0.46,
+      -0.12,
+      0.46
+     ],
+     "rk": [
+      0.25,
+      0.25,
+      0.6
+     ],
+     "rt": [
+      0,
+      -1,
+      0
+     ],
+     "lh": [
+      0.03,
+      -0.24,
+      0.3
+     ],
+     "le": [
+      -0.25,
+      -0.3,
+      0.2
+     ],
+     "rh": [
+      0.07,
+      -0.22,
+      0.32
+     ],
+     "re": [
+      0.35,
+      -0.3,
+      0.1
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.42,
+      0,
+      0.36
+     ],
+     "chest": [
+      0,
+      0.07,
+      0.36
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      -0.2,
+      0.05,
+      0.22
+     ],
+     "look": [
+      -0.5,
+      0,
+      -1
+     ],
+     "lf": [
+      0.72,
+      -0.16,
+      0.05
+     ],
+     "lk": [
+      0.3,
+      -0.2,
+      0.1
+     ],
+     "rf": [
+      0.72,
+      0.16,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      0.2,
+      0.1
+     ],
+     "lt": [
+      1,
+      0,
+      -0.3
+     ],
+     "rt": [
+      1,
+      0,
+      -0.3
+     ],
+     "lh": [
+      0.2,
+      -0.3,
+      0.42
+     ],
+     "le": [
+      0.3,
+      -0.4,
+      0.6
+     ],
+     "rh": [
+      0.04,
+      -0.26,
+      0.28
+     ],
+     "re": [
+      0,
+      0,
+      0.6
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Hands on their wrist, thumb up"
+    },
+    {
+     "at": "red.re",
+     "label": "The pressure goes on their elbow"
+    },
+    {
+     "at": "blue.hips",
+     "label": "Hips lift a little, slowly"
+    },
+    {
+     "at": "red.lh",
+     "label": "They tap: let go right away"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0.04,
+      0.22,
+      0.12
+     ],
+     "to": [
+      0.04,
+      0.22,
+      0.3
+     ]
+    }
+   ],
+   "view": {
+    "az": 180,
+    "el": 40
+   },
+   "zoom": {
+    "at": [
+     0.03,
+     0,
+     0.35
+    ],
+    "r": 0.5
+   }
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Trying the armbar while you lie straight under them.",
+   "fix": "Grab the leg and spin to an angle, ear toward their knee."
+  },
+  {
+   "wrong": "Knees open, so they stack you and pull the arm out.",
+   "fix": "Chop the leg down and pinch your knees."
+  },
+  {
+   "wrong": "A big hip pop.",
+   "fix": "Lift your hips a little and slowly. The arm is already straight, so your partner taps early and you let go the instant they tap. Only in class with a coach."
+  }
+ ],
+ "cues": [
+  "Control the arm first.",
+  "Ear to knee, chop and pinch.",
+  "Thumb up, hips up slowly, let go at the tap."
+ ],
+ "quiz": [
+  {
+   "question": "Why do you grab their leg and spin?",
+   "choices": [
+    "To get an angle for the armbar",
+    "To stand up",
+    "To lock your feet"
+   ],
+   "answer": 0,
+   "explain": "Spinning to an angle lines up their arm across your hips."
+  },
+  {
+   "question": "In the finish, their arm is between your knees. What do your knees do?",
+   "choices": [
+    "Open wide",
+    "Pinch together",
+    "Rest on the mat"
+   ],
+   "answer": 1,
+   "explain": "Pinching keeps the arm trapped so it cannot slip out."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "They are in your closed guard and push your chest with a straight arm. What do you do?",
+  "a": [
+   "Hold their arm above the elbow.",
+   "Foot on the hip, grab under the leg, ear to knee.",
+   "Leg over the head, chop and pinch.",
+   "Thumb up, hips up a little, slowly. Let go at the tap."
+  ]
+ },
+ "practice": "With a coach watching, do 5 slow armbars from closed guard on each arm. Your partner taps as soon as the arm is straight.",
+ "sources": [
+  "https://kidsprofessor.squarespace.com/closed-guard-armbar",
+  "https://www.armywriter.com/TC3-25-150-combatives.pdf",
+  "https://www.gracieuniversity.com/Pages/Public/Course?se=293"
+ ],
+ "video": {
+  "title": "BJJ For Beginners: How To Do An Armbar From Closed Guard",
+  "url": "https://www.youtube.com/watch?v=VRYCMYJOn4g"
+ }
+}

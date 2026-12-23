@@ -1,0 +1,122 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { solve, blendPose, poseProblems, sceneShapes, boundsFor, resolvePoint, BODY } from '../src/lib/grapple/rig.js'
+import { sceneSvg } from '../src/lib/grapple/scene.js'
+import { GRAPPLE_LOGIC, initCards, showAnswer, gradeCard, sceneErrors } from '../src/components/visual/widgets/kids/grapple/logic.js'
+import { isGated, checkGoal, validateWidget } from '../src/components/visual/widgets/kids/goals.js'
+
+// The figure rig behind the Jiu Jitsu course (docs/GRAPPLE.md).
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
+const near = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${a} is not ${b}`)
+const standing = { pelvis: [0, 0, 0.77], chest: [0, 0, 1.2], front: [1, 0, 0], lf: [0, 0.1, 0.05], rf: [0, -0.1, 0.05], lh: [0.3, 0.15, 1.0], rh: [0.3, -0.15, 1.0] }
+const lying = { pelvis: [0, 0, 0.11], chest: [0.42, 0, 0.12], front: [0, 0, 1], lf: [-0.42, -0.14, 0.05], lk: [-0.3, -0.14, 1], rf: [-0.42, 0.14, 0.05], rk: [-0.3, 0.14, 1] }
+
+test('bones keep their length whatever the pose asks for', () => {
+  for (const pose of [standing, lying, { ...standing, lh: [5, 5, 5], rf: [0, -3, 0] }]) {
+    const { joints: j } = solve(pose)
+    near(dist(j.pelvis, j.chest), BODY.torso)
+    for (const s of ['l', 'r']) {
+      near(dist(j[`${s}Sh`], j[`${s}El`]), BODY.upperArm)
+      near(dist(j[`${s}El`], j[`${s}Ha`]), BODY.forearm)
+      near(dist(j[`${s}Hip`], j[`${s}Kn`]), BODY.thigh)
+      near(dist(j[`${s}Kn`], j[`${s}Fo`]), BODY.shin)
+    }
+  }
+})
+
+test('left and right are the figure\'s own, and hints choose the bend', () => {
+  const { joints: up } = solve(standing)
+  assert.ok(up.lSh[1] > 0 && up.rSh[1] < 0, 'standing and facing +x, the left shoulder is on +y')
+  const { joints: down } = solve(lying)
+  assert.ok(down.lSh[1] < 0, 'on the back with the head toward +x, the left shoulder is on -y')
+  assert.ok(down.lKn[2] > 0.3, 'the knee hint lifts the knee')
+  assert.ok(solve({ ...lying, lk: [-0.3, -1, 0.05] }).joints.lKn[2] < 0.2, 'a sideways hint lays the knee out')
+})
+
+test('a reachable hand lands on its target; an unreachable one is reported', () => {
+  near(dist(solve(standing).joints.lHa, standing.lh), 0, 1e-6)
+  assert.deepEqual(poseProblems(standing), [])
+  assert.match(poseProblems({ ...standing, lh: [2, 0, 1] }).join(), /lh is \d+ cm out of reach/)
+  assert.match(poseProblems({ ...lying, lf: [-0.42, -0.14, -0.1] }).join(), /under the mat/)
+  assert.deepEqual(poseProblems({ chest: [0, 0, 1] }), ['needs pelvis and chest points'])
+  assert.match(poseProblems({ ...standing, lh: [1, 2] }).join(), /lh is not/)
+})
+
+test('blending two poses never stretches a bone', () => {
+  for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+    const { joints: j } = solve(blendPose(standing, lying, t))
+    near(dist(j.lHip, j.lKn), BODY.thigh)
+    near(dist(j.rEl, j.rHa), BODY.forearm)
+  }
+  near(dist(blendPose(standing, lying, 0).pelvis, standing.pelvis), 0)
+  near(dist(blendPose(standing, lying, 1).pelvis, lying.pelvis), 0)
+})
+
+test('a bend rounds the back without stretching it', () => {
+  const curled = { ...lying, pelvis: [0, 0, 0.4], chest: [0.3, 0, 0.35], bend: [0.1, 0, 1.5], front: [0, 0, -1] }
+  const { joints: j } = solve(curled)
+  near(dist(j.pelvis, j.waist) + dist(j.waist, j.chest), BODY.torso)
+  near(dist(j.chest, curled.chest), 0)
+  assert.ok(j.waist[2] > 0.45, 'the waist bows toward the bend point')
+  near(dist(solve(lying).joints.pelvis, solve(lying).joints.waist), BODY.waist)
+  assert.match(poseProblems({ ...curled, chest: [0.8, 0, 0.35] }).join(), /chest is \d+ cm too far/)
+  const { joints: mid } = solve(blendPose(lying, curled, 0.5))
+  near(dist(mid.pelvis, mid.waist) + dist(mid.waist, mid.chest), BODY.torso)
+})
+
+test('a scene draws far shapes first and marks resolve to joints', () => {
+  const { shapes, solved } = sceneShapes({ blue: lying, red: { ...standing, pelvis: [0, 1, 0.77], chest: [0, 1, 1.2] } }, { az: -90, el: 10 })
+  const depths = shapes.filter(s => Number.isFinite(s.d)).map(s => s.d)
+  assert.deepEqual(depths, [...depths].sort((a, b) => a - b))
+  assert.deepEqual(resolvePoint('blue.lh', solved), solved.blue.joints.lHa)
+  assert.deepEqual(resolvePoint([1, 2, 3], solved), [1, 2, 3])
+  assert.equal(resolvePoint('green.lh', solved), null)
+  assert.equal(resolvePoint('blue.nose', solved), null)
+})
+
+test('the picture holds every step of a move at one zoom', () => {
+  const steps = [{ figures: { blue: lying } }, { figures: { blue: standing } }]
+  const box = boundsFor(steps, { az: -90, el: 0 })
+  assert.ok(box.y0 < -1.3 && box.y1 > 0, 'tall enough for the standing step')
+  const svg = sceneSvg({ ...steps[0], marks: [{ at: 'blue.lh', label: 'Hand' }], arrows: [{ from: 'blue.hips', to: [0, 0, 0.5] }] }, { view: { az: -65, el: 22 }, steps })
+  assert.match(svg, /<polygon/)
+  assert.match(svg, />1<\/text>/)
+  assert.doesNotMatch(svg, /NaN|undefined/)
+  assert.doesNotMatch(sceneSvg(steps[0], { view: { az: 0, el: 90 }, steps }), /NaN/)
+})
+
+test('widget logic: goals, cards and validation', () => {
+  const step = { title: 'One', figures: { blue: lying } }
+  const move = { type: 'widget', widget: 'grapple-move', props: { steps: [step, { ...step, title: 'Two' }] }, goal: { type: 'seen-all' } }
+  assert.ok(isGated(move))
+  assert.equal(checkGoal('grapple-move', move.goal, { seen: 1, total: 2 }), false)
+  assert.equal(checkGoal('grapple-move', move.goal, { seen: 2, total: 2 }), true)
+  assert.deepEqual(validateWidget('grapple-move', move.props), [])
+  assert.match(validateWidget('grapple-move', { steps: [{ figures: { red: lying } }] }).join(), /needs a blue figure/)
+  assert.match(sceneErrors({ figures: { blue: lying }, marks: [{ at: 'blue.nose', label: 'x' }] }).join(), /points at nothing/)
+
+  let cards = initCards(2)
+  assert.equal(gradeCard(cards, true), cards, 'cannot grade before the answer shows')
+  cards = gradeCard(showAnswer(cards), false)
+  assert.deepEqual(cards.pile, [1, 0], 'an Again card goes to the back')
+  cards = gradeCard(showAnswer(cards), true)
+  cards = gradeCard(showAnswer(cards), true)
+  assert.equal(GRAPPLE_LOGIC['grapple-cards'].goalMet({ type: 'all-known' }, cards), true)
+  assert.match(validateWidget('grapple-cards', { cards: [{ ...step, q: 'Q', a: [] }, { ...step, q: 'Q', a: ['A'] }] }).join(), /card 1 needs 1 to 5 answer lines/)
+
+  // Content the renderer must never choke on is refused by the validator...
+  assert.match(sceneErrors({ figures: { blue: lying }, marks: [{ at: 'constructor.head', label: 'x' }] }).join(), /points at nothing/)
+  assert.match(sceneErrors({ figures: { blue: lying }, ghost: 'constructor' }).join(), /ghost/)
+  assert.match(sceneErrors({ figures: { blue: lying }, view: { az: 'left' } }).join(), /view.az must be a number/)
+  assert.match(validateWidget('grapple-move', { steps: [null] }).join(), /every step must be an object/)
+  // ...and the renderer survives it anyway.
+  assert.equal(resolvePoint('constructor.head', {}), null)
+  assert.doesNotMatch(sceneSvg({ figures: { blue: { ...lying, front: 'up', lh: [1] } }, ghost: 'constructor' }, { view: { az: -65, el: 22 } }), /NaN/)
+  assert.doesNotThrow(() => blendPose({ ...lying, bend: [0, 0, 1] }, { front: [1, 0, 0] }, 0.5))
+  assert.doesNotThrow(() => boundsFor([null, { figures: { blue: lying } }], { az: 0, el: 0 }))
+
+  const quiz = { ...step, question: 'Q?', choices: ['a', 'b'], answer: 1 }
+  assert.deepEqual(validateWidget('grapple-quiz', quiz), [])
+  assert.match(validateWidget('grapple-quiz', { ...quiz, answer: 2 }).join(), /answer must be/)
+  assert.equal(checkGoal('grapple-quiz', { type: 'solved' }, { solved: true }), true)
+})

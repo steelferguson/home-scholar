@@ -1,0 +1,424 @@
+{
+ "id": "pos-side-control",
+ "title": "Side Control",
+ "situation": "Your partner is lying across your chest from the side.",
+ "when": "Side control is good for the top person. They score 3 points for passing your guard to get here. On the bottom, make space and escape.",
+ "view": {
+  "az": -80,
+  "el": 60
+ },
+ "steps": [
+  {
+   "title": "Top: pin them flat",
+   "cue": "The top person lies across you, chest to chest. One arm crossfaces, the other hand holds your far side, and a knee blocks your hip.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0.25,
+      1
+     ],
+     "head": [
+      0.62,
+      -0.06,
+      0.17
+     ],
+     "look": [
+      0.1,
+      -0.7,
+      0.7
+     ],
+     "lf": [
+      -0.46,
+      -0.21,
+      0.05
+     ],
+     "lk": [
+      -0.2,
+      -0.4,
+      0.6
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rf": [
+      -0.42,
+      0.1,
+      0.05
+     ],
+     "rk": [
+      -0.2,
+      0.0,
+      0.7
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "lh": [
+      0.48,
+      -0.21,
+      0.34
+     ],
+     "le": [
+      0.42,
+      -0.5,
+      0.2
+     ],
+     "rh": [
+      0.0,
+      0.3,
+      0.29
+     ],
+     "re": [
+      0.2,
+      0.35,
+      0.0
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.2,
+      0.38,
+      0.33
+     ],
+     "chest": [
+      0.45,
+      -0.05,
+      0.43
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      0.43,
+      -0.45,
+      0.5
+     ],
+     "look": [
+      0,
+      -0.5,
+      -0.8
+     ],
+     "lk": [
+      0.55,
+      0.24,
+      0.06
+     ],
+     "lf": [
+      0.6,
+      0.6,
+      0.06
+     ],
+     "lt": [
+      0,
+      -1,
+      -0.3
+     ],
+     "rk": [
+      -0.09,
+      0.22,
+      0.06
+     ],
+     "rf": [
+      -0.14,
+      0.58,
+      0.06
+     ],
+     "rt": [
+      0,
+      -1,
+      -0.3
+     ],
+     "lh": [
+      0.52,
+      -0.29,
+      0.08
+     ],
+     "le": [
+      0.7,
+      0.1,
+      0.25
+     ],
+     "rh": [
+      0.16,
+      -0.3,
+      0.1
+     ],
+     "re": [
+      0.05,
+      -0.1,
+      0.4
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "red.lh",
+     "label": "Crossface arm across your face"
+    },
+    {
+     "at": "red.chest",
+     "label": "Chest heavy, across you"
+    },
+    {
+     "at": "red.rk",
+     "label": "Knee tight to your hip"
+    },
+    {
+     "at": "red.rh",
+     "label": "Hand holds your far side"
+    }
+   ]
+  },
+  {
+   "title": "Bottom: build frames",
+   "cue": "Your job: forearm frames with bent elbows, one against the neck and one against the hip. Knees bent, then shrimp.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0.25,
+      1
+     ],
+     "head": [
+      0.62,
+      -0.06,
+      0.17
+     ],
+     "look": [
+      0.1,
+      -0.7,
+      0.7
+     ],
+     "lf": [
+      -0.46,
+      -0.21,
+      0.05
+     ],
+     "lk": [
+      -0.2,
+      -0.4,
+      0.6
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rf": [
+      -0.42,
+      0.1,
+      0.05
+     ],
+     "rk": [
+      -0.2,
+      0.0,
+      0.7
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "lh": [
+      0.48,
+      -0.21,
+      0.34
+     ],
+     "le": [
+      0.42,
+      -0.5,
+      0.2
+     ],
+     "rh": [
+      0.0,
+      0.3,
+      0.29
+     ],
+     "re": [
+      0.2,
+      0.35,
+      0.0
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.2,
+      0.38,
+      0.33
+     ],
+     "chest": [
+      0.45,
+      -0.05,
+      0.43
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      0.43,
+      -0.45,
+      0.5
+     ],
+     "look": [
+      0,
+      -0.5,
+      -0.8
+     ],
+     "lk": [
+      0.55,
+      0.24,
+      0.06
+     ],
+     "lf": [
+      0.6,
+      0.6,
+      0.06
+     ],
+     "lt": [
+      0,
+      -1,
+      -0.3
+     ],
+     "rk": [
+      -0.09,
+      0.22,
+      0.06
+     ],
+     "rf": [
+      -0.14,
+      0.58,
+      0.06
+     ],
+     "rt": [
+      0,
+      -1,
+      -0.3
+     ],
+     "lh": [
+      0.52,
+      -0.29,
+      0.08
+     ],
+     "le": [
+      0.7,
+      0.1,
+      0.25
+     ],
+     "rh": [
+      0.16,
+      -0.3,
+      0.1
+     ],
+     "re": [
+      0.05,
+      -0.1,
+      0.4
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Forearm against their neck"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Forearm against their hip"
+    },
+    {
+     "at": "blue.lk",
+     "label": "Knees bent, feet flat"
+    }
+   ],
+   "view": {
+    "az": -110,
+    "el": 35
+   }
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Pushing them with straight arms.",
+   "fix": "Use forearm frames with your elbows bent."
+  },
+  {
+   "wrong": "Staying flat on your back.",
+   "fix": "Frame, turn to your side and shrimp."
+  },
+  {
+   "wrong": "Legs straight on the mat.",
+   "fix": "Knees bent and feet flat, ready to push."
+  }
+ ],
+ "cues": [
+  "Frame and shrimp.",
+  "Bones, not muscles.",
+  "Get on your side."
+ ],
+ "quiz": [
+  {
+   "question": "Under side control, what do your forearms do?",
+   "choices": [
+    "Wave in the air",
+    "Hug your partner",
+    "Frame against their neck and hip"
+   ],
+   "answer": 2,
+   "explain": "Frames use your bones to hold space."
+  },
+  {
+   "question": "Where does the top person's knee go?",
+   "choices": [
+    "Tight against your hip",
+    "On your head",
+    "Far away from you"
+   ],
+   "answer": 0,
+   "explain": "The knee by your hip blocks your shrimp."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are blue. What position is this? What is your first job?",
+  "a": [
+   "Side control. They are across you, and that is bad for you.",
+   "Frame: forearms on their neck and hip.",
+   "Then turn to your side and shrimp."
+  ]
+ },
+ "practice": "With a partner in side control, build your two frames and hold them for 10 seconds, 5 times, then switch.",
+ "sources": [
+  "https://gymdesk.com/blog/jiu-jitsu-point-system",
+  "https://en.wikipedia.org/wiki/Side_control",
+  "https://evolve-mma.com/blog/bjj-101-side-control/"
+ ]
+}

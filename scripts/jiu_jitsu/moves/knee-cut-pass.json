@@ -1,0 +1,1007 @@
+{
+ "id": "knee-cut-pass",
+ "title": "Knee Cut Pass",
+ "situation": "Their guard is open and I'm in combat base between their legs.",
+ "when": "Use this right after you open the guard. Your knee slices across their thigh so you get past their legs to side control.",
+ "view": {
+  "az": -95,
+  "el": 30
+ },
+ "steps": [
+  {
+   "title": "Combat base",
+   "cue": "One knee down, one foot up. Back straight, head up, hands on their knees.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.47,
+      0.04,
+      0.42
+     ],
+     "chest": [
+      -0.33,
+      0.03,
+      0.81
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.25,
+      0.02,
+      1.2
+     ],
+     "look": [
+      1,
+      0,
+      -0.2
+     ],
+     "rf": [
+      -0.28,
+      -0.17,
+      0.05
+     ],
+     "rk": [
+      0,
+      -0.18,
+      0.5
+     ],
+     "rt": [
+      1,
+      0,
+      0
+     ],
+     "rh": [
+      -0.131,
+      -0.284,
+      0.418
+     ],
+     "re": [
+      -0.4,
+      -0.4,
+      0.5
+     ],
+     "lh": [
+      -0.134,
+      0.294,
+      0.408
+     ],
+     "le": [
+      -0.4,
+      0.4,
+      0.5
+     ],
+     "lf": [
+      -0.822,
+      0.164,
+      0.1
+     ],
+     "lk": [
+      -0.468,
+      0.129,
+      0.01
+     ],
+     "lt": [
+      0.498,
+      -0.05,
+      -0.62
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.13
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.2
+     ],
+     "look": [
+      -0.3,
+      0,
+      1
+     ],
+     "lf": [
+      -0.3,
+      -0.3,
+      0.05
+     ],
+     "lk": [
+      -0.1,
+      -0.38,
+      0.6
+     ],
+     "rf": [
+      -0.32,
+      0.32,
+      0.05
+     ],
+     "rk": [
+      -0.1,
+      0.4,
+      0.6
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.1,
+      -0.25,
+      0.3
+     ],
+     "le": [
+      0.3,
+      -0.35,
+      0.05
+     ],
+     "rh": [
+      0.1,
+      0.25,
+      0.3
+     ],
+     "re": [
+      0.3,
+      0.35,
+      0.05
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lk",
+     "label": "Back knee down, toes curled under"
+    },
+    {
+     "at": "blue.rk",
+     "label": "Front knee up, your shield"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Hands control their knees"
+    }
+   ]
+  },
+  {
+   "title": "Lunge step",
+   "cue": "Step your front foot in between their legs. Push their knee open with that hand.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.37,
+      0.06,
+      0.42
+     ],
+     "chest": [
+      -0.19,
+      0.05,
+      0.79
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.15,
+      0.04,
+      1.2
+     ],
+     "look": [
+      1,
+      0,
+      -0.25
+     ],
+     "rf": [
+      -0.16,
+      -0.06,
+      0.05
+     ],
+     "rk": [
+      0.1,
+      -0.12,
+      0.55
+     ],
+     "rt": [
+      1,
+      -0.2,
+      0
+     ],
+     "rh": [
+      -0.039,
+      -0.329,
+      0.392
+     ],
+     "re": [
+      -0.3,
+      -0.45,
+      0.5
+     ],
+     "lh": [
+      -0.134,
+      0.294,
+      0.408
+     ],
+     "le": [
+      -0.3,
+      0.45,
+      0.5
+     ],
+     "lf": [
+      -0.723,
+      0.184,
+      0.1
+     ],
+     "lk": [
+      -0.369,
+      0.149,
+      0.01
+     ],
+     "lt": [
+      0.498,
+      -0.05,
+      -0.62
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.13
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.2
+     ],
+     "look": [
+      -0.3,
+      0,
+      1
+     ],
+     "lf": [
+      -0.26,
+      -0.42,
+      0.05
+     ],
+     "lk": [
+      -0.05,
+      -0.55,
+      0.6
+     ],
+     "rf": [
+      -0.32,
+      0.32,
+      0.05
+     ],
+     "rk": [
+      -0.1,
+      0.4,
+      0.6
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.2,
+      -0.3,
+      0.25
+     ],
+     "le": [
+      0.3,
+      -0.35,
+      0.05
+     ],
+     "rh": [
+      0.2,
+      0.3,
+      0.25
+     ],
+     "re": [
+      0.3,
+      0.35,
+      0.05
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rf",
+     "label": "Front foot steps in between their legs"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Hand pins their knee open"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.3,
+      -0.18,
+      0.06
+     ],
+     "to": [
+      -0.18,
+      -0.07,
+      0.06
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Underhook the far arm",
+   "cue": "Slide your other arm under their far arm and reach for the mat. Back straight, head up.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.1,
+      0.06,
+      0.4
+     ],
+     "chest": [
+      0.18,
+      0.06,
+      0.72
+     ],
+     "front": [
+      0.57,
+      0,
+      -0.82
+     ],
+     "head": [
+      0.3,
+      0.08,
+      0.97
+     ],
+     "look": [
+      1,
+      0,
+      0.1
+     ],
+     "rf": [
+      -0.12,
+      -0.08,
+      0.05
+     ],
+     "rk": [
+      0.15,
+      -0.15,
+      0.35
+     ],
+     "rt": [
+      1,
+      -0.2,
+      0
+     ],
+     "rh": [
+      -0.03,
+      -0.33,
+      0.39
+     ],
+     "re": [
+      0.15,
+      -0.38,
+      0.6
+     ],
+     "lh": [
+      0.34,
+      0.27,
+      0.24
+     ],
+     "le": [
+      0.3,
+      0.5,
+      0.45
+     ],
+     "lf": [
+      -0.65,
+      0.32,
+      0.06
+     ],
+     "lk": [
+      -0.38,
+      0.22,
+      0.15
+     ],
+     "lt": [
+      0.6,
+      0,
+      -0.25
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.13
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.2
+     ],
+     "look": [
+      -0.3,
+      0,
+      1
+     ],
+     "lf": [
+      -0.26,
+      -0.42,
+      0.05
+     ],
+     "lk": [
+      -0.05,
+      -0.55,
+      0.6
+     ],
+     "rf": [
+      -0.32,
+      0.32,
+      0.05
+     ],
+     "rk": [
+      -0.1,
+      0.4,
+      0.6
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.2,
+      -0.3,
+      0.25
+     ],
+     "le": [
+      0.3,
+      -0.35,
+      0.05
+     ],
+     "rh": [
+      0.24,
+      0.28,
+      0.6
+     ],
+     "re": [
+      0.45,
+      0.65,
+      0.35
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Arm goes under their far arm"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Near hand still pins their knee"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0.3,
+      0.26,
+      0.45
+     ],
+     "to": [
+      0.34,
+      0.27,
+      0.17
+     ]
+    }
+   ],
+   "view": {
+    "az": -40,
+    "el": 25
+   },
+   "zoom": {
+    "at": [
+     0.15,
+     0.0,
+     0.4
+    ],
+    "r": 0.55
+   }
+  },
+  {
+   "title": "Cut the knee",
+   "cue": "Slide your front knee across their thigh to the mat on the other side. Back leg steps back. Head low by their ear.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.13,
+      -0.2,
+      0.37
+     ],
+     "chest": [
+      0.3,
+      0.02,
+      0.32
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      0.52,
+      0.14,
+      0.28
+     ],
+     "look": [
+      0.3,
+      0.4,
+      -0.6
+     ],
+     "lf": [
+      -0.62,
+      0.02,
+      0.12
+     ],
+     "lk": [
+      -0.35,
+      -0.05,
+      0.3
+     ],
+     "lt": [
+      0.5,
+      0,
+      -0.6
+     ],
+     "lh": [
+      0.36,
+      0.24,
+      0.06
+     ],
+     "le": [
+      0.2,
+      0.35,
+      0.3
+     ],
+     "rh": [
+      0.05,
+      -0.2,
+      0.2
+     ],
+     "re": [
+      0,
+      -0.4,
+      0.45
+     ],
+     "rf": [
+      -0.161,
+      -0.161,
+      0.284
+     ],
+     "rk": [
+      0.115,
+      -0.349,
+      -0.145
+     ],
+     "rt": [
+      -0.6,
+      0.4,
+      0.3
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0.02,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.13
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.2
+     ],
+     "look": [
+      -0.3,
+      0,
+      1
+     ],
+     "lf": [
+      -0.66,
+      -0.26,
+      0.05
+     ],
+     "lk": [
+      -0.33,
+      -0.3,
+      0.2
+     ],
+     "rf": [
+      -0.5,
+      0.3,
+      0.05
+     ],
+     "rk": [
+      -0.2,
+      0.35,
+      0.6
+     ],
+     "lt": [
+      -1,
+      0,
+      0.3
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.1,
+      -0.2,
+      0.3
+     ],
+     "le": [
+      0.25,
+      -0.35,
+      0.1
+     ],
+     "rh": [
+      0.14,
+      0.05,
+      0.45
+     ],
+     "re": [
+      0.3,
+      0.42,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rk",
+     "label": "Knee slides across their thigh to the mat"
+    },
+    {
+     "at": "blue.lf",
+     "label": "Back leg steps back for balance"
+    },
+    {
+     "at": "blue.head",
+     "label": "Head low, near their ear"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.12,
+      -0.12,
+      0.3
+     ],
+     "to": [
+      0.02,
+      -0.36,
+      0.1
+     ],
+     "via": [
+      -0.04,
+      -0.22,
+      0.28
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Side control",
+   "cue": "Pull your back leg free, then lift your head. Knee tight to their hip, chest on their chest.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.06,
+      -0.38,
+      0.3
+     ],
+     "chest": [
+      0.36,
+      -0.08,
+      0.32
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      0.5,
+      0.16,
+      0.28
+     ],
+     "look": [
+      0.2,
+      0.3,
+      -0.8
+     ],
+     "lh": [
+      0.3,
+      0.3,
+      0.1
+     ],
+     "le": [
+      0.12,
+      0.25,
+      0.25
+     ],
+     "rh": [
+      0.58,
+      0.06,
+      0.08
+     ],
+     "re": [
+      0.45,
+      -0.35,
+      0.35
+     ],
+     "rf": [
+      -0.228,
+      -0.408,
+      0.1
+     ],
+     "rk": [
+      0.056,
+      -0.195,
+      0.01
+     ],
+     "rt": [
+      0.4,
+      0.3,
+      -0.62
+     ],
+     "lf": [
+      -0.557,
+      -0.438,
+      0.1
+     ],
+     "lk": [
+      -0.219,
+      -0.551,
+      0.01
+     ],
+     "lt": [
+      0.474,
+      -0.158,
+      -0.62
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.13
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.2
+     ],
+     "look": [
+      -0.3,
+      0,
+      1
+     ],
+     "lf": [
+      -0.62,
+      -0.2,
+      0.05
+     ],
+     "lk": [
+      -0.35,
+      -0.2,
+      0.25
+     ],
+     "rf": [
+      -0.52,
+      0.32,
+      0.05
+     ],
+     "rk": [
+      -0.2,
+      0.4,
+      0.55
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.12,
+      -0.2,
+      0.3
+     ],
+     "le": [
+      0.2,
+      -0.35,
+      0.05
+     ],
+     "rh": [
+      0.3,
+      0.12,
+      0.47
+     ],
+     "re": [
+      0.32,
+      0.38,
+      0.32
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rk",
+     "label": "Knee tight against their hip"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Arm under their head"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Keep the underhook on their far arm"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.5,
+      -0.1,
+      0.1
+     ],
+     "to": [
+      -0.3,
+      -0.6,
+      0.1
+     ]
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Lifting your head before your back leg is free.",
+   "fix": "Keep your head low until your leg clears their legs, or they pull you into half guard."
+  },
+  {
+   "wrong": "Leaning way back with no underhook.",
+   "fix": "Underhook their far arm so they cannot turn into you."
+  },
+  {
+   "wrong": "Belly flopping onto them at the end.",
+   "fix": "Land with your knee by their hip and your chest on their chest."
+  }
+ ],
+ "cues": [
+  "Lunge step. Underhook.",
+  "Cut the knee.",
+  "Head to the floor."
+ ],
+ "quiz": [
+  {
+   "question": "Where does your front knee go in the knee cut?",
+   "choices": [
+    "Straight onto their belly",
+    "Across their thigh to the mat on the other side",
+    "Behind your back"
+   ],
+   "answer": 1,
+   "explain": "The knee slices over their thigh and lands on the mat beside their hip."
+  },
+  {
+   "question": "When should you lift your head and come up?",
+   "choices": [
+    "As soon as you start",
+    "When their arm is on your neck",
+    "Only after your back leg is free"
+   ],
+   "answer": 2,
+   "explain": "Lifting early lets them trap your leg in half guard."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You opened their guard and you are in combat base. How do you pass?",
+  "a": [
+   "Lunge your front foot in between their legs.",
+   "Underhook their far arm.",
+   "Cut your knee across their thigh, head low.",
+   "Free your back leg and settle into side control."
+  ]
+ },
+ "practice": "Do 10 slow knee cuts on each side with a partner lying still, then 5 with them moving a little.",
+ "sources": [
+  "https://kidsprofessor.squarespace.com/knee-cut",
+  "https://kidsprofessor.squarespace.com/log-splitter"
+ ],
+ "video": {
+  "title": "Learn the Basics: Knee Cut Across Pass",
+  "url": "https://www.youtube.com/watch?v=Fpu31YNEj0w"
+ }
+}

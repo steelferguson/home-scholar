@@ -1,0 +1,501 @@
+{
+ "id": "technical-standup",
+ "title": "Technical Stand-Up",
+ "situation": "I am sitting on the mat and want to stand up safely.",
+ "when": "Use this any time you need to get up from the mat with your partner in front of you. You stand up in your stance, balanced and with your face protected.",
+ "view": {
+  "az": -70,
+  "el": 18
+ },
+ "steps": [
+  {
+   "title": "Sit and post",
+   "cue": "Hand behind you on the mat, the other foot flat. Other forearm up in front of your face. Eyes on your partner.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      -0.15,
+      -0.08,
+      0.5
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.05,
+      -0.06,
+      0.64
+     ],
+     "look": [
+      1,
+      0,
+      0
+     ],
+     "lh": [
+      0.16,
+      0.05,
+      0.62
+     ],
+     "le": [
+      0.1,
+      0.2,
+      0.35
+     ],
+     "rh": [
+      -0.34,
+      -0.34,
+      0.04
+     ],
+     "re": [
+      -0.3,
+      -0.5,
+      0.3
+     ],
+     "lf": [
+      0.25,
+      0.12,
+      0.05
+     ],
+     "lk": [
+      0.2,
+      0.15,
+      0.7
+     ],
+     "lt": [
+      1,
+      0,
+      0
+     ],
+     "rf": [
+      0.12,
+      -0.02,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      -0.42,
+      0.06
+     ],
+     "rt": [
+      0.5,
+      0.8,
+      0
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rh",
+     "label": "Hand flat on the mat behind your hip, arm straight"
+    },
+    {
+     "at": "blue.lf",
+     "label": "Opposite foot flat, knee up"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Forearm up in front of your face"
+    },
+    {
+     "at": "blue.rk",
+     "label": "This leg lies bent on the mat"
+    }
+   ]
+  },
+  {
+   "title": "Hips up",
+   "cue": "Push with your hand and your foot. Lift your hips high off the mat.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.02,
+      -0.05,
+      0.4
+     ],
+     "chest": [
+      -0.3,
+      -0.2,
+      0.45
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.25,
+      -0.17,
+      0.68
+     ],
+     "look": [
+      1,
+      0,
+      -0.1
+     ],
+     "lh": [
+      -0.08,
+      0.0,
+      0.68
+     ],
+     "le": [
+      0.0,
+      0.15,
+      0.45
+     ],
+     "rh": [
+      -0.34,
+      -0.34,
+      0.04
+     ],
+     "re": [
+      -0.3,
+      -0.5,
+      0.3
+     ],
+     "lf": [
+      0.25,
+      0.12,
+      0.05
+     ],
+     "lk": [
+      0.3,
+      0.15,
+      0.7
+     ],
+     "lt": [
+      1,
+      0,
+      0
+     ],
+     "rf": [
+      -0.1,
+      -0.32,
+      0.06
+     ],
+     "rk": [
+      0.25,
+      -0.3,
+      0.06
+     ],
+     "rt": [
+      -1,
+      -0.2,
+      -0.1
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.hips",
+     "label": "Hips high, off the mat"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Push through the hand"
+    },
+    {
+     "at": "blue.lf",
+     "label": "Push through the foot"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0.02,
+      -0.05,
+      0.14
+     ],
+     "to": [
+      0.02,
+      -0.05,
+      0.36
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Leg swings back",
+   "cue": "Swing the bent leg back under you. Put that foot down far behind your hand.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.05,
+      -0.05,
+      0.42
+     ],
+     "chest": [
+      -0.33,
+      -0.2,
+      0.5
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.25,
+      -0.15,
+      0.74
+     ],
+     "look": [
+      1,
+      0,
+      -0.1
+     ],
+     "lh": [
+      -0.06,
+      0.02,
+      0.72
+     ],
+     "le": [
+      0.0,
+      0.15,
+      0.5
+     ],
+     "rh": [
+      -0.34,
+      -0.34,
+      0.04
+     ],
+     "re": [
+      -0.3,
+      -0.5,
+      0.3
+     ],
+     "lf": [
+      0.25,
+      0.12,
+      0.05
+     ],
+     "lk": [
+      0.4,
+      0.15,
+      0.6
+     ],
+     "lt": [
+      1,
+      0,
+      0
+     ],
+     "rf": [
+      -0.52,
+      -0.38,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      -0.5,
+      0.12
+     ],
+     "rt": [
+      1,
+      0.2,
+      0
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rf",
+     "label": "Foot lands behind your hand, far back"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Hand still on the mat"
+    },
+    {
+     "at": "blue.head",
+     "label": "Eyes on your partner"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.1,
+      -0.32,
+      0.12
+     ],
+     "to": [
+      -0.48,
+      -0.4,
+      0.1
+     ],
+     "via": [
+      -0.3,
+      -0.34,
+      0.26
+     ]
+    }
+   ],
+   "view": {
+    "az": -100,
+    "el": 35
+   }
+  },
+  {
+   "title": "Stand in your stance",
+   "cue": "Lift your hand and stand up. Feet wide, one in front and one behind, knees bent, hands up by your face.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.15,
+      -0.09,
+      0.62
+     ],
+     "chest": [
+      -0.11,
+      -0.08,
+      1.04
+     ],
+     "front": [
+      1,
+      0.15,
+      0
+     ],
+     "head": [
+      -0.08,
+      -0.08,
+      1.26
+     ],
+     "look": [
+      1,
+      0,
+      0
+     ],
+     "lh": [
+      0.13,
+      0.03,
+      1.08
+     ],
+     "le": [
+      0.02,
+      0.15,
+      0.8
+     ],
+     "rh": [
+      0.11,
+      -0.17,
+      1.03
+     ],
+     "re": [
+      -0.01,
+      -0.3,
+      0.8
+     ],
+     "lf": [
+      0.12,
+      0.12,
+      0.05
+     ],
+     "lk": [
+      0.4,
+      0.2,
+      0.5
+     ],
+     "lt": [
+      1,
+      0,
+      0
+     ],
+     "rf": [
+      -0.47,
+      -0.32,
+      0.05
+     ],
+     "rk": [
+      -0.15,
+      -0.4,
+      0.5
+     ],
+     "rt": [
+      1,
+      0.2,
+      0
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lf",
+     "label": "Front foot forward"
+    },
+    {
+     "at": "blue.rf",
+     "label": "Back foot behind, feet wide"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Both hands up"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Swinging the leg back only partway, so you end up kneeling in front of your partner.",
+   "fix": "Swing the foot all the way back, behind your hand."
+  },
+  {
+   "wrong": "Standing up with your feet close together.",
+   "fix": "Land wide, one foot in front and one behind."
+  },
+  {
+   "wrong": "Looking down at the mat with your free hand down.",
+   "fix": "Eyes on your partner and forearm up in front of your face."
+  }
+ ],
+ "cues": [
+  "Hand and opposite foot.",
+  "Hips up, leg through.",
+  "Land in your stance, hands up."
+ ],
+ "quiz": [
+  {
+   "question": "Where does your swinging foot go?",
+   "choices": [
+    "Next to your front foot",
+    "Behind your posted hand, far back",
+    "Out in front of you"
+   ],
+   "answer": 1,
+   "explain": "Far back behind the hand puts you in a wide stance, away from your partner."
+  },
+  {
+   "question": "Your right hand is posted on the mat. Which foot is flat on the mat?",
+   "choices": [
+    "Your left foot",
+    "Your right foot",
+    "Both feet"
+   ],
+   "answer": 0,
+   "explain": "Post a hand and the opposite foot, so you can lift your hips."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are sitting and your partner is in front of you. How do you stand up?",
+  "a": [
+   "Post a hand behind you and the opposite foot.",
+   "Lift your hips high.",
+   "Swing your leg back behind your hand.",
+   "Stand in your stance, hands up."
+  ]
+ },
+ "practice": "Do 5 technical stand-ups on each side, slowly, landing in your stance each time.",
+ "sources": [
+  "https://www.grapplearts.com/the-four-variations-of-the-bjj-technical-standup/",
+  "https://kidsprofessor.squarespace.com/four-fundamentals"
+ ],
+ "video": {
+  "title": "The Four Types of Technical Standup in BJJ and When to Use Them",
+  "url": "https://www.youtube.com/watch?v=quMmk9Xs2HE"
+ }
+}

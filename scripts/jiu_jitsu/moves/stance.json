@@ -1,0 +1,168 @@
+{
+ "id": "stance",
+ "title": "Grappling Stance",
+ "situation": "We are both standing up.",
+ "when": "Use this any time you are on your feet. It keeps you balanced and ready to move, so you are hard to push over.",
+ "view": {
+  "az": -35,
+  "el": 16
+ },
+ "steps": [
+  {
+   "title": "Ready stance",
+   "cue": "Feet wide, one foot a little forward. Bend your knees, back straight, head up, hands up.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.6
+     ],
+     "chest": [
+      0.08,
+      0,
+      1.01
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      0.11,
+      0,
+      1.24
+     ],
+     "look": [
+      1,
+      0,
+      -0.05
+     ],
+     "lh": [
+      0.31,
+      0.1,
+      1.0
+     ],
+     "le": [
+      0.2,
+      0.22,
+      0.8
+     ],
+     "rh": [
+      0.29,
+      -0.1,
+      0.96
+     ],
+     "re": [
+      0.18,
+      -0.22,
+      0.8
+     ],
+     "lf": [
+      0.22,
+      0.22,
+      0.05
+     ],
+     "lk": [
+      0.5,
+      0.3,
+      0.45
+     ],
+     "lt": [
+      1,
+      0.15,
+      0
+     ],
+     "rf": [
+      -0.24,
+      -0.2,
+      0.05
+     ],
+     "rk": [
+      0.1,
+      -0.3,
+      0.45
+     ],
+     "rt": [
+      1,
+      -0.3,
+      0
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lf",
+     "label": "Feet wider than your shoulders, one a little forward"
+    },
+    {
+     "at": "blue.lk",
+     "label": "Knees bent, weight on the balls of your feet"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Hands up in front, elbows in"
+    },
+    {
+     "at": "blue.head",
+     "label": "Head up, eyes on your partner"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Standing with straight legs and feet close together.",
+   "fix": "Spread your feet and bend your knees so a push does not knock you over."
+  },
+  {
+   "wrong": "Bending over and looking at the floor.",
+   "fix": "Keep your back straight and your head up. Look at your partner."
+  },
+  {
+   "wrong": "Hands down by your belt.",
+   "fix": "Keep your hands up in front and your elbows in."
+  }
+ ],
+ "cues": [
+  "Feet wide, knees bent.",
+  "Head up, hands up."
+ ],
+ "quiz": [
+  {
+   "question": "Where should your feet be in your stance?",
+   "choices": [
+    "Wider than your shoulders, one a little forward",
+    "Touching each other",
+    "Side by side, with straight legs"
+   ],
+   "answer": 0,
+   "explain": "Wide feet with one forward make you hard to push over in any direction."
+  },
+  {
+   "question": "What do your knees do in your stance?",
+   "choices": [
+    "Lock them straight",
+    "Bend them a little",
+    "Put one on the mat"
+   ],
+   "answer": 1,
+   "explain": "Bent knees let you move fast and keep your hips low."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are standing up with a partner. What does your stance look like?",
+  "a": [
+   "Feet wide, one a little forward.",
+   "Knees bent.",
+   "Back straight, head up.",
+   "Hands up, elbows in."
+  ]
+ },
+ "practice": "Get into your stance, take 5 small steps forward and 5 back without your feet coming together, then do it again 3 times.",
+ "sources": [
+  "https://www.grapplearts.com/the-four-variations-of-the-bjj-technical-standup/",
+  "https://www.grapplearts.com/base-posture-structure-3-important-concepts-bjj/"
+ ]
+}

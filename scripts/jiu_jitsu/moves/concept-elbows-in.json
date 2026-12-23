@@ -1,0 +1,423 @@
+{
+ "id": "concept-elbows-in",
+ "title": "Elbows In",
+ "situation": "Someone is sitting on you in mount.",
+ "when": "Any time you are on the bottom, keep your elbows tight to your ribs. Straight arms give your partner an armbar.",
+ "view": {
+  "az": -90,
+  "el": 30
+ },
+ "steps": [
+  {
+   "title": "Not like this",
+   "cue": "Pushing their chest with straight arms. Your partner can grab an arm and armbar it.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.2
+     ],
+     "look": [
+      -0.1,
+      0,
+      1
+     ],
+     "lf": [
+      -0.34,
+      -0.16,
+      0.05
+     ],
+     "lk": [
+      -0.12,
+      -0.2,
+      0.7
+     ],
+     "rf": [
+      -0.34,
+      0.16,
+      0.05
+     ],
+     "rk": [
+      -0.12,
+      0.2,
+      0.7
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "lh": [
+      0.29,
+      -0.1,
+      0.55
+     ],
+     "le": [
+      0.5,
+      -0.45,
+      0.3
+     ],
+     "rh": [
+      0.29,
+      0.1,
+      0.55
+     ],
+     "re": [
+      0.5,
+      0.45,
+      0.3
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.03,
+      0,
+      0.3
+     ],
+     "chest": [
+      0.28,
+      0,
+      0.67
+     ],
+     "front": [
+      1,
+      0,
+      -0.3
+     ],
+     "head": [
+      0.43000000000000005,
+      0,
+      0.87
+     ],
+     "look": [
+      0.6,
+      0,
+      -0.8
+     ],
+     "lk": [
+      0.13,
+      0.5,
+      -0.15
+     ],
+     "lf": [
+      -0.27,
+      0.3,
+      0.05
+     ],
+     "rk": [
+      0.13,
+      -0.5,
+      -0.15
+     ],
+     "rf": [
+      -0.27,
+      -0.3,
+      0.05
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "lh": [
+      0.31,
+      0.12,
+      0.5
+     ],
+     "le": [
+      0.25,
+      0.6,
+      0.4
+     ],
+     "rh": [
+      0.31,
+      -0.12,
+      0.5
+     ],
+     "re": [
+      0.25,
+      -0.6,
+      0.4
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.le",
+     "label": "Straight arm: easy to armbar"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Pushing their chest"
+    }
+   ],
+   "arrows": []
+  },
+  {
+   "title": "Like this",
+   "cue": "Elbows glued to your ribs, hands by your chest, chin tucked. Now your arms are safe.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.6,
+      0,
+      0.27
+     ],
+     "look": [
+      -0.4,
+      0,
+      1
+     ],
+     "lf": [
+      -0.34,
+      -0.16,
+      0.05
+     ],
+     "lk": [
+      -0.12,
+      -0.2,
+      0.7
+     ],
+     "rf": [
+      -0.34,
+      0.16,
+      0.05
+     ],
+     "rk": [
+      -0.12,
+      0.2,
+      0.7
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "lh": [
+      0.34,
+      -0.08,
+      0.24
+     ],
+     "le": [
+      0.16,
+      -0.3,
+      0.04
+     ],
+     "rh": [
+      0.34,
+      0.08,
+      0.24
+     ],
+     "re": [
+      0.16,
+      0.3,
+      0.04
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.03,
+      0,
+      0.3
+     ],
+     "chest": [
+      0.28,
+      0,
+      0.67
+     ],
+     "front": [
+      1,
+      0,
+      -0.3
+     ],
+     "head": [
+      0.43000000000000005,
+      0,
+      0.87
+     ],
+     "look": [
+      0.6,
+      0,
+      -0.8
+     ],
+     "lk": [
+      0.13,
+      0.5,
+      -0.15
+     ],
+     "lf": [
+      -0.27,
+      0.3,
+      0.05
+     ],
+     "rk": [
+      0.13,
+      -0.5,
+      -0.15
+     ],
+     "rf": [
+      -0.27,
+      -0.3,
+      0.05
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "lh": [
+      0.48,
+      0.3,
+      0.21
+     ],
+     "le": [
+      0.43000000000000005,
+      0.8,
+      0.2
+     ],
+     "rh": [
+      0.48,
+      -0.3,
+      0.21
+     ],
+     "re": [
+      0.43000000000000005,
+      -0.8,
+      0.2
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.le",
+     "label": "Elbow tight to your ribs"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Hands by your chest"
+    },
+    {
+     "at": "blue.head",
+     "label": "Chin tucked"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0.34,
+      -0.32,
+      0.38
+     ],
+     "to": [
+      0.24,
+      -0.26,
+      0.14
+     ]
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Bench pressing your partner away.",
+   "fix": "Elbows in. Move your hips instead."
+  },
+  {
+   "wrong": "Elbows flaring out to the sides.",
+   "fix": "Glue your elbows to your ribs, like T-rex arms."
+  }
+ ],
+ "cues": [
+  "T-rex arms.",
+  "Don't give me your arm.",
+  "Elbows in, chin down."
+ ],
+ "quiz": [
+  {
+   "question": "Which arms are safe on the bottom?",
+   "choices": [
+    "Straight arms pushing up",
+    "Arms out wide",
+    "Elbows tight to the ribs"
+   ],
+   "answer": 2,
+   "explain": "Tight elbows are hard to grab."
+  },
+  {
+   "question": "What can happen if you push with straight arms?",
+   "choices": [
+    "You get armbarred",
+    "You get a point",
+    "You stand up"
+   ],
+   "answer": 0,
+   "explain": "A straight arm is an easy armbar."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "Your partner is in mount and your arms look like this. What is wrong, and how do you fix it?",
+  "a": [
+   "Straight arms can get armbarred.",
+   "Pull your elbows tight to your ribs.",
+   "Hands by your chest, chin tucked."
+  ]
+ },
+ "practice": "With a partner sitting in mount, go from straight arms to elbows in and hands by your chest, slowly, 10 times.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Mount_(grappling)",
+  "https://www.grapplearts.com/base-posture-structure-3-important-concepts-bjj/",
+  "https://breakingmuscle.com/learn/how-to-hip-escape-a-fundamental-bjj-movement-and-a-low-cost-mode-of-transportation"
+ ]
+}

@@ -4,9 +4,20 @@ A web app for self-paced audio learning — language courses, music theory, and 
 
 ## Status
 
-_Last updated: 2026-12-22_
+_Last updated: 2026-12-23_
 
 **Live** (database migrated + seeded on the production Supabase project):
+- **Jiu Jitsu: White Belt** (`jiu-jitsu`, 34 kid-theme visual lessons, assigned
+  to Rush; parents see it too): falling, standing up, the shrimp and bridge,
+  the map of positions, escapes, guard, passing, staying on top, the arm
+  locks and chokes that are legal for kids, takedowns, and flash card reviews
+  ending in one "What do I do when..." cheat sheet. No image files: every
+  picture is two posed figures (blue is you, red is your partner) drawn by
+  `src/lib/grapple/`, so a move plays step by step, the view turns by drag and
+  marks sit on the exact hand or knee. Sources are in each move file under
+  `scripts/jiu_jitsu/moves/`; edit those and run
+  `node scripts/jiu_jitsu/build.mjs`. See `docs/GRAPPLE.md`. A coach should
+  skim it: it was built from published curricula, not checked by a black belt.
 - **Parent dashboard** (built, live with the next deploy; no SQL): `/parent` is a dashboard
   with a section per URL (`src/components/family/shell/`, list in
   `sections.js`), all behind the parent lock in `ParentPage.jsx`. Today shows

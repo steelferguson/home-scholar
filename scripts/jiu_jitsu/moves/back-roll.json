@@ -1,0 +1,517 @@
+{
+ "id": "back-roll",
+ "title": "Backward Shoulder Roll",
+ "situation": "I am rolling backward and want to come up on my knees.",
+ "when": "Use this to roll backward safely over one shoulder instead of your neck. You land on your knees, ready to keep going.",
+ "view": {
+  "az": -95,
+  "el": 20
+ },
+ "steps": [
+  {
+   "title": "Sit and tuck",
+   "cue": "Sit with your knees pulled to your chest. Tuck your chin.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.06,
+      0,
+      0.5
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      0.18,
+      0,
+      0.58
+     ],
+     "look": [
+      1,
+      0,
+      -0.7
+     ],
+     "lh": [
+      0.27,
+      0.14,
+      0.35
+     ],
+     "le": [
+      0.15,
+      0.28,
+      0.3
+     ],
+     "rh": [
+      0.27,
+      -0.14,
+      0.35
+     ],
+     "re": [
+      0.15,
+      -0.28,
+      0.3
+     ],
+     "lf": [
+      0.25,
+      0.1,
+      0.06
+     ],
+     "lk": [
+      0.25,
+      0.12,
+      0.8
+     ],
+     "lt": [
+      1,
+      0,
+      0
+     ],
+     "rf": [
+      0.25,
+      -0.1,
+      0.06
+     ],
+     "rk": [
+      0.25,
+      -0.12,
+      0.8
+     ],
+     "rt": [
+      1,
+      0,
+      0
+     ],
+     "bend": [
+      -0.12,
+      0,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.head",
+     "label": "Chin tucked"
+    },
+    {
+     "at": "blue.rk",
+     "label": "Knees to your chest, stay round"
+    }
+   ]
+  },
+  {
+   "title": "Roll back, head to the side",
+   "cue": "Roll back on your round back. Turn your head to one side and put your hands flat by your shoulders.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.12,
+      0,
+      0.28
+     ],
+     "chest": [
+      -0.48,
+      0,
+      0.13
+     ],
+     "front": [
+      0.35,
+      0,
+      0.9
+     ],
+     "head": [
+      -0.66,
+      -0.06,
+      0.24
+     ],
+     "look": [
+      0.2,
+      -1,
+      0.3
+     ],
+     "lh": [
+      -0.6,
+      0.24,
+      0.04
+     ],
+     "le": [
+      -0.38,
+      0.28,
+      0.35
+     ],
+     "rh": [
+      -0.6,
+      -0.24,
+      0.04
+     ],
+     "re": [
+      -0.38,
+      -0.28,
+      0.35
+     ],
+     "lf": [
+      -0.08,
+      0.16,
+      0.62
+     ],
+     "lk": [
+      -0.45,
+      0.24,
+      0.55
+     ],
+     "lt": [
+      -0.3,
+      0,
+      1
+     ],
+     "rf": [
+      -0.1,
+      0.0,
+      0.62
+     ],
+     "rk": [
+      -0.47,
+      0.1,
+      0.55
+     ],
+     "rt": [
+      -0.3,
+      0,
+      1
+     ],
+     "bend": [
+      -0.33,
+      0,
+      0.1
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.head",
+     "label": "Head turned to the side, out of the way"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Hands flat on the mat by your shoulders"
+    },
+    {
+     "at": "blue.lk",
+     "label": "Knees go toward the other ear"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.1,
+      0.1,
+      0.65
+     ],
+     "to": [
+      -0.75,
+      0.25,
+      0.55
+     ],
+     "via": [
+      -0.45,
+      0.18,
+      0.85
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Over the shoulder",
+   "cue": "Keep rolling. Your knees go past your ear and you go over your shoulder, not your neck. Push with your hands.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.48,
+      0.15,
+      0.46
+     ],
+     "chest": [
+      -0.52,
+      0.04,
+      0.12
+     ],
+     "front": [
+      -1,
+      0,
+      0
+     ],
+     "head": [
+      -0.62,
+      -0.1,
+      0.16
+     ],
+     "look": [
+      0.2,
+      -0.9,
+      0.3
+     ],
+     "lh": [
+      -0.36,
+      0.3,
+      0.04
+     ],
+     "le": [
+      -0.25,
+      0.32,
+      0.3
+     ],
+     "rh": [
+      -0.36,
+      -0.24,
+      0.04
+     ],
+     "re": [
+      -0.25,
+      -0.3,
+      0.3
+     ],
+     "lf": [
+      -0.98,
+      0.26,
+      0.1
+     ],
+     "lk": [
+      -0.75,
+      0.32,
+      0.45
+     ],
+     "lt": [
+      -0.6,
+      0,
+      -0.6
+     ],
+     "rf": [
+      -0.98,
+      0.08,
+      0.1
+     ],
+     "rk": [
+      -0.75,
+      0.1,
+      0.45
+     ],
+     "rt": [
+      -0.6,
+      0,
+      -0.6
+     ],
+     "bend": [
+      -0.38,
+      0.1,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lsh",
+     "label": "Roll over this shoulder"
+    },
+    {
+     "at": "blue.head",
+     "label": "Head turned away, no weight on your neck"
+    },
+    {
+     "at": "blue.lk",
+     "label": "Knees past your ear"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Hands push the mat"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.6,
+      0.2,
+      0.65
+     ],
+     "to": [
+      -1.0,
+      0.2,
+      0.3
+     ],
+     "via": [
+      -0.9,
+      0.2,
+      0.62
+     ]
+    }
+   ],
+   "view": {
+    "az": -120,
+    "el": 60
+   }
+  },
+  {
+   "title": "Land on your knees",
+   "cue": "Land on your knees and toes. Stay low and ready, then sit back down and do it again.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.84,
+      0.12,
+      0.38
+     ],
+     "chest": [
+      -0.76,
+      0.12,
+      0.8
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.72,
+      0.12,
+      1.0
+     ],
+     "look": [
+      1,
+      0,
+      -0.1
+     ],
+     "lh": [
+      -0.56,
+      0.26,
+      0.62
+     ],
+     "le": [
+      -0.72,
+      0.38,
+      0.45
+     ],
+     "rh": [
+      -0.56,
+      -0.02,
+      0.62
+     ],
+     "re": [
+      -0.72,
+      -0.14,
+      0.45
+     ],
+     "lf": [
+      -1.16,
+      0.24,
+      0.1
+     ],
+     "lk": [
+      -0.6,
+      0.24,
+      -0.1
+     ],
+     "lt": [
+      0.55,
+      0,
+      -0.85
+     ],
+     "rf": [
+      -1.16,
+      0.0,
+      0.1
+     ],
+     "rk": [
+      -0.6,
+      0.0,
+      -0.1
+     ],
+     "rt": [
+      0.55,
+      0,
+      -0.85
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lk",
+     "label": "Knees on the mat"
+    },
+    {
+     "at": "blue.rf",
+     "label": "Toes curled under"
+    },
+    {
+     "at": "blue.head",
+     "label": "Head up"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Rolling straight back over your neck.",
+   "fix": "Turn your head to the side and send your knees past the other ear."
+  },
+  {
+   "wrong": "Opening up in the middle of the roll.",
+   "fix": "Stay tucked in a ball until you land."
+  },
+  {
+   "wrong": "Stopping halfway with your weight on your neck.",
+   "fix": "Keep your speed and push the mat with your hands."
+  }
+ ],
+ "cues": [
+  "Head to the side.",
+  "Knees past your ear.",
+  "Round, round, round."
+ ],
+ "quiz": [
+  {
+   "question": "Your head turns to the right. Which shoulder do you roll over?",
+   "choices": [
+    "The right shoulder",
+    "The left shoulder",
+    "Straight over your head"
+   ],
+   "answer": 1,
+   "explain": "Your head turns away from the shoulder you roll over, so your neck stays clear."
+  },
+  {
+   "question": "Where do your knees go as you roll back?",
+   "choices": [
+    "Past one ear, beside your head",
+    "Straight up to the ceiling",
+    "Flat on the mat"
+   ],
+   "answer": 0,
+   "explain": "Knees past your ear send you over the shoulder, not the neck."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are sitting tucked and want to roll backward. What do you do?",
+  "a": [
+   "Tuck your chin and roll back on a round back.",
+   "Turn your head to one side.",
+   "Knees past the other ear, over that shoulder.",
+   "Land on your knees and toes."
+  ]
+ },
+ "practice": "Do 5 slow backward rolls over each shoulder. If it is hard, roll back and land on your knees, then sit back down and try again.",
+ "sources": [
+  "https://www.grapplearts.com/how-to-do-the-back-roll/",
+  "https://jitsuiq.com/movement-mechanics/forward-roll.html"
+ ],
+ "video": {
+  "title": "How to Do the Backwards Shoulder Roll Safely in BJJ and Grappling",
+  "url": "https://www.youtube.com/watch?v=iVOG3YyOrPQ"
+ }
+}

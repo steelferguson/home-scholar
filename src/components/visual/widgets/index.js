@@ -21,6 +21,7 @@ import { SCIENCE_WIDGETS } from './kids/science'
 import { STRAND_WIDGETS } from './kids/strands'
 import { SOCIAL_WIDGETS } from './kids/social'
 import { READING_WIDGETS } from './kids/reading'
+import { GRAPPLE_WIDGETS } from './kids/grapple'
 
 // Registry: lesson JSON references widgets by id, so content stays code-free.
 // Adding a new visualization = add a component here; old app versions render
@@ -51,4 +52,5 @@ export const WIDGETS = {
   ...STRAND_WIDGETS,
   ...SOCIAL_WIDGETS,
   ...READING_WIDGETS,
+  ...GRAPPLE_WIDGETS,
 }

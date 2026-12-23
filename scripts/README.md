@@ -171,8 +171,9 @@ content first, so every `content_url` the seeds add already loads.
 37. `seed_checkups.sql`
 38. `setup_plan_order.sql` - where appended lessons come in the plan
 39. `seed_communication_course.sql` - adult course (README: in progress)
-40. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
-41. `setup_account_deletion.sql` - delete account; follow the four steps in its header first (it refuses to install while `family_accounts` is empty)
+40. `seed_jiu_jitsu.sql` - Jiu Jitsu: White Belt, assigned to Rush (written by `scripts/jiu_jitsu/build.mjs`)
+41. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
+42. `setup_account_deletion.sql` - delete account; follow the four steps in its header first (it refuses to install while `family_accounts` is empty)
 
 ## B. A fresh database
 
@@ -233,8 +234,9 @@ content first, so every `content_url` the seeds add already loads.
 55. `seed_practical_python.sql`
 56. `seed_pytorch_speedrun.sql`
 57. `seed_reddit_coding.sql`
-58. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
-59. `setup_account_deletion.sql` - needs the family account row from step 7
+58. `seed_jiu_jitsu.sql` - needs the Rush profile to assign it
+59. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
+60. `setup_account_deletion.sql` - needs the family account row from step 7
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.

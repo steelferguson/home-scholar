@@ -41,6 +41,10 @@ from `SECOND_GRADE_PLAN.md`.
   `docs/KID_WIDGETS.md` (math in `widgets/kids/` and `kids/strands/`, science
   in `kids/science/`, social studies in `kids/social/`, reading in
   `kids/reading/`)
+- Jiu Jitsu course (`jiu-jitsu`): pictures are posed figures, not image files.
+  Edit `scripts/jiu_jitsu/moves/*.json` or `plan.mjs`, then run
+  `node scripts/jiu_jitsu/build.mjs` (writes the lesson JSON and
+  `scripts/seed_jiu_jitsu.sql`); see `docs/GRAPPLE.md`
 - Skills and mastery: `public/content/skills/grade2.json`, `lib/skills.js`,
   `recordSkillResults()`; see `docs/SKILLS.md`. After adding content run
   `node scripts/link_content_sources.mjs` and commit the map
