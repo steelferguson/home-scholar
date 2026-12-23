@@ -7,7 +7,7 @@ import { visibleCourses, isAssigned } from '../src/lib/courseAccess.js'
 const profiles = [{ id: 'zinc', user_id: 'family', name: 'Zinc', role: 'child' }, { id: 'rush', user_id: 'family', name: 'Rush', role: 'child' }, { id: 'parent', user_id: 'family', name: 'Parent', role: 'parent' }]
 function fixture(saved = 'zinc', assigned = [{ profile_id: 'zinc', course_id: 'spanish-kids' }], family = { data: true }) {
   const memory = new Map([['home-scholar:child:family', saved]])
-  const storage = { getItem: key => memory.get(key), setItem: (key, value) => memory.set(key, value) }
+  const storage = { getItem: key => memory.get(key), setItem: (key, value) => memory.set(key, value), removeItem: key => memory.delete(key) }
   const assignments = [...assigned]
   const client = {
     auth: { signInWithPassword: async ({ password }) => password === 'test-parent-password' ? { data: { user: { id: 'family' } } } : { error: true } },
@@ -168,4 +168,32 @@ test('the family flag loads with the profiles; a failed check is a load error, n
   assert.ok(failed.getSnapshot().error)
   assert.equal(failed.getSnapshot().isFamily, undefined)
   assert.equal(failed.getSnapshot().active, null)
+})
+test('deleting the account re-checks the password, then deletes, clears this account and signs out', async () => {
+  const { create, client, storage } = fixture('zinc', undefined, { data: false })
+  const calls = []
+  const rpc = client.rpc
+  client.rpc = async name => { calls.push(name); return name === 'delete_my_account' ? { data: null } : rpc(name) }
+  client.auth.signOut = async options => { calls.push(`signOut:${options?.scope}`); return {} }
+  storage.setItem('home-scholar:profile:family', 'parent')
+  const store = create(); await store.load(); await store.unlock('test-parent-password'); calls.length = 0
+  await assert.rejects(store.deleteAccount('wrong'), { message: 'Check your password and try again.' })
+  assert.deepEqual(calls, [], 'a wrong password calls nothing')
+  await store.deleteAccount('test-parent-password')
+  assert.deepEqual(calls, ['delete_my_account', 'signOut:local'])
+  assert.equal(storage.getItem('home-scholar:profile:family'), undefined)
+  assert.equal(storage.getItem('home-scholar:child:family'), undefined)
+})
+test('a failed delete keeps the account signed in and says so', async () => {
+  const { create, client, storage } = fixture('zinc', undefined, { data: false })
+  let signedOut = false
+  const rpc = client.rpc
+  client.rpc = async name => name === 'delete_my_account' ? { error: { message: 'Family accounts are removed by hand' } } : rpc(name)
+  client.auth.signOut = async () => { signedOut = true; return {} }
+  const store = create(); await store.load()
+  await assert.rejects(store.deleteAccount('test-parent-password'), { message: 'Parent sign-in required.' })
+  await store.unlock('test-parent-password')
+  await assert.rejects(store.deleteAccount('test-parent-password'), { message: 'We couldn’t delete your account. Please try again.' })
+  assert.equal(signedOut, false)
+  assert.equal(storage.getItem('home-scholar:child:family'), 'zinc')
 })

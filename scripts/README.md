@@ -160,6 +160,7 @@ content first, so every `content_url` the seeds add already loads.
 35. `seed_checkups.sql`
 36. `setup_plan_order.sql` - where appended lessons come in the plan
 37. `seed_communication_course.sql` - adult course (README: in progress)
+38. `setup_account_deletion.sql` - delete account; run the check query in its header first
 
 ## B. A fresh database
 
@@ -218,6 +219,7 @@ content first, so every `content_url` the seeds add already loads.
 53. `seed_practical_python.sql`
 54. `seed_pytorch_speedrun.sql`
 55. `seed_reddit_coding.sql`
+56. `setup_account_deletion.sql`
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.

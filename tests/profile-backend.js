@@ -45,6 +45,8 @@ export const supabase = {
   rpc: async (name, args = {}) => {
     touch(`rpc:${name}`)
     if (name === 'is_family_account') return { data: !stranger }
+    // Mirrors delete_my_account() in scripts/setup_account_deletion.sql.
+    if (name === 'delete_my_account') return stranger ? { data: null } : { error: { message: 'Family accounts are removed by hand' } }
     // Mirrors the public branch of finish_free_choice() in scripts/free_choice.sql.
     if (stranger && name === 'finish_free_choice') {
       const profiles = JSON.parse(localStorage.getItem('fixture:profiles') || 'null') || initial

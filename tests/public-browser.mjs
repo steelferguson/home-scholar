@@ -3,7 +3,7 @@
 // the child lands on the course dashboard with only the free courses; a Math
 // Facts set earns 10 coins, a repeat 5, and a Spanish Quest round only its own
 // game coins. A brand-new public account adds a child by nickname with the free
-// courses ticked, and the sign-up view shows the privacy line. Then the mirror for the family account: Rush on the plan page,
+// courses ticked, and the sign-up view shows the privacy line. Delete account needs the password and ends on sign-in. Then the mirror for the family account (no delete): Rush on the plan page,
 // Zinc's wallet card and cents. The fixture mirrors setup_public_access.sql and
 // the public branch of finish_free_choice() (tests/profile-backend.js).
 // Usage: node tests/profiles-serve.mjs & node tests/public-browser.mjs [/abs/path/package.json with playwright]
@@ -232,10 +232,41 @@ try {
   await page.screenshot({ path: `${shots}/home-scholar-sign-up.png`, fullPage: true })
   assert.deepEqual(errors, [])
 
+  // Delete account: a wrong password deletes nothing; the right one ends on sign-in with nothing left on the device.
+  await signIn('stranger')
+  await openChild('Sam')
+  await page.getByRole('heading', { name: 'Your courses' }).waitFor()
+  await page.goto(`${base}/parent`)
+  await page.getByLabel('Parent password').fill('test-parent-password')
+  await page.getByRole('button', { name: 'Unlock parent controls' }).click()
+  await page.getByRole('heading', { name: 'Your account' }).waitFor()
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('home-scholar:')).sort()),
+    ['home-scholar:child:stranger', 'home-scholar:profile:stranger'])
+  const deleteButton = page.getByRole('button', { name: 'Delete account', exact: true })
+  await deleteButton.click()
+  await page.getByText('This deletes your account, every child and all progress. It cannot be undone.').waitFor()
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click()
+  assert.equal(await page.getByLabel('Password', { exact: true }).count(), 0, 'cancel closes the confirm')
+  await deleteButton.click()
+  await page.getByLabel('Password', { exact: true }).fill('wrong-password')
+  await page.getByRole('button', { name: 'Delete everything' }).click()
+  await page.getByRole('alert').filter({ hasText: 'Check your password and try again.' }).waitFor()
+  await page.getByRole('heading', { name: 'Family profiles' }).waitFor()
+  await page.screenshot({ path: `${shots}/home-scholar-public-delete-account.png`, fullPage: true })
+  assert.ok(!(await page.evaluate(() => localStorage.getItem('fixture:touched') || '')).includes('rpc:delete_my_account'), 'a wrong password calls nothing')
+  await page.getByLabel('Password', { exact: true }).fill('test-parent-password')
+  await page.getByRole('button', { name: 'Delete everything' }).click()
+  await page.getByRole('heading', { name: 'Sign in' }).waitFor()
+  assert.ok((await page.evaluate(() => localStorage.getItem('fixture:touched'))).includes('rpc:delete_my_account'))
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('home-scholar:'))), [], 'no local state left for the account')
+  assert.deepEqual(errors, [])
+
   // Family mirror: nothing changed.
   await signIn('family')
   await page.goto(`${base}/parent`)
   await page.getByRole('heading', { name: 'Money' }).waitFor()
+  assert.equal(await page.getByRole('button', { name: 'Delete account' }).count(), 0, 'a family account cannot be deleted here')
+  assert.equal(await page.getByRole('heading', { name: 'Your account' }).count(), 0)
   await page.getByRole('link', { name: /^Printables/ }).waitFor()
   await openChild('Rush')
   await page.getByTestId('plan-progress').waitFor()
@@ -254,5 +285,5 @@ try {
   assert.ok(familyTouched.includes('rpc:wallet_summary') && familyTouched.includes('rpc:daily_plan'), 'the family still loads its wallet and plan')
 
   assert.deepEqual(errors, [])
-  console.log('PASS: public account sees no money, wallet, plan, printables, reports, check-ups or review queue; child lands on free courses; Math Facts +10 then +5 coins; Spanish Quest only its own round coins; a public parent set saves unpaid; no wallet or plan loads; a new public family adds children by nickname with the five free courses ticked and can change them; sign-up shows the privacy line; family unchanged (Rush plan, Zinc cents); no page errors')
+  console.log('PASS: public account sees no money, wallet, plan, printables, reports, check-ups or review queue; child lands on free courses; Math Facts +10 then +5 coins; Spanish Quest only its own round coins; a public parent set saves unpaid; no wallet or plan loads; a new public family adds children by nickname with the five free courses ticked and can change them; sign-up shows the privacy line; delete account needs the password and ends on sign-in with no local state; family unchanged (no delete, Rush plan, Zinc cents); no page errors')
 } finally { await browser.close() }

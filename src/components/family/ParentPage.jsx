@@ -29,6 +29,8 @@ export default function ParentPage({ user, onSignOut }) {
   const [emailSent, setEmailSent] = useState(false)
   const [busy, setBusy] = useState(false)
   const [adjusting, setAdjusting] = useState({}) // profileId -> { cents, reason }
+  const [deleting, setDeleting] = useState(false)
+  const [deletePassword, setDeletePassword] = useState('')
   const wallet = useWallet()
   const navigate = useNavigate()
   const children = profiles.filter(p => p.role === 'child')
@@ -128,6 +130,17 @@ export default function ParentPage({ user, onSignOut }) {
       {planned.length > 0 && <ParentReport client={supabase} profiles={planned} />}
       {isFamily && children.length > 0 && <CheckpointResults client={supabase} profiles={children} />}
       {isFamily && <Link className="quiet-button" to="/parent/print">Printables: worksheets, spelling, handwriting, reading and plan sheets</Link>}
+      {!isFamily && <form className="login-form" aria-labelledby="your-account-heading" onSubmit={event => { event.preventDefault()
+        const entered = deletePassword; setDeletePassword(''); run(async () => { stop(); await store.deleteAccount(entered) }) }}>
+        <h2 id="your-account-heading">Your account</h2>
+        {!deleting ? <button type="button" disabled={busy} onClick={() => setDeleting(true)}>Delete account</button> : <>
+          <p>This deletes your account, every child and all progress. It cannot be undone.</p>
+          <label htmlFor="delete-password">Password</label>
+          <input id="delete-password" type="password" autoComplete="off" required value={deletePassword} onChange={event => setDeletePassword(event.target.value)} />
+          <button disabled={busy}>Delete everything</button>
+          <button type="button" className="quiet-button" disabled={busy} onClick={() => { setDeleting(false); setDeletePassword(''); setError(null) }}>Cancel</button>
+        </>}
+      </form>}
       <button className="quiet-button" onClick={() => { stop(); store.lock() }}>Lock parent controls</button>
       <button className="quiet-button" disabled={busy} onClick={() => run(async () => { if (!store.getSnapshot().unlocked) throw new Error('Parent sign-in required.'); await onSignOut() })}>Sign out of family account</button>
     </>}

@@ -79,6 +79,18 @@ export function createFamilyStore(client, user, storage) {
       try { for (const courseId of courseIds) await this.assign(data.id, courseId, true) }
       catch { throw new Error('Added, but we could not add the courses. Tick them below.') }
     },
+    // Public accounts only (the database refuses a family account).
+    async deleteAccount(password) {
+      if (!state.unlocked) throw new Error('Parent sign-in required.')
+      const { data, error } = await client.auth.signInWithPassword({ email: user.email, password })
+      if (error || data?.user?.id !== user.id) throw new Error('Check your password and try again.')
+      const deleted = await client.rpc('delete_my_account')
+      if (deleted.error) throw new Error('We couldn’t delete your account. Please try again.')
+      storage.removeItem(key)
+      storage.removeItem(childKey)
+      // The sessions went with the account, so only this device signs out.
+      await client.auth.signOut({ scope: 'local' })
+    },
     async assign(profileId, courseId, assigned) {
       if (!state.unlocked) throw new Error('Parent sign-in required.')
       if (!state.profiles.some(p => p.id === profileId)) throw new Error('Choose a family member.')
