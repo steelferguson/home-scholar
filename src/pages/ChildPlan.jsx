@@ -123,7 +123,7 @@ export default function ChildPlan({ user }) {
       {tickError && <p role="alert" className="inline-notice">{tickError}</p>}
       <ol className="plan-list">{steps.map((step, i) => {
         const startable = canStart(step, state)
-        const isNext = startable && (!state.anyOrder || step === state.next)
+        const isNext = startable && step === state.next
         const href = stepHref(step)
         const status = step.completed ? 'is-done' : step.skipped ? 'is-skipped' : startable ? 'is-open' : 'is-locked'
         return <li className={`plan-step ${status} ${isNext ? 'is-next' : ''}`} key={step.slot}>

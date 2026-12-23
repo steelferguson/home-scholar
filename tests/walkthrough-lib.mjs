@@ -230,6 +230,26 @@ export const WIDGET_PLAYERS = {
     for (const jump of [...p.jumps].sort((a, b) => b - a)) for (; left >= jump; left -= jump) await w.tap(button(page, `hop forward ${jump}`), 1.5)
     for (const jump of [...p.jumps].sort((a, b) => b - a)) for (; -left >= jump; left += jump) await w.tap(button(page, `hop back ${jump}`), 1.5)
   },
+  'place-value-chart': async (w, step) => {
+    const { page } = w, g = step.goal
+    if (!g) return
+    const want = g.type === 'expanded' ? g.parts.reduce((sum, n) => sum + n, 0) : g.value
+    for (const [place, size] of [['hundred', 100], ['ten', 10], ['one', 1]]) {
+      const digit = Math.floor(want / size) % 10
+      const now = async () => Number(await page.locator(`[data-place=${place}s]`).innerText())
+      for (let i = 0; i < 10 && (await now()) !== digit; i++) await w.tap(button(page, `one ${(await now()) < digit ? 'more' : 'less'} ${place}`), 1)
+    }
+  },
+  'compare-numbers': async (w, step) => {
+    const { page } = w, { a, b } = step.props
+    const right = a > b ? '>' : a < b ? '<' : '='
+    await w.tap(page.locator(`button[data-symbol="${right === '>' ? '<' : '>'}"]`), 3); await w.snap('compare miss')
+    await w.tap(page.locator(`button[data-symbol="${right}"]`), 2)
+  },
+  'fact-family': async w => {
+    const cards = w.page.getByRole('group', { name: 'Facts' }).getByRole('button')
+    for (let i = 0; i < 6 && await cards.count(); i++) await w.tap(cards.first(), 2)
+  },
   'base-ten-blocks': async (w, step) => {
     const { page } = w, g = step.goal
     if (!g) return

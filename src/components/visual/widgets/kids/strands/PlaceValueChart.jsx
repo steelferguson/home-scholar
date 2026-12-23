@@ -22,7 +22,7 @@ export function ThousandCube() {
 
 export function BlocksPicture({ n }) {
   const th = Math.floor(n / 1000), h = Math.floor(n / 100) % 10, t = Math.floor(n / 10) % 10, o = n % 10
-  if (n === 0) return <p className="text-lg font-bold text-slate-400">No blocks yet</p>
+  if (n === 0) return <p className="text-lg font-bold text-slate-500">No blocks yet</p>
   return <div className="flex flex-wrap items-end justify-center gap-3" data-testid="pv-blocks">
     {th > 0 && <ThousandCube />}
     <BaseTen hundreds={h} tens={t} ones={o} />

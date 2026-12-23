@@ -32,6 +32,7 @@ function dropCourse(config, slug) {
 export default function PlanEditor({ child, courses, startOpen = false }) {
   const [open, setOpen] = useState(startOpen)
   const [resetting, setResetting] = useState(false)
+  const [swapped, setSwapped] = useState(false) // Times Tables just went in
   const [pace, setPace] = useState(null) // { data } from the Progress section, or { failed }
   const swapCard = useRef(null)
   const [slots, setSlots] = useState(null)
@@ -128,9 +129,11 @@ export default function PlanEditor({ child, courses, startOpen = false }) {
       {offerTimes && <div className="plan-suggest" ref={swapCard} data-testid={`times-${child.name}`}>
         <h3>{child.name} is ready for times tables</h3>
         <p>Adding and taking away to 20 are mastered. This swaps the last Math Facts set of the day for the next Times Tables lesson: 14 lessons, one a day, starting with times 2. It pays like the set it replaces.</p>
-        <button type="button" disabled={busy || dirty} onClick={() => run(async () => { await rpc('save_plan_template', { p_slots: toTemplateJson(swapInTimesTables(slots)) }); await load() }, 'Times Tables is in the plan. It starts tomorrow.')}>Swap in Times Tables</button>
+        <button type="button" disabled={busy || dirty} onClick={() => run(async () => { await rpc('save_plan_template', { p_slots: toTemplateJson(swapInTimesTables(slots)) }); await load(); setSwapped(true) })}>Swap in Times Tables</button>
         {dirty && <p className="plan-slot-note">Save or discard your other changes first.</p>}
       </div>}
+
+      {swapped && hasTimesTables(slots) && <p className="plan-suggest" role="status">Times Tables is in the plan. It starts tomorrow.</p>}
 
       <h3>Plan template {isDefault && !dirty ? '(the recommended plan)' : ''}</h3>
       <p className="plan-slot-note">Changes start tomorrow, or today after “Rebuild today”. Courses not added yet are skipped until they exist.</p>
@@ -201,6 +204,7 @@ export default function PlanEditor({ child, courses, startOpen = false }) {
         </select>
         <button type="button" disabled={busy || slots.length >= 20} onClick={() => { setSlots([...slots, newSlot(addKind, courseChoices)]); setDirty(true) }}>Add slot</button>
       </div>
+      {dirty && verdict && <p className={`plan-verdict ${verdict.ok ? '' : 'is-short'}`} data-testid={`plan-verdict-save-${child.name}`}>{verdict.line}</p>}
       <div className="plan-actions">
         <button type="button" disabled={busy || !dirty || problems.some(Boolean) || slots.length === 0} onClick={() => run(async () => { await rpc('save_plan_template', { p_slots: toTemplateJson(slots) }); await load() }, 'Template saved. It starts tomorrow.')}>Save {child.name}’s template</button>
         {dirty && <button type="button" disabled={busy} onClick={() => run(load)}>Discard changes</button>}

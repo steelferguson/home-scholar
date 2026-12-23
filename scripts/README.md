@@ -44,12 +44,13 @@ later script). Everything else is safe to re-run.
   `setup_checkpoints.sql` replaces `plan_next_lesson()` with the same order
   plus the reading start, so both must keep the `coalesce(plan_order,
   lesson_number)` ordering (and the reading start compares lesson numbers).
-  `setup_plan_order.sql` sets the values and comes **after
-  `seed_math_practice_2.sql`, `seed_grammar_writing_2.sql` and
-  `seed_science_social_practice.sql`**; re-run it after re-running any seed
-  of math-practice, writing-2, grammar-ideas, science-practice or
-  social-practice. It owns plan_order for those five courses (values not in
-  its table go back to NULL). The Course page and the path stay in `lesson_number` order.
+  `setup_plan_order.sql` sets the values and comes **after the seeds of the
+  courses it orders** (math ideas, practice and strategies, money-smart,
+  writing, grammar-ideas, reading-2, science and social practice, and the
+  chapter stories, `reading-stories`, once they have a seed); a course that
+  is not seeded yet is skipped, so re-run it after adding or re-running any
+  of them. It owns plan_order for those courses (values not in its table go
+  back to NULL). The Course page and the path stay in `lesson_number` order.
 - **`setup_engagement.sql` after `daily_plan_v2.sql`, `setup_skills.sql`,
   `setup_review.sql` and `setup_reading.sql`.** `setup_reports.sql` after
   `daily_plan_v2.sql` (and `setup_skills.sql`). `setup_word_taps.sql` after
@@ -60,6 +61,26 @@ later script). Everything else is safe to re-run.
 - **`free_choice.sql` needs the family's profiles** (Rush and Zinc) to exist
   the first time, and `seed_jett_courses.sql` needs Rush. On a fresh database,
   sign in and add the children on the parent page before running them.
+
+## Production already runs `daily_plan_v2.sql`: the round 4 change
+
+Only these functions of `daily_plan_v2.sql` changed. Paste these blocks alone
+(not the whole file, which would undo `setup_skills.sql` and
+`setup_checkpoints.sql`), then re-run `setup_plan_order.sql`:
+
+- `default_plan_template()`, `plan_slot_payable()`, `plan_once_retired()`,
+  `plan_step_free()` (new), `finish_daily_step()`
+- `daily_plan()`: it returns one more column, so paste its
+  `DROP FUNCTION IF EXISTS` line too, and afterwards
+
+```sql
+REVOKE ALL ON FUNCTION public.daily_plan(uuid), public.plan_step_free(uuid, date, integer) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.daily_plan(uuid) TO authenticated;
+```
+
+Paste them in one go, `plan_step_free()` before the two that call it. A day
+that is already built keeps its steps; the new default starts with the next
+one. `plan_build_steps()` and `plan_next_lesson()` did not change.
 
 ## Who gets the second grade courses
 

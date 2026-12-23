@@ -169,6 +169,7 @@ try {
   assert.equal(await plan.getByTestId('slot-Rush-5').getByLabel(/^Pays/).isChecked(), true)
   await plan.getByRole('button', { name: 'Remove slot 7' }).click()
   await verdict.getByText(/Math Practice falls short/).waitFor()
+  await plan.getByTestId('plan-verdict-save-Rush').getByText(/Math Practice falls short/).waitFor() // and again beside Save
   await page.screenshot({ path: `${shots}/plan-editor-short.png`, fullPage: true })
   await plan.getByRole('button', { name: 'Reset to the recommended plan' }).click()
   await plan.getByRole('button', { name: 'Keep this plan' }).click()

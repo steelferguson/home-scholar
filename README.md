@@ -4,7 +4,7 @@ A web app for self-paced audio learning — language courses, music theory, and 
 
 ## Status
 
-_Last updated: 2026-12-22_
+_Last updated: 2026-12-23_
 
 **Live** (database migrated + seeded on the production Supabase project):
 - **Parent dashboard** (built, live with the next deploy; no SQL): `/parent` is a dashboard
@@ -146,19 +146,21 @@ _Last updated: 2026-12-22_
   - Printables (weekly plan checklist, practice sheets) are at `/parent/print`.
     Not built: audio stories. A parent should skim lesson text
     before each unit is used
-- Second grade default day: placement check-up once, four paid Math Facts
-  sets, math, reading (Reading Detective Mon, Wed, Fri until done), review,
-  words (Mon, Wed Word Work; Tue, Fri Grammar, Grammar Ideas just before
-  their rounds; Thu Writing), explore (Mon, Tue Science; Wed, Thu Social
-  Studies, a practice round after every second lesson; Fri Mind Quest,
-  Typing or Spanish Quest in turn, a rotation group), book log and
-  handwriting cards; daily app time card on the plan. In an 18 week
-  simulation every core course that fits finishes: Math Ideas, Word Work,
-  Reading Detective, Grammar Ideas, Science and Social Studies lessons.
-  Lessons appended to a course are planned at their week (`lessons.plan_order`,
-  `scripts/setup_plan_order.sql`). SQL is in
-  the repo, not yet run on production: follow `scripts/README.md` (list A),
-  then check who has the new courses with the query there.
+- Second grade default day (new pace, round 4): placement check-up until it is
+  done, at any time of the day; four paid Math Facts sets; Math Ideas four days
+  and Math Practice every day; reading (Reading Detective Mon, Wed, Fri until
+  done, then passages, with chapter stories once `reading-stories` is seeded);
+  review; words (Mon, Wed Word Work; Tue, Fri Grammar); Writing Tue and Thu;
+  explore (Mon, Tue Science; Wed, Thu Social Studies; Fri Mind Quest, Typing or
+  Spanish Quest in turn); book log and handwriting cards. About 40 to 50
+  minutes a day in the app. By the Progress section's own forecast every second
+  grade skill gets its idea lesson and practice by May 7
+  (`tests/plan-pace.test.js`); lesson order is `lessons.plan_order`
+  (`src/lib/planOrder.js`, `scripts/setup_plan_order.sql`). The plan editor
+  shows minutes per weekday, the pace, and a reset to the recommended plan; the
+  parent page suggests Times Tables when he is ready. Production needs the
+  changed functions of `scripts/daily_plan_v2.sql` (listed in
+  `scripts/README.md`) and a re-run of `scripts/setup_plan_order.sql`.
 
 **Next up** (see CLAUDE.md for details):
 - Verify background audio on a physical device; iOS TestFlight build; create a
