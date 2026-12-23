@@ -120,11 +120,13 @@ export default function ChildPlan({ user }) {
         {practice.length > 0 && <div className="plan-practice">{practice.map(course =>
           <Link key={course.slug} className="plan-practice-link" to={`/course/${course.slug}`}>Practice {course.title}</Link>)}</div>}
       </section>}
+      {state.onlyFree && <section className="plan-complete is-soft"><h2>Great work!</h2>
+        <p>Only “{state.next.label}” is left. Do some of it now, or come back to it tomorrow.</p></section>}
       {tickError && <p role="alert" className="inline-notice">{tickError}</p>}
       <PhotoOutbox client={supabase} send={[active.id]} />
       <ol className="plan-list">{steps.map((step, i) => {
         const startable = canStart(step, state)
-        const isNext = startable && (!state.anyOrder || step === state.next)
+        const isNext = startable && step === state.next
         const href = stepHref(step)
         const status = step.completed ? 'is-done' : step.skipped ? 'is-skipped' : startable ? 'is-open' : 'is-locked'
         return <li className={`plan-step ${status} ${isNext ? 'is-next' : ''}`} key={step.slot}>
@@ -132,6 +134,7 @@ export default function ChildPlan({ user }) {
           <div className="plan-step-text">
             <span className="plan-step-label">{step.label}{step.paid && <span className="plan-coin" title="Earns money" aria-label="Earns money"> 🪙</span>}</span>
             <h2>{step.title}</h2>
+            {step.free && !step.completed && !step.skipped && <p className="plan-step-free">Any time today</p>}
             {step.note && !step.completed && <p className="plan-step-note">{step.note}</p>}
           </div>
           <div className="plan-step-action">

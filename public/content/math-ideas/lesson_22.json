@@ -57,6 +57,7 @@
       ],
       "answer": 0,
       "explain": "Take away one ten: 7 tens becomes 6 tens.",
+      "hint": "Only the tens digit changes. Make the 7 tens one ten less.",
       "skill": "pv.more_less",
       "say": "What is 10 less than 372?"
     },
@@ -70,6 +71,7 @@
       ],
       "answer": 1,
       "explain": "Take away one hundred: 6 hundreds becomes 5.",
+      "hint": "Only the hundreds digit changes. Make the 6 hundreds one less.",
       "skill": "pv.more_less",
       "say": "What is 100 less than 618?"
     },
@@ -118,6 +120,7 @@
       "question": "What is 10 less than 100?",
       "answer": 90,
       "explain": "100 is 10 tens. One less ten is 9 tens, 90.",
+      "hint": "100 is 10 tens. Take one ten away. How many tens are left?",
       "skill": "pv.more_less",
       "say": "What is 10 less than 100?"
     },
@@ -131,6 +134,7 @@
       ],
       "answer": 0,
       "explain": "9 tens and 1 more ten make a new hundred: 805.",
+      "hint": "9 tens and 1 more ten make a new hundred.",
       "skill": "pv.more_less",
       "say": "What is 10 more than 795?"
     },
@@ -139,6 +143,7 @@
       "question": "463 is 10 more than 4?3. What is the missing digit?",
       "answer": 5,
       "explain": "453 + 10 = 463.",
+      "hint": "Take 10 away from 463. What is the tens digit now?",
       "skill": "pv.more_less",
       "big": "4 ? 3 + 10 = 463",
       "say": "463 is 10 more than 4 what 3? What is the missing digit?"

@@ -42,8 +42,13 @@
 --   review         {} a mastered skill due for review; filled in by
 --                  setup_skills.sql, skipped here (and on days nothing is due)
 -- Any lesson slot may add "once": true: it is planned only until its lesson
--- is finished once, or a parent skipped it on an earlier day (the placement
--- check in the default plan uses this so it never nags).
+-- is finished once (the placement check in the default plan). Skipping it is
+-- for that day only: it is back the next day.
+-- Any slot may add "free": true: the step can be done at any point of the
+-- day, before or after the others, and later steps do not wait for it
+-- (plan_step_free(), used by finish_daily_step() and returned by
+-- daily_plan()). It is read from the template, so a day that is already built
+-- follows it too.
 -- Courses that do not exist yet, or have no lessons, are skipped when the day
 -- is built. Building never raises for missing content.
 --
@@ -128,46 +133,56 @@ ALTER TABLE public.child_daily_steps ADD CONSTRAINT child_daily_steps_lesson_nee
   CHECK (lesson_id IS NOT NULL OR kind = 'offline');
 
 -- The plan used when a child has no template rows: the daily shape of
--- SECOND_GRADE_PLAN.md section 3, about 45 to 60 minutes in the app. Four paid
--- Math Facts sets as before (Steel, 2026-12-17), every other slot unpaid.
--- Rotations by ISO weekday (Mon = first course, list wraps; courses that do
--- not exist are dropped before counting). Core subjects first (Texas asks for
--- reading, spelling, grammar, math and good citizenship), so the 18 week
--- semester covers them; enrichment gets Fridays:
---   math     Mon, Wed, Fri Math Ideas; Tue, Thu Math Practice
+-- SECOND_GRADE_PLAN.md section 3, about 40 to 50 minutes in the app (plus a
+-- review when one is due). Four paid Math Facts sets as before (Steel,
+-- 2026-12-17), every other slot unpaid. Rotations by ISO weekday (Mon = first
+-- course, list wraps; courses that do not exist are dropped before counting).
+-- Every course here gets through what second grade needs in an 18 week
+-- semester: every skill has its idea lesson and practice before it ends
+-- (tests/plan-pace.test.js):
+--   math     Mon, Wed, Thu, Fri Math Ideas, with the Money Smart lessons in
+--            their place (pairs); Tue Math Practice. Once every idea lesson
+--            is done (about week 15) these days are Math Practice too
+--            (drop_finished)
+--   practice Mon, Wed, Thu, Fri Math Practice, with the Math Strategies sets
+--            in the first weeks (pairs), so practice comes every school day;
+--            Tue Writing
 --   reading  Mon, Wed, Fri Reading Detective (reading-skills) and Tue, Thu a
 --            passage until its 13 lessons are done (about week 5); then a
---            passage every day (drop_finished)
+--            passage every day (drop_finished), with a chapter story of five
+--            days after every fifth passage (reading-stories, pairs; left out
+--            until that course exists)
 --   words    Mon, Wed Word Work; Tue, Fri Grammar, where each Grammar Ideas
 --            lesson comes just before the first grammar round that uses it
---            (pairs, plan order from setup_plan_order.sql); Thu Writing
+--            (pairs); Thu Writing
 --   explore  Mon, Tue Science; Wed, Thu Social Studies; each takes turns with
---            its practice course (pairs), a practice round after every
---            second concept lesson (plan order), so a round never gets ahead
---            of the lessons that teach its skills and the 20 concept lessons
---            fit the semester; rounds left over follow once the concept
---            course is finished. Fri one enrichment course in turn (a
---            group): Mind Quest, Typing, Spanish Quest, a finished one
---            leaving the turn.
--- The placement check (checkups lesson 1) comes first, once (see "once").
--- src/lib/dailyPlan.js DEFAULT_PLAN and tests/fixtures/daily-plan.js mirror
--- this list; tests/daily-plan.test.js checks they agree with it.
+--            its practice course (pairs): a round after every one or two
+--            concept lessons, so a round never gets ahead of the lessons that
+--            teach its skills and all of them fit the semester. Fri one
+--            enrichment course in turn (a group): Mind Quest, Typing, Spanish
+--            Quest, a finished one leaving the turn.
+-- The order inside the courses is lessons.plan_order (setup_plan_order.sql).
+-- The placement check (checkups lesson 1) comes first, once, and never holds
+-- up the day (see "once" and "free").
+-- src/lib/dailyPlan.js DEFAULT_PLAN mirrors this list;
+-- tests/daily-plan.test.js checks it agrees.
 CREATE OR REPLACE FUNCTION public.default_plan_template()
 RETURNS TABLE (pos integer, kind text, config jsonb, paid boolean, label text)
 LANGUAGE sql IMMUTABLE SET search_path = '' AS $$
   VALUES
-    (1, 'course_lesson', '{"course":"checkups","lesson_number":1,"once":true,"note":"A short check so your lessons start in the right place. You can stop after any part and come back."}'::jsonb, false, 'Getting started'),
+    (1, 'course_lesson', '{"course":"checkups","lesson_number":1,"once":true,"free":true,"note":"A short check so your lessons start in the right place. You can stop after any part and come back."}'::jsonb, false, 'Getting started'),
     (2, 'course_lesson', '{"course":"math-facts","lesson_number":1}'::jsonb, true, 'Math Facts'),
     (3, 'course_lesson', '{"course":"math-facts","lesson_number":2}'::jsonb, true, 'Math Facts'),
     (4, 'course_lesson', '{"course":"math-facts","lesson_number":3}'::jsonb, true, 'Math Facts'),
     (5, 'course_lesson', '{"course":"math-facts","lesson_number":3}'::jsonb, true, 'Math Facts'),
-    (6, 'rotate', '{"courses":["math-ideas","math-practice"],"mode":"weekday"}'::jsonb, false, NULL),
-    (7, 'rotate', '{"courses":["reading-skills","reading-2"],"mode":"weekday","drop_finished":true}'::jsonb, false, NULL),
-    (8, 'review', '{}'::jsonb, false, NULL),
-    (9, 'rotate', '{"courses":["word-work-2","grammar-2","word-work-2","writing-2","grammar-2"],"mode":"weekday","pairs":{"grammar-2":"grammar-ideas"}}'::jsonb, false, NULL),
-    (10, 'rotate', '{"courses":["science-2","science-2","social-2","social-2",["mind-quest","typing-1","spanish-kids-1"]],"mode":"weekday","pairs":{"science-2":"science-practice","social-2":"social-practice"}}'::jsonb, false, NULL),
-    (11, 'offline', '{"title":"Read a real book for 20 minutes","note":"Any book you like. When you finish, tap Log my book and write down what you read.","form":"reading_log"}'::jsonb, false, 'Reading time'),
-    (12, 'offline', '{"title":"Handwriting on paper","note":"Copy a sentence in your best handwriting, or practice your cursive letters. Show a grown-up."}'::jsonb, false, 'Handwriting')
+    (6, 'rotate', '{"courses":["math-ideas","math-practice","math-ideas","math-ideas","math-ideas"],"mode":"weekday","drop_finished":true,"pairs":{"math-ideas":"money-smart","math-practice":"math-strategies"}}'::jsonb, false, NULL),
+    (7, 'rotate', '{"courses":["math-practice","writing-2","math-practice","math-practice","math-practice"],"mode":"weekday","pairs":{"math-practice":"math-strategies"}}'::jsonb, false, NULL),
+    (8, 'rotate', '{"courses":["reading-skills","reading-2"],"mode":"weekday","drop_finished":true,"pairs":{"reading-2":"reading-stories"}}'::jsonb, false, NULL),
+    (9, 'review', '{}'::jsonb, false, NULL),
+    (10, 'rotate', '{"courses":["word-work-2","grammar-2","word-work-2","writing-2","grammar-2"],"mode":"weekday","pairs":{"grammar-2":"grammar-ideas"}}'::jsonb, false, NULL),
+    (11, 'rotate', '{"courses":["science-2","science-2","social-2","social-2",["mind-quest","typing-1","spanish-kids-1"]],"mode":"weekday","pairs":{"science-2":"science-practice","social-2":"social-practice"}}'::jsonb, false, NULL),
+    (12, 'offline', '{"title":"Read a real book for 20 minutes","note":"Any book you like. When you finish, tap Log my book and write down what you read.","form":"reading_log"}'::jsonb, false, 'Reading time'),
+    (13, 'offline', '{"title":"Handwriting on paper","note":"Copy a sentence in your best handwriting, or practice your cursive letters. Show a grown-up."}'::jsonb, false, 'Handwriting')
 $$;
 
 -- The child's template, or the default when the child has none.
@@ -182,21 +197,26 @@ LANGUAGE sql STABLE SET search_path = '' AS $$
   ORDER BY 1
 $$;
 
--- Only Math Facts slots pay for now (Steel, 2026-12-17). Change here, and only
--- with Steel's decision.
+-- Only math fact slots pay (Steel, 2026-12-17: "only Math Facts pay"): the
+-- Math Facts course and, because times tables are math facts, a Times Tables
+-- slot. No Times Tables slot is in the default plan; a parent swaps one in
+-- (PlanEditor.jsx) for a Math Facts set, so the day still holds four paid
+-- sets. Change here, and only with Steel's decision. src/lib/dailyPlan.js
+-- canPay() is the same rule.
 CREATE OR REPLACE FUNCTION public.plan_slot_payable(p_kind text, p_config jsonb)
 RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path = '' AS $$
-  SELECT p_kind IN ('course_lesson','next_lesson') AND p_config->>'course' = 'math-facts'
+  SELECT p_kind IN ('course_lesson','next_lesson') AND coalesce(p_config->>'course', '') IN ('math-facts', 'times-tables')
 $$;
 
 -- A "once" slot is retired when its lesson was finished (user_progress or any
--- day's plan) or a parent skipped it on an earlier day.
+-- day's plan). A skip is for its own day only, so p_day no longer matters; it
+-- stays because both copies of plan_build_steps() pass it.
 CREATE OR REPLACE FUNCTION public.plan_once_retired(p_profile_id uuid, p_lesson_id uuid, p_day date)
 RETURNS boolean LANGUAGE sql STABLE SET search_path = '' AS $$
   SELECT EXISTS (SELECT FROM public.user_progress u
       WHERE u.profile_id = p_profile_id AND u.lesson_id = p_lesson_id AND u.status = 'completed')
     OR EXISTS (SELECT FROM public.child_daily_steps s
-      WHERE s.profile_id = p_profile_id AND s.lesson_id = p_lesson_id AND (s.completed OR (s.skipped AND s.school_day < p_day)))
+      WHERE s.profile_id = p_profile_id AND s.lesson_id = p_lesson_id AND s.completed)
 $$;
 
 -- Next lesson in a course: not done first, then least recently done, then by
@@ -252,6 +272,28 @@ RETURNS text[] LANGUAGE sql IMMUTABLE SET search_path = '' AS $$
     UNION ALL
     SELECT p.value #>> '{}' FROM jsonb_each(CASE WHEN jsonb_typeof(p_config->'pairs') = 'object' THEN p_config->'pairs' ELSE '{}'::jsonb END) p
     WHERE jsonb_typeof(p.value) = 'string') x
+$$;
+
+-- Can this step be done at any point of the day ("free": true on its slot)?
+-- Read from the template by content, so a day built before the flag existed,
+-- or before a template edit, follows it without a rebuild. The slot the step
+-- was built from decides when it still holds the same content; else any slot
+-- with that content.
+CREATE OR REPLACE FUNCTION public.plan_step_free(p_profile_id uuid, p_day date, p_slot integer)
+RETURNS boolean LANGUAGE sql STABLE SET search_path = '' AS $$
+  SELECT coalesce((
+    SELECT coalesce(t.config->>'free', '') = 'true'
+    FROM public.child_daily_steps s
+    LEFT JOIN public.lessons l ON l.id = s.lesson_id
+    JOIN public.plan_template_rows(p_profile_id) t ON t.kind = s.kind AND CASE t.kind
+      WHEN 'offline' THEN s.title IS NOT DISTINCT FROM trim(t.config->>'title')
+      WHEN 'rotate' THEN coalesce(s.course_slug, '') = ANY(public.plan_rotate_slugs(t.config))
+      WHEN 'course_lesson' THEN s.course_slug = t.config->>'course' AND l.lesson_number::text = t.config->>'lesson_number'
+      WHEN 'next_lesson' THEN s.course_slug = t.config->>'course'
+      ELSE true END
+    WHERE s.profile_id = p_profile_id AND s.school_day = p_day AND s.slot = p_slot
+    ORDER BY (t.pos = s.template_position) IS TRUE DESC, (t.config->>'free' = 'true') IS TRUE DESC
+    LIMIT 1), false)
 $$;
 
 -- Does the child still have an unfinished lesson in this course? (A course is
@@ -435,7 +477,7 @@ DROP FUNCTION IF EXISTS public.daily_plan(uuid);
 CREATE FUNCTION public.daily_plan(p_profile_id uuid)
 RETURNS TABLE (school_day date, slot integer, kind text, label text, lesson_id uuid, slug text, course_title text,
   lesson_number integer, title text, lesson_type text, note text, paid boolean, completed boolean, skipped boolean,
-  cents integer, any_order boolean, form text)
+  cents integer, any_order boolean, form text, free boolean)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 #variable_conflict use_column
 DECLARE
@@ -448,7 +490,8 @@ BEGIN
   END IF;
   RETURN QUERY SELECT s.school_day, s.slot, s.kind, s.label, s.lesson_id, s.course_slug, s.course_title,
     l.lesson_number::integer, coalesce(l.title, s.title)::text, l.lesson_type::text, s.note, s.paid, s.completed, s.skipped,
-    s.cents, coalesce((SELECT cs.any_order FROM public.child_settings cs WHERE cs.profile_id = p_profile_id), false), s.form
+    s.cents, coalesce((SELECT cs.any_order FROM public.child_settings cs WHERE cs.profile_id = p_profile_id), false), s.form,
+    public.plan_step_free(p_profile_id, today, s.slot)
   FROM public.child_daily_steps s LEFT JOIN public.lessons l ON l.id = s.lesson_id
   WHERE s.profile_id = p_profile_id AND s.school_day = today ORDER BY s.slot;
 END $$;
@@ -474,8 +517,9 @@ BEGIN
   IF NOT FOUND THEN RAISE EXCEPTION 'Open the next step'; END IF;
   IF step.skipped THEN RAISE EXCEPTION 'Skipped today'; END IF;
   IF NOT step.completed AND NOT coalesce((SELECT cs.any_order FROM public.child_settings cs WHERE cs.profile_id = p_profile_id), false)
+    AND NOT public.plan_step_free(p_profile_id, p_day, p_slot)
     AND EXISTS (SELECT FROM public.child_daily_steps s WHERE s.profile_id = p_profile_id AND s.school_day = p_day
-      AND s.slot < p_slot AND NOT s.completed AND NOT s.skipped)
+      AND s.slot < p_slot AND NOT s.completed AND NOT s.skipped AND NOT public.plan_step_free(p_profile_id, p_day, s.slot))
     THEN RAISE EXCEPTION 'Open the next step'; END IF;
   IF NOT step.paid THEN
     award_kind := 'unpaid';
@@ -630,7 +674,7 @@ BEGIN
 END $$;
 
 REVOKE ALL ON FUNCTION public.default_plan_template(), public.plan_template_rows(uuid), public.plan_slot_payable(text, jsonb),
-  public.plan_once_retired(uuid, uuid, date), public.plan_lesson_done(uuid, uuid),
+  public.plan_once_retired(uuid, uuid, date), public.plan_step_free(uuid, date, integer), public.plan_lesson_done(uuid, uuid),
   public.plan_slot_lesson(uuid, text, jsonb, date), public.plan_entry_courses(jsonb), public.plan_rotate_slugs(jsonb),
   public.plan_course_open(uuid, text, date, text),
   public.plan_next_lesson(uuid, uuid, date, text), public.plan_build_steps(uuid, date), public.plan_child_user(uuid),

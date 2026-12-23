@@ -24,7 +24,14 @@ these types (one player per type in `tests/walkthrough-lib.mjs`) and lists
 small buttons, low contrast, text off the side, hidden buttons, missing help
 and page errors. Both scripts exit 1 when something cannot be finished.
 
-## What the ten days hold
+## What the ten days held
+
+This is the plan as it was played. Round 4 (December 23) changed the week: Math
+Practice every day, Writing twice, and the lesson order (`src/lib/planOrder.js`).
+`node scripts/first_weeks.mjs 10` prints the current ten days; the lessons they
+bring in new were played the same way (Math Ideas 10 and 18 to 21, Math
+Practice 2, 3 and 18, Math Strategies, Writing 38, a science and a social
+studies round).
 
 | Day | Math | Reading | Words | Explore |
 |---|---|---|---|---|
@@ -111,13 +118,10 @@ second per tap, one answer in three wrong.
 
 ## Left for Steel
 
-1. **Day 1 is long and the check-up blocks it.** The check-up is step 1, about
-   32 minutes, and the plan opens steps in order. "You can stop after any part
-   and come back" is true, but nothing else opens until all five parts are
-   done, so day 1 is about 75 minutes in the app. Easiest: before day 1, tick
-   **Let Rush do steps in any order** on the Parent page, and turn it off once
-   the check-up is done. Do not use Skip today: a skipped check-up never comes
-   back.
+1. **Day 1 is long, but the check-up no longer blocks it** (fixed in round 4).
+   The check-up takes about 32 minutes. It can now be done at any time of the
+   day, a part at a time, and the other steps open without it. If it is skipped
+   it comes back the next day until it is finished.
 2. **Speakers in math, science and social studies.** The 🔊 button there reads
    the question when tapped, which plan decision 3 allows. Say so if you want
    it gone there too.

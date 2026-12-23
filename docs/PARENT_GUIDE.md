@@ -10,8 +10,9 @@ The page opens on **Today**. At the top, **Needs you** lists what is waiting on
 you, and each line opens the right place: work to review, a finished check-up
 whose starting points are not applied, a plan that was not opened or not
 finished on the last three school days, skills your child is stuck on, a
-reading fluency check when there has been none for three weeks, and from Friday
-to Sunday the weekly summary. When nothing is waiting, it says so.
+reading fluency check when there has been none for three weeks, times tables
+once your child is ready for them, and from Friday to Sunday the weekly
+summary. When nothing is waiting, it says so.
 
 Below that is each child on a daily plan: today's steps (done, skipped or to
 do), minutes in the app (an estimate from when steps were finished), cents
@@ -42,43 +43,54 @@ bookmark it; the password is still asked for.
 ## The daily plan
 
 Each school day your child opens the app to a plan that is already laid out:
-a list of steps, done top to bottom. Out of the box (about 50 to 60 minutes
-in the app) the plan is:
+a list of steps, done top to bottom. Out of the box a usual day is about 40 to
+50 minutes in the app:
 
-1. **Getting Started Check-up** (check-ups lesson 1), only until it is done
-   once. It places your child in the right lesson of each course. Your child
-   can stop after any part and come back; if you skip it for a day it does
-   not come back.
+1. **Getting Started Check-up** (check-ups lesson 1), until it is done once.
+   It places your child in the right lesson of each course and takes about half
+   an hour in all. It can be done **any time**: nothing else waits for it, and
+   your child can stop after any part and come back the same day or the next.
+   If you skip it for a day, it is back the next school day, until it is
+   finished.
 2. Four **Math Facts** sets (adding, taking away, mixed, mixed).
-3. **Math Ideas** on Monday, Wednesday and Friday, **Math Practice** on
-   Tuesday and Thursday.
-4. **Reading Detective** on Monday, Wednesday and Friday until its 13
-   lessons are done (about five weeks), the next **Reading** passage on the
-   other days; after that a passage every day.
-5. A **Review** step when a mastered skill is due (left out when none is).
-6. **Word Work** on Monday and Wednesday, **Grammar** on Tuesday and Friday
+3. **Math Ideas** on Monday, Wednesday, Thursday and Friday, with six **Money
+   Smart** lessons in their place in the semester. Tuesday is a practice day.
+4. **Math Practice** every day (on Tuesday it takes the Math Ideas place). In
+   the first three weeks some of these are **Math Strategies** sets: doubles,
+   make ten and other ways to know a fact. Once the idea lessons are done,
+   around the middle of April, their days turn into practice too.
+5. **Reading Detective** on Monday, Wednesday and Friday until its 13 lessons
+   are done (about five weeks), the next **Reading** passage on the other days;
+   after that a passage every day. When the chapter stories are set up, every
+   fifth passage is followed by a story read over five days.
+6. A **Review** step when a mastered skill is due (left out when none is).
+7. **Word Work** on Monday and Wednesday, **Grammar** on Tuesday and Friday
    (a **Grammar Ideas** lesson comes just before the first grammar round that
-   uses it), **Writing** on Thursday. The handwriting card and writing on
-   paper happen every day.
-7. **Science** on Monday and Tuesday, **Social Studies** on Wednesday and
-   Thursday: two lessons, then a practice round on what they taught, so all
-   20 lessons of each fit the semester and practice never gets ahead.
-   Friday is enrichment, one at a time in turn: **Mind Quest**, **Typing**,
-   **Spanish Quest** (a finished one leaves the turn). Reading, spelling,
-   grammar, math and good citizenship (the subjects Texas requires) come
-   first; enrichment gets Fridays.
-8. Two off-screen cards: **Read a real book for 20 minutes** (your child
-   taps **Log my book**, writes what they read and it is ticked) and
-   **Handwriting on paper** (ticked with "I did it", or by adding a picture of
-   the page).
+   uses it).
+8. **Writing** on Tuesday and Thursday. The handwriting card comes every day.
+9. **Science** on Monday and Tuesday, **Social Studies** on Wednesday and
+   Thursday, with practice rounds in between on what was just taught. Friday
+   is enrichment, one at a time in turn: **Mind Quest**, **Typing**,
+   **Spanish Quest** (a finished one leaves the turn).
+10. Two off-screen cards: **Read a real book for 20 minutes** (your child
+    taps **Log my book**, writes what they read and it is ticked) and
+    **Handwriting on paper** (ticked with "I did it", or by adding a picture of
+    the page).
+
+Followed every school day from January, this plan reaches every second grade
+skill by early May, with an idea lesson and practice, and a week to spare for a
+sick week or a trip. Two things are left to you: the reading fluency check, and
+the **times tables**, which wait until your child is ready (see Editing the
+plan).
 
 Courses that are not set up yet are left out, and a rotation skips them and
 picks among the rest. Weekends follow the same rotation if you use them.
-Lessons added to a course later (some Math Practice and Writing lessons) are
-planned at the week they belong to, not at the end of the course.
+The plan does not always take a course in number order: a lesson comes in the
+week it belongs to, so Math Ideas 18 can come before Math Ideas 2.
 
-Only the Math Facts sets pay: 10 cents each, up to 50 cents a day. Every
-other step is unpaid, and so is extra practice.
+Only the Math Facts sets pay: 10 cents each, up to 50 cents a day, so the four
+sets earn 40 cents. A Times Tables step you swap in for one of them pays the
+same. Every other step is unpaid, and so is extra practice.
 
 The plan for a day is built the first time it is opened that day and then
 stays fixed.
@@ -90,17 +102,34 @@ day; nothing is locked.
 
 ## Editing the plan
 
-In **Plan**, tap **Edit (name)'s plan**. You can:
+In **Plan**, tap **Edit (name)'s plan**. Above the steps you see how many
+minutes each weekday takes in the app (an estimate from how long the lessons
+run), and one line on the pace: whether every skill still comes up by the end
+of the semester, or which course falls short. It changes as you edit, and shows
+again beside **Save**. You can:
 
 - See which course a rotating step gives on each weekday (shown under it).
 - Add, remove and reorder steps. A step can be a set lesson, "the next lesson
   in a course", a course that rotates, an off-screen card with your own
   words, or a **Review** step (a mastered skill that is due for a check-up).
-- Skip one step today, or **Skip the rest of today** (a sick day).
+- Mark a step **Can be done any time**: your child can start it whenever they
+  like, and later steps do not wait for it. The check-up is set this way.
+- Skip one step today, or **Skip the rest of today** (a sick day). A skip is
+  for today only. A day counts as finished when every step is done or skipped,
+  so if the check-up is all that is left, finish it or skip it for the day.
 - Let steps be done in any order instead of one at a time.
+- **Reset to the recommended plan**, which takes your own changes out.
 
 Template changes start tomorrow. To use them today, tap **Rebuild today from
 the template**; finished and skipped steps stay.
+
+### Starting the times tables
+
+When adding and taking away to 20 are both mastered, **Needs you** on the Today
+page says your child is ready for times tables. Tap it, then **Swap in Times
+Tables**: the last Math Facts set of the day becomes the next of 14 Times
+Tables lessons (times 2, 5 and 10 first, then the others, then dividing), one a
+day. It pays like the set it replaces. Nothing changes until you tap.
 
 ## The path and mastery
 

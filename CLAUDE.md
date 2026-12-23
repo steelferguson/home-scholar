@@ -45,7 +45,11 @@ from `SECOND_GRADE_PLAN.md`.
   `recordSkillResults()`; see `docs/SKILLS.md`. After adding content run
   `node scripts/link_content_sources.mjs` and commit the map
 - Daily plan: templates and slots in `scripts/daily_plan_v2.sql`, mirrored in
-  `lib/dailyPlan.js`; only Math Facts slots pay (Steel, 2026-12-17)
+  `lib/dailyPlan.js`; only Math Facts slots (and a Times Tables slot a parent
+  swaps in for one) pay (Steel, 2026-12-17). `tests/plan-pace.test.js` walks
+  the default plan over the semester: every skill must be reached and every
+  course on pace, so run it after changing the plan, `lib/planOrder.js` or
+  course content
 - Reading: he does the reading. No read-aloud; only glossary words are
   tappable with sound (Steel, 2026-12-17). One component everywhere,
   `components/kid/HearWord.jsx`; words come from a lesson's top-level
