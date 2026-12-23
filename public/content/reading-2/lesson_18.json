@@ -53,7 +53,16 @@
         "Antarctica"
       ],
       "answer": 3,
-      "evidence": "p2.s6"
+      "evidence": "p2.s6",
+      "key_facts": [
+        "penguins live along its coasts"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -68,7 +77,14 @@
       "skill": "comp.evidence",
       "statement": "Australia is the biggest continent.",
       "answer": "no",
-      "evidence": "p2.s4"
+      "evidence": [
+        "p2.s4",
+        "p2.s3"
+      ],
+      "key_facts": [
+        "Australia is the smallest",
+        "Asia is the biggest"
+      ]
     },
     {
       "id": "q4",
@@ -90,7 +106,10 @@
         "a round light bulb"
       ],
       "answer": 0,
-      "evidence": "p5"
+      "evidence": "p5.s1",
+      "key_facts": [
+        "round model of Earth"
+      ]
     },
     {
       "id": "q6",

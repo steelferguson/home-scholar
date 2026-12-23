@@ -1,0 +1,207 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Dr. Okoye Says Wait",
+  "series": {
+    "title": "The Bone in Dry Creek",
+    "chapter": 2,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🦣",
+  "lexile_estimate": 635,
+  "word_count": 294,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "Ruthie and Cole were staying at Mimi's ranch near Waco. After a big rain, part of the creek bank washed away. Cole tripped on something brown with bumpy ridges.",
+      "A scientist once told Ruthie that old bone will stick to your tongue, but a rock will not. Cole licked a broken piece. It stuck!"
+    ],
+    "prediction": "The clues said they had found a fossil.",
+    "came_true": "p3.s2",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did Cole do to test the brown thing?",
+        "choices": [
+          "He hit it with a hammer.",
+          "He licked a piece of it.",
+          "He dropped it in the creek."
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "not_in_text",
+          null,
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What washed away part of the bank?",
+        "choices": [
+          "A hard rain",
+          "The cows",
+          "A big truck"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "not_in_text"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Mimi put on her glasses and looked at the brown thing for a long time. \"We need an expert,\" she said. She called a museum in Waco. A scientist named Dr. Okoye asked them to send a photo. \"Put a ruler next to it,\" she said, \"so I can tell how big it is. And please, do not dig!\""
+    },
+    {
+      "id": "p2",
+      "text": "Ruthie took the photo. Ten minutes later, the phone rang."
+    },
+    {
+      "id": "p3",
+      "text": "\"I am so excited that I spilled my tea,\" said Dr. Okoye. \"You have found a fossil. That is a tooth. It is from a Columbian mammoth.\""
+    },
+    {
+      "id": "p4",
+      "text": "Cole's mouth fell open. \"A mammoth! Like an elephant with a coat?\""
+    },
+    {
+      "id": "p5",
+      "text": "\"It was like an elephant, but even bigger,\" she said. \"This kind lived where it was warm, so it did not have much hair. It ate grass all day long. It used those ridges to grind up its food. The last ones died more than ten thousand years ago.\""
+    },
+    {
+      "id": "p6",
+      "text": "\"Can we pull it out?\" Cole begged. \"I have a spoon.\""
+    },
+    {
+      "id": "p7",
+      "text": "\"Please wait for me,\" said Dr. Okoye. \"The dirt around a bone tells a story, too. If you dig too fast, you lose the story. I will come on Saturday with my team.\""
+    },
+    {
+      "id": "p8",
+      "text": "Saturday was four days away. Cole asked if it was Saturday yet. He asked eleven times. Mimi covered the tooth with a tarp and put bricks on the corners. The goose stood next to it like a guard."
+    },
+    {
+      "id": "p9",
+      "text": "On Friday afternoon, the air felt heavy and still. The cows were all lying down. Ruthie looked to the west. A wall of dark clouds was rolling over the hills. Mimi listened to the radio. \"Three inches of rain tonight,\" said the man. Ruthie thought about the creek, and the soft bank, and the tooth."
+    }
+  ],
+  "glossary": {
+    "mammoth": "a huge animal like an elephant that lived long ago",
+    "expert": "a person who knows a lot about something",
+    "grind": "crush into tiny bits",
+    "museum": "a place where people go to see special things"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What did the mammoth use its ridges for? Tap the sentence that tells you.",
+      "answer": "p5.s4"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "This kind of mammoth had long, thick hair.",
+      "answer": "no",
+      "evidence": "p5.s2",
+      "key_facts": [
+        "did not have much hair"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Dr. Okoye want a ruler in the photo?",
+      "choices": [
+        "To see how big the tooth was",
+        "To see if Ruthie could measure",
+        "To hold the tooth in place"
+      ],
+      "answer": 0,
+      "evidence": "p1.s5",
+      "key_facts": [
+        "so I can tell how big it is"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Dr. Okoye has a dog.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Mimi said, \"We need an expert.\" What is an expert?",
+      "word": "expert",
+      "choices": [
+        "a person who owns a ranch",
+        "a person who drives fast",
+        "a person who knows a lot"
+      ],
+      "answer": 2,
+      "evidence": [
+        "p1.s2",
+        "p1.s4"
+      ],
+      "key_facts": [
+        "We need an expert",
+        "A scientist named Dr. Okoye"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? What is Ruthie worried about? Pick the one the clues point to.",
+      "choices": [
+        "The goose will eat the tooth.",
+        "Dr. Okoye will forget to come on Saturday.",
+        "The rain could wash the tooth away."
+      ],
+      "answer": 2,
+      "evidence": [
+        "p9.s6",
+        "p9.s7",
+        "p9.s4"
+      ],
+      "key_facts": [
+        "Three inches of rain tonight",
+        "and the soft bank",
+        "wall of dark clouds"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
+    }
+  ]
+}

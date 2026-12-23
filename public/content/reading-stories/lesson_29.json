@@ -1,0 +1,202 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Brushes and String",
+  "series": {
+    "title": "The Bone in Dry Creek",
+    "chapter": 4,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🦣",
+  "lexile_estimate": 645,
+  "word_count": 310,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "lit.character",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "Before the storm, Mimi, Ruthie, and Cole built a wall of sandbags to keep the tooth safe. The lights went out, but they had a cozy night in the kitchen.",
+      "In the morning, the tooth was still there. But a chunk of the bank had fallen away. Something smooth, curved, and very long was sticking out of the dirt."
+    ],
+    "prediction": "The clues said it was a mammoth tusk.",
+    "came_true": "p1.s4",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did they build before the storm?",
+        "choices": [
+          "A wall of sacks",
+          "A bridge",
+          "A tent"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "Where did the goose sit during the storm?",
+        "choices": [
+          "In the barn with the nine cows",
+          "On the tooth",
+          "In the laundry basket"
+        ],
+        "answer": 2,
+        "why_wrong": [
+          "not_in_text",
+          "not_in_text",
+          null
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Dr. Okoye's van came up the road at nine o'clock. She had tall boots and a hat with a hole in it. When she saw the smooth, curved thing in the bank, she sat right down in the mud. \"That is a tusk,\" she said softly. \"Oh, my. That is a tusk.\""
+    },
+    {
+      "id": "p2",
+      "text": "Then she saw the wall of sacks. \"Who did this?\" she asked. \"We did,\" said Ruthie. \"We didn't dig. We only wanted to protect it.\" Dr. Okoye shook her hand. \"You think like a scientist,\" she said."
+    },
+    {
+      "id": "p3",
+      "text": "The team got to work. First, they pushed small sticks into the ground and tied string between them. The string made squares, like a big game board. \"Now we can write down which square each bone came from,\" Dr. Okoye said. \"That is how we keep the story.\""
+    },
+    {
+      "id": "p4",
+      "text": "They did not use big shovels. They used little picks and soft brushes. They moved the dirt a spoonful at a time. \"I told you a spoon would work,\" said Cole."
+    },
+    {
+      "id": "p5",
+      "text": "By lunch, they could see the whole tusk. It was longer than Mimi's truck was wide. The team wrapped it in wet strips of cloth and plaster. When the plaster dried, it was hard, like a cast on a broken arm."
+    },
+    {
+      "id": "p6",
+      "text": "Dr. Okoye gave Cole a brush and his own square. \"Go slowly,\" she told him. He stuck out his tongue and brushed. He was so careful that a ladybug walked across his hand and he did not even stop."
+    },
+    {
+      "id": "p7",
+      "text": "\"Doctor?\" he said after a while. \"I found a tiny one.\" Dr. Okoye came over. In his square was a small brown tooth, no bigger than his thumb. It had the same bumpy ridges as the big tooth. She looked at it for a long time. \"Mammoths lived in family herds,\" she said slowly. \"The mothers and the young ones stayed together.\""
+    }
+  ],
+  "glossary": {
+    "tusk": "a long, curved tooth that sticks out",
+    "plaster": "white paste that gets hard when it dries",
+    "protect": "keep safe",
+    "herds": "groups of animals that live together"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did the team make squares with string? Tap a sentence that tells you.",
+      "answer": [
+        "p3.s4",
+        "p3.s5"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The team used big shovels to find the tusk.",
+      "answer": "no",
+      "evidence": "p4.s1",
+      "key_facts": [
+        "did not use big shovels"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "lit.character",
+      "prompt": "How do you know Cole was very careful?",
+      "choices": [
+        "He asked for a bigger brush.",
+        "He did not stop for a ladybug.",
+        "He wore gloves and a hat."
+      ],
+      "answer": 1,
+      "evidence": "p6.s4",
+      "key_facts": [
+        "a ladybug walked across his hand"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Dr. Okoye had found a tusk before.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Ruthie wanted to \"protect\" the tooth. What does protect mean?",
+      "word": "protect",
+      "choices": [
+        "keep safe",
+        "dig up",
+        "paint white"
+      ],
+      "answer": 0,
+      "evidence": [
+        "p2.s5",
+        "p2.s1"
+      ],
+      "key_facts": [
+        "We only wanted to protect it",
+        "saw the wall of sacks"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? Whose tooth did Cole find? Pick the one the clues point to.",
+      "choices": [
+        "The goose's",
+        "A baby mammoth's",
+        "His own"
+      ],
+      "answer": 1,
+      "evidence": [
+        "p7.s8",
+        "p7.s4",
+        "p7.s5"
+      ],
+      "key_facts": [
+        "the young ones stayed together",
+        "no bigger than his thumb",
+        "same bumpy ridges as the big tooth"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    }
+  ]
+}

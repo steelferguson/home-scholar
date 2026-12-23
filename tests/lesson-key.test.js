@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
+import { lessonQuestions } from '../src/lib/reading.js'
 import { lessonKey, plain, KIND_LABELS } from '../src/lib/lessonKey.js'
 
 const root = new URL('../public/content/', import.meta.url)
@@ -35,7 +36,8 @@ test('every kid lesson file gives a full parent view', () => {
 test('nothing is lost: one entry per question, step and activity', () => {
   for (const { path, content } of kid) {
     const key = lessonKey(content)
-    if (['quiz_game', 'reading_passage'].includes(content.type)) assert.equal(items(key, 'qa').length, content.questions.length, path)
+    if (content.type === 'quiz_game') assert.equal(items(key, 'qa').length, content.questions.length, path)
+    if (content.type === 'reading_passage') assert.equal(items(key, 'qa').length, lessonQuestions(content).length, path)
     if (content.type === 'visual') { assert.equal(items(key, 'outline').length, content.steps.length, path); assert.equal(key.blocks.length, content.activity ? 3 : 1, path) }
     if (content.type === 'word_work') assert.ok(key.blocks.length >= content.activities.length, path)
     if (content.type === 'checkpoint') assert.equal(items(key, 'defs').length, content.sections.length, path)
@@ -57,7 +59,8 @@ test('answers and proof match the content', () => {
   assert.match(items(lessonKey(read('social-2/lesson_02.json')), 'outline').map(x => x.a).join('\n'), /What is north of the pond\? \(the playground\)/)
   assert.match(items(lessonKey(read('social-2/lesson_10.json')), 'outline').map(x => x.a).join('\n'), /The Texas flag: /)
   for (const { path, content } of kid.filter(l => l.content.type === 'reading_passage')) {
-    for (const [i, x] of items(lessonKey(content), 'qa').entries()) if (content.questions[i].type !== 'sequence' && content.questions[i].type !== 'short_response') assert.ok(x.proof, `${path} ${content.questions[i].id}: proof`)
+    const questions = lessonQuestions(content)
+    for (const [i, x] of items(lessonKey(content), 'qa').entries()) if (questions[i].type !== 'sequence' && questions[i].type !== 'short_response') assert.ok(x.proof, `${path} ${questions[i].id}: proof`)
   }
 })
 

@@ -61,7 +61,19 @@
         "In a warm kitchen"
       ],
       "answer": 1,
-      "evidence": "p1.s2"
+      "evidence": [
+        "p1.s2",
+        "p1.s1"
+      ],
+      "key_facts": [
+        "walked through the forest",
+        "long, snowy winters"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -74,7 +86,19 @@
         "The mitten might burst open."
       ],
       "answer": 2,
-      "evidence": "p4.s5"
+      "evidence": [
+        "p4.s5",
+        "p4.s4"
+      ],
+      "key_facts": [
+        "stitches began to pop",
+        "stretched and stretched"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q3",
@@ -86,6 +110,10 @@
         "A mouse moves into the mitten.",
         "A big bear pushes his way in.",
         "The dog barks, and the animals run out."
+      ],
+      "evidence": "p1.s3",
+      "key_facts": [
+        "slipped out of his pocket"
       ]
     },
     {
@@ -109,7 +137,10 @@
       "skill": "comp.evidence",
       "statement": "The mitten still fit the old man's hand.",
       "answer": "no",
-      "evidence": "p7.s5"
+      "evidence": "p7.s5",
+      "key_facts": [
+        "never fit his hand again"
+      ]
     },
     {
       "id": "q7",
@@ -123,7 +154,10 @@
         "very sleepy"
       ],
       "answer": 0,
-      "evidence": "p7"
+      "evidence": "p7.s3",
+      "key_facts": [
+        "were so frightened"
+      ]
     }
   ]
 }

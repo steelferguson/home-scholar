@@ -12,7 +12,7 @@
 // tests/lesson-key.test.js runs it over every kid lesson under public/content.
 // An unknown type, step or question gives a plain line, never an error, so
 // newer content on an older app still opens.
-import { sentenceMap, sentenceText, evidenceAnswers, passageWordCount } from './reading.js'
+import { sentenceMap, sentenceText, evidenceAnswers, evidenceRefs, passageWordCount, recallQuestions } from './reading.js'
 import { fixedSentence, fillBlank, promptFor as grammarPrompt } from './grammar.js'
 import { buildSkillSet } from './mathgen/session.js'
 import { lessonEntries, questionCount } from './mathgen/lesson.js'
@@ -54,8 +54,8 @@ const block = (type, heading, body) => ({ type, heading, ...body })
 // ---------- Reading passages ----------
 const IN_TEXT = { yes: 'Yes, the text says this.', no: 'No, the text says something different.', not_said: 'It does not say.' }
 function proofFor(content, q) {
-  if (q.type === 'in_text' && q.answer === 'not_said') return `The text never says it. The closest part is ${place(content, q.evidence)}.`
-  const refs = q.type === 'find_evidence' ? evidenceAnswers(q) : [q.evidence].filter(Boolean)
+  if (q.type === 'in_text' && q.answer === 'not_said') return `The text never says it. The closest part is ${place(content, evidenceRefs(q)[0])}.`
+  const refs = q.type === 'find_evidence' ? evidenceAnswers(q) : evidenceRefs(q)
   const lines = refs.map(ref => sentenceText(content.passage, ref) || list(content.passage).find(p => p.id === ref)?.text).filter(Boolean)
   return lines.length ? lines.join(' ... or ') : null
 }
@@ -75,10 +75,13 @@ function readingItem(content, q) {
 function readingKey(content) {
   const words = content.word_count || passageWordCount(content.passage)
   const glossary = Object.entries(content.glossary || {})
+  const recall = recallQuestions(content)
   return {
-    minutes: Math.max(5, Math.round(words / 60 + list(content.questions).length * 0.8)),
+    minutes: Math.max(5, Math.round(words / 60 + (list(content.questions).length + recall.length) * 0.8)),
     about: `${words} words${content.genre ? `, ${str(content.genre).replace(/_/g, ' ')}` : ''}. Read alone, then ${list(content.questions).length} questions with the text to look back at.`,
     blocks: [
+      recall.length && block('text', 'The story so far', { text: list(content.recap.text) }),
+      recall.length && block('qa', 'Before you read (from memory)', { items: recall.map(q => ({ ...readingItem(content, q), proof: 'From an earlier chapter. It is in “The story so far” too.' })) }),
       block('text', 'The passage', { text: sentenceMap(content.passage).map(p => p.sentences.map(s => s.text + (s.breakAfter ? '\n' : ' ')).join('').trim()), numbered: true }),
       glossary.length && block('defs', 'Words with a tap-to-see meaning', { items: glossary.map(([term, text]) => ({ term, text })) }),
       block('qa', 'Questions and answers', { items: list(content.questions).map(q => readingItem(content, q)) }),

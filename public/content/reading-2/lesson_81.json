@@ -53,7 +53,19 @@
         "Most inventors own a bicycle shop in Ohio."
       ],
       "answer": 0,
-      "evidence": "p1.s1"
+      "evidence": [
+        "p1.s1",
+        "p1.s2"
+      ],
+      "key_facts": [
+        "Every invention starts with a problem",
+        "notices a problem"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "too_small"
+      ]
     },
     {
       "id": "q2",
@@ -71,7 +83,10 @@
       "skill": "comp.evidence",
       "statement": "Louis Braille invented his code when he was a grown man.",
       "answer": "no",
-      "evidence": "p3.s4"
+      "evidence": "p3.s4",
+      "key_facts": [
+        "When Louis was fifteen"
+      ]
     },
     {
       "id": "q4",
@@ -92,7 +107,19 @@
         "To learn what birds like to eat"
       ],
       "answer": 0,
-      "evidence": "p2.s4"
+      "evidence": [
+        "p2.s4",
+        "p2.s2"
+      ],
+      "key_facts": [
+        "how birds turn their wings",
+        "that a pilot could steer"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",
@@ -106,7 +133,14 @@
         "something that holds things together"
       ],
       "answer": 2,
-      "evidence": "p4"
+      "evidence": [
+        "p4.s5",
+        "p4.s6"
+      ],
+      "key_facts": [
+        "hooks on one strip",
+        "hook-and-loop fastener"
+      ]
     }
   ]
 }

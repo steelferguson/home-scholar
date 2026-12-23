@@ -1,0 +1,188 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Found by Ruthie and Cole",
+  "series": {
+    "title": "The Bone in Dry Creek",
+    "chapter": 5,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🦣",
+  "lexile_estimate": 650,
+  "word_count": 304,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "recap": {
+    "text": [
+      "Dr. Okoye's team came with string, small picks, and soft brushes. They worked slowly so they would not lose the story in the dirt. They found a long tusk and wrapped it in plaster.",
+      "Cole got his own square. In it, he found a tiny tooth with the same ridges as the big one. Dr. Okoye said mammoth mothers and young ones stayed together."
+    ],
+    "prediction": "The clues said the tiny tooth was from a baby mammoth.",
+    "came_true": "p1.s1",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did the team use to move the dirt?",
+        "choices": [
+          "Big shovels",
+          "Small picks and brushes",
+          "A hose"
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "opposite",
+          null,
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did they wrap the tusk in?",
+        "choices": [
+          "Cloth and plaster",
+          "An old quilt from Mimi's bed",
+          "A tarp"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "wrong_part"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "\"It is from a baby,\" said Dr. Okoye. \"It was maybe one or two years old.\" Everyone on the team put down their brushes and came to see."
+    },
+    {
+      "id": "p2",
+      "text": "They worked at Dry Creek all summer. Ruthie and Cole helped every day. They carried water. They wrote numbers on small bags. The goose bit two scientists, but only a little."
+    },
+    {
+      "id": "p3",
+      "text": "By August, they had found leg bones, ribs, and part of a big jaw. It was not one mammoth. It was two! The big bones came from a full-grown female. The little bones lay right next to them. \"We think they were a mother and her baby,\" said Dr. Okoye. \"We can't be sure. But they were together.\""
+    },
+    {
+      "id": "p4",
+      "text": "Cole was quiet. \"She was standing close,\" he said, \"to keep it safe.\" Mimi put her arm around him."
+    },
+    {
+      "id": "p5",
+      "text": "\"What happened to them?\" asked Ruthie. \"I don't know,\" said Dr. Okoye. \"The bones don't tell us yet. A good scientist says so when she does not know. Then she keeps looking.\""
+    },
+    {
+      "id": "p6",
+      "text": "In the spring, the museum opened a new exhibit. Ruthie wore her good boots. A big crowd stood in front of a glass wall. Behind it were the ancient bones. The long tusk curved up in the light. The skeleton was not all there, but you could see how tall the mother had been. Her knee was higher than Cole's head."
+    },
+    {
+      "id": "p7",
+      "text": "Next to the bones was a white label. Ruthie read it to herself, and then she read it again. It said, \"Columbian mammoths, a female and a young one. Found by Ruthie and Cole.\""
+    },
+    {
+      "id": "p8",
+      "text": "Cole pulled on Dr. Okoye's sleeve. \"Can I ask you something?\" he said. \"Is there more in the creek?\" Dr. Okoye smiled. She reached into her bag. She took out two small brushes, and she gave one to each of them."
+    }
+  ],
+  "glossary": {
+    "skeleton": "all the bones of a body",
+    "exhibit": "something set out for people to look at",
+    "label": "a small sign that tells about something",
+    "ancient": "very, very old"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What does a good scientist do when she does not know the answer? Tap a sentence that tells you.",
+      "answer": [
+        "p5.s4",
+        "p5.s5"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The team found bones from two mammoths.",
+      "answer": "yes",
+      "evidence": "p3.s3",
+      "key_facts": [
+        "It was two"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Dr. Okoye give them brushes at the end?",
+      "choices": [
+        "She wants them to keep looking for fossils.",
+        "She wants them to paint the museum.",
+        "She did not need the two small brushes anymore."
+      ],
+      "answer": 0,
+      "evidence": [
+        "p8.s3",
+        "p5.s5"
+      ],
+      "key_facts": [
+        "Is there more in the creek",
+        "Then she keeps looking"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The baby mammoth got sick in a storm.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The bones were \"ancient.\" What does ancient mean?",
+      "word": "ancient",
+      "choices": [
+        "soft and white",
+        "very, very old",
+        "easy to break"
+      ],
+      "answer": 1,
+      "evidence": [
+        "p6.s4",
+        "p6.s5"
+      ],
+      "key_facts": [
+        "Behind it were the ancient bones",
+        "The long tusk curved up"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "If you found a fossil, what would you do first? Write one sentence."
+    }
+  ]
+}

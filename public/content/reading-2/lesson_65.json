@@ -57,7 +57,19 @@
         "Triangles are the only strong shape."
       ],
       "answer": 1,
-      "evidence": "p1.s5"
+      "evidence": [
+        "p1.s5",
+        "p6.s3"
+      ],
+      "key_facts": [
+        "Each shape has a job",
+        "doing important work"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "opposite"
+      ]
     },
     {
       "id": "q2",
@@ -72,7 +84,10 @@
       "skill": "comp.evidence",
       "statement": "Bricks stack with big gaps between them.",
       "answer": "no",
-      "evidence": "p3.s2"
+      "evidence": "p3.s2",
+      "key_facts": [
+        "stack neatly with no gaps"
+      ]
     },
     {
       "id": "q4",
@@ -93,7 +108,19 @@
         "a thin rectangle, like a door"
       ],
       "answer": 0,
-      "evidence": "p5.s2"
+      "evidence": [
+        "p5.s2",
+        "p5.s1"
+      ],
+      "key_facts": [
+        "silos store grain",
+        "good at holding things"
+      ],
+      "why_wrong": [
+        null,
+        "wrong_part",
+        "wrong_part"
+      ]
     },
     {
       "id": "q6",
@@ -106,7 +133,15 @@
         "It spreads its weight out evenly."
       ],
       "answer": 2,
-      "evidence": "p4.s3"
+      "evidence": "p4.s3",
+      "key_facts": [
+        "spreads its weight out evenly"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q7",
@@ -120,7 +155,10 @@
         "thin and easy to see through"
       ],
       "answer": 1,
-      "evidence": "p3"
+      "evidence": "p3.s3",
+      "key_facts": [
+        "flat and sturdy"
+      ]
     }
   ]
 }

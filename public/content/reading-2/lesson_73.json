@@ -61,7 +61,21 @@
         "A short nap will make you stronger."
       ],
       "answer": 0,
-      "evidence": "p7.s5"
+      "evidence": [
+        "p7.s5",
+        "p5.s3",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "Slow and steady",
+        "did not stop to rest",
+        "Step by step"
+      ],
+      "why_wrong": [
+        null,
+        "opposite",
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -80,7 +94,10 @@
       "skill": "comp.evidence",
       "statement": "Tortoise stopped to eat on his way up the hill.",
       "answer": "no",
-      "evidence": "p5.s3"
+      "evidence": "p5.s3",
+      "key_facts": [
+        "did not stop to eat"
+      ]
     },
     {
       "id": "q4",
@@ -101,7 +118,19 @@
         "A loud bird woke him from his nap."
       ],
       "answer": 0,
-      "evidence": "p6.s4"
+      "evidence": [
+        "p6.s4",
+        "p6.s3"
+      ],
+      "key_facts": [
+        "almost at the oak tree",
+        "made his ears stand"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",
@@ -115,7 +144,14 @@
         "always moving at an even pace"
       ],
       "answer": 2,
-      "evidence": "p7"
+      "evidence": [
+        "p7.s5",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "Slow and steady",
+        "Step by step"
+      ]
     },
     {
       "id": "q7",
@@ -128,6 +164,10 @@
         "Hare took a nap under a bush.",
         "Tortoise passed the sleeping Hare.",
         "Tortoise reached the oak tree first."
+      ],
+      "evidence": "p2.s2",
+      "key_facts": [
+        "Hare laughed at him"
       ]
     }
   ]

@@ -59,7 +59,19 @@
         "He was scared of the squirrel."
       ],
       "answer": 0,
-      "evidence": "p3.s1"
+      "evidence": [
+        "p3.s1",
+        "p3.s2"
+      ],
+      "key_facts": [
+        "It is not our trash",
+        "go play on the swings"
+      ],
+      "why_wrong": [
+        null,
+        "opposite",
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -78,7 +90,10 @@
       "skill": "comp.evidence",
       "statement": "Theo found a lost ball under the slide.",
       "answer": "no",
-      "evidence": "p6.s3"
+      "evidence": "p6.s3",
+      "key_facts": [
+        "under the bench"
+      ]
     },
     {
       "id": "q4",
@@ -91,7 +106,21 @@
         "when to stop and take a break"
       ],
       "answer": 1,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s1",
+        "p4.s1",
+        "p5.s4"
+      ],
+      "key_facts": [
+        "(stopping on the path)",
+        "(walking over with a big bag)",
+        "(slowly)"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -105,7 +134,14 @@
         "workers who pick up trash for the city"
       ],
       "answer": 1,
-      "evidence": "p7"
+      "evidence": [
+        "p7.s4",
+        "p3.s4"
+      ],
+      "key_facts": [
+        "real good citizens",
+        "Everybody shares it"
+      ]
     },
     {
       "id": "q6",

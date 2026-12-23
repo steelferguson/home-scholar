@@ -1,0 +1,169 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Everything We Need",
+  "series": {
+    "title": "Camp Cattywampus",
+    "chapter": 1,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🏕️",
+  "lexile_estimate": 490,
+  "word_count": 293,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Uncle Ray loves camping. He has a hat for it. He has a whistle for it. This spring, he took me and my cousin Bo to a park by the Frio River."
+    },
+    {
+      "id": "p2",
+      "text": "\"Did you bring everything, Uncle Ray?\" I asked. \"Of course I did, Gus,\" he said. \"I made a checklist.\" He waved a piece of paper out the truck window. The wind grabbed it. The checklist flew away over a field of cows."
+    },
+    {
+      "id": "p3",
+      "text": "\"Well,\" said Uncle Ray, \"it is all in my head.\""
+    },
+    {
+      "id": "p4",
+      "text": "The road was full of bumps. Bo's juice went up his nose. At last, we saw the green river and the tall cypress trees. A park ranger named Ms. Vega gave us a map. \"You are in spot nine,\" she said. \"Keep your food locked up tight. The animals here are clever.\""
+    },
+    {
+      "id": "p5",
+      "text": "We unpacked the truck. Uncle Ray pulled out the tent, and we spread it flat on the ground. It looked like a big blue pancake."
+    },
+    {
+      "id": "p6",
+      "text": "\"Now for the poles,\" said Uncle Ray. He looked in the tent bag. He looked in the truck. He looked under his hat. There were no poles. \"Oh,\" he said. \"I can see them now. They are standing in my garage, next to the rake.\""
+    },
+    {
+      "id": "p7",
+      "text": "Bo started to laugh. \"This camp is all cattywampus,\" he said."
+    },
+    {
+      "id": "p8",
+      "text": "That is a word our grandma uses. It means crooked and mixed up. So we wrote CAMP CATTYWAMPUS on a paper plate and hung it on a tree."
+    },
+    {
+      "id": "p9",
+      "text": "But we still had a problem. The sky was turning orange. The sun was going down behind the hill. Uncle Ray looked at the flat blue tent. Then he looked at two strong trees. He looked at a long rope in the truck. Slowly, he began to smile."
+    }
+  ],
+  "glossary": {
+    "cattywampus": "crooked or mixed up",
+    "checklist": "a list of things to do or bring",
+    "ranger": "a person who takes care of a park",
+    "poles": "long, thin sticks that hold something up"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What happened to the checklist? Tap a sentence that tells you.",
+      "answer": [
+        "p2.s7",
+        "p2.s6"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Uncle Ray left the tent poles at the store.",
+      "answer": "no",
+      "evidence": "p6.s8",
+      "key_facts": [
+        "standing in my garage"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did the tent look like a pancake?",
+      "choices": [
+        "It had no poles to hold it up.",
+        "Bo spilled his breakfast on it.",
+        "It was round and brown."
+      ],
+      "answer": 0,
+      "evidence": [
+        "p6.s5",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "There were no poles",
+        "spread it flat on the ground"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Gus had been to this park before.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Who is a park \"ranger\"?",
+      "word": "ranger",
+      "choices": [
+        "a person who sells tents",
+        "a person who takes care of a park",
+        "a person who drives a big yellow bus"
+      ],
+      "answer": 1,
+      "evidence": [
+        "p4.s4",
+        "p4.s6"
+      ],
+      "key_facts": [
+        "gave us a map",
+        "Keep your food locked up"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? What will Uncle Ray do next? Pick the one the clues point to.",
+      "choices": [
+        "Drive home to get the poles",
+        "Sleep in the river",
+        "Use the rope and the trees to hold up the tent"
+      ],
+      "answer": 2,
+      "evidence": [
+        "p9.s5",
+        "p9.s6",
+        "p9.s7"
+      ],
+      "key_facts": [
+        "two strong trees",
+        "a long rope in the truck",
+        "he began to smile"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
+    }
+  ]
+}

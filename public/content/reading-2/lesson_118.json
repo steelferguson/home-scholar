@@ -73,7 +73,15 @@
         "On a rainy spring night"
       ],
       "answer": 1,
-      "evidence": "p1"
+      "evidence": "p1.s1",
+      "key_facts": [
+        "August sun is blazing"
+      ],
+      "why_wrong": [
+        "opposite",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -93,7 +101,23 @@
         "A kid at the swimming hole"
       ],
       "answer": 2,
-      "evidence": "p5"
+      "evidence": [
+        "p5.s1",
+        "p3.s2",
+        "p4.s2",
+        "p7.s1"
+      ],
+      "key_facts": [
+        "Now it's my turn",
+        "I see the fish",
+        "My cousin grabs it",
+        "My little brother"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "wrong_part",
+        null
+      ]
     },
     {
       "id": "q4",
@@ -101,7 +125,10 @@
       "skill": "comp.evidence",
       "statement": "The water felt cold at first.",
       "answer": "yes",
-      "evidence": "p6.s1"
+      "evidence": "p6.s1",
+      "key_facts": [
+        "cold, but just at first"
+      ]
     },
     {
       "id": "q5",
@@ -122,7 +149,21 @@
         "stung by bees"
       ],
       "answer": 0,
-      "evidence": "p5"
+      "evidence": [
+        "p5.s2",
+        "p5.s1",
+        "p5.s3"
+      ],
+      "key_facts": [
+        "I hold on tight",
+        "Now it's my turn",
+        "full of bees"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q7",
@@ -136,7 +177,10 @@
         "floating slowly"
       ],
       "answer": 1,
-      "evidence": "p3"
+      "evidence": "p3.s2",
+      "key_facts": [
+        "darting to and fro"
+      ]
     }
   ]
 }

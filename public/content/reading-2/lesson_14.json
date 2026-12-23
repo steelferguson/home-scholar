@@ -52,7 +52,19 @@
         "Big bugs are stronger than small bugs."
       ],
       "answer": 0,
-      "evidence": "p2.s4"
+      "evidence": [
+        "p2.s4",
+        "p5.s5"
+      ],
+      "key_facts": [
+        "storing food for the winter",
+        "I will sing while I work"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -75,7 +87,21 @@
         "The cold left no seeds to find."
       ],
       "answer": 2,
-      "evidence": "p2.s5"
+      "evidence": [
+        "p2.s5",
+        "p4.s2",
+        "p4.s1"
+      ],
+      "key_facts": [
+        "nothing to eat",
+        "Frost covered the ground",
+        "a cold wind blew"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q4",
@@ -97,7 +123,14 @@
         "giving it to friends"
       ],
       "answer": 1,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s4",
+        "p2.s5"
+      ],
+      "key_facts": [
+        "storing food for the winter",
+        "When it gets cold"
+      ]
     },
     {
       "id": "q6",

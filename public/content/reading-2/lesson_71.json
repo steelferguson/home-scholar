@@ -59,7 +59,19 @@
         "The slices were too hot to hold."
       ],
       "answer": 1,
-      "evidence": "p5.s3"
+      "evidence": [
+        "p5.s3",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "I want two pieces",
+        "one piece is not enough"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -82,7 +94,10 @@
       "skill": "comp.evidence",
       "statement": "The eight slices were all different sizes.",
       "answer": "no",
-      "evidence": "p5.s6"
+      "evidence": "p5.s6",
+      "key_facts": [
+        "every slice was the same size"
+      ]
     },
     {
       "id": "q5",
@@ -96,7 +111,10 @@
         "feeling too sleepy to talk"
       ],
       "answer": 0,
-      "evidence": "p5"
+      "evidence": "p5.s8",
+      "key_facts": [
+        "Theo said proudly"
+      ]
     },
     {
       "id": "q6",

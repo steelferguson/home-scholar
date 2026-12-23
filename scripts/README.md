@@ -29,7 +29,8 @@ later script). Everything else is safe to re-run.
 - **`seed_math_ideas_2.sql` after `seed_math_ideas.sql`.** Re-running the first
   puts `lesson_count` back to 17; run the second again after it.
 - **`seed_reading.sql` to `seed_reading_6.sql` in number order, then
-  `seed_reading_skills.sql`**, after `setup_reading.sql`.
+  `seed_reading_skills.sql` and `seed_reading_stories.sql`**, after
+  `setup_reading.sql`.
 - **`seed_math_practice_2.sql` after `seed_math_practice.sql`**, and
   **`seed_grammar_writing_2.sql` after `seed_grammar_writing.sql`**: the part 2
   seeds raise the lesson counts, the first ones never lower them.
@@ -80,7 +81,7 @@ the free-choice children existed, they will have those courses. Check with:
 SELECT p.name, c.slug FROM course_assignments a
 JOIN profiles p ON p.id = a.profile_id JOIN courses c ON c.id = a.course_id
 JOIN free_choice_profiles f ON f.profile_id = p.id
-WHERE c.slug IN ('math-strategies', 'times-tables', 'math-ideas', 'math-practice', 'reading-2', 'reading-skills',
+WHERE c.slug IN ('math-strategies', 'times-tables', 'math-ideas', 'math-practice', 'reading-2', 'reading-skills', 'reading-stories',
   'word-work-2', 'grammar-2', 'grammar-ideas', 'writing-2', 'science-2', 'science-practice', 'social-2',
   'social-practice', 'mind-quest', 'typing-1', 'money-smart', 'checkups');
 ```
@@ -134,16 +135,17 @@ content first, so every `content_url` the seeds add already loads.
 24. `seed_reading_5.sql`
 25. `seed_reading_6.sql` - passages 91 to 120
 26. `seed_reading_skills.sql` - Reading Detective
-27. `seed_word_work.sql`
-28. `seed_grammar_writing.sql`
-29. `seed_grammar_writing_2.sql` - grammar 19 to 36, writing 37 to 42, Grammar Ideas
-30. `seed_science.sql`
-31. `seed_social.sql`
-32. `seed_science_social_practice.sql` - Science Practice, Social Studies Practice
-33. `seed_enrichment.sql`
-34. `seed_checkups.sql`
-35. `setup_plan_order.sql` - where appended lessons come in the plan
-36. `seed_communication_course.sql` - adult course (README: in progress)
+27. `seed_reading_stories.sql` - Chapter Stories
+28. `seed_word_work.sql`
+29. `seed_grammar_writing.sql`
+30. `seed_grammar_writing_2.sql` - grammar 19 to 36, writing 37 to 42, Grammar Ideas
+31. `seed_science.sql`
+32. `seed_social.sql`
+33. `seed_science_social_practice.sql` - Science Practice, Social Studies Practice
+34. `seed_enrichment.sql`
+35. `seed_checkups.sql`
+36. `setup_plan_order.sql` - where appended lessons come in the plan
+37. `seed_communication_course.sql` - adult course (README: in progress)
 
 ## B. A fresh database
 
@@ -185,24 +187,25 @@ content first, so every `content_url` the seeds add already loads.
 36. `seed_reading_5.sql`
 37. `seed_reading_6.sql`
 38. `seed_reading_skills.sql`
-39. `seed_word_work.sql`
-40. `seed_grammar_writing.sql`
-41. `seed_grammar_writing_2.sql`
-42. `seed_science.sql`
-43. `seed_social.sql`
-44. `seed_science_social_practice.sql`
-45. `seed_enrichment.sql`
-46. `seed_checkups.sql`
-47. `setup_plan_order.sql`
-48. `seed_communication_course.sql`
-49. `seed_ai_systems_design.sql`
-50. `seed_coding_with_ai.sql`
-51. `seed_llm_training_scale.sql`
-52. `seed_mle_coding_refresh.sql`
-53. `seed_pipeline_craft.sql`
-54. `seed_practical_python.sql`
-55. `seed_pytorch_speedrun.sql`
-56. `seed_reddit_coding.sql`
+39. `seed_reading_stories.sql`
+40. `seed_word_work.sql`
+41. `seed_grammar_writing.sql`
+42. `seed_grammar_writing_2.sql`
+43. `seed_science.sql`
+44. `seed_social.sql`
+45. `seed_science_social_practice.sql`
+46. `seed_enrichment.sql`
+47. `seed_checkups.sql`
+48. `setup_plan_order.sql`
+49. `seed_communication_course.sql`
+50. `seed_ai_systems_design.sql`
+51. `seed_coding_with_ai.sql`
+52. `seed_llm_training_scale.sql`
+53. `seed_mle_coding_refresh.sql`
+54. `seed_pipeline_craft.sql`
+55. `seed_practical_python.sql`
+56. `seed_pytorch_speedrun.sql`
+57. `seed_reddit_coding.sql`
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.

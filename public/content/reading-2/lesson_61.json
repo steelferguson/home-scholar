@@ -63,7 +63,19 @@
         "a barber cutting hair"
       ],
       "answer": 2,
-      "evidence": "p3.s2"
+      "evidence": [
+        "p3.s3",
+        "p3.s2"
+      ],
+      "key_facts": [
+        "a barber all provide services",
+        "Jobs that people do for others"
+      ],
+      "why_wrong": [
+        "opposite",
+        "opposite",
+        null
+      ]
     },
     {
       "id": "q3",
@@ -71,7 +83,14 @@
       "skill": "comp.evidence",
       "statement": "A dairy farmer is never a consumer.",
       "answer": "no",
-      "evidence": "p5.s4"
+      "evidence": [
+        "p5.s4",
+        "p5.s3"
+      ],
+      "key_facts": [
+        "So the farmer is a consumer",
+        "buy goods and services, like"
+      ]
     },
     {
       "id": "q4",
@@ -91,6 +110,10 @@
         "A truck takes the milk to a plant.",
         "Workers pour the milk into jugs.",
         "A cashier helps your family pay."
+      ],
+      "evidence": "p2.s2",
+      "key_facts": [
+        "took care of the cows"
       ]
     },
     {
@@ -105,7 +128,14 @@
         "working every single day"
       ],
       "answer": 0,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s2",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "took care of the cows",
+        "needs people to buy milk"
+      ]
     }
   ]
 }

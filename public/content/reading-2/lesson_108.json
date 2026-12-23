@@ -73,7 +73,21 @@
         "On a cold January day"
       ],
       "answer": 2,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s1",
+        "p1.s3",
+        "p1.s2"
+      ],
+      "key_facts": [
+        "It's January",
+        "drizzling cold",
+        "Frost is white"
+      ],
+      "why_wrong": [
+        "opposite",
+        "opposite",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -86,7 +100,15 @@
         "Mom"
       ],
       "answer": 0,
-      "evidence": "p3"
+      "evidence": "p3.s1",
+      "key_facts": [
+        "press my nose against the glass"
+      ],
+      "why_wrong": [
+        null,
+        "wrong_part",
+        "wrong_part"
+      ]
     },
     {
       "id": "q3",
@@ -113,7 +135,10 @@
       "skill": "comp.evidence",
       "statement": "The red cardinal gave a seed to his mate.",
       "answer": "yes",
-      "evidence": "p6.s1"
+      "evidence": "p6.s1",
+      "key_facts": [
+        "gives it to his mate"
+      ]
     },
     {
       "id": "q6",
@@ -127,7 +152,14 @@
         "very loud and noisy all day"
       ],
       "answer": 1,
-      "evidence": "p10"
+      "evidence": [
+        "p10.s1",
+        "p1.s3"
+      ],
+      "key_facts": [
+        "nothing seems to glow",
+        "the sky is gray"
+      ]
     },
     {
       "id": "q7",
@@ -140,7 +172,15 @@
         "Let the cat go outside"
       ],
       "answer": 1,
-      "evidence": "p10"
+      "evidence": "p10.s1",
+      "key_facts": [
+        "fill the feeder to the top"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        null,
+        "wrong_part"
+      ]
     }
   ]
 }

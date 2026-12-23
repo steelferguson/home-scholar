@@ -52,7 +52,15 @@
         "Being gentle can beat being rough."
       ],
       "answer": 2,
-      "evidence": "p5.s2"
+      "evidence": "p5.s2",
+      "key_facts": [
+        "Being gentle had worked better"
+      ],
+      "why_wrong": [
+        "too_small",
+        "opposite",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -67,7 +75,14 @@
       "skill": "comp.evidence",
       "statement": "The Sun went first in the contest.",
       "answer": "no",
-      "evidence": "p2.s4"
+      "evidence": [
+        "p2.s4",
+        "p4.s1"
+      ],
+      "key_facts": [
+        "You may go first",
+        "Then it was the Sun's turn"
+      ]
     },
     {
       "id": "q4",
@@ -80,6 +95,10 @@
         "The Wind blew hard.",
         "The Sun shone warmly.",
         "The man took off his coat."
+      ],
+      "evidence": "p1.s1",
+      "key_facts": [
+        "began to argue"
       ]
     },
     {
@@ -94,7 +113,14 @@
         "bragged about himself"
       ],
       "answer": 2,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s2",
+        "p1.s3"
+      ],
+      "key_facts": [
+        "the Wind boasted",
+        "bend trees"
+      ]
     },
     {
       "id": "q6",
@@ -107,7 +133,19 @@
         "The Sun asked him to."
       ],
       "answer": 0,
-      "evidence": "p4.s6"
+      "evidence": [
+        "p4.s6",
+        "p4.s3"
+      ],
+      "key_facts": [
+        "so warm that he took off his coat",
+        "shone warmly"
+      ],
+      "why_wrong": [
+        null,
+        "opposite",
+        "not_in_text"
+      ]
     }
   ]
 }

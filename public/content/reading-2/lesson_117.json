@@ -64,7 +64,15 @@
         "Nate"
       ],
       "answer": 2,
-      "evidence": "p1"
+      "evidence": "p1.s1",
+      "key_facts": [
+        "by Nate"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "wrong_part",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -77,14 +85,29 @@
         "They both love it."
       ],
       "answer": 1,
-      "evidence": "p6.s4"
+      "evidence": [
+        "p6.s4",
+        "p4.s3"
+      ],
+      "key_facts": [
+        "do not like being cold",
+        "That was the best day ever"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "opposite"
+      ]
     },
     {
       "id": "q3",
       "type": "find_evidence",
       "skill": "craft.point_of_view",
       "prompt": "Text 2: Tap a sentence that shows how Ivy feels about the cold.",
-      "answer": "p6.s4"
+      "answer": [
+        "p6.s4",
+        "p7.s5"
+      ]
     },
     {
       "id": "q4",
@@ -92,7 +115,14 @@
       "skill": "comp.evidence",
       "statement": "Both texts tell about the same snowman.",
       "answer": "yes",
-      "evidence": "p7.s1"
+      "evidence": [
+        "p8.s1",
+        "p3.s3"
+      ],
+      "key_facts": [
+        "was just a puddle",
+        "named him Sir Chilly"
+      ]
     },
     {
       "id": "q5",
@@ -114,7 +144,10 @@
         "slept"
       ],
       "answer": 0,
-      "evidence": "p7"
+      "evidence": "p7.s2",
+      "key_facts": [
+        "leaned to one side"
+      ]
     },
     {
       "id": "q7",
@@ -127,7 +160,15 @@
         "In the mountains"
       ],
       "answer": 1,
-      "evidence": "p2.s2"
+      "evidence": "p2.s2",
+      "key_facts": [
+        "snows in Austin"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     }
   ]
 }

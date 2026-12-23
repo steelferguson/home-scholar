@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
-import { validatePassage, EM_DASH } from '../src/lib/reading.js'
+import { validatePassage, EM_DASH, evidenceSentences, isGraded, isNotSaid, sentenceText, WHY_WRONG } from '../src/lib/reading.js'
 
 // Every reading passage must pass the validator at the level for its lesson
 // number, and the library as a whole must keep the right answer from sitting
@@ -15,7 +15,7 @@ const passages = files.map(read).map(({ file, raw }) => ({ file, raw, number: le
 
 // Seeds may be split across files (seed_reading.sql, seed_reading_2.sql, ...).
 const SCRIPTS = new URL('../scripts/', import.meta.url)
-const seedFiles = readdirSync(SCRIPTS).filter(f => /^seed_reading.*\.sql$/.test(f)).sort()
+const seedFiles = readdirSync(SCRIPTS).filter(f => /^seed_reading.*\.sql$/.test(f) && f !== 'seed_reading_stories.sql').sort()
 const seed = seedFiles.map(f => readFileSync(new URL(f, SCRIPTS), 'utf8')).join('\n')
 
 // Level by lesson number: passages get longer and harder through the semester.
@@ -32,7 +32,7 @@ export function levelFor(number) {
   const level = LEVELS.find(l => number <= l.through)
   if (!level) return null
   const { wordBand, lexileBand, questionCount } = level
-  return { wordBand, lexileBand, questionCount, glossaryCount: [2, 4] }
+  return { wordBand, lexileBand, questionCount, glossaryCount: [2, 4], coached: true }
 }
 
 test('levelFor picks the band by lesson number', () => {
@@ -146,4 +146,27 @@ test('lessons 91 to 120: no title repeats a story from lessons 1 to 90', () => {
       assert.ok(shared.length < 2, `${file} "${content.title}" looks like ${old.file} "${old.content.title}"`)
     }
   }
+})
+
+// The proof coach (lib/readingCoach.js) sends him back for a sentence, so
+// every question must know which ones prove it. `coached: true` above checks
+// that each evidence sentence exists and holds its key fact.
+test('every graded question names real proof sentences, except "It does not say"', () => {
+  for (const { file, content } of passages) for (const q of content.questions.filter(isGraded)) {
+    const proof = evidenceSentences(q)
+    if (isNotSaid(q)) { assert.deepEqual(proof, [], `${file} ${q.id}`); continue }
+    assert.ok(proof.length >= 1 && proof.every(id => sentenceText(content.passage, id)), `${file} ${q.id}: ${proof}`)
+  }
+})
+
+test('wrong choices carry the kind of slip they are', () => {
+  const choice = passages.flatMap(p => p.content.questions.filter(q => q.type === 'choice').map(q => ({ ...q, file: p.file })))
+  const tags = {}
+  // Two are counting questions, where a wrong number is none of these kinds.
+  assert.deepEqual(choice.filter(q => !q.why_wrong).map(q => `${q.file} ${q.id}`), ['lesson_57.json q5', 'lesson_58.json q5'])
+  for (const q of choice.filter(q => q.why_wrong)) q.why_wrong.forEach((tag, i) => {
+    assert.equal(tag === null, i === q.answer, `${q.file} ${q.id} choice ${i + 1}`)
+    if (tag) tags[tag] = (tags[tag] || 0) + 1
+  })
+  for (const kind of WHY_WRONG) assert.ok(tags[kind] >= 10, `${kind}: ${tags[kind]}`)
 })

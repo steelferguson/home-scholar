@@ -51,7 +51,21 @@
         "what we see in the sky and why"
       ],
       "answer": 2,
-      "evidence": "p1"
+      "evidence": [
+        "p3.s1",
+        "p1.s1",
+        "p4.s5"
+      ],
+      "key_facts": [
+        "many other stars",
+        "Look up on a clear day",
+        "seems to change shape"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -59,7 +73,14 @@
       "skill": "comp.evidence",
       "statement": "The Moon makes its own light.",
       "answer": "no",
-      "evidence": "p4.s1"
+      "evidence": [
+        "p4.s1",
+        "p4.s2"
+      ],
+      "key_facts": [
+        "does not make its own light",
+        "reflects, or bounces"
+      ]
     },
     {
       "id": "q3",
@@ -79,7 +100,19 @@
         "They hide behind the Moon all day."
       ],
       "answer": 1,
-      "evidence": "p3.s4"
+      "evidence": [
+        "p3.s4",
+        "p3.s5"
+      ],
+      "key_facts": [
+        "in the sky during the day",
+        "light is so bright"
+      ],
+      "why_wrong": [
+        "opposite",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -101,7 +134,10 @@
         "a group of bright stars"
       ],
       "answer": 0,
-      "evidence": "p4"
+      "evidence": "p4.s7",
+      "key_facts": [
+        "like a thin slice"
+      ]
     }
   ]
 }

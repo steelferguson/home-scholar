@@ -1,0 +1,201 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Clunk",
+  "series": {
+    "title": "The Case of the Missing Bell",
+    "chapter": 3,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🔔",
+  "lexile_estimate": 615,
+  "word_count": 287,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "lit.character",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "Ms. Finch, the librarian, heard squeaking wheels at six o'clock. She saw someone in a long yellow raincoat pulling a wagon. Something big was under a blanket.",
+      "At school, Luis found a muddy yellow raincoat in the mop closet. One of its red buttons was missing. The sign above it said MR. BOONE."
+    ],
+    "prediction": "The clues said Mr. Boone took the bell.",
+    "came_true": "p2.s1",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did Ms. Finch hear in the dark?",
+        "choices": [
+          "A dog howling",
+          "A bell ringing",
+          "Squeaking wheels"
+        ],
+        "answer": 2,
+        "why_wrong": [
+          "not_in_text",
+          "not_in_text",
+          null
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "Where did Luis find the raincoat?",
+        "choices": [
+          "In the library",
+          "In the mop closet",
+          "On the bell tower"
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "not_in_text",
+          null,
+          "not_in_text"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "They found Mr. Boone in the school garden. Ada held out the red button. \"Is this yours?\" she asked."
+    },
+    {
+      "id": "p2",
+      "text": "Mr. Boone nodded slowly. He took the button and turned it over in his hand. His face was sad. \"You two are good detectives,\" he said."
+    },
+    {
+      "id": "p3",
+      "text": "\"Did you take the bell?\" asked Luis. \"I did,\" said Mr. Boone. \"But I did not steal it. It is safe. Please trust me until Saturday. I can't tell you more than that. If the town finds out too soon, everything could be ruined.\" Then he picked up his rake and walked away."
+    },
+    {
+      "id": "p4",
+      "text": "Ada and Luis sat down on the steps. \"I don't think he is a bad man,\" said Luis. \"He gave me his own sandwich once.\" \"I don't either,\" said Ada. \"So why would a good man hide a bell?\""
+    },
+    {
+      "id": "p5",
+      "text": "She opened her notebook. \"What do we know about the bell?\" \"It is big,\" said Luis. \"It is old. It goes bong.\""
+    },
+    {
+      "id": "p6",
+      "text": "Ada stopped writing. \"Not last week,\" she said. \"Remember Friday? It did not go bong. It went clunk.\" Luis's eyes got wide. \"I thought I had water in my ears!\" he said."
+    },
+    {
+      "id": "p7",
+      "text": "After school, they went to see Ms. Finch. \"Did Mr. Boone borrow any books?\" Ada asked. Ms. Finch showed them one that he had just brought back. It was called Old Bells and How They Work. A slip of paper was still inside. It marked a page near the end."
+    },
+    {
+      "id": "p8",
+      "text": "Luis read the paper out loud. It was in Mr. Boone's neat printing. \"I measured it twice,\" it said. \"Four inches long, from the bottom edge up. Can it be closed? Ask Mr. Tran.\" \"Mr. Tran has the metal shop,\" said Ada. She began to smile."
+    }
+  ],
+  "glossary": {
+    "nodded": "moved his head to say yes",
+    "borrow": "take something and give it back later",
+    "ruined": "broken and no good anymore",
+    "measured": "found out how long something is"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What did the bell sound like on Friday? Tap the sentence that tells you.",
+      "answer": "p6.s5"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mr. Boone said that he stole the bell.",
+      "answer": "no",
+      "evidence": "p3.s3",
+      "key_facts": [
+        "But I did not steal it"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "lit.character",
+      "prompt": "Why does Luis think Mr. Boone is a good man?",
+      "choices": [
+        "He once gave Luis his sandwich.",
+        "He is the brother of the mayor.",
+        "He let Luis ring the bell."
+      ],
+      "answer": 0,
+      "evidence": "p4.s3",
+      "key_facts": [
+        "gave me his own sandwich"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mr. Tran has a son at the school.",
+      "answer": "not_said",
+      "evidence": "p8"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Mr. Boone said everything could be \"ruined.\" What does ruined mean?",
+      "word": "ruined",
+      "choices": [
+        "finished early",
+        "very funny",
+        "broken and spoiled"
+      ],
+      "answer": 2,
+      "evidence": "p3.s7",
+      "key_facts": [
+        "everything could be ruined"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? Why did Mr. Boone take the bell? Pick the one the clues point to.",
+      "choices": [
+        "He wants to sell it for money.",
+        "It has a crack, and he wants to fix it.",
+        "He does not like the sound."
+      ],
+      "answer": 1,
+      "evidence": [
+        "p8.s5",
+        "p8.s4",
+        "p6.s5",
+        "p8.s8"
+      ],
+      "key_facts": [
+        "Can it be closed",
+        "Four inches long",
+        "It went clunk",
+        "has the metal shop"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    }
+  ]
+}

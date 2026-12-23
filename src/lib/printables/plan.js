@@ -9,7 +9,7 @@ export const COURSE_NAMES = {
   checkups: 'Getting started', 'math-facts': 'Math Facts', 'math-ideas': 'Math Ideas', 'math-practice': 'Math Practice',
   'reading-2': 'Reading', 'word-work-2': 'Word Work', 'writing-2': 'Writing', 'grammar-2': 'Grammar', 'science-2': 'Science',
   'mind-quest': 'Mind Quest', 'social-2': 'Social Studies', 'typing-1': 'Typing', 'spanish-kids-1': 'Spanish Quest',
-  'reading-skills': 'Reading Detective', 'grammar-ideas': 'Grammar Ideas', 'science-practice': 'Science Practice',
+  'reading-skills': 'Reading Detective', 'reading-stories': 'Chapter Stories', 'grammar-ideas': 'Grammar Ideas', 'science-practice': 'Science Practice',
   'social-practice': 'Social Studies Practice',
 }
 export const SCHOOL_DAYS = WEEKDAY_NAMES.slice(0, 5)

@@ -56,7 +56,19 @@
         "Bats are scarier than snakes."
       ],
       "answer": 1,
-      "evidence": "p1.s2"
+      "evidence": [
+        "p1.s2",
+        "p6.s2"
+      ],
+      "key_facts": [
+        "some of the best neighbors",
+        "glad to have bats"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -71,7 +83,10 @@
       "skill": "comp.evidence",
       "statement": "Bats are blind.",
       "answer": "no",
-      "evidence": "p4.s2"
+      "evidence": "p4.s2",
+      "key_facts": [
+        "Bats are not blind"
+      ]
     },
     {
       "id": "q4",
@@ -84,7 +99,19 @@
         "Bats eat moths that harm crops."
       ],
       "answer": 2,
-      "evidence": "p2.s4"
+      "evidence": [
+        "p2.s4",
+        "p2.s3"
+      ],
+      "key_facts": [
+        "When bats eat the moths",
+        "eat farmers' crops"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q5",
@@ -98,7 +125,14 @@
         "a crowd of people at a show"
       ],
       "answer": 0,
-      "evidence": "p3"
+      "evidence": [
+        "p3.s3",
+        "p3.s2"
+      ],
+      "key_facts": [
+        "biggest bat colony",
+        "one and a half million"
+      ]
     },
     {
       "id": "q6",

@@ -97,7 +97,21 @@
         "the place where the play happens"
       ],
       "answer": 1,
-      "evidence": "p12.s1"
+      "evidence": [
+        "p12.s1",
+        "p3.s1",
+        "p13.s1"
+      ],
+      "key_facts": [
+        "(laughing)",
+        "(pointing at an empty plate)",
+        "(counting on his fingers)"
+      ],
+      "why_wrong": [
+        "opposite",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -112,7 +126,10 @@
       "skill": "comp.evidence",
       "statement": "Grandpa baked twenty cookies.",
       "answer": "no",
-      "evidence": "p3.s1"
+      "evidence": "p3.s1",
+      "key_facts": [
+        "baked twelve sugar cookies"
+      ]
     },
     {
       "id": "q4",
@@ -125,7 +142,15 @@
         "He licked the crumbs on Leo's shirt."
       ],
       "answer": 1,
-      "evidence": "p12.s3"
+      "evidence": "p12.s3",
+      "key_facts": [
+        "gave Waffles a dog biscuit"
+      ],
+      "why_wrong": [
+        "opposite",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -139,7 +164,10 @@
         "a lot of worry and noise"
       ],
       "answer": 2,
-      "evidence": "p10"
+      "evidence": "p10.s1",
+      "key_facts": [
+        "What is all this fuss about"
+      ]
     },
     {
       "id": "q6",

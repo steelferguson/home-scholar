@@ -54,7 +54,14 @@
       "skill": "comp.evidence",
       "statement": "On a clock with hands, the long hand points to the hour.",
       "answer": "no",
-      "evidence": "p4.s2"
+      "evidence": [
+        "p4.s2",
+        "p4.s3"
+      ],
+      "key_facts": [
+        "short hand points to the hour",
+        "long hand points to the minutes"
+      ]
     },
     {
       "id": "q3",
@@ -75,7 +82,15 @@
         "p.m., because it is after noon"
       ],
       "answer": 2,
-      "evidence": "p4.s8"
+      "evidence": "p4.s8",
+      "key_facts": [
+        "after noon and before midnight"
+      ],
+      "why_wrong": [
+        "opposite",
+        "opposite",
+        null
+      ]
     },
     {
       "id": "q5",
@@ -88,7 +103,15 @@
         "They tell what the weather will be."
       ],
       "answer": 0,
-      "evidence": "p5.s2"
+      "evidence": "p5.s2",
+      "key_facts": [
+        "help people do things together"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",
@@ -102,7 +125,14 @@
         "very different"
       ],
       "answer": 1,
-      "evidence": "p3"
+      "evidence": [
+        "p3.s5",
+        "p3.s4"
+      ],
+      "key_facts": [
+        "works in a similar way",
+        "how much time had passed"
+      ]
     }
   ]
 }

@@ -52,7 +52,15 @@
         "Pickles ran off with the rocket."
       ],
       "answer": 0,
-      "evidence": "p3.s4"
+      "evidence": "p3.s4",
+      "key_facts": [
+        "a few feet away"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -67,7 +75,10 @@
       "skill": "comp.evidence",
       "statement": "The rocket landed on the roof of Theo's house.",
       "answer": "no",
-      "evidence": "p5.s4"
+      "evidence": "p5.s4",
+      "key_facts": [
+        "roof of the doghouse"
+      ]
     },
     {
       "id": "q4",
@@ -79,6 +90,10 @@
         "The rocket flopped into the grass.",
         "They added more tape and three fins.",
         "The rocket landed on the doghouse."
+      ],
+      "evidence": "p2.s1",
+      "key_facts": [
+        "taped one end of the hose"
       ]
     },
     {
@@ -92,7 +107,19 @@
         "The launch was small and weak."
       ],
       "answer": 2,
-      "evidence": "p3.s4"
+      "evidence": [
+        "p3.s4",
+        "p3.s5"
+      ],
+      "key_facts": [
+        "a few feet away",
+        "That was not a launch"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -106,7 +133,14 @@
         "cut into small pieces"
       ],
       "answer": 1,
-      "evidence": "p4"
+      "evidence": [
+        "p4.s4",
+        "p4.s3"
+      ],
+      "key_facts": [
+        "sealed tight",
+        "air is escaping"
+      ]
     }
   ]
 }
