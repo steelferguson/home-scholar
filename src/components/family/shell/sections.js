@@ -11,6 +11,7 @@ export const SECTIONS = [
   { id: 'checkups', path: '/parent/checkups', nav: 'Check-ups', title: 'Check-ups and fluency' },
   { id: 'money', path: '/parent/money', nav: 'Money', title: 'Money' },
   { id: 'print', path: '/parent/print', nav: 'Printables', title: 'Printables' },
+  { id: 'portfolio', path: '/parent/portfolio', nav: 'Portfolio', title: 'Portfolio', lead: 'Paper and typed work across the semester, to look back on and to keep.' },
   { id: 'family', path: '/parent/family', nav: 'Family', title: 'Family profiles' },
   { id: 'guide', path: '/parent/guide', nav: 'Guide', title: 'Parent guide', lead: 'How a homeschool day with Home Scholar works.' },
 ]
