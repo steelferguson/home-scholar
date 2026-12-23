@@ -3,7 +3,7 @@
 // the child lands on the course dashboard with only the free courses; a Math
 // Facts set earns 10 coins, a repeat 5, and a Spanish Quest round only its own
 // game coins. A brand-new public account adds a child by nickname with the free
-// courses ticked, and the sign-up view shows the privacy line. Delete account needs the password and ends on sign-in. Then the mirror for the family account (no delete): Rush on the plan page,
+// courses ticked, and the sign-up view shows the privacy line. Delete account needs the password and ends on sign-in. The parent page (never a child screen) links Privacy and Help, and both static pages load. Then the mirror for the family account (no delete): Rush on the plan page,
 // Zinc's wallet card and cents. The fixture mirrors setup_public_access.sql and
 // the public branch of finish_free_choice() (tests/profile-backend.js).
 // Usage: node tests/profiles-serve.mjs & node tests/public-browser.mjs [/abs/path/package.json with playwright]
@@ -71,6 +71,10 @@ try {
   await page.waitForTimeout(500)
   await noFamilyWords('public parent page')
   for (const heading of ['Money', 'Daily plans']) assert.equal(await page.getByRole('heading', { name: heading }).count(), 0, `no ${heading} section`)
+  const helpLinks = () => Promise.all(['Privacy', 'Help'].map(name => page.getByRole('link', { name, exact: true }).count()))
+  assert.deepEqual(await helpLinks(), [1, 1], 'the parent page links Privacy and Help')
+  assert.equal(await page.getByRole('link', { name: 'Privacy', exact: true }).getAttribute('href'), '/privacy.html')
+  assert.equal(await page.getByRole('link', { name: 'Help', exact: true }).getAttribute('href'), '/support.html')
   await page.screenshot({ path: `${shots}/home-scholar-public-parent.png`, fullPage: true })
 
   // The child lands on the dashboard (not a plan), sees only free courses and coins.
@@ -82,6 +86,7 @@ try {
   assert.equal(await page.getByTestId('plan-progress').count(), 0)
   assert.equal(await page.getByRole('link', { name: /My path/ }).count(), 0, 'the path is a family feature')
   await noFamilyWords('public child dashboard')
+  assert.deepEqual(await helpLinks(), [0, 0], 'a child screen has no Privacy or Help link')
   await page.screenshot({ path: `${shots}/home-scholar-public-dashboard.png`, fullPage: true })
 
   // Typed URLs: printables stays behind the parent lock; the path and a family course show nothing family.
@@ -282,8 +287,10 @@ try {
   await page.getByLabel('Nickname').waitFor()
   assert.equal(await page.getByRole('heading', { name: 'Your account' }).count(), 0)
   await page.getByRole('link', { name: /^Printables/ }).waitFor()
+  assert.deepEqual(await helpLinks(), [1, 1], 'the family parent page links Privacy and Help')
   await openChild('Rush')
   await page.getByTestId('plan-progress').waitFor()
+  assert.deepEqual(await helpLinks(), [0, 0], 'a family child screen has no Privacy or Help link')
   await page.getByRole('heading', { name: 'My money' }).waitFor()
   await page.goto(`${base}/`)
   await page.getByLabel('Switch kid').selectOption('zinc')
@@ -298,6 +305,12 @@ try {
   const familyTouched = await page.evaluate(() => JSON.parse(localStorage.getItem('fixture:touched') || '[]'))
   assert.ok(familyTouched.includes('rpc:wallet_summary') && familyTouched.includes('rpc:daily_plan'), 'the family still loads its wallet and plan')
 
+  for (const [path, heading] of [['/privacy.html', 'Privacy Policy'], ['/support.html', 'Help']]) {
+    await page.goto(`${base}${path}`)
+    await page.getByRole('heading', { level: 1, name: heading, exact: true }).waitFor()
+    assert.equal(await page.locator('#root').count(), 0, `${path} is the static page, not the React app`)
+  }
+
   assert.deepEqual(errors, [])
-  console.log('PASS: public account sees no money, wallet, plan, printables, reports, check-ups or review queue; child lands on free courses; Math Facts +10 then +5 coins; Spanish Quest only its own round coins; a public parent set saves unpaid; no wallet or plan loads; a new public family adds children by nickname with the five free courses ticked and can change them; sign-up shows the privacy line; delete account needs the password and ends on sign-in with no local state; family unchanged (no delete, Rush plan, Zinc cents); no page errors')
+  console.log('PASS: public account sees no money, wallet, plan, printables, reports, check-ups or review queue; child lands on free courses; Math Facts +10 then +5 coins; Spanish Quest only its own round coins; a public parent set saves unpaid; no wallet or plan loads; a new public family adds children by nickname with the five free courses ticked and can change them; sign-up shows the privacy line; delete account needs the password and ends on sign-in with no local state; family unchanged (no delete, Rush plan, Zinc cents); Privacy and Help on both parent pages, never a child screen; /privacy.html and /support.html are the static pages; no page errors')
 } finally { await browser.close() }
