@@ -4,8 +4,8 @@
  "situation": "I'm on my knees and my partner has their legs locked around me.",
  "when": "Use this every time you end up inside someone's closed guard. Good posture keeps you safe from sweeps, chokes and armbars while you get ready to open the guard.",
  "view": {
-  "az": -100,
-  "el": 38
+  "az": 80,
+  "el": 24
  },
  "steps": [
   {
@@ -44,9 +44,9 @@
       0.36
      ],
      "le": [
-      -0.5,
-      0.12,
-      0.36
+      -0.32,
+      0.2,
+      0.3
      ],
      "rh": [
       -0.06,
@@ -54,9 +54,9 @@
       0.36
      ],
      "re": [
-      -0.5,
-      -0.12,
-      0.36
+      -0.32,
+      -0.2,
+      0.3
      ],
      "lf": [
       -0.5,
@@ -121,9 +121,9 @@
       0.36
      ],
      "lk": [
-      -0.28,
-      -0.32,
-      0.6
+      -0.3,
+      -0.42,
+      0.42
      ],
      "lt": [
       -0.2,
@@ -136,9 +136,9 @@
       0.39999999999999997
      ],
      "rk": [
-      -0.28,
-      0.32,
-      0.6
+      -0.3,
+      0.42,
+      0.42
      ],
      "rt": [
       -0.2,
@@ -169,15 +169,15 @@
    },
    "marks": [
     {
-     "at": "blue.rh",
+     "at": "blue.lh",
      "label": "Hands on their hips or belt, pushing down"
     },
     {
-     "at": "blue.re",
+     "at": "blue.le",
      "label": "Elbows in close to your sides"
     },
     {
-     "at": "blue.rk",
+     "at": "blue.lk",
      "label": "Knees wide on the mat"
     },
     {
@@ -425,9 +425,9 @@
       0.36
      ],
      "le": [
-      -0.42,
-      0.24,
-      0.45
+      -0.35,
+      0.2,
+      0.3
      ],
      "rh": [
       -0.1,
@@ -435,9 +435,9 @@
       0.36
      ],
      "re": [
-      -0.42,
-      -0.24,
-      0.45
+      -0.35,
+      -0.2,
+      0.3
      ],
      "lf": [
       -0.5,
@@ -502,9 +502,9 @@
       0.36
      ],
      "lk": [
-      -0.28,
-      -0.32,
-      0.6
+      -0.3,
+      -0.42,
+      0.42
      ],
      "lt": [
       -0.2,
@@ -517,9 +517,9 @@
       0.39999999999999997
      ],
      "rk": [
-      -0.28,
-      0.32,
-      0.6
+      -0.3,
+      0.42,
+      0.42
      ],
      "rt": [
       -0.2,
@@ -554,7 +554,7 @@
      "label": "Head up, eyes forward"
     },
     {
-     "at": "blue.rh",
+     "at": "blue.lh",
      "label": "Hands push their hips down, never the mat"
     }
    ],
@@ -579,12 +579,12 @@
     {
      "from": [
       -0.2,
-      -0.2,
+      0.2,
       0.36
      ],
      "to": [
       -0.42,
-      -0.2,
+      0.2,
       0.3
      ]
     }

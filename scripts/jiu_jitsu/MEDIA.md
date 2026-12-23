@@ -89,7 +89,6 @@ shows, is in `project_notes/home-scholar-app/jiu_jitsu_research/photos.json`.
 | rear-naked-choke.jpg | [File:Security Forces training - Combat techniques 230216-F-OC707-0103.jpg](https://commons.wikimedia.org/wiki/File:Security_Forces_training_-_Combat_techniques_230216-F-OC707-0103.jpg) | Samuel King Jr., U.S. Air Force | Public domain |
 | grips.jpg | [File:Little girls and Judo.jpg](https://commons.wikimedia.org/wiki/File:Little_girls_and_Judo.jpg) | Marjon from The Hague, Netherlands | CC BY 2.0 |
 | sprawl.jpg | [File:USMC grappling sprawl.jpg](https://commons.wikimedia.org/wiki/File:USMC_grappling_sprawl.jpg) | Cpl. Thomas A. Bricker, U.S. Marine Corps | Public domain |
-| double-leg.jpg | [File:Marines participate in Marine Corps Martial Arts Program workshop (9564277).jpg](https://commons.wikimedia.org/wiki/File:Marines_participate_in_Marine_Corps_Martial_Arts_Program_workshop_(9564277).jpg) | Cpl. Elijah Murphy, U.S. Marine Corps | Public domain |
 | osoto-gari.jpg | [File:O-Soto-Gari.JPG](https://commons.wikimedia.org/wiki/File:O-Soto-Gari.JPG) | Showman | CC BY-SA 3.0 |
 | back-breakfall.jpg | [File:EVD-judo-037.jpg](https://commons.wikimedia.org/wiki/File:EVD-judo-037.jpg) | Escuela Virtual de Deportes (Coldeportes, Colombia) | CC BY-SA 2.5 co |
 | side-breakfall.jpg | [File:EVD-judo-044.jpg](https://commons.wikimedia.org/wiki/File:EVD-judo-044.jpg) | Escuela Virtual de Deportes (Coldeportes, Colombia) | CC BY-SA 2.5 co |

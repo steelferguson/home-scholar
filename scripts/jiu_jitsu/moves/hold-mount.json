@@ -1,603 +1,603 @@
 {
-  "id": "hold-mount",
-  "title": "Holding Mount",
-  "situation": "I am sitting on my partner's belly in mount and they bridge and wiggle.",
-  "when": "Use this every time you get to mount. If you can stay on through their bridges, they get tired and you can go for a submission.",
-  "view": {
-    "az": -80,
-    "el": 55
+ "id": "hold-mount",
+ "title": "Holding Mount",
+ "situation": "I am sitting on my partner's belly in mount and they bridge and wiggle.",
+ "when": "Use this every time you get to mount. If you can stay on through their bridges, they get tired and you can go for a submission.",
+ "view": {
+  "az": -35,
+  "el": 48
+ },
+ "steps": [
+  {
+   "title": "Knees high and tight",
+   "cue": "Knees on the mat, high up by their armpits. Pinch your knees. Sit your hips down heavy, feet tucked by their hips.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.2,
+      0,
+      0.23
+     ],
+     "chest": [
+      0.3,
+      0,
+      0.65
+     ],
+     "front": [
+      1,
+      0,
+      -0.2
+     ],
+     "head": [
+      0.36,
+      0,
+      0.87
+     ],
+     "look": [
+      1,
+      0,
+      -0.6
+     ],
+     "lh": [
+      0.38,
+      0.14,
+      0.27
+     ],
+     "le": [
+      0.3,
+      0.4,
+      0.42
+     ],
+     "rh": [
+      0.38,
+      -0.14,
+      0.27
+     ],
+     "re": [
+      0.3,
+      -0.4,
+      0.42
+     ],
+     "lf": [
+      0.1,
+      0.22,
+      0.05
+     ],
+     "lk": [
+      0.47,
+      0.27,
+      0.04
+     ],
+     "rf": [
+      0.1,
+      -0.22,
+      0.05
+     ],
+     "rk": [
+      0.47,
+      -0.27,
+      0.04
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.19
+     ],
+     "look": [
+      0.4,
+      0,
+      1
+     ],
+     "lh": [
+      0.32,
+      -0.07,
+      0.25
+     ],
+     "le": [
+      0.24,
+      -0.22,
+      0.03
+     ],
+     "rh": [
+      0.32,
+      0.07,
+      0.25
+     ],
+     "re": [
+      0.24,
+      0.22,
+      0.03
+     ],
+     "lf": [
+      -0.44,
+      -0.17,
+      0.05
+     ],
+     "lk": [
+      -0.15,
+      -0.22,
+      1
+     ],
+     "rf": [
+      -0.44,
+      0.17,
+      0.05
+     ],
+     "rk": [
+      -0.15,
+      0.22,
+      1
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rk",
+     "label": "Knee on the mat, high by their armpit"
+    },
+    {
+     "at": [
+      0.16,
+      -0.06,
+      0.24
+     ],
+     "label": "Hips sit heavy on their belly"
+    },
+    {
+     "at": "blue.rf",
+     "label": "Foot tucked by their hip, toes back"
+    },
+    {
+     "at": "blue.lk",
+     "label": "Other knee high too, both knees pinch in"
+    }
+   ]
   },
-  "steps": [
-    {
-      "title": "Knees high and tight",
-      "cue": "Knees on the mat, high up by their armpits. Pinch your knees. Sit your hips down heavy, feet tucked by their hips.",
-      "figures": {
-        "blue": {
-          "pelvis": [
-            0.2,
-            0,
-            0.23
-          ],
-          "chest": [
-            0.34,
-            0,
-            0.64
-          ],
-          "front": [
-            1,
-            0,
-            -0.2
-          ],
-          "head": [
-            0.4,
-            0,
-            0.86
-          ],
-          "look": [
-            1,
-            0,
-            -0.5
-          ],
-          "lh": [
-            0.47,
-            0.19,
-            0.2
-          ],
-          "le": [
-            0.4,
-            0.45,
-            0.4
-          ],
-          "rh": [
-            0.47,
-            -0.19,
-            0.2
-          ],
-          "re": [
-            0.4,
-            -0.45,
-            0.4
-          ],
-          "lf": [
-            0.1,
-            0.22,
-            0.05
-          ],
-          "lk": [
-            0.47,
-            0.27,
-            0.04
-          ],
-          "rf": [
-            0.1,
-            -0.22,
-            0.05
-          ],
-          "rk": [
-            0.47,
-            -0.27,
-            0.04
-          ],
-          "lt": [
-            -1,
-            0,
-            -0.2
-          ],
-          "rt": [
-            -1,
-            0,
-            -0.2
-          ]
-        },
-        "red": {
-          "pelvis": [
-            0,
-            0,
-            0.11
-          ],
-          "chest": [
-            0.42,
-            0,
-            0.12
-          ],
-          "front": [
-            0,
-            0,
-            1
-          ],
-          "head": [
-            0.62,
-            0,
-            0.19
-          ],
-          "look": [
-            0.4,
-            0,
-            1
-          ],
-          "lh": [
-            0.32,
-            -0.07,
-            0.25
-          ],
-          "le": [
-            0.24,
-            -0.22,
-            0.03
-          ],
-          "rh": [
-            0.32,
-            0.07,
-            0.25
-          ],
-          "re": [
-            0.24,
-            0.22,
-            0.03
-          ],
-          "lf": [
-            -0.44,
-            -0.17,
-            0.05
-          ],
-          "lk": [
-            -0.15,
-            -0.22,
-            1
-          ],
-          "rf": [
-            -0.44,
-            0.17,
-            0.05
-          ],
-          "rk": [
-            -0.15,
-            0.22,
-            1
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": "blue.rk",
-          "label": "Knee on the mat, high by their armpit"
-        },
-        {
-          "at": [
-            0.16,
-            -0.06,
-            0.24
-          ],
-          "label": "Hips sit heavy on their belly"
-        },
-        {
-          "at": "blue.rf",
-          "label": "Foot tucked by their hip, toes back"
-        },
-        {
-          "at": "blue.lk",
-          "label": "Other knee high too, both knees pinch in"
-        }
-      ]
+  {
+   "title": "They bridge: post wide",
+   "cue": "When their hips go up, lean forward and post both hands wide on the mat above their head. Keep your knees wide.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.24,
+      0,
+      0.33
+     ],
+     "chest": [
+      0.68,
+      0,
+      0.41
+     ],
+     "front": [
+      0.2,
+      0,
+      -1
+     ],
+     "head": [
+      0.86,
+      0.18,
+      0.45
+     ],
+     "look": [
+      0.6,
+      0.2,
+      -1
+     ],
+     "lh": [
+      1.02,
+      0.24,
+      0.04
+     ],
+     "le": [
+      0.82,
+      0.6,
+      0.3
+     ],
+     "rh": [
+      1.02,
+      -0.24,
+      0.04
+     ],
+     "re": [
+      0.82,
+      -0.6,
+      0.3
+     ],
+     "lf": [
+      -0.04,
+      0.24,
+      0.06
+     ],
+     "lk": [
+      0.3,
+      0.32,
+      0.0
+     ],
+     "rf": [
+      -0.04,
+      -0.24,
+      0.06
+     ],
+     "rk": [
+      0.3,
+      -0.32,
+      0.0
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ]
     },
-    {
-      "title": "They bridge: post wide",
-      "cue": "When their hips go up, lean forward and post both hands wide on the mat above their head. Keep your knees wide.",
-      "figures": {
-        "blue": {
-          "pelvis": [
-            0.24,
-            0,
-            0.33
-          ],
-          "chest": [
-            0.68,
-            0,
-            0.41
-          ],
-          "front": [
-            0.2,
-            0,
-            -1
-          ],
-          "head": [
-            0.86,
-            0.18,
-            0.45
-          ],
-          "look": [
-            0.6,
-            0.2,
-            -1
-          ],
-          "lh": [
-            1.02,
-            0.24,
-            0.04
-          ],
-          "le": [
-            0.82,
-            0.6,
-            0.3
-          ],
-          "rh": [
-            1.02,
-            -0.24,
-            0.04
-          ],
-          "re": [
-            0.82,
-            -0.6,
-            0.3
-          ],
-          "lf": [
-            -0.04,
-            0.24,
-            0.06
-          ],
-          "lk": [
-            0.3,
-            0.32,
-            0.0
-          ],
-          "rf": [
-            -0.04,
-            -0.24,
-            0.06
-          ],
-          "rk": [
-            0.3,
-            -0.32,
-            0.0
-          ],
-          "lt": [
-            -1,
-            0,
-            -0.2
-          ],
-          "rt": [
-            -1,
-            0,
-            -0.2
-          ]
-        },
-        "red": {
-          "pelvis": [
-            0,
-            0,
-            0.27
-          ],
-          "chest": [
-            0.4,
-            0,
-            0.13
-          ],
-          "front": [
-            0,
-            0,
-            1
-          ],
-          "head": [
-            0.6,
-            -0.16,
-            0.14
-          ],
-          "look": [
-            0.2,
-            -0.7,
-            1
-          ],
-          "lh": [
-            0.32,
-            -0.07,
-            0.25
-          ],
-          "le": [
-            0.24,
-            -0.22,
-            0.03
-          ],
-          "rh": [
-            0.32,
-            0.07,
-            0.25
-          ],
-          "re": [
-            0.24,
-            0.22,
-            0.03
-          ],
-          "lf": [
-            -0.36,
-            -0.17,
-            0.05
-          ],
-          "lk": [
-            -0.2,
-            -0.22,
-            1
-          ],
-          "rf": [
-            -0.36,
-            0.17,
-            0.05
-          ],
-          "rk": [
-            -0.2,
-            0.22,
-            1
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": "blue.rh",
-          "label": "Hand posted wide on the mat"
-        },
-        {
-          "at": "blue.lh",
-          "label": "Other hand wide too, like a starfish"
-        },
-        {
-          "at": "blue.rk",
-          "label": "Knees stay wide"
-        }
-      ],
-      "arrows": [
-        {
-          "from": "red.lhip",
-          "to": [
-            0.0,
-            -0.14,
-            0.62
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Settle low and heavy",
-      "cue": "When their hips come down, sink your hips heavy, slide your knees higher, and bring your chest and hands in close by their head.",
-      "figures": {
-        "blue": {
-          "pelvis": [
-            0.26,
-            0,
-            0.24
-          ],
-          "chest": [
-            0.56,
-            0,
-            0.34
-          ],
-          "front": [
-            0.2,
-            0,
-            -1
-          ],
-          "head": [
-            0.78,
-            0.2,
-            0.36
-          ],
-          "look": [
-            0.5,
-            0.3,
-            -1
-          ],
-          "lh": [
-            0.74,
-            0.16,
-            0.05
-          ],
-          "le": [
-            0.62,
-            0.45,
-            0.25
-          ],
-          "rh": [
-            0.74,
-            -0.2,
-            0.05
-          ],
-          "re": [
-            0.62,
-            -0.45,
-            0.25
-          ],
-          "lf": [
-            0.14,
-            0.22,
-            0.05
-          ],
-          "lk": [
-            0.5,
-            0.27,
-            0.04
-          ],
-          "rf": [
-            0.14,
-            -0.22,
-            0.05
-          ],
-          "rk": [
-            0.5,
-            -0.27,
-            0.04
-          ],
-          "lt": [
-            -1,
-            0,
-            -0.2
-          ],
-          "rt": [
-            -1,
-            0,
-            -0.2
-          ]
-        },
-        "red": {
-          "pelvis": [
-            0,
-            0,
-            0.11
-          ],
-          "chest": [
-            0.42,
-            0,
-            0.12
-          ],
-          "front": [
-            0,
-            0,
-            1
-          ],
-          "head": [
-            0.6,
-            -0.14,
-            0.15
-          ],
-          "look": [
-            0.2,
-            -0.7,
-            1
-          ],
-          "lh": [
-            0.32,
-            -0.07,
-            0.25
-          ],
-          "le": [
-            0.24,
-            -0.22,
-            0.03
-          ],
-          "rh": [
-            0.32,
-            0.07,
-            0.25
-          ],
-          "re": [
-            0.24,
-            0.22,
-            0.03
-          ],
-          "lf": [
-            -0.44,
-            -0.17,
-            0.05
-          ],
-          "lk": [
-            -0.15,
-            -0.22,
-            1
-          ],
-          "rf": [
-            -0.44,
-            0.17,
-            0.05
-          ],
-          "rk": [
-            -0.15,
-            0.22,
-            1
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": [
-            0.22,
-            -0.06,
-            0.26
-          ],
-          "label": "Hips sink heavy again"
-        },
-        {
-          "at": "blue.rk",
-          "label": "Knees climb up toward their armpits"
-        },
-        {
-          "at": "blue.rh",
-          "label": "Hands come back in by their head"
-        }
-      ],
-      "arrows": [
-        {
-          "from": [
-            0.3,
-            -0.33,
-            0.06
-          ],
-          "to": [
-            0.5,
-            -0.33,
-            0.06
-          ]
-        }
-      ]
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.27
+     ],
+     "chest": [
+      0.4,
+      0,
+      0.13
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.6,
+      -0.16,
+      0.14
+     ],
+     "look": [
+      0.2,
+      -0.7,
+      1
+     ],
+     "lh": [
+      0.32,
+      -0.07,
+      0.25
+     ],
+     "le": [
+      0.24,
+      -0.22,
+      0.03
+     ],
+     "rh": [
+      0.32,
+      0.07,
+      0.25
+     ],
+     "re": [
+      0.24,
+      0.22,
+      0.03
+     ],
+     "lf": [
+      -0.36,
+      -0.17,
+      0.05
+     ],
+     "lk": [
+      -0.2,
+      -0.22,
+      1
+     ],
+     "rf": [
+      -0.36,
+      0.17,
+      0.05
+     ],
+     "rk": [
+      -0.2,
+      0.22,
+      1
+     ]
     }
-  ],
-  "mistakes": [
+   },
+   "marks": [
     {
-      "wrong": "Sitting up tall with your hands in the air, so one bridge bucks you off.",
-      "fix": "When they bridge, lean forward and post your hands wide on the mat."
+     "at": "blue.rh",
+     "label": "Hand posted wide on the mat"
     },
     {
-      "wrong": "Crossing your feet under their back.",
-      "fix": "Tuck your feet by their hips with your toes pointing back. Pinch with your knees instead."
+     "at": "blue.lh",
+     "label": "Other hand wide too, like a starfish"
     },
     {
-      "wrong": "Knees floating off the mat or low by their hips.",
-      "fix": "Knees on the mat, high and tight against their ribs, up toward their armpits."
+     "at": "blue.rk",
+     "label": "Knees stay wide"
     }
-  ],
-  "cues": [
-    "Knees to armpits.",
-    "Heavy hips.",
-    "Hands out like a starfish when they bridge."
-  ],
-  "quiz": [
+   ],
+   "arrows": [
     {
-      "question": "You are in mount and your partner bridges hard. What do your hands do?",
-      "choices": [
-        "Grab their head and squeeze.",
-        "Post wide on the mat above their head.",
-        "Push down on their chest with straight arms."
-      ],
-      "answer": 1,
-      "explain": "Wide hands on the mat are like training wheels, so the bridge cannot tip you over."
-    },
-    {
-      "question": "Where do your feet go in a good mount?",
-      "choices": [
-        "Tucked by their hips, toes pointing back.",
-        "Crossed under their back.",
-        "Up in the air behind you."
-      ],
-      "answer": 0,
-      "explain": "Tucked feet keep you tight and keep your ankles safe. Never cross them under your partner."
+     "from": "red.lhip",
+     "to": [
+      0.0,
+      -0.14,
+      0.62
+     ]
     }
-  ],
-  "card": {
-    "step": 0,
-    "q": "You are in mount and your partner starts to bridge. What do you do?",
-    "a": [
-      "Lean forward.",
-      "Post both hands wide on the mat above their head.",
-      "Keep your knees wide.",
-      "When they come down, sink your hips heavy again."
-    ]
+   ]
   },
-  "practice": "Your partner bridges slowly 10 times while you ride it: post wide, then settle heavy. No bouncing on their belly.",
-  "sources": [
-    "https://www.armywriter.com/TC3-25-150-combatives.pdf",
-    "https://bjjfanatics.com/blogs/news/basics-of-mount-control",
-    "https://bjjfanatics.com/blogs/news/the-best-details-on-the-cross-choke-from-mount",
-    "https://www.gracieuniversity.com/Pages/Public/Course?se=293",
-    "https://evolve-mma.com/blog/bjj-101-the-mount/"
-  ],
-  "video": {
-    "title": "How To Not Lose The Mount (Bernardo Faria)",
-    "url": "https://www.youtube.com/watch?v=uUwx477ZKjQ"
+  {
+   "title": "Settle low and heavy",
+   "cue": "When their hips come down, sink your hips heavy, slide your knees higher, and bring your chest and hands in close by their head.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.26,
+      0,
+      0.24
+     ],
+     "chest": [
+      0.56,
+      0,
+      0.34
+     ],
+     "front": [
+      0.2,
+      0,
+      -1
+     ],
+     "head": [
+      0.76,
+      0.27,
+      0.38
+     ],
+     "look": [
+      0.5,
+      0.3,
+      -1
+     ],
+     "lh": [
+      0.74,
+      0.16,
+      0.05
+     ],
+     "le": [
+      0.62,
+      0.45,
+      0.25
+     ],
+     "rh": [
+      0.74,
+      -0.2,
+      0.05
+     ],
+     "re": [
+      0.62,
+      -0.45,
+      0.25
+     ],
+     "lf": [
+      0.14,
+      0.22,
+      0.05
+     ],
+     "lk": [
+      0.5,
+      0.27,
+      0.04
+     ],
+     "rf": [
+      0.14,
+      -0.22,
+      0.05
+     ],
+     "rk": [
+      0.5,
+      -0.27,
+      0.04
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.6,
+      -0.18,
+      0.15
+     ],
+     "look": [
+      0.2,
+      -0.7,
+      1
+     ],
+     "lh": [
+      0.32,
+      -0.07,
+      0.25
+     ],
+     "le": [
+      0.24,
+      -0.22,
+      0.03
+     ],
+     "rh": [
+      0.32,
+      0.07,
+      0.25
+     ],
+     "re": [
+      0.24,
+      0.22,
+      0.03
+     ],
+     "lf": [
+      -0.44,
+      -0.17,
+      0.05
+     ],
+     "lk": [
+      -0.15,
+      -0.22,
+      1
+     ],
+     "rf": [
+      -0.44,
+      0.17,
+      0.05
+     ],
+     "rk": [
+      -0.15,
+      0.22,
+      1
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": [
+      0.22,
+      -0.06,
+      0.26
+     ],
+     "label": "Hips sink heavy again"
+    },
+    {
+     "at": "blue.rk",
+     "label": "Knees climb up toward their armpits"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Hands come back in by their head"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0.3,
+      -0.33,
+      0.06
+     ],
+     "to": [
+      0.5,
+      -0.33,
+      0.06
+     ]
+    }
+   ]
   }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Sitting up tall with your hands in the air, so one bridge bucks you off.",
+   "fix": "When they bridge, lean forward and post your hands wide on the mat."
+  },
+  {
+   "wrong": "Crossing your feet under their back.",
+   "fix": "Tuck your feet by their hips with your toes pointing back. Pinch with your knees instead."
+  },
+  {
+   "wrong": "Knees floating off the mat or low by their hips.",
+   "fix": "Knees on the mat, high and tight against their ribs, up toward their armpits."
+  }
+ ],
+ "cues": [
+  "Knees to armpits.",
+  "Heavy hips.",
+  "Hands out like a starfish when they bridge."
+ ],
+ "quiz": [
+  {
+   "question": "You are in mount and your partner bridges hard. What do your hands do?",
+   "choices": [
+    "Grab their head and squeeze.",
+    "Post wide on the mat above their head.",
+    "Push down on their chest with straight arms."
+   ],
+   "answer": 1,
+   "explain": "Wide hands on the mat are like training wheels, so the bridge cannot tip you over."
+  },
+  {
+   "question": "Where do your feet go in a good mount?",
+   "choices": [
+    "Tucked by their hips, toes pointing back.",
+    "Crossed under their back.",
+    "Up in the air behind you."
+   ],
+   "answer": 0,
+   "explain": "Tucked feet keep you tight and keep your ankles safe. Never cross them under your partner."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are in mount and your partner starts to bridge. What do you do?",
+  "a": [
+   "Lean forward.",
+   "Post both hands wide on the mat above their head.",
+   "Keep your knees wide.",
+   "When they come down, sink your hips heavy again."
+  ]
+ },
+ "practice": "Your partner bridges slowly 10 times while you ride it: post wide, then settle heavy. No bouncing on their belly.",
+ "sources": [
+  "https://www.armywriter.com/TC3-25-150-combatives.pdf",
+  "https://bjjfanatics.com/blogs/news/basics-of-mount-control",
+  "https://bjjfanatics.com/blogs/news/the-best-details-on-the-cross-choke-from-mount",
+  "https://www.gracieuniversity.com/Pages/Public/Course?se=293",
+  "https://evolve-mma.com/blog/bjj-101-the-mount/"
+ ],
+ "video": {
+  "title": "How To Not Lose The Mount (Bernardo Faria)",
+  "url": "https://www.youtube.com/watch?v=uUwx477ZKjQ"
+ }
 }

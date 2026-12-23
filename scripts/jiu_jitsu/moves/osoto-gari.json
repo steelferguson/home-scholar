@@ -1,811 +1,811 @@
 {
-  "id": "osoto-gari",
-  "title": "Osoto Gari (Big Outside Reap)",
-  "situation": "We are gripping and my partner leans back onto their heels.",
-  "when": "Use it when your partner stands close and leans back. You step beside them and reap one leg so they fall backward. Learn the back breakfall first, and only practice it with a coach.",
-  "view": {
-    "az": 65,
+ "id": "osoto-gari",
+ "title": "Osoto Gari (Big Outside Reap)",
+ "situation": "We are gripping and my partner leans back onto their heels.",
+ "when": "Use it when your partner stands close and leans back. You step beside them and reap one leg so they fall backward. Learn the back breakfall first, and only practice it with a coach.",
+ "view": {
+  "az": 90,
+  "el": 18
+ },
+ "steps": [
+  {
+   "title": "Standard grips",
+   "cue": "Collar and sleeve. Watch for your partner leaning back onto their heels.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.3,
+      0,
+      0.7
+     ],
+     "chest": [
+      -0.24,
+      0,
+      1.11
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.22,
+      0,
+      1.32
+     ],
+     "look": [
+      1,
+      0,
+      -0.05
+     ],
+     "rh": [
+      0.14,
+      -0.08,
+      1.12
+     ],
+     "re": [
+      -0.15,
+      -0.35,
+      0.9
+     ],
+     "lh": [
+      0.14,
+      0.25,
+      0.93
+     ],
+     "le": [
+      -0.15,
+      0.42,
+      0.8
+     ],
+     "lf": [
+      -0.14,
+      0.18,
+      0.05
+     ],
+     "lk": [
+      0.2,
+      0.25,
+      0.45
+     ],
+     "rf": [
+      -0.5,
+      -0.17,
+      0.05
+     ],
+     "rk": [
+      -0.15,
+      -0.25,
+      0.45
+     ],
+     "lt": [
+      1,
+      0.1,
+      0
+     ],
+     "rt": [
+      1,
+      -0.3,
+      0
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.36,
+      0,
+      0.72
+     ],
+     "chest": [
+      0.33,
+      0,
+      1.13
+     ],
+     "front": [
+      -1,
+      0,
+      0
+     ],
+     "head": [
+      0.32,
+      0,
+      1.34
+     ],
+     "look": [
+      -1,
+      0,
+      -0.05
+     ],
+     "rh": [
+      -0.1,
+      0.08,
+      1.05
+     ],
+     "re": [
+      0.2,
+      0.34,
+      0.8
+     ],
+     "lh": [
+      -0.1,
+      -0.27,
+      0.9
+     ],
+     "le": [
+      0.15,
+      -0.38,
+      0.8
+     ],
+     "lf": [
+      0.38,
+      -0.2,
+      0.05
+     ],
+     "lk": [
+      0.1,
+      -0.25,
+      0.45
+     ],
+     "rf": [
+      0.4,
+      0.2,
+      0.05
+     ],
+     "rk": [
+      0.12,
+      0.25,
+      0.45
+     ],
+     "lt": [
+      -1,
+      -0.2,
+      0
+     ],
+     "rt": [
+      -1,
+      0.2,
+      0
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Sleeve grip at the elbow"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Collar grip"
+    },
+    {
+     "at": "red.rf",
+     "label": "The leg you will reap"
+    }
+   ],
+   "view": {
+    "az": 90,
     "el": 18
+   }
   },
-  "steps": [
-    {
-      "title": "Standard grips",
-      "cue": "Collar and sleeve. Watch for your partner leaning back onto their heels.",
-      "figures": {
-        "blue": {
-          "pelvis": [
-            -0.3,
-            0,
-            0.7
-          ],
-          "chest": [
-            -0.24,
-            0,
-            1.11
-          ],
-          "front": [
-            1,
-            0,
-            0
-          ],
-          "head": [
-            -0.22,
-            0,
-            1.32
-          ],
-          "look": [
-            1,
-            0,
-            -0.05
-          ],
-          "rh": [
-            0.14,
-            -0.08,
-            1.12
-          ],
-          "re": [
-            -0.15,
-            -0.35,
-            0.9
-          ],
-          "lh": [
-            0.14,
-            0.25,
-            0.93
-          ],
-          "le": [
-            -0.15,
-            0.42,
-            0.8
-          ],
-          "lf": [
-            -0.14,
-            0.18,
-            0.05
-          ],
-          "lk": [
-            0.2,
-            0.25,
-            0.45
-          ],
-          "rf": [
-            -0.5,
-            -0.17,
-            0.05
-          ],
-          "rk": [
-            -0.15,
-            -0.25,
-            0.45
-          ],
-          "lt": [
-            1,
-            0.1,
-            0
-          ],
-          "rt": [
-            1,
-            -0.3,
-            0
-          ]
-        },
-        "red": {
-          "pelvis": [
-            0.36,
-            0,
-            0.72
-          ],
-          "chest": [
-            0.33,
-            0,
-            1.13
-          ],
-          "front": [
-            -1,
-            0,
-            0
-          ],
-          "head": [
-            0.32,
-            0,
-            1.34
-          ],
-          "look": [
-            -1,
-            0,
-            -0.05
-          ],
-          "rh": [
-            -0.1,
-            0.08,
-            1.05
-          ],
-          "re": [
-            0.2,
-            0.34,
-            0.8
-          ],
-          "lh": [
-            -0.1,
-            -0.27,
-            0.9
-          ],
-          "le": [
-            0.15,
-            -0.38,
-            0.8
-          ],
-          "lf": [
-            0.38,
-            -0.2,
-            0.05
-          ],
-          "lk": [
-            0.1,
-            -0.25,
-            0.45
-          ],
-          "rf": [
-            0.4,
-            0.2,
-            0.05
-          ],
-          "rk": [
-            0.12,
-            0.25,
-            0.45
-          ],
-          "lt": [
-            -1,
-            -0.2,
-            0
-          ],
-          "rt": [
-            -1,
-            0.2,
-            0
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": "blue.lh",
-          "label": "Sleeve grip at the elbow"
-        },
-        {
-          "at": "blue.rh",
-          "label": "Collar grip"
-        },
-        {
-          "at": "red.rf",
-          "label": "The leg you will reap"
-        }
-      ],
-      "view": {
-        "az": 85,
-        "el": 18
-      }
+  {
+   "title": "Step beside, chest to chest",
+   "cue": "Step your front foot beside their foot. Pull the sleeve down, push the collar back. Chest to chest.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.06,
+      0.33,
+      0.7
+     ],
+     "chest": [
+      0.2,
+      0.3,
+      1.09
+     ],
+     "front": [
+      0.95,
+      -0.3,
+      0
+     ],
+     "head": [
+      0.25,
+      0.28,
+      1.3
+     ],
+     "look": [
+      1,
+      -0.3,
+      0
+     ],
+     "rh": [
+      0.38,
+      -0.02,
+      1.1
+     ],
+     "re": [
+      0.2,
+      -0.15,
+      0.85
+     ],
+     "lh": [
+      0.04,
+      0.47,
+      0.86
+     ],
+     "le": [
+      0.1,
+      0.65,
+      0.95
+     ],
+     "lf": [
+      0.2,
+      0.44,
+      0.05
+     ],
+     "lk": [
+      0.4,
+      0.5,
+      0.45
+     ],
+     "rf": [
+      -0.3,
+      0.12,
+      0.05
+     ],
+     "rk": [
+      -0.05,
+      0.1,
+      0.4
+     ],
+     "lt": [
+      1,
+      0,
+      0
+     ],
+     "rt": [
+      1,
+      -0.2,
+      -0.3
+     ]
     },
-    {
-      "title": "Step beside, chest to chest",
-      "cue": "Step your front foot beside their foot. Pull the sleeve down, push the collar back. Chest to chest.",
-      "figures": {
-        "blue": {
-          "pelvis": [
-            0.06,
-            0.33,
-            0.7
-          ],
-          "chest": [
-            0.2,
-            0.3,
-            1.09
-          ],
-          "front": [
-            0.95,
-            -0.3,
-            0
-          ],
-          "head": [
-            0.25,
-            0.28,
-            1.3
-          ],
-          "look": [
-            1,
-            -0.3,
-            0
-          ],
-          "rh": [
-            0.38,
-            -0.02,
-            1.1
-          ],
-          "re": [
-            0.2,
-            -0.15,
-            0.85
-          ],
-          "lh": [
-            0.04,
-            0.47,
-            0.86
-          ],
-          "le": [
-            0.1,
-            0.65,
-            0.95
-          ],
-          "lf": [
-            0.2,
-            0.44,
-            0.05
-          ],
-          "lk": [
-            0.4,
-            0.5,
-            0.45
-          ],
-          "rf": [
-            -0.3,
-            0.12,
-            0.05
-          ],
-          "rk": [
-            -0.05,
-            0.1,
-            0.4
-          ],
-          "lt": [
-            1,
-            0,
-            0
-          ],
-          "rt": [
-            1,
-            -0.2,
-            -0.3
-          ]
-        },
-        "red": {
-          "pelvis": [
-            0.38,
-            0.03,
-            0.73
-          ],
-          "chest": [
-            0.46,
-            0.04,
-            1.14
-          ],
-          "front": [
-            -1,
-            0,
-            0.2
-          ],
-          "head": [
-            0.5,
-            0.04,
-            1.35
-          ],
-          "look": [
-            -1,
-            0,
-            0.35
-          ],
-          "rh": [
-            0.08,
-            0.43,
-            0.88
-          ],
-          "re": [
-            0.3,
-            0.42,
-            0.85
-          ],
-          "lh": [
-            0.12,
-            0.05,
-            0.95
-          ],
-          "le": [
-            0.3,
-            -0.3,
-            0.85
-          ],
-          "lf": [
-            0.38,
-            -0.2,
-            0.05
-          ],
-          "lk": [
-            0.1,
-            -0.25,
-            0.45
-          ],
-          "rf": [
-            0.42,
-            0.2,
-            0.05
-          ],
-          "rk": [
-            0.15,
-            0.25,
-            0.45
-          ],
-          "lt": [
-            -1,
-            -0.2,
-            0
-          ],
-          "rt": [
-            -1,
-            0.2,
-            0
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": "blue.lf",
-          "label": "Step your foot beside their foot"
-        },
-        {
-          "at": "blue.lh",
-          "label": "Pull the sleeve down to your hip"
-        },
-        {
-          "at": "red.rf",
-          "label": "Their weight goes onto this heel"
-        }
-      ],
-      "arrows": [
-        {
-          "from": "red.head",
-          "to": [
-            0.78,
-            0.04,
-            1.28
-          ]
-        }
-      ],
-      "view": {
-        "az": 75,
-        "el": 18
-      }
-    },
-    {
-      "title": "Reap the leg",
-      "cue": "Swing your other leg past their leg, then cut it back hard into the back of their thigh. Toes pointed.",
-      "figures": {
-        "blue": {
-          "pelvis": [
-            0.12,
-            0.31,
-            0.72
-          ],
-          "chest": [
-            0.32,
-            0.28,
-            1.06
-          ],
-          "front": [
-            0.9,
-            -0.3,
-            -0.3
-          ],
-          "head": [
-            0.38,
-            0.27,
-            1.26
-          ],
-          "look": [
-            1,
-            -0.3,
-            0
-          ],
-          "rh": [
-            0.5,
-            -0.02,
-            1.06
-          ],
-          "re": [
-            0.3,
-            -0.15,
-            0.85
-          ],
-          "lh": [
-            0.26,
-            0.43,
-            0.88
-          ],
-          "le": [
-            0.2,
-            0.65,
-            0.95
-          ],
-          "lf": [
-            0.2,
-            0.44,
-            0.05
-          ],
-          "lk": [
-            0.35,
-            0.5,
-            0.45
-          ],
-          "rf": [
-            0.75,
-            0.22,
-            0.5
-          ],
-          "rk": [
-            0.4,
-            0.32,
-            0.75
-          ],
-          "lt": [
-            1,
-            0,
-            0
-          ],
-          "rt": [
-            1,
-            0,
-            -0.6
-          ]
-        },
-        "red": {
-          "pelvis": [
-            0.44,
-            0.06,
-            0.7
-          ],
-          "chest": [
-            0.7,
-            0.04,
-            1.02
-          ],
-          "front": [
-            -1,
-            0,
-            0.45
-          ],
-          "head": [
-            0.8,
-            0.04,
-            1.18
-          ],
-          "look": [
-            -1,
-            0,
-            0.5
-          ],
-          "rh": [
-            0.3,
-            0.4,
-            0.88
-          ],
-          "re": [
-            0.4,
-            0.42,
-            0.8
-          ],
-          "lh": [
-            0.28,
-            0.04,
-            1
-          ],
-          "le": [
-            0.45,
-            -0.3,
-            0.85
-          ],
-          "lf": [
-            0.38,
-            -0.2,
-            0.05
-          ],
-          "lk": [
-            0.15,
-            -0.25,
-            0.42
-          ],
-          "rf": [
-            0.2,
-            0.35,
-            0.3
-          ],
-          "rk": [
-            0.35,
-            0.3,
-            0.6
-          ],
-          "lt": [
-            -1,
-            -0.2,
-            0
-          ],
-          "rt": [
-            -1,
-            0.2,
-            0.3
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": "blue.rk",
-          "label": "Your leg cuts back into the back of their thigh"
-        },
-        {
-          "at": "blue.lf",
-          "label": "Standing foot stays planted"
-        },
-        {
-          "at": "blue.chest",
-          "label": "Chest pushes them back"
-        }
-      ],
-      "arrows": [
-        {
-          "from": "blue.rf",
-          "to": [
-            0.3,
-            0.22,
-            0.15
-          ],
-          "via": [
-            0.62,
-            0.22,
-            0.18
-          ]
-        }
-      ],
-      "view": {
-        "az": 65,
-        "el": 26
-      }
-    },
-    {
-      "title": "Hold the sleeve, safe landing",
-      "cue": "Keep hold of their sleeve so they land softly. They breakfall: chin tucked, slap the mat. Never slam. Only practice with a coach.",
-      "figures": {
-        "blue": {
-          "pelvis": [
-            0.04,
-            0.62,
-            0.6
-          ],
-          "chest": [
-            0.2,
-            0.52,
-            0.96
-          ],
-          "front": [
-            0.6,
-            -0.8,
-            -0.3
-          ],
-          "head": [
-            0.27,
-            0.46,
-            1.16
-          ],
-          "look": [
-            0.5,
-            -0.6,
-            -0.7
-          ],
-          "lh": [
-            0.56,
-            0.36,
-            0.62
-          ],
-          "le": [
-            0.45,
-            0.7,
-            0.75
-          ],
-          "rh": [
-            0.3,
-            0.2,
-            0.85
-          ],
-          "re": [
-            0.05,
-            0.35,
-            0.75
-          ],
-          "lf": [
-            0.25,
-            0.72,
-            0.05
-          ],
-          "lk": [
-            0.4,
-            0.55,
-            0.45
-          ],
-          "rf": [
-            -0.15,
-            0.5,
-            0.05
-          ],
-          "rk": [
-            0.05,
-            0.32,
-            0.42
-          ],
-          "lt": [
-            0.6,
-            -0.8,
-            0
-          ],
-          "rt": [
-            0.6,
-            -0.8,
-            0
-          ]
-        },
-        "red": {
-          "pelvis": [
-            0.45,
-            0,
-            0.12
-          ],
-          "chest": [
-            0.84,
-            0,
-            0.28
-          ],
-          "front": [
-            -0.3,
-            0,
-            1
-          ],
-          "head": [
-            1.02,
-            0,
-            0.4
-          ],
-          "look": [
-            -1,
-            0,
-            0.5
-          ],
-          "rh": [
-            0.56,
-            0.36,
-            0.62
-          ],
-          "re": [
-            0.8,
-            0.4,
-            0.4
-          ],
-          "lh": [
-            0.53,
-            -0.45,
-            0.04
-          ],
-          "le": [
-            0.62,
-            -0.45,
-            0.1
-          ],
-          "lf": [
-            0.02,
-            -0.15,
-            0.32
-          ],
-          "lk": [
-            0.2,
-            -0.17,
-            0.62
-          ],
-          "rf": [
-            0.02,
-            0.15,
-            0.3
-          ],
-          "rk": [
-            0.2,
-            0.17,
-            0.6
-          ],
-          "lt": [
-            -0.3,
-            0,
-            1
-          ],
-          "rt": [
-            -0.3,
-            0,
-            1
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": "blue.lh",
-          "label": "Keep holding their sleeve"
-        },
-        {
-          "at": "red.head",
-          "label": "They tuck the chin, head never hits"
-        },
-        {
-          "at": "red.lh",
-          "label": "Their free arm slaps the mat, out to the side"
-        }
-      ],
-      "view": {
-        "az": 65,
-        "el": 75
-      }
+    "red": {
+     "pelvis": [
+      0.38,
+      0.03,
+      0.73
+     ],
+     "chest": [
+      0.46,
+      0.04,
+      1.14
+     ],
+     "front": [
+      -1,
+      0,
+      0.2
+     ],
+     "head": [
+      0.5,
+      0.04,
+      1.35
+     ],
+     "look": [
+      -1,
+      0,
+      0.35
+     ],
+     "rh": [
+      0.08,
+      0.43,
+      0.88
+     ],
+     "re": [
+      0.3,
+      0.42,
+      0.85
+     ],
+     "lh": [
+      0.12,
+      0.05,
+      0.95
+     ],
+     "le": [
+      0.3,
+      -0.3,
+      0.85
+     ],
+     "lf": [
+      0.38,
+      -0.2,
+      0.05
+     ],
+     "lk": [
+      0.1,
+      -0.25,
+      0.45
+     ],
+     "rf": [
+      0.42,
+      0.2,
+      0.05
+     ],
+     "rk": [
+      0.15,
+      0.25,
+      0.45
+     ],
+     "lt": [
+      -1,
+      -0.2,
+      0
+     ],
+     "rt": [
+      -1,
+      0.2,
+      0
+     ]
     }
-  ],
-  "mistakes": [
+   },
+   "marks": [
     {
-      "wrong": "Kicking their leg without breaking their balance first.",
-      "fix": "Pull and push so their weight is on that heel before you reap."
+     "at": "blue.lf",
+     "label": "Step your foot beside their foot"
     },
     {
-      "wrong": "Leaning away from them, so the reap has no power.",
-      "fix": "Get chest to chest and shoulder to shoulder."
+     "at": "blue.lh",
+     "label": "Pull the sleeve down to your hip"
     },
     {
-      "wrong": "Letting go and dropping them, or slamming them down.",
-      "fix": "Hold the sleeve the whole way so they land softly with a breakfall."
+     "at": "red.rf",
+     "label": "Their weight goes onto this heel"
     }
-  ],
-  "cues": [
-    "Shoulder to shoulder.",
-    "Reap the back of the thigh.",
-    "Hold the sleeve."
-  ],
-  "quiz": [
+   ],
+   "arrows": [
     {
-      "question": "What do you do before you reap the leg?",
-      "choices": [
-        "Pull and push so their weight goes onto that heel",
-        "Let go of your grips",
-        "Jump in the air"
-      ],
-      "answer": 0,
-      "explain": "If they are off balance onto that heel, the reap is easy and smooth."
-    },
-    {
-      "question": "Your partner is falling. What does your sleeve hand do?",
-      "choices": [
-        "Lets go right away",
-        "Pushes them down hard",
-        "Keeps holding so they land softly"
-      ],
-      "answer": 2,
-      "explain": "The thrower keeps the sleeve so the partner lands safely. Never slam."
+     "from": "red.head",
+     "to": [
+      0.78,
+      0.04,
+      1.28
+     ]
     }
-  ],
-  "card": {
-    "step": 0,
-    "q": "You have grips and your partner leans back onto their heels. How do you do osoto gari safely?",
-    "a": [
-      "Step your foot beside theirs, shoulder to shoulder.",
-      "Pull the sleeve and push the collar so they lean on one heel.",
-      "Reap the back of their thigh with your other leg.",
-      "Hold the sleeve so they land softly with a breakfall."
-    ]
+   ],
+   "view": {
+    "az": 90,
+    "el": 18
+   }
   },
-  "practice": "With a coach watching and a partner who knows the back breakfall, do 10 slow entries without the throw (step, shoulder to shoulder, reap touch), then 3 soft throws each side.",
-  "sources": [
-    "https://kidsprofessor.squarespace.com/o-soto-gari",
-    "https://en.wikipedia.org/wiki/Osotogari",
-    "https://kidsprofessor.squarespace.com/four-fundamentals",
-    "https://ibjjf.com/rule-changes-2027"
-  ],
-  "video": {
-    "title": "Osoto Gari Basics by Shintaro Higashi",
-    "url": "https://www.youtube.com/watch?v=G499sHSEk3o"
+  {
+   "title": "Reap the leg",
+   "cue": "Swing your other leg past their leg, then cut it back hard into the back of their thigh. Toes pointed.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.22,
+      0.32,
+      0.76
+     ],
+     "chest": [
+      0.7,
+      0.14,
+      1.08
+     ],
+     "front": [
+      0.56,
+      -0.24,
+      -0.76
+     ],
+     "head": [
+      0.62,
+      0.26,
+      1.14
+     ],
+     "look": [
+      1,
+      -0.2,
+      -0.4
+     ],
+     "rh": [
+      0.8,
+      -0.02,
+      1.05
+     ],
+     "re": [
+      0.58,
+      -0.2,
+      0.9
+     ],
+     "lh": [
+      0.46,
+      0.38,
+      0.86
+     ],
+     "le": [
+      0.25,
+      0.6,
+      0.95
+     ],
+     "lf": [
+      0.2,
+      0.44,
+      0.05
+     ],
+     "lk": [
+      0.35,
+      0.5,
+      0.45
+     ],
+     "rf": [
+      0.66,
+      0.36,
+      0.38
+     ],
+     "rk": [
+      0.45,
+      0.42,
+      0.62
+     ],
+     "lt": [
+      1,
+      0,
+      0
+     ],
+     "rt": [
+      1,
+      0,
+      -0.8
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.54,
+      0.1,
+      0.68
+     ],
+     "chest": [
+      0.95,
+      0.08,
+      0.98
+     ],
+     "front": [
+      -0.6,
+      0,
+      0.8
+     ],
+     "head": [
+      1.08,
+      0.06,
+      1.08
+     ],
+     "look": [
+      -1,
+      0,
+      0.6
+     ],
+     "rh": [
+      0.42,
+      0.36,
+      0.9
+     ],
+     "re": [
+      0.6,
+      0.4,
+      0.85
+     ],
+     "lh": [
+      0.55,
+      0.2,
+      1.05
+     ],
+     "le": [
+      0.8,
+      -0.25,
+      0.8
+     ],
+     "lf": [
+      0.38,
+      -0.2,
+      0.05
+     ],
+     "lk": [
+      0.2,
+      -0.25,
+      0.42
+     ],
+     "rf": [
+      0.18,
+      0.3,
+      0.32
+     ],
+     "rk": [
+      0.35,
+      0.3,
+      0.55
+     ],
+     "lt": [
+      -1,
+      -0.2,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rk",
+     "label": "Your leg cuts back into the back of their thigh"
+    },
+    {
+     "at": "blue.lf",
+     "label": "Standing foot stays planted"
+    },
+    {
+     "at": "blue.chest",
+     "label": "Chest pushes them back"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "blue.rf",
+     "to": [
+      0.02,
+      0.4,
+      0.55
+     ],
+     "via": [
+      0.4,
+      0.42,
+      0.2
+     ]
+    }
+   ],
+   "view": {
+    "az": 90,
+    "el": 18
+   }
+  },
+  {
+   "title": "Hold the sleeve, safe landing",
+   "cue": "Keep hold of their sleeve so they land softly. They breakfall: chin tucked, slap the mat. Never slam. Only practice with a coach.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.04,
+      0.62,
+      0.6
+     ],
+     "chest": [
+      0.33,
+      0.46,
+      0.92
+     ],
+     "front": [
+      0.6,
+      -0.8,
+      -0.3
+     ],
+     "head": [
+      0.42,
+      0.42,
+      1.05
+     ],
+     "look": [
+      0.5,
+      -0.6,
+      -0.7
+     ],
+     "lh": [
+      0.56,
+      0.36,
+      0.62
+     ],
+     "le": [
+      0.45,
+      0.7,
+      0.75
+     ],
+     "rh": [
+      0.3,
+      0.2,
+      0.85
+     ],
+     "re": [
+      0.05,
+      0.35,
+      0.75
+     ],
+     "lf": [
+      0.25,
+      0.72,
+      0.05
+     ],
+     "lk": [
+      0.4,
+      0.55,
+      0.45
+     ],
+     "rf": [
+      -0.15,
+      0.5,
+      0.05
+     ],
+     "rk": [
+      0.05,
+      0.32,
+      0.42
+     ],
+     "lt": [
+      0.6,
+      -0.8,
+      0
+     ],
+     "rt": [
+      0.6,
+      -0.8,
+      0
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.45,
+      0,
+      0.12
+     ],
+     "chest": [
+      0.84,
+      0,
+      0.28
+     ],
+     "front": [
+      -0.3,
+      0,
+      1
+     ],
+     "head": [
+      1.02,
+      0,
+      0.4
+     ],
+     "look": [
+      -1,
+      0,
+      0.5
+     ],
+     "rh": [
+      0.56,
+      0.36,
+      0.62
+     ],
+     "re": [
+      0.8,
+      0.4,
+      0.4
+     ],
+     "lh": [
+      0.53,
+      -0.45,
+      0.04
+     ],
+     "le": [
+      0.62,
+      -0.45,
+      0.1
+     ],
+     "lf": [
+      0.02,
+      -0.15,
+      0.32
+     ],
+     "lk": [
+      0.2,
+      -0.17,
+      0.62
+     ],
+     "rf": [
+      0.02,
+      0.15,
+      0.3
+     ],
+     "rk": [
+      0.2,
+      0.17,
+      0.6
+     ],
+     "lt": [
+      -0.3,
+      0,
+      1
+     ],
+     "rt": [
+      -0.3,
+      0,
+      1
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Keep holding their sleeve"
+    },
+    {
+     "at": "red.head",
+     "label": "They tuck the chin, head never hits"
+    },
+    {
+     "at": "red.lh",
+     "label": "Their free arm slaps the mat, out to the side"
+    }
+   ],
+   "view": {
+    "az": 90,
+    "el": 55
+   }
   }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Kicking their leg without breaking their balance first.",
+   "fix": "Pull and push so their weight is on that heel before you reap."
+  },
+  {
+   "wrong": "Leaning away from them, so the reap has no power.",
+   "fix": "Get chest to chest and shoulder to shoulder."
+  },
+  {
+   "wrong": "Letting go and dropping them, or slamming them down.",
+   "fix": "Hold the sleeve the whole way so they land softly with a breakfall."
+  }
+ ],
+ "cues": [
+  "Shoulder to shoulder.",
+  "Reap the back of the thigh.",
+  "Hold the sleeve."
+ ],
+ "quiz": [
+  {
+   "question": "What do you do before you reap the leg?",
+   "choices": [
+    "Pull and push so their weight goes onto that heel",
+    "Let go of your grips",
+    "Jump in the air"
+   ],
+   "answer": 0,
+   "explain": "If they are off balance onto that heel, the reap is easy and smooth."
+  },
+  {
+   "question": "Your partner is falling. What does your sleeve hand do?",
+   "choices": [
+    "Lets go right away",
+    "Pushes them down hard",
+    "Keeps holding so they land softly"
+   ],
+   "answer": 2,
+   "explain": "The thrower keeps the sleeve so the partner lands safely. Never slam."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You have grips and your partner leans back onto their heels. How do you do osoto gari safely?",
+  "a": [
+   "Step your foot beside theirs, shoulder to shoulder.",
+   "Pull the sleeve and push the collar so they lean on one heel.",
+   "Reap the back of their thigh with your other leg.",
+   "Hold the sleeve so they land softly with a breakfall."
+  ]
+ },
+ "practice": "With a coach watching and a partner who knows the back breakfall, do 10 slow entries without the throw (step, shoulder to shoulder, reap touch), then 3 soft throws each side.",
+ "sources": [
+  "https://kidsprofessor.squarespace.com/o-soto-gari",
+  "https://en.wikipedia.org/wiki/Osotogari",
+  "https://kidsprofessor.squarespace.com/four-fundamentals",
+  "https://ibjjf.com/rule-changes-2027"
+ ],
+ "video": {
+  "title": "Osoto Gari Basics by Shintaro Higashi",
+  "url": "https://www.youtube.com/watch?v=G499sHSEk3o"
+ }
 }
