@@ -7,6 +7,13 @@
   "skills": [
     "sci.life.plant-parts"
   ],
+  "glossary": {
+    "stem": "the part that holds a plant up and carries its water",
+    "stems": "the parts that hold plants up and carry their water",
+    "roots": "the parts of a plant that grow down and drink water",
+    "soil": "the dirt that plants grow in",
+    "cactus": "a desert plant with sharp spines"
+  },
   "steps": [
     {
       "type": "text",

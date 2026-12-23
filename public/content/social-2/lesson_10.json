@@ -8,6 +8,16 @@
     "soc.civ.pledges",
     "soc.civ.voting"
   ],
+  "glossary": {
+    "symbol": "a picture or thing that stands for something else",
+    "pledge": "a special promise",
+    "allegiance": "being true to your country or group",
+    "indivisible": "cannot be split into parts",
+    "liberty": "being free",
+    "justice": "being fair to everyone",
+    "loyal": "always true to a person or place",
+    "honor": "to show that someone or something is important to you"
+  },
   "steps": [
     {
       "type": "text",

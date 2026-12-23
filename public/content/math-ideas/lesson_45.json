@@ -6,6 +6,13 @@
   "skills": [
     "frac.name"
   ],
+  "glossary": {
+    "equal": "the same amount",
+    "fraction": "a number that tells about equal parts of a whole",
+    "halves": "2 equal parts of a whole",
+    "fourths": "4 equal parts of a whole",
+    "eighths": "8 equal parts of a whole"
+  },
   "steps": [
     {
       "type": "text",

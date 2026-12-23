@@ -6,6 +6,10 @@
   "skills": [
     "pv.read"
   ],
+  "glossary": {
+    "hundreds": "groups of one hundred",
+    "thousand": "ten hundreds"
+  },
   "steps": [
     {
       "type": "text",

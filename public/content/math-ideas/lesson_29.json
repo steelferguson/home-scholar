@@ -6,6 +6,10 @@
   "skills": [
     "time.read"
   ],
+  "glossary": {
+    "midnight": "12 o'clock at night",
+    "noon": "12 o'clock in the day"
+  },
   "steps": [
     {
       "type": "text",

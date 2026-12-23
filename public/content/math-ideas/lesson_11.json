@@ -6,6 +6,9 @@
   "skills": [
     "mult.concept.equal-groups"
   ],
+  "glossary": {
+    "equal": "the same amount"
+  },
   "steps": [
     {
       "type": "text",

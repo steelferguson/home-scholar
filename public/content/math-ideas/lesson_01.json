@@ -6,6 +6,10 @@
   "skills": [
     "facts.add.meaning"
   ],
+  "glossary": {
+    "adding": "putting numbers together",
+    "counters": "small round pieces that help you count"
+  },
   "steps": [
     {
       "type": "text",
@@ -46,6 +50,7 @@
       ],
       "answer": 0,
       "explain": "+ means add. Put the groups together.",
+      "hint": "Look back at 3 + 4 = 7. Did we get more or less?",
       "skill": "facts.add.meaning",
       "say": "What does + mean?"
     },
@@ -89,6 +94,7 @@
       "question": "6 + 3 = ?",
       "answer": 9,
       "explain": "6 and 3 more make 9.",
+      "hint": "Start at 6. Count up 3 more: 7, 8, ...",
       "skill": "facts.add.meaning",
       "say": "6 + 3 = ?"
     },
@@ -108,6 +114,7 @@
       ],
       "answer": 0,
       "explain": "You can switch the numbers when you add.",
+      "hint": "Look for the same two numbers and a + sign.",
       "skill": "facts.add.meaning",
       "say": "4 + 1 is the same as..."
     },
@@ -116,6 +123,7 @@
       "question": "You have 4 apples. You get 4 more. How many apples now?",
       "answer": 8,
       "explain": "4 + 4 = 8. That is a double!",
+      "hint": "Start at 4. Count up 4 more.",
       "skill": "facts.add.meaning",
       "say": "You have 4 apples. You get 4 more. How many apples now?"
     },

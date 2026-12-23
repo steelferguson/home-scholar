@@ -6,6 +6,13 @@
   "skills": [
     "money.bank"
   ],
+  "glossary": {
+    "earn": "to get money by working",
+    "deposit": "money you put in",
+    "withdrawal": "money you take out",
+    "balance": "how much money you have now",
+    "example": "one thing that shows what you mean"
+  },
   "steps": [
     {
       "type": "text",

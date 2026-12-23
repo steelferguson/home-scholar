@@ -6,6 +6,13 @@
   "skills": [
     "geo.shapes"
   ],
+  "glossary": {
+    "polygon": "a closed flat shape with straight sides",
+    "vertices": "the corners of a shape",
+    "vertex": "one corner of a shape",
+    "pentagon": "a shape with 5 sides",
+    "hexagon": "a shape with 6 sides"
+  },
   "steps": [
     {
       "type": "text",

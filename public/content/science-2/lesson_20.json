@@ -7,6 +7,12 @@
   "skills": [
     "sci.life.life-cycles"
   ],
+  "glossary": {
+    "chrysalis": "the hard case where a caterpillar turns into a butterfly",
+    "cycle": "steps that happen in order, again and again",
+    "cycles": "sets of steps that happen again and again",
+    "teenager": "a person who is 13 to 19 years old"
+  },
   "steps": [
     {
       "type": "text",

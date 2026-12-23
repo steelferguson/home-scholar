@@ -6,6 +6,12 @@
   "skills": [
     "pv.read"
   ],
+  "glossary": {
+    "hundreds": "groups of one hundred",
+    "standard": "the way we write numbers most of the time, like 347",
+    "expanded": "stretched out to show each part, like 300 + 40 + 7",
+    "form": "a way to write something"
+  },
   "steps": [
     {
       "type": "text",

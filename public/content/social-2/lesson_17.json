@@ -6,6 +6,11 @@
   "skills": [
     "soc.econ.goods-services"
   ],
+  "glossary": {
+    "goods": "things people make or grow to sell",
+    "service": "work that someone does for you",
+    "services": "work that people do for others"
+  },
   "steps": [
     {
       "type": "text",

@@ -7,6 +7,12 @@
     "soc.geo.where-we-live",
     "soc.geo.directions"
   ],
+  "glossary": {
+    "continent": "one of the seven biggest pieces of land on Earth",
+    "address": "the number, street and town where someone lives",
+    "Mexico": "the country just south of Texas",
+    "Canada": "the country just north of the United States"
+  },
   "steps": [
     {
       "type": "text",

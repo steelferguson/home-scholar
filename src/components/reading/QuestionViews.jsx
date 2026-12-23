@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import HearWord from '../kid/HearWord'
 import { sequenceOrder, sentenceMap, IN_TEXT_OPTIONS } from '../../lib/reading'
 
 // Answer areas for each graded question type. Each takes the question, the
@@ -30,7 +31,8 @@ export function ChoiceAnswer({ question, state, missed, onCheck }) {
   </div>
 }
 
-// The sentence the vocabulary word appears in, with the word in bold.
+// The sentence the vocabulary word appears in, with the word
+// underlined (a tap says it; the meaning is the question).
 export function WordInSentence({ passage, word }) {
   const sentence = useMemo(() => {
     const re = new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i')
@@ -39,7 +41,7 @@ export function WordInSentence({ passage, word }) {
   if (!sentence) return null
   const parts = sentence.split(new RegExp(`(\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b)`, 'i'))
   return <blockquote className="rounded-2xl bg-amber-50 border-l-8 border-amber-300 px-4 py-3 text-xl leading-relaxed text-stone-800">
-    {parts.map((part, i) => i % 2 ? <strong key={i} className="text-violet-900 underline decoration-violet-500 decoration-[3px] underline-offset-4">{part}</strong> : part)}
+    {parts.map((part, i) => i % 2 ? <HearWord key={i} word={word}>{part}</HearWord> : part)}
   </blockquote>
 }
 

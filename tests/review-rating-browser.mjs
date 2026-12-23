@@ -18,7 +18,7 @@ try {
   await context.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort())
   const page = await context.newPage()
   page.on('pageerror', e => errors.push(e.message))
-  await page.goto(`${base}/parent`)
+  await page.goto(`${base}/parent/review`)
   await page.evaluate(() => {
     localStorage.clear()
     const at = h => new Date(Date.now() - h * 3600e3).toISOString()

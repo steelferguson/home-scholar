@@ -7,6 +7,13 @@
   "skills": [
     "comp.inference"
   ],
+  "glossary": {
+    "detective": "a person who looks for clues to find out what happened",
+    "proof": "something that shows an answer is true",
+    "text": "the words on the page",
+    "coach": "a person who teaches a team",
+    "sweaty": "wet because you are hot"
+  },
   "steps": [
     {
       "type": "text",

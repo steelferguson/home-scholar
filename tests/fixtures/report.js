@@ -3,6 +3,9 @@
 // child_screen_time_today, with believable sample weeks for Rush. Pure at
 // import, so tests/report.test.js can use sampleWeekReport() under node.
 //   localStorage 'fixture:report' = 'missing'  every report RPC fails (script not run)
+//   localStorage 'fixture:report' = 'live'     Rush's report holds only the days in the plan
+//     fixture (tests/fixtures/daily-plan.js), so it follows what he does; nothing is sampled
+//   localStorage 'fixture:semester' = 'missing'  semester dates are refused (scripts/setup_semester.sql not run)
 import { addDays, chicagoDate } from '../../src/lib/skills.js'
 
 const IDEAS = ['What Adding Means', 'Make Ten', 'Adding on a Number Line', 'Adding Tens and Ones', 'Regrouping: Trade Ten Ones for a Ten',
@@ -132,12 +135,32 @@ const finishTimesToday = id => {
   return (Array.isArray(steps) ? steps : []).filter(s => s && s.completed && s.completed_at && s.kind !== 'offline').map(s => s.completed_at).sort()
 }
 
+// The week as the plan fixture has it, for 'live': an empty sample week with
+// each stored day's steps put in.
+function liveWeekReport(id, start) {
+  const today = chicagoDate()
+  const report = sampleWeekReport(addDays(start || today, -7 * 20), today)
+  const shift = start ? addDays(start, -((new Date(`${start}T12:00:00Z`).getUTCDay() + 6) % 7)) : addDays(today, -((new Date(`${today}T12:00:00Z`).getUTCDay() + 6) % 7))
+  const days = report.days.map((blank, i) => {
+    const day = addDays(shift, i)
+    let stored = []
+    try { stored = JSON.parse(localStorage.getItem(`fixture:plan:${id}:${day}`)) || [] } catch { stored = [] }
+    const steps = stored.filter(s => s && typeof s === 'object' && s.slot).map(s => ({ slot: s.slot, kind: s.kind, label: s.label, course_slug: s.slug, course_title: s.course_title, title: s.title,
+      lesson_type: s.lesson_type, subject: s.kind === 'offline' ? 'offline' : 'math', paid: s.paid, completed: s.completed, skipped: s.skipped, cents: s.cents, correct: null, attempts: null, completed_at: s.completed_at || null }))
+    const done = steps.filter(s => s.completed)
+    return { ...blank, day, is_today: day === today, future: day > today, steps, planned: steps.length, completed: done.length, skipped: steps.filter(s => s.skipped).length, cents: done.reduce((n, s) => n + (s.cents || 0), 0) }
+  })
+  const sum = key => days.reduce((n, d) => n + d[key], 0)
+  return { ...report, profile_id: id, week_start: shift, week_end: addDays(shift, 6), days, totals: { planned: sum('planned'), completed: sum('completed'), skipped: sum('skipped'), extra: 0, cents: sum('cents') } }
+}
+
 // Returns { data } or { error } like supabase.rpc, or undefined when not a report RPC.
 export function reportRpc(name, args) {
   if (!['child_week_report', 'child_records', 'child_settings_get', 'child_settings_set', 'child_screen_time_today'].includes(name)) return undefined
   if (localStorage.getItem('fixture:report') === 'missing') return { error: { message: `fixture: function public.${name} does not exist` } }
   const id = args.p_profile_id
   if (!['rush', 'zinc'].includes(id)) return { error: { message: 'Child profile unavailable' } }
+  if (name === 'child_week_report' && localStorage.getItem('fixture:report') === 'live') return { data: liveWeekReport(id, args.p_week_start) }
   if (name === 'child_week_report') return { data: id === 'rush' ? sampleWeekReport(args.p_week_start || chicagoDate()) : { ...sampleWeekReport('2000-01-03'), profile_id: id } }
   if (name === 'child_records') {
     if (args.p_from > args.p_to) return { error: { message: 'Choose a start date on or before the end date' } }
@@ -146,6 +169,7 @@ export function reportRpc(name, args) {
   if (name === 'child_settings_get') return { data: readSettings(id) }
   if (name === 'child_settings_set') {
     const patch = args.p_settings || {}
+    if ('semester_start' in patch && localStorage.getItem('fixture:semester') === 'missing') return { error: { message: 'Unknown setting semester_start' } }
     const b = patch.daily_minutes_budget
     if (b !== undefined && b !== null && !(Number.isInteger(b) && b >= 10 && b <= 240)) return { error: { message: 'daily_minutes_budget must be 10 to 240 minutes, or none' } }
     const stored = JSON.parse(localStorage.getItem(settingsKey(id)) || '{}')

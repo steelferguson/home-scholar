@@ -4,6 +4,7 @@ import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
 const require = createRequire(process.argv[2] || import.meta.url)
 const { chromium } = require('playwright')
+const base = process.env.BASE_URL || 'http://127.0.0.1:5191'
 const shots = process.env.SCREENSHOT_DIR || '/private/tmp'
 const browser = await chromium.launch({ headless: true, channel: 'chrome' })
 try {
@@ -11,9 +12,10 @@ try {
   await context.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort())
   const page = await context.newPage()
   const errors = []; page.on('pageerror', error => errors.push(error.message))
-  await page.goto('http://127.0.0.1:5191/')
+  await page.goto(`${base}/`)
   await page.evaluate(() => { localStorage.clear(); localStorage.setItem('fixture:course_assignments', JSON.stringify([{ profile_id: 'zinc', course_id: 'kids' }, { profile_id: 'zinc', course_id: 'math' }])) }); await page.reload()
   await page.getByRole('link', { name: 'Parent', exact: true }).click()
+  await page.getByRole('navigation', { name: 'Parent sections' }).getByRole('link', { name: 'Family' }).click()
   await page.getByRole('button', { name: /^Rush/ }).click()
   await page.getByRole('link', {name:'Start'}).waitFor()
   // Default plan: four paid Math Facts sets, the rotating Spanish slot, two
@@ -28,20 +30,20 @@ try {
   assert.equal(await page.locator('.plan-step a').count(),1)
   assert.equal(await page.getByTestId('plan-progress').innerText(), '0 of 7 done')
   for (const path of ['/course/harmony', '/course/math-facts/lesson/2', '/course/spanish-kids-1/lesson/1']) {
-    await page.goto('http://127.0.0.1:5191' + path)
-    await page.waitForURL('http://127.0.0.1:5191/')
+    await page.goto(base + path)
+    await page.waitForURL(`${base}/`)
   }
   await page.getByLabel('Switch kid').selectOption('zinc')
   assert.equal(await page.locator('.account-email').innerText(),'Zinc')
   await page.getByRole('link', {name:/Spanish Quest/}).waitFor()
   assert.deepEqual(await page.locator('.course-button h2').allTextContents(), ['Spanish Quest','Math Facts'])
   for (const path of ['/course/harmony', '/course/harmony/lesson/3']) {
-    await page.goto('http://127.0.0.1:5191' + path)
-    await page.waitForURL('http://127.0.0.1:5191/')
+    await page.goto(base + path)
+    await page.waitForURL(`${base}/`)
   }
-  await page.goto('http://127.0.0.1:5191/course/math-facts')
+  await page.goto(`${base}/course/math-facts`)
   await page.getByRole('heading', {name:'Math Facts'}).waitFor()
-  await page.goto('http://127.0.0.1:5191/course/math-facts/lesson/1')
+  await page.goto(`${base}/course/math-facts/lesson/1`)
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   for (let i = 0; i < 25 && !(await page.getByRole('heading', { name: 'Set complete!' }).count()); i++) {
     await page.getByRole('button', { name: 'Check answer' }).waitFor()
@@ -51,7 +53,7 @@ try {
     await page.getByText('Yes!').or(page.getByRole('heading', { name: 'Set complete!' })).first().waitFor(); await page.waitForTimeout(550)
   }
   assert.equal(await page.getByTestId('earned').innerText(), '+10¢ 💵')
-  await page.goto('http://127.0.0.1:5191/parent')
+  await page.goto(`${base}/parent`)
   await page.getByLabel('Parent password').waitFor()
   assert.deepEqual(errors, [])
   console.log('PASS: Rush default daily plan, Zinc sees only his two assigned courses, direct links guarded; no page errors')

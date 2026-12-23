@@ -1,0 +1,134 @@
+/* Parent progress (src/components/family/progress). Plain CSS scoped to
+   .parent-progress so it wins over .family-panel button / input, in the look
+   of the reports (report/report.css). Layout follows the section's own width
+   (container queries), not the window, so it fits wherever it is placed. */
+.parent-progress { container-type: inline-size; display: grid; gap: 14px; min-width: 0; color: #222326; font-size: 15px; line-height: 1.45; text-align: left; }
+.parent-progress .pg-head h2 { font-size: 22px; font-weight: 650; }
+.parent-progress .pg-subject { font-size: 18px; font-weight: 650; margin: 6px 0 8px; }
+.parent-progress h4 { font-size: 16px; font-weight: 650; }
+.parent-progress h5 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #57595f; margin-bottom: 4px; }
+.parent-progress .pg-muted { color: #57595f; font-size: 14px; }
+.parent-progress .pg-lead { font-size: 16px; font-weight: 600; }
+.parent-progress .pg-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.parent-progress .pg-stack { display: grid; gap: 14px; min-width: 0; }
+.parent-progress .pg-stack > *, .parent-progress .pg-panel { min-width: 0; }
+.parent-progress .pg-note { padding: 10px 12px; border-radius: 10px; background: #fff8e6; border: 1px solid #f0d58a; font-size: 14px; display: grid; gap: 8px; justify-items: start; }
+
+/* Buttons, tabs, pills */
+.parent-progress .pg-tabs { display: flex; overflow-x: auto; border-bottom: 1px solid #d1d2d4; scrollbar-width: none; }
+.parent-progress .pg-tab { flex: none; min-height: 44px; padding: 10px 12px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; font-size: 15px; font-weight: 600; color: #57595f; background: none; }
+.parent-progress .pg-tab[aria-selected=true] { color: #222326; border-bottom-color: #222326; }
+.parent-progress .pg-pills, .parent-progress .pg-filter, .parent-progress .pg-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.parent-progress .pg-pill { min-height: 44px; padding: 8px 14px; border: 1px solid #d1d2d4; border-radius: 999px; background: #ffffff; font-weight: 600; font-size: 15px; }
+.parent-progress .pg-pill[aria-pressed=true] { background: #222326; border-color: #222326; color: #ffffff; }
+.parent-progress .pg-btn { min-height: 44px; padding: 8px 14px; border: 1px solid #b5b8c0; border-radius: 8px; background: #ffffff; font-weight: 600; font-size: 15px; }
+.parent-progress .pg-btn.is-primary { background: #222326; border-color: #222326; color: #ffffff; }
+.parent-progress .pg-link { min-height: 32px; padding: 4px 0; border: 0; border-radius: 4px; background: none; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; text-align: left; }
+.parent-progress button:focus-visible { outline: 3px solid #5b8fd6; outline-offset: 2px; }
+
+/* Cards */
+.parent-progress .pg-card { padding: 14px; border: 1px solid #d1d2d4; border-radius: 12px; background: #ffffff; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.parent-progress .pg-cards { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@container (min-width: 640px) { .parent-progress .pg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 1080px) { .parent-progress .pg-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.parent-progress .pg-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; }
+.parent-progress .pg-count { flex-wrap: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.parent-progress .pg-count > span:last-child { white-space: nowrap; }
+.parent-progress .pg-bar { flex: 1; height: 8px; border-radius: 999px; background: #ececee; overflow: hidden; }
+.parent-progress .pg-bar > span { display: block; height: 100%; background: #2f9e4f; }
+.parent-progress .pg-facts { display: grid; gap: 4px; font-size: 14px; }
+.parent-progress .pg-facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 1px solid #ececee; padding-top: 4px; }
+.parent-progress .pg-facts dt { color: #57595f; flex: none; }
+.parent-progress .pg-facts dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.parent-progress .pg-facts .pg-link { text-align: right; }
+.parent-progress .pg-fix { padding: 8px 10px; border-radius: 8px; background: #fff8e6; border: 1px solid #f0d58a; font-size: 14px; }
+.parent-progress .pg-dates { display: flex; flex-wrap: wrap; gap: 10px; }
+.parent-progress .pg-dates label, .parent-progress .pg-search label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; }
+.parent-progress .pg-dates label { flex: 1 1 150px; }
+.parent-progress .pg-dates .pg-actions { flex-basis: 100%; }
+.parent-progress input[type=date], .parent-progress input[type=search], .parent-progress select { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #aaaaaa; border-radius: 8px; background: #ffffff; font-size: 16px; font-weight: 400; }
+
+.parent-progress .pg-chip, .parent-progress .pg-chipbtn { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid #d1d2d4; background: #ffffff; color: #3c3f45; white-space: nowrap; }
+.parent-progress .pg-chipbtn { min-height: 36px; padding: 5px 12px; }
+.parent-progress .pg-chipbtn[aria-pressed=true] { box-shadow: inset 0 0 0 2px #222326; border-color: #222326; }
+.parent-progress :is(.pg-chip, .pg-chipbtn):is(.is-mastered, .is-on_pace, .is-done) { background: #e8f5ea; color: #14532d; border-color: #9fd0a8; }
+.parent-progress :is(.pg-chip, .pg-chipbtn):is(.is-practicing, .is-enough) { background: #e7f0fb; color: #1e3a8a; border-color: #a9c4ea; }
+.parent-progress :is(.pg-chip, .pg-chipbtn):is(.is-learning, .is-short) { background: #fff3d6; color: #7a4b00; border-color: #f0d58a; }
+.parent-progress :is(.pg-chip, .pg-chipbtn):is(.is-due, .is-late, .is-over) { background: #fdeae4; color: #8a2c0d; border-color: #efb49f; }
+.parent-progress :is(.pg-chip, .pg-chipbtn).is-coming_soon { background: #f6f6f6; color: #62656c; border-style: dashed; }
+
+/* Rows that open */
+.parent-progress .pg-list { display: grid; min-width: 0; }
+.parent-progress .pg-list > li { border-top: 1px solid #ececee; min-width: 0; scroll-margin-top: 12px; }
+.parent-progress .pg-item { width: 100%; min-height: 52px; padding: 8px 2px; border: 0; border-radius: 6px; background: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; font-weight: 400; }
+.parent-progress .pg-item:disabled { opacity: 1; }
+.parent-progress .pg-item::after { content: '\203A'; flex: none; font-size: 20px; line-height: 1; color: #62656c; transition: transform .15s; }
+.parent-progress .pg-item[aria-expanded=true]::after { transform: rotate(90deg); }
+.parent-progress .pg-item-main { flex: 1; display: grid; gap: 1px; min-width: 0; overflow-wrap: anywhere; }
+.parent-progress .pg-item-main b { font-weight: 600; }
+.parent-progress .pg-clip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.parent-progress .pg-done { flex: none; font-size: 13px; color: #62656c; white-space: nowrap; }
+.parent-progress .pg-done.is-done { color: #1a7f37; font-weight: 600; }
+.parent-progress .pg-off { display: grid; padding: 8px 2px; }
+.parent-progress .pg-off b { font-weight: 600; }
+.parent-progress .pg-course { padding: 4px 14px; margin-bottom: 8px; gap: 0; }
+
+.parent-progress .pg-detail { display: grid; gap: 14px; padding: 14px; margin: 2px 0 12px; border-radius: 10px; background: #f8f8f9; min-width: 0; }
+.parent-progress .pg-home { padding: 8px 10px; border-radius: 8px; background: #e8f5ea; border: 1px solid #9fd0a8; }
+.parent-progress .pg-names { display: inline-flex; flex-wrap: wrap; gap: 0 14px; }
+.parent-progress .pg-changes p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.parent-progress .pg-changes .pg-muted { flex-basis: 100%; }
+.parent-progress .pg-sessions { display: grid; font-size: 14px; font-variant-numeric: tabular-nums; }
+.parent-progress .pg-sessions li { display: grid; grid-template-columns: 1fr 1.4fr 48px; gap: 8px; padding: 4px 0; border-top: 1px solid #ececee; }
+.parent-progress .pg-sessions li > :last-child { text-align: right; font-weight: 600; }
+.parent-progress .pg-sessions .is-good { color: #1a7f37; }
+.parent-progress .pg-lessons { display: grid; gap: 4px; }
+.parent-progress .pg-lessons li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+
+/* The parent view of a lesson */
+.parent-progress .pg-block { display: grid; gap: 6px; min-width: 0; max-width: 72ch; }
+.parent-progress .pg-lines { white-space: pre-line; }
+.parent-progress .pg-passage { display: grid; gap: 10px; padding-left: 26px; list-style: decimal; font-size: 16px; line-height: 1.55; }
+.parent-progress .pg-passage li { white-space: pre-line; }
+.parent-progress .pg-passage li::marker { color: #62656c; font-size: 13px; }
+.parent-progress .pg-bullets { padding-left: 22px; list-style: disc; display: grid; gap: 3px; }
+.parent-progress ol.pg-bullets { list-style: decimal; }
+.parent-progress .pg-words { display: flex; flex-wrap: wrap; gap: 6px; }
+.parent-progress .pg-words span { padding: 2px 10px; border-radius: 999px; background: #ffffff; border: 1px solid #d1d2d4; font-weight: 600; }
+.parent-progress .pg-defs { display: grid; gap: 6px; }
+.parent-progress .pg-defs dt { font-weight: 650; }
+.parent-progress .pg-defs dd { color: #3c3f45; }
+@container (min-width: 640px) { .parent-progress .pg-defs > div { display: grid; grid-template-columns: 160px 1fr; gap: 10px; } }
+.parent-progress .pg-qa { display: grid; gap: 12px; padding-left: 26px; list-style: decimal; }
+.parent-progress .pg-qa li { padding-left: 2px; }
+.parent-progress .pg-qa li::marker { color: #62656c; font-size: 13px; }
+.parent-progress .pg-qa li > * + * { margin-top: 3px; }
+.parent-progress .pg-q { font-weight: 600; }
+.parent-progress .pg-kind { font-size: 12px; font-weight: 700; color: #57595f; background: #ececee; border-radius: 6px; padding: 1px 6px; margin-right: 4px; }
+.parent-progress .pg-context { color: #3c3f45; padding-left: 10px; border-left: 3px solid #d1d2d4; }
+.parent-progress .pg-a { color: #14532d; font-weight: 600; }
+.parent-progress .pg-a::before { content: '\2713\00a0'; }
+.parent-progress .pg-proof { font-size: 14px; color: #3c3f45; padding-left: 10px; border-left: 3px solid #9fd0a8; }
+.parent-progress .pg-paper { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: #57595f; }
+
+.parent-progress .pg-search { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+.parent-progress .pg-search .pg-grow { flex: 1 1 220px; }
+.parent-progress .pg-search label.pg-check { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; }
+.parent-progress .pg-check input { width: 22px; height: 22px; padding: 0; flex: none; accent-color: #222326; }
+
+.parent-progress .pg-skeleton { display: grid; gap: 10px; }
+.parent-progress .pg-bone { height: 54px; border-radius: 12px; background: #ececee; animation: pg-pulse 1.4s ease-in-out infinite; }
+@keyframes pg-pulse { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .parent-progress .pg-bone { animation: none; } .parent-progress .pg-item::after { transition: none; } }
+
+/* The preview, on document.body */
+.pg-preview { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: #ffffff; }
+.pg-preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; padding-top: max(8px, env(safe-area-inset-top)); background: #222326; color: #ffffff; font-size: 14px; }
+.pg-preview-bar button { flex: none; min-height: 40px; padding: 6px 14px; border-radius: 8px; background: #ffffff; color: #222326; font-weight: 600; }
+.pg-stage { position: relative; flex: 1; min-height: 0; overflow-y: auto; }
+/* The kid player is a fixed full screen; here it fills the stage below the bar. */
+.pg-stage .kid-lesson { position: absolute; }
+.pg-stage .min-h-screen { min-height: 100%; }
+.pg-preview-note { padding: 32px 20px; text-align: center; }
+
+@media print { .parent-progress .pg-tabs, .parent-progress .pg-search, .parent-progress .pg-actions { display: none; } }

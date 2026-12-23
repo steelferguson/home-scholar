@@ -6,6 +6,10 @@
   "skills": [
     "frac.equal_parts"
   ],
+  "glossary": {
+    "equal": "the same amount",
+    "fourths": "4 equal parts of a whole"
+  },
   "steps": [
     {
       "type": "text",

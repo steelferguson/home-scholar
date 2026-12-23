@@ -6,11 +6,18 @@
   "skills": [
     "soc.geo.continents-oceans"
   ],
+  "glossary": {
+    "continent": "one of the seven biggest pieces of land on Earth",
+    "continents": "the seven biggest pieces of land on Earth",
+    "Antarctica": "the icy continent at the bottom of the world",
+    "Asia": "the biggest continent",
+    "oceans": "the biggest bodies of salt water on Earth"
+  },
   "steps": [
     {
       "type": "text",
       "md": "## Our world\n\nEarth has big pieces of land called **continents** and big bodies of salt water called **oceans**.",
-      "say": "Our world Earth has big pieces of land called continents and big bodies of salt water called oceans."
+      "say": "Our world. Earth has big pieces of land called continents and big bodies of salt water called oceans."
     },
     {
       "type": "text",
@@ -83,6 +90,7 @@
       ],
       "answer": 1,
       "explain": "The Pacific Ocean is the biggest and deepest ocean.",
+      "hint": "It is between Asia and North America. It is huge!",
       "skill": "soc.geo.continents-oceans",
       "say": "Which is the biggest ocean? The Arctic Ocean, The Pacific Ocean, or The Indian Ocean?"
     },
@@ -115,6 +123,7 @@
       ],
       "answer": 2,
       "explain": "Texas is in North America.",
+      "hint": "Texas is there, and so is Canada.",
       "skill": "soc.geo.continents-oceans",
       "say": "Which continent do we live on? Europe, South America, or North America?"
     },

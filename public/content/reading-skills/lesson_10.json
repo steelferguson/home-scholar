@@ -7,6 +7,13 @@
   "skills": [
     "comp.predict"
   ],
+  "glossary": {
+    "detective": "a person who looks for clues to find out what happened",
+    "text": "the words on the page",
+    "prediction": "a smart guess about what will happen",
+    "predict": "to make a smart guess about what will happen",
+    "predicted": "made a smart guess about what would happen"
+  },
   "steps": [
     {
       "type": "text",

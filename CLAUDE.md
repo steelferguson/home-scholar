@@ -47,7 +47,11 @@ from `SECOND_GRADE_PLAN.md`.
 - Daily plan: templates and slots in `scripts/daily_plan_v2.sql`, mirrored in
   `lib/dailyPlan.js`; only Math Facts slots pay (Steel, 2026-12-17)
 - Reading: he does the reading. No read-aloud; only glossary words are
-  tappable with sound (Steel, 2026-12-17)
+  tappable with sound (Steel, 2026-12-17). One component everywhere,
+  `components/kid/HearWord.jsx`; words come from a lesson's top-level
+  `glossary` (passages and kid visual lessons), sound from `speakWord()` in
+  `lib/speech.js` (recording, else the device voice, else syllables from
+  `lib/respell.js`); taps are saved by `lib/wordTaps.js`
 - Visual lessons = JSON step arrays (text | image | math | quiz | widget |
   video). Widgets are React components registered by id in
   `components/visual/widgets/index.js`; content JSON never contains code

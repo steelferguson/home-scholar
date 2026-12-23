@@ -37,13 +37,18 @@ export default function MapExplorer({ map: mapId = 'town', tasks = [], labels = 
   const lines = map.places.filter(p => p.line)
   const points = map.places.filter(p => !p.line)
 
-  return <WidgetBox>
+  return <WidgetBox className="wide:max-w-3xl wide:gap-1">
     {tasks.length > 0 && <div className="w-full text-center" data-testid="map-task">
-      <p className="text-sm font-black uppercase tracking-widest text-slate-400">{state.done ? 'All done' : `${state.task + 1} of ${tasks.length}`}</p>
+      <p className="text-sm font-black uppercase tracking-widest text-slate-500">{state.done ? 'All done' : `${state.task + 1} of ${tasks.length}`}</p>
       <p className="text-2xl font-black text-slate-800">{state.done ? '⭐ You did every one!' : task.prompt}</p>
     </div>}
+    {/* Above the map: under it, the Next bar can hide what he tapped. */}
+    <p key={flash} aria-live="polite" data-testid="map-said"
+      className={`min-h-8 text-center text-xl sm:text-2xl font-black ${state.last && !state.last.right ? 'animate-shake text-amber-700' : 'animate-pop text-emerald-700'}`}>
+      {state.last ? (state.last.right ? cap(nameOfHit(mapId, state.last.hit)) + (tasks.length ? '. Yes!' : '') : `That is ${nameOfHit(mapId, state.last.hit)}. Try again!`) : tasks.length ? '\u00a0' : 'Tap the map!'}
+    </p>
     <div className="flex w-full flex-col items-center gap-3 md:flex-row md:items-start md:justify-center">
-    <svg viewBox={`0 0 ${W} ${TOP + H + 4}`} className="w-full max-w-[460px] md:max-w-[400px]" data-testid="map-explorer" data-map={mapId}>
+    <svg viewBox={`0 0 ${W} ${TOP + H + 4}`} className="w-full max-w-[460px] md:max-w-[400px] wide:max-h-[46vh]" data-testid="map-explorer" data-map={mapId}>
       <g data-hit="title" {...hitProps('title')}>
         <rect x={6} y={14} width={214} height={50} rx={12} fill={lastRight === 'title' ? '#D1FAE5' : '#FFFFFF'} stroke="#334155" strokeWidth={2.5} />
         <text x={113} y={48} textAnchor="middle" fontSize={24} fontWeight={900} fill="#0F172A">{map.title}</text>
@@ -77,7 +82,7 @@ export default function MapExplorer({ map: mapId = 'town', tasks = [], labels = 
     </svg>
     <div className="w-full max-w-[460px] rounded-2xl border-2 border-slate-300 bg-white p-2 md:w-60 md:shrink-0" data-testid="map-legend">
       <button type="button" onClick={() => onHit('legend')} style={{ touchAction: 'manipulation' }}
-        className={`mb-1 w-full rounded-xl py-0.5 text-center text-base font-black uppercase tracking-widest ${lastRight === 'legend' ? 'bg-emerald-100 text-emerald-800' : 'text-slate-500'}`}>Legend</button>
+        className={`mb-1 min-h-11 w-full rounded-xl text-center text-base font-black uppercase tracking-widest ${lastRight === 'legend' ? 'bg-emerald-100 text-emerald-800' : 'text-slate-500'}`}>Legend</button>
       <div className="grid grid-cols-3 gap-1 sm:grid-cols-4 md:grid-cols-2">
         {keyList.map(({ kind, name }) => {
           const on = lastRight === `legend:${kind}`
@@ -92,9 +97,5 @@ export default function MapExplorer({ map: mapId = 'town', tasks = [], labels = 
       </div>
     </div>
     </div>
-    <p key={flash} aria-live="polite" data-testid="map-said"
-      className={`min-h-10 text-center text-2xl font-black ${state.last && !state.last.right ? 'animate-shake text-amber-700' : 'animate-pop text-emerald-700'}`}>
-      {state.last ? (state.last.right ? cap(nameOfHit(mapId, state.last.hit)) + (tasks.length ? '. Yes!' : '') : `That is ${nameOfHit(mapId, state.last.hit)}. Try again!`) : tasks.length ? '' : 'Tap the map!'}
-    </p>
   </WidgetBox>
 }

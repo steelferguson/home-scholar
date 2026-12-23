@@ -113,7 +113,7 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
           <h1 className="text-4xl font-black text-white drop-shadow mb-3">{content.title}</h1>
           <p className="text-indigo-100 text-xl mb-2">{content.questions.length} questions</p>
           <p className="text-indigo-100 text-lg mb-10">
-            Earn 🪙 for each answer — then play the arcade!
+            Earn 🪙 for each answer. Then play the arcade!
           </p>
           <button
             onClick={() => setScreen('round')}
@@ -175,7 +175,7 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
             <button
               disabled={pending}
               onClick={onExit}
-              className="text-indigo-100 hover:text-white font-bold py-2"
+              className="min-h-12 text-lg text-white font-bold py-2"
             >
               All done for today
             </button>

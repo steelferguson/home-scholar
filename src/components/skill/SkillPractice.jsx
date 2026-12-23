@@ -164,11 +164,11 @@ export function Problem({ item, feedback, returning, onRespond, onNext }) {
   const chosen = item.answerType === 'compare' ? (state === 'wrong' ? item.answer : feedback?.response) : null
   const marks = item.answerType === 'choice' && feedback ? { [item.answer]: 'right', ...(feedback.correct ? {} : { [feedback.response]: 'wrong' }) } : {}
   const sayText = item.say || item.prompt
-  const picture = item.display && item.display.kind !== 'order' && <div className="w-full rounded-3xl bg-white p-4 sm:p-6 shadow-xl flex justify-center" data-testid="display" data-kind={item.display.kind}>
+  const picture = item.display && item.display.kind !== 'order' && <div className="w-full rounded-3xl bg-white p-4 sm:p-6 wide:p-4 shadow-xl flex justify-center" data-testid="display" data-kind={item.display.kind}>
     <SkillDisplay display={item.display} slot={slot} chosen={chosen} />
   </div>
 
-  return <main className="flex-1 w-full max-w-2xl mx-auto px-4 pb-6 flex flex-col items-center gap-4">
+  return <main className="flex-1 w-full max-w-2xl mx-auto px-4 pb-6 flex flex-col items-center gap-4 wide:gap-3 wide:pb-3">
     {returning && <p className="rounded-full bg-white/20 px-4 py-1 text-base font-bold" data-testid="again">Try this one again</p>}
     {/* Story problems read in order: the story card, then the question under it. */}
     {story && picture}
@@ -217,7 +217,7 @@ function Feedback({ item, feedback, onNext }) {
     {item.answerType === 'order' && <AnswerBox slot={{ text: label, state: 'right' }} className="text-2xl font-extrabold" />}
     <div className="flex items-start gap-3 rounded-xl bg-teal-50 border-l-8 border-teal-400 px-4 py-3">
       <p className="flex-1 text-lg leading-relaxed" data-testid="explanation">{item.explanation}</p>
-      <button type="button" onClick={() => speakEnglish(item.explanation)} aria-label="Hear how" className={`${canSpeak() ? '' : 'hidden'} shrink-0 w-10 h-10 rounded-full bg-teal-100 text-xl`}>🔊</button>
+      <button type="button" onClick={() => speakEnglish(item.explanation)} aria-label="Hear how" className={`${canSpeak() ? '' : 'hidden'} shrink-0 w-12 h-12 rounded-full bg-teal-100 text-xl`}>🔊</button>
     </div>
     <p className="text-base font-bold text-teal-800">{feedback.willReturn ? 'You will see this one again at the end.' : 'Good try. On to the next one!'}</p>
     <div className="text-center pt-1">

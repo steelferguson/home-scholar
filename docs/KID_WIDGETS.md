@@ -30,7 +30,37 @@ schema change is needed.
   in math lessons. Do not put it on reading passages.
 - Any text, widget, quiz or number step may carry `"big"`: one line of math
   shown huge, such as `"8 + 5 = 13"`.
+- `"glossary"` (top level, optional) maps hard words to kid meanings; see
+  below. He reads the lesson himself, and these are the words he can hear.
 - Arrow keys do not move kid lessons (a step can hold Next until it is done).
+
+### Hard words he can tap
+
+```json
+{ "type": "visual", "theme": "kid", "title": "Pushes and Pulls",
+  "glossary": { "force": "a push or a pull", "motion": "moving from one place to another" },
+  "steps": [] }
+```
+
+- The first use of each word in a step is underlined. A tap says that one word
+  and opens a small card with the meaning, **Hear it again** and **Slow**
+  (`components/kid/HearWord.jsx`). Nothing else is read aloud.
+- Marked in step text (`md`), in quiz and number questions, and in the short
+  texts of the reading widgets. A word in a question is sound only, because
+  the meaning could be the answer. Answer choices are never marked.
+- Where a tap on a sentence already means something (proof finder, clue and
+  know, "tap the sentence" questions), the words are a row of buttons beside
+  the text, so hearing a word never picks a sentence.
+- Pick the 3 to 8 words a 7 year old would stumble on, written exactly as in
+  the text (`forces` needs its own entry next to `force`). Meanings are one
+  short phrase, under 20 words. Leave out a word the lesson asks him to work
+  out from clues.
+- `node scripts/find_hard_words.mjs <course>` lists likely hard words with no
+  entry (easy words: `scripts/data/common_words.json`). Each glossary word also
+  needs a line in `src/lib/respell.js`, shown when no sound comes out.
+  `tests/hard-words.test.js` checks all of this.
+- Recorded audio: put `<slug>.mp3` in `public/audio/words/` and its slug in
+  `manifest.json` there; it is used instead of the device's voice.
 
 ### Kid step types
 
@@ -45,7 +75,9 @@ adult player, only bigger, and adds one type:
 
 The child types the answer on the big keypad (`components/math/Keypad.jsx`,
 two digits, so answers are 0 to 99). After one miss the `hint` shows; after
-two misses the answer shows and the child types it to go on. Steps of an
+two misses the answer shows and the child types it to go on. A `quiz` step
+takes a `hint` too: it shows after a wrong tap, so write what to look at, not
+the answer. Steps of an
 unknown type show a friendly "needs a newer app" note and never lock Next.
 
 ## The goal contract
@@ -54,7 +86,7 @@ A step can hold the Next button until the child has done something.
 
 | Step | Next unlocks when |
 |---|---|
-| `quiz` | the right choice is tapped (wrong choices wiggle and dim) |
+| `quiz` | the right choice is tapped (a wrong choice is crossed out and the `hint` shows) |
 | `number` | the right number is typed |
 | `widget` with a `goal` this app knows | the widget's state meets the goal |
 | anything else | at once (never locked) |
@@ -75,7 +107,8 @@ How it works:
    asks that widget's logic module `goalMet(goal, state)`.
 3. Once met, the step stays unlocked (undoing does not relock it, and going
    Back and forward keeps it open). A "Great job!" line shows.
-4. Tapping a locked Next wiggles it, shows the `hint` and reads it aloud.
+4. Tapping a locked Next wiggles it and shows the `hint`. It is read aloud only
+   in lessons that use `say` (reading lessons never speak).
 5. `isGated(step)` is false when the widget id or goal type is unknown to
    this app version, so newer content can never soft-lock an older app.
 

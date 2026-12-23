@@ -113,7 +113,7 @@ export default function BaseTenBlocks({ mode = 'show', start, groups, hundreds =
 
   return <WidgetBox>
     <div ref={boxRef} className="w-full" />
-    <svg viewBox={`0 0 ${viewW} ${height}`} className="w-full" style={{ maxWidth: viewW * 1.8, maxHeight: !state.merged && arrange === 'stack' ? '62vh' : undefined }} data-testid="base-ten" data-value={total} data-arrange={arrange}>
+    <svg viewBox={`0 0 ${viewW} ${height}`} className={`w-full wide:max-h-[38vh] ${!state.merged && arrange === 'stack' ? 'max-h-[62vh]' : ''}`} style={{ maxWidth: viewW * 1.8 }} data-testid="base-ten" data-value={total} data-arrange={arrange}>
       {Array.from({ length: rows }, (_, r) => {
         const { x: left, y: top } = rowOrigin(state, size, r, { y0: Y0, arrange })
         return <g key={r} transform={`translate(${left} 0)`}>

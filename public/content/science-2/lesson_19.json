@@ -7,6 +7,13 @@
   "skills": [
     "sci.life.animal-parts"
   ],
+  "glossary": {
+    "survive": "to stay alive",
+    "nectar": "the sweet juice inside a flower",
+    "gills": "the parts a fish uses to breathe under water",
+    "hummingbird": "a tiny bird that can stay still in the air",
+    "hedgehog": "a small animal with sharp spines on its back"
+  },
   "steps": [
     {
       "type": "text",

@@ -6,6 +6,10 @@
   "skills": [
     "gram.pronouns"
   ],
+  "glossary": {
+    "noun": "a word that names a person, place, animal or thing",
+    "pronoun": "a short word that takes the place of a name, like he or it"
+  },
   "steps": [
     {
       "type": "text",

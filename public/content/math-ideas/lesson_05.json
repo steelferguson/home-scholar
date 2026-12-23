@@ -6,6 +6,10 @@
   "skills": [
     "add2.regroup"
   ],
+  "glossary": {
+    "trade": "to give one thing and get another",
+    "worth": "how much money something is equal to"
+  },
   "steps": [
     {
       "type": "text",
@@ -40,6 +44,7 @@
       "question": "How many ones are left after the trade?",
       "answer": 2,
       "explain": "12 ones is 1 ten and 2 ones.",
+      "hint": "There were 12 ones. Take away the 10 you traded.",
       "skill": "add2.regroup",
       "say": "How many ones are left after the trade?"
     },
@@ -48,6 +53,7 @@
       "question": "27 + 15 = ?",
       "answer": 42,
       "explain": "4 tens and 2 ones is 42.",
+      "hint": "7 + 5 is 12 ones. Trade 10. Then count all the tens.",
       "skill": "add2.regroup",
       "say": "27 + 15 = ?"
     },
@@ -66,6 +72,7 @@
       ],
       "answer": 1,
       "explain": "10 ones make 1 ten.",
+      "hint": "Think of the trade. 10 little cubes snap into one long rod.",
       "skill": "add2.regroup",
       "say": "10 ones is the same as..."
     },
@@ -97,6 +104,7 @@
       "question": "38 + 24 = ?",
       "answer": 62,
       "explain": "12 ones become 1 ten and 2 ones. 6 tens and 2 ones is 62.",
+      "hint": "8 + 4 is 12 ones. Trade 10. Then count all the tens.",
       "skill": "add2.regroup",
       "say": "38 + 24 = ?"
     },
@@ -128,6 +136,7 @@
       "question": "19 + 19 = ?",
       "answer": 38,
       "explain": "18 ones is 1 ten and 8 ones. 3 tens and 8 ones is 38.",
+      "hint": "9 + 9 is 18 ones. Trade 10. Then count all the tens.",
       "skill": "add2.regroup",
       "say": "19 + 19 = ?"
     },
@@ -140,6 +149,7 @@
       ],
       "answer": 1,
       "explain": "2 + 5 is 7 ones. That is less than 10, so no trade.",
+      "hint": "Add the ones: 2 + 5. Is that 10 or more?",
       "skill": "add2.regroup",
       "say": "Do you need to trade for 32 + 15?"
     },

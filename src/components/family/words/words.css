@@ -1,0 +1,13 @@
+/* The practice list opens over the parent page; on paper only its pages show. */
+.words-print { position: fixed; inset: 0; z-index: 60; overflow: auto; }
+.words-pages { width: max-content; min-width: 100%; }
+.words-sheet td { height: 0.66in; vertical-align: middle; font-size: 13pt; }
+.words-sheet .words-sheet-word { font-size: 19pt; font-weight: 700; overflow-wrap: anywhere; line-height: 1.1; }
+.words-sheet-boxes { white-space: nowrap; }
+.words-sheet-boxes i { display: inline-block; width: 0.3in; height: 0.3in; border: 1.5px solid #000; margin: 0 0.05in; vertical-align: middle; }
+
+@media print {
+  body:has(> .words-print) { overflow: visible !important; }
+  body:has(> .words-print) > :not(.words-print) { display: none !important; }
+  .words-print { position: static; overflow: visible; }
+}

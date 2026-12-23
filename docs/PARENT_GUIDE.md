@@ -1,8 +1,43 @@
 # Parent guide
 
 A short guide to running a homeschool day with Home Scholar. Everything here
-is on the **Parent** page: open it, enter the family password, and the
-sections below appear.
+is on the **Parent** page: open it, enter the family password, and pick a
+section from the menu.
+
+## The Parent page
+
+The page opens on **Today**. At the top, **Needs you** lists what is waiting on
+you, and each line opens the right place: work to review, a finished check-up
+whose starting points are not applied, a plan that was not opened or not
+finished on the last three school days, skills your child is stuck on, a
+reading fluency check when there has been none for three weeks, and from Friday
+to Sunday the weekly summary. When nothing is waiting, it says so.
+
+Below that is each child on a daily plan: today's steps (done, skipped or to
+do), minutes in the app (an estimate from when steps were finished), cents
+earned today, the streak and the weekly quest. It updates every minute while
+it is open. Looking at Today never starts your child's plan: until your child
+opens the app it says **Not opened yet**. A free-choice child has a short card
+with their balance and what they earned money for today.
+
+The other sections:
+
+- **This week**: the weekly summary.
+- **Review**: writing and typed answers waiting for a sticker or a note.
+- **Progress**: how each subject is coming along.
+- **Plan**: change the daily plan, or skip a step today.
+- **Reports**: the weekly report, coverage, facts, records and settings.
+- **Check-ups**: check-up results and starting points, and the one minute
+  reading **Fluency check**.
+- **Money**: balances, and changes with a reason.
+- **Printables**: worksheets and other paper pages.
+- **Family**: choose who uses this iPad, add a child, sign out.
+- **Guide**: this guide.
+
+On a phone the first four are along the bottom and the rest are under **More**.
+**Lock** closes the parent page from any section; **Back to (name)** locks it
+and returns to your child's plan. Each section has its own address, so you can
+bookmark it; the password is still asked for.
 
 ## The daily plan
 
@@ -54,7 +89,7 @@ day; nothing is locked.
 
 ## Editing the plan
 
-Under **Daily plans**, tap **Edit (name)'s plan**. You can:
+In **Plan**, tap **Edit (name)'s plan**. You can:
 
 - See which course a rotating step gives on each weekday (shown under it).
 - Add, remove and reorder steps. A step can be a set lesson, "the next lesson
@@ -83,7 +118,7 @@ until right does not move a skill forward.
 
 ## The reports
 
-Under **Reports** there are five tabs. **Print** (Cmd+P or Ctrl+P) prints
+**Reports** has five tabs. **Print** (Cmd+P or Ctrl+P) prints
 only the open tab, as a clean page.
 
 - **This week.** Four numbers at the top: plan steps done, the streak
@@ -113,10 +148,92 @@ only the open tab, as a clean page.
 If a tab says "Reports need the database update (scripts/setup_reports.sql)",
 the database has not been updated yet; nothing is lost.
 
+## Weekly summary
+
+**This week** is one page about your child's week, ready to read from Friday
+to Sunday (it fills in as the week goes). **Prev** and **Next** move between
+weeks; with more than one child on a daily plan, pick the child at the top.
+
+- **The first lines** say how many school days were finished, what was newly
+  mastered, and the one thing to watch. A day you skipped (a sick day) does
+  not count against the week.
+- **The week at a glance.** Days and steps done, app time (an estimate from
+  when steps were finished), the streak, and money earned.
+- **By subject.** The lessons done, by name, and how many questions were
+  right on the first try.
+- **Reading.** Passages read, how often the proof was found on the first try
+  against the week before, books logged, and the latest fluency check.
+- **Newly mastered** and what slipped back.
+- **Where to help.** Each stuck skill with one thing to do at home: five
+  minutes, no screen.
+- **Your child's work.** Writing and science logs with a few lines of each and
+  your sticker or note.
+- **Waiting on you.** Work to look at, a check-up to apply, or a fluency check
+  (due two weeks after the last one). This is always as of today.
+- **A question to ask.** Taken from a passage, lesson or book of the week,
+  with the answer when there is one.
+- **Next week.** The lessons the plan should bring each day if every step gets
+  done. It is a preview: it moves when a day is missed or you edit the plan.
+
+**Print** makes one clean page. **Copy as text** puts the whole summary on the
+clipboard to paste into a message; on an iPad or phone **Share** opens the
+share sheet, so you can send it to the other parent. The app does not email it.
+
+## Progress and the lesson library
+
+**Progress** answers four questions: where is he in each subject, will he
+finish in time, what is in tomorrow's lesson, and what are the right answers.
+It has three tabs.
+
+### Courses and pace
+
+One card per course: lessons done, the next lesson (tap it for its answers),
+the last day one was finished, and an estimate of when the course ends. The
+estimate walks the daily plan forward, one weekday at a time, with every step
+done. Holidays, sick days and skipped steps push the date later.
+
+Set your own dates with **Change dates**. Until you do, the semester is 18
+school weeks from the first Monday on or after January 4. Saving dates needs
+`scripts/setup_semester.sql` on the database; without it the dates work until
+you leave the page.
+
+| Label | What it means |
+|---|---|
+| On pace | every lesson is done by the end date |
+| Enough for the semester | there are lessons left over, but every skill in the course comes up in time; that is fine |
+| Some practice left over | some skills will not get practice here in time, though another course teaches them |
+| Will not finish in time | some skills or idea lessons would be missed; the card says how many more days a week would fix it |
+| Every day | the same sets daily (Math Facts); nothing to finish |
+| Not in the plan | it only moves as extra practice |
+
+### Skills
+
+**What changed this week** comes first: skills newly mastered, slipped back,
+and stuck (under 70 percent first try over two weeks). Below it is every skill
+by subject and strand. Tap a state, such as **Due for review**, to see only
+those. Tap a skill for what it means, something to do at home, its Texas
+standard code, recent sessions, the next review, and the lessons that teach
+and practice it.
+
+### Lesson library
+
+- **Next school day** lists what the plan should bring next, if today's plan
+  gets done. It is an estimate; the real day is set when it is first opened.
+- Below it is every course. Search by title or skill, pick a subject, or show
+  only lessons not done yet.
+- Tap a lesson for its **parent view**: a passage with every answer and the
+  sentence that proves it, quiz answers, word lists, a writing prompt with what
+  to look for when you rate it, each step of an idea lesson, the materials for
+  a home activity, or what each part of a check-up checks. Math practice, math
+  facts and Mind Quest make new problems every time, so you see three samples;
+  **Show other samples** makes three more.
+- **Try it like (name) sees it** opens the real lesson. Nothing in it is saved,
+  paid or counted.
+
 ## The review queue
 
 Writing pieces (typed or done on paper) and typed answers to reading
-questions land in **To review**, newest first. Read each one, pick a sticker
+questions land in **Review**, newest first. Read each one, pick a sticker
 or write a short note, and save. Your child sees your latest stickers and
 notes in the app. Reviewed work stays in the history under each child.
 
@@ -156,6 +273,27 @@ to 42 practice revising: a weak draft to fix up, a draft that needs juicy
 details, and **Make My Story Better**, where your child picks one of their own
 earlier typed pieces (or one on paper) and improves it. The piece you review
 shows the draft they started from under the prompt.
+
+## Words he asked to hear
+
+Your child does the reading: in Reading lessons the app never reads a
+passage, a question or an answer aloud. Harder words are underlined. One tap
+says that word and shows what it means; **Slow** (or a second tap) says it
+slowly. If the iPad cannot say it, the card shows the word in parts with a
+plain "sounds like" line. In a question the word is only spoken, since the
+meaning could give away the answer.
+
+**Words (name) asked to hear** lists the words tapped **This week** and **Most
+often**, each with its meaning, the lesson, and how many times. A word tapped
+once is normal. A word that keeps coming back is worth a minute together.
+**Print a practice list** makes a sheet of up to 20 words, this week's first,
+with three boxes to tick on days your child reads the word without help.
+
+The list needs `scripts/setup_word_taps.sql` on the database. Until then the
+words still speak, but taps are not saved. If the voice sounds poor, try
+downloading an Enhanced US voice on the iPad (Settings, Accessibility, Spoken
+Content, Voices, English); the app uses it when the iPad offers it to apps.
+
 ## Printables
 
 For off-screen days, paper practice and the handwriting block. On the

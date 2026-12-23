@@ -6,6 +6,10 @@
   "skills": [
     "soc.econ.work-income"
   ],
+  "glossary": {
+    "income": "the money a person gets for working",
+    "earn": "to get money by working"
+  },
   "steps": [
     {
       "type": "text",

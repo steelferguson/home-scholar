@@ -69,7 +69,7 @@ try {
 
   // Print layout: only the sheets.
   await page.emulateMedia({ media: 'print' })
-  assert.equal(await page.locator('.print-controls').isVisible(), false)
+  for (const part of ['.print-controls', '.pd-header', '.pd-nav']) assert.equal(await page.locator(part).isVisible(), false, part)
   assert.equal(await pages().first().isVisible(), true)
   await page.emulateMedia({ media: null })
 
@@ -85,7 +85,7 @@ try {
   await page.evaluate(() => { localStorage.removeItem('fixture:skills'); localStorage.removeItem('fixture:skill_progress:rush') })
 
   // Behind the parent lock: a child on the iPad gets the password form.
-  await page.goto(`${BASE}/parent`)
+  await page.goto(`${BASE}/parent/family`)
   await page.getByRole('button', { name: /^Rush/ }).click()
   await page.waitForURL(`${BASE}/`)
   await page.goto(`${BASE}/parent/print?sheet=report`)

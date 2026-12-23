@@ -8,6 +8,14 @@
     "sci.force.pitch-volume",
     "sci.force.sound"
   ],
+  "glossary": {
+    "vibrations": "very fast shakes, back and forth",
+    "vibration": "a very fast shake, back and forth",
+    "vibrate": "to shake back and forth very fast",
+    "pluck": "to pull a string and let it go fast",
+    "instrument": "something you play to make music, like a drum",
+    "design": "to plan how something will look and work"
+  },
   "steps": [
     {
       "type": "text",

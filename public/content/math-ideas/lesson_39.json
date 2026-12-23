@@ -6,6 +6,10 @@
   "skills": [
     "meas.area"
   ],
+  "glossary": {
+    "gaps": "empty spaces between things",
+    "overlaps": "places where one thing covers part of another"
+  },
   "steps": [
     {
       "type": "text",

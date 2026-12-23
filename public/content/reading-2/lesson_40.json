@@ -37,7 +37,8 @@
   "glossary": {
     "bandit": "a robber who steals things",
     "scampered": "ran away with quick, light steps",
-    "clever": "smart and good at figuring things out"
+    "clever": "smart and good at figuring things out",
+    "marshmallow": "a soft, white, puffy candy"
   },
   "questions": [
     {
@@ -45,7 +46,10 @@
       "type": "find_evidence",
       "skill": "comp.evidence",
       "prompt": "Why did Jonah call the raccoon a bandit? Tap the sentence that gives a clue.",
-      "answer": "p3.s6"
+      "answer": [
+        "p3.s6",
+        "p3.s3"
+      ]
     },
     {
       "id": "q2",

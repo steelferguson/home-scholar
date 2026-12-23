@@ -6,6 +6,9 @@
   "skills": [
     "wp.two_step"
   ],
+  "glossary": {
+    "solve": "to find the answer"
+  },
   "steps": [
     {
       "type": "text",

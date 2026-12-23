@@ -2,6 +2,7 @@ import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
 const require = createRequire(process.argv[2] || import.meta.url)
 const { chromium } = require('playwright')
+const base = process.env.BASE_URL || 'http://127.0.0.1:5191'
 const browser = await chromium.launch({ headless: true, channel: 'chrome' })
 try {
   const context = await browser.newContext({ viewport: { width: 810, height: 1080 }, hasTouch: true })
@@ -17,7 +18,7 @@ try {
   })
   const page = await context.newPage(), errors = []
   page.on('pageerror', err => errors.push(err.message))
-  await page.goto('http://127.0.0.1:5191/course/spanish/lesson/1')
+  await page.goto(`${base}/course/spanish/lesson/1`)
   await page.getByRole('button', { name: 'Play', exact: true }).waitFor()
   assert.equal(await page.locator('.account-email').innerText(), 'Parent')
   await page.getByRole('button', { name: 'Play', exact: true }).click()
@@ -46,13 +47,14 @@ try {
   await page.getByRole('heading', { name: 'Your courses' }).waitFor()
   assert.equal(await page.locator('.account-email').innerText(), 'Parent')
   await page.getByRole('link', { name: 'Parent', exact: true }).click()
+  await page.getByRole('navigation', { name: 'Parent sections' }).getByRole('link', { name: 'Family' }).click()
   await page.getByRole('button', { name: /^Zinc/ }).click()
   await page.getByRole('heading', { name: 'Your courses' }).waitFor()
   assert.equal(await page.locator('.account-email').innerText(), 'Zinc')
   assert.equal(await page.evaluate(() => window.nativeCommands.at(-1).type), 'stop')
   // A child only opens assigned courses (assignments-browser checks the guard), so assign Harmony first.
   await page.evaluate(() => localStorage.setItem('fixture:course_assignments', JSON.stringify([{ profile_id: 'zinc', course_id: 'harmony' }])))
-  await page.goto('http://127.0.0.1:5191/course/harmony/lesson/2')
+  await page.goto(`${base}/course/harmony/lesson/2`)
   await page.getByRole('button', {name:'Play',exact:true}).click()
   await page.getByRole('link',{name:'Home Scholar courses'}).click()
   await page.evaluate(() => {

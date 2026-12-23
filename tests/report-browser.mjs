@@ -31,7 +31,7 @@ try {
   }
   const tab = name => page.getByRole('tab', { name })
 
-  await page.goto(`${base}/parent`)
+  await page.goto(`${base}/parent/family`)
   await page.evaluate(() => {
     localStorage.clear()
     localStorage.setItem('fixture:skill-courses', '1'); localStorage.setItem('fixture:skills', 'sample')
@@ -50,6 +50,10 @@ try {
   await page.reload()
   await page.getByRole('button', { name: /^Rush/ }).click()
   await page.getByRole('link', { name: 'Parent', exact: true }).click()
+  await page.getByLabel('Parent password').fill('test-parent-password')
+  await page.getByRole('button', { name: 'Unlock parent controls' }).click()
+  await page.getByTestId('needs-you').waitFor()
+  await page.goto(`${base}/parent/reports`)
   await page.getByLabel('Parent password').fill('test-parent-password')
   await page.getByRole('button', { name: 'Unlock parent controls' }).click()
   await page.getByRole('heading', { name: 'Reports' }).waitFor()
@@ -78,7 +82,7 @@ try {
   // Print layout of last week: only the report, title with the child's name.
   await page.setViewportSize(tablet)
   await page.emulateMedia({ media: 'print' })
-  assert.equal(await page.getByRole('heading', { name: 'Daily plans' }).isVisible(), false, 'the rest of the parent page is hidden in print')
+  for (const part of ['.pd-header', '.pd-nav', '.pd-title']) assert.equal(await page.locator(part).isVisible(), false, `the rest of the parent page is hidden in print (${part})`)
   assert.equal(await report.getByRole('tab', { name: 'This week' }).isVisible(), false)
   assert.match(await report.locator('.rp-weektitle').innerText(), /^Rush, weekly report: /)
   await page.screenshot({ path: `${shots}/report-print-week.png`, fullPage: true })

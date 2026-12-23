@@ -6,6 +6,10 @@
   "skills": [
     "pv.more_less"
   ],
+  "glossary": {
+    "hundreds": "groups of one hundred",
+    "digit": "one of the number signs from 0 to 9"
+  },
   "steps": [
     {
       "type": "text",

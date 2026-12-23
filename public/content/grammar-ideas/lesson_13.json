@@ -6,6 +6,11 @@
   "skills": [
     "gram.commas_series"
   ],
+  "glossary": {
+    "comma": "a mark that tells you to take a small stop",
+    "commas": "marks that tell you to take a small stop",
+    "swans": "big white birds with long necks"
+  },
   "steps": [
     {
       "type": "text",
