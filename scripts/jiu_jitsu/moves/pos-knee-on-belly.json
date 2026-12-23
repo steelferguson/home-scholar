@@ -4,8 +4,8 @@
  "situation": "Your partner has a knee on your belly and the other leg out wide.",
  "when": "Knee on belly is a strong spot for the top person and scores 2 points. With kids, the knee rests on the belly gently and never digs in.",
  "view": {
-  "az": 110,
-  "el": 34
+  "az": 120,
+  "el": 40
  },
  "steps": [
   {
@@ -39,24 +39,24 @@
       1
      ],
      "lf": [
-      -0.62,
+      -0.36,
       -0.16,
       0.05
      ],
      "lk": [
-      -0.3,
+      -0.15,
       -0.2,
-      0.3
+      0.7
      ],
      "rf": [
-      -0.5,
-      0.18,
+      -0.36,
+      0.15,
       0.05
      ],
      "rk": [
-      -0.25,
-      0.25,
-      0.5
+      -0.15,
+      0.18,
+      0.7
      ],
      "lt": [
       -1,
@@ -223,7 +223,7 @@
      ],
      "lk": [
       -0.18,
-      -0.15,
+      -0.05,
       0.7
      ],
      "rf": [
@@ -233,8 +233,8 @@
      ],
      "rk": [
       -0.12,
-      0.55,
-      0.35
+      0.32,
+      0.7
      ],
      "lt": [
       -1,

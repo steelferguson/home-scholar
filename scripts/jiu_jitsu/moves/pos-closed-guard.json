@@ -4,8 +4,8 @@
  "situation": "You are on your back with your legs wrapped around your partner.",
  "when": "Closed guard is a good spot for the person on the bottom. Your legs hold your partner, so you can attack and sweep. Nobody scores points here.",
  "view": {
-  "az": 42,
-  "el": 22
+  "az": -70,
+  "el": 28
  },
  "steps": [
   {
@@ -168,11 +168,11 @@
      "label": "Head up, back straight"
     },
     {
-     "at": "red.lh",
+     "at": "red.rh",
      "label": "Hands on the belly, elbows in"
     },
     {
-     "at": "red.lk",
+     "at": "red.rk",
      "label": "Knees wide, close to your hips"
     }
    ]

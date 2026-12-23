@@ -104,6 +104,9 @@ test('real photos and videos: files exist, every one is credited, nothing holds 
     for (const photo of entry.photos || []) {
       assert.ok(existsSync(new URL(`../public${photo.src}`, import.meta.url)), `${photo.src} is missing`)
       assert.ok(credits.includes(photo.src.split('/').pop()), `${photo.src} is not listed in MEDIA.md`)
+      // Only licenses that allow this use: never non-commercial or no-derivatives.
+      assert.match(photo.credit, /Public domain|CC BY(-SA)? \d/, `${photo.src} license`)
+      assert.doesNotMatch(photo.credit, /NC|ND/, `${photo.src} license`)
       assert.ok(!photo.caption.includes(EM_DASH) && !photo.credit.includes(EM_DASH))
     }
     if (entry.video) assert.ok(credits.includes(entry.video.id), `video ${entry.video.id} is not listed in MEDIA.md`)
