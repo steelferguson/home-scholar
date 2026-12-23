@@ -21,7 +21,7 @@ export default function TodayView({ client, children, planned, chosen }) {
   if (!data) return error ? <section className="pd-card pd-empty" role="alert"><h2>Today could not load</h2><p>Check the connection, then try again.</p><button type="button" className="pd-button" onClick={refresh}>Try again</button></section>
     : <TodaySkeleton cards={planned.length || 1} />
   const items = needsYou({ today: data.today, waiting: data.review.data,
-    children: data.rows.map(r => ({ child: r.child, planned: r.planned, runs: r.runs.data, checks: r.checks.data, week: r.week.data, lastWeek: r.lastWeek.data })) })
+    children: data.rows.map(r => ({ child: r.child, planned: r.planned, runs: r.runs.data, checks: r.checks.data, week: r.week.data, lastWeek: r.lastWeek.data, facts: r.facts.data, template: r.template.data })) })
   const rows = data.rows.filter(r => (chosen ? r.child.id === chosen.id : true))
   return <div className="pd-today">
     <p className="pd-asof"><span>{WEEKDAYS[isoWeekday(data.today) - 1]}, {shortDate(data.today)}. Updated {clockTime(data.at)}.</span>

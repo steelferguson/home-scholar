@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { loadSkillMap } from '../../../lib/skillMap'
 import { DECK_SLUG } from '../../../lib/mathFacts'
+import { loadSlips } from '../../../lib/readingSlips'
 
 const MISSING = /could not find the function|does not exist|schema cache|PGRST202|42883|42P01/i
 export const isMissing = error => Boolean(error) && (MISSING.test(error.message || '') || MISSING.test(error.code || '') || error.status === 404)
@@ -18,7 +19,15 @@ async function rpc(client, name, args) {
   return { data }
 }
 
-export const loadWeek = (client, profileId, weekStart) => rpc(client, 'child_week_report', { p_profile_id: profileId, p_week_start: weekStart })
+export async function loadWeek(client, profileId, weekStart) {
+  const week = await rpc(client, 'child_week_report', { p_profile_id: profileId, p_week_start: weekStart })
+  // Which kinds of slips he made on passages: read beside the report, and left out when it cannot be read.
+  if (week.data?.reading && !week.data.reading.slips) {
+    const slips = await loadSlips(client, profileId, week.data.week_start || weekStart)
+    if (slips) return { data: { ...week.data, reading: { ...week.data.reading, slips } } }
+  }
+  return week
+}
 export const loadRecords = (client, profileId, from, to) => rpc(client, 'child_records', { p_profile_id: profileId, p_from: from, p_to: to })
 export const loadSettings = (client, profileId) => rpc(client, 'child_settings_get', { p_profile_id: profileId })
 export const saveSettings = (client, profileId, settings) => rpc(client, 'child_settings_set', { p_profile_id: profileId, p_settings: settings })

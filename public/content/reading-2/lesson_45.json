@@ -55,7 +55,10 @@
       "skill": "comp.evidence",
       "statement": "George Washington Carver invented peanut butter.",
       "answer": "no",
-      "evidence": "p5.s2"
+      "evidence": "p5.s2",
+      "key_facts": [
+        "he did not"
+      ]
     },
     {
       "id": "q3",
@@ -67,6 +70,10 @@
         "Neighbors called him the plant doctor.",
         "He went to college at Iowa State.",
         "He began teaching at Tuskegee."
+      ],
+      "evidence": "p1.s1",
+      "key_facts": [
+        "born on a farm"
       ]
     },
     {
@@ -80,7 +87,15 @@
         "so they could sell peanut butter"
       ],
       "answer": 1,
-      "evidence": "p4.s4"
+      "evidence": "p4.s4",
+      "key_facts": [
+        "put goodness back"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -94,7 +109,14 @@
         "the water in a river"
       ],
       "answer": 0,
-      "evidence": "p4"
+      "evidence": [
+        "p4.s2",
+        "p4.s4"
+      ],
+      "key_facts": [
+        "wore out their soil",
+        "back into the tired soil"
+      ]
     },
     {
       "id": "q6",

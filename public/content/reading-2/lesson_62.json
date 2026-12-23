@@ -56,7 +56,15 @@
         "Cake is better for you than peas."
       ],
       "answer": 1,
-      "evidence": "p5.s4"
+      "evidence": "p5.s4",
+      "key_facts": [
+        "plain peas in peace"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -74,7 +82,10 @@
       "skill": "comp.evidence",
       "statement": "The country mouse lived in a grand house.",
       "answer": "no",
-      "evidence": "p1.s2"
+      "evidence": "p1.s2",
+      "key_facts": [
+        "a snug hole under an old oak tree"
+      ]
     },
     {
       "id": "q4",
@@ -95,7 +106,21 @@
         "He felt afraid in the city."
       ],
       "answer": 2,
-      "evidence": "p5.s3"
+      "evidence": [
+        "p5.s3",
+        "p4.s3",
+        "p5.s4"
+      ],
+      "key_facts": [
+        "you also have cooks and dogs",
+        "hearts pounding",
+        "plain peas in peace"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -109,7 +134,14 @@
         "a fancy room in a big house for eating"
       ],
       "answer": 0,
-      "evidence": "p3"
+      "evidence": [
+        "p3.s4",
+        "p3.s5"
+      ],
+      "key_facts": [
+        "leftovers from a feast",
+        "never seen so much food"
+      ]
     }
   ]
 }

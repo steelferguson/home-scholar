@@ -55,6 +55,10 @@
         "A grasshopper eats the grass.",
         "A lizard eats the grasshopper.",
         "A roadrunner eats the lizard."
+      ],
+      "evidence": "p2.s1",
+      "key_facts": [
+        "start with the Sun"
       ]
     },
     {
@@ -70,7 +74,10 @@
       "skill": "comp.evidence",
       "statement": "Rabbits eat other animals.",
       "answer": "no",
-      "evidence": "p4.s1"
+      "evidence": "p4.s1",
+      "key_facts": [
+        "eat only plants"
+      ]
     },
     {
       "id": "q4",
@@ -91,7 +98,19 @@
         "the grass"
       ],
       "answer": 2,
-      "evidence": "p2.s3"
+      "evidence": [
+        "p2.s3",
+        "p2.s2"
+      ],
+      "key_facts": [
+        "they are called producers",
+        "use sunlight, air, and water"
+      ],
+      "why_wrong": [
+        "opposite",
+        "opposite",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -105,7 +124,14 @@
         "drops of rain that soak the ground"
       ],
       "answer": 1,
-      "evidence": "p5"
+      "evidence": [
+        "p5.s4",
+        "p5.s3"
+      ],
+      "key_facts": [
+        "use those nutrients to grow",
+        "nutrients in the soil"
+      ]
     }
   ]
 }

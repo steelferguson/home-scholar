@@ -93,7 +93,15 @@
         "On a rainy school day"
       ],
       "answer": 1,
-      "evidence": "p2.s1"
+      "evidence": "p2.s1",
+      "key_facts": [
+        "hot Saturday in July"
+      ],
+      "why_wrong": [
+        "opposite",
+        null,
+        "opposite"
+      ]
     },
     {
       "id": "q2",
@@ -106,7 +114,15 @@
         "He flops down on the curb."
       ],
       "answer": 2,
-      "evidence": "p6"
+      "evidence": "p6.s1",
+      "key_facts": [
+        "flopping down on the curb"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "wrong_part",
+        null
+      ]
     },
     {
       "id": "q3",
@@ -130,7 +146,21 @@
         "The lemonade cost too much."
       ],
       "answer": 0,
-      "evidence": "p7"
+      "evidence": [
+        "p7.s4",
+        "p7.s3",
+        "p8.s1"
+      ],
+      "key_facts": [
+        "not down our street",
+        "walking toward the park",
+        "our stand is over here"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -152,7 +182,14 @@
         "too sour to drink"
       ],
       "answer": 1,
-      "evidence": "p11"
+      "evidence": [
+        "p11.s4",
+        "p11.s2"
+      ],
+      "key_facts": [
+        "Delicious.",
+        "Just what I need"
+      ]
     },
     {
       "id": "q7",
@@ -165,7 +202,15 @@
         "Buy the red kite"
       ],
       "answer": 2,
-      "evidence": "p4.s2"
+      "evidence": "p4.s2",
+      "key_facts": [
+        "buy the red kite"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     }
   ]
 }

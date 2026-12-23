@@ -74,7 +74,7 @@ export function SequenceAnswer({ question, state, onCheck }) {
   // A miss clears the order so he builds it again from the start.
   if (state !== lastState) { setLastState(state); if (state === 'retry') setPlaced([]) }
   const locked = state === 'correct' || state === 'reveal'
-  const shown = state === 'reveal' ? question.items.map((_, i) => i) : placed
+  const shown = locked ? question.items.map((_, i) => i) : placed
   const left = shuffled.filter(i => !placed.includes(i))
   return <div className="flex flex-col gap-4">
     <ol className="flex flex-col gap-2" aria-label="Your order">
@@ -103,11 +103,12 @@ export function SequenceAnswer({ question, state, onCheck }) {
 }
 
 // Typed answer. Saved for a grown-up to read, never graded, never required.
-export function ShortResponse({ onSave }) {
-  const [text, setText] = useState('')
+// draft, onDraft: what he had typed when he left, and where to keep it.
+export function ShortResponse({ draft = '', onDraft, onSave }) {
+  const [text, setText] = useState(draft)
   return <div className="flex flex-col gap-3">
     <label className="sr-only" htmlFor="short-response">Your answer</label>
-    <textarea id="short-response" value={text} onChange={e => setText(e.target.value)} rows={4} maxLength={1000}
+    <textarea id="short-response" value={text} onChange={e => { setText(e.target.value); onDraft?.(e.target.value) }} rows={4} maxLength={1000}
       className="w-full rounded-2xl bg-white p-4 text-xl text-stone-900 shadow-inner border-4 border-violet-200 focus:border-violet-500 outline-none"
       placeholder="Type your answer here" />
     <p className="text-white/90 text-lg">A grown-up will read this later. Any answer is fine.</p>

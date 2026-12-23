@@ -61,7 +61,15 @@
         "sad and let down"
       ],
       "answer": 2,
-      "evidence": "p1.s3"
+      "evidence": "p1.s3",
+      "key_facts": [
+        "stared at his shoes"
+      ],
+      "why_wrong": [
+        "opposite",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q3",
@@ -69,7 +77,10 @@
       "skill": "comp.evidence",
       "statement": "Ollie hit a home run on Saturday.",
       "answer": "no",
-      "evidence": "p5.s6"
+      "evidence": "p5.s6",
+      "key_facts": [
+        "just one hit"
+      ]
     },
     {
       "id": "q4",
@@ -81,6 +92,10 @@
         "Hana said he swung too early.",
         "Ollie practiced in the backyard.",
         "Ollie hit the ball into the outfield."
+      ],
+      "evidence": "p1.s2",
+      "key_facts": [
+        "struck out every single time"
       ]
     },
     {
@@ -95,7 +110,10 @@
         "a player who catches fly balls"
       ],
       "answer": 0,
-      "evidence": "p4"
+      "evidence": "p4.s3",
+      "key_facts": [
+        "called the umpire"
+      ]
     },
     {
       "id": "q6",

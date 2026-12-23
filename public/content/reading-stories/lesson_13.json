@@ -1,0 +1,205 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Check It Twice",
+  "series": {
+    "title": "The Great Bathtub Derby",
+    "chapter": 3,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🛁",
+  "lexile_estimate": 545,
+  "word_count": 279,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "Dez and Grandpa Joe turned an old bathtub into a race car named The Pickle. It has a rope to steer with and a stick for a brake.",
+      "Each wheel needs one big nut to hold it on. Dez was in a hurry, so he only put on three. On his first ride, he saw the last nut in the can. Then the front wheel wobbled."
+    ],
+    "prediction": "The clues said a wheel would come off.",
+    "came_true": "p1.s1",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What is the name of the car?",
+        "choices": [
+          "The Silver Duck",
+          "The Pickle",
+          "The Green Rocket"
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "not_in_text",
+          null,
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "Why did Dez leave one nut in the can?",
+        "choices": [
+          "He was in a hurry.",
+          "It was broken.",
+          "Grandpa told him to save it."
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "opposite"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "The front wheel popped off and rolled away. It rolled past the barn, past the chickens, and right into the duck pond. The Pickle tipped, slid, and stopped in a pile of hay."
+    },
+    {
+      "id": "p2",
+      "text": "Grandpa ran out. \"Are you hurt?\" he asked. \"No,\" said Dez. There was hay in his helmet and hay in his teeth. \"I left a nut in the can,\" he mumbled."
+    },
+    {
+      "id": "p3",
+      "text": "Grandpa did not yell. He sat down in the hay. \"When I was your age, I built a tree house,\" he said. \"I forgot a nail. I landed in your great-grandma's roses. Ever since then, I check everything twice.\""
+    },
+    {
+      "id": "p4",
+      "text": "So they got the wheel out of the pond. Dez put on all four nuts. Then he checked them again. On Friday, he rode down the driveway eleven times, and every wheel stayed on."
+    },
+    {
+      "id": "p5",
+      "text": "Saturday was sunny and cool. Half the town came to Muddy Hill. There was a car shaped like a shoe. There was a car that looked like a slice of pizza. Harper's silver car was the shiniest one there."
+    },
+    {
+      "id": "p6",
+      "text": "But Harper did not look happy. She was biting her nails. \"I have never gone down a hill this big,\" she told Dez. \"Are you nervous?\" \"A little,\" said Dez. \"I check everything twice. It helps.\""
+    },
+    {
+      "id": "p7",
+      "text": "Harper looked at her car. \"Mine is from a store,\" she said. \"I'm sure it's fine.\""
+    },
+    {
+      "id": "p8",
+      "text": "She went to get a drink of water. Dez walked around the silver car, because he liked how it shone. Then he bent down. A thin black cable was dangling under the car. One end was hooked to the brake handle. The other end was not hooked to anything at all."
+    }
+  ],
+  "glossary": {
+    "mumbled": "spoke in a low, unclear voice",
+    "cable": "a strong metal string",
+    "nervous": "worried about what might happen",
+    "dangling": "hanging loosely"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Where did the wheel end up? Tap the sentence that tells you.",
+      "answer": "p1.s2"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Grandpa yelled at Dez about the nut.",
+      "answer": "no",
+      "evidence": "p3.s1",
+      "key_facts": [
+        "Grandpa did not yell"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Grandpa tell the story about the tree house?",
+      "choices": [
+        "He wanted to build one with Dez.",
+        "He wanted Dez to know that he makes mistakes, too.",
+        "He wanted to talk about the roses his grandma used to grow."
+      ],
+      "answer": 1,
+      "evidence": [
+        "p3.s4",
+        "p3.s6"
+      ],
+      "key_facts": [
+        "I forgot a nail",
+        "Ever since then, I check"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Harper's car cost one hundred dollars.",
+      "answer": "not_said",
+      "evidence": "p7"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The cable was \"dangling.\" What does dangling mean?",
+      "word": "dangling",
+      "choices": [
+        "shining in the sun",
+        "tied in a tight knot",
+        "hanging loosely"
+      ],
+      "answer": 2,
+      "evidence": [
+        "p8.s6",
+        "p8.s4"
+      ],
+      "key_facts": [
+        "not hooked to anything at all",
+        "cable was dangling"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? What do the clues tell you about Harper's car? Pick the one the clues point to.",
+      "choices": [
+        "Her brake will not work.",
+        "It is out of gas.",
+        "It will win the race."
+      ],
+      "answer": 0,
+      "evidence": [
+        "p8.s6",
+        "p8.s5"
+      ],
+      "key_facts": [
+        "not hooked to anything at all",
+        "hooked to the brake handle"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
+    }
+  ]
+}

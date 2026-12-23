@@ -57,7 +57,15 @@
         "In a small town by the sea in England"
       ],
       "answer": 2,
-      "evidence": "p1.s1"
+      "evidence": "p1.s1",
+      "key_facts": [
+        "small town by the sea"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "opposite",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -76,6 +84,10 @@
         "Joseph finds a strange skull.",
         "Mary digs out the whole skeleton.",
         "Mary finds a sea reptile with a long neck."
+      ],
+      "evidence": "p2.s3",
+      "key_facts": [
+        "father taught her"
       ]
     },
     {
@@ -92,7 +104,10 @@
       "skill": "comp.evidence",
       "statement": "Scientists always said that Mary found the fossils.",
       "answer": "no",
-      "evidence": "p5.s2"
+      "evidence": "p5.s2",
+      "key_facts": [
+        "often did not say"
+      ]
     },
     {
       "id": "q6",
@@ -106,7 +121,14 @@
         "covered with soft green grass"
       ],
       "answer": 0,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s2",
+        "p1.s3"
+      ],
+      "key_facts": [
+        "tall, crumbly cliffs",
+        "chunks of rock fell"
+      ]
     },
     {
       "id": "q7",
@@ -119,7 +141,19 @@
         "To get people to visit England"
       ],
       "answer": 1,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s1",
+        "p6.s1"
+      ],
+      "key_facts": [
+        "a girl named Mary Anning",
+        "people know her name"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     }
   ]
 }

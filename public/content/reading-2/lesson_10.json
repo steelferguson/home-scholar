@@ -52,7 +52,15 @@
         "brushing her teeth harder"
       ],
       "answer": 0,
-      "evidence": "p2.s1"
+      "evidence": "p2.s1",
+      "key_facts": [
+        "Try eating an apple"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -70,7 +78,10 @@
       "skill": "comp.evidence",
       "statement": "Maya's tooth came out when she bit the apple.",
       "answer": "no",
-      "evidence": "p2.s3"
+      "evidence": "p2.s3",
+      "key_facts": [
+        "stayed right where it was"
+      ]
     },
     {
       "id": "q4",
@@ -82,6 +93,10 @@
         "Maya tripped over her shoelace.",
         "Maya found her tooth in the grass.",
         "Maya put the tooth under her pillow."
+      ],
+      "evidence": "p2.s2",
+      "key_facts": [
+        "took a huge bite"
       ]
     },
     {
@@ -104,7 +119,14 @@
         "painted"
       ],
       "answer": 1,
-      "evidence": "p4"
+      "evidence": [
+        "p4.s5",
+        "p4.s4"
+      ],
+      "key_facts": [
+        "spotted something small",
+        "searched the grass"
+      ]
     }
   ]
 }

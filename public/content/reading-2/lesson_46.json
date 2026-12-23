@@ -52,7 +52,21 @@
         "Wind turbines are the very best way to make electricity."
       ],
       "answer": 0,
-      "evidence": "p5"
+      "evidence": [
+        "p5.s1",
+        "p1.s3",
+        "p5.s6"
+      ],
+      "key_facts": [
+        "Taking care of natural resources",
+        "that people use are called",
+        "When we use less"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -67,7 +81,14 @@
       "skill": "comp.evidence",
       "statement": "Oil can be replaced as fast as we use it.",
       "answer": "no",
-      "evidence": "p3.s4"
+      "evidence": [
+        "p3.s4",
+        "p3.s1"
+      ],
+      "key_facts": [
+        "it is gone",
+        "cannot be replaced"
+      ]
     },
     {
       "id": "q4",
@@ -75,7 +96,10 @@
       "skill": "comp.evidence",
       "statement": "Texas makes more electricity from wind than any other state.",
       "answer": "yes",
-      "evidence": "p2.s4"
+      "evidence": "p2.s4",
+      "key_facts": [
+        "electricity from wind"
+      ]
     },
     {
       "id": "q5",
@@ -88,7 +112,15 @@
         "one that can be replaced"
       ],
       "answer": 2,
-      "evidence": "p2.s2"
+      "evidence": "p2.s2",
+      "key_facts": [
+        "we can plant a new one"
+      ],
+      "why_wrong": [
+        "opposite",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -102,7 +134,10 @@
         "digging deep for oil and coal"
       ],
       "answer": 1,
-      "evidence": "p5"
+      "evidence": "p5.s1",
+      "key_facts": [
+        "is called conservation"
+      ]
     }
   ]
 }

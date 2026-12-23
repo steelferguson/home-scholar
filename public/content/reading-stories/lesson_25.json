@@ -1,0 +1,189 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Bong!",
+  "series": {
+    "title": "The Case of the Missing Bell",
+    "chapter": 5,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🔔",
+  "lexile_estimate": 625,
+  "word_count": 300,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "recap": {
+    "text": [
+      "The bell had a crack. Mr. Boone was afraid the town would throw it out, so he asked Mr. Tran to fix it in secret.",
+      "By Saturday, the bell was fixed. But Mr. Boone's truck had a flat tire, and the bell was too heavy for him to pull uphill. Ada saw forty kids waiting for the parade to start."
+    ],
+    "prediction": "The clues said the kids would pull the wagon.",
+    "came_true": "p2.s1",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "Why was Mr. Boone's truck no help?",
+        "choices": [
+          "It was out of gas.",
+          "It had a flat tire.",
+          "It was at the farm."
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "not_in_text",
+          null,
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "Who fixed the crack in the bell?",
+        "choices": [
+          "Mr. Tran",
+          "The mayor",
+          "Ms. Finch"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "wrong_part"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Luis was very fast. By nine forty, forty kids stood in front of the metal shop. \"We need your help,\" Ada told them. \"It is a secret, but only for twenty more minutes.\""
+    },
+    {
+      "id": "p2",
+      "text": "Forty kids grabbed the rope. \"Heave!\" yelled Luis. They leaned back and strained. The wagon did not move. \"Heave!\" he yelled again. The wheels went squeak. Then they began to turn."
+    },
+    {
+      "id": "p3",
+      "text": "Up Main Street they went, one step at a time. Squeak, squeak, squeak. People came out of the shops to look. The baker put down his tray and pushed from behind. Ms. Finch pushed, too. Even the man in the tie took off his jacket and helped."
+    },
+    {
+      "id": "p4",
+      "text": "They rolled into the square at two minutes before ten. The mayor's mouth fell open. \"Our bell!\" she said. \"Where has it been?\""
+    },
+    {
+      "id": "p5",
+      "text": "Everyone got quiet. Mr. Boone told them all of it. He told them about the clunk, and the crack, and the secret. \"I am sorry I did not tell you,\" he said. \"I was afraid you would not want an old, broken bell.\""
+    },
+    {
+      "id": "p6",
+      "text": "The mayor shook her head. \"Mr. Boone,\" she said, \"we would have helped you.\" The man in the tie blushed. \"I take back what I said about the loudspeaker,\" he said."
+    },
+    {
+      "id": "p7",
+      "text": "It took ten strong people to lift the bell into the tower. Mr. Boone picked up the rope. Then he stopped. He held it out to Ada and Luis. \"Detectives first,\" he said."
+    },
+    {
+      "id": "p8",
+      "text": "They pulled together. BONG! It echoed off the hills. Every dog in Button Creek began to howl. It was the best sound in the world."
+    },
+    {
+      "id": "p9",
+      "text": "That night, Ada wrote CASE CLOSED in her notebook. On the last page, she had taped a photo of a yellow raincoat with six red buttons. She had sewn on the last one herself."
+    }
+  ],
+  "glossary": {
+    "heave": "pull or lift with all your might",
+    "strained": "pulled as hard as they could",
+    "echoed": "bounced back again and again",
+    "blushed": "turned pink in the face"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why was Mr. Boone afraid to tell the town? Tap the sentence that tells you.",
+      "answer": "p5.s5"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The bell got to the square after ten o'clock.",
+      "answer": "no",
+      "evidence": "p4.s1",
+      "key_facts": [
+        "two minutes before ten"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "What did Mr. Boone mean by \"Detectives first\"?",
+      "choices": [
+        "Ada and Luis should go home.",
+        "Detectives always get to the square early.",
+        "Ada and Luis should ring the bell first."
+      ],
+      "answer": 2,
+      "evidence": [
+        "p7.s4",
+        "p8.s1"
+      ],
+      "key_facts": [
+        "He held it out to Ada and Luis",
+        "They pulled together"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The town had a big lunch after the bell rang.",
+      "answer": "not_said",
+      "evidence": "p8"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The man in the tie \"blushed.\" What does blushed mean?",
+      "word": "blushed",
+      "choices": [
+        "began to run",
+        "turned pink in the face",
+        "yelled loudly"
+      ],
+      "answer": 1,
+      "evidence": [
+        "p6.s5",
+        "p6.s4"
+      ],
+      "key_facts": [
+        "I take back what I said",
+        "in the tie blushed"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "Was it right for Mr. Boone to keep the bell a secret? Write one sentence that tells what you think and why."
+    }
+  ]
+}

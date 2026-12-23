@@ -111,6 +111,7 @@ export function shapeReport(raw, map) {
     firstTry: { correct: num(raw.reading.first_try?.correct), total: num(raw.reading.first_try?.total) },
     evidence: { correct: num(raw.reading.evidence?.correct), total: num(raw.reading.evidence?.total) },
     bySkill: Object.fromEntries(Object.entries(raw.reading.by_skill || {}).map(([id, v]) => [id, { correct: num(v?.correct), total: num(v?.total) }])),
+    slips: raw.reading.slips || null, // lib/readingSlips.js
   } : null
   return {
     weekStart: raw?.week_start, weekEnd: raw?.week_end, today: raw?.today,

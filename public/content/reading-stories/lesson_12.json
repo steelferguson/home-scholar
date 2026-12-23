@@ -1,0 +1,207 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "One Nut Too Many",
+  "series": {
+    "title": "The Great Bathtub Derby",
+    "chapter": 2,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🛁",
+  "lexile_estimate": 535,
+  "word_count": 284,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "Dez wanted to race in the Muddy Hill Soapbox Derby. The cars have no motors, and they need four wheels and a brake. Harper had a silver car from a store, but Dez had no car at all.",
+      "In Grandpa Joe's barn, they found a cart with four good wheels. Then Grandpa pulled on a dusty tarp. Something with metal feet was under it."
+    ],
+    "prediction": "The clues said there was a bathtub under the tarp.",
+    "came_true": "p1.s1",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did Harper's car look like?",
+        "choices": [
+          "Silver, with a real seat",
+          "Red, with a flag",
+          "Brown, with a broken door"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "wrong_part"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did Dez and Grandpa take from the garden cart?",
+        "choices": [
+          "A long rope and a bell",
+          "Four good wheels",
+          "A bell"
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "not_in_text",
+          null,
+          "not_in_text"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "It was a bathtub! It was white, with a little rust by the drain. \"Grandpa,\" said Dez, \"this is the best car I have ever seen.\""
+    },
+    {
+      "id": "p2",
+      "text": "They worked all week after school. First, they bolted two strong boards under the tub. Next, they put a wheel on each end of the boards. Grandpa tied a rope to the front board. If Dez pulled left, the tub would go left. If he pulled right, the tub would go right. That was how he would steer."
+    },
+    {
+      "id": "p3",
+      "text": "The brake was a thick stick with a piece of old tire on the end. When Dez pulled it, the tire rubbed on the ground."
+    },
+    {
+      "id": "p4",
+      "text": "Dez painted the tub green. He wrote THE PICKLE on the side. He added a rubber duck to the front, for luck."
+    },
+    {
+      "id": "p5",
+      "text": "On Thursday, Grandpa handed him a tin can. \"Here are the last nuts,\" he said. \"One big nut goes on each wheel. It keeps the wheel from rolling away. Turn each one as hard as you can.\" Then the phone rang, and Grandpa went inside."
+    },
+    {
+      "id": "p6",
+      "text": "Dez got to work. He was in a hurry. He wanted to test The Pickle before dinner. He put a nut on one wheel. A chicken walked by with a worm, and he stopped to look. Then he did two more. \"Done!\" he said. He put on his helmet and climbed in."
+    },
+    {
+      "id": "p7",
+      "text": "He pushed off at the top of the driveway. The Pickle began to roll. It went faster and faster. Dez pulled left, and it went left. \"It works!\" he yelled."
+    },
+    {
+      "id": "p8",
+      "text": "Then he heard something rattle in the tin can by his feet. He looked down. One big nut was still in there. The front wheel wobbled."
+    }
+  ],
+  "glossary": {
+    "bolted": "held on tight with metal screws",
+    "nut": "a small metal ring that holds a wheel on",
+    "steer": "make something go left or right",
+    "wobbled": "moved from side to side"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How does Dez make the tub go left? Tap the sentence that tells you.",
+      "answer": "p2.s5"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Dez put a rubber duck on his car.",
+      "answer": "yes",
+      "evidence": "p4.s3",
+      "key_facts": [
+        "added a rubber duck"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Dez miss one of the wheels?",
+      "choices": [
+        "He was in a hurry, and he got distracted.",
+        "Grandpa told him to stop.",
+        "The can did not have enough nuts."
+      ],
+      "answer": 0,
+      "evidence": [
+        "p6.s5",
+        "p6.s2"
+      ],
+      "key_facts": [
+        "A chicken walked by with a worm",
+        "He was in a hurry"
+      ],
+      "why_wrong": [
+        null,
+        "opposite",
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Grandpa was talking to Harper's mom on the phone.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The wheel \"wobbled.\" What does wobbled mean?",
+      "word": "wobbled",
+      "choices": [
+        "turned bright green",
+        "moved from side to side",
+        "stopped for good"
+      ],
+      "answer": 1,
+      "evidence": [
+        "p8.s4",
+        "p5.s4"
+      ],
+      "key_facts": [
+        "front wheel wobbled",
+        "keeps the wheel from rolling away"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? What will happen to The Pickle? Pick the one the clues point to.",
+      "choices": [
+        "It will win the race.",
+        "It will float in the pond.",
+        "A wheel will come off."
+      ],
+      "answer": 2,
+      "evidence": [
+        "p8.s3",
+        "p8.s4",
+        "p5.s4"
+      ],
+      "key_facts": [
+        "One big nut was still in there",
+        "front wheel wobbled",
+        "keeps the wheel from rolling away"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
+    }
+  ]
+}

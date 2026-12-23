@@ -1,0 +1,205 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Something Went Crunch",
+  "series": {
+    "title": "Camp Cattywampus",
+    "chapter": 2,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🏕️",
+  "lexile_estimate": 495,
+  "word_count": 251,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "Gus and his cousin Bo went camping with Uncle Ray. Uncle Ray's checklist flew out the truck window. Then he found out that the tent poles were still in his garage!",
+      "Bo said the camp was cattywampus, which means crooked and mixed up. The sun was going down. Uncle Ray looked at two trees and a rope, and he smiled."
+    ],
+    "prediction": "The clues said Uncle Ray would use the rope and the trees.",
+    "came_true": "p1.s1",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did Uncle Ray forget?",
+        "choices": [
+          "The tent",
+          "The tent poles",
+          "The truck keys"
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "wrong_part",
+          null,
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What does cattywampus mean?",
+        "choices": [
+          "Very quiet",
+          "Full of cats",
+          "Crooked and mixed up"
+        ],
+        "answer": 2,
+        "why_wrong": [
+          "not_in_text",
+          "not_in_text",
+          null
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Uncle Ray tied the long rope from one tree to the other. Then we hung the tent over it. It worked! The tent sagged in the middle, and one side was higher than the other. But it had a roof and a door."
+    },
+    {
+      "id": "p2",
+      "text": "\"It is perfect,\" said Uncle Ray. \"It is cattywampus,\" said Bo."
+    },
+    {
+      "id": "p3",
+      "text": "We cooked hot dogs over the fire. Mine fell in the dirt, so I had a bun with mustard. For dessert, we had one big bag of peanut butter cookies. Aunt Lou had baked them for us. We ate two each. Uncle Ray put the bag down on a log. \"We will save the rest for tomorrow,\" he said."
+    },
+    {
+      "id": "p4",
+      "text": "Then we crawled into the tent. It was pitch dark. The river made a soft, rushing sound. I could hear Bo breathing through his mouth."
+    },
+    {
+      "id": "p5",
+      "text": "I was almost asleep when I heard it. Crunch."
+    },
+    {
+      "id": "p6",
+      "text": "I opened my eyes. \"Bo,\" I whispered, \"are you eating?\" \"No,\" Bo whispered back. \"Are you?\""
+    },
+    {
+      "id": "p7",
+      "text": "Crunch, crunch. It came from outside. Uncle Ray was still snoring, so it was not him. I felt around for my flashlight. My heart was going fast."
+    },
+    {
+      "id": "p8",
+      "text": "Then we heard little feet on dry leaves. Something went rip. Something dragged across the ground. There was a funny sound, too, like two small voices arguing. Chitter, chitter, chirr."
+    },
+    {
+      "id": "p9",
+      "text": "\"I think it has friends,\" Bo said. We found the flashlight at the bottom of my sleeping bag. I held it. Bo held the zipper. \"On three,\" I said. \"One. Two.\""
+    }
+  ],
+  "glossary": {
+    "sagged": "hung down in the middle",
+    "pitch dark": "with no light at all",
+    "flashlight": "a small light you hold",
+    "snoring": "making a loud noise in your sleep"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Where did Uncle Ray leave the cookies? Tap the sentence that tells you.",
+      "answer": "p3.s6"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Gus had a bun with no hot dog in it.",
+      "answer": "yes",
+      "evidence": "p3.s2",
+      "key_facts": [
+        "Mine fell in the dirt"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "How did Gus feel when he heard the crunching?",
+      "choices": [
+        "Hungry for another cookie",
+        "A little scared",
+        "Angry at Bo"
+      ],
+      "answer": 1,
+      "evidence": "p7.s5",
+      "key_facts": [
+        "My heart was going fast"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "It rained during the night.",
+      "answer": "not_said",
+      "evidence": "p4"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The tent \"sagged\" in the middle. What does sagged mean?",
+      "word": "sagged",
+      "choices": [
+        "hung down low",
+        "caught on fire",
+        "stood up straight"
+      ],
+      "answer": 0,
+      "evidence": "p1.s4",
+      "key_facts": [
+        "one side was higher"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? What is making the noise? Pick the one the clues point to.",
+      "choices": [
+        "Uncle Ray is eating a snack in his sleep.",
+        "Some animals are eating the cookies.",
+        "Aunt Lou came to visit."
+      ],
+      "answer": 1,
+      "evidence": [
+        "p8.s1",
+        "p3.s6",
+        "p8.s2",
+        "p8.s4"
+      ],
+      "key_facts": [
+        "little feet on dry leaves",
+        "put the bag down on a log",
+        "Something went rip",
+        "like two small voices"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        null,
+        "not_in_text"
+      ]
+    }
+  ]
+}

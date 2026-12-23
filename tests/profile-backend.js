@@ -7,10 +7,12 @@ import { engagementRpc, workItemsFrom } from './fixtures/engagement'
 import { reportRpc } from './fixtures/report'
 import { wordTapRpc } from './fixtures/word-taps'
 import { checkpointRpc } from './fixtures/checkpoint'
+import { photoRpc, photoStorage } from './fixtures/paper-photos'
 const user = { id: 'family', email: 'parent@example.test' }
 const initial = [{ id: 'zinc', free_choice_profiles: { profile_id: 'zinc' }, user_id: 'family', name: 'Zinc', role: 'child' }, { id: 'rush', user_id: 'family', name: 'Rush', role: 'child' }, { id: 'parent', user_id: 'family', name: 'Parent', role: 'parent' }]
 const listeners = new Set()
 export const supabase = {
+  storage: photoStorage, // scripts/setup_paper_photos.sql
   auth: {
     getSession: async () => ({ data: { session: { user } } }),
     onAuthStateChange: fn => { listeners.add(fn); return { data: { subscription: { unsubscribe: () => listeners.delete(fn) } } } },
@@ -44,6 +46,8 @@ export const supabase = {
     // Engagement RPCs mirror scripts/setup_engagement.sql (tests/fixtures/engagement.js).
     const tapped = wordTapRpc(name, args) // scripts/setup_word_taps.sql
     if (tapped) return tapped
+    const photographed = photoRpc(name, args) // scripts/setup_paper_photos.sql
+    if (photographed) return photographed
     const engaged = engagementRpc(name, args)
     if (engaged) return engaged
     const checked = checkpointRpc(name, args)

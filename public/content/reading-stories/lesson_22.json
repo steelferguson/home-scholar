@@ -1,0 +1,216 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Squeak, Squeak, Squeak",
+  "series": {
+    "title": "The Case of the Missing Bell",
+    "chapter": 2,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🔔",
+  "lexile_estimate": 610,
+  "word_count": 285,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "The big bell in Button Creek was gone! It was needed for Founders Day on Saturday. A man said the town should get a loudspeaker, but Mr. Boone said that was not the same.",
+      "Ada and Luis looked for clues. They found two thin tracks in the mud and a red button. The tracks went toward the library."
+    ],
+    "prediction": "The clues said Ada and Luis would follow the tracks.",
+    "came_true": "p1.s1",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What day is Founders Day?",
+        "choices": [
+          "Tuesday",
+          "Saturday",
+          "Monday"
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "not_in_text",
+          null,
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did Ada put in her pocket?",
+        "choices": [
+          "A red button",
+          "A key",
+          "A bit of rope"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "wrong_part"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Ada and Luis followed the tracks to the back door of the library. Ms. Finch, the librarian, was there. She was pushing a cart full of books."
+    },
+    {
+      "id": "p2",
+      "text": "\"A cart!\" whispered Luis. \"She is our first suspect.\" He got down on his hands and knees and looked at the wheels. They were fat and soft. The tracks in the mud were thin. \"It was not her cart,\" he said. He crossed out her name in the notebook."
+    },
+    {
+      "id": "p3",
+      "text": "\"Did you see anything strange this morning?\" Ada asked."
+    },
+    {
+      "id": "p4",
+      "text": "\"I did not see much,\" said Ms. Finch. \"It was six o'clock, and it was still dark. But I heard something. Squeak, squeak, squeak. I looked out the window. Somebody was pulling a wagon down the street. There was something big in it, under a blanket.\""
+    },
+    {
+      "id": "p5",
+      "text": "\"Who was it?\" asked Luis. \"I could not see a face,\" said Ms. Finch. \"But I saw a long yellow raincoat.\""
+    },
+    {
+      "id": "p6",
+      "text": "Ada wrote it all down. Wagon. Squeak. Yellow raincoat. \"Good work,\" said Luis. \"Now we just have to look at every raincoat in town.\""
+    },
+    {
+      "id": "p7",
+      "text": "But it was time for school, so they had to run. They were eleven minutes late. Without the bell, half the class was late, too."
+    },
+    {
+      "id": "p8",
+      "text": "At lunch, Luis spilled his milk. He went down the hall to get a mop. Ada heard him call her name in a loud whisper. \"Ada! Come here! Hurry!\""
+    },
+    {
+      "id": "p9",
+      "text": "She ran to him. He was standing by the mop closet. On a hook inside hung a long yellow raincoat. It had mud on the bottom. It had five red buttons down the front, and a bit of loose thread where one was missing. Above the hook was a small sign. It said MR. BOONE."
+    }
+  ],
+  "glossary": {
+    "librarian": "a person who works in a library",
+    "wagon": "a cart with four wheels",
+    "suspect": "a person who may have done it",
+    "missing": "not there"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How did Luis know the tracks did not come from Ms. Finch's cart? Tap a sentence that tells you.",
+      "answer": [
+        "p2.s4",
+        "p2.s5"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Ms. Finch heard a squeaking sound.",
+      "answer": "yes",
+      "evidence": [
+        "p4.s3",
+        "p4.s4"
+      ],
+      "key_facts": [
+        "But I heard something",
+        "Squeak, squeak, squeak"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "What was most likely under the blanket?",
+      "choices": [
+        "A pile of library books",
+        "A sleeping dog",
+        "The bell"
+      ],
+      "answer": 2,
+      "evidence": "p4.s7",
+      "key_facts": [
+        "There was something big in it"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "not_in_text",
+        null
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mr. Boone's wagon is painted red.",
+      "answer": "not_said",
+      "evidence": "p4"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Luis called Ms. Finch a \"suspect.\" What is a suspect?",
+      "word": "suspect",
+      "choices": [
+        "a person who may have done it",
+        "a person who reads a lot",
+        "a person who was hurt and needs help"
+      ],
+      "answer": 0,
+      "evidence": [
+        "p2.s2",
+        "p2.s7"
+      ],
+      "key_facts": [
+        "our first suspect",
+        "crossed out her name"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? Who took the bell? Pick the one the clues point to.",
+      "choices": [
+        "The mayor",
+        "Mr. Boone",
+        "Ms. Finch"
+      ],
+      "answer": 1,
+      "evidence": [
+        "p9.s5",
+        "p9.s7",
+        "p9.s3",
+        "p9.s4"
+      ],
+      "key_facts": [
+        "loose thread where one was missing",
+        "It said MR. BOONE",
+        "inside hung a long yellow raincoat",
+        "had mud on the bottom"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "opposite"
+      ]
+    }
+  ]
+}

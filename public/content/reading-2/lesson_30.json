@@ -53,7 +53,16 @@
       "skill": "comp.evidence",
       "statement": "Shooting stars are big, bright stars falling to Earth.",
       "answer": "no",
-      "evidence": "p3.s4"
+      "evidence": [
+        "p3.s4",
+        "p3.s5",
+        "p3.s7"
+      ],
+      "key_facts": [
+        "not really stars at all",
+        "tiny bits of space rock",
+        "smaller than a grain of sand"
+      ]
     },
     {
       "id": "q3",
@@ -66,7 +75,19 @@
         "The field was closer to the sky."
       ],
       "answer": 1,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s1",
+        "p2.s5"
+      ],
+      "key_facts": [
+        "far from the city lights",
+        "used to the dark"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q4",
@@ -79,6 +100,10 @@
         "Caleb yelled, \"A shooting star!\"",
         "They counted thirty-one shooting stars.",
         "Caleb fell asleep in the car."
+      ],
+      "evidence": "p1.s1",
+      "key_facts": [
+        "woke her up"
       ]
     },
     {
@@ -93,7 +118,10 @@
         "a long, thin line"
       ],
       "answer": 2,
-      "evidence": "p3"
+      "evidence": "p3.s1",
+      "key_facts": [
+        "streak of light zipped"
+      ]
     },
     {
       "id": "q6",

@@ -1,14 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
+import { useKeepLesson, useSavedLesson } from '../../hooks/useLessonMemory'
+import { fingerprint } from '../../lib/lessonMemory'
 import EarnedBanner from '../wallet/EarnedBanner'
+import WelcomeBack from '../kid/WelcomeBack'
 import SkillDisplay, { AnswerBox, ChoicePicture } from './SkillDisplay'
 import { INLINE_ANSWER } from './kinds'
 import { NumberPad, TimePad, ChoicePad, ComparePad, OrderPad } from './Inputs'
 import { SKILLS, skillLabel, answerLabel } from '../../lib/mathgen/index.js'
 import { lessonEntries } from '../../lib/mathgen/lesson.js'
-import { buildSkillSet, createSkillSession } from '../../lib/mathgen/session.js'
+import { buildSkillSet, createSkillSession, restoreSkillSession } from '../../lib/mathgen/session.js'
 import { clockText, cents } from '../../lib/mathgen/item.js'
 import { canSpeak, speakEnglish } from '../../lib/speech'
+import { feelAnswer, feel } from '../../lib/feedback'
+import SoundToggle from '../kid/SoundToggle'
 
 const shell = 'min-h-screen bg-gradient-to-b from-emerald-400 to-teal-700 text-white flex flex-col'
 const CHEER_MS = 700
@@ -22,15 +27,21 @@ const CHEER_MS = 700
 //   content      the skill_practice JSON ({ skill, level, questions } or { skills: [...] })
 //   title        optional heading (defaults to content.title)
 //   onExit()     leave the lesson
-//   onFinish(summary) -> Promise<earned | null>  pay and save; throw to offer a retry
+//   onFinish(summary, { again }) -> Promise<earned | null>  pay and save; throw to offer a retry
+//                again: he finished before and only paying was missing, so do not report twice
 //   waitForSave  block leaving while onFinish runs (daily plan, free choice)
 //   allowReplay  offer "Play again" on the results screen
+//   memoryKey    where to keep an unfinished set (lib/lessonMemory.js); none = not kept
 //   seedBase     fixes the first round's problems (preview and tests); random otherwise
-export default function SkillPractice({ content, title, onExit, onFinish, waitForSave = false, allowReplay = true, seedBase }) {
+export default function SkillPractice({ content, title, onExit, onFinish, waitForSave = false, allowReplay = true, seedBase, memoryKey = null }) {
+  const saved = useSavedLesson(memoryKey)
+  const [fits] = useState(() => fingerprint(content))
   const [round, setRound] = useState(0)
-  const [firstSeed] = useState(() => (Number.isInteger(seedBase) ? seedBase : Math.floor(Math.random() * 1e6)))
+  // The set he left: its seed deals the same problems, then his answers go back in.
+  const [kept] = useState(() => (saved?.fits === fits && Number.isInteger(saved.seed) ? restoreSkillSession(buildSkillSet(content, saved.seed), saved.session) : null))
+  const [firstSeed] = useState(() => (kept ? saved.seed : Number.isInteger(seedBase) ? seedBase : Math.floor(Math.random() * 1e6)))
   // A fresh set and session per round ("Play again" bumps round).
-  const session = useMemo(() => createSkillSession(buildSkillSet(content, firstSeed + round)), [content, firstSeed, round])
+  const session = useMemo(() => (round === 0 && kept) || createSkillSession(buildSkillSet(content, firstSeed + round)), [content, firstSeed, round, kept])
   const [screen, setScreen] = useState('intro') // intro | practice | results
   const [, setTick] = useState(0) // the session object mutates; bump to re-render
   const [feedback, setFeedback] = useState(null) // { item, correct, willReturn, response }
@@ -43,25 +54,35 @@ export default function SkillPractice({ content, title, onExit, onFinish, waitFo
   const { ready } = lessonEntries(content || {})
   const icon = ready.length === 1 ? SKILLS[ready[0].skill].icon : '🧮'
 
-  const finish = async (result) => {
+  useKeepLesson(memoryKey, () => {
+    if (!session.total || screen === 'intro') return undefined
+    if (save.status === 'done') return null
+    return { fits, seed: firstSeed + round, session: session.snapshot(), sent: screen === 'results' }
+  })
+
+  const finish = async (result, again = false) => {
     setSave({ status: 'saving', earned: null })
-    try { setSave({ status: 'done', earned: (await onFinish?.(result)) ?? null }) }
+    try { setSave({ status: 'done', earned: (await onFinish?.(result, { again })) ?? null }) }
     catch { setSave({ status: 'error', earned: null }) }
   }
   const advance = () => {
     clearTimeout(timer.current)
     setFeedback(null); setTick((t) => t + 1)
-    if (session.done) {
-      const result = session.summary()
-      setSummary(result); setScreen('results')
-      confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } })
-      finish(result)
-    }
+    if (session.done) toResults()
   }
+  const toResults = (again = false) => {
+    const result = session.summary()
+    setSummary(result); setScreen('results')
+    if (!again) feel('complete') // he heard it the first time
+    confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } })
+    finish(result, again)
+  }
+  const startOver = () => { session.restart(); setScreen('practice') }
   const respond = (response) => {
     if (feedback || session.done) return
     const outcome = session.answer(response)
     if (!outcome) return
+    feelAnswer(outcome.correct)
     setFeedback({ ...outcome, response })
     if (outcome.correct) timer.current = setTimeout(advance, CHEER_MS)
   }
@@ -89,8 +110,12 @@ export default function SkillPractice({ content, title, onExit, onFinish, waitFo
     <div className="flex-1 flex flex-col items-center justify-center gap-6 px-6 text-center">
       <p className="text-6xl" aria-hidden="true">{icon}</p>
       <h1 className="text-4xl font-extrabold">{heading}</h1>
-      <p className="text-xl opacity-90">{session.total} questions. Take your time and check your work.</p>
-      <button type="button" onClick={() => setScreen('practice')} className="bg-yellow-300 text-teal-900 text-2xl font-extrabold rounded-full px-12 py-4 shadow-lg">Start</button>
+      {session.started
+        ? <WelcomeBack at={session.answered + 1} total={session.total} finished={session.done} onKeep={() => (session.done ? toResults(saved.sent) : setScreen('practice'))} onStartOver={startOver} />
+        : <>
+          <p className="text-xl opacity-90">{session.total} questions. Take your time and check your work.</p>
+          <button type="button" onClick={() => setScreen('practice')} className="bg-yellow-300 text-teal-900 text-2xl font-extrabold rounded-full px-12 py-4 shadow-lg">Start</button>
+        </>}
     </div>
   </div>
 
@@ -129,6 +154,7 @@ export default function SkillPractice({ content, title, onExit, onFinish, waitFo
         <div className="h-full bg-yellow-300 transition-all" style={{ width: `${(progress / session.total) * 100}%` }} />
       </div>
       <span className="text-lg font-bold tabular-nums">{progress} / {session.total}</span>
+      <SoundToggle onDark />
     </div>
     {/* Keyed by item id and attempt, so input state never leaks between problems. */}
     <Problem key={`${round}-${item.id}-${session.returning && !feedback ? 'again' : 'first'}`} item={item} feedback={feedback} returning={session.returning && !feedback} onRespond={respond} onNext={advance} />

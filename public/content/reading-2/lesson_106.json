@@ -61,7 +61,15 @@
         "At a school fair"
       ],
       "answer": 1,
-      "evidence": "p1.s1"
+      "evidence": "p1.s1",
+      "key_facts": [
+        "State Fair of Texas opens"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -81,7 +89,15 @@
         "Scared"
       ],
       "answer": 2,
-      "evidence": "p4.s5"
+      "evidence": "p4.s5",
+      "key_facts": [
+        "Her heart thumped"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q4",
@@ -94,7 +110,15 @@
         "Ray would ride the Ferris wheel."
       ],
       "answer": 0,
-      "evidence": "p2.s3"
+      "evidence": "p2.s3",
+      "key_facts": [
+        "If you ever get lost"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -110,7 +134,10 @@
       "skill": "comp.evidence",
       "statement": "Jada waited by Big Tex's boots.",
       "answer": "yes",
-      "evidence": "p6.s1"
+      "evidence": "p6.s1",
+      "key_facts": [
+        "stood by his huge boots"
+      ]
     },
     {
       "id": "q7",
@@ -124,7 +151,14 @@
         "people you do not know"
       ],
       "answer": 2,
-      "evidence": "p4"
+      "evidence": [
+        "p4.s4",
+        "p2.s2"
+      ],
+      "key_facts": [
+        "legs of strangers",
+        "very crowded"
+      ]
     }
   ]
 }

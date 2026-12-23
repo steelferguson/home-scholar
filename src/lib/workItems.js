@@ -8,8 +8,10 @@
 // work_items contract (what any feature may insert, e.g. a reading log):
 //   profile_id  uuid   the child profile (required)
 //   lesson_id   uuid   the lesson it came from, or null
-//   kind        'writing' | 'short_response' | 'reading_log' | 'investigation'
-//               ('investigation' needs scripts/setup_investigation_log.sql)
+//   id          uuid   optional: chosen by the app when photos will follow
+//   kind        'writing' | 'short_response' | 'reading_log' | 'investigation' | 'paper'
+//               ('investigation' needs scripts/setup_investigation_log.sql,
+//               'paper' scripts/setup_paper_photos.sql)
 //   mode        'typed' | 'paper'
 //   title       text   short heading for the parent (<= 200)
 //   prompt      text   what the child was asked (<= 2000), or null
@@ -19,14 +21,18 @@
 //   skill       text   the skill map id the piece practices (write.story), or null
 // Inserts must leave reviewed_at, sticker, parent_note, source_id and the
 // rating columns empty; only the review and rating functions set them.
+// Photos of paper work (the `photos` column) are attached afterwards by
+// src/lib/photoOutbox.js.
 //
 // Rating (scripts/setup_review_rating.sql): a parent may rate a reviewed piece
 // Got it / Getting there / Needs help on its skill. rate_work_item() turns the
 // rating into one mastery result (RATING_ATTEMPTS questions, `correct` right),
 // once per work item: rating again replaces that result instead of adding one.
 
+import { cleanPhotos } from './paperPhotos.js'
+
 export const STICKERS = ['🌟', '🏆', '😂', '❤️', '🚀', '👍', '🧠', '🎨']
-export const KINDS = ['writing', 'short_response', 'reading_log', 'investigation']
+export const KINDS = ['writing', 'short_response', 'reading_log', 'investigation', 'paper']
 export const MAX_NOTE = 500
 export const RATING_ATTEMPTS = 4
 export const RATINGS = [
@@ -40,6 +46,7 @@ const isMissingColumn = error => Boolean(error) && (error.code === '42703' || er
 const isMissingTable = error => Boolean(error) && (error.code === '42P01' || error.code === 'PGRST205' || /does not exist|schema cache/i.test(error.message || ''))
 
 // Insert one work item. Returns true when saved, false otherwise (never throws).
+// With an `id`, saving the same row again counts as saved.
 export async function saveWorkItem(client, row) {
   if (!client || !row?.profile_id) return false
   try {
@@ -50,6 +57,7 @@ export async function saveWorkItem(client, row) {
       title: row.title ?? null, prompt: row.prompt ?? null, body: row.body ?? null,
       planner: row.planner ?? [], checklist: row.checklist ?? [],
     }
+    if (row.id) insert.id = row.id
     if (typeof row.skill === 'string' && SKILL_ID.test(row.skill)) insert.skill = row.skill
     let { error } = await client.from('work_items').insert(insert)
     // A database without the skill column (setup_review.sql not re-run yet)
@@ -58,7 +66,7 @@ export async function saveWorkItem(client, row) {
       delete insert.skill
       ;({ error } = await client.from('work_items').insert(insert))
     }
-    return !error
+    return !error || Boolean(row.id && error.code === '23505')
   } catch { return false }
 }
 
@@ -82,6 +90,7 @@ export function mergeQueue(workItems = [], responses = [], prompts = {}, skills 
       details: w.planner && typeof w.planner === 'object' && !Array.isArray(w.planner) ? w.planner : null, // reading_log: { minutes, stars }
       createdAt: w.created_at, reviewedAt: w.reviewed_at || null, sticker: w.sticker || null, note: w.parent_note || '',
       skill: w.rating_skill || w.skill || null, rating: w.rating || null, workItemId: w.id,
+      photos: cleanPhotos(w.photos),
     })
   }
   for (const r of responses) {
@@ -91,7 +100,7 @@ export function mergeQueue(workItems = [], responses = [], prompts = {}, skills 
       key: `r:${r.id}`, source: 'reading_response', id: r.id, profileId: r.profile_id, lessonId: r.lesson_id,
       kind: 'short_response', mode: 'typed', title: r.lessons?.title || 'Reading answer',
       prompt: prompts[`${r.lesson_id}:${r.question_id}`] || '', body: r.response,
-      planner: [], checklist: [],
+      planner: [], checklist: [], photos: [],
       createdAt: r.created_at, reviewedAt: review?.reviewed_at || null, sticker: review?.sticker || null, note: review?.parent_note || '',
       skill: review?.rating_skill || skills[`${r.lesson_id}:${r.question_id}`] || null, rating: review?.rating || null, workItemId: review?.id || null,
     })
@@ -131,12 +140,12 @@ const defaultFetchJson = url => fetch(url).then(res => (res.ok ? res.json() : nu
 
 // Everything the parent queue shows for these child profiles.
 // Returns { items, missing } where missing is true when work_items is not set up.
-export async function loadReviewQueue(client, profileIds, fetchJson = defaultFetchJson) {
+export async function loadReviewQueue(client, profileIds, fetchJson = defaultFetchJson, limit = 300) {
   if (!client || !profileIds?.length) return { items: [], missing: false }
   let workItems = [], responses = [], missing = false
   try {
     const { data, error } = await client.from('work_items').select('*').in('profile_id', profileIds)
-      .order('created_at', { ascending: false }).limit(300)
+      .order('created_at', { ascending: false }).limit(limit)
     if (error) { if (isMissingTable(error)) missing = true; else throw error }
     workItems = data || []
   } catch (error) { if (isMissingTable(error)) missing = true; else throw error }
@@ -144,7 +153,7 @@ export async function loadReviewQueue(client, profileIds, fetchJson = defaultFet
     const { data, error } = await client.from('reading_responses')
       .select('id,profile_id,lesson_id,question_id,response,created_at,lessons(title,content_url)')
       .in('profile_id', profileIds).eq('question_type', 'short_response')
-      .order('created_at', { ascending: false }).limit(300)
+      .order('created_at', { ascending: false }).limit(limit)
     if (!error) responses = data || []
   } catch { /* reading not set up yet: no short responses */ }
   const skills = {}

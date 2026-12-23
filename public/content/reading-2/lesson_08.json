@@ -51,7 +51,19 @@
         "Always save extra food for the winter."
       ],
       "answer": 0,
-      "evidence": "p5.s4"
+      "evidence": [
+        "p5.s4",
+        "p3.s5"
+      ],
+      "key_facts": [
+        "when everyone shares a little",
+        "I can spare a little"
+      ],
+      "why_wrong": [
+        null,
+        "opposite",
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -66,7 +78,10 @@
       "skill": "comp.evidence",
       "statement": "The baker brought onions.",
       "answer": "yes",
-      "evidence": "p3.s3"
+      "evidence": "p3.s3",
+      "key_facts": [
+        "brought some onions"
+      ]
     },
     {
       "id": "q4",
@@ -88,7 +103,10 @@
         "wanting to find out something"
       ],
       "answer": 2,
-      "evidence": "p2"
+      "evidence": "p2.s4",
+      "key_facts": [
+        "asked a curious girl"
+      ]
     },
     {
       "id": "q6",

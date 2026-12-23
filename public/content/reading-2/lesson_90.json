@@ -66,7 +66,10 @@
       "skill": "comp.evidence",
       "statement": "Wyatt could not read the third-grade page, so he gave up.",
       "answer": "no",
-      "evidence": "p4.s8"
+      "evidence": "p4.s8",
+      "key_facts": [
+        "read the whole page"
+      ]
     },
     {
       "id": "q3",
@@ -87,7 +90,21 @@
         "He thought her spelling was right."
       ],
       "answer": 1,
-      "evidence": "p6.s4"
+      "evidence": [
+        "p6.s5",
+        "p6.s6",
+        "p6.s4"
+      ],
+      "key_facts": [
+        "Thanks, Rosie",
+        "I love it",
+        "did not tell her"
+      ],
+      "why_wrong": [
+        "opposite",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -100,7 +117,15 @@
         "He felt worried and happy at once."
       ],
       "answer": 2,
-      "evidence": "p5.s2"
+      "evidence": "p5.s2",
+      "key_facts": [
+        "a little nervous and a little excited"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -114,7 +139,14 @@
         "a story to read aloud"
       ],
       "answer": 0,
-      "evidence": "p4"
+      "evidence": [
+        "p4.s2",
+        "p4.s5"
+      ],
+      "key_facts": [
+        "Here is a challenge",
+        "Third grade sounded big"
+      ]
     },
     {
       "id": "q7",

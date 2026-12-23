@@ -64,6 +64,7 @@
       ],
       "answer": 1,
       "explain": "No tens, so a 0 holds the tens place.",
+      "hint": "Go in order: hundreds, tens, ones. A 0 has to hold the empty place.",
       "skill": "pv.read",
       "say": "Which number is 4 hundreds, 0 tens, 6 ones?"
     },
@@ -94,6 +95,7 @@
       "question": "In 582, the 8 means 8 tens. How much is 8 tens?",
       "answer": 80,
       "explain": "8 tens is 80.",
+      "hint": "Count by tens, 8 times: 10, 20, 30, and keep going.",
       "skill": "pv.read",
       "big": "582",
       "say": "In 582, the 8 means 8 tens. How much is 8 tens?"
@@ -103,6 +105,7 @@
       "question": "How many hundreds are in 900?",
       "answer": 9,
       "explain": "900 is 9 hundreds.",
+      "hint": "Look at the first digit. It tells how many hundreds.",
       "skill": "pv.read",
       "say": "How many hundreds are in 900?"
     },
@@ -116,6 +119,7 @@
       ],
       "answer": 0,
       "explain": "Hundreds first: 6, then 2 tens, then 9 ones.",
+      "hint": "Write the hundreds digit first, then the tens, then the ones.",
       "skill": "pv.read",
       "say": "What is 6 hundreds, 2 tens, 9 ones?"
     },

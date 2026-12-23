@@ -58,7 +58,21 @@
         "Why some leaves change color in the fall"
       ],
       "answer": 2,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s2",
+        "p1.s1",
+        "p1.s4"
+      ],
+      "key_facts": [
+        "green leaves turn yellow",
+        "some trees put on a show",
+        "Why does this happen"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "too_small",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -81,7 +95,19 @@
         "Letting Go"
       ],
       "answer": 1,
-      "evidence": "p4.s1"
+      "evidence": [
+        "p4.s1",
+        "p4.s3"
+      ],
+      "key_facts": [
+        "Red Is New",
+        "make these colors new"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        null,
+        "wrong_part"
+      ]
     },
     {
       "id": "q4",
@@ -89,7 +115,10 @@
       "skill": "comp.evidence",
       "statement": "Trees make the yellow color new each fall.",
       "answer": "no",
-      "evidence": "p3.s5"
+      "evidence": "p3.s5",
+      "key_facts": [
+        "in the leaf all along"
+      ]
     },
     {
       "id": "q5",
@@ -111,7 +140,10 @@
         "falls down fast from a tree"
       ],
       "answer": 0,
-      "evidence": "p3"
+      "evidence": "p3.s4",
+      "key_facts": [
+        "the green fades away"
+      ]
     },
     {
       "id": "q7",
@@ -124,7 +156,15 @@
         "Still all green"
       ],
       "answer": 1,
-      "evidence": "p4.s4"
+      "evidence": "p4.s4",
+      "key_facts": [
+        "make the brightest reds"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "opposite"
+      ]
     }
   ]
 }

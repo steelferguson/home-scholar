@@ -60,7 +60,19 @@
         "It tells how long that part is."
       ],
       "answer": 0,
-      "evidence": "p4"
+      "evidence": [
+        "p4.s2",
+        "p4.s3"
+      ],
+      "key_facts": [
+        "The state bird is",
+        "can copy the songs"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -75,7 +87,10 @@
       "skill": "comp.evidence",
       "statement": "Texas has only one state mammal.",
       "answer": "no",
-      "evidence": "p6.s2"
+      "evidence": "p6.s2",
+      "key_facts": [
+        "has three state mammals"
+      ]
     },
     {
       "id": "q4",
@@ -96,7 +111,15 @@
         "It is the shortest word lawmakers knew."
       ],
       "answer": 1,
-      "evidence": "p7.s4"
+      "evidence": "p7.s4",
+      "key_facts": [
+        "a word in the Caddo language"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",
@@ -110,7 +133,14 @@
         "a flag with stars and stripes on it"
       ],
       "answer": 0,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s1",
+        "p1.s2"
+      ],
+      "key_facts": [
+        "stands for something else",
+        "can stand for love"
+      ]
     }
   ]
 }

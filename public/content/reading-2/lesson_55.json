@@ -77,7 +77,10 @@
       "skill": "comp.evidence",
       "statement": "Barn owls hoot.",
       "answer": "no",
-      "evidence": "p10.s1"
+      "evidence": "p10.s1",
+      "key_facts": [
+        "a barn owl doesn't hoot"
+      ]
     },
     {
       "id": "q3",
@@ -98,7 +101,19 @@
         "It was not afraid of owls."
       ],
       "answer": 1,
-      "evidence": "p6.s2"
+      "evidence": [
+        "p6.s2",
+        "p6.s3"
+      ],
+      "key_facts": [
+        "doesn't hear a thing",
+        "without a sound"
+      ],
+      "why_wrong": [
+        "opposite",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -111,7 +126,19 @@
         "snow and below"
       ],
       "answer": 2,
-      "evidence": "p2"
+      "evidence": [
+        "p3.s1",
+        "p3.s2"
+      ],
+      "key_facts": [
+        "as white as winter snow",
+        "the grass below"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "wrong_part",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -125,7 +152,14 @@
         "a seed that a mouse eats"
       ],
       "answer": 0,
-      "evidence": "p8"
+      "evidence": [
+        "p8.s2",
+        "p8.s1"
+      ],
+      "key_facts": [
+        "coughs up a lump",
+        "fur and bones and all"
+      ]
     }
   ]
 }

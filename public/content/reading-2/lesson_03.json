@@ -52,7 +52,15 @@
         "Even a small friend can be a big help."
       ],
       "answer": 2,
-      "evidence": "p5.s3"
+      "evidence": "p5.s3",
+      "key_facts": [
+        "a little friend can be a big help"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "too_small",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -70,7 +78,10 @@
       "skill": "comp.evidence",
       "statement": "The mouse used her teeth to chew the ropes.",
       "answer": "yes",
-      "evidence": "p4.s2"
+      "evidence": "p4.s2",
+      "key_facts": [
+        "with her sharp teeth"
+      ]
     },
     {
       "id": "q4",
@@ -82,6 +93,10 @@
         "The lion let the mouse go.",
         "The lion got caught in a net.",
         "The mouse chewed a hole in the net."
+      ],
+      "evidence": "p1.s2",
+      "key_facts": [
+        "ran right across the lion's nose"
       ]
     },
     {
@@ -96,7 +111,14 @@
         "climbed up into a tall tree"
       ],
       "answer": 1,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s5",
+        "p1.s2"
+      ],
+      "key_facts": [
+        "scurried away",
+        "in a hurry"
+      ]
     },
     {
       "id": "q6",

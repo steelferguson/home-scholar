@@ -54,7 +54,21 @@
         "How to find bats at night"
       ],
       "answer": 1,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s1",
+        "p1.s2",
+        "p1.s4"
+      ],
+      "key_facts": [
+        "hidden rooms made of rock",
+        "These rooms are caves",
+        "How did they get there"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "too_small"
+      ]
     },
     {
       "id": "q2",
@@ -74,7 +88,19 @@
         "Rock Icicles"
       ],
       "answer": 2,
-      "evidence": "p3.s1"
+      "evidence": [
+        "p3.s1",
+        "p3.s7"
+      ],
+      "key_facts": [
+        "Rock Icicles.",
+        "That is a stalagmite"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "wrong_part",
+        null
+      ]
     },
     {
       "id": "q4",
@@ -82,7 +108,14 @@
       "skill": "comp.evidence",
       "statement": "The Texas blind salamander uses its eyes to find food.",
       "answer": "no",
-      "evidence": "p4.s5"
+      "evidence": [
+        "p4.s5",
+        "p4.s4"
+      ],
+      "key_facts": [
+        "by feeling tiny movements",
+        "no eyes it can see with"
+      ]
     },
     {
       "id": "q5",
@@ -104,7 +137,14 @@
         "makes it harder and shinier over time"
       ],
       "answer": 1,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s5",
+        "p2.s6"
+      ],
+      "key_facts": [
+        "slowly dissolves the rock",
+        "cracks grow wider"
+      ]
     },
     {
       "id": "q7",
@@ -117,7 +157,15 @@
         "The salamanders might bite."
       ],
       "answer": 0,
-      "evidence": "p5.s4"
+      "evidence": "p5.s4",
+      "key_facts": [
+        "stop it from growing"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     }
   ]
 }

@@ -1,0 +1,217 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Blue Door",
+  "series": {
+    "title": "The Dog Who Would Not Stay",
+    "chapter": 4,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🐕",
+  "lexile_estimate": 475,
+  "word_count": 258,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "Turbo was climbing on the trash can and jumping over the gate. So the family moved the can. Then Turbo sat by the gate and cried every day at two o'clock.",
+      "Max tied a note to his collar and let him go. Turbo came home with flour on his ears. He had a new note on a bakery bag."
+    ],
+    "prediction": "The clues said someone at a bakery wrote the note.",
+    "came_true": "p1.s6",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did Turbo do every day at two o'clock?",
+        "choices": [
+          "He sat by the gate and cried.",
+          "He took a bath in the kitchen.",
+          "He dug a new hole."
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did Max do to find out where Turbo goes?",
+        "choices": [
+          "He put a bell on Turbo.",
+          "He hid in the garage and waited all day.",
+          "He tied a note to Turbo's collar."
+        ],
+        "answer": 2,
+        "why_wrong": [
+          "not_in_text",
+          "wrong_part",
+          null
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "I read the note out loud. \"Dear Turbo's family, your dog visits me every day at two. That is when I eat my lunch. He is very good company. Come and see us. From Mrs. Pruitt, Blue Door Bakery.\""
+    },
+    {
+      "id": "p2",
+      "text": "So we did! The bakery was only two streets away. It had a bright blue door. Mrs. Pruitt had white hair and flour on her nose. She gave us each a warm roll."
+    },
+    {
+      "id": "p3",
+      "text": "\"My kids are all grown up,\" she told us. \"They live far away. After the lunch rush, this shop gets very quiet. I used to feel lonely. Then one day, a little brown dog sat down next to me.\""
+    },
+    {
+      "id": "p4",
+      "text": "Turbo put his head on her shoe. I felt bad about the rocks."
+    },
+    {
+      "id": "p5",
+      "text": "We helped her carry flour to the pantry in the back. \"Watch out for that door,\" she said. \"It sticks! One day it will shut me in with the pickles.\" We all laughed."
+    },
+    {
+      "id": "p6",
+      "text": "After that, Nell and I walked Turbo to the bakery every day at two. He did not need to dig or climb. He just needed a ride to lunch."
+    },
+    {
+      "id": "p7",
+      "text": "Then came Friday. We got there right on time. The sign said OPEN. But the lights were on, and nobody was at the counter. A tray of rolls sat on top of the oven. \"Mrs. Pruitt?\" I called. Nobody answered."
+    },
+    {
+      "id": "p8",
+      "text": "Turbo's ears went up. He ran behind the counter to the back of the shop. He sat down by the pantry door. Then he put his nose in the air and howled."
+    }
+  ],
+  "glossary": {
+    "bakery": "a shop that makes bread and cakes",
+    "lonely": "sad because you are alone",
+    "pantry": "a small room for food",
+    "howled": "made a long, sad dog sound"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why was Mrs. Pruitt lonely? Tap a sentence that tells you.",
+      "answer": [
+        "p3.s2",
+        "p3.s3",
+        "p3.s1"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mrs. Pruitt eats her lunch at two o'clock.",
+      "answer": "yes",
+      "evidence": [
+        "p1.s3",
+        "p1.s2"
+      ],
+      "key_facts": [
+        "That is when I eat my lunch",
+        "visits me every day at two"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Max feel bad about the rocks?",
+      "choices": [
+        "The rocks had kept Turbo from his friend.",
+        "The rocks had been much too heavy for him to lift.",
+        "Mrs. Pruitt wanted her rocks back."
+      ],
+      "answer": 0,
+      "evidence": [
+        "p1.s4",
+        "p4.s1",
+        "p3.s5"
+      ],
+      "key_facts": [
+        "He is very good company",
+        "put his head on her shoe",
+        "sat down next to me"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mrs. Pruitt has a cat at home.",
+      "answer": "not_said",
+      "evidence": "p3"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Mrs. Pruitt used to feel \"lonely.\" What does lonely mean?",
+      "word": "lonely",
+      "choices": [
+        "very hungry for lunch",
+        "sad because you are alone",
+        "angry at a dog"
+      ],
+      "answer": 1,
+      "evidence": [
+        "p3.s4",
+        "p3.s3"
+      ],
+      "key_facts": [
+        "used to feel lonely",
+        "this shop gets very quiet"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? Where is Mrs. Pruitt? Pick the one the clues point to.",
+      "choices": [
+        "She went to visit her kids.",
+        "She is stuck in the pantry.",
+        "She is walking to Max's house."
+      ],
+      "answer": 1,
+      "evidence": [
+        "p8.s3",
+        "p5.s3",
+        "p5.s4"
+      ],
+      "key_facts": [
+        "sat down by the pantry door",
+        "It sticks",
+        "shut me in with the pickles"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    }
+  ]
+}

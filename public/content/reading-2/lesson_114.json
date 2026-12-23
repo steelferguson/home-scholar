@@ -62,7 +62,15 @@
         "Mom"
       ],
       "answer": 1,
-      "evidence": "p3.s5"
+      "evidence": "p3.s5",
+      "key_facts": [
+        "I am Leo Reyes"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        null,
+        "wrong_part"
+      ]
     },
     {
       "id": "q2",
@@ -71,7 +79,8 @@
       "prompt": "Leo says he is very loud. Tap a sentence that proves it.",
       "answer": [
         "p3.s5",
-        "p3.s6"
+        "p3.s6",
+        "p7.s4"
       ]
     },
     {
@@ -85,7 +94,23 @@
         "He lost his backpack at the store."
       ],
       "answer": 0,
-      "evidence": "p1.s5"
+      "evidence": [
+        "p1.s1",
+        "p1.s6",
+        "p3.s2",
+        "p6.s2"
+      ],
+      "key_facts": [
+        "nothing came out but a squeak",
+        "voice needs a rest",
+        "No talking, no yelling",
+        "I could not talk"
+      ],
+      "why_wrong": [
+        null,
+        "opposite",
+        "not_in_text"
+      ]
     },
     {
       "id": "q4",
@@ -93,7 +118,10 @@
       "skill": "comp.evidence",
       "statement": "Leo had a fever.",
       "answer": "no",
-      "evidence": "p1.s4"
+      "evidence": "p1.s4",
+      "key_facts": [
+        "No fever"
+      ]
     },
     {
       "id": "q5",
@@ -115,7 +143,10 @@
         "rough and itchy"
       ],
       "answer": 2,
-      "evidence": "p1"
+      "evidence": "p1.s2",
+      "key_facts": [
+        "felt scratchy"
+      ]
     },
     {
       "id": "q7",
@@ -128,7 +159,19 @@
         "Cats do not like noise."
       ],
       "answer": 1,
-      "evidence": "p6"
+      "evidence": [
+        "p6.s2",
+        "p7.s5"
+      ],
+      "key_facts": [
+        "I listened",
+        "listen a little more"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     }
   ]
 }

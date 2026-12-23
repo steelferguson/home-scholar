@@ -10,8 +10,9 @@ The page opens on **Today**. At the top, **Needs you** lists what is waiting on
 you, and each line opens the right place: work to review, a finished check-up
 whose starting points are not applied, a plan that was not opened or not
 finished on the last three school days, skills your child is stuck on, a
-reading fluency check when there has been none for three weeks, and from Friday
-to Sunday the weekly summary. When nothing is waiting, it says so.
+reading fluency check when there has been none for three weeks, times tables
+once your child is ready for them, and from Friday to Sunday the weekly
+summary. When nothing is waiting, it says so.
 
 Below that is each child on a daily plan: today's steps (done, skipped or to
 do), minutes in the app (an estimate from when steps were finished), cents
@@ -42,42 +43,54 @@ bookmark it; the password is still asked for.
 ## The daily plan
 
 Each school day your child opens the app to a plan that is already laid out:
-a list of steps, done top to bottom. Out of the box (about 50 to 60 minutes
-in the app) the plan is:
+a list of steps, done top to bottom. Out of the box a usual day is about 40 to
+50 minutes in the app:
 
-1. **Getting Started Check-up** (check-ups lesson 1), only until it is done
-   once. It places your child in the right lesson of each course. Your child
-   can stop after any part and come back; if you skip it for a day it does
-   not come back.
+1. **Getting Started Check-up** (check-ups lesson 1), until it is done once.
+   It places your child in the right lesson of each course and takes about half
+   an hour in all. It can be done **any time**: nothing else waits for it, and
+   your child can stop after any part and come back the same day or the next.
+   If you skip it for a day, it is back the next school day, until it is
+   finished.
 2. Four **Math Facts** sets (adding, taking away, mixed, mixed).
-3. **Math Ideas** on Monday, Wednesday and Friday, **Math Practice** on
-   Tuesday and Thursday.
-4. **Reading Detective** on Monday, Wednesday and Friday until its 13
-   lessons are done (about five weeks), the next **Reading** passage on the
-   other days; after that a passage every day.
-5. A **Review** step when a mastered skill is due (left out when none is).
-6. **Word Work** on Monday and Wednesday, **Grammar** on Tuesday and Friday
+3. **Math Ideas** on Monday, Wednesday, Thursday and Friday, with six **Money
+   Smart** lessons in their place in the semester. Tuesday is a practice day.
+4. **Math Practice** every day (on Tuesday it takes the Math Ideas place). In
+   the first three weeks some of these are **Math Strategies** sets: doubles,
+   make ten and other ways to know a fact. Once the idea lessons are done,
+   around the middle of April, their days turn into practice too.
+5. **Reading Detective** on Monday, Wednesday and Friday until its 13 lessons
+   are done (about five weeks), the next **Reading** passage on the other days;
+   after that a passage every day. When the chapter stories are set up, every
+   fifth passage is followed by a story read over five days.
+6. A **Review** step when a mastered skill is due (left out when none is).
+7. **Word Work** on Monday and Wednesday, **Grammar** on Tuesday and Friday
    (a **Grammar Ideas** lesson comes just before the first grammar round that
-   uses it), **Writing** on Thursday. The handwriting card and writing on
-   paper happen every day.
-7. **Science** on Monday and Tuesday, **Social Studies** on Wednesday and
-   Thursday: two lessons, then a practice round on what they taught, so all
-   20 lessons of each fit the semester and practice never gets ahead.
-   Friday is enrichment, one at a time in turn: **Mind Quest**, **Typing**,
-   **Spanish Quest** (a finished one leaves the turn). Reading, spelling,
-   grammar, math and good citizenship (the subjects Texas requires) come
-   first; enrichment gets Fridays.
-8. Two off-screen cards: **Read a real book for 20 minutes** (your child
-   taps **Log my book**, writes what they read and it is ticked) and
-   **Handwriting on paper** (ticked with "I did it").
+   uses it).
+8. **Writing** on Tuesday and Thursday. The handwriting card comes every day.
+9. **Science** on Monday and Tuesday, **Social Studies** on Wednesday and
+   Thursday, with practice rounds in between on what was just taught. Friday
+   is enrichment, one at a time in turn: **Mind Quest**, **Typing**,
+   **Spanish Quest** (a finished one leaves the turn).
+10. Two off-screen cards: **Read a real book for 20 minutes** (your child
+    taps **Log my book**, writes what they read and it is ticked) and
+    **Handwriting on paper** (ticked with "I did it", or by adding a picture of
+    the page).
+
+Followed every school day from January, this plan reaches every second grade
+skill by early May, with an idea lesson and practice, and a week to spare for a
+sick week or a trip. Two things are left to you: the reading fluency check, and
+the **times tables**, which wait until your child is ready (see Editing the
+plan).
 
 Courses that are not set up yet are left out, and a rotation skips them and
 picks among the rest. Weekends follow the same rotation if you use them.
-Lessons added to a course later (some Math Practice and Writing lessons) are
-planned at the week they belong to, not at the end of the course.
+The plan does not always take a course in number order: a lesson comes in the
+week it belongs to, so Math Ideas 18 can come before Math Ideas 2.
 
-Only the Math Facts sets pay: 10 cents each, up to 50 cents a day. Every
-other step is unpaid, and so is extra practice.
+Only the Math Facts sets pay: 10 cents each, up to 50 cents a day, so the four
+sets earn 40 cents. A Times Tables step you swap in for one of them pays the
+same. Every other step is unpaid, and so is extra practice.
 
 The plan for a day is built the first time it is opened that day and then
 stays fixed.
@@ -87,19 +100,48 @@ about 60 minutes by default), a card at the top of the plan says that is
 enough screen time for today. Tapping **OK** hides it for the rest of the
 day; nothing is locked.
 
+### If your child stops partway
+
+Dinner, a sibling, a sleeping iPad, a closed app: nothing is lost. When your
+child opens the same lesson again that day, it says "Welcome back! You are on
+question 7 of 20." and goes on from there, with the same questions and the
+answers so far. This covers Math Facts, practice sets, Word Work, grammar,
+science and social studies rounds, Mind Quest and typing. The check-up goes on
+from the exact question too, even on a later day. Time away does not count as
+slow. **Start over** is allowed, but it asks the same questions and the first
+answers still count, so it cannot turn a miss into a perfect score. It is kept
+on the device your child was using, and a new day starts a fresh set.
+
 ## Editing the plan
 
-In **Plan**, tap **Edit (name)'s plan**. You can:
+In **Plan**, tap **Edit (name)'s plan**. Above the steps you see how many
+minutes each weekday takes in the app (an estimate from how long the lessons
+run), and one line on the pace: whether every skill still comes up by the end
+of the semester, or which course falls short. It changes as you edit, and shows
+again beside **Save**. You can:
 
 - See which course a rotating step gives on each weekday (shown under it).
 - Add, remove and reorder steps. A step can be a set lesson, "the next lesson
   in a course", a course that rotates, an off-screen card with your own
   words, or a **Review** step (a mastered skill that is due for a check-up).
-- Skip one step today, or **Skip the rest of today** (a sick day).
+- Mark a step **Can be done any time**: your child can start it whenever they
+  like, and later steps do not wait for it. The check-up is set this way.
+- Skip one step today, or **Skip the rest of today** (a sick day). A skip is
+  for today only. A day counts as finished when every step is done or skipped,
+  so if the check-up is all that is left, finish it or skip it for the day.
 - Let steps be done in any order instead of one at a time.
+- **Reset to the recommended plan**, which takes your own changes out.
 
 Template changes start tomorrow. To use them today, tap **Rebuild today from
 the template**; finished and skipped steps stay.
+
+### Starting the times tables
+
+When adding and taking away to 20 are both mastered, **Needs you** on the Today
+page says your child is ready for times tables. Tap it, then **Swap in Times
+Tables**: the last Math Facts set of the day becomes the next of 14 Times
+Tables lessons (times 2, 5 and 10 first, then the others, then dividing), one a
+day. It pays like the set it replaces. Nothing changes until you tap.
 
 ## The path and mastery
 
@@ -166,8 +208,8 @@ weeks; with more than one child on a daily plan, pick the child at the top.
 - **Newly mastered** and what slipped back.
 - **Where to help.** Each stuck skill with one thing to do at home: five
   minutes, no screen.
-- **Your child's work.** Writing and science logs with a few lines of each and
-  your sticker or note.
+- **Your child's work.** Writing, science logs and paper work with a few lines
+  or a small picture of each, and your sticker or note.
 - **Waiting on you.** Work to look at, a check-up to apply, or a fluency check
   (due two weeks after the last one). This is always as of today.
 - **A question to ask.** Taken from a passage, lesson or book of the week,
@@ -236,6 +278,8 @@ Writing pieces (typed or done on paper) and typed answers to reading
 questions land in **Review**, newest first. Read each one, pick a sticker
 or write a short note, and save. Your child sees your latest stickers and
 notes in the app. Reviewed work stays in the history under each child.
+Work done on paper can arrive with a picture of the page: see **Paper work and
+the portfolio** below.
 
 ### Rating a piece on its skill
 
@@ -274,6 +318,116 @@ details, and **Make My Story Better**, where your child picks one of their own
 earlier typed pieces (or one on paper) and improves it. The piece you review
 shows the draft they started from under the prompt.
 
+## Paper work and the portfolio
+
+Your child can take a picture of work done on paper, so you can read it and
+answer it like typed work. A picture is never required: every step can still
+be finished without one.
+
+**Where the camera is**
+
+- **Handwriting on paper**, and any other off-screen card in the plan except
+  the book log: **Add a picture**, next to **I did it**. Sending the picture
+  also ticks the card. A card already ticked can still get one that day.
+- **Writing prompts** written on paper: on the **Check your work** page.
+- **Science logs**: after ticking **I drew it on paper**.
+- **Spelling tests** and anything else with no step in the app: open the
+  portfolio and tap **Add paper work**.
+
+Each piece holds up to three pictures. Your child looks at each one first and
+taps **Use this picture** or **Take it again**. If the camera does not open
+(older versions of the iPad app may not have it), **Choose a photo** picks one
+from the photo library.
+
+**If the connection drops**, the picture stays on that iPad or phone and the
+plan says it is waiting. It is sent the next time the app is open with a
+connection, or when someone taps **Try again**. Until then only that device has
+it, so do not delete the app or clear its data while pictures are waiting.
+
+**In Review** the pictures show large. Tap one to zoom, drag to move around,
+and tap **Turn** if it came in sideways. Leave a sticker, a note and, for
+writing, a rating, as always. **Add a picture** puts one on a piece that came
+without, waiting or already reviewed. **This week** shows a small picture next
+to each photographed piece.
+
+**The portfolio** lists all of a child's work, newest first: writing, paper
+work, science logs, reading answers and book logs, each with its date, sticker
+and note. Choose a kind or a month to narrow it. **Print or save** lays out what
+is listed for paper; to keep a file, choose PDF in the print dialog. A month at
+a time prints fastest when there are many pictures. A printed or saved copy now
+and then is worth keeping as your homeschool record: the app has no backup of
+its own.
+
+### Where the pictures are kept, and how to delete them
+
+The pictures are stored in your own Supabase project, the same place as the
+rest of the family's data, in a private storage folder (a "bucket") named
+`paper-work`. They have no public web address. The app shows them through links
+that stop working after 15 minutes, and only while someone is signed in to the
+family account. Before a picture is sent the app makes it smaller and removes
+the hidden details a camera adds, such as where it was taken.
+
+Your children share one family sign-in. The app shows a child only the
+pictures of the piece they are working on, and everything else is behind the
+parent password.
+
+To delete a picture, open it in **Review** or the portfolio, tap **Delete**, then
+**Yes, delete**. It is removed from the storage for good; the piece, its sticker
+and its note stay. To delete everything at once, open your Supabase dashboard,
+then **Storage**, then `paper-work`: each folder is one child, named by an id. If
+you ever remove a child's profile from the database, delete that folder there
+first, because the app can no longer reach it afterwards.
+
+Pictures need `scripts/setup_paper_photos.sql` on the database. Until it has
+been run your child sees no camera button, Review says what is missing, and
+everything else works as before.
+
+## Reading: the proof coach and chapter stories
+
+**The proof coach.** When a first answer about a passage is wrong, the app does
+not show the right one. It says in a few words what kind of slip it was
+("Good thinking, but does the story SAY that?"), opens the text, and asks your
+child to tap the sentence that proves the answer.
+
+- The right sentence is pinned above the choices, and your child answers again.
+- After two wrong sentences the right paragraph turns yellow; after one more,
+  the sentence turns green. **I need help** does the same without guessing.
+- For "Figure it out" questions the coach asks for a clue, then shows the
+  thinking: "The story says (clue). So you can tell (answer)."
+- Some questions are about things the text never says. A miss there explains
+  that there is no sentence to find, so the answer is "It does not say."
+
+Only the first answer counts for mastery and for the reports. The coach teaches;
+it is not a second chance at the score.
+
+**Which slips come up most.** Each first miss is sorted into a kind: a made-up
+fact, the opposite of what the text says, a detail that answers another
+question, one small detail in place of the big idea, and a few more. When there
+are at least three misses in a week, **Reports** and **Weekly summary** name
+the most common kind, such as "5 of 8 first-try misses this week were made-up
+facts (the text never says them)." What helps with made-up facts: after any
+answer about a book, ask to see the sentence.
+
+**Leaving partway.** If your child leaves a passage and comes back the same day
+on the same device, it opens at the same question with the earlier answers
+kept, and does not ask for the whole text to be read again. Leaving does not
+erase a miss.
+
+**Chapter Stories** is a course of six stories, five chapters each: a dog who
+will not stay home, a mixed-up camping trip, a bathtub race car, a monarch
+butterfly raised from an egg (true to life), a missing town bell, and a bone in
+a creek. They get a little harder as they go.
+
+- From chapter 2 on, your child first answers two questions about what happened
+  earlier, from memory, then reads **The story so far**.
+- Chapters 1 to 4 end with a prediction. The right one is the one the clues
+  point to, and the next chapter tells what happened.
+- The last chapter ends with one sentence to write. It lands in your review
+  queue, and it can be skipped.
+
+The chapters go in order, so start each story at its chapter 1. They need
+`scripts/seed_reading_stories.sql` on the database.
+
 ## Words he asked to hear
 
 Your child does the reading: in Reading lessons the app never reads a
@@ -293,6 +447,28 @@ The list needs `scripts/setup_word_taps.sql` on the database. Until then the
 words still speak, but taps are not saved. If the voice sounds poor, try
 downloading an Enhanced US voice on the iPad (Settings, Accessibility, Spoken
 Content, Voices, English); the app uses it when the iPad offers it to apps.
+
+## Sound and vibration
+
+The app makes short sounds: a bright one for a right answer (a little higher for
+each one in a row), a soft low one for a miss, a fanfare when a lesson is done, and
+a coin when money is really paid. Skills he masters get the biggest sound. Sounds
+stay out of the way while a word is being spoken.
+
+He can turn sounds on and off himself with the speaker button on the plan page and
+at the top of a lesson. For the switches that are yours, open the **Family**
+section, **Sound and vibration**:
+
+- **Sound effects.** Off also takes away his speaker button. Tapping a word to hear
+  it still works.
+- **Vibration.** A small buzz with each sound, on phones that can do it. iPads have
+  no vibration motor, so on an iPad there is only sound. On an iPhone it needs the
+  Home Scholar app, version 1.1.0 or later.
+
+Both are kept on the device you set them on. No sound at all? Check that the iPad is
+not in silent mode and that the volume is up.
+
+A coin 🪙 always means real money. Points for the arcade show as gems 💎.
 
 ## Printables
 
@@ -331,7 +507,7 @@ grown-up's page always last, so you can tear it off.
   middle. There is no cursive tracing yet: a real school cursive needs a
   font the app does not include. For cursive, print blank paper (its dotted
   line is in the middle) and copy from a cursive chart.
-- **Reading passage.** Any of the 90 Reading passages by number (Previous
+- **Reading passage.** Any of the 120 Reading passages by number (Previous
   and Next to browse), with its "words to know", then the questions on their
   own page: circle the answer, underline the sentence that proves it, number
   events in order, or write a few lines. The key is the last page.

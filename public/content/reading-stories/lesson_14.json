@@ -1,0 +1,204 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Down Muddy Hill",
+  "series": {
+    "title": "The Great Bathtub Derby",
+    "chapter": 4,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🛁",
+  "lexile_estimate": 550,
+  "word_count": 278,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "A wheel came off The Pickle and rolled into the duck pond. Dez fixed it. Now he checks everything twice, just like Grandpa Joe.",
+      "On race day, Harper was nervous. She said her silver car was fine because it came from a store. Then Dez saw a cable hanging under it. The cable was hooked to the brake handle, but the other end was loose."
+    ],
+    "prediction": "The clues said Harper's brake would not work.",
+    "came_true": "p1.s4",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did Dez learn from Grandpa Joe?",
+        "choices": [
+          "To check everything twice",
+          "To drive very fast",
+          "To never race again"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What was wrong under Harper's car?",
+        "choices": [
+          "A wheel was flat.",
+          "A cable was hanging loose.",
+          "A duck was sleeping there."
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "not_in_text",
+          null,
+          "not_in_text"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "\"Harper!\" Dez called. \"Pull your brake!\" Harper pulled the handle, and the brake did nothing at all. She gasped. \"I was about to go down that whole hill!\" she said."
+    },
+    {
+      "id": "p2",
+      "text": "Dez got his tool bag. Grandpa held the flashlight. They hooked the cable back in place and turned the bolt until it was tight. Harper pulled the handle. This time, the brake grabbed the wheel. \"Check it twice,\" said Dez. So she did."
+    },
+    {
+      "id": "p3",
+      "text": "\"Why did you help me?\" Harper asked. \"Now I might beat you.\" Dez shrugged. \"I want to race you,\" he said. \"I don't want to watch you crash.\""
+    },
+    {
+      "id": "p4",
+      "text": "The races began. Two cars went down at a time. The shoe beat the pizza. The Pickle beat a car shaped like a loaf of bread. Harper's silver car beat the shoe. At last, only two cars were left for the final race. They were The Pickle and the silver car."
+    },
+    {
+      "id": "p5",
+      "text": "Dez sat in his bathtub at the top of the hill. The rubber duck looked straight ahead. The crowd counted. \"Three! Two! One! Go!\""
+    },
+    {
+      "id": "p6",
+      "text": "The cars rolled. The wind pushed Dez's cheeks back. The silver car was ahead. Then The Pickle caught up. Dez leaned forward. Now he was in front! He could see the finish line, and he could hear Grandpa yelling his name."
+    },
+    {
+      "id": "p7",
+      "text": "Then he saw something else. Something small and brown stepped onto the road. It was a mother duck. Behind her came one duckling, then two, then five. They walked in a neat little line, right across the track."
+    },
+    {
+      "id": "p8",
+      "text": "Nobody else had seen them yet. Dez looked at the finish line. He looked at the ducklings. His hand moved to the brake."
+    }
+  ],
+  "glossary": {
+    "gasped": "took a quick, surprised breath",
+    "final": "last",
+    "finish line": "the place where a race ends",
+    "ducklings": "baby ducks"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did Dez help Harper? Tap a sentence that tells you.",
+      "answer": [
+        "p3.s5",
+        "p3.s6"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The Pickle was ahead in the final race.",
+      "answer": "yes",
+      "evidence": "p6.s6",
+      "key_facts": [
+        "Now he was in front"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "What kind of person is Dez?",
+      "choices": [
+        "He only cares about winning.",
+        "He gets angry when he loses.",
+        "He is kind and fair."
+      ],
+      "answer": 2,
+      "evidence": [
+        "p2.s3",
+        "p3.s6"
+      ],
+      "key_facts": [
+        "They hooked the cable back",
+        "want to watch you crash"
+      ],
+      "why_wrong": [
+        "opposite",
+        "not_in_text",
+        null
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Grandpa was in a derby when he was a boy.",
+      "answer": "not_said",
+      "evidence": "p6"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The two cars were in the \"final\" race. What does final mean?",
+      "word": "final",
+      "choices": [
+        "last",
+        "slowest",
+        "first"
+      ],
+      "answer": 0,
+      "evidence": "p4.s6",
+      "key_facts": [
+        "only two cars were left"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? What will Dez do next? Pick the one the clues point to.",
+      "choices": [
+        "Jump out of the bathtub",
+        "Stop so the ducks can cross",
+        "Go faster to win the race"
+      ],
+      "answer": 1,
+      "evidence": [
+        "p8.s4",
+        "p8.s3"
+      ],
+      "key_facts": [
+        "His hand moved to the brake",
+        "He looked at the ducklings"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    }
+  ]
+}

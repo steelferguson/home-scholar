@@ -7,7 +7,7 @@
   "lexile_estimate": 440,
   "word_count": 156,
   "skills": [
-    "info.cause_effect",
+    "comp.key_details",
     "comp.evidence",
     "lit.poetry",
     "vocab.context",
@@ -48,15 +48,23 @@
     {
       "id": "q1",
       "type": "choice",
-      "skill": "info.cause_effect",
-      "prompt": "What turned the grape juice into an ice pop?",
+      "skill": "comp.key_details",
+      "prompt": "After it froze, what did the kid do with the ice pop that same day?",
       "choices": [
-        "the hot Texas sun shining on it",
-        "the cold air in the freezer",
-        "the dog licking it"
+        "gave it to the dog to lick",
+        "put it back to save it",
+        "ate it all in the shade"
       ],
       "answer": 1,
-      "evidence": "p2.s1"
+      "evidence": "p3.s4",
+      "key_facts": [
+        "put it back to save it"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        null,
+        "wrong_part"
+      ]
     },
     {
       "id": "q2",
@@ -74,7 +82,10 @@
       "skill": "comp.evidence",
       "statement": "The ice pop was cherry flavored.",
       "answer": "no",
-      "evidence": "p1.s1"
+      "evidence": "p1.s1",
+      "key_facts": [
+        "grape juice in a mold"
+      ]
     },
     {
       "id": "q4",
@@ -87,7 +98,19 @@
         "go and toe"
       ],
       "answer": 2,
-      "evidence": "p4"
+      "evidence": [
+        "p5.s3",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "landed on my toe",
+        "as fast as I could go"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "wrong_part",
+        null
+      ]
     },
     {
       "id": "q5",
@@ -101,7 +124,10 @@
         "turning hard and cold"
       ],
       "answer": 0,
-      "evidence": "p4"
+      "evidence": "p5.s1",
+      "key_facts": [
+        "melting it to juice"
+      ]
     },
     {
       "id": "q6",
@@ -114,7 +140,19 @@
         "Juice tastes better there."
       ],
       "answer": 0,
-      "evidence": "p4"
+      "evidence": [
+        "p5.s1",
+        "p6.s3"
+      ],
+      "key_facts": [
+        "heat was melting it",
+        "eat it in the shade"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     }
   ]
 }

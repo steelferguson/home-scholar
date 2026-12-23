@@ -1,0 +1,206 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Wet Wings",
+  "series": {
+    "title": "Pearl the Monarch",
+    "chapter": 4,
+    "of": 5
+  },
+  "genre": "informational",
+  "icon": "🦋",
+  "lexile_estimate": 590,
+  "word_count": 296,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "Pearl's skin came off one last time. Under it was a green chrysalis with gold dots. Inside, her body was changing. June and her dad were careful not to bump the cage.",
+      "The case stayed green for nine days. On day ten, it turned clear. June could see something orange and black folded up inside."
+    ],
+    "prediction": "The clues said a butterfly would come out.",
+    "came_true": "p2.s1",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What color was the chrysalis for nine days?",
+        "choices": [
+          "Green",
+          "Orange",
+          "White"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "Why did they keep the cage still?",
+        "choices": [
+          "So Pearl would not get hurt",
+          "So Pearl would not wake up June",
+          "So the milkweed would not spill"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "not_in_text"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "June asked if she could be late for school. Mom looked at the case and said yes."
+    },
+    {
+      "id": "p2",
+      "text": "At nine o'clock, a crack opened at the bottom of the case, and a butterfly pushed its way out. It did not look much like a butterfly. Its body was fat, and its wings were small, wet, and crumpled. It held on to the empty case with thin black legs."
+    },
+    {
+      "id": "p3",
+      "text": "\"Is she all right?\" June whispered. \"Watch,\" said Dad. The butterfly pumped fluid from its fat body into its wings. Little by little, the wings opened up like wet flags. Now they were big and bright. But they were still soft. The butterfly had to hang still until they dried."
+    },
+    {
+      "id": "p4",
+      "text": "June drew the wings in her notebook. She put in every line and every dot. That is how she saw two small black spots, one on each hind wing. She looked in the guidebook. Then she laughed out loud. Only male monarchs have those spots. \"Dad,\" she said, \"Pearl is a boy!\""
+    },
+    {
+      "id": "p5",
+      "text": "They kept the name anyway."
+    },
+    {
+      "id": "p6",
+      "text": "By afternoon, Pearl was opening and closing his wings. It was early October now. The guidebook told them something amazing. Monarchs that hatch in summer live for only a few weeks. But monarchs that hatch in fall can live for eight months, because they have a big job to do. They migrate. They cannot live through a freezing winter, so they fly to a warmer place far away in the mountains of Mexico."
+    },
+    {
+      "id": "p7",
+      "text": "June carried the cage out to the yard. A cool wind was blowing from the north. She looked up. High over the oak tree, an orange speck floated by. Then she saw another, and another. They were all going the same way. June opened the door of the cage."
+    }
+  ],
+  "glossary": {
+    "crumpled": "folded and wrinkled",
+    "fluid": "something wet that flows",
+    "hind": "at the back",
+    "migrate": "travel to a new home when the season changes"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How did June find out that Pearl was a boy? Tap a sentence that tells you.",
+      "answer": [
+        "p4.s6",
+        "p4.s3"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Pearl could fly as soon as he came out.",
+      "answer": "no",
+      "evidence": [
+        "p3.s8",
+        "p3.s7"
+      ],
+      "key_facts": [
+        "had to hang still until they dried",
+        "they were still soft"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why do monarchs leave in the fall?",
+      "choices": [
+        "They run out of space to fly.",
+        "They would freeze if they stayed.",
+        "They are looking for their lost eggs."
+      ],
+      "answer": 1,
+      "evidence": "p6.s7",
+      "key_facts": [
+        "cannot live through a freezing winter"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "June's class came to see the butterfly.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The wings were \"crumpled.\" What does crumpled mean?",
+      "word": "crumpled",
+      "choices": [
+        "folded and wrinkled",
+        "hard and shiny",
+        "black and white"
+      ],
+      "answer": 0,
+      "evidence": [
+        "p2.s3",
+        "p3.s5"
+      ],
+      "key_facts": [
+        "wet, and crumpled",
+        "the wings opened up like wet flags"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? What will Pearl do? Pick the one the clues point to.",
+      "choices": [
+        "Stay in the cage all winter",
+        "Lay eggs on the milkweed",
+        "Fly south to Mexico with the others"
+      ],
+      "answer": 2,
+      "evidence": [
+        "p7.s6",
+        "p6.s7",
+        "p6.s6"
+      ],
+      "key_facts": [
+        "They were all going the same way",
+        "mountains of Mexico",
+        "They migrate"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
+    }
+  ]
+}

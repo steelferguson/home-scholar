@@ -67,7 +67,21 @@
         "Why frogs sing when the moon is out"
       ],
       "answer": 1,
-      "evidence": "p4"
+      "evidence": [
+        "p4.s1",
+        "p8.s1",
+        "p2.s4"
+      ],
+      "key_facts": [
+        "the tadpole changes",
+        "I sprout two legs",
+        "will grow into a tadpole"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "wrong_part"
+      ]
     },
     {
       "id": "q2",
@@ -75,7 +89,10 @@
       "skill": "comp.evidence",
       "statement": "A tadpole's tail gets longer as it grows.",
       "answer": "no",
-      "evidence": "p4.s4"
+      "evidence": "p4.s4",
+      "key_facts": [
+        "gets shorter and shorter"
+      ]
     },
     {
       "id": "q3",
@@ -95,7 +112,15 @@
         "A grown frog can catch a flying bug for a meal."
       ],
       "answer": 1,
-      "evidence": "p4.s5"
+      "evidence": "p4.s5",
+      "key_facts": [
+        "is called a froglet"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        null,
+        "wrong_part"
+      ]
     },
     {
       "id": "q5",
@@ -108,7 +133,21 @@
         "The tadpole now looks more like a frog."
       ],
       "answer": 2,
-      "evidence": "p8.s3"
+      "evidence": [
+        "p8.s1",
+        "p8.s2",
+        "p8.s3"
+      ],
+      "key_facts": [
+        "my tail is shrinking",
+        "poke my nose up into air",
+        "hardly fish at all"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "opposite",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -130,7 +169,14 @@
         "hide away"
       ],
       "answer": 0,
-      "evidence": "p8"
+      "evidence": [
+        "p8.s1",
+        "p4.s2"
+      ],
+      "key_facts": [
+        "I sprout two legs",
+        "grows back legs"
+      ]
     }
   ]
 }

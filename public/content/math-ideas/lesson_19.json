@@ -57,6 +57,7 @@
       ],
       "answer": 0,
       "explain": "6 hundreds, 4 tens, 1 one.",
+      "hint": "6 hundreds goes first. Then ask: how many tens? How many ones?",
       "skill": "pv.read",
       "big": "600 + 40 + 1",
       "say": "What is 600 + 40 + 1?"
@@ -71,6 +72,7 @@
       ],
       "answer": 1,
       "explain": "The 2 is worth 200 and the 5 is worth 50.",
+      "hint": "Ask what each digit is worth. The 2 is in the hundreds place.",
       "skill": "pv.read",
       "big": "258",
       "say": "Which is the expanded form of 258?"
@@ -99,6 +101,7 @@
       ],
       "answer": 1,
       "explain": "Sixty is 6 tens, so 260.",
+      "hint": "Two hundred is 2 hundreds. Sixty is how many tens?",
       "skill": "pv.read",
       "say": "Which number is two hundred sixty?"
     },
@@ -107,6 +110,7 @@
       "question": "300 + ? + 4 = 374",
       "answer": 70,
       "explain": "The 7 in 374 is 7 tens, which is 70.",
+      "hint": "Look at 374. What is the digit in the middle worth?",
       "skill": "pv.read",
       "big": "300 + ? + 4 = 374",
       "say": "300 plus what plus 4 equals 374?"
@@ -121,6 +125,7 @@
       ],
       "answer": 0,
       "explain": "800 is eight hundred, 15 is fifteen.",
+      "hint": "Say the hundreds first. Then say the last two digits together.",
       "skill": "pv.read",
       "big": "815",
       "say": "Which words name 815?"
@@ -130,6 +135,7 @@
       "question": "435 = 4 hundreds, ? tens, 5 ones",
       "answer": 3,
       "explain": "The 3 is in the tens place.",
+      "hint": "Look at the middle digit of 435. It tells how many tens.",
       "skill": "pv.read",
       "big": "400 + 30 + 5",
       "say": "435 is 4 hundreds, how many tens, and 5 ones?"

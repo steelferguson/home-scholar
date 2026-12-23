@@ -5,6 +5,7 @@ import { useFamily } from '../../hooks/useFamily'
 import { useWallet } from '../../hooks/useWallet'
 import { recordSkillResults } from '../../lib/recordSkills'
 import { skillPracticeResults } from '../../lib/skillResults'
+import { attemptMemoryKey } from '../../lib/lessonMemory'
 import SkillPractice from './SkillPractice'
 
 const shell = 'min-h-screen bg-gradient-to-b from-emerald-400 to-teal-700 text-white flex flex-col items-center justify-center gap-4'
@@ -22,11 +23,11 @@ export default function SkillPracticeLesson({ lesson, onExit, onComplete, finish
   const attempt = useRef(null)
   const reportedFor = useRef(null)
 
-  const onFinish = async summary => {
+  const onFinish = async (summary, { again } = {}) => {
     attempt.current ??= crypto.randomUUID()
     if (reportedFor.current !== attempt.current) {
       reportedFor.current = attempt.current
-      void recordSkillResults(active?.id, lesson.id, skillPracticeResults(summary))
+      if (!again) void recordSkillResults(active?.id, lesson.id, skillPracticeResults(summary))
     }
     let earned
     if (freeFinish) earned = await freeFinish(lesson.id, attempt.current)
@@ -44,5 +45,6 @@ export default function SkillPracticeLesson({ lesson, onExit, onComplete, finish
   if (!content) return <div className={shell}><div className="text-3xl animate-bounce">🧮 Loading...</div></div>
 
   return <SkillPractice content={content} title={lesson.title} onExit={onExit} onFinish={onFinish}
-    waitForSave={Boolean(finishPlan || freeFinish)} allowReplay={!finishPlan || Boolean(extraPractice)} />
+    waitForSave={Boolean(finishPlan || freeFinish)} allowReplay={!finishPlan || Boolean(extraPractice)}
+    memoryKey={attemptMemoryKey(active, lesson.id, { finishPlan, extraPractice })} />
 }

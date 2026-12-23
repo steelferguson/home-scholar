@@ -58,7 +58,21 @@
         "Why storms happen on the plains"
       ],
       "answer": 1,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s3",
+        "p3.s3",
+        "p3.s5"
+      ],
+      "key_facts": [
+        "they make electricity",
+        "have lots of it",
+        "more electricity from wind"
+      ],
+      "why_wrong": [
+        "too_small",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -81,7 +95,21 @@
         "Good and Not So Good"
       ],
       "answer": 2,
-      "evidence": "p5.s1"
+      "evidence": [
+        "p5.s1",
+        "p5.s3",
+        "p5.s4"
+      ],
+      "key_facts": [
+        "Good and Not So Good",
+        "does not blow all the time",
+        "On calm days"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "wrong_part",
+        null
+      ]
     },
     {
       "id": "q4",
@@ -89,7 +117,10 @@
       "skill": "comp.evidence",
       "statement": "Wind turbines make a lot of smoke.",
       "answer": "no",
-      "evidence": "p5.s2"
+      "evidence": "p5.s2",
+      "key_facts": [
+        "do not make smoke"
+      ]
     },
     {
       "id": "q5",
@@ -111,7 +142,14 @@
         "very loud and whistling"
       ],
       "answer": 0,
-      "evidence": "p3"
+      "evidence": [
+        "p3.s2",
+        "p5.s3"
+      ],
+      "key_facts": [
+        "needs strong, steady wind",
+        "does not blow all the time"
+      ]
     },
     {
       "id": "q7",
@@ -124,7 +162,15 @@
         "Blow the clouds away"
       ],
       "answer": 0,
-      "evidence": "p5.s4"
+      "evidence": "p5.s4",
+      "key_facts": [
+        "On calm days"
+      ],
+      "why_wrong": [
+        null,
+        "opposite",
+        "not_in_text"
+      ]
     }
   ]
 }

@@ -1,0 +1,166 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "A Dot on a Leaf",
+  "series": {
+    "title": "Pearl the Monarch",
+    "chapter": 1,
+    "of": 5
+  },
+  "genre": "informational",
+  "icon": "🦋",
+  "lexile_estimate": 560,
+  "word_count": 306,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "It was the first week of September in San Marcos, Texas. June was watering the plants by the back fence. One of them was a tall milkweed. When she lifted a leaf, she saw a white dot underneath."
+    },
+    {
+      "id": "p2",
+      "text": "The dot was as small as the head of a pin. June looked at it with a magnifying glass. It was not flat. It was shaped like a tiny football standing on its end, and it had thin lines down its sides."
+    },
+    {
+      "id": "p3",
+      "text": "\"Dad,\" she called, \"I think this is an egg.\""
+    },
+    {
+      "id": "p4",
+      "text": "Dad brought out a guidebook, and they turned the pages together. June was right. It was the egg of a monarch butterfly. A mother monarch lays her eggs on milkweed, one at a time. She does it for a good reason. Milkweed is the only food a baby monarch can eat."
+    },
+    {
+      "id": "p5",
+      "text": "Life is hard for an egg. Ants, spiders, and other small animals eat many of them. \"Can we keep this one safe and watch it grow?\" asked June."
+    },
+    {
+      "id": "p6",
+      "text": "Dad read some more. Then he helped her cut the stem. They stood it in a small jar of water. They put the jar inside a mesh cage, so air could get in but ants could not. June set the cage on the porch, out of the hot sun."
+    },
+    {
+      "id": "p7",
+      "text": "\"It needs a name,\" she said. She thought about the smooth white egg. \"Pearl.\""
+    },
+    {
+      "id": "p8",
+      "text": "June looked at Pearl every morning before breakfast. She wrote what she saw in a notebook. Day one: white. Day two: white. Day three: still white. June began to wonder if anything was happening in there."
+    },
+    {
+      "id": "p9",
+      "text": "On day four, she got a surprise. The egg was not all white. The top of it had turned dark. June got her magnifying glass. She could see right through the thin shell. Something black and shiny was moving."
+    }
+  ],
+  "glossary": {
+    "milkweed": "a wild plant that monarchs need",
+    "guidebook": "a book of facts about plants or animals",
+    "mesh": "cloth with tiny holes that let air in",
+    "shell": "the hard outside of an egg"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why does a monarch lay her eggs on milkweed? Tap the sentence that tells you.",
+      "answer": "p4.s6"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The egg was round and flat, like a coin.",
+      "answer": "no",
+      "evidence": [
+        "p2.s3",
+        "p2.s4"
+      ],
+      "key_facts": [
+        "It was not flat",
+        "like a tiny football"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did they use a mesh cage?",
+      "choices": [
+        "To keep Pearl warm at night",
+        "To keep out ants but let in air",
+        "To carry Pearl to school in the morning"
+      ],
+      "answer": 1,
+      "evidence": "p6.s4",
+      "key_facts": [
+        "air could get in but ants could not"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "June found ten eggs on the milkweed.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Dad brought out a \"guidebook.\" What kind of book is that?",
+      "word": "guidebook",
+      "choices": [
+        "It is a book of jokes.",
+        "It is a book of maps for a road trip.",
+        "It is a book of facts that helps you."
+      ],
+      "answer": 2,
+      "evidence": [
+        "p4.s1",
+        "p4.s3"
+      ],
+      "key_facts": [
+        "brought out a guidebook",
+        "It was the egg of a monarch"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? What will happen next? Pick the one the clues point to.",
+      "choices": [
+        "A tiny caterpillar will come out.",
+        "A butterfly will fly out.",
+        "The egg will turn back to white again."
+      ],
+      "answer": 0,
+      "evidence": [
+        "p9.s6",
+        "p9.s3",
+        "p4.s6"
+      ],
+      "key_facts": [
+        "Something black and shiny was moving",
+        "top of it had turned dark",
+        "food a baby monarch can eat"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
+    }
+  ]
+}

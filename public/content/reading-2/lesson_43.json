@@ -57,6 +57,14 @@
         "Nana became a teacher.",
         "Eli's mom was born.",
         "Eli was born."
+      ],
+      "evidence": [
+        "p2.s2",
+        "p2.s3"
+      ],
+      "key_facts": [
+        "a baby in a white dress",
+        "me in 1955"
       ]
     },
     {
@@ -85,7 +93,19 @@
         "Eli wrote one of the years wrong."
       ],
       "answer": 0,
-      "evidence": "p6.s3"
+      "evidence": [
+        "p6.s3",
+        "p6.s1"
+      ],
+      "key_facts": [
+        "Eli is born",
+        "missing something"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -99,7 +119,10 @@
         "draw something on a sheet of paper"
       ],
       "answer": 1,
-      "evidence": "p3"
+      "evidence": "p3.s7",
+      "key_facts": [
+        "could not imagine a world"
+      ]
     },
     {
       "id": "q6",

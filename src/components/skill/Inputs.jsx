@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ChoicePicture } from './SkillDisplay'
+import { feel } from '../../lib/feedback'
 
 // Answer inputs for skill practice. Every target is big; keys act on
 // pointer-down like components/math/Keypad so fast taps all register.
@@ -17,6 +18,7 @@ const keyClass = (key) => `h-14 sm:h-20 wide:h-16 rounded-2xl text-3xl sm:text-4
 export function NumberPad({ value, onChange, onSubmit, maxLength = 4, disabled }) {
   const press = (key) => {
     if (disabled) return
+    feel('tap')
     if (key === '⌫') onChange(value.slice(0, -1))
     else if (key === '✓') { if (value !== '') onSubmit() }
     else if (value.length < maxLength) onChange(value === '0' ? key : value + key)
@@ -38,6 +40,7 @@ export function TimePad({ value, onChange, onSubmit, disabled }) {
   const early = hour.length === 2 && minute.length === 1
   const press = (key) => {
     if (disabled) return
+    feel('tap')
     if (key === '✓') { if (ready) onSubmit(); else if (early) set({ hour: hour[0], minute: hour[1] + minute }); return }
     if (key === '⌫') {
       if (field === 'minute' && minute) set({ minute: minute.slice(0, -1) })

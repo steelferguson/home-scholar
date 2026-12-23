@@ -70,7 +70,21 @@
         "Stage 2: The Caterpillar"
       ],
       "answer": 2,
-      "evidence": "p5.s3"
+      "evidence": [
+        "p5.s3",
+        "p5.s2",
+        "p4.s1"
+      ],
+      "key_facts": [
+        "eat only milkweed",
+        "munches on milkweed",
+        "Stage 2"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "wrong_part",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -83,6 +97,10 @@
         "The caterpillar hangs upside down like a J.",
         "A hard green chrysalis forms.",
         "A butterfly crawls out with wet wings."
+      ],
+      "evidence": "p3.s1",
+      "key_facts": [
+        "lays her eggs on the leaves"
       ]
     },
     {
@@ -98,7 +116,10 @@
       "skill": "comp.evidence",
       "statement": "A monarch caterpillar will eat any kind of leaf.",
       "answer": "no",
-      "evidence": "p5.s3"
+      "evidence": "p5.s3",
+      "key_facts": [
+        "eat only milkweed"
+      ]
     },
     {
       "id": "q5",
@@ -119,7 +140,19 @@
         "Its wings are wet and need to dry."
       ],
       "answer": 2,
-      "evidence": "p9.s3"
+      "evidence": [
+        "p9.s3",
+        "p9.s2"
+      ],
+      "key_facts": [
+        "waits for them to dry",
+        "wet and crumpled"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q7",
@@ -133,7 +166,10 @@
         "long and pointed"
       ],
       "answer": 1,
-      "evidence": "p9"
+      "evidence": "p9.s2",
+      "key_facts": [
+        "wet and crumpled"
+      ]
     }
   ]
 }

@@ -185,6 +185,29 @@ Assumes a January start mid-way through second grade. Week 1 includes placement
 checks (section 7.9) so the starting point can move. Math facts run daily all
 semester. Reading passages run daily and rotate genre.
 
+The week that carries it (the default plan, `scripts/daily_plan_v2.sql`, about
+40 to 50 minutes a day in the app):
+
+| | Mon | Tue | Wed | Thu | Fri |
+|---|---|---|---|---|---|
+| Math Facts | 4 sets | 4 sets | 4 sets | 4 sets | 4 sets |
+| Math idea lesson | yes | | yes | yes | yes |
+| Math Practice | yes | yes | yes | yes | yes |
+| Reading | Detective | passage | Detective | passage | Detective |
+| Words | Word Work | Grammar | Word Work | | Grammar |
+| Writing | | yes | | yes | |
+| Explore | Science | Science | Social Studies | Social Studies | enrichment |
+
+Reading Detective ends after about five weeks; then a passage every day, with a
+five day chapter story after every fifth passage. The lesson order inside each
+course (`src/lib/planOrder.js`) follows the table below; idea lessons run up to
+four weeks ahead of it in the second half, so there is time to practice. In
+December 2026 the first version of the week (Math Practice twice, Writing once)
+left area, fractions, solid shapes, opinion writing, poems and letters out;
+`tests/plan-pace.test.js` now walks the semester and fails if any skill is
+missed. Times tables facts are the exception: a parent adds them when he is
+ready (6.3).
+
 | Weeks | Math focus | Reading and language focus | Rotating units |
 |---|---|---|---|
 | 1 to 2 | Placement. Add and subtract strategies within 20 with visuals (make ten, doubles, fact families). Place value to 200 | Placement. Stories: characters, setting, problem and solution. Vowel teams. Complete sentences | Science: matter |
@@ -244,6 +267,10 @@ Replace the hard-coded "four Math Facts and one Spanish" plan.
   in order (parent setting to allow any order), each finished slot pays once.
 - Parent page gets a simple template editor and a "today only" override
   (skip a slot, swap a lesson, mark a sick day).
+- A slot can be marked "free" (any time today; later steps do not wait), and a
+  "once" slot stays until its lesson is finished. The placement check is both.
+- Times Tables is never planned by default: when adding and taking away to 20
+  are mastered, the parent page offers to swap one Math Facts set for it.
 - Wallet: the 50 cent cap and 10 cent award assume five slots. Do not change
   award rules without Steel's decision (section 12).
 
@@ -541,6 +568,8 @@ Steel's answers (2026-12-17):
 1. **Wallet.** No change to the rules (10 cents new, 5 replay, 50 a day). For
    now only the Math Facts slots of the daily plan pay. Every other slot is
    unpaid. The plan template carries a `paid` flag per slot so this can change.
+   (Round 4: a Times Tables slot a parent swaps in for a Math Facts set may
+   pay too, since times tables are math facts. Steel to confirm.)
 2. **Reading starting point.** About on grade level. His known weak spot: he
    sometimes imagines facts instead of finding them in the text. So passages
    lean hard on evidence: "tap the sentence that proves it", "is this in the
