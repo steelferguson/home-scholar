@@ -72,7 +72,23 @@
         "A child sitting with Grandpa"
       ],
       "answer": 2,
-      "evidence": "p3"
+      "evidence": [
+        "p3.s2",
+        "p10.s1",
+        "p8.s4",
+        "p1.s2"
+      ],
+      "key_facts": [
+        "I counted, \"One, two",
+        "count the seconds just like him",
+        "Grandpa stood and said",
+        "Grandpa said, \"A storm"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -85,7 +101,19 @@
         "At the park"
       ],
       "answer": 0,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s1",
+        "p1.s3"
+      ],
+      "key_facts": [
+        "chairs across the porch",
+        "sit outside and watch"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q3",
@@ -94,7 +122,8 @@
       "prompt": "Why did Grandpa say to go in? Tap the words that show the storm came close.",
       "answer": [
         "p8.s3",
-        "p8.s4"
+        "p8.s4",
+        "p8.s2"
       ]
     },
     {
@@ -111,7 +140,10 @@
       "skill": "comp.evidence",
       "statement": "The poet counted the seconds after the lightning.",
       "answer": "yes",
-      "evidence": "p3"
+      "evidence": "p3.s2",
+      "key_facts": [
+        "One, two, three, four, five"
+      ]
     },
     {
       "id": "q6",
@@ -125,7 +157,14 @@
         "flashed across the sky in a line"
       ],
       "answer": 1,
-      "evidence": "p4"
+      "evidence": [
+        "p4.s3",
+        "p4.s2"
+      ],
+      "key_facts": [
+        "rumbled like a train",
+        "thunder rolled in"
+      ]
     },
     {
       "id": "q7",
@@ -138,7 +177,15 @@
         "Count the seconds like Grandpa"
       ],
       "answer": 2,
-      "evidence": "p10"
+      "evidence": "p10.s1",
+      "key_facts": [
+        "count the seconds just like him"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     }
   ]
 }

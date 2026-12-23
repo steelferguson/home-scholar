@@ -61,7 +61,21 @@
         "At Ava's house"
       ],
       "answer": 2,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s1",
+        "p4.s1",
+        "p6.s2"
+      ],
+      "key_facts": [
+        "set the cage on her desk",
+        "searched under the bed",
+        "led across the floor"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -81,7 +95,15 @@
         "The seeds will grow into plants."
       ],
       "answer": 1,
-      "evidence": "p5.s4"
+      "evidence": "p5.s4",
+      "key_facts": [
+        "leave tiny footprints"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q4",
@@ -97,7 +119,14 @@
       "skill": "comp.evidence",
       "statement": "Ava found Peanut under her bed.",
       "answer": "no",
-      "evidence": "p6.s4"
+      "evidence": [
+        "p6.s4",
+        "p6.s2"
+      ],
+      "key_facts": [
+        "curled up in a fuzzy slipper",
+        "under the closet door"
+      ]
     },
     {
       "id": "q6",
@@ -111,7 +140,14 @@
         "a toy wheel"
       ],
       "answer": 0,
-      "evidence": "p3"
+      "evidence": [
+        "p3.s6",
+        "p3.s2"
+      ],
+      "key_facts": [
+        "forgotten to latch",
+        "cage door was open"
+      ]
     },
     {
       "id": "q7",
@@ -124,7 +160,19 @@
         "Sleepy and tired"
       ],
       "answer": 1,
-      "evidence": "p4.s3"
+      "evidence": [
+        "p4.s3",
+        "p4.s4"
+      ],
+      "key_facts": [
+        "full of rocks",
+        "What would she tell"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     }
   ]
 }

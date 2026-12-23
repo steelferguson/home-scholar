@@ -73,7 +73,15 @@
         "The turtle slid off its log."
       ],
       "answer": 1,
-      "evidence": "p5.s1"
+      "evidence": "p5.s1",
+      "key_facts": [
+        "jerked under the water"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q3",
@@ -81,7 +89,10 @@
       "skill": "comp.evidence",
       "statement": "The fish Diego hooked was a bass.",
       "answer": "yes",
-      "evidence": "p7.s4"
+      "evidence": "p7.s4",
+      "key_facts": [
+        "That was a big bass"
+      ]
     },
     {
       "id": "q4",
@@ -102,7 +113,19 @@
         "Abuelo told him it was much bigger."
       ],
       "answer": 1,
-      "evidence": "p8.s2"
+      "evidence": [
+        "p8.s2",
+        "p7.s5"
+      ],
+      "key_facts": [
+        "got a little bigger",
+        "best story of all"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",
@@ -116,7 +139,14 @@
         "loose, not tight"
       ],
       "answer": 2,
-      "evidence": "p6"
+      "evidence": [
+        "p6.s3",
+        "p6.s4"
+      ],
+      "key_facts": [
+        "the line went slack",
+        "The fish was gone"
+      ]
     },
     {
       "id": "q7",
@@ -129,6 +159,10 @@
         "Diego counted dragonflies.",
         "A fish leaped out of the water.",
         "Diego told his family the story."
+      ],
+      "evidence": "p1.s1",
+      "key_facts": [
+        "knocked on Diego's door"
       ]
     }
   ]

@@ -48,7 +48,21 @@
         "how armadillos live and stay safe"
       ],
       "answer": 2,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s2",
+        "p3.s2",
+        "p2.s5"
+      ],
+      "key_facts": [
+        "keep it safe",
+        "dig burrows",
+        "runs away or digs a hole"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -56,7 +70,10 @@
       "skill": "comp.evidence",
       "statement": "The armadillo that lives in Texas can roll up into a ball.",
       "answer": "no",
-      "evidence": "p2.s4"
+      "evidence": "p2.s4",
+      "key_facts": [
+        "cannot do it"
+      ]
     },
     {
       "id": "q3",
@@ -85,7 +102,10 @@
         "the hard plates on a shell"
       ],
       "answer": 0,
-      "evidence": "p3.s2"
+      "evidence": "p3.s2",
+      "key_facts": [
+        "holes where they sleep"
+      ]
     },
     {
       "id": "q6",
@@ -98,7 +118,15 @@
         "Armadillos are afraid of the sun."
       ],
       "answer": 1,
-      "evidence": "p4.s2"
+      "evidence": "p4.s2",
+      "key_facts": [
+        "come out at night"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     }
   ]
 }

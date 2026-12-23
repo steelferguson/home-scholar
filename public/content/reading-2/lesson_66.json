@@ -70,7 +70,10 @@
       "skill": "comp.evidence",
       "statement": "The child buys a jar of honey.",
       "answer": "no",
-      "evidence": "p8.s4"
+      "evidence": "p8.s4",
+      "key_facts": [
+        "buy a peach"
+      ]
     },
     {
       "id": "q3",
@@ -91,7 +94,19 @@
         "The farmers have only one of each thing."
       ],
       "answer": 1,
-      "evidence": "p7.s1"
+      "evidence": [
+        "p7.s1",
+        "p7.s2"
+      ],
+      "key_facts": [
+        "will not stretch that far",
+        "cannot buy it all"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -104,7 +119,19 @@
         "peach and floor"
       ],
       "answer": 0,
-      "evidence": "p4"
+      "evidence": [
+        "p4.s1",
+        "p4.s3"
+      ],
+      "key_facts": [
+        "loaves of crusty bread",
+        "rides on her head"
+      ],
+      "why_wrong": [
+        null,
+        "wrong_part",
+        "wrong_part"
+      ]
     },
     {
       "id": "q6",
@@ -118,7 +145,10 @@
         "hard and crunchy on the outside"
       ],
       "answer": 2,
-      "evidence": "p4"
+      "evidence": "p4.s1",
+      "key_facts": [
+        "loaves of crusty bread"
+      ]
     }
   ]
 }

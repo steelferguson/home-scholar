@@ -56,14 +56,30 @@
         "A school garden"
       ],
       "answer": 2,
-      "evidence": "p1.s3"
+      "evidence": [
+        "p1.s3",
+        "p6.s2"
+      ],
+      "key_facts": [
+        "turn that patch into a garden",
+        "turn that empty patch"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q2",
       "type": "find_evidence",
       "skill": "info.persuade",
       "prompt": "Tap the sentence where the writer answers people who say a garden is too much work.",
-      "answer": "p5.s2"
+      "answer": [
+        "p5.s2",
+        "p5.s3",
+        "p5.s4"
+      ]
     },
     {
       "id": "q3",
@@ -76,7 +92,21 @@
         "The neighbor with a garden"
       ],
       "answer": 0,
-      "evidence": "p3.s3"
+      "evidence": [
+        "p1.s3",
+        "p3.s3",
+        "p1.s1"
+      ],
+      "key_facts": [
+        "I think our school",
+        "from my neighbor's garden",
+        "Behind our school"
+      ],
+      "why_wrong": [
+        null,
+        "wrong_part",
+        "wrong_part"
+      ]
     },
     {
       "id": "q4",
@@ -92,7 +122,10 @@
       "skill": "comp.evidence",
       "statement": "The writer has always liked tomatoes.",
       "answer": "no",
-      "evidence": "p3.s3"
+      "evidence": "p3.s3",
+      "key_facts": [
+        "never liked tomatoes"
+      ]
     },
     {
       "id": "q6",
@@ -106,7 +139,10 @@
         "a kind of bug that lives in the dirt"
       ],
       "answer": 1,
-      "evidence": "p1"
+      "evidence": "p1.s1",
+      "key_facts": [
+        "empty patch of dirt"
+      ]
     },
     {
       "id": "q7",

@@ -1,6 +1,6 @@
 // Offline Postgres check that the weekly summary's preview of next week
 // (previewDays() in src/lib/weeklySummary.js) plans what the database plans:
-// 60 school days of the default template, a custom template, and a start in the
+// the 90 school days of a semester on the default template, a custom template, and a start in the
 // middle of the semester with a reading start, each compared step by step
 // with plan_build_steps() when every step is finished every day.
 // Usage: node tests/weekly-summary-db.mjs [/abs/path/package.json with @electric-sql/pglite]
@@ -9,6 +9,7 @@ import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { previewDays } from '../src/lib/weeklySummary.js'
 import { DEFAULT_PLAN } from '../src/lib/dailyPlan.js'
+import { createForecast, forecastDay, finishDay } from '../src/lib/planForecast.js'
 const require = createRequire(process.argv[2] || import.meta.url)
 const { PGlite } = require('@electric-sql/pglite')
 const db = new PGlite()
@@ -16,7 +17,8 @@ const read = file => readFile(new URL(`../scripts/${file}`, import.meta.url), 'u
 const rows = async (q, args) => (await db.query(q, args)).rows
 const family = '00000000-0000-4000-8000-000000000001'
 const COURSES = { checkups: 4, 'math-facts': 6, 'math-ideas': 52, 'math-practice': 85, 'reading-2': 120, 'reading-skills': 13, 'word-work-2': 36, 'grammar-2': 36,
-  'grammar-ideas': 17, 'writing-2': 42, 'science-2': 20, 'science-practice': 31, 'social-2': 20, 'social-practice': 33, 'mind-quest': 12, 'typing-1': 3, 'spanish-kids-1': 6 }
+  'grammar-ideas': 17, 'writing-2': 42, 'science-2': 20, 'science-practice': 31, 'social-2': 20, 'social-practice': 33, 'mind-quest': 12, 'typing-1': 3, 'spanish-kids-1': 6,
+  'money-smart': 6, 'math-strategies': 7, 'reading-stories': 30 }
 try {
   await db.exec(`CREATE SCHEMA auth; CREATE TABLE auth.users(id uuid PRIMARY KEY);
     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('test.uid', true), '')::uuid $$;
@@ -34,7 +36,7 @@ try {
   // The same courses as a database without the plan_order column gives them.
   const bare = courses.map(c => ({ ...c, lessons: c.lessons.map(l => ({ id: l.id, lesson_number: l.lesson_number, title: l.title, lesson_type: l.lesson_type })) }))
   const kid = async name => (await rows(`INSERT INTO profiles(user_id,name) VALUES ($1,$2) RETURNING id`, [family, name]))[0].id
-  const days = Array.from({ length: 60 }, (_, i) => new Date(Date.UTC(2027, 0, 11 + Math.floor(i / 5) * 7 + (i % 5))).toISOString().slice(0, 10))
+  const days = Array.from({ length: 90 }, (_, i) => new Date(Date.UTC(2027, 0, 11 + Math.floor(i / 5) * 7 + (i % 5))).toISOString().slice(0, 10))
   const build = async (id, list) => {
     const out = []
     for (const day of list) {
@@ -50,8 +52,16 @@ try {
   // 1. The default template from the first day.
   const a = await kid('A')
   const sql = await build(a, days)
-  assert.deepEqual(mine({ courses, days }), sql, 'default plan, 60 school days')
+  assert.deepEqual(mine({ courses, days }), sql, 'default plan, 90 school days')
   assert.deepEqual(mine({ courses: bare, days }), sql, 'the same without the plan_order column (planOrder.js)')
+
+  // The Progress section's forecast (the pace, tests/plan-pace.test.js) walks the same days.
+  const state = createForecast(courses.map(c => ({ ...c, lessons: c.lessons.map(l => ({ id: l.id, slug: c.slug, number: l.lesson_number, title: l.title, type: l.lesson_type, done: false })) })))
+  assert.deepEqual(days.map(day => {
+    const steps = forecastDay(state, DEFAULT_PLAN, day)
+    finishDay(state, steps, day)
+    return steps.map(s => (s.kind === 'offline' ? s.title : `${s.slug} ${s.lesson.number}`))
+  }), sql, 'the forecast plans the same 90 days')
 
   // 2. A custom template: round robin, a group, pairs, next_lesson.
   const b = await kid('B')
@@ -71,5 +81,5 @@ try {
   const history = await rows(`SELECT lesson_id, course_slug, school_day::text AS day FROM child_daily_steps WHERE profile_id=$1 AND lesson_id IS NOT NULL ORDER BY school_day`, [c])
   const done = Object.fromEntries(history.map(h => [h.lesson_id, h.day])), planned = Object.fromEntries(history.map(h => [h.course_slug, h.day]))
   assert.deepEqual(mine({ slots: DEFAULT_PLAN, courses, done, planned, readingStart: 21, days: days.slice(17, 40) }), await build(c, days.slice(17, 40)), 'from the middle of the semester')
-  console.log('PASS: the next-week preview plans exactly what plan_build_steps() plans (default 60 days, custom 40 days, mid-semester 23 days with a reading start)')
+  console.log('PASS: the next-week preview and the pace forecast plan exactly what plan_build_steps() plans (default 90 days, custom 40 days, mid-semester 23 days with a reading start)')
 } finally { await db.close() }

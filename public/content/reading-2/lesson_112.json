@@ -66,7 +66,15 @@
         "Wren, a child on a camping trip"
       ],
       "answer": 2,
-      "evidence": "p8"
+      "evidence": "p8.s1",
+      "key_facts": [
+        "Wren"
+      ],
+      "why_wrong": [
+        "opposite",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -86,7 +94,15 @@
         "The moon is very bright."
       ],
       "answer": 1,
-      "evidence": "p6.s2"
+      "evidence": "p6.s2",
+      "key_facts": [
+        "no city lights"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q4",
@@ -102,7 +118,14 @@
       "skill": "comp.evidence",
       "statement": "Wren touched the tarantula.",
       "answer": "no",
-      "evidence": "p5.s3"
+      "evidence": [
+        "p5.s3",
+        "p5.s4"
+      ],
+      "key_facts": [
+        "look but not touch",
+        "I listened"
+      ]
     },
     {
       "id": "q6",
@@ -116,7 +139,14 @@
         "a kind of bird that lives in the desert"
       ],
       "answer": 1,
-      "evidence": "p4"
+      "evidence": [
+        "p4.s4",
+        "p4.s3"
+      ],
+      "key_facts": [
+        "is called an echo",
+        "back to me three times"
+      ]
     },
     {
       "id": "q7",
@@ -129,7 +159,19 @@
         "The hot spring by the river"
       ],
       "answer": 2,
-      "evidence": "p7.s1"
+      "evidence": [
+        "p7.s1",
+        "p7.s4"
+      ],
+      "key_facts": [
+        "soak in a hot spring",
+        "tell you all about it"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     }
   ]
 }

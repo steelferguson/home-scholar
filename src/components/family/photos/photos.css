@@ -1,0 +1,31 @@
+/* Stored pictures on the parent page. Selectors are two classes deep so they
+   win over .family-panel button. */
+.ph-frame { position: relative; display: block; overflow: hidden; margin: 0 auto; background: #ffffff; }
+/* The reduced motion rule in index.css gives everything a tiny transition, and
+   zooming and printing measure the new size at once. */
+.ph-frame, .ph-frame img { transition: none !important; }
+.ph-frame.is-loading { width: 100%; max-width: 160px; background: #ececee; }
+.ph-frame img { position: absolute; top: 50%; left: 50%; height: auto; max-width: none; }
+.ph-missing { display: block; padding: 14px; background: #f6f6f6; color: #57595f; font-size: 14px; }
+
+.ph-photos { display: grid; gap: 10px; }
+.ph-photos .ph-list { display: grid; gap: 14px; }
+.ph-photos .ph-open { display: block; width: 100%; min-height: 0; padding: 0; border: 1px solid #d1d2d4; border-radius: 10px; overflow: hidden; background: #f6f6f6; cursor: zoom-in; }
+.ph-photos .ph-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; font-size: 14px; color: #57595f; }
+.ph-photos .ph-tools span { margin-right: auto; }
+.ph-photos .ph-tools button, .ph-photos .ph-add { min-height: 44px; padding: 8px 14px; border: 1px solid #b5b8c0; border-radius: 8px; background: #ffffff; color: #222326; font-size: 15px; font-weight: 600; }
+.ph-photos .ph-add { justify-self: start; }
+.ph-photos.is-small .ph-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.ph-photos.is-small .ph-add { padding: 8px 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; }
+.ph-photos.is-small .ph-open { width: auto; }
+@media (max-width: 480px) { .ph-photos .ph-tools span { flex: 1 1 100%; } }
+.ph-note { padding: 10px 12px; border-radius: 10px; background: #fff8e6; border: 1px solid #f0d58a; font-size: 14px; }
+
+.ph-light { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto minmax(0, 1fr); background: #1b1c1e; }
+.ph-lightbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; padding-top: max(10px, env(safe-area-inset-top)); color: #ffffff; font-weight: 600; }
+.ph-lightbar button { min-width: 48px; min-height: 48px; padding: 8px 14px; border: 1px solid #77797f; border-radius: 10px; background: #2f3135; color: #ffffff; font-size: 16px; font-weight: 600; }
+.ph-lightbar button:disabled { opacity: .45; }
+.ph-lightbar .ph-close { margin-left: auto; }
+.ph-stage { overflow: auto; -webkit-overflow-scrolling: touch; display: grid; align-content: safe center; cursor: zoom-out; }
+.ph-stage .ph-frame { cursor: zoom-in; }
+.ph-stage:not([data-zoom='1']) .ph-frame { cursor: zoom-out; }

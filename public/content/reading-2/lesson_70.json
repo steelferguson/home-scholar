@@ -67,7 +67,10 @@
       "skill": "comp.evidence",
       "statement": "Rabbit told Coyote that he was big and fat.",
       "answer": "no",
-      "evidence": "p3.s2"
+      "evidence": "p3.s2",
+      "key_facts": [
+        "too small and skinny"
+      ]
     },
     {
       "id": "q3",
@@ -88,7 +91,19 @@
         "because Coyote was very thirsty"
       ],
       "answer": 1,
-      "evidence": "p7.s3"
+      "evidence": [
+        "p7.s3",
+        "p7.s1"
+      ],
+      "key_facts": [
+        "hopped away into the dark",
+        "so full that he could not move"
+      ],
+      "why_wrong": [
+        "opposite",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -101,7 +116,25 @@
         "greedy"
       ],
       "answer": 0,
-      "evidence": "p5"
+      "evidence": [
+        "p7.s3",
+        "p3.s4",
+        "p5.s5",
+        "p8.s1",
+        "p3.s3"
+      ],
+      "key_facts": [
+        "laughing to himself",
+        "as big as a wagon wheel",
+        "have to drink up the water",
+        "only the moon shining",
+        "something much better"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "wrong_part"
+      ]
     },
     {
       "id": "q6",
@@ -115,7 +148,14 @@
         "wanting more than you need"
       ],
       "answer": 2,
-      "evidence": "p6"
+      "evidence": [
+        "p6.s1",
+        "p6.s3"
+      ],
+      "key_facts": [
+        "so greedy",
+        "drank and drank"
+      ]
     },
     {
       "id": "q7",

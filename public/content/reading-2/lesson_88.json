@@ -61,7 +61,15 @@
         "Tricky and selfish"
       ],
       "answer": 2,
-      "evidence": "p3.s4"
+      "evidence": "p3.s4",
+      "key_facts": [
+        "Fox was a trickster"
+      ],
+      "why_wrong": [
+        "opposite",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -80,7 +88,10 @@
       "skill": "comp.evidence",
       "statement": "At the start of the story, Bear had a short tail.",
       "answer": "no",
-      "evidence": "p1.s1"
+      "evidence": "p1.s1",
+      "key_facts": [
+        "had a long, bushy tail"
+      ]
     },
     {
       "id": "q4",
@@ -101,7 +112,19 @@
         "Fox was pulling on it."
       ],
       "answer": 1,
-      "evidence": "p6.s4"
+      "evidence": [
+        "p6.s4",
+        "p5.s1"
+      ],
+      "key_facts": [
+        "frozen solid around his tail",
+        "into the freezing water"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",
@@ -115,7 +138,14 @@
         "a hole cut in the frozen lake ice"
       ],
       "answer": 0,
-      "evidence": "p7"
+      "evidence": [
+        "p7.s2",
+        "p6.s4"
+      ],
+      "key_facts": [
+        "only a short stub",
+        "most of the tail snapped"
+      ]
     },
     {
       "id": "q7",
@@ -127,6 +157,10 @@
         "Fox told Bear to fish with his tail.",
         "Bear sat with his tail in the icy water.",
         "Bear pulled, and his tail snapped off."
+      ],
+      "evidence": "p2.s3",
+      "key_facts": [
+        "string of fat fish"
       ]
     }
   ]

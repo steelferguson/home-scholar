@@ -61,7 +61,15 @@
         "On a sunny Saturday morning in the spring"
       ],
       "answer": 1,
-      "evidence": "p1.s1"
+      "evidence": "p1.s1",
+      "key_facts": [
+        "first day after winter break"
+      ],
+      "why_wrong": [
+        "opposite",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -74,14 +82,31 @@
         "Sleepy and bored"
       ],
       "answer": 0,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s2",
+        "p2.s1",
+        "p1.s2"
+      ],
+      "key_facts": [
+        "a voice so soft",
+        "looked down at the floor",
+        "with both hands"
+      ],
+      "why_wrong": [
+        null,
+        "opposite",
+        "not_in_text"
+      ]
     },
     {
       "id": "q3",
       "type": "find_evidence",
       "skill": "comp.inference",
       "prompt": "Owen thinks Santi wants to play. Tap a sentence that is a clue.",
-      "answer": "p3.s3"
+      "answer": [
+        "p3.s3",
+        "p3.s2"
+      ]
     },
     {
       "id": "q4",
@@ -97,7 +122,10 @@
       "skill": "comp.evidence",
       "statement": "Santi bounced the ball on his knee five times.",
       "answer": "yes",
-      "evidence": "p5.s2"
+      "evidence": "p5.s2",
+      "key_facts": [
+        "on his knee five times"
+      ]
     },
     {
       "id": "q6",
@@ -111,7 +139,14 @@
         "smiled big"
       ],
       "answer": 2,
-      "evidence": "p6"
+      "evidence": [
+        "p6.s3",
+        "p6.s4"
+      ],
+      "key_facts": [
+        "Santi grinned",
+        "ran, and laughed"
+      ]
     },
     {
       "id": "q7",
@@ -124,7 +159,21 @@
         "A narrator who is not in the story"
       ],
       "answer": 2,
-      "evidence": "p3"
+      "evidence": [
+        "p3.s1",
+        "p4.s1",
+        "p7.s1"
+      ],
+      "key_facts": [
+        "Owen sat at the table",
+        "Owen said to his friend",
+        "Santi raised his hand"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     }
   ]
 }

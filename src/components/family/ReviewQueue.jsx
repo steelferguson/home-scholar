@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { STICKERS, MAX_NOTE, RATINGS, loadReviewQueue, groupByChild, reviewItem, rateItem, ratingSkill } from '../../lib/workItems'
 import { loadSkillMap } from '../../lib/skillMap'
+import { usePhotosState } from '../../hooks/usePaperPhotos'
+import PhotoOutbox from '../kid/PhotoOutbox'
+import WorkPhotos from './photos/WorkPhotos'
 
-const KIND_LABEL = { writing: 'Writing', short_response: 'Reading answer', reading_log: 'Reading log', investigation: 'Science log' }
+const KIND_LABEL = { writing: 'Writing', short_response: 'Reading answer', reading_log: 'Reading log', investigation: 'Science log', paper: 'Paper work' }
 const ratingOf = id => RATINGS.find(r => r.id === id)
 const skillName = (map, id) => (map?.skills || []).find(s => s.id === id)?.name || id
 const when = iso => {
@@ -35,6 +38,8 @@ export default function ReviewQueue({ client, profiles, fetchJson }) {
     return () => { stale = true }
   }, [client, ids, fetchJson, reload])
 
+  const photosState = usePhotosState(client)
+  const onPhotos = useCallback((item, photos) => setState(s => ({ ...s, items: s.items.map(i => (i.key === item.key ? { ...i, photos } : i)) })), [])
   const update = done => setState(s => ({ ...s, items: s.items.map(i => (i.key === done.key ? done : i)) }))
   const groups = groupByChild(state.items, profiles.map(p => p.id))
   const waitingTotal = Object.values(groups).reduce((n, g) => n + g.waiting.length, 0)
@@ -42,7 +47,8 @@ export default function ReviewQueue({ client, profiles, fetchJson }) {
   if (!profiles.length) return null
   return <section className="grid gap-3.5" aria-labelledby="review-heading" data-testid="review-queue">
     <h2 id="review-heading" className="text-[22px] font-semibold">To review {waitingTotal > 0 && <span className="ml-1 inline-block rounded-full bg-amber-300 px-2.5 text-base align-middle">{waitingTotal}</span>}</h2>
-    <p>Writing, typed reading answers and science logs land here. Leave a sticker or a short note; your child sees the latest ones. Rate a piece on its skill (Got it, Getting there, Needs help) and it counts toward that skill on the path; rating it again replaces the first rating.</p>
+    <p>Writing, typed reading answers, science logs and pictures of paper work land here. Leave a sticker or a short note; your child sees the latest ones. Rate a piece on its skill (Got it, Getting there, Needs help) and it counts toward that skill on the path; rating it again replaces the first rating.</p>
+    <PhotoOutbox client={client} send={profiles.map(p => p.id)} parent />
     {state.loading && <p role="status">Loading the review queue…</p>}
     {state.error && <p role="alert">{state.error} <button onClick={() => { setState(s => ({ ...s, loading: true })); setReload(n => n + 1) }}>Try again</button></p>}
     {state.missing && <p className="text-sm text-stone-600">Writing pieces will appear here once <code>scripts/setup_review.sql</code> has been run.</p>}
@@ -51,7 +57,7 @@ export default function ReviewQueue({ client, profiles, fetchJson }) {
       return <fieldset key={child.id} className="grid gap-3 p-3 border border-[#d1d2d4] rounded-xl">
         <legend className="px-1.5 font-semibold">{child.name}</legend>
         {group.waiting.length === 0 && <p className="text-stone-600 px-1.5">Nothing waiting. 🎉</p>}
-        {group.waiting.map(item => <ReviewCard key={item.key} item={item} client={client} map={map} onDone={update} />)}
+        {group.waiting.map(item => <ReviewCard key={item.key} item={item} client={client} map={map} onDone={update} photosState={photosState} onPhotos={onPhotos} />)}
         {group.reviewed.length > 0 && <details className="px-1.5">
           <summary className="cursor-pointer font-semibold py-2">Reviewed ({group.reviewed.length})</summary>
           <ul className="grid gap-2 pt-1">
@@ -59,6 +65,7 @@ export default function ReviewQueue({ client, profiles, fetchJson }) {
               <div className="flex gap-2 items-baseline"><span className="text-2xl">{item.sticker || '✓'}</span><b className="flex-1">{item.title}</b><small className="text-stone-500">{when(item.createdAt)}</small></div>
               {item.note && <p className="text-sm text-stone-700">“{item.note}”</p>}
               <p className="text-sm text-stone-500 line-clamp-2">{item.mode === 'paper' ? 'Written on paper' : item.body}</p>
+              <WorkPhotos client={client} item={item} onPhotos={onPhotos} state={photosState} small />
               {ratingSkill(item, map) && <ReRate item={item} client={client} map={map} onDone={update} />}
             </li>)}
           </ul>
@@ -98,7 +105,7 @@ function ReRate({ item, client, map, onDone }) {
   </div>
 }
 
-function ReviewCard({ item, client, map, onDone }) {
+function ReviewCard({ item, client, map, onDone, photosState, onPhotos }) {
   const [sticker, setSticker] = useState(null)
   const [note, setNote] = useState('')
   const [rating, setRating] = useState(null)
@@ -121,7 +128,7 @@ function ReviewCard({ item, client, map, onDone }) {
   const ticked = item.checklist.filter(c => c.checked).length
   return <article className="grid gap-2 rounded-xl bg-white p-3 shadow-sm border border-stone-200" data-testid="review-item">
     <div className="flex items-baseline gap-2 flex-wrap">
-      <span className="text-xs font-bold uppercase tracking-wide text-stone-500">{KIND_LABEL[item.kind] || 'Work'}{item.mode === 'paper' ? ' · on paper' : ''}</span>
+      <span className="text-xs font-bold uppercase tracking-wide text-stone-500">{KIND_LABEL[item.kind] || 'Work'}{item.mode === 'paper' && item.kind !== 'paper' ? ' · on paper' : ''}</span>
       <small className="ml-auto text-stone-500">{when(item.createdAt)}</small>
     </div>
     <h3 className="text-lg font-semibold leading-snug">{item.title}</h3>
@@ -129,13 +136,14 @@ function ReviewCard({ item, client, map, onDone }) {
     {item.kind === 'reading_log' && <p className="text-[17px]" data-testid="log-details">📖 {Number(item.details?.minutes) || '?'} minutes · <span className="text-amber-600" aria-label={`${Number(item.details?.stars) || 0} of 5 stars`}>{'★'.repeat(Math.min(5, Number(item.details?.stars) || 0))}</span>{!item.body && <span className="text-stone-500"> · no sentence</span>}</p>}
     {item.kind === 'reading_log' && !item.body ? null : item.mode === 'paper'
       ? <div className="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2">
-          <p className="font-semibold">📝 Written on paper. Ask to see it.</p>
+          <p className="font-semibold">{item.photos.length ? '📝 Written on paper.' : '📝 Written on paper. Ask to see it.'}</p>
           {item.planner.length > 0 && <ul className="mt-1 text-sm list-disc pl-5">{item.planner.map((b, i) => <li key={i}><b>{b.label}:</b> {b.text}</li>)}</ul>}
         </div>
       : <blockquote className="rounded-lg bg-stone-50 border-l-4 border-stone-300 px-3 py-2 text-[17px] leading-relaxed whitespace-pre-wrap break-words">{item.body}</blockquote>}
+    <WorkPhotos client={client} item={item} onPhotos={onPhotos} state={photosState} />
     {item.mode !== 'paper' && item.planner.length > 0 && <details className="text-sm"><summary className="cursor-pointer">Plan</summary><ul className="list-disc pl-5">{item.planner.map((b, i) => <li key={i}><b>{b.label}:</b> {b.text}</li>)}</ul></details>}
     {item.checklist.length > 0 && (item.kind === 'investigation'
-      ? <p className="text-sm text-stone-600">{ticked ? '✏️ Drew it on paper. Ask to see it.' : 'No drawing.'}</p>
+      ? <p className="text-sm text-stone-600">{ticked ? `✏️ Drew it on paper.${item.photos.length ? '' : ' Ask to see it.'}` : 'No drawing.'}</p>
       : <p className="text-sm text-stone-600">Self-check: {ticked} of {item.checklist.length} ticked</p>)}
     <div className="flex flex-wrap gap-1.5" role="group" aria-label="Sticker">
       {STICKERS.map(s => <button key={s} type="button" aria-pressed={sticker === s} onClick={() => setSticker(sticker === s ? null : s)}

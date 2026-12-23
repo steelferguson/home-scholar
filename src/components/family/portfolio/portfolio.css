@@ -1,0 +1,50 @@
+/* Portfolio (src/components/family/portfolio), in the report tab style. The
+   printed copy (.pf-print) sits under <body> only while printing. */
+.portfolio { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.portfolio h2 { font-size: 22px; font-weight: 650; }
+.portfolio .pf-chips, .portfolio .pf-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.portfolio .pf-chips button { min-height: 44px; padding: 8px 16px; border: 1px solid #d1d2d4; border-radius: 999px; background: #ffffff; font-weight: 600; font-size: 15px; }
+.portfolio .pf-chips button[aria-pressed=true] { background: #222326; border-color: #222326; color: #ffffff; }
+.portfolio .pf-btn { justify-self: start; min-height: 44px; padding: 8px 16px; border: 1px solid #b5b8c0; border-radius: 8px; background: #ffffff; font-weight: 600; font-size: 15px; }
+.portfolio .pf-btn.is-primary { background: #222326; border-color: #222326; color: #ffffff; }
+.portfolio .pf-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.portfolio .pf-filters label { display: grid; gap: 4px; flex: 1 1 150px; font-size: 14px; font-weight: 600; color: #57595f; }
+.portfolio .pf-filters select { min-height: 44px; width: 100%; padding: 8px 10px; border: 1px solid #b5b8c0; border-radius: 8px; background: #ffffff; color: #222326; font-size: 16px; }
+.portfolio .pf-add { display: grid; gap: 10px; padding: 14px; border: 1px solid #d1d2d4; border-radius: 12px; background: #ffffff; }
+.portfolio .pf-add label { font-weight: 600; }
+.portfolio .pf-list { display: grid; gap: 12px; }
+.portfolio .pf-piece { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 14px; border: 1px solid #d1d2d4; border-radius: 12px; background: #ffffff; }
+.pf-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: #57595f; }
+.pf-meta span { font-weight: 600; }
+.pf-piece h3 { font-size: 18px; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
+.pf-piece summary { cursor: pointer; font-size: 14px; color: #57595f; min-height: 32px; }
+.pf-prompt { font-size: 14px; color: #57595f; white-space: pre-line; }
+.pf-body { font-size: 16px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pf-note { font-size: 15px; font-weight: 600; }
+.pf-note span { font-size: 22px; }
+.pf-muted { font-size: 14px; color: #57595f; }
+
+.pf-print { position: absolute; left: -10000px; top: 0; width: 706px; color: #000000; background: #ffffff; }
+.pf-print h1 { font-size: 22px; font-weight: 700; }
+.pf-print .pf-period { font-size: 13px; margin: 2px 0 10px; }
+.pf-print .pf-piece { padding: 10px 0 14px; border-top: 1px solid #000000; }
+/* A short piece stays on one page with its pictures; a long one may run on. */
+.pf-print .pf-piece.is-whole { break-inside: avoid; }
+.pf-print .pf-piece h3 { font-size: 15px; break-after: avoid; }
+.pf-print :is(.pf-meta, .pf-prompt, .pf-muted) { font-size: 11px; color: #000000; }
+.pf-print .pf-meta { break-after: avoid; }
+.pf-print .pf-body { font-size: 13px; margin-top: 4px; orphans: 3; widows: 3; }
+.pf-print .pf-photos { display: grid; gap: 8px; margin-top: 6px; align-items: start; break-inside: avoid; }
+.pf-print .pf-photos[data-count='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pf-print .pf-photos[data-count='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pf-print .pf-photos[data-count='1'] .ph-frame { margin-left: 0; }
+.pf-print .pf-note { font-size: 13px; margin-top: 6px; break-before: avoid; }
+.pf-print .pf-note span { font-size: 16px; }
+.pf-print .pf-foot { font-size: 9px; }
+
+@media print {
+  @page portfolio { size: letter; margin: 14mm; }
+  body:has(> .pf-print) { background: #ffffff !important; }
+  body:has(> .pf-print) > :not(.pf-print) { display: none !important; }
+  .pf-print { position: static; page: portfolio; }
+}

@@ -1,0 +1,205 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Up and Over",
+  "series": {
+    "title": "The Dog Who Would Not Stay",
+    "chapter": 3,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🐕",
+  "lexile_estimate": 470,
+  "word_count": 259,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "Turbo dug a tunnel under the fence. Max and Dad filled it with dirt and six rocks.",
+      "But on Thursday, Turbo walked into Max's class at school! The rocks had not moved. Then Max found muddy paw prints on the trash can lid and on top of the gate."
+    ],
+    "prediction": "The clues said Turbo climbed over the gate.",
+    "came_true": "p1.s4",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did Max and Dad put on top of the hole?",
+        "choices": [
+          "Six big rocks",
+          "A wooden box",
+          "The trash can"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "wrong_part"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "Where did Turbo go on Thursday?",
+        "choices": [
+          "He stayed in the yard.",
+          "To Max's class",
+          "To the park"
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "opposite",
+          null,
+          "not_in_text"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "On Saturday, we all hid behind the car to watch. Turbo hopped onto the trash can. He put his paws on the gate. Then he jumped over the gate like a little brown frog. \"Up and over,\" said Dad. \"I can't believe it.\""
+    },
+    {
+      "id": "p2",
+      "text": "So we moved the trash can to the garage. That fixed it. Turbo stayed home for three whole days. But he did not look happy. Every day at two o'clock, he sat by the gate and cried."
+    },
+    {
+      "id": "p3",
+      "text": "\"He wants to go somewhere,\" said Nell. \"But where?\""
+    },
+    {
+      "id": "p4",
+      "text": "I thought about it. Turbo always came back in a good mood. He always smelled like sausage, too. We never gave him sausage! Someone else did."
+    },
+    {
+      "id": "p5",
+      "text": "I got a piece of paper. I wrote, \"Hello. My name is Turbo. Do I visit you? Please write back.\" I folded the note up small. Nell tied it to his collar with yellow string."
+    },
+    {
+      "id": "p6",
+      "text": "The next day, we did something strange. We opened the gate on purpose. \"Go on, Turbo,\" I said. He ran off so fast that his ears flew out like wings."
+    },
+    {
+      "id": "p7",
+      "text": "We waited on the porch. Nell ate all of the crackers. One hour later, Turbo came trotting home. He smelled like sausage again. There was white flour on the tips of his ears."
+    },
+    {
+      "id": "p8",
+      "text": "And my note was gone! A new one was tied to his collar. It was written on the back of a bakery bag. The writing was big and curly. I untied the string. My hands were shaking a little. \"Read it!\" said Nell. \"Read it, Max!\""
+    }
+  ],
+  "glossary": {
+    "sausage": "spicy ground meat",
+    "collar": "a band around a pet's neck",
+    "flour": "white powder used to make bread",
+    "curly": "full of twists and loops"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "When did Turbo cry by the gate? Tap the sentence that tells you.",
+      "answer": "p2.s5"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The kids gave Turbo sausage at home.",
+      "answer": "no",
+      "evidence": "p4.s4",
+      "key_facts": [
+        "We never gave him sausage"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Nell wrote the note in purple crayon.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did the kids open the gate on purpose?",
+      "choices": [
+        "They did not want a dog anymore.",
+        "They wanted to find out where Turbo goes.",
+        "They wanted Turbo to go back to school with Max."
+      ],
+      "answer": 1,
+      "evidence": [
+        "p3.s1",
+        "p5.s4"
+      ],
+      "key_facts": [
+        "He wants to go somewhere",
+        "Do I visit you"
+      ],
+      "why_wrong": [
+        "opposite",
+        null,
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Nell tied the note to Turbo's \"collar.\" What is a collar?",
+      "word": "collar",
+      "choices": [
+        "a dog's long tail",
+        "a bowl that holds a dog's food",
+        "a band around his neck"
+      ],
+      "answer": 2,
+      "evidence": [
+        "p8.s1",
+        "p5.s7"
+      ],
+      "key_facts": [
+        "note was gone",
+        "tied it to his collar"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? Who wrote the new note? Pick the one the clues point to.",
+      "choices": [
+        "Max's teacher, who likes to laugh",
+        "Dad",
+        "Someone who works at a bakery"
+      ],
+      "answer": 2,
+      "evidence": [
+        "p8.s3",
+        "p7.s5"
+      ],
+      "key_facts": [
+        "back of a bakery bag",
+        "white flour on the tips"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "wrong_part",
+        null
+      ]
+    }
+  ]
+}

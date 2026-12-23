@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { feel } from '../../lib/feedback'
 
 // Big on-screen letter keyboard for spelling. No system keyboard (no
 // autocorrect, no suggestions that give the word away). Keys act on
@@ -22,6 +23,7 @@ export default function LetterKeyboard({ value, onChange, onSubmit, apostrophe =
   const [layout, setLayout] = useState(() => initialLayout || savedLayout())
   const press = key => {
     if (disabled) return
+    feel('tap')
     if (key === 'back') onChange(value.slice(0, -1))
     else if (key === 'enter') { if (value) onSubmit() }
     else if (value.length < maxLength) onChange(value + key)

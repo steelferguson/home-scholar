@@ -10,6 +10,7 @@ import { minutesUsed } from './timeBudget.js'
 import { DEFAULT_PLAN, WEEKDAY_NAMES, isGroup, entryCourses, rotationPick } from './dailyPlan.js'
 import { planKey } from './planOrder.js'
 import { sentenceText } from './reading.js'
+import { slipLine } from './readingSlips.js'
 
 const list = v => (Array.isArray(v) ? v : [])
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
@@ -338,10 +339,14 @@ export function excerpt(text, max = 140) {
   const cut = clean.slice(0, max)
   return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), max - 20)).replace(/[\s,;:.]+$/, '')}...`
 }
+const WORK_KINDS = { writing: 'Writing', investigation: 'Science log', paper: 'Paper work' }
 export function workInWeek(items, start) {
-  return list(items).filter(i => (i.kind === 'writing' || i.kind === 'investigation') && inWeek(i.createdAt, start))
-    .map(i => ({ key: i.key, kind: i.kind === 'writing' ? 'Writing' : 'Science log', title: String(i.title || '').replace(/^Science log: /, ''),
-      excerpt: excerpt(i.body), paper: i.mode === 'paper' || !i.body, reviewed: Boolean(i.reviewedAt), sticker: i.sticker || '', note: i.note || '' }))
+  // Daily handwriting comes after the week's writing and science, so it never
+  // crowds them off the printed page.
+  const kept = list(items).filter(i => WORK_KINDS[i.kind] && inWeek(i.createdAt, start))
+  return [...kept.filter(i => i.kind !== 'paper'), ...kept.filter(i => i.kind === 'paper')]
+    .map(i => ({ key: i.key, kind: i.kind === 'paper' ? `${WORK_KINDS.paper}, ${shortDate(chicagoDate(new Date(i.createdAt)))}` : WORK_KINDS[i.kind], title: String(i.title || '').replace(/^Science log: /, ''),
+      excerpt: excerpt(i.body), paper: i.mode === 'paper' || !i.body, photos: list(i.photos), reviewed: Boolean(i.reviewedAt), sticker: i.sticker || '', note: i.note || '' }))
 }
 
 // ---- Waiting on you (as of today, whatever week is shown) ----
@@ -369,10 +374,9 @@ export function waitingList({ items = [], runs = [], fluency = [], today }) {
 //   courses     [{ slug, title, lessons: [{ id, lesson_number, title, lesson_type, plan_order }] }]
 //   done        { [lessonId]: 'YYYY-MM-DD' } finished lessons and the last day each was done
 //   planned     { [courseSlug]: 'YYYY-MM-DD' } the last day each course was in a plan
-//   retired     lesson ids a "once" slot no longer plans (skipped on an earlier day)
 //   reviews     [{ name, due }] mastered skills with a review date
 // Returns [{ day, steps: [{ kind, label, course, courseTitle, lesson, title, subject, everyDay }] }].
-export function previewDays({ slots = DEFAULT_PLAN, courses = [], done = {}, planned = {}, retired = [], reviews = [], readingStart = 0, days = [] }) {
+export function previewDays({ slots = DEFAULT_PLAN, courses = [], done = {}, planned = {}, reviews = [], readingStart = 0, days = [] }) {
   const bySlug = new Map(courses.filter(c => c.lessons?.length).map(c => [c.slug, c]))
   const finished = new Map(Object.entries(done)), lastPlanned = new Map(Object.entries(planned))
   const queue = list(reviews).filter(r => r.due).sort((a, b) => a.due.localeCompare(b.due))
@@ -434,7 +438,7 @@ export function previewDays({ slots = DEFAULT_PLAN, courses = [], done = {}, pla
       }
       if (!picked) continue
       const { course, lesson } = picked
-      if (c.once === true && (finished.has(lesson.id) || retired.includes(lesson.id))) continue
+      if (c.once === true && finished.has(lesson.id)) continue
       used.add(lesson.id)
       steps.push({ kind: slot.kind, label: slot.label || course.title, course: course.slug, courseTitle: course.title, lessonId: lesson.id, lesson: lesson.lesson_number,
         title: lesson.title, subject: subjectForCourse(course.slug), everyDay: slot.kind === 'course_lesson' && c.once !== true })
@@ -527,6 +531,7 @@ export function buildSummary({ name, start, today = chicagoDate(), report, prev 
     reading: {
       known: Boolean(reading), passages: reading?.passages || 0,
       proof: reading?.evidence.total ? { ...reading.evidence, text: `Found the proof on the first try ${outOfTen(reading.evidence.correct, reading.evidence.total)}.`, compare: proofCompare(reading.evidence, prev?.reading?.evidence) } : null,
+      slips: slipLine(reading?.slips),
       books, fluency: fluencyLine(fluency, addDays(monday, 6)),
     },
     skillsKnown: Boolean(report.skills),
@@ -553,7 +558,7 @@ export function summaryText(s) {
   block('Newly mastered', s.mastered)
   block('Slipped back', s.slipped)
   block('Where to help', s.help.map(h => `${h.name} (${h.correct} of ${h.attempts} first try). Try this: ${h.activity}`))
-  block(`${possessive(s.name)} work`, s.work.map(w => `${w.kind}: ${w.title}${w.excerpt ? `. "${w.excerpt}"` : w.paper ? ' (on paper)' : ''}${w.reviewed ? [w.sticker && ` ${w.sticker}`, w.note && ` Your note: ${w.note}`].filter(Boolean).join('') : ' (not looked at yet)'}`))
+  block(`${possessive(s.name)} work`, s.work.map(w => `${w.kind}: ${w.title}${w.excerpt ? `. "${w.excerpt}"` : w.photos?.length ? ' (picture in the app)' : w.paper ? ' (on paper)' : ''}${w.reviewed ? [w.sticker && ` ${w.sticker}`, w.note && ` Your note: ${w.note}`].filter(Boolean).join('') : ' (not looked at yet)'}`))
   block('Waiting on you', s.waiting.map(w => w.text))
   if (s.next) {
     block(s.next.partial ? 'Still to come this week (a preview, it can change)' : 'Next week (a preview, it can change)',
@@ -568,6 +573,7 @@ export function readingLines(r) {
   return [
     ...(r.passages ? [`${plural(r.passages, 'passage')} read`] : []),
     ...(r.proof ? [`${r.proof.text} ${r.proof.compare.text}`] : []),
+    ...(r.slips ? [r.slips] : []),
     ...(r.books.length ? [`${plural(r.books.length, 'book')} logged${minutes ? ` (${minutes} minutes)` : ''}: ${[...new Set(r.books.map(b => b.title))].join(', ')}`] : []),
     ...(r.fluency ? [`Fluency: ${r.fluency.text}`] : []),
   ]

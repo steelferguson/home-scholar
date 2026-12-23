@@ -1,0 +1,181 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Best Worst Trip",
+  "series": {
+    "title": "Camp Cattywampus",
+    "chapter": 5,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🏕️",
+  "lexile_estimate": 520,
+  "word_count": 282,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "recap": {
+    "text": [
+      "It rained hard in the hills, and the river rose fast. Uncle Ray blew his whistle to warn the other campers. The three campers packed up and climbed to a picnic shelter on the hill.",
+      "They were safe, but they were very wet. When the rain stopped, Uncle Ray looked at his feet. He asked where his boots were."
+    ],
+    "prediction": "The clues said the river carried his boots away.",
+    "came_true": "p1.s2",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "Where did they go when the river came up?",
+        "choices": [
+          "Into a cave",
+          "Back to the tent by the river",
+          "To a shelter on the hill"
+        ],
+        "answer": 2,
+        "why_wrong": [
+          "not_in_text",
+          "opposite",
+          null
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "How did Uncle Ray warn the other campers?",
+        "choices": [
+          "He blew his whistle.",
+          "He rang a bell.",
+          "He waved his checklist."
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "wrong_part"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "\"Your boots were on the low rock,\" I said. \"I think the river took them for a swim.\""
+    },
+    {
+      "id": "p2",
+      "text": "Uncle Ray sighed. \"Those were my best boots,\" he said. Ms. Vega gave him a pair of flip-flops from her truck. They were pink, and they had daisies on them. Uncle Ray put them on. \"Very comfy,\" he declared."
+    },
+    {
+      "id": "p3",
+      "text": "The next morning, the river was slow and green again. Ms. Vega said it was safe to walk by the water. So we went on a boot hunt."
+    },
+    {
+      "id": "p4",
+      "text": "We looked downstream, because that is the way the river goes. We found a bucket. We found a paper plate that said CAMP CATTYWAMPUS. We had to look twice at that one! Then Bo pointed up. High in a bush, one brown boot hung by its laces. A small green frog was sitting inside."
+    },
+    {
+      "id": "p5",
+      "text": "\"Somebody moved in,\" said Bo. We let the frog hop out first. We never did find the other boot."
+    },
+    {
+      "id": "p6",
+      "text": "On the way home, we stopped for pancakes to celebrate. \"Let me see,\" said Uncle Ray. He counted on his fingers. \"We lost a checklist, a bag of cookies, and a boot. We forgot the poles. We got rained on. This was the worst camping trip I have ever had.\""
+    },
+    {
+      "id": "p7",
+      "text": "Bo and I looked at each other. Then we both said the same thing. \"When can we go again?\""
+    },
+    {
+      "id": "p8",
+      "text": "Uncle Ray laughed so hard that he got syrup on his hat. That summer, he sent me a new checklist in the mail. Number one said, \"Tent poles.\" Number two said, \"Lock up the cookies.\" The checklist was clipped to a big, heavy rock with a clothespin. This one was not going to fly away."
+    }
+  ],
+  "glossary": {
+    "downstream": "the way the river flows",
+    "clothespin": "a clip that holds wet clothes on a line",
+    "celebrate": "do something fun for a special reason",
+    "declared": "said in a strong voice"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did they look downstream for the boots? Tap the sentence that tells you.",
+      "answer": "p4.s1"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "They found only one of the boots.",
+      "answer": "yes",
+      "evidence": "p5.s3",
+      "key_facts": [
+        "never did find the other boot"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why was the new checklist clipped to a rock?",
+      "choices": [
+        "The rock was a gift for Bo.",
+        "So the wind could not blow it away",
+        "Uncle Ray had run out of clean paper."
+      ],
+      "answer": 1,
+      "evidence": [
+        "p8.s6",
+        "p6.s4"
+      ],
+      "key_facts": [
+        "not going to fly away",
+        "We lost a checklist"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Ms. Vega ate pancakes with them.",
+      "answer": "not_said",
+      "evidence": "p6"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "\"Very comfy,\" Uncle Ray \"declared.\" What does declared mean?",
+      "word": "declared",
+      "choices": [
+        "asked quietly",
+        "wrote on a card",
+        "said in a strong voice"
+      ],
+      "answer": 2,
+      "evidence": "p2.s6",
+      "key_facts": [
+        "he declared"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "What is one thing you would put on a camping checklist, and why? Write one sentence."
+    }
+  ]
+}

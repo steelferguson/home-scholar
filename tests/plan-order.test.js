@@ -21,6 +21,8 @@ test('setup_plan_order.sql holds exactly the JS table', () => {
 
 test('every ordered lesson exists, values are distinct, and no plain lesson number is reused', () => {
   for (const [slug, table] of Object.entries(PLAN_ORDER)) {
+    // The chapter stories may be ordered before their content is added.
+    if (slug === 'reading-stories' && count(slug) === 0) continue
     const n = count(slug)
     for (const [num, value] of Object.entries(table)) {
       assert.ok(Number(num) >= 1 && Number(num) <= n, `${slug} ${num} exists`)
@@ -31,50 +33,64 @@ test('every ordered lesson exists, values are distinct, and no plain lesson numb
   }
 })
 
-test('math-practice: appended gap skills sit with their strand, block reviews close their block, spirals last', () => {
+test('the math streams place every lesson of all four courses, no place twice', () => {
+  for (const [main, partner] of [['math-ideas', 'money-smart'], ['math-practice', 'math-strategies']]) {
+    for (const slug of [main, partner]) assert.deepEqual(Object.keys(PLAN_ORDER[slug]).map(Number).sort((a, b) => a - b), numbers(slug), `${slug}: every lesson is in the line (place a new one in planOrder.js)`)
+    const keys = [main, partner].flatMap(slug => Object.values(PLAN_ORDER[slug]))
+    assert.equal(new Set(keys).size, keys.length, `${main}: one place each`)
+  }
+})
+
+const skillsOf = (slug, n) => { const c = content(slug, n); return (c.skills || [c.skill]).map(s => (typeof s === 'string' ? s : s.skill)) }
+test('math-practice: levels in order, each block review after everything it reviews', () => {
   const seq = planSequence('math-practice', numbers('math-practice'))
   assert.equal(seq.length, 85)
   const at = n => seq.indexOf(n)
-  // Each new skill comes after the existing practice of the strand it extends.
-  for (const [later, earlier] of [[51, 22], [52, 45], [57, 33], [60, 59], [63, 37], [66, 65], [69, 35], [72, 53], [54, 48]]) assert.ok(at(later) > at(earlier), `${later} after ${earlier}`)
-  // Block reviews right after the last practice lesson of a skill they review.
-  assert.ok(at(75) === at(26) + 1)
-  assert.ok(at(76) === at(46) + 1)
-  const skillsOf = n => { const c = content('math-practice', n); return (c.skills || [c.skill]).map(s => (typeof s === 'string' ? s : s.skill)) }
-  const firstWith = skill => Math.min(...seq.filter(n => n < 75 && skillsOf(n).includes(skill)).map(at))
-  for (const review of [75, 76, 77]) for (const skill of skillsOf(review)) assert.ok(firstWith(skill) < at(review), `review ${review}: ${skill} practised before it`)
-  assert.ok(at(77) < at(49), 'the weeks 13 to 18 review before the Big Mix')
-  assert.deepEqual(seq.slice(-8), [78, 79, 80, 81, 82, 83, 84, 85], 'strand spirals at the end')
+  const levels = new Map()
+  for (const n of seq) { const c = content('math-practice', n); if (c.level) levels.set(c.skill, [...(levels.get(c.skill) || []), c.level]) }
+  for (const [skill, list] of levels) assert.deepEqual(list, list.slice().sort((a, b) => a - b), `${skill}: easy levels first`)
+  // Reviews and spirals are lessons on several skills; each skill has a set of its own before them.
+  const own = skill => seq.findIndex(n => content('math-practice', n).skill === skill || (n >= 72 && n <= 74 && skillsOf('math-practice', n).includes(skill)))
+  for (const review of [20, 40, 49, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85]) for (const skill of skillsOf('math-practice', review)) assert.ok(own(skill) >= 0 && own(skill) < at(review), `review ${review}: ${skill} practised before it`)
 })
 
-test('writing-2: one writing day a week, sentence building first, revising spread through the semester', () => {
-  // The default plan has Writing on Thursdays: 18 writing days in the semester.
+test('writing-2: two writing days a week, sentence building first, every kind of writing by week 16', () => {
   const seq = planSequence('writing-2', numbers('writing-2'))
-  const semester = seq.slice(0, 18)
+  const semester = seq.slice(0, 36)
   const day = n => semester.indexOf(n) + 1
   const skill = n => content('writing-2', n).skill
-  assert.deepEqual(seq.filter(n => n <= 36), Array.from({ length: 36 }, (_, i) => i + 1), 'prompts 1 to 36 keep their order')
   for (const n of [37, 38, 39]) assert.equal(skill(n), 'write.sentences')
   for (const n of [40, 41, 42]) assert.equal(skill(n), 'write.revise')
   assert.deepEqual([37, 38, 39].map(day), [1, 3, 5], 'sentence building in the first five writing days, a prompt between')
   const revising = [40, 41, 42].map(day)
-  assert.ok(revising.every(d => d > 5 && d <= 18), `every revising prompt is in the semester and after sentence building: ${revising}`)
+  assert.ok(revising.every(d => d > 5 && d <= 36), `every revising prompt is in the semester and after sentence building: ${revising}`)
   for (let i = 1; i < 3; i++) assert.ok(revising[i] - revising[i - 1] >= 4, `revising prompts spread out: ${revising}`)
-  assert.ok(revising[2] >= 15, `the last revising prompt late in the semester: ${revising}`)
   for (const n of [40, 41, 42]) assert.ok(semester.slice(0, day(n) - 1).filter(m => m <= 36).length >= 3, `${n}: drafts to revise before it`)
+  const kinds = new Set(numbers('writing-2').map(skill))
+  assert.deepEqual(new Set(semester.slice(0, 32).map(skill)), kinds, 'every kind of writing in 32 writing days')
+  assert.ok(day(33) > 0 && day(34) === day(33) + 1, 'the two research parts are back to back')
 })
 
-test('science and social practice: a round after every second concept lesson, never ahead of its lessons', () => {
-  for (const [practice, concepts] of [['science-practice', 20], ['social-practice', 20]]) {
-    for (const n of numbers(practice)) {
-      const key = planKey(practice, n)
-      assert.equal(key, 2 * n + 0.5, `${practice} ${n}`)
-      assert.ok(key > n, `${practice} round ${n} comes after concept lesson ${n}`)
-    }
-    // Paired with the concept course (keys 1 to 20) on 36 days: the 20 concept lessons fit.
-    const stream = [...Array.from({ length: concepts }, (_, i) => i + 1), ...numbers(practice).map(n => planKey(practice, n))].sort((a, b) => a - b)
-    assert.ok(stream.indexOf(concepts) < 36, `${practice}: concept lesson 20 on day ${stream.indexOf(concepts) + 1}`)
+test('science and social practice: every skill in 12 or 13 rounds, never ahead of its lessons', () => {
+  const map = JSON.parse(readFileSync(new URL('public/content/skills/grade2.json', root), 'utf8'))
+  const lessonsFor = (course, id) => map.skills.find(s => s.id === id).sources.filter(s => s.course === course).map(s => s.lesson_number)
+  for (const [practice, concept] of [['science-practice', 'science-2'], ['social-practice', 'social-2']]) {
+    const skillsIn = n => map.skills.filter(s => s.sources.some(x => x.course === practice && x.lesson_number === n)).map(s => s.id)
+    for (const n of numbers(practice)) for (const id of skillsIn(n)) assert.ok(planKey(practice, n) > Math.min(...lessonsFor(concept, id)), `${practice} ${n}: ${id} is taught first`)
+    // One stream with the concept course on 36 days.
+    const stream = [...Array.from({ length: 20 }, (_, i) => ({ at: i + 1 })), ...numbers(practice).map(n => ({ at: planKey(practice, n), n }))].sort((a, b) => a.at - b.at).slice(0, 33)
+    assert.equal(stream.filter(x => !x.n).length, 20, `${practice}: every concept lesson, with days to spare`)
+    const met = new Set(stream.filter(x => x.n).flatMap(x => skillsIn(x.n)))
+    for (const s of map.skills.filter(s => s.sources.some(x => x.course === practice))) assert.ok(met.has(s.id), `${practice}: ${s.id} practised in 33 days`)
   }
+})
+
+test('chapter stories: five days in a row, five passages between, after Reading Detective', () => {
+  const chapters = Array.from({ length: 30 }, (_, i) => ({ s: i + 1, at: planKey('reading-stories', i + 1) }))
+  const stream = [...chapters, ...numbers('reading-2').map(n => ({ n, at: planKey('reading-2', n) }))].sort((a, b) => a.at - b.at)
+  const line = stream.map(x => (x.s ? 'S' : 'p')).join('')
+  assert.match(line, /^p{12}S{5}(p{5}S{5}){5}p+$/)
+  assert.deepEqual(stream.filter(x => x.s).map(x => x.s), chapters.map(x => x.s))
 })
 
 test('grammar-ideas: each concept lesson comes before the first grammar-2 round that uses its skill', () => {

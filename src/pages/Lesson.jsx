@@ -13,6 +13,7 @@ import AppHeader from '../components/AppHeader'
 import LoadState from '../components/LoadState'
 import WebAudioPlayer from '../components/audio/WebAudioPlayer'
 import { useQuery, queryData } from '../hooks/useQuery'
+import { useFreshStreak } from '../hooks/useFeedback'
 
 // Both players pull heavy deps (KaTeX, confetti) — keep them out of the main chunk
 const VisualLessonPlayer = lazy(() => import('../components/visual/VisualLessonPlayer'))
@@ -39,6 +40,7 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice, exi
   const lessonNum = Number(number)
   const [vocab, setVocab] = useState(null)
   const [saving, setSaving] = useState(false)
+  useFreshStreak(`${slug}/${number}`)
   const freeFinish = useFreeChoiceFinish()
   const attempt = useRef(null)
   const [receipt, setReceipt] = useState(null)

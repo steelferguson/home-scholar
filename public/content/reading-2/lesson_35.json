@@ -53,7 +53,21 @@
         "Pebbles are the best rocks to collect."
       ],
       "answer": 1,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s1",
+        "p3.s1",
+        "p4.s1"
+      ],
+      "key_facts": [
+        "sort rocks in many ways",
+        "sorted by texture",
+        "another way to sort"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -68,7 +82,10 @@
       "skill": "comp.evidence",
       "statement": "Enchanted Rock is gray.",
       "answer": "no",
-      "evidence": "p4.s3"
+      "evidence": "p4.s3",
+      "key_facts": [
+        "giant dome of pink rock"
+      ]
     },
     {
       "id": "q4",
@@ -81,7 +98,15 @@
         "on a high kitchen shelf"
       ],
       "answer": 0,
-      "evidence": "p3.s5"
+      "evidence": "p3.s5",
+      "key_facts": [
+        "rushing water rubs them"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -95,7 +120,10 @@
         "how something feels when you touch it"
       ],
       "answer": 2,
-      "evidence": "p3"
+      "evidence": "p3.s2",
+      "key_facts": [
+        "how something feels when you touch it"
+      ]
     },
     {
       "id": "q6",

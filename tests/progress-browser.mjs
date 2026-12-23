@@ -64,15 +64,21 @@ try {
   await semester.getByRole('button', { name: 'Save dates' }).click()
   await semester.getByText('Saved.').waitFor()
   await semester.getByText('Semester: Jan 7, 2030 to May 10, 2030').waitFor()
+  // The recommended plan reaches everything; one with math practice on two days does not, and says what would fix it.
+  await page.getByText('Nothing needs a change.').waitFor()
+  assert.equal(await page.getByTestId('pace-math-practice').getAttribute('data-status'), 'on_pace')
+  await page.evaluate(() => localStorage.setItem('fixture:plan_template:rush', JSON.stringify([{ kind: 'rotate', config: { courses: ['math-ideas', 'math-practice'], mode: 'weekday' }, paid: false, label: null }])))
+  await page.reload()
+  await page.getByTestId('pace-math-practice').getByText(/Add \d more Math Practice days a week/).waitFor()
   assert.equal(await page.getByTestId('pace-math-practice').getAttribute('data-status'), 'late')
-  await page.getByTestId('pace-math-practice').getByText(/Add 2 more Math Practice days a week/).waitFor()
+  await page.evaluate(() => localStorage.removeItem('fixture:plan_template:rush'))
   await page.reload()
   await semester.getByText('Semester: Jan 7, 2030 to May 10, 2030').waitFor()
   // A next lesson opens its parent view in the library.
-  await ideas.getByRole('button', { name: 'Adding Tens and Ones' }).click()
+  await ideas.getByRole('button', { name: 'Hundreds, Tens and Ones' }).click()
   await page.getByTestId('lesson-key').waitFor()
-  assert.equal(await page.getByTestId('lesson-list-math-ideas-4').getAttribute('aria-expanded'), 'true')
-  assert.deepEqual([...new Set(fetched)], ['/content/math-ideas/lesson_04.json'], 'only the opened lesson is fetched')
+  assert.equal(await page.getByTestId('lesson-list-math-ideas-18').getAttribute('aria-expanded'), 'true')
+  assert.deepEqual([...new Set(fetched)], ['/content/math-ideas/lesson_18.json'], 'only the opened lesson is fetched')
 
   // 2. Skills.
   await tab('Skills')

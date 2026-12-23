@@ -48,7 +48,19 @@
         "They are the same."
       ],
       "answer": 1,
-      "evidence": "p4.s3"
+      "evidence": [
+        "p4.s3",
+        "p4.s1"
+      ],
+      "key_facts": [
+        "Fast vibrations make high sounds",
+        "a tiny bird"
+      ],
+      "why_wrong": [
+        "opposite",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -68,6 +80,10 @@
         "The air around the drum shakes.",
         "Your eardrum shakes.",
         "Your brain tells you it was a drum."
+      ],
+      "evidence": "p1.s5",
+      "key_facts": [
+        "When you hit a drum"
       ]
     },
     {
@@ -76,7 +92,16 @@
       "skill": "comp.evidence",
       "statement": "Sound can only move through air.",
       "answer": "no",
-      "evidence": "p3.s1"
+      "evidence": [
+        "p3.s1",
+        "p3.s3",
+        "p3.s2"
+      ],
+      "key_facts": [
+        "move through other things",
+        "through the water",
+        "ear on a table"
+      ]
     },
     {
       "id": "q5",
@@ -98,7 +123,10 @@
         "tiny fish in a pond"
       ],
       "answer": 0,
-      "evidence": "p2"
+      "evidence": "p2.s2",
+      "key_facts": [
+        "like ripples in a pond"
+      ]
     }
   ]
 }

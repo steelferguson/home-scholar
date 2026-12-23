@@ -69,7 +69,19 @@
         "Both texts are poems."
       ],
       "answer": 1,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s1",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "(a poem)",
+        "(an article)"
+      ],
+      "why_wrong": [
+        "too_small",
+        null,
+        "opposite"
+      ]
     },
     {
       "id": "q2",
@@ -82,14 +94,32 @@
         "Someone watching the fireflies"
       ],
       "answer": 2,
-      "evidence": "p3"
+      "evidence": [
+        "p3.s2",
+        "p4.s1",
+        "p4.s2"
+      ],
+      "key_facts": [
+        "cup one gently",
+        "never keep them in a jar",
+        "rather watch them"
+      ],
+      "why_wrong": [
+        "opposite",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q3",
       "type": "find_evidence",
       "skill": "comp.evidence",
       "prompt": "Text 2: Tap the sentence that tells why fireflies blink.",
-      "answer": "p7.s1"
+      "answer": [
+        "p7.s1",
+        "p8.s2",
+        "p8.s3"
+      ]
     },
     {
       "id": "q4",
@@ -97,7 +127,10 @@
       "skill": "comp.evidence",
       "statement": "A firefly's light makes it hot.",
       "answer": "no",
-      "evidence": "p6.s5"
+      "evidence": "p6.s5",
+      "key_facts": [
+        "does not make heat"
+      ]
     },
     {
       "id": "q5",
@@ -119,7 +152,10 @@
         "very loud"
       ],
       "answer": 0,
-      "evidence": "p9"
+      "evidence": "p9.s1",
+      "key_facts": [
+        "dark, damp places"
+      ]
     },
     {
       "id": "q7",
@@ -132,7 +168,19 @@
         "Fireflies flying to the moon"
       ],
       "answer": 1,
-      "evidence": "p3"
+      "evidence": [
+        "p3.s1",
+        "p4.s2"
+      ],
+      "key_facts": [
+        "stars that lost their way",
+        "I'd rather watch them"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     }
   ]
 }

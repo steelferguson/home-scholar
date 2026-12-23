@@ -57,6 +57,10 @@
         "Mae worked as a doctor in Africa.",
         "Mae was chosen to train as an astronaut.",
         "Mae flew into space."
+      ],
+      "evidence": "p1.s1",
+      "key_facts": [
+        "was born on October 17"
       ]
     },
     {
@@ -72,7 +76,14 @@
       "skill": "comp.evidence",
       "statement": "Mae was the first person ever to travel into space.",
       "answer": "no",
-      "evidence": "p4.s4"
+      "evidence": [
+        "p4.s4",
+        "p2.s3"
+      ],
+      "key_facts": [
+        "first African American woman",
+        "watched astronauts on TV"
+      ]
     },
     {
       "id": "q4",
@@ -93,7 +104,15 @@
         "Some of her tests were about people's bodies."
       ],
       "answer": 2,
-      "evidence": "p5.s3"
+      "evidence": "p5.s3",
+      "key_facts": [
+        "why people sometimes feel sick"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -107,7 +126,10 @@
         "always very sleepy"
       ],
       "answer": 1,
-      "evidence": "p1"
+      "evidence": "p1.s3",
+      "key_facts": [
+        "asked lots of questions"
+      ]
     },
     {
       "id": "q7",

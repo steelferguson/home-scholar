@@ -57,7 +57,19 @@
         "Marco, a boy in the family"
       ],
       "answer": 2,
-      "evidence": "p2.s4"
+      "evidence": [
+        "p2.s4",
+        "p2.s1"
+      ],
+      "key_facts": [
+        "tamale team, Marco",
+        "I was finally old enough"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "opposite",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -77,6 +89,10 @@
         "Add a spoonful of pork.",
         "Fold the tamale.",
         "Steam the tamales in a big pot."
+      ],
+      "evidence": "p3.s1",
+      "key_facts": [
+        "soaked the corn husks"
       ]
     },
     {
@@ -93,7 +109,14 @@
       "skill": "comp.evidence",
       "statement": "The family made one hundred forty-four tamales.",
       "answer": "yes",
-      "evidence": "p5.s2"
+      "evidence": [
+        "p5.s2",
+        "p5.s1"
+      ],
+      "key_facts": [
+        "one hundred forty-four",
+        "twelve dozen"
+      ]
     },
     {
       "id": "q6",
@@ -107,7 +130,16 @@
         "small round plates"
       ],
       "answer": 1,
-      "evidence": "p3"
+      "evidence": [
+        "p3.s1",
+        "p6.s1",
+        "p3.s2"
+      ],
+      "key_facts": [
+        "soft and bendy",
+        "top of the husk",
+        "spread masa on a husk"
+      ]
     },
     {
       "id": "q7",
@@ -120,7 +152,19 @@
         "His cousin told a joke."
       ],
       "answer": 0,
-      "evidence": "p6.s1"
+      "evidence": [
+        "p6.s4",
+        "p6.s1"
+      ],
+      "key_facts": [
+        "This one is perfect",
+        "marked one of my tamales"
+      ],
+      "why_wrong": [
+        null,
+        "opposite",
+        "not_in_text"
+      ]
     }
   ]
 }

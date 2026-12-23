@@ -52,7 +52,19 @@
         "why some birds fly south in winter"
       ],
       "answer": 1,
-      "evidence": "p1.s4"
+      "evidence": [
+        "p1.s4",
+        "p5.s1"
+      ],
+      "key_facts": [
+        "shaped to help it get food",
+        "helps it survive in its home"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -67,7 +79,10 @@
       "skill": "comp.evidence",
       "statement": "A cardinal has a long, thin beak.",
       "answer": "no",
-      "evidence": "p2.s2"
+      "evidence": "p2.s2",
+      "key_facts": [
+        "short, thick beak"
+      ]
     },
     {
       "id": "q4",
@@ -88,7 +103,19 @@
         "It probably cracks open seeds."
       ],
       "answer": 2,
-      "evidence": "p2.s3"
+      "evidence": [
+        "p2.s3",
+        "p2.s2"
+      ],
+      "key_facts": [
+        "crack open hard seeds",
+        "short, thick beak"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "wrong_part",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -102,7 +129,10 @@
         "feet covered in soft feathers"
       ],
       "answer": 0,
-      "evidence": "p3"
+      "evidence": "p3.s2",
+      "key_facts": [
+        "skin between its toes"
+      ]
     }
   ]
 }

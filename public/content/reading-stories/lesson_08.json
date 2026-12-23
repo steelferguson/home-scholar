@@ -1,0 +1,209 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Cookie Bandits",
+  "series": {
+    "title": "Camp Cattywampus",
+    "chapter": 3,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🏕️",
+  "lexile_estimate": 505,
+  "word_count": 269,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "Uncle Ray tied a rope between two trees and hung the tent over it. It sagged, but it worked. The campers ate peanut butter cookies, and Uncle Ray left the rest on a log.",
+      "In the night, Gus and Bo heard crunching outside. They heard little feet and a ripping sound. They got the flashlight and counted to two."
+    ],
+    "prediction": "The clues said animals were eating the cookies.",
+    "came_true": "p1.s3",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did they use to hold up the tent?",
+        "choices": [
+          "A rope and two trees",
+          "The truck and a ladder",
+          "The tent poles"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "opposite"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did Uncle Ray leave on a log?",
+        "choices": [
+          "His hat",
+          "The flashlight with no batteries",
+          "A bag of cookies"
+        ],
+        "answer": 2,
+        "why_wrong": [
+          "not_in_text",
+          "not_in_text",
+          null
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "\"Three!\" Bo pulled the zipper, and I turned on the light. Three raccoons looked back at us. They were sitting around the log like people at a picnic. One had a cookie in each hand."
+    },
+    {
+      "id": "p2",
+      "text": "\"Bandits!\" yelled Bo. The biggest raccoon grabbed the bag. Then all three ran off into the dark. The bag bumped along behind them."
+    },
+    {
+      "id": "p3",
+      "text": "Uncle Ray sat up. \"Is it morning?\" he asked. Then he went back to sleep."
+    },
+    {
+      "id": "p4",
+      "text": "In the morning, there was not one cookie left. But we found tracks in the mud. They looked like tiny hands. \"Ms. Vega told us to lock up our food,\" I said. Uncle Ray's face turned red. \"She did,\" he said. \"I put it on my checklist. The cows have it now.\""
+    },
+    {
+      "id": "p5",
+      "text": "After that, we locked our food in the truck. Uncle Ray checked the lock twice."
+    },
+    {
+      "id": "p6",
+      "text": "Then we went fishing. I sat on a flat rock. Bo nibbled a cracker. The water was clear and slow, and it only came up to my knees. Uncle Ray put his boots and socks on a low rock at the edge of the river so they would stay dry."
+    },
+    {
+      "id": "p7",
+      "text": "At noon, I heard a deep rumble. It was far away, past the hills upstream. \"Is that a truck?\" asked Bo. The sky over us was blue. But the sky upstream was dark gray."
+    },
+    {
+      "id": "p8",
+      "text": "I looked at the river. It was not clear anymore. It was brown. A stick floated by, and then a whole branch. The water had been below my rock. Now it was touching my toes. \"Uncle Ray,\" I said, \"I think the river is growing.\""
+    }
+  ],
+  "glossary": {
+    "bandits": "robbers",
+    "nibbled": "ate in tiny bites",
+    "tracks": "footprints an animal leaves",
+    "upstream": "the way the river comes from"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What did the raccoon tracks look like? Tap the sentence that tells you.",
+      "answer": "p4.s3"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The raccoons left one cookie in the bag.",
+      "answer": "no",
+      "evidence": "p4.s1",
+      "key_facts": [
+        "not one cookie left"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Uncle Ray's face turn red?",
+      "choices": [
+        "He got too much sun.",
+        "He had forgotten what Ms. Vega said.",
+        "He was very angry at the three raccoons."
+      ],
+      "answer": 1,
+      "evidence": [
+        "p4.s5",
+        "p4.s8"
+      ],
+      "key_facts": [
+        "told us to lock up our food",
+        "I put it on my checklist"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Gus caught a big fish.",
+      "answer": "not_said",
+      "evidence": "p6"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "They found \"tracks\" in the mud. What are tracks?",
+      "word": "tracks",
+      "choices": [
+        "footprints",
+        "cookie crumbs",
+        "wet leaves"
+      ],
+      "answer": 0,
+      "evidence": [
+        "p4.s3",
+        "p4.s2"
+      ],
+      "key_facts": [
+        "They looked like tiny hands",
+        "found tracks in the mud"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? What will happen next? Pick the one the clues point to.",
+      "choices": [
+        "The river will dry up.",
+        "The raccoons will feel sorry and bring the cookie bag back.",
+        "The water will keep rising, so they will have to move."
+      ],
+      "answer": 2,
+      "evidence": [
+        "p8.s6",
+        "p7.s5",
+        "p8.s7",
+        "p7.s1"
+      ],
+      "key_facts": [
+        "Now it was touching my toes",
+        "sky upstream was dark gray",
+        "the river is growing",
+        "heard a deep rumble"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
+    }
+  ]
+}

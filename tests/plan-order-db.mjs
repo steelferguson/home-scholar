@@ -46,6 +46,10 @@ try {
   await course('grammar-ideas', 'Grammar Ideas', 17, 'visual')
   await course('science-practice', 'Science Practice', 31, 'quiz_game')
   await course('social-practice', 'Social Studies Practice', 33, 'quiz_game')
+  await course('math-ideas', 'Math Ideas', 52, 'visual')
+  await course('money-smart', 'Money Smart', 6, 'visual')
+  await course('math-strategies', 'Math Strategies', 7, 'math_practice')
+  // reading-2 and reading-stories are not there yet: skipped, no error.
   await db.exec(`UPDATE lessons l SET plan_order = 99.5 FROM courses c WHERE c.id=l.course_id AND c.slug='writing-2' AND l.lesson_number=1`)
   await db.exec(order); await db.exec(order)
   const sequence = async slug => (await rows(`SELECT l.lesson_number AS n FROM lessons l JOIN courses c ON c.id=l.course_id WHERE c.slug=$1
@@ -54,13 +58,14 @@ try {
     const n = (await sequence(slug)).length
     assert.deepEqual(await sequence(slug), planSequence(slug, Array.from({ length: n }, (_, i) => i + 1)), `${slug}: SQL order is the JS order`)
   }
-  assert.equal((await rows(`SELECT count(*)::int AS n FROM lessons WHERE plan_order IS NOT NULL`))[0].n, 114, 'only the listed lessons carry a value')
+  const listed = Object.entries(PLAN_ORDER).filter(([slug]) => !slug.startsWith('reading')).reduce((n, [, table]) => n + Object.keys(table).length, 0)
+  assert.equal((await rows(`SELECT count(*)::int AS n FROM lessons WHERE plan_order IS NOT NULL`))[0].n, listed, 'only the listed lessons carry a value')
   assert.deepEqual((await sequence('writing-2')).slice(0, 6), [37, 1, 38, 2, 39, 3], 'the stray value is cleared; sentence building on writing days 1, 3, 5')
-  assert.deepEqual((await sequence('science-practice')).slice(0, 3), [1, 2, 3])
+  assert.deepEqual((await sequence('science-practice')).slice(0, 4), [2, 4, 7, 9], 'the rounds that meet every skill come first')
   // The full-size practice courses only served the check above; the pairs
   // tests below make small ones.
-  await db.exec(`DELETE FROM lessons l USING courses c WHERE c.id=l.course_id AND c.slug IN ('science-practice','social-practice');
-    DELETE FROM courses WHERE slug IN ('science-practice','social-practice')`)
+  await db.exec(`DELETE FROM lessons l USING courses c WHERE c.id=l.course_id AND c.slug IN ('science-practice','social-practice','math-ideas','money-smart','math-strategies');
+    DELETE FROM courses WHERE slug IN ('science-practice','social-practice','math-ideas','money-smart','math-strategies')`)
 
   // 2. next_lesson follows plan order, day after day (finished lessons drop out).
   const a = await kid('A')
@@ -165,8 +170,8 @@ try {
   // 6b. The default explore shape: Mon, Tue science; Wed, Thu social
   // studies; Friday a group (Mind Quest, Typing, Spanish Quest) that takes
   // turns, a finished course leaving the turn, all of them again once every
-  // one is finished. Practice rounds come after every second concept lesson
-  // (setup_plan_order.sql values on the small courses: round N at 2N + 0.5).
+  // one is finished. Practice rounds come where setup_plan_order.sql puts them
+  // (round 2 after concept lesson 2, round 1 after them all).
   await db.exec(order)
   await course('social-2', 'Social Studies', 3, 'visual')
   await course('social-practice', 'Social Studies Practice', 3, 'quiz_game')
@@ -181,8 +186,8 @@ try {
   const tag = s => ({ 'science-2': 'C', 'science-practice': 'P', 'social-2': 'S', 'social-practice': 'Q', 'mind-quest': 'M', 'typing-1': 'T', 'spanish-kids-1': 'E' })[s[0].slug] + s[0].n
   const eight = await run(j, 40, tag)
   const weekday = d => eight.filter((_, i) => i % 5 === d)
-  assert.deepEqual(eight.filter((_, i) => i % 5 < 2).slice(0, 8), ['C1', 'C2', 'P1', 'C3', 'P2', 'P3', 'P4', 'P5'], 'science: a round after every second concept lesson')
-  assert.deepEqual(eight.filter((_, i) => i % 5 === 2 || i % 5 === 3).slice(0, 6), ['S1', 'S2', 'Q1', 'S3', 'Q2', 'Q3'], 'social studies the same')
+  assert.deepEqual(eight.filter((_, i) => i % 5 < 2).slice(0, 8), ['C1', 'C2', 'P2', 'C3', 'P4', 'P1', 'P3', 'P5'], 'science: the placed rounds after their concept lessons, the others at the end')
+  assert.deepEqual(eight.filter((_, i) => i % 5 === 2 || i % 5 === 3).slice(0, 6), ['S1', 'S2', 'Q2', 'S3', 'Q3', 'Q1'], 'social studies the same')
   assert.deepEqual(weekday(4), ['M1', 'T1', 'E1', 'M2', 'T2', 'M3', 'E1', 'T1'], 'Fridays take turns; finished ones leave the turn; all finished: in turn again')
   // A kept group step holds the slot on a rebuild.
   const friday = days[4]
@@ -212,5 +217,5 @@ try {
   // 8. Grants: the helpers are internal.
   const priv = async sig => (await rows(`SELECT has_function_privilege('authenticated',$1,'execute') AS ok`, [sig]))[0].ok
   for (const sig of ['plan_slot_lesson(uuid,text,jsonb,date)', 'plan_lesson_done(uuid,uuid)', 'plan_entry_courses(jsonb)', 'plan_rotate_slugs(jsonb)', 'plan_course_open(uuid,text,date,text)']) assert.equal(await priv(sig), false, sig)
-  console.log('PASS: setup_plan_order.sql (twice, either side of daily_plan_v2.sql) gives the JS plan order; next_lesson and the reading start follow it; drop_finished hands a finished course\'s days to the rest; pairs alternate concept and practice without practice getting ahead, merge grammar ideas before their rounds, hold the slot on rebuild; practice spaced after every second concept lesson; a weekday group takes turns and drops finished courses; new keys validated; helpers not granted')
+  console.log('PASS: setup_plan_order.sql (twice, either side of daily_plan_v2.sql) gives the JS plan order; next_lesson and the reading start follow it; drop_finished hands a finished course\'s days to the rest; pairs alternate concept and practice without practice getting ahead, merge grammar ideas before their rounds, hold the slot on rebuild; practice rounds where the order puts them; a weekday group takes turns and drops finished courses; new keys validated; helpers not granted')
 } finally { await db.close() }

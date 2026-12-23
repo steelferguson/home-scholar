@@ -51,7 +51,15 @@
         "The hot sun pushes them down."
       ],
       "answer": 1,
-      "evidence": "p4.s2"
+      "evidence": "p4.s2",
+      "key_facts": [
+        "too heavy to float"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -66,7 +74,10 @@
       "skill": "comp.evidence",
       "statement": "You can see water vapor floating up.",
       "answer": "no",
-      "evidence": "p2.s3"
+      "evidence": "p2.s3",
+      "key_facts": [
+        "cannot see water vapor"
+      ]
     },
     {
       "id": "q4",
@@ -78,6 +89,10 @@
         "Water vapor floats up into the sky.",
         "Tiny drops crowd together to make a cloud.",
         "Heavy drops fall as rain."
+      ],
+      "evidence": "p2.s1",
+      "key_facts": [
+        "sun warms up water"
       ]
     },
     {
@@ -92,7 +107,16 @@
         "water freezing into ice"
       ],
       "answer": 0,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s2",
+        "p2.s3",
+        "p2.s4"
+      ],
+      "key_facts": [
+        "turns into a gas",
+        "it floats up",
+        "is called evaporation"
+      ]
     },
     {
       "id": "q6",

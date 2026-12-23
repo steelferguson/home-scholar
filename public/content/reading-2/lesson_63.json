@@ -55,7 +55,10 @@
       "type": "find_evidence",
       "skill": "comp.evidence",
       "prompt": "How did Hank feel before his ride? Tap the sentence that shows it.",
-      "answer": "p3.s2"
+      "answer": [
+        "p3.s2",
+        "p3.s3"
+      ]
     },
     {
       "id": "q2",
@@ -63,7 +66,14 @@
       "skill": "comp.evidence",
       "statement": "Hank won the belt buckle.",
       "answer": "no",
-      "evidence": "p7.s1"
+      "evidence": [
+        "p7.s1",
+        "p7.s2"
+      ],
+      "key_facts": [
+        "did not win the belt buckle",
+        "rode for nine seconds"
+      ]
     },
     {
       "id": "q3",
@@ -84,7 +94,19 @@
         "The sheep made a loud booming noise."
       ],
       "answer": 0,
-      "evidence": "p5.s1"
+      "evidence": [
+        "p5.s1",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "took off like a rocket",
+        "bounced up and down"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -97,7 +119,15 @@
         "The rodeo was almost over."
       ],
       "answer": 1,
-      "evidence": "p3.s5"
+      "evidence": "p3.s5",
+      "key_facts": [
+        "Everybody falls"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",
@@ -111,7 +141,10 @@
         "an open space where crowds watch"
       ],
       "answer": 2,
-      "evidence": "p2"
+      "evidence": "p2.s3",
+      "key_facts": [
+        "runs across the arena"
+      ]
     },
     {
       "id": "q7",

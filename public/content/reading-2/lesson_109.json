@@ -61,7 +61,15 @@
         "Polly milked the cow every morning."
       ],
       "answer": 1,
-      "evidence": "p1.s4"
+      "evidence": "p1.s4",
+      "key_facts": [
+        "on top of her head"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        null,
+        "wrong_part"
+      ]
     },
     {
       "id": "q2",
@@ -80,6 +88,10 @@
         "Polly dreams about eggs and chicks.",
         "Polly tosses her head.",
         "The milk spills on the road."
+      ],
+      "evidence": "p1.s4",
+      "key_facts": [
+        "on top of her head"
       ]
     },
     {
@@ -88,7 +100,10 @@
       "skill": "comp.evidence",
       "statement": "Polly's mother scolded her.",
       "answer": "no",
-      "evidence": "p6.s1"
+      "evidence": "p6.s1",
+      "key_facts": [
+        "did not scold her"
+      ]
     },
     {
       "id": "q5",
@@ -110,7 +125,14 @@
         "walked slowly and heavily"
       ],
       "answer": 2,
-      "evidence": "p5"
+      "evidence": [
+        "p5.s4",
+        "p5.s5"
+      ],
+      "key_facts": [
+        "trudged home slowly",
+        "as heavy as her heart"
+      ]
     },
     {
       "id": "q7",
@@ -123,7 +145,15 @@
         "Eggs take a long time to hatch."
       ],
       "answer": 0,
-      "evidence": "p7"
+      "evidence": "p7.s1",
+      "key_facts": [
+        "until you really have them"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     }
   ]
 }

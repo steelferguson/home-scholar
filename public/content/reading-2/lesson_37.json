@@ -56,7 +56,15 @@
         "The grass turned green."
       ],
       "answer": 0,
-      "evidence": "p2.s3"
+      "evidence": "p2.s3",
+      "key_facts": [
+        "had to learn to walk"
+      ],
+      "why_wrong": [
+        null,
+        "wrong_part",
+        "wrong_part"
+      ]
     },
     {
       "id": "q2",
@@ -84,7 +92,19 @@
         "He held on and laughed."
       ],
       "answer": 2,
-      "evidence": "p4.s3"
+      "evidence": [
+        "p4.s3",
+        "p3.s2"
+      ],
+      "key_facts": [
+        "laughing like it was a pony ride",
+        "did not run and hide"
+      ],
+      "why_wrong": [
+        "opposite",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q5",
@@ -98,7 +118,16 @@
         "a big herd of cows"
       ],
       "answer": 1,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s2",
+        "p2.s1",
+        "p2.s3"
+      ],
+      "key_facts": [
+        "The land was so dry",
+        "a terrible drought",
+        "rivers were so low"
+      ]
     },
     {
       "id": "q6",

@@ -56,7 +56,19 @@
         "Mice are stronger than dogs."
       ],
       "answer": 1,
-      "evidence": "p5"
+      "evidence": [
+        "p5.s5",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "Out came the turnip",
+        "mouse grabbed the cat's tail"
+      ],
+      "why_wrong": [
+        "too_small",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -69,6 +81,14 @@
         "The dog and the cat helped pull.",
         "The mouse grabbed the cat's tail.",
         "Everyone tumbled into a pile."
+      ],
+      "evidence": [
+        "p2.s2",
+        "p2.s3"
+      ],
+      "key_facts": [
+        "grabbed the leaves and pulled",
+        "with all his might"
       ]
     },
     {
@@ -89,7 +109,19 @@
         "Every helper added more pull."
       ],
       "answer": 2,
-      "evidence": "p5"
+      "evidence": [
+        "p5.s2",
+        "p5.s5"
+      ],
+      "key_facts": [
+        "mouse grabbed the cat's tail",
+        "Out came the turnip"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q5",
@@ -103,7 +135,10 @@
         "ran far away"
       ],
       "answer": 0,
-      "evidence": "p5"
+      "evidence": "p5.s5",
+      "key_facts": [
+        "backward into a pile"
+      ]
     },
     {
       "id": "q6",

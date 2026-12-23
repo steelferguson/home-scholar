@@ -52,7 +52,21 @@
         "A hurricane forms over dry land."
       ],
       "answer": 1,
-      "evidence": "p3.s2"
+      "evidence": [
+        "p3.s2",
+        "p2.s3",
+        "p2.s1"
+      ],
+      "key_facts": [
+        "much smaller than hurricanes",
+        "hundreds of miles wide",
+        "a huge storm"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        null,
+        "opposite"
+      ]
     },
     {
       "id": "q2",
@@ -70,7 +84,10 @@
       "skill": "comp.evidence",
       "statement": "Hurricanes usually come to Texas in the winter.",
       "answer": "no",
-      "evidence": "p2.s4"
+      "evidence": "p2.s4",
+      "key_facts": [
+        "late summer and early fall"
+      ]
     },
     {
       "id": "q4",
@@ -91,7 +108,15 @@
         "Hurricanes can be seen days ahead."
       ],
       "answer": 2,
-      "evidence": "p4.s3"
+      "evidence": "p4.s3",
+      "key_facts": [
+        "seen days before they reach land"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -105,7 +130,10 @@
         "pilots who fly into big storms"
       ],
       "answer": 0,
-      "evidence": "p4"
+      "evidence": "p4.s1",
+      "key_facts": [
+        "Scientists who study weather"
+      ]
     }
   ]
 }

@@ -184,7 +184,8 @@ export function workItemsFrom() {
       const rows = workItems()
       if (payload) {
         if (payload.reviewed_at || payload.sticker || payload.parent_note || payload.source_id) return { error: { message: 'new row violates row-level security policy' } }
-        const row = { id: crypto.randomUUID(), created_at: new Date().toISOString(), reviewed_at: null, sticker: null, parent_note: null, source_id: null, ...payload }
+        if (payload.id && rows.some(row => row.id === payload.id)) return { error: { code: '23505', message: 'duplicate key value' } }
+        const row = { id: crypto.randomUUID(), photos: [], created_at: new Date().toISOString(), reviewed_at: null, sticker: null, parent_note: null, source_id: null, ...payload }
         write('fixture:work_items', [...rows, row])
         return { data: [row], error: null }
       }

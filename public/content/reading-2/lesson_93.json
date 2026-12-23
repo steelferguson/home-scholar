@@ -65,7 +65,15 @@
         "At the end of a hot summer"
       ],
       "answer": 2,
-      "evidence": "p1.s1"
+      "evidence": "p1.s1",
+      "key_facts": [
+        "end of a long, hot summer"
+      ],
+      "why_wrong": [
+        "opposite",
+        "opposite",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -77,6 +85,14 @@
         "Fox leaps and misses again and again.",
         "The crow asks why he does not get help.",
         "Fox says the grapes are sour and walks away."
+      ],
+      "evidence": [
+        "p2.s2",
+        "p2.s1"
+      ],
+      "key_facts": [
+        "bunch of fat purple grapes",
+        "spotted a grapevine"
       ]
     },
     {
@@ -95,7 +111,10 @@
       "skill": "comp.evidence",
       "statement": "The grapes really were sour.",
       "answer": "no",
-      "evidence": "p7.s3"
+      "evidence": "p7.s3",
+      "key_facts": [
+        "sweetest grape"
+      ]
     },
     {
       "id": "q5",
@@ -117,7 +136,10 @@
         "turned bright green"
       ],
       "answer": 0,
-      "evidence": "p3"
+      "evidence": "p3.s4",
+      "key_facts": [
+        "The grapes swayed"
+      ]
     },
     {
       "id": "q7",
@@ -130,7 +152,19 @@
         "Crows are smarter than foxes."
       ],
       "answer": 1,
-      "evidence": "p8"
+      "evidence": [
+        "p8.s1",
+        "p6.s2"
+      ],
+      "key_facts": [
+        "pretend they never wanted it",
+        "don't even want those grapes"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     }
   ]
 }
