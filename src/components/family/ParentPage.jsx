@@ -141,6 +141,7 @@ export default function ParentPage({ user, onSignOut }) {
           <p>This deletes your account, every child and all progress. It cannot be undone.</p>
           <label htmlFor="delete-password">Password</label>
           <input id="delete-password" type="password" autoComplete="off" required value={deletePassword} onChange={event => setDeletePassword(event.target.value)} />
+          <p>Signed in with Google? Lock parent controls, then use the password setup link first.</p>
           <button disabled={busy}>Delete everything</button>
           <button type="button" className="quiet-button" disabled={busy} onClick={() => { setDeleting(false); setDeletePassword(''); setError(null) }}>Cancel</button>
         </>}

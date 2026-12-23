@@ -254,6 +254,7 @@ try {
   const deleteButton = page.getByRole('button', { name: 'Delete account', exact: true })
   await deleteButton.click()
   await page.getByText('This deletes your account, every child and all progress. It cannot be undone.').waitFor()
+  await page.getByRole('form', { name: 'Your account' }).getByText('Signed in with Google? Lock parent controls, then use the password setup link first.', { exact: true }).waitFor({ timeout: 3000 })
   await page.getByRole('button', { name: 'Cancel', exact: true }).click()
   assert.equal(await page.getByLabel('Password', { exact: true }).count(), 0, 'cancel closes the confirm')
   await deleteButton.click()

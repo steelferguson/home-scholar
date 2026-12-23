@@ -92,7 +92,8 @@ try {
 
   // ---- The per-family tables, from the database ----
   const OWNER_REFS = `c.confrelid IN ('auth.users'::regclass, 'public.profiles'::regclass)`
-  // Tables of other apps sharing this database (not made by these scripts) are left out.
+  // Other apps' production tables in the shared Supabase project (Sidney, the hub, and three
+  // loose tables). These scripts never make them, so here the filter is a statement of scope.
   const OTHER_APPS = name => !/^(sidney_|hub_)/.test(name) && !['memories', 'transcripts', 'data_question_answers'].includes(name)
   const owners = {} // table -> columns that name the owner (family_accounts is the family line itself)
   for (const { relname, attname } of (await su(`
@@ -136,13 +137,29 @@ try {
 
   // ---- The script ----
   const script = await read(SCRIPT)
+  const installed = async () => (await su(`SELECT count(*)::int AS n FROM pg_proc WHERE proname = 'delete_my_account'`)).rows[0].n
+  // With nobody in family_accounts the family itself could be deleted: the script refuses to install.
+  await su(`DELETE FROM family_accounts`)
+  await assert.rejects(db.exec(script), /Add the family account first \(setup_public_access.sql header\)/)
+  assert.equal(await installed(), 0, 'no function without a family row')
+  await su(`INSERT INTO family_accounts VALUES ($1)`, [family])
+  // profiles as the July script may have made it on production: a NO ACTION link under another
+  // name. And a cascading course_assignments link under another name: no second one beside it.
+  await db.exec(`ALTER TABLE profiles DROP CONSTRAINT profiles_user_id_fkey;
+    ALTER TABLE profiles ADD CONSTRAINT profiles_owner_july FOREIGN KEY (user_id) REFERENCES auth.users(id);
+    ALTER TABLE course_assignments ADD CONSTRAINT course_assignments_owner_july FOREIGN KEY (profile_id) REFERENCES profiles(id) ON DELETE CASCADE;`)
   await db.exec(script); await db.exec(script)
+  assert.equal(await installed(), 1)
   // Every link to an owner now cascades, and every owner column has one.
   const links = (await su(`SELECT t.relname, c.conname, c.confdeltype, array(SELECT attname FROM pg_attribute WHERE attrelid = t.oid AND attnum = ANY (c.conkey)) AS cols
     FROM pg_constraint c JOIN pg_class t ON t.oid = c.conrelid WHERE c.contype = 'f' AND t.relnamespace = 'public'::regnamespace AND ${OWNER_REFS}`)).rows
   for (const l of links.filter(l => tables.includes(l.relname))) assert.equal(l.confdeltype, 'c', `${l.relname}.${l.conname} cascades`)
-  for (const t of tables) for (const col of owners[t])
+  for (const t of tables) for (const col of owners[t]) {
     assert.ok(links.some(l => l.relname === t && l.confdeltype === 'c' && l.cols.includes(col)), `${t}.${col} has a cascading foreign key`)
+    assert.ok(links.filter(l => l.relname === t && l.cols.length === 1 && l.cols[0] === col).length <= 1, `${t}.${col}: one foreign key, not two`)
+  }
+  assert.equal(links.filter(l => l.relname === 'profiles' && l.cols.join() === 'user_id').length, 1, 'exactly one profiles.user_id link, cascading')
+  assert.deepEqual(links.filter(l => l.relname === 'course_assignments').map(l => l.conname), ['course_assignments_owner_july'], 'the existing cascading link is kept, none added')
 
   // ---- Signed out: no access at all ----
   await as('')
@@ -165,10 +182,16 @@ try {
   assert.equal((await su(`SELECT count(*)::int AS n FROM family_accounts WHERE user_id = $1`, [family])).rows[0].n, 1)
 
   // ---- An account the Sidney app also uses is refused, not half deleted ----
-  await db.exec(`CREATE TABLE public.sidney_profiles (user_id uuid)`)
+  await db.exec(`CREATE TABLE public.sidney_profiles (user_id uuid); CREATE TABLE public.sidney_notes (owner uuid REFERENCES auth.users(id))`)
   await su(`INSERT INTO public.sidney_profiles VALUES ($1)`, [shared])
   await as(shared)
   await assert.rejects(q(`select delete_my_account()`), /This account is also used by another app; contact support/)
+  await as('')
+  // A Sidney table whose owner column has another name but a link to auth.users.
+  await su(`DELETE FROM public.sidney_profiles`)
+  await su(`INSERT INTO public.sidney_notes VALUES ($1)`, [shared])
+  await as(shared)
+  await assert.rejects(q(`select delete_my_account()`), /This account is also used by another app; contact support/, 'found by its foreign key')
   await as('')
   assert.deepEqual(await snapshot(shared), before[shared], 'the shared account keeps everything')
   assert.equal((await su(`SELECT count(*)::int AS n FROM auth.users WHERE id = $1`, [shared])).rows[0].n, 1)

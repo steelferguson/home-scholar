@@ -8,12 +8,14 @@
 -- refused (removed by hand), and so is an account that also has rows in the
 -- Sidney app's tables, which share this sign-in project.
 --
--- BEFORE running this script on production, run this read-only check. It
--- lists every foreign key in public that points at auth.users or profiles
--- with its delete rule; anything not CASCADE is shown first. After the
--- script, every Home Scholar table should read CASCADE. A table of another
--- app that reads NO ACTION or RESTRICT makes a delete fail (nothing is
--- deleted); one that reads CASCADE loses that app's rows for the account.
+-- On production, in this order:
+--   (a) Run this read-only check and read every row that is not a Home
+--       Scholar table. It lists every foreign key in public that points at
+--       auth.users or profiles with its delete rule, non-CASCADE first. A
+--       table of another app that reads NO ACTION or RESTRICT makes a delete
+--       fail (nothing is deleted); one that reads CASCADE loses that app's
+--       rows for the account. After the script every Home Scholar table reads
+--       CASCADE.
 --
 --   SELECT c.conrelid::regclass AS table_name, c.conname AS constraint_name,
 --     c.confrelid::regclass AS points_at,
@@ -24,21 +26,57 @@
 --   WHERE c.contype = 'f' AND c.connamespace = 'public'::regnamespace
 --     AND c.confrelid IN ('auth.users'::regclass, 'public.profiles'::regclass)
 --   ORDER BY c.confdeltype = 'c', 1, 2;
+--
+--   (b) Confirm your own row is there (the script refuses to install if the
+--       list is empty):  SELECT * FROM public.family_accounts;
+--   (c) Expect true:  SELECT has_table_privilege('postgres', 'auth.users', 'DELETE');
+--   (d) Then run this script.
 
--- 1. A child's rows go when the profile goes. The profile_id links added by
---    migrate_child_profiles.sql had no delete rule, and the July tables
---    (course_assignments, flashcard_progress) may have no link at all. NOT
---    VALID: rows already there are not checked, new ones are.
-ALTER TABLE public.user_progress DROP CONSTRAINT IF EXISTS user_progress_profile_id_fkey,
-  ADD CONSTRAINT user_progress_profile_id_fkey FOREIGN KEY (profile_id) REFERENCES public.profiles(id) ON DELETE CASCADE;
-ALTER TABLE public.player_state DROP CONSTRAINT IF EXISTS player_state_profile_id_fkey,
-  ADD CONSTRAINT player_state_profile_id_fkey FOREIGN KEY (profile_id) REFERENCES public.profiles(id) ON DELETE CASCADE;
-ALTER TABLE public.quiz_results DROP CONSTRAINT IF EXISTS quiz_results_profile_id_fkey,
-  ADD CONSTRAINT quiz_results_profile_id_fkey FOREIGN KEY (profile_id) REFERENCES public.profiles(id) ON DELETE CASCADE;
-ALTER TABLE public.course_assignments DROP CONSTRAINT IF EXISTS course_assignments_profile_id_fkey,
-  ADD CONSTRAINT course_assignments_profile_id_fkey FOREIGN KEY (profile_id) REFERENCES public.profiles(id) ON DELETE CASCADE NOT VALID;
-ALTER TABLE public.flashcard_progress DROP CONSTRAINT IF EXISTS flashcard_progress_profile_id_fkey,
-  ADD CONSTRAINT flashcard_progress_profile_id_fkey FOREIGN KEY (profile_id) REFERENCES public.profiles(id) ON DELETE CASCADE NOT VALID;
+-- 0. Never install while nobody is family: the family account could then delete itself.
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT FROM public.family_accounts) THEN
+    RAISE EXCEPTION 'Add the family account first (setup_public_access.sql header)';
+  END IF;
+END $$;
+
+-- 1. Every owner link cascades: a profile goes with its auth.users row, a
+--    child's rows with the profile. Found by catalog, not by name: on each
+--    column, a single-column link to the owner that does not cascade is
+--    dropped, and a cascading one is added unless one is already there (so
+--    no second link beside one with another name). A column that had no link
+--    at all (the July tables may not) gets it NOT VALID: rows already there
+--    are not checked, new ones are.
+DO $$
+DECLARE
+  v_link record;
+  v_con record;
+  v_had_link boolean;
+  v_cascades boolean;
+BEGIN
+  FOR v_link IN SELECT * FROM (VALUES
+      ('profiles', 'user_id', 'auth.users'), ('user_progress', 'profile_id', 'public.profiles'),
+      ('player_state', 'profile_id', 'public.profiles'), ('quiz_results', 'profile_id', 'public.profiles'),
+      ('course_assignments', 'profile_id', 'public.profiles'), ('flashcard_progress', 'profile_id', 'public.profiles')
+    ) AS l(tbl, col, target)
+  LOOP
+    v_had_link := false;
+    v_cascades := false;
+    FOR v_con IN SELECT c.conname, c.confdeltype FROM pg_catalog.pg_constraint c
+      JOIN pg_catalog.pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = c.conkey[1]
+      WHERE c.contype = 'f' AND c.conrelid = ('public.' || v_link.tbl)::regclass AND c.confrelid = v_link.target::regclass
+        AND array_length(c.conkey, 1) = 1 AND a.attname = v_link.col
+    LOOP
+      v_had_link := true;
+      IF v_con.confdeltype = 'c' THEN v_cascades := true;
+      ELSE EXECUTE format('ALTER TABLE public.%I DROP CONSTRAINT %I', v_link.tbl, v_con.conname);
+      END IF;
+    END LOOP;
+    IF NOT v_cascades THEN
+      EXECUTE format('ALTER TABLE public.%I ADD CONSTRAINT %I FOREIGN KEY (%I) REFERENCES %s(id) ON DELETE CASCADE%s',
+        v_link.tbl, v_link.tbl || '_' || v_link.col || '_fkey', v_link.col, v_link.target, CASE WHEN v_had_link THEN '' ELSE ' NOT VALID' END);
+    END IF;
+  END LOOP;
+END $$;
 
 -- 2. The delete itself, for the signed-in caller only.
 CREATE OR REPLACE FUNCTION public.delete_my_account()
@@ -46,16 +84,19 @@ RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 DECLARE
   v_user uuid := auth.uid();
   v_table text;
+  v_column text;
   v_found boolean;
 BEGIN
   IF v_user IS NULL THEN RAISE EXCEPTION 'Not signed in'; END IF;
   IF public.is_family_account(v_user) THEN RAISE EXCEPTION 'Family accounts are removed by hand'; END IF;
-  -- The Sidney app's tables are not made here; check whichever exist.
-  FOR v_table IN SELECT t.relname FROM pg_catalog.pg_class t JOIN pg_catalog.pg_attribute a ON a.attrelid = t.oid
-    WHERE t.relnamespace = 'public'::regnamespace AND t.relkind IN ('r', 'p') AND t.relname LIKE 'sidney\_%'
-      AND a.attname = 'user_id' AND NOT a.attisdropped
+  -- The Sidney app's tables are not made here; check whichever exist, by a
+  -- user_id column or any column linked to auth.users.
+  FOR v_table, v_column IN SELECT DISTINCT t.relname, a.attname FROM pg_catalog.pg_class t JOIN pg_catalog.pg_attribute a ON a.attrelid = t.oid
+    WHERE t.relnamespace = 'public'::regnamespace AND t.relkind IN ('r', 'p') AND t.relname LIKE 'sidney\_%' AND NOT a.attisdropped
+      AND (a.attname = 'user_id' OR EXISTS (SELECT FROM pg_catalog.pg_constraint c WHERE c.conrelid = t.oid AND c.contype = 'f'
+        AND c.confrelid = 'auth.users'::regclass AND a.attnum = ANY (c.conkey)))
   LOOP
-    EXECUTE format('SELECT EXISTS (SELECT FROM public.%I WHERE user_id = $1)', v_table) INTO v_found USING v_user;
+    EXECUTE format('SELECT EXISTS (SELECT FROM public.%I WHERE %I = $1)', v_table, v_column) INTO v_found USING v_user;
     IF v_found THEN RAISE EXCEPTION 'This account is also used by another app; contact support'; END IF;
   END LOOP;
   DELETE FROM auth.users WHERE id = v_user;
