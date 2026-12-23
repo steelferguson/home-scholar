@@ -8,7 +8,7 @@
 export const BODY = {
   torso: 0.42, waist: 0.15, neck: 0.17, head: 0.105, shoulder: 0.15, hip: 0.09,
   upperArm: 0.26, forearm: 0.25, thigh: 0.36, shin: 0.36, foot: 0.15,
-  depth: 0.068, limb: 0.1, arm: 0.082, hand: 0.05,
+  depth: 0.068, limb: 0.118, arm: 0.076, hand: 0.05,
 }
 
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
@@ -150,9 +150,11 @@ export function project(p, cam) {
   return { x: dot(p, cam.right), y: -dot(p, cam.up), d: dot(p, cam.toward) }
 }
 
+// Jacket and trousers are two shades of one color, so an arm and a leg of
+// the same figure can be told apart when they cross.
 export const COLORS = {
-  blue: { gi: '#3B82F6', shade: '#2563EB', line: '#1E3A8A', hair: '#7C4A21', skin: '#F6C9A0' },
-  red: { gi: '#EF4444', shade: '#DC2626', line: '#7F1D1D', hair: '#1F2937', skin: '#E2A878' },
+  blue: { gi: '#4A90F7', giFar: '#3478E6', pants: '#1E46B8', pantsFar: '#193A9A', line: '#152C6E', cuff: '#1E46B8', hair: '#7C4A21', skin: '#F6C9A0' },
+  red: { gi: '#F25C5C', giFar: '#E04444', pants: '#B01E1E', pantsFar: '#941818', line: '#6B1414', cuff: '#B01E1E', hair: '#3A2A22', skin: '#E2A878' },
 }
 const SKIN_LINE = '#8A5A3C'
 
@@ -175,51 +177,61 @@ function hull(points) {
 // kinds: cap {a,b,w}, dot {c,r}, poly {pts,grow}; line is the outline color,
 // absent for a fill-only shape.
 export function figureShapes(solved, colors, cam, body = BODY) {
-  const { joints: j, spine, front, left, look } = solved
+  const { joints: j, spine, front, look } = solved
   const P = p => project(p, cam)
   const shapes = []
   const mid = (a, b) => (a.d + b.d) / 2
   const torsoDepth = mid(P(j.chest), P(j.pelvis))
 
-  // Torso: the outline of a slab from shoulders to hips, drawn as a hull.
-  const slab = (center, halfWide, halfDeep) => [1, -1].flatMap(s => [1, -1].map(f =>
-    P(add(center, add(mul(left, s * halfWide), mul(front, f * halfDeep))))))
-  // Torso in three parts (chest, belt, hips) so each sorts by its own depth.
+  // Torso: rounded rings (shoulders, waist, hips) joined into hulls, in three
+  // parts (chest, belt, hips) so each sorts by its own depth. With a bent
+  // back each half turns with its own piece of spine.
   const { upper, lower } = solved
-  const top = add(j.chest, mul(upper, -0.02))
+  const frame = axis => { const f = norm(reject(front, axis), front); return { f, l: cross(axis, f) } }
+  const up = frame(upper), down = frame(lower), mean = frame(norm(add(upper, lower), spine))
+  const ring = (center, { f, l }, halfWide, halfDeep) => Array.from({ length: 10 }, (_, i) => {
+    const a = i * Math.PI / 5
+    return P(add(center, add(mul(l, halfWide * Math.cos(a)), mul(f, halfDeep * Math.sin(a)))))
+  })
+  const top = add(j.chest, mul(upper, -0.015))
   const waist = j.waist
   const low = add(j.pelvis, mul(lower, -0.03))
   const chestD = mid(P(top), P(waist)), hipsD = mid(P(waist), P(low))
-  shapes.push({ kind: 'poly', pts: hull([...slab(top, body.shoulder - 0.012, body.depth), ...slab(waist, body.hip + 0.05, body.depth)]),
-    grow: 0.04, fill: colors.gi, line: colors.line, d: chestD })
-  shapes.push({ kind: 'poly', pts: hull([...slab(waist, body.hip + 0.05, body.depth), ...slab(low, body.hip + 0.045, body.depth)]),
-    grow: 0.04, fill: colors.gi, line: colors.line, d: hipsD })
+  shapes.push({ kind: 'poly', pts: hull([...ring(top, up, body.shoulder + 0.005, body.depth + 0.022), ...ring(waist, mean, body.hip + 0.062, body.depth + 0.012)]),
+    grow: 0.022, fill: colors.gi, line: colors.line, d: chestD })
+  shapes.push({ kind: 'poly', pts: hull([...ring(waist, mean, body.hip + 0.062, body.depth + 0.012), ...ring(low, down, body.hip + 0.055, body.depth + 0.014)]),
+    grow: 0.022, fill: colors.pants, line: colors.line, d: hipsD })
   // The belt wraps the waist, so it shows over both parts unless the view runs down the spine.
-  const endOn = Math.abs(dot(spine, cam.toward)) > 0.55
-  shapes.push({ kind: 'poly', pts: hull([...slab(add(waist, mul(spine, 0.014)), body.hip + 0.068, body.depth + 0.01), ...slab(add(waist, mul(spine, -0.014)), body.hip + 0.068, body.depth + 0.01)]),
-    grow: 0.016, fill: '#FFFFFF', line: colors.line, d: endOn ? P(waist).d : Math.max(chestD, hipsD) + 0.001 })
+  const along = norm(add(upper, lower), spine)
+  const endOn = Math.abs(dot(along, cam.toward)) > 0.6
+  // Seen down the spine a belt is only a pale patch that reads as a hole, so it is left out there.
+  if (!endOn) shapes.push({ kind: 'poly', pts: hull([...ring(add(waist, mul(along, 0.013)), mean, body.hip + 0.074, body.depth + 0.022), ...ring(add(waist, mul(along, -0.013)), mean, body.hip + 0.074, body.depth + 0.022)]),
+    grow: 0.012, fill: '#F7F3E6', line: colors.line, d: Math.max(chestD, hipsD) + 0.001 })
+  // Neck: a short skin bar from the collar to the head.
+  const collar = P(add(j.chest, mul(upper, 0.03))), chin = P(add(j.chest, mul(sub(j.head, j.chest), 0.6)))
+  shapes.push({ kind: 'cap', a: collar, b: chin, w: 0.062, fill: colors.skin, line: SKIN_LINE, d: mid(collar, chin) + 0.004 })
 
   // Limbs: two bones each. The fill-only stubs at the middle joint hide the
   // seam where the nearer bone's outline would cut across the other bone.
-  const limb = (a, b, c, w, end) => {
+  const limb = (a, b, c, w, near, farther, end) => {
     const [pa, pb, pc] = [P(a), P(b), P(c)]
     const far = mid(pa, pc) < torsoDepth - 0.02
-    const fill = far ? colors.shade : colors.gi
+    const fill = far ? farther : near
     const d1 = mid(pa, pb), d2 = mid(pb, pc)
     shapes.push({ kind: 'cap', a: pa, b: pb, w, fill, line: colors.line, d: d1 })
     shapes.push({ kind: 'cap', a: pb, b: pc, w: w * 0.92, fill, line: colors.line, d: d2 })
     const toward = (from, to, r) => { const l = Math.hypot(to.x - from.x, to.y - from.y) || 1; const k = Math.min(r / l, 1); return { x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k } }
     const seam = Math.max(d1, d2) + 0.0005
-    shapes.push({ kind: 'cap', a: pb, b: toward(pb, pa, w * 0.7), w: w * 0.92, fill, d: seam })
-    shapes.push({ kind: 'cap', a: pb, b: toward(pb, pc, w * 0.7), w: w * 0.92, fill, d: seam })
+    shapes.push({ kind: 'cap', a: pb, b: toward(pb, pa, w * 0.95), w: w * 0.92, fill, d: seam })
+    shapes.push({ kind: 'cap', a: pb, b: toward(pb, pc, w * 0.95), w: w * 0.92, fill, d: seam })
     end(pc, d2)
   }
   for (const s of ['l', 'r']) {
-    limb(j[`${s}Sh`], j[`${s}El`], j[`${s}Ha`], body.arm, (hand, d) =>
-      shapes.push({ kind: 'dot', c: hand, r: body.hand, fill: colors.skin, line: SKIN_LINE, d: d + 0.001 }))
-    limb(j[`${s}Hip`], j[`${s}Kn`], j[`${s}Fo`], body.limb, (foot, d) => {
+    limb(j[`${s}Sh`], j[`${s}El`], j[`${s}Ha`], body.arm, colors.gi, colors.giFar, (hand, d) =>
+      shapes.push({ kind: 'dot', c: hand, r: body.hand, fill: colors.skin, line: colors.cuff, thick: 1.7, d: d + 0.001 }))
+    limb(j[`${s}Hip`], j[`${s}Kn`], j[`${s}Fo`], body.limb, colors.pants, colors.pantsFar, (foot, d) => {
       const toe = P(j[`${s}To`])
-      shapes.push({ kind: 'cap', a: foot, b: toe, w: 0.07, fill: colors.skin, line: SKIN_LINE, d: mid(foot, toe) + (toe.d > foot.d ? 0.001 : -0.001) + (d - mid(foot, toe)) * 0.5 })
+      shapes.push({ kind: 'cap', a: foot, b: toe, w: 0.07, fill: colors.skin, line: colors.cuff, thick: 1.5, d: mid(foot, toe) + (toe.d > foot.d ? 0.001 : -0.001) + (d - mid(foot, toe)) * 0.5 })
     })
   }
 
@@ -231,14 +243,22 @@ export function figureShapes(solved, colors, cam, body = BODY) {
   const hair = P(add(j.head, add(mul(look, -0.03), mul(faceUp, 0.03))))
   shapes.push({ kind: 'dot', c: { x: hair.x, y: hair.y }, r: body.head, fill: colors.hair, line: colors.line, d: hair.d + 0.02 })
   shapes.push({ kind: 'dot', c: { x: face.x, y: face.y }, r: body.head * 0.9, fill: colors.skin, line: SKIN_LINE, d: face.d + 0.02 })
-  const facing = dot(look, cam.toward)
-  if (facing > -0.25) {
-    const earToEar = cross(faceUp, look)
+  // Ears and a nose show which way a head faces even from behind or the side.
+  const earToEar = cross(faceUp, look)
+  const above = Math.max(face.d, hair.d) + 0.02
+  for (const s of [1, -1]) {
+    const ear = add(j.head, add(mul(earToEar, s * body.head * 0.98), mul(look, 0.005)))
+    const e = P(ear)
+    shapes.push({ kind: 'dot', c: { x: e.x, y: e.y }, r: 0.026, fill: colors.skin, line: SKIN_LINE, d: e.d > head.d ? above + 0.004 : Math.min(face.d, hair.d) - 0.01 })
+  }
+  const nose = P(add(j.head, add(mul(look, body.head * 1.0), mul(faceUp, -0.012))))
+  if (nose.d < head.d + 0.08) shapes.push({ kind: 'dot', c: { x: nose.x, y: nose.y }, r: 0.02, fill: colors.skin, line: SKIN_LINE, d: nose.d > head.d ? above + 0.004 : Math.min(face.d, hair.d) - 0.012 })
+  if (dot(look, cam.toward) > -0.25) {
     for (const s of [1, -1]) {
       const eye = add(j.head, add(mul(look, 0.09), add(mul(earToEar, s * 0.038), mul(faceUp, 0.012))))
       if (dot(norm(sub(eye, j.head)), cam.toward) > 0.05) {
         const e = P(eye)
-        shapes.push({ kind: 'dot', c: { x: e.x, y: e.y }, r: 0.013, fill: '#1F2937', d: Math.max(face.d, hair.d) + 0.03 })
+        shapes.push({ kind: 'dot', c: { x: e.x, y: e.y }, r: 0.013, fill: '#1F2937', d: above + 0.01 })
       }
     }
   }
@@ -320,20 +340,26 @@ const r1 = v => Math.round(v * 10) / 10
 
 // Shapes -> SVG markup. `scale` is pixels per meter; x and y are already in
 // view space, so the caller only shifts them into its box.
-export function shapesToSvg(shapes, { scale, cx, cy, outline = 2.5 }) {
+// Every outlined shape also gets a pale halo outside its outline, so a limb
+// lying across another body stays a separate thing instead of a tangle.
+const HALO = '#F4F8FB'
+export function shapesToSvg(shapes, { scale, cx, cy, outline = 2.5, halo = outline * 0.9 }) {
   const X = p => r1(cx + p.x * scale), Y = p => r1(cy + p.y * scale)
   return shapes.map(s => {
+    const o = outline * (s.thick || 1)
     if (s.kind === 'cap') {
       const at = `x1="${X(s.a)}" y1="${Y(s.a)}" x2="${X(s.b)}" y2="${Y(s.b)}" stroke-linecap="round"`
-      return (s.line ? `<line ${at} stroke="${s.line}" stroke-width="${r1(s.w * scale + outline * 2)}"/>` : '')
+      return (s.line ? `<line ${at} stroke="${HALO}" stroke-width="${r1(s.w * scale + (o + halo) * 2)}"/><line ${at} stroke="${s.line}" stroke-width="${r1(s.w * scale + o * 2)}"/>` : '')
         + `<line ${at} stroke="${s.fill}" stroke-width="${r1(s.w * scale)}"/>`
     }
     if (s.kind === 'dot') {
-      return `<circle cx="${X(s.c)}" cy="${Y(s.c)}" r="${r1(s.r * scale)}" fill="${s.fill}"${s.line ? ` stroke="${s.line}" stroke-width="${outline}"` : ''}/>`
+      return (s.line ? `<circle cx="${X(s.c)}" cy="${Y(s.c)}" r="${r1(s.r * scale + o / 2 + halo)}" fill="${HALO}"/>` : '')
+        + `<circle cx="${X(s.c)}" cy="${Y(s.c)}" r="${r1(s.r * scale)}" fill="${s.fill}"${s.line ? ` stroke="${s.line}" stroke-width="${o}"` : ''}/>`
     }
     const pts = s.pts.map(p => `${X(p)},${Y(p)}`).join(' ')
     const grow = r1(s.grow * scale * 2)
-    return `<polygon points="${pts}" fill="${s.line}" stroke="${s.line}" stroke-width="${r1(grow + outline * 2)}" stroke-linejoin="round"/>`
+    return `<polygon points="${pts}" fill="${HALO}" stroke="${HALO}" stroke-width="${r1(grow + (o + halo) * 2)}" stroke-linejoin="round"/>`
+      + `<polygon points="${pts}" fill="${s.line}" stroke="${s.line}" stroke-width="${r1(grow + o * 2)}" stroke-linejoin="round"/>`
       + `<polygon points="${pts}" fill="${s.fill}" stroke="${s.fill}" stroke-width="${grow}" stroke-linejoin="round"/>`
   }).join('')
 }

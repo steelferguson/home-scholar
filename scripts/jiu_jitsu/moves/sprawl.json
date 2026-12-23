@@ -1,644 +1,816 @@
 {
-  "id": "sprawl",
-  "title": "Sprawl",
-  "situation": "My partner dives at my legs to take me down.",
-  "when": "Use it the moment someone shoots for your legs. Your legs fly back out of reach and you land on top of them.",
-  "view": {
-    "az": -75,
-    "el": 20
+ "id": "sprawl",
+ "title": "Sprawl",
+ "situation": "My partner dives at my legs to take me down.",
+ "when": "Use it the moment someone shoots for your legs. Your legs fly back out of reach and you land on top of them.",
+ "view": {
+  "az": -90,
+  "el": 38
+ },
+ "steps": [
+  {
+   "title": "They shoot in",
+   "cue": "Your partner drops low and dives for your legs. Stay low with your knees bent, hands down on their shoulders, and get ready to move fast.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.38,
+      0,
+      0.5
+     ],
+     "chest": [
+      -0.24,
+      0,
+      0.9
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.17,
+      0,
+      1.08
+     ],
+     "look": [
+      1,
+      0,
+      -0.6
+     ],
+     "lh": [
+      0.06,
+      0.12,
+      0.8
+     ],
+     "le": [
+      -0.15,
+      0.48,
+      0.95
+     ],
+     "rh": [
+      0.04,
+      -0.26,
+      0.78
+     ],
+     "re": [
+      -0.2,
+      -0.55,
+      0.95
+     ],
+     "lf": [
+      -0.17,
+      0.2,
+      0.05
+     ],
+     "lk": [
+      0.15,
+      0.3,
+      0.45
+     ],
+     "rf": [
+      -0.55,
+      -0.2,
+      0.05
+     ],
+     "rk": [
+      -0.25,
+      -0.3,
+      0.45
+     ],
+     "lt": [
+      1,
+      0.15,
+      0
+     ],
+     "rt": [
+      1,
+      -0.3,
+      0
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.39,
+      -0.02,
+      0.52
+     ],
+     "chest": [
+      0.03,
+      -0.08,
+      0.76
+     ],
+     "front": [
+      -0.6,
+      0,
+      -0.6
+     ],
+     "head": [
+      -0.13,
+      0.12,
+      0.74
+     ],
+     "look": [
+      -1,
+      0,
+      0.1
+     ],
+     "lh": [
+      -0.23,
+      -0.2,
+      0.42
+     ],
+     "le": [
+      0.05,
+      -0.4,
+      0.4
+     ],
+     "rh": [
+      -0.23,
+      0.22,
+      0.42
+     ],
+     "re": [
+      0.05,
+      0.4,
+      0.4
+     ],
+     "lf": [
+      0.9,
+      -0.16,
+      0.1
+     ],
+     "lk": [
+      0.65,
+      -0.2,
+      0.5
+     ],
+     "rf": [
+      0.15,
+      0.1,
+      0.05
+     ],
+     "rk": [
+      0,
+      0.1,
+      0
+     ],
+     "lt": [
+      -0.6,
+      0,
+      -0.55
+     ],
+     "rt": [
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rh",
+     "label": "Hands block their shoulders"
+    },
+    {
+     "at": "blue.hips",
+     "label": "Hips low, knees bent"
+    }
+   ]
   },
-  "steps": [
-    {
-      "title": "They shoot in",
-      "view": {
-        "az": -110,
-        "el": 18
-      },
-      "cue": "Your partner drops low and dives for your legs. Hands down on their shoulders, and get ready to move fast.",
-      "figures": {
-        "blue": {
-          "pelvis": [
-            -0.35,
-            0,
-            0.66
-          ],
-          "chest": [
-            -0.23,
-            0,
-            1.06
-          ],
-          "front": [
-            1,
-            0,
-            0
-          ],
-          "head": [
-            -0.17,
-            0,
-            1.25
-          ],
-          "look": [
-            1,
-            0,
-            -0.6
-          ],
-          "lh": [
-            -0.101,
-            0.071,
-            0.846
-          ],
-          "le": [
-            -0.15,
-            0.4,
-            0.8
-          ],
-          "rh": [
-            -0.071,
-            -0.226,
-            0.816
-          ],
-          "re": [
-            -0.2,
-            -0.4,
-            0.8
-          ],
-          "lf": [
-            -0.17,
-            0.2,
-            0.05
-          ],
-          "lk": [
-            0.15,
-            0.3,
-            0.45
-          ],
-          "rf": [
-            -0.55,
-            -0.2,
-            0.05
-          ],
-          "rk": [
-            -0.25,
-            -0.3,
-            0.45
-          ],
-          "lt": [
-            1,
-            0.15,
-            0
-          ],
-          "rt": [
-            1,
-            -0.3,
-            0
-          ]
-        },
-        "red": {
-          "pelvis": [
-            0.24,
-            -0.02,
-            0.52
-          ],
-          "chest": [
-            -0.12,
-            -0.08,
-            0.76
-          ],
-          "front": [
-            -0.6,
-            0,
-            -0.6
-          ],
-          "head": [
-            -0.28,
-            -0.2,
-            0.74
-          ],
-          "look": [
-            -1,
-            0,
-            0.1
-          ],
-          "lh": [
-            -0.38,
-            -0.2,
-            0.42
-          ],
-          "le": [
-            -0.1,
-            -0.4,
-            0.4
-          ],
-          "rh": [
-            -0.38,
-            0.22,
-            0.42
-          ],
-          "re": [
-            -0.1,
-            0.4,
-            0.4
-          ],
-          "lf": [
-            0.75,
-            -0.16,
-            0.1
-          ],
-          "lk": [
-            0.5,
-            -0.2,
-            0.5
-          ],
-          "rf": [
-            0,
-            0.1,
-            0.05
-          ],
-          "rk": [
-            -0.15,
-            0.1,
-            0
-          ],
-          "lt": [
-            -0.6,
-            0,
-            -0.55
-          ],
-          "rt": [
-            1,
-            0,
-            0
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": "red.head",
-          "label": "Their head comes in at your hip"
-        },
-        {
-          "at": "blue.rh",
-          "label": "Your hands block their shoulders"
-        }
-      ],
-      "arrows": [
-        {
-          "from": "red.chest",
-          "to": [
-            -0.55,
-            -0.06,
-            0.6
-          ]
-        }
-      ]
+  {
+   "title": "Throw your legs back",
+   "cue": "Shoot your legs back and wide and drop your hips. Chest heavy on their back. Your knees stay off the mat.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.42,
+      0.04,
+      0.3
+     ],
+     "chest": [
+      0.04,
+      0,
+      0.56
+     ],
+     "front": [
+      0.2,
+      0,
+      -1
+     ],
+     "head": [
+      0.2,
+      0,
+      0.62
+     ],
+     "look": [
+      0.5,
+      0,
+      -0.8
+     ],
+     "lh": [
+      -0.12,
+      0.24,
+      0.3
+     ],
+     "le": [
+      -0.2,
+      0.45,
+      0.5
+     ],
+     "rh": [
+      -0.16,
+      -0.24,
+      0.3
+     ],
+     "re": [
+      -0.2,
+      -0.45,
+      0.5
+     ],
+     "lf": [
+      -1.04,
+      0.38,
+      0.1
+     ],
+     "lk": [
+      -0.72,
+      0.36,
+      0.6
+     ],
+     "rf": [
+      -1.04,
+      -0.32,
+      0.1
+     ],
+     "rk": [
+      -0.72,
+      -0.32,
+      0.6
+     ],
+     "lt": [
+      0.6,
+      0,
+      -0.55
+     ],
+     "rt": [
+      0.6,
+      0,
+      -0.55
+     ]
     },
-    {
-      "title": "Throw your legs back",
-      "cue": "Shoot your legs back and wide and drop your hips. Chest heavy on their back. Your knees stay off the mat.",
-      "figures": {
-        "blue": {
-          "pelvis": [
-            -0.42,
-            0.04,
-            0.3
-          ],
-          "chest": [
-            0.04,
-            0,
-            0.56
-          ],
-          "front": [
-            0.2,
-            0,
-            -1
-          ],
-          "head": [
-            0.2,
-            0,
-            0.62
-          ],
-          "look": [
-            0.5,
-            0,
-            -0.8
-          ],
-          "lh": [
-            -0.12,
-            0.24,
-            0.3
-          ],
-          "le": [
-            -0.2,
-            0.45,
-            0.5
-          ],
-          "rh": [
-            -0.16,
-            -0.24,
-            0.3
-          ],
-          "re": [
-            -0.2,
-            -0.45,
-            0.5
-          ],
-          "lf": [
-            -1.04,
-            0.38,
-            0.1
-          ],
-          "lk": [
-            -0.72,
-            0.36,
-            0.6
-          ],
-          "rf": [
-            -1.04,
-            -0.32,
-            0.1
-          ],
-          "rk": [
-            -0.72,
-            -0.32,
-            0.6
-          ],
-          "lt": [
-            0.6,
-            0,
-            -0.55
-          ],
-          "rt": [
-            0.6,
-            0,
-            -0.55
-          ]
-        },
-        "red": {
-          "pelvis": [
-            0.32,
-            0,
-            0.42
-          ],
-          "chest": [
-            -0.06,
-            -0.02,
-            0.36
-          ],
-          "front": [
-            0,
-            0,
-            -1
-          ],
-          "head": [
-            -0.2,
-            -0.14,
-            0.24
-          ],
-          "look": [
-            -0.6,
-            -0.3,
-            -0.7
-          ],
-          "lh": [
-            -0.3,
-            -0.24,
-            0.12
-          ],
-          "le": [
-            -0.05,
-            -0.35,
-            0.3
-          ],
-          "rh": [
-            -0.32,
-            0.22,
-            0.16
-          ],
-          "re": [
-            -0.05,
-            0.35,
-            0.3
-          ],
-          "lf": [
-            0.62,
-            -0.12,
-            0.05
-          ],
-          "lk": [
-            0.25,
-            -0.14,
-            0
-          ],
-          "rf": [
-            0.62,
-            0.12,
-            0.05
-          ],
-          "rk": [
-            0.25,
-            0.14,
-            0
-          ],
-          "lt": [
-            1,
-            0,
-            -0.2
-          ],
-          "rt": [
-            1,
-            0,
-            -0.2
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": "blue.lf",
-          "label": "Legs far back and wide, up on your toes"
-        },
-        {
-          "at": "blue.hips",
-          "label": "Hips low and heavy"
-        },
-        {
-          "at": "blue.chest",
-          "label": "Chest heavy on their upper back"
-        },
-        {
-          "at": "blue.rh",
-          "label": "Hand pushes their head down and to the side"
-        }
-      ],
-      "arrows": [
-        {
-          "from": [
-            -0.5,
-            -0.45,
-            0.45
-          ],
-          "to": [
-            -1.0,
-            -0.48,
-            0.25
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Spin behind",
-      "cue": "Keep your chest on their back and walk your feet around to get behind them. Or pop back up to your stance.",
-      "view": {
-        "az": -60,
-        "el": 60
-      },
-      "figures": {
-        "blue": {
-          "pelvis": [
-            0.22,
-            0.56,
-            0.3
-          ],
-          "chest": [
-            0.14,
-            0.08,
-            0.56
-          ],
-          "front": [
-            0,
-            0,
-            -1
-          ],
-          "head": [
-            0.12,
-            -0.08,
-            0.64
-          ],
-          "look": [
-            0,
-            -0.5,
-            -0.8
-          ],
-          "lh": [
-            0.42,
-            -0.22,
-            0.38
-          ],
-          "le": [
-            0.4,
-            0.1,
-            0.6
-          ],
-          "rh": [
-            -0.1,
-            -0.22,
-            0.34
-          ],
-          "re": [
-            -0.05,
-            0.05,
-            0.6
-          ],
-          "lf": [
-            0.62,
-            1.06,
-            0.1
-          ],
-          "lk": [
-            0.5,
-            0.85,
-            0.6
-          ],
-          "rf": [
-            -0.16,
-            1.1,
-            0.1
-          ],
-          "rk": [
-            -0.1,
-            0.85,
-            0.6
-          ],
-          "lt": [
-            0,
-            -0.6,
-            -0.55
-          ],
-          "rt": [
-            0,
-            -0.6,
-            -0.55
-          ]
-        },
-        "red": {
-          "pelvis": [
-            0.32,
-            0,
-            0.42
-          ],
-          "chest": [
-            -0.06,
-            -0.02,
-            0.36
-          ],
-          "front": [
-            0,
-            0,
-            -1
-          ],
-          "head": [
-            -0.2,
-            -0.14,
-            0.24
-          ],
-          "look": [
-            -0.6,
-            -0.3,
-            -0.7
-          ],
-          "lh": [
-            -0.3,
-            -0.24,
-            0.12
-          ],
-          "le": [
-            -0.05,
-            -0.35,
-            0.3
-          ],
-          "rh": [
-            -0.32,
-            0.22,
-            0.16
-          ],
-          "re": [
-            -0.05,
-            0.35,
-            0.3
-          ],
-          "lf": [
-            0.62,
-            -0.12,
-            0.05
-          ],
-          "lk": [
-            0.25,
-            -0.14,
-            0
-          ],
-          "rf": [
-            0.62,
-            0.12,
-            0.05
-          ],
-          "rk": [
-            0.25,
-            0.14,
-            0
-          ],
-          "lt": [
-            1,
-            0,
-            -0.2
-          ],
-          "rt": [
-            1,
-            0,
-            -0.2
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": "blue.chest",
-          "label": "Chest stays on their back the whole time"
-        },
-        {
-          "at": "blue.lh",
-          "label": "Hand holds their far hip"
-        },
-        {
-          "at": "blue.lf",
-          "label": "Feet walk around, knees off the mat"
-        }
-      ],
-      "arrows": [
-        {
-          "from": [
-            -0.75,
-            0.2,
-            0.08
-          ],
-          "to": [
-            0.15,
-            1.05,
-            0.08
-          ],
-          "via": [
-            -0.6,
-            1,
-            0.08
-          ]
-        }
-      ]
+    "red": {
+     "pelvis": [
+      0.32,
+      0,
+      0.42
+     ],
+     "chest": [
+      -0.06,
+      -0.02,
+      0.36
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      -0.2,
+      -0.14,
+      0.24
+     ],
+     "look": [
+      -0.6,
+      -0.3,
+      -0.7
+     ],
+     "lh": [
+      -0.3,
+      -0.24,
+      0.12
+     ],
+     "le": [
+      -0.05,
+      -0.35,
+      0.3
+     ],
+     "rh": [
+      -0.32,
+      0.22,
+      0.16
+     ],
+     "re": [
+      -0.05,
+      0.35,
+      0.3
+     ],
+     "lf": [
+      0.62,
+      -0.12,
+      0.05
+     ],
+     "lk": [
+      0.25,
+      -0.14,
+      0
+     ],
+     "rf": [
+      0.62,
+      0.12,
+      0.05
+     ],
+     "rk": [
+      0.25,
+      0.14,
+      0
+     ],
+     "lt": [
+      1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      1,
+      0,
+      -0.2
+     ]
     }
-  ],
-  "mistakes": [
+   },
+   "marks": [
     {
-      "wrong": "Sprawling late, after they already have your legs.",
-      "fix": "Start the sprawl as soon as they drop low."
+     "at": "blue.lf",
+     "label": "Legs far back and wide, up on your toes"
     },
     {
-      "wrong": "Dropping your knees onto the mat.",
-      "fix": "Stay on your toes and put your weight on their back."
+     "at": "blue.hips",
+     "label": "Hips low and heavy"
     },
     {
-      "wrong": "Leaving your legs close to them.",
-      "fix": "Throw your legs as far back from them as you can."
+     "at": "blue.chest",
+     "label": "Chest heavy on their upper back"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Hand pushes their head down and to the side"
     }
-  ],
-  "cues": [
-    "Legs back, hips down.",
-    "Chest heavy.",
-    "Spin behind."
-  ],
-  "quiz": [
+   ],
+   "arrows": [
     {
-      "question": "Your partner shoots for your legs. What do your legs do?",
-      "choices": [
-        "Stay still so you can stand strong",
-        "Shoot back and wide, away from their hands",
-        "Kneel down on the mat"
-      ],
-      "answer": 1,
-      "explain": "If your legs are far away, they have nothing to grab."
-    },
-    {
-      "question": "Where does your weight go when you sprawl?",
-      "choices": [
-        "On your knees",
-        "On your hands, arms straight",
-        "On their back, with your chest and hips heavy"
-      ],
-      "answer": 2,
-      "explain": "Heavy weight on their back pins them down so they cannot drive in."
+     "from": [
+      -0.5,
+      -0.45,
+      0.45
+     ],
+     "to": [
+      -1,
+      -0.48,
+      0.25
+     ]
     }
-  ],
-  "card": {
-    "step": 0,
-    "q": "Your partner drops low and dives at your legs. What do you do?",
-    "a": [
-      "Throw your legs back and wide, hips down.",
-      "Chest heavy on their back, knees off the mat.",
-      "Push their head down and spin behind them."
-    ]
+   ],
+   "view": {
+    "az": -90,
+    "el": 28
+   }
   },
-  "practice": "From your stance, sprawl and pop back up 10 times. Then have a partner shoot slowly and sprawl and spin behind 5 times each side.",
-  "sources": [
-    "https://www.armywriter.com/TC3-25-150-combatives.pdf",
-    "https://kidsprofessor.squarespace.com/sprawl-and-spin"
-  ],
-  "video": {
-    "title": "How to Defend the Takedown (Basic Sprawl & Twist)",
-    "url": "https://www.youtube.com/watch?v=ee8JxWW_xSM"
+  {
+   "title": "Walk around",
+   "cue": "Keep your chest on their back and walk your feet around toward their back. Your knees stay off the mat.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.22,
+      0.56,
+      0.3
+     ],
+     "chest": [
+      0.14,
+      0.08,
+      0.56
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      0.12,
+      -0.08,
+      0.64
+     ],
+     "look": [
+      0,
+      -0.5,
+      -0.8
+     ],
+     "lh": [
+      0.36,
+      -0.2,
+      0.4
+     ],
+     "le": [
+      0.4,
+      0.1,
+      0.6
+     ],
+     "rh": [
+      -0.1,
+      -0.22,
+      0.34
+     ],
+     "re": [
+      -0.05,
+      0.05,
+      0.6
+     ],
+     "lf": [
+      0.62,
+      1.06,
+      0.1
+     ],
+     "lk": [
+      0.5,
+      0.85,
+      0.6
+     ],
+     "rf": [
+      -0.16,
+      1.1,
+      0.1
+     ],
+     "rk": [
+      -0.1,
+      0.85,
+      0.6
+     ],
+     "lt": [
+      0,
+      -0.6,
+      -0.55
+     ],
+     "rt": [
+      0,
+      -0.6,
+      -0.55
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.32,
+      0,
+      0.42
+     ],
+     "chest": [
+      -0.06,
+      -0.02,
+      0.36
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      -0.2,
+      -0.14,
+      0.24
+     ],
+     "look": [
+      -0.6,
+      -0.3,
+      -0.7
+     ],
+     "lh": [
+      -0.3,
+      -0.24,
+      0.12
+     ],
+     "le": [
+      -0.05,
+      -0.35,
+      0.3
+     ],
+     "rh": [
+      -0.32,
+      0.22,
+      0.16
+     ],
+     "re": [
+      -0.05,
+      0.35,
+      0.3
+     ],
+     "lf": [
+      0.62,
+      -0.12,
+      0.05
+     ],
+     "lk": [
+      0.25,
+      -0.14,
+      0
+     ],
+     "rf": [
+      0.62,
+      0.12,
+      0.05
+     ],
+     "rk": [
+      0.25,
+      0.14,
+      0
+     ],
+     "lt": [
+      1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      1,
+      0,
+      -0.2
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": [
+      0.18,
+      0.3,
+      0.42
+     ],
+     "label": "Chest stays on their back the whole time"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Hand reaches to their far hip"
+    },
+    {
+     "at": "blue.lf",
+     "label": "Feet walk around, knees off the mat"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "blue.lf",
+     "to": [
+      1.3,
+      0.38,
+      0.08
+     ],
+     "via": [
+      1.2,
+      0.95,
+      0.08
+     ]
+    }
+   ],
+   "view": {
+    "az": -90,
+    "el": 24
+   }
+  },
+  {
+   "title": "Behind them",
+   "cue": "You end up behind them, chest on their back and hands on their hips. Knees stay off the mat.",
+   "view": {
+    "az": -90,
+    "el": 50
+   },
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.9,
+      0,
+      0.55
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.68
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      0.24,
+      0,
+      0.74
+     ],
+     "look": [
+      -0.4,
+      0,
+      -0.9
+     ],
+     "lh": [
+      0.36,
+      -0.2,
+      0.4
+     ],
+     "le": [
+      0.5,
+      -0.32,
+      0.55
+     ],
+     "rh": [
+      0.36,
+      0.2,
+      0.4
+     ],
+     "re": [
+      0.5,
+      0.32,
+      0.55
+     ],
+     "lf": [
+      1.4,
+      -0.26,
+      0.05
+     ],
+     "lk": [
+      1.2,
+      -0.32,
+      0.3
+     ],
+     "rf": [
+      1.4,
+      0.26,
+      0.05
+     ],
+     "rk": [
+      1.2,
+      0.32,
+      0.3
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.6
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.6
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.32,
+      0,
+      0.42
+     ],
+     "chest": [
+      -0.06,
+      -0.02,
+      0.36
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      -0.2,
+      -0.14,
+      0.24
+     ],
+     "look": [
+      -0.6,
+      -0.3,
+      -0.7
+     ],
+     "lh": [
+      -0.3,
+      -0.24,
+      0.12
+     ],
+     "le": [
+      -0.05,
+      -0.35,
+      0.3
+     ],
+     "rh": [
+      -0.32,
+      0.22,
+      0.16
+     ],
+     "re": [
+      -0.05,
+      0.35,
+      0.3
+     ],
+     "lf": [
+      0.62,
+      -0.12,
+      0.05
+     ],
+     "lk": [
+      0.25,
+      -0.14,
+      0
+     ],
+     "rf": [
+      0.62,
+      0.12,
+      0.05
+     ],
+     "rk": [
+      0.25,
+      0.14,
+      0
+     ],
+     "lt": [
+      1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      1,
+      0,
+      -0.2
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.chest",
+     "label": "Chest on their back"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Hand on their near hip"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Hand on their far hip"
+    },
+    {
+     "at": "blue.lk",
+     "label": "Knees off the mat"
+    }
+   ]
   }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Sprawling late, after they already have your legs.",
+   "fix": "Start the sprawl as soon as they drop low."
+  },
+  {
+   "wrong": "Dropping your knees onto the mat.",
+   "fix": "Stay on your toes and put your weight on their back."
+  },
+  {
+   "wrong": "Leaving your legs close to them.",
+   "fix": "Throw your legs as far back from them as you can."
+  }
+ ],
+ "cues": [
+  "Legs back, hips down.",
+  "Chest heavy.",
+  "Spin behind."
+ ],
+ "quiz": [
+  {
+   "question": "Your partner shoots for your legs. What do your legs do?",
+   "choices": [
+    "Stay still so you can stand strong",
+    "Shoot back and wide, away from their hands",
+    "Kneel down on the mat"
+   ],
+   "answer": 1,
+   "explain": "If your legs are far away, they have nothing to grab."
+  },
+  {
+   "question": "Where does your weight go when you sprawl?",
+   "choices": [
+    "On your knees",
+    "On your hands, arms straight",
+    "On their back, with your chest and hips heavy"
+   ],
+   "answer": 2,
+   "explain": "Heavy weight on their back pins them down so they cannot drive in."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "Your partner drops low and dives at your legs. What do you do?",
+  "a": [
+   "Throw your legs back and wide, hips down.",
+   "Chest heavy on their back, knees off the mat.",
+   "Push their head down and spin behind them."
+  ]
+ },
+ "practice": "From your stance, sprawl and pop back up 10 times. Then have a partner shoot slowly and sprawl and spin behind 5 times each side.",
+ "sources": [
+  "https://www.armywriter.com/TC3-25-150-combatives.pdf",
+  "https://kidsprofessor.squarespace.com/sprawl-and-spin"
+ ],
+ "video": {
+  "title": "How to Defend the Takedown (Basic Sprawl & Twist)",
+  "url": "https://www.youtube.com/watch?v=ee8JxWW_xSM"
+ }
 }

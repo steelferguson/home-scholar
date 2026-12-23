@@ -80,12 +80,17 @@ high it is (`0` level, `90` straight down). A step may carry its own `view`.
 A mark or arrow end is a point `[x, y, z]` or a body part: `blue.` or `red.`
 plus `head`, `chest`, `hips`, `lh`, `rh`, `le`, `re`, `lk`, `rk`, `lf`,
 `rf`, `lsh`, `rsh`, `lhip`, `rhip`. Marks are numbered in order and listed
-under the picture. Use at most four per step.
+under the picture: a hollow yellow ring sits on the body part and a line joins
+it to its number, so the number never covers the hand or knee. Use at most
+four per step.
 
 A step may carry `"zoom": { "at": "red.rh", "r": 0.45 }`: the picture then
 shows a close-up of radius `r` meters around that point or body part instead
 of both whole bodies. Use it for small details (a grip, a figure four,
 crossed wrists). The camera glides in and out, and the child can tap Zoom out.
+
+A step may carry `"verdict": "wrong"` or `"right"`: a red cross or a green
+tick in the corner, for a mistake picture and its fix.
 
 A step may also carry `"ghost": "red"` (or `"blue"`): that figure is drawn
 faded so the body behind it shows through. Use it when one body hides the
@@ -106,9 +111,24 @@ and from above. Pose problems print to the terminal and show in red.
 The `pos-*.json` move files (closed guard, half guard, side control, knee on
 belly, mount, back mount, turtle) are checked starting shapes for new moves.
 
+### The blind test
+
+```
+node scripts/jiu_jitsu/render.mjs --blind /tmp/out.png scripts/jiu_jitsu/moves/trap-and-roll.json
+```
+
+`--blind` draws only what the child sees, one large picture per step, with
+no words. Show it to someone (or a fresh agent) who knows jiu jitsu but not
+which move it is, and ask what each picture shows. A picture they cannot
+read is not done, whatever the pose numbers say. What the first round of
+blind tests taught: keep one camera side through a move (a mirrored view
+reads as a new step), look at bodies lying across each other from above,
+never let heads overlap, make consecutive steps visibly different, start
+arrows on the part that moves, and use close-ups only after a wide picture.
+
 ## The widgets
 
-A scene is `figures`, `marks`, `arrows`, `view`, `zoom` and `ghost`. A card and
+A scene is `figures`, `marks`, `arrows`, `view`, `zoom`, `ghost` and `verdict`. A card and
 a quiz are each one scene; a move is a list of them. With no `view` the
 widgets look from az -65, el 22 (`render.mjs` uses az -90, el 18), so give
 every move a `view`. A widget that cannot draw its content shows a note and

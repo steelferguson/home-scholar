@@ -85,6 +85,26 @@ test('the picture holds every step of a move at one zoom', () => {
   assert.doesNotMatch(sceneSvg(steps[0], { view: { az: 0, el: 90 }, steps }), /NaN/)
 })
 
+test('marks, badges and the belt', () => {
+  const step = { figures: { blue: lying } }
+  const view = { az: -65, el: 22 }
+  assert.match(sceneErrors({ ...step, verdict: 'maybe' }).join(), /verdict/)
+  assert.match(sceneSvg({ ...step, verdict: 'right' }, { view }), /#16A34A/)
+  assert.match(sceneSvg({ ...step, verdict: 'wrong' }, { view }), /#DC2626/)
+  assert.doesNotMatch(sceneSvg({ ...step, verdict: '<x>' }, { view }), /<x>|#16A34A|#DC2626/)
+  // Two marks on one body part still get two separate numbers, inside the picture.
+  const svg = sceneSvg({ ...step, marks: [{ at: 'blue.lh', label: 'a' }, { at: 'blue.lh', label: 'b' }] }, { view })
+  const labels = [...svg.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="15" fill="#FDE047"/g)].map(m => [Number(m[1]), Number(m[2])])
+  assert.equal(labels.length, 2)
+  assert.ok(Math.hypot(labels[0][0] - labels[1][0], labels[0][1] - labels[1][1]) > 30)
+  for (const [x, y] of labels) assert.ok(x >= 15 && x <= 585 && y >= 15 && y <= 385)
+  assert.doesNotMatch(svg, /NaN/)
+  // Looking down the spine, the belt is left out.
+  const belt = v => sceneShapes({ blue: standing }, v).shapes.some(shape => shape.fill === '#F7F3E6')
+  assert.equal(belt({ az: -90, el: 10 }), true)
+  assert.equal(belt({ az: -90, el: 88 }), false)
+})
+
 test('widget logic: goals, cards and validation', () => {
   const step = { title: 'One', figures: { blue: lying } }
   const move = { type: 'widget', widget: 'grapple-move', props: { steps: [step, { ...step, title: 'Two' }] }, goal: { type: 'seen-all' } }

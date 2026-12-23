@@ -4,13 +4,13 @@
  "situation": "Your partner is sitting on your belly with a knee on each side of you.",
  "when": "Mount is one of the best spots for the top person and scores 4 points. On the bottom it is dangerous, so protect yourself first, then escape.",
  "view": {
-  "az": -90,
-  "el": 30
+  "az": -55,
+  "el": 34
  },
  "steps": [
   {
    "title": "Top: stay balanced",
-   "cue": "Sit on the belly, knees tight by the ribs, feet close to their hips. If they bridge, post your hands wide.",
+   "cue": "The top person sits on the belly, knees tight by the ribs, feet close to the hips. If the bottom person bridges, the top person posts hands wide.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -29,166 +29,161 @@
       1
      ],
      "head": [
-      0.6,
+      0.62,
       0,
-      0.27
+      0.14
      ],
      "look": [
-      -0.4,
+      -0.1,
       0,
       1
      ],
      "lf": [
-      -0.34,
-      -0.16,
+      -0.64,
+      -0.17,
       0.05
      ],
      "lk": [
-      -0.12,
+      -0.34,
       -0.2,
-      0.7
+      0.5
      ],
      "rf": [
-      -0.34,
-      0.16,
+      -0.64,
+      0.17,
       0.05
      ],
      "rk": [
-      -0.12,
+      -0.34,
       0.2,
-      0.7
+      0.5
      ],
      "lt": [
       -1,
       0,
-      -0.2
+      -0.1
      ],
      "rt": [
       -1,
       0,
-      -0.2
+      -0.1
      ],
      "lh": [
-      0.34,
-      -0.08,
-      0.24
+      0.68,
+      -0.48,
+      0.05
      ],
      "le": [
-      0.16,
-      -0.3,
-      0.04
+      0.6,
+      -0.4,
+      0.12
      ],
      "rh": [
-      0.34,
-      0.08,
-      0.24
+      0.68,
+      0.48,
+      0.05
      ],
      "re": [
-      0.16,
-      0.3,
-      0.04
+      0.6,
+      0.4,
+      0.12
      ]
     },
     "red": {
      "pelvis": [
-      0.03,
+      0.12,
       0,
-      0.3
+      0.27
      ],
      "chest": [
-      0.28,
+      0.24,
       0,
-      0.67
+      0.73
      ],
      "front": [
       1,
       0,
-      -0.3
-     ],
-     "head": [
-      0.43000000000000005,
-      0,
-      0.87
+      0
      ],
      "look": [
-      0.6,
-      0,
-      -0.8
-     ],
-     "lk": [
-      0.13,
-      0.5,
+      1,
+      -0.15,
       -0.15
      ],
-     "lf": [
-      -0.27,
+     "lk": [
       0.3,
+      0.34,
+      0.06
+     ],
+     "lf": [
+      -0.04,
+      0.27,
       0.05
      ],
      "rk": [
-      0.13,
-      -0.5,
-      -0.15
+      0.3,
+      -0.34,
+      0.06
      ],
      "rf": [
+      -0.04,
       -0.27,
-      -0.3,
       0.05
      ],
      "lt": [
       -1,
-      0,
-      -0.3
+      0.2,
+      -0.4
      ],
      "rt": [
       -1,
-      0,
-      -0.3
+      -0.2,
+      -0.4
      ],
      "lh": [
-      0.48,
-      0.3,
-      0.21
+      0.47,
+      0.09,
+      0.24
      ],
      "le": [
-      0.43000000000000005,
-      0.8,
-      0.2
+      0.3,
+      0.5,
+      0.45
      ],
      "rh": [
-      0.48,
-      -0.3,
-      0.21
+      0.47,
+      -0.09,
+      0.24
      ],
      "re": [
-      0.43000000000000005,
-      -0.8,
-      0.2
+      0.3,
+      -0.5,
+      0.45
      ]
     }
    },
    "marks": [
     {
      "at": "red.rk",
-     "label": "Knee on the mat by their ribs"
+     "label": "Knee on the mat by the ribs"
+    },
+    {
+     "at": "red.rf",
+     "label": "Feet close to the hips"
     },
     {
      "at": "red.hips",
      "label": "Hips heavy on the belly"
     },
     {
-     "at": "red.rf",
-     "label": "Feet close to their hips"
-    },
-    {
-     "at": "red.rh",
-     "label": "Hands on their chest, ready to post"
+     "at": "red.lh",
+     "label": "Hands on the chest, ready to post"
     }
    ]
   },
   {
    "title": "Bottom: elbows in",
-   "cue": "Your job: elbows in, hands by your chest, chin tucked. Never push with straight arms. Then escape with trap and roll or a shrimp.",
+   "cue": "Your job: elbows in, hands by your chest, chin tucked, knees bent with feet flat. Never push with straight arms. Then escape with trap and roll or a shrimp.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -207,34 +202,34 @@
       1
      ],
      "head": [
-      0.6,
+      0.61,
       0,
-      0.27
+      0.18
      ],
      "look": [
-      -0.4,
+      -0.25,
       0,
       1
      ],
      "lf": [
-      -0.34,
-      -0.16,
+      -0.3,
+      -0.17,
       0.05
      ],
      "lk": [
-      -0.12,
+      -0.15,
       -0.2,
-      0.7
+      0.8
      ],
      "rf": [
-      -0.34,
-      0.16,
+      -0.3,
+      0.17,
       0.05
      ],
      "rk": [
-      -0.12,
+      -0.15,
       0.2,
-      0.7
+      0.8
      ],
      "lt": [
       -1,
@@ -247,101 +242,96 @@
       -0.2
      ],
      "lh": [
-      0.34,
-      -0.08,
-      0.24
+      0.3,
+      -0.06,
+      0.27
      ],
      "le": [
-      0.16,
-      -0.3,
-      0.04
+      0.14,
+      -0.19,
+      0.07
      ],
      "rh": [
-      0.34,
-      0.08,
-      0.24
+      0.3,
+      0.06,
+      0.27
      ],
      "re": [
-      0.16,
-      0.3,
-      0.04
+      0.14,
+      0.19,
+      0.07
      ]
     },
     "red": {
      "pelvis": [
-      0.03,
+      0.12,
       0,
-      0.3
+      0.27
      ],
      "chest": [
-      0.28,
+      0.24,
       0,
-      0.67
+      0.73
      ],
      "front": [
       1,
       0,
-      -0.3
-     ],
-     "head": [
-      0.43000000000000005,
-      0,
-      0.87
+      0
      ],
      "look": [
-      0.6,
-      0,
-      -0.8
-     ],
-     "lk": [
-      0.13,
-      0.5,
+      1,
+      -0.15,
       -0.15
      ],
-     "lf": [
-      -0.27,
+     "lk": [
       0.3,
+      0.34,
+      0.06
+     ],
+     "lf": [
+      -0.04,
+      0.27,
       0.05
      ],
      "rk": [
-      0.13,
-      -0.5,
-      -0.15
+      0.3,
+      -0.34,
+      0.06
      ],
      "rf": [
+      -0.04,
       -0.27,
-      -0.3,
       0.05
      ],
      "lt": [
       -1,
-      0,
-      -0.3
+      0.2,
+      -0.4
      ],
      "rt": [
       -1,
-      0,
-      -0.3
+      -0.2,
+      -0.4
      ],
      "lh": [
-      0.48,
-      0.3,
-      0.21
+      0.47,
+      0.09,
+      0.24
      ],
      "le": [
-      0.43000000000000005,
-      0.8,
-      0.2
+      0.3,
+      0.5,
+      0.45
      ],
      "rh": [
-      0.48,
-      -0.3,
-      0.21
+      0.47,
+      -0.09,
+      0.24
      ],
      "re": [
-      0.43000000000000005,
-      -0.8,
-      0.2
+      0.3,
+      -0.5,
+      0.45
      ]
     }
    },
@@ -351,16 +341,12 @@
      "label": "Elbow tight to your ribs"
     },
     {
-     "at": "blue.lh",
+     "at": "blue.rh",
      "label": "Hands by your chest"
     },
     {
-     "at": "blue.head",
-     "label": "Chin tucked"
-    },
-    {
      "at": "blue.lf",
-     "label": "Feet flat, ready to bridge"
+     "label": "Knees up, feet flat, ready to bridge"
     }
    ]
   }

@@ -4,8 +4,8 @@
  "situation": "I am on my knees and want a strong, ready position.",
  "when": "Use this when you are on your knees in front of your partner, like when they are on their back. It keeps you balanced and lets you stand up fast.",
  "view": {
-  "az": -70,
-  "el": 16
+  "az": 75,
+  "el": 14
  },
  "steps": [
   {
@@ -16,12 +16,12 @@
      "pelvis": [
       0,
       0,
-      0.42
+      0.44
      ],
      "chest": [
-      0.06,
+      0.07,
       0,
-      0.84
+      0.86
      ],
      "front": [
       1,
@@ -29,9 +29,9 @@
       0
      ],
      "head": [
-      0.08,
+      0.1,
       0,
-      1.05
+      1.07
      ],
      "look": [
       1,
@@ -39,34 +39,34 @@
       -0.05
      ],
      "lh": [
-      0.27,
-      0.12,
-      0.72
+      0.3,
+      0.13,
+      0.74
      ],
      "le": [
-      0.08,
+      0.1,
       0.25,
-      0.5
+      0.52
      ],
      "rh": [
-      0.27,
-      -0.12,
-      0.7
+      0.3,
+      -0.11,
+      0.72
      ],
      "re": [
-      0.08,
+      0.1,
       -0.25,
-      0.5
+      0.52
      ],
      "lf": [
-      0.36,
-      0.22,
+      0.46,
+      0.24,
       0.05
      ],
      "lk": [
-      0.45,
-      0.25,
-      0.7
+      0.52,
+      0.26,
+      0.75
      ],
      "lt": [
       1,
@@ -74,19 +74,19 @@
       0
      ],
      "rf": [
-      -0.4,
-      -0.16,
-      0.11
+      -0.34,
+      -0.14,
+      0.17
      ],
      "rk": [
       0.05,
-      -0.15,
+      -0.18,
       -0.3
      ],
      "rt": [
-      0.55,
+      0.12,
       0,
-      -0.85
+      -1
      ]
     }
    },
@@ -110,23 +110,19 @@
    ]
   },
   {
-   "title": "Live toes",
-   "cue": "Curl the toes of your back foot under. Live toes let you push and stand up fast.",
-   "view": {
-    "az": -92,
-    "el": 4
-   },
+   "title": "Use it in front of your partner",
+   "cue": "Sit tall: back straight, head up. Your up knee points at your partner like a shield. Hands on their knees. Back toes curled under (live toes) so you can stand up fast.",
    "figures": {
     "blue": {
      "pelvis": [
       0,
       0,
-      0.42
+      0.44
      ],
      "chest": [
-      0.06,
+      0.07,
       0,
-      0.84
+      0.86
      ],
      "front": [
       1,
@@ -134,44 +130,44 @@
       0
      ],
      "head": [
-      0.08,
+      0.09,
       0,
-      1.05
+      1.08
      ],
      "look": [
       1,
       0,
-      -0.05
+      -0.2
      ],
      "lh": [
-      0.27,
-      0.12,
-      0.72
+      0.37,
+      0.25,
+      0.47
      ],
      "le": [
-      0.08,
-      0.25,
-      0.5
+      0.15,
+      0.4,
+      0.6
      ],
      "rh": [
-      0.27,
-      -0.12,
-      0.7
+      0.37,
+      -0.25,
+      0.47
      ],
      "re": [
-      0.08,
-      -0.25,
-      0.5
+      0.15,
+      -0.4,
+      0.6
      ],
      "lf": [
-      0.36,
-      0.22,
+      0.3,
+      0.12,
       0.05
      ],
      "lk": [
-      0.45,
-      0.25,
-      0.7
+      0.4,
+      0.13,
+      0.75
      ],
      "lt": [
       1,
@@ -179,32 +175,114 @@
       0
      ],
      "rf": [
-      -0.4,
-      -0.16,
-      0.11
+      -0.34,
+      -0.14,
+      0.17
      ],
      "rk": [
       0.05,
-      -0.15,
+      -0.18,
       -0.3
      ],
      "rt": [
-      0.55,
+      0.12,
       0,
-      -0.85
+      -1
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.5199999999999999,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.9400000000000001,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      1.14,
+      0,
+      0.2
+     ],
+     "look": [
+      -0.4,
+      0,
+      1
+     ],
+     "lf": [
+      0.3,
+      -0.3,
+      0.05
+     ],
+     "lk": [
+      0.36,
+      -0.4,
+      0.9
+     ],
+     "rf": [
+      0.3,
+      0.3,
+      0.05
+     ],
+     "rk": [
+      0.36,
+      0.4,
+      0.9
+     ],
+     "lt": [
+      -0.3,
+      0,
+      1
+     ],
+     "rt": [
+      -0.3,
+      0,
+      1
+     ],
+     "lh": [
+      0.7800000000000001,
+      -0.32,
+      0.05
+     ],
+     "le": [
+      0.7200000000000001,
+      -0.4,
+      0.1
+     ],
+     "rh": [
+      0.7800000000000001,
+      0.32,
+      0.05
+     ],
+     "re": [
+      0.7200000000000001,
+      0.4,
+      0.1
      ]
     }
    },
    "marks": [
     {
-     "at": "blue.rf",
-     "label": "Toes curled under, heel up"
+     "at": "blue.lk",
+     "label": "Up knee points at your partner, hands on their knees"
     },
     {
-     "at": "blue.hips",
-     "label": "Hips in the middle, between knee and foot"
+     "at": "blue.rf",
+     "label": "Back toes curled under, heel up"
     }
-   ]
+   ],
+   "arrows": [],
+   "view": {
+    "az": 75,
+    "el": 40
+   }
   }
  ],
  "mistakes": [

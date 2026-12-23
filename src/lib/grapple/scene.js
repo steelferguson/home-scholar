@@ -17,7 +17,7 @@ export function stepBox(step, steps, view, body = BODY) {
   return boundsFor(steps || [step], view, body)
 }
 
-// step: { figures: { blue, red }, marks: [{ at, label }], arrows: [{ from, to, via }], ghost: 'red' }
+// step: { figures: { blue, red }, marks: [{ at, label }], arrows: [{ from, to, via }], ghost: 'red', verdict: 'wrong' }
 // steps: every step of the move (they set the zoom); view: { az, el }.
 export function sceneSvg(step, { view, steps, frame = frameFor(steps || [step]), width = 600, height = 400, body = BODY, marks = true, ghost = step.ghost, box = stepBox(step, steps, view, body) }) {
   const { shapes, solved, cam } = sceneShapes(step.figures || {}, view, body)
@@ -51,12 +51,61 @@ export function sceneSvg(step, { view, steps, frame = frameFor(steps || [step]),
       + `<polygon points="${b.x},${b.y} ${tip.join(' ')}" fill="#F97316" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>`
   }
 
-  if (marks) (step.marks || []).forEach((mark, i) => {
-    const p = resolvePoint(mark.at, solved)
-    if (!p) return
-    const c = at(p), r = Math.min(Math.max(11, scale * 0.055), 22)
-    svg += `<circle cx="${c.x}" cy="${c.y}" r="${r1(r)}" fill="#FDE047" stroke="#1F2937" stroke-width="2.5"/>`
-      + `<text x="${c.x}" y="${r1(c.y + r * 0.38)}" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="${r1(r * 1.15)}" fill="#1F2937">${i + 1}</text>`
-  })
+  // Marks: a small dot on the body part and the number on a short leader
+  // beside it, so the number never covers the hand or knee it names. Labels
+  // lean away from the middle of the picture and are nudged apart.
+  if (marks) {
+    const r = 15, reach = 44
+    const all = Object.values(solved).flatMap(f => Object.values(f.joints)).map(at)
+    const mx = all.reduce((t, p) => t + p.x, 0) / (all.length || 1), my = all.reduce((t, p) => t + p.y, 0) / (all.length || 1)
+    const labels = (step.marks || []).map((mark, i) => {
+      const p = resolvePoint(mark.at, solved)
+      if (!p) return null
+      const dot = at(p)
+      const dx = dot.x - mx, dy = dot.y - my, l = Math.hypot(dx, dy)
+      const ux = l > 1 ? dx / l : 0, uy = l > 1 ? dy / l : -1
+      return { n: i + 1, dot, x: dot.x + ux * reach, y: dot.y + uy * reach }
+    }).filter(Boolean)
+    for (let pass = 0; pass < 12; pass++) {
+      for (const a of labels) for (const b of labels) {
+        if (a === b) continue
+        let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy)
+        // Two labels on the very same spot get pushed apart along a fixed direction.
+        if (d < 1e-6) { dx = Math.cos(a.n); dy = Math.sin(a.n); d = 1 }
+        const gap = r * 2 + 6
+        if (d < gap) { const k = (gap - Math.min(d, gap)) / 2 / d; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k }
+      }
+      // A label keeps clear of the other marks' dots and stays inside the picture.
+      for (const a of labels) {
+        for (const b of labels) {
+          if (a === b) continue
+          const dx = a.x - b.dot.x, dy = a.y - b.dot.y, d = Math.hypot(dx, dy) || 0.01
+          if (d < r + 16) { a.x += dx / d * (r + 16 - d); a.y += dy / d * (r + 16 - d) }
+        }
+        a.x = Math.min(Math.max(a.x, r + 3), width - r - 3); a.y = Math.min(Math.max(a.y, r + 3), height - r - 3)
+      }
+    }
+    // The body part gets a hollow yellow ring (it stays visible inside) and
+    // a solid line out to its number, so nobody reads the number's own spot
+    // as the thing being pointed at.
+    for (const { dot, x, y } of labels) {
+      svg += `<line x1="${dot.x}" y1="${dot.y}" x2="${r1(x)}" y2="${r1(y)}" stroke="#1F2937" stroke-width="7" stroke-linecap="round"/>`
+        + `<line x1="${dot.x}" y1="${dot.y}" x2="${r1(x)}" y2="${r1(y)}" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>`
+        + `<circle cx="${dot.x}" cy="${dot.y}" r="12" fill="none" stroke="#1F2937" stroke-width="7"/>`
+        + `<circle cx="${dot.x}" cy="${dot.y}" r="12" fill="none" stroke="#FDE047" stroke-width="3.5"/>`
+    }
+    for (const { n, x, y } of labels) {
+      svg += `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="#FDE047" stroke="#1F2937" stroke-width="2.5"/>`
+        + `<text x="${r1(x)}" y="${r1(y + r * 0.38)}" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="${r1(r * 1.15)}" fill="#1F2937">${n}</text>`
+    }
+  }
+  // A mistake picture carries a red cross, its fix a green tick, so the pair
+  // reads as "not like this, like this" without any words.
+  if (step.verdict === 'wrong' || step.verdict === 'right') {
+    const good = step.verdict === 'right', x = width - 46, y = 46
+    svg += `<circle cx="${x}" cy="${y}" r="30" fill="${good ? '#16A34A' : '#DC2626'}" stroke="#FFFFFF" stroke-width="5"/>`
+      + (good ? `<path d="M${x - 14},${y + 1} l9,10 l18,-21" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`
+        : `<path d="M${x - 12},${y - 12} l24,24 M${x + 12},${y - 12} l-24,24" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>`)
+  }
   return svg
 }
