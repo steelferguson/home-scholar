@@ -1,0 +1,420 @@
+{
+ "id": "pos-mount",
+ "title": "Mount",
+ "situation": "Your partner is sitting on your belly with a knee on each side of you.",
+ "when": "Mount is one of the best spots for the top person and scores 4 points. On the bottom it is dangerous, so protect yourself first, then escape.",
+ "view": {
+  "az": -90,
+  "el": 30
+ },
+ "steps": [
+  {
+   "title": "Top: stay balanced",
+   "cue": "Sit on the belly, knees tight by the ribs, feet close to their hips. If they bridge, post your hands wide.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.6,
+      0,
+      0.27
+     ],
+     "look": [
+      -0.4,
+      0,
+      1
+     ],
+     "lf": [
+      -0.34,
+      -0.16,
+      0.05
+     ],
+     "lk": [
+      -0.12,
+      -0.2,
+      0.7
+     ],
+     "rf": [
+      -0.34,
+      0.16,
+      0.05
+     ],
+     "rk": [
+      -0.12,
+      0.2,
+      0.7
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "lh": [
+      0.34,
+      -0.08,
+      0.24
+     ],
+     "le": [
+      0.16,
+      -0.3,
+      0.04
+     ],
+     "rh": [
+      0.34,
+      0.08,
+      0.24
+     ],
+     "re": [
+      0.16,
+      0.3,
+      0.04
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.03,
+      0,
+      0.3
+     ],
+     "chest": [
+      0.28,
+      0,
+      0.67
+     ],
+     "front": [
+      1,
+      0,
+      -0.3
+     ],
+     "head": [
+      0.43000000000000005,
+      0,
+      0.87
+     ],
+     "look": [
+      0.6,
+      0,
+      -0.8
+     ],
+     "lk": [
+      0.13,
+      0.5,
+      -0.15
+     ],
+     "lf": [
+      -0.27,
+      0.3,
+      0.05
+     ],
+     "rk": [
+      0.13,
+      -0.5,
+      -0.15
+     ],
+     "rf": [
+      -0.27,
+      -0.3,
+      0.05
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "lh": [
+      0.48,
+      0.3,
+      0.21
+     ],
+     "le": [
+      0.43000000000000005,
+      0.8,
+      0.2
+     ],
+     "rh": [
+      0.48,
+      -0.3,
+      0.21
+     ],
+     "re": [
+      0.43000000000000005,
+      -0.8,
+      0.2
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "red.rk",
+     "label": "Knee on the mat by their ribs"
+    },
+    {
+     "at": "red.hips",
+     "label": "Hips heavy on the belly"
+    },
+    {
+     "at": "red.rf",
+     "label": "Feet close to their hips"
+    },
+    {
+     "at": "red.rh",
+     "label": "Hands on their chest, ready to post"
+    }
+   ]
+  },
+  {
+   "title": "Bottom: elbows in",
+   "cue": "Your job: elbows in, hands by your chest, chin tucked. Never push with straight arms. Then escape with trap and roll or a shrimp.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.6,
+      0,
+      0.27
+     ],
+     "look": [
+      -0.4,
+      0,
+      1
+     ],
+     "lf": [
+      -0.34,
+      -0.16,
+      0.05
+     ],
+     "lk": [
+      -0.12,
+      -0.2,
+      0.7
+     ],
+     "rf": [
+      -0.34,
+      0.16,
+      0.05
+     ],
+     "rk": [
+      -0.12,
+      0.2,
+      0.7
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "lh": [
+      0.34,
+      -0.08,
+      0.24
+     ],
+     "le": [
+      0.16,
+      -0.3,
+      0.04
+     ],
+     "rh": [
+      0.34,
+      0.08,
+      0.24
+     ],
+     "re": [
+      0.16,
+      0.3,
+      0.04
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.03,
+      0,
+      0.3
+     ],
+     "chest": [
+      0.28,
+      0,
+      0.67
+     ],
+     "front": [
+      1,
+      0,
+      -0.3
+     ],
+     "head": [
+      0.43000000000000005,
+      0,
+      0.87
+     ],
+     "look": [
+      0.6,
+      0,
+      -0.8
+     ],
+     "lk": [
+      0.13,
+      0.5,
+      -0.15
+     ],
+     "lf": [
+      -0.27,
+      0.3,
+      0.05
+     ],
+     "rk": [
+      0.13,
+      -0.5,
+      -0.15
+     ],
+     "rf": [
+      -0.27,
+      -0.3,
+      0.05
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "lh": [
+      0.48,
+      0.3,
+      0.21
+     ],
+     "le": [
+      0.43000000000000005,
+      0.8,
+      0.2
+     ],
+     "rh": [
+      0.48,
+      -0.3,
+      0.21
+     ],
+     "re": [
+      0.43000000000000005,
+      -0.8,
+      0.2
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.le",
+     "label": "Elbow tight to your ribs"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Hands by your chest"
+    },
+    {
+     "at": "blue.head",
+     "label": "Chin tucked"
+    },
+    {
+     "at": "blue.lf",
+     "label": "Feet flat, ready to bridge"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Pushing their chest with straight arms.",
+   "fix": "Elbows in. Straight arms get armbarred."
+  },
+  {
+   "wrong": "Legs flat on the mat.",
+   "fix": "Knees up and feet flat, ready to bridge."
+  }
+ ],
+ "cues": [
+  "Elbows in, chin down.",
+  "Feet flat, ready to bridge."
+ ],
+ "quiz": [
+  {
+   "question": "Someone is in mount on you. Where do your elbows go?",
+   "choices": [
+    "Out wide on the mat",
+    "Tight against your ribs",
+    "Straight up at their chest"
+   ],
+   "answer": 1,
+   "explain": "Tight elbows keep your arms safe."
+  },
+  {
+   "question": "Why not push their chest with straight arms?",
+   "choices": [
+    "It makes you heavier",
+    "It is too easy",
+    "It gives them an armbar"
+   ],
+   "answer": 2,
+   "explain": "A straight arm is easy to grab and armbar."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are blue. What position is this? What is your first job?",
+  "a": [
+   "Mount. They score 4 points, and it is dangerous for you.",
+   "Elbows in, hands by your chest, chin tucked.",
+   "Then escape: trap and roll, or shrimp."
+  ]
+ },
+ "practice": "With a partner in mount, check elbows in, chin tucked and feet flat, then bridge gently 10 times.",
+ "sources": [
+  "https://gymdesk.com/blog/jiu-jitsu-point-system",
+  "https://en.wikipedia.org/wiki/Mount_(grappling)",
+  "https://evolve-mma.com/blog/bjj-101-the-mount/",
+  "https://bjjfanatics.com/blogs/news/basics-of-mount-control"
+ ]
+}

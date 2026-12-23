@@ -1,0 +1,266 @@
+{
+ "id": "combat-base",
+ "title": "Combat Base",
+ "situation": "I am on my knees and want a strong, ready position.",
+ "when": "Use this when you are on your knees in front of your partner, like when they are on their back. It keeps you balanced and lets you stand up fast.",
+ "view": {
+  "az": -70,
+  "el": 16
+ },
+ "steps": [
+  {
+   "title": "One knee, one foot",
+   "cue": "One knee down, one foot flat with the knee up. Back straight, head up.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.42
+     ],
+     "chest": [
+      0.06,
+      0,
+      0.84
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      0.08,
+      0,
+      1.05
+     ],
+     "look": [
+      1,
+      0,
+      -0.05
+     ],
+     "lh": [
+      0.27,
+      0.12,
+      0.72
+     ],
+     "le": [
+      0.08,
+      0.25,
+      0.5
+     ],
+     "rh": [
+      0.27,
+      -0.12,
+      0.7
+     ],
+     "re": [
+      0.08,
+      -0.25,
+      0.5
+     ],
+     "lf": [
+      0.36,
+      0.22,
+      0.05
+     ],
+     "lk": [
+      0.45,
+      0.25,
+      0.7
+     ],
+     "lt": [
+      1,
+      0,
+      0
+     ],
+     "rf": [
+      -0.4,
+      -0.16,
+      0.11
+     ],
+     "rk": [
+      0.05,
+      -0.15,
+      -0.3
+     ],
+     "rt": [
+      0.55,
+      0,
+      -0.85
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lf",
+     "label": "Front foot flat, toes point forward"
+    },
+    {
+     "at": "blue.lk",
+     "label": "Up knee is your shield, it points at your partner"
+    },
+    {
+     "at": "blue.rk",
+     "label": "Down knee on the mat, out wide"
+    },
+    {
+     "at": "blue.head",
+     "label": "Head up, back straight"
+    }
+   ]
+  },
+  {
+   "title": "Live toes",
+   "cue": "Curl the toes of your back foot under. Live toes let you push and stand up fast.",
+   "view": {
+    "az": -92,
+    "el": 4
+   },
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.42
+     ],
+     "chest": [
+      0.06,
+      0,
+      0.84
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      0.08,
+      0,
+      1.05
+     ],
+     "look": [
+      1,
+      0,
+      -0.05
+     ],
+     "lh": [
+      0.27,
+      0.12,
+      0.72
+     ],
+     "le": [
+      0.08,
+      0.25,
+      0.5
+     ],
+     "rh": [
+      0.27,
+      -0.12,
+      0.7
+     ],
+     "re": [
+      0.08,
+      -0.25,
+      0.5
+     ],
+     "lf": [
+      0.36,
+      0.22,
+      0.05
+     ],
+     "lk": [
+      0.45,
+      0.25,
+      0.7
+     ],
+     "lt": [
+      1,
+      0,
+      0
+     ],
+     "rf": [
+      -0.4,
+      -0.16,
+      0.11
+     ],
+     "rk": [
+      0.05,
+      -0.15,
+      -0.3
+     ],
+     "rt": [
+      0.55,
+      0,
+      -0.85
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rf",
+     "label": "Toes curled under, heel up"
+    },
+    {
+     "at": "blue.hips",
+     "label": "Hips in the middle, between knee and foot"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Knee and foot close together, so a small push tips you over.",
+   "fix": "Spread them wide, like the corners of a triangle."
+  },
+  {
+   "wrong": "Leaning far forward over your knee.",
+   "fix": "Sit tall. Head up, back straight."
+  },
+  {
+   "wrong": "Back foot lying flat with the toes pointed (dead toes).",
+   "fix": "Curl your toes under so you can push off."
+  }
+ ],
+ "cues": [
+  "Live toes.",
+  "Knee is your shield.",
+  "Head up, back straight."
+ ],
+ "quiz": [
+  {
+   "question": "What do the toes of your back foot do in combat base?",
+   "choices": [
+    "Point straight back, flat on the mat",
+    "Curl under so you can push",
+    "Lift off the mat"
+   ],
+   "answer": 1,
+   "explain": "Curled toes, called live toes, let you push and stand up fast."
+  },
+  {
+   "question": "Where does your up knee point?",
+   "choices": [
+    "Out to the side",
+    "Down at the mat",
+    "At your partner"
+   ],
+   "answer": 2,
+   "explain": "The up knee is a shield between you and your partner."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are on your knees in front of your partner. How do you set up combat base?",
+  "a": [
+   "One knee down, one foot flat with the knee up.",
+   "Wide, like a triangle.",
+   "Back toes curled under.",
+   "Head up, back straight."
+  ]
+ },
+ "practice": "Go from kneeling to combat base and back 10 times, switching which knee is down each time.",
+ "sources": [
+  "https://digitsu.com/t/combat-base",
+  "https://www.grapplearts.com/base-posture-structure-3-important-concepts-bjj/"
+ ]
+}

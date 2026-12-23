@@ -1,0 +1,672 @@
+{
+ "id": "guard-posture",
+ "title": "Posture in Closed Guard",
+ "situation": "I'm on my knees and my partner has their legs locked around me.",
+ "when": "Use this every time you end up inside someone's closed guard. Good posture keeps you safe from sweeps, chokes and armbars while you get ready to open the guard.",
+ "view": {
+  "az": -75,
+  "el": 30
+ },
+ "steps": [
+  {
+   "title": "Sit tall",
+   "cue": "Knees wide, hips sitting toward your heels, back straight and head up. Hands on their hips or belt, elbows in.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.34,
+      0,
+      0.3
+     ],
+     "chest": [
+      -0.31,
+      0,
+      0.72
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.29,
+      0,
+      1.1
+     ],
+     "look": [
+      1,
+      0,
+      0.05
+     ],
+     "lh": [
+      -0.06,
+      0.1,
+      0.36
+     ],
+     "le": [
+      -0.42,
+      0.24,
+      0.45
+     ],
+     "rh": [
+      -0.06,
+      -0.1,
+      0.36
+     ],
+     "re": [
+      -0.42,
+      -0.24,
+      0.45
+     ],
+     "lf": [
+      -0.5,
+      0.22,
+      0.1
+     ],
+     "lk": [
+      -0.1,
+      0.27,
+      0.01
+     ],
+     "lt": [
+      0.5,
+      0.05,
+      -0.62
+     ],
+     "rf": [
+      -0.5,
+      -0.22,
+      0.1
+     ],
+     "rk": [
+      -0.1,
+      -0.27,
+      0.01
+     ],
+     "rt": [
+      0.5,
+      -0.05,
+      -0.62
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.05,
+      0,
+      0.25
+     ],
+     "chest": [
+      0.36,
+      0,
+      0.2
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.58,
+      0,
+      0.3
+     ],
+     "look": [
+      -0.6,
+      0,
+      0.8
+     ],
+     "lf": [
+      -0.57,
+      0.06,
+      0.4
+     ],
+     "lk": [
+      -0.25,
+      -0.55,
+      0.3
+     ],
+     "lt": [
+      0,
+      1,
+      0
+     ],
+     "rf": [
+      -0.57,
+      -0.06,
+      0.36
+     ],
+     "rk": [
+      -0.25,
+      0.55,
+      0.3
+     ],
+     "rt": [
+      0,
+      -1,
+      0
+     ],
+     "lh": [
+      -0.12,
+      -0.13,
+      0.43
+     ],
+     "le": [
+      0.15,
+      -0.4,
+      0.25
+     ],
+     "rh": [
+      -0.12,
+      0.13,
+      0.43
+     ],
+     "re": [
+      0.15,
+      0.4,
+      0.25
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Hands on their hips or belt, pushing down"
+    },
+    {
+     "at": "blue.re",
+     "label": "Elbows tucked in by your ribs"
+    },
+    {
+     "at": "blue.rk",
+     "label": "Knees wide, right up against their bottom"
+    },
+    {
+     "at": "blue.head",
+     "label": "Head up, eyes forward"
+    }
+   ]
+  },
+  {
+   "title": "They pull you down",
+   "cue": "They pull with their legs and arms. Your back rounds and your head drops onto their chest. Your posture is broken.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.28,
+      0,
+      0.33
+     ],
+     "chest": [
+      0.0,
+      0,
+      0.53
+     ],
+     "bend": [
+      -0.16,
+      0,
+      0.66
+     ],
+     "front": [
+      1,
+      0,
+      -0.3
+     ],
+     "head": [
+      0.16,
+      0,
+      0.48
+     ],
+     "look": [
+      0.3,
+      0,
+      -1
+     ],
+     "lh": [
+      0.02,
+      0.11,
+      0.35
+     ],
+     "le": [
+      -0.05,
+      0.35,
+      0.45
+     ],
+     "rh": [
+      0.02,
+      -0.11,
+      0.35
+     ],
+     "re": [
+      -0.05,
+      -0.35,
+      0.45
+     ],
+     "lf": [
+      -0.5,
+      0.22,
+      0.1
+     ],
+     "lk": [
+      -0.1,
+      0.27,
+      0.01
+     ],
+     "lt": [
+      0.5,
+      0.05,
+      -0.62
+     ],
+     "rf": [
+      -0.5,
+      -0.22,
+      0.1
+     ],
+     "rk": [
+      -0.1,
+      -0.27,
+      0.01
+     ],
+     "rt": [
+      0.5,
+      -0.05,
+      -0.62
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.03,
+      0,
+      0.25
+     ],
+     "chest": [
+      0.31,
+      0,
+      0.37
+     ],
+     "bend": [
+      0.18,
+      0,
+      0.12
+     ],
+     "front": [
+      -0.3,
+      0,
+      1
+     ],
+     "head": [
+      0.46,
+      0,
+      0.5
+     ],
+     "look": [
+      -0.8,
+      0,
+      0.5
+     ],
+     "lh": [
+      0.07,
+      -0.07,
+      0.62
+     ],
+     "le": [
+      0.22,
+      -0.38,
+      0.5
+     ],
+     "rh": [
+      0.07,
+      0.07,
+      0.62
+     ],
+     "re": [
+      0.22,
+      0.38,
+      0.5
+     ],
+     "lf": [
+      -0.44,
+      0.06,
+      0.5
+     ],
+     "lk": [
+      -0.12,
+      -0.5,
+      0.55
+     ],
+     "lt": [
+      0,
+      1,
+      0
+     ],
+     "rf": [
+      -0.44,
+      -0.06,
+      0.46
+     ],
+     "rk": [
+      -0.12,
+      0.5,
+      0.55
+     ],
+     "rt": [
+      0,
+      -1,
+      0
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.head",
+     "label": "Head pulled down: danger"
+    },
+    {
+     "at": [
+      -0.15,
+      0,
+      0.7
+     ],
+     "label": "Back rounded like a C"
+    },
+    {
+     "at": "red.rk",
+     "label": "Their knees pull you in"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.3,
+      0,
+      0.95
+     ],
+     "to": [
+      0.05,
+      0,
+      0.62
+     ],
+     "via": [
+      -0.05,
+      0,
+      0.95
+     ]
+    }
+   ],
+   "view": {
+    "az": -108,
+    "el": 20
+   }
+  },
+  {
+   "title": "Sit back, head up",
+   "cue": "Sit your hips back toward your heels and lift your head. Push their belly down with both hands. Now you are tall again.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.4,
+      0,
+      0.25
+     ],
+     "chest": [
+      -0.23,
+      0,
+      0.63
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.15,
+      0,
+      1.0
+     ],
+     "look": [
+      1,
+      0,
+      0.15
+     ],
+     "lh": [
+      -0.08,
+      0.1,
+      0.34
+     ],
+     "le": [
+      -0.38,
+      0.24,
+      0.42
+     ],
+     "rh": [
+      -0.08,
+      -0.1,
+      0.34
+     ],
+     "re": [
+      -0.38,
+      -0.24,
+      0.42
+     ],
+     "lf": [
+      -0.56,
+      0.22,
+      0.09
+     ],
+     "lk": [
+      -0.15,
+      0.27,
+      0.01
+     ],
+     "lt": [
+      0.5,
+      0.05,
+      -0.62
+     ],
+     "rf": [
+      -0.56,
+      -0.22,
+      0.09
+     ],
+     "rk": [
+      -0.15,
+      -0.27,
+      0.01
+     ],
+     "rt": [
+      0.5,
+      -0.05,
+      -0.62
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.07,
+      0,
+      0.24
+     ],
+     "chest": [
+      0.33,
+      0,
+      0.28
+     ],
+     "bend": [
+      0.2,
+      0,
+      0.1
+     ],
+     "front": [
+      -0.15,
+      0,
+      1
+     ],
+     "head": [
+      0.53,
+      0,
+      0.38
+     ],
+     "look": [
+      -0.7,
+      0,
+      0.7
+     ],
+     "lh": [
+      -0.04,
+      -0.13,
+      0.42
+     ],
+     "le": [
+      0.15,
+      -0.4,
+      0.3
+     ],
+     "rh": [
+      -0.04,
+      0.13,
+      0.42
+     ],
+     "re": [
+      0.15,
+      0.4,
+      0.3
+     ],
+     "lf": [
+      -0.6,
+      0.06,
+      0.4
+     ],
+     "lk": [
+      -0.27,
+      -0.55,
+      0.32
+     ],
+     "lt": [
+      0,
+      1,
+      0
+     ],
+     "rf": [
+      -0.6,
+      -0.06,
+      0.36
+     ],
+     "rk": [
+      -0.27,
+      0.55,
+      0.32
+     ],
+     "rt": [
+      0,
+      -1,
+      0
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.hips",
+     "label": "Hips sit back toward your heels"
+    },
+    {
+     "at": "blue.head",
+     "label": "Head up, eyes forward"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Hands push their belly down, never the mat"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.24,
+      0,
+      0.3
+     ],
+     "to": [
+      -0.52,
+      0,
+      0.25
+     ]
+    },
+    {
+     "from": [
+      0.02,
+      0,
+      0.9
+     ],
+     "to": [
+      -0.14,
+      0,
+      1.12
+     ],
+     "via": [
+      0.0,
+      0,
+      1.05
+     ]
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Leaning forward with your hands on their chest.",
+   "fix": "Sit tall with your hands low on their hips. Leaning in gets you choked and armbarred."
+  },
+  {
+   "wrong": "Putting a hand on the mat.",
+   "fix": "Hands stay on your partner. The mat is a hot skillet."
+  },
+  {
+   "wrong": "Knees close together.",
+   "fix": "Knees wide so they cannot tip you over."
+  }
+ ],
+ "cues": [
+  "Sit tall.",
+  "Elbows in, hands on the belly.",
+  "Head up."
+ ],
+ "quiz": [
+  {
+   "question": "Your partner pulls your head down in their closed guard. What do you do first?",
+   "choices": [
+    "Put both hands on the mat and push up",
+    "Sit your hips back toward your heels and lift your head",
+    "Lie down on top of them"
+   ],
+   "answer": 1,
+   "explain": "Sitting back and lifting your head gets your posture back without giving them your arms."
+  },
+  {
+   "question": "Where do your hands go when you are inside closed guard?",
+   "choices": [
+    "On their hips or belt, elbows in",
+    "On the mat beside them",
+    "Reaching for their neck"
+   ],
+   "answer": 0,
+   "explain": "A hand on the mat or a reaching arm can get armbarred or swept."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are on your knees inside your partner's closed guard. How do you sit?",
+  "a": [
+   "Knees wide.",
+   "Hips back toward your heels, back straight, head up.",
+   "Hands on their hips or belt, elbows in."
+  ]
+ },
+ "practice": "Have your partner close their guard and pull your head down 10 times. Each time, sit back, lift your head and get tall again.",
+ "sources": [
+  "https://www.grapplearts.com/bjj-guard-posture-mistakes-thatll-get-killed-mats/",
+  "https://jitsuiq.com/positions/guard/postured-guard.html",
+  "https://digitsu.com/t/combat-base",
+  "https://www.grapplearts.com/base-posture-structure-3-important-concepts-bjj/"
+ ],
+ "video": {
+  "title": "How to Stay Safe & Postured in Closed Guard",
+  "url": "https://www.youtube.com/watch?v=64hLZiKSrYI"
+ }
+}

@@ -1,0 +1,778 @@
+{
+ "id": "cross-collar-choke",
+ "title": "Cross Collar Choke",
+ "situation": "I am in mount and my partner is wearing a gi.",
+ "when": "Use it from mount when you are steady and they wear a gi. Your wrists make an X at their collar and squeeze the sides of the neck.",
+ "view": {
+  "az": 0,
+  "el": 45
+ },
+ "steps": [
+  {
+   "title": "Open the collar",
+   "cue": "Stay heavy in mount and pinch your knees. One hand pulls their collar open.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.1,
+      0,
+      0.29
+     ],
+     "chest": [
+      0.32,
+      0,
+      0.66
+     ],
+     "front": [
+      1,
+      0,
+      -0.3
+     ],
+     "head": [
+      0.4,
+      0,
+      0.9
+     ],
+     "look": [
+      0.6,
+      0,
+      -1
+     ],
+     "lf": [
+      -0.04,
+      0.2,
+      0.06
+     ],
+     "lk": [
+      0.3,
+      0.42,
+      0.1
+     ],
+     "rf": [
+      -0.04,
+      -0.2,
+      0.06
+     ],
+     "rk": [
+      0.3,
+      -0.42,
+      0.1
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "lh": [
+      0.46,
+      0.1,
+      0.2
+     ],
+     "le": [
+      0.3,
+      0.4,
+      0.3
+     ],
+     "rh": [
+      0.3,
+      -0.06,
+      0.22
+     ],
+     "re": [
+      0.2,
+      -0.4,
+      0.4
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.66,
+      0,
+      0.17
+     ],
+     "look": [
+      0.4,
+      0,
+      1
+     ],
+     "lf": [
+      -0.4,
+      -0.14,
+      0.05
+     ],
+     "lk": [
+      -0.3,
+      -0.14,
+      1
+     ],
+     "rf": [
+      -0.4,
+      0.14,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      0.14,
+      1
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.12,
+      -0.22,
+      0.26
+     ],
+     "le": [
+      0.25,
+      -0.35,
+      0.05
+     ],
+     "rh": [
+      0.12,
+      0.22,
+      0.26
+     ],
+     "re": [
+      0.25,
+      0.35,
+      0.05
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "This hand pulls the collar open"
+    },
+    {
+     "at": "blue.rk",
+     "label": "Knees pinched so you stay in mount"
+    }
+   ]
+  },
+  {
+   "title": "First hand deep",
+   "cue": "Your other hand reaches across into that collar, fingers inside, thumb outside. Slide it deep, almost to the tag.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.06,
+      0,
+      0.28
+     ],
+     "chest": [
+      0.38,
+      0,
+      0.54
+     ],
+     "front": [
+      1,
+      0,
+      -0.6
+     ],
+     "head": [
+      0.42,
+      0,
+      0.8
+     ],
+     "look": [
+      0.7,
+      0,
+      -1
+     ],
+     "lf": [
+      -0.04,
+      0.2,
+      0.06
+     ],
+     "lk": [
+      0.3,
+      0.42,
+      0.1
+     ],
+     "rf": [
+      -0.04,
+      -0.2,
+      0.06
+     ],
+     "rk": [
+      0.3,
+      -0.42,
+      0.1
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "lh": [
+      0.4,
+      0.13,
+      0.22
+     ],
+     "le": [
+      0.3,
+      0.4,
+      0.3
+     ],
+     "rh": [
+      0.53,
+      0.08,
+      0.12
+     ],
+     "re": [
+      0.3,
+      -0.45,
+      0.35
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.66,
+      0,
+      0.17
+     ],
+     "look": [
+      0.4,
+      0,
+      1
+     ],
+     "lf": [
+      -0.4,
+      -0.14,
+      0.05
+     ],
+     "lk": [
+      -0.3,
+      -0.14,
+      1
+     ],
+     "rf": [
+      -0.4,
+      0.14,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      0.14,
+      1
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.12,
+      -0.22,
+      0.26
+     ],
+     "le": [
+      0.25,
+      -0.35,
+      0.05
+     ],
+     "rh": [
+      0.12,
+      0.22,
+      0.26
+     ],
+     "re": [
+      0.25,
+      0.35,
+      0.05
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rh",
+     "label": "Fingers in, thumb out, deep behind the neck"
+    },
+    {
+     "at": "blue.re",
+     "label": "This arm crosses over their neck"
+    }
+   ]
+  },
+  {
+   "title": "Second hand under",
+   "cue": "Now your free hand goes under your first arm and grabs the other side of their collar, same grip. Your wrists make an X.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.04,
+      0,
+      0.27
+     ],
+     "chest": [
+      0.34,
+      0,
+      0.44
+     ],
+     "front": [
+      0.493,
+      0,
+      -0.87
+     ],
+     "head": [
+      0.15,
+      0,
+      0.75
+     ],
+     "look": [
+      0.7,
+      0,
+      -1
+     ],
+     "lf": [
+      -0.04,
+      0.2,
+      0.06
+     ],
+     "lk": [
+      0.3,
+      0.42,
+      0.1
+     ],
+     "rf": [
+      -0.04,
+      -0.2,
+      0.06
+     ],
+     "rk": [
+      0.3,
+      -0.42,
+      0.1
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "bend": [
+      0.19,
+      0,
+      0.415
+     ],
+     "rh": [
+      0.52,
+      0.11,
+      0.16
+     ],
+     "re": [
+      0.35,
+      -0.05,
+      0.0
+     ],
+     "lh": [
+      0.52,
+      -0.11,
+      0.13
+     ],
+     "le": [
+      0.35,
+      0.05,
+      0.0
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.66,
+      0,
+      0.17
+     ],
+     "look": [
+      0.4,
+      0,
+      1
+     ],
+     "lf": [
+      -0.4,
+      -0.14,
+      0.05
+     ],
+     "lk": [
+      -0.3,
+      -0.14,
+      1
+     ],
+     "rf": [
+      -0.4,
+      0.14,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      0.14,
+      1
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.12,
+      -0.22,
+      0.26
+     ],
+     "le": [
+      0.25,
+      -0.35,
+      0.05
+     ],
+     "rh": [
+      0.12,
+      0.22,
+      0.26
+     ],
+     "re": [
+      0.25,
+      0.35,
+      0.05
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Second hand goes under your first arm and grabs the other side of the collar"
+    },
+    {
+     "at": "blue.rh",
+     "label": "First hand stays deep in the collar"
+    }
+   ],
+   "view": {
+    "az": 0,
+    "el": 65
+   },
+   "zoom": {
+    "at": [
+     0.45,
+     0,
+     0.2
+    ],
+    "r": 0.4
+   }
+  },
+  {
+   "title": "Elbows in, slowly",
+   "cue": "Turn your palms toward you, elbows down to your ribs, chest to chest. Squeeze slowly and let go the moment they tap.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.08,
+      0,
+      0.27
+     ],
+     "chest": [
+      0.4,
+      0,
+      0.5
+     ],
+     "front": [
+      1,
+      0,
+      -0.8
+     ],
+     "head": [
+      0.5,
+      0.3,
+      0.45
+     ],
+     "look": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "lf": [
+      -0.04,
+      0.2,
+      0.06
+     ],
+     "lk": [
+      0.3,
+      0.42,
+      0.1
+     ],
+     "rf": [
+      -0.04,
+      -0.2,
+      0.06
+     ],
+     "rk": [
+      0.3,
+      -0.42,
+      0.1
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rh": [
+      0.53,
+      0.08,
+      0.12
+     ],
+     "re": [
+      0.3,
+      -0.25,
+      0.25
+     ],
+     "lh": [
+      0.53,
+      -0.08,
+      0.12
+     ],
+     "le": [
+      0.3,
+      0.25,
+      0.2
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.66,
+      0,
+      0.17
+     ],
+     "look": [
+      0.4,
+      0,
+      1
+     ],
+     "lf": [
+      -0.4,
+      -0.14,
+      0.05
+     ],
+     "lk": [
+      -0.3,
+      -0.14,
+      1
+     ],
+     "rf": [
+      -0.4,
+      0.14,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      0.14,
+      1
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.12,
+      -0.22,
+      0.26
+     ],
+     "le": [
+      0.25,
+      -0.35,
+      0.05
+     ],
+     "rh": [
+      0.2,
+      0.25,
+      0.36
+     ],
+     "re": [
+      0.25,
+      0.4,
+      0.2
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": [
+      0.53,
+      0.07,
+      0.15
+     ],
+     "label": "The squeeze is on the sides of the neck, never the throat"
+    },
+    {
+     "at": "blue.re",
+     "label": "Elbows close in, not flared"
+    },
+    {
+     "at": "red.rh",
+     "label": "They tap: let go right away"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "A shallow first grip near the front of the collar.",
+   "fix": "Slide the first hand deep, all the way back toward the tag."
+  },
+  {
+   "wrong": "Flaring your elbows out wide and yanking.",
+   "fix": "Elbows close to your body, chest to chest, squeeze slowly."
+  },
+  {
+   "wrong": "Posting your hands and losing the mount while you grip.",
+   "fix": "Pinch your knees to stay on. Control first, then the choke. Your partner taps early, and you let go the instant they tap. Practice only in class with a coach."
+  }
+ ],
+ "cues": [
+  "Control first: knees pinched in mount.",
+  "Hand to the tag, wrists make an X.",
+  "Elbows in, squeeze slowly, let go at the tap."
+ ],
+ "quiz": [
+  {
+   "question": "How does the first hand go into the collar?",
+   "choices": [
+    "Fingers inside, thumb outside, deep",
+    "Thumb inside, at the front",
+    "Holding the belt"
+   ],
+   "answer": 0,
+   "explain": "Fingers in, thumb out, as deep as you can reach."
+  },
+  {
+   "question": "Your partner taps during the choke. What do you do?",
+   "choices": [
+    "Finish the squeeze",
+    "Let go right away",
+    "Pull harder with your elbows"
+   ],
+   "answer": 1,
+   "explain": "A tap means stop. Let go of a choke the instant they tap."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are in mount and they wear a gi. How do you set up the cross collar choke?",
+  "a": [
+   "Pinch your knees and stay heavy.",
+   "Open the collar and put one hand deep, fingers in, thumb out.",
+   "Second hand under into the other side, wrists in an X.",
+   "Elbows in, chest to chest, squeeze slowly. Let go at the tap."
+  ]
+ },
+ "practice": "With a coach watching, set the two grips from mount 5 times without squeezing, then 3 times with a slow, gentle squeeze and an instant let go at the tap.",
+ "sources": [
+  "https://kidsprofessor.squarespace.com/cross-collar",
+  "https://www.armywriter.com/TC3-25-150-combatives.pdf",
+  "https://bjjfanatics.com/blogs/news/the-best-details-on-the-cross-choke-from-mount"
+ ],
+ "video": {
+  "title": "Jiu-Jitsu Fundamentals: basic cross collar choke from mount and guard",
+  "url": "https://m.youtube.com/watch?v=Mo3sY5zqd8s"
+ }
+}

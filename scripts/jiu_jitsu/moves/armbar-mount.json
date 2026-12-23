@@ -1,0 +1,992 @@
+{
+ "id": "armbar-mount",
+ "title": "Armbar from Mount",
+ "situation": "I am in mount and my partner pushes my chest with straight arms.",
+ "when": "Use it from mount when they push your chest with straight arms. You trap one arm and straighten it slowly across your hips.",
+ "view": {
+  "az": 110,
+  "el": 35
+ },
+ "steps": [
+  {
+   "title": "Trap the arm",
+   "cue": "They push with straight arms. Put one hand on their chest. Wrap their arm with your other arm and stack that hand on top.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.18,
+      0,
+      0.29
+     ],
+     "chest": [
+      0.36,
+      0,
+      0.66
+     ],
+     "front": [
+      1,
+      0,
+      -0.3
+     ],
+     "head": [
+      0.46,
+      0,
+      0.88
+     ],
+     "look": [
+      0.6,
+      0,
+      -0.8
+     ],
+     "lf": [
+      -0.02,
+      0.2,
+      0.06
+     ],
+     "lk": [
+      0.44,
+      0.4,
+      0
+     ],
+     "rf": [
+      -0.02,
+      -0.2,
+      0.06
+     ],
+     "rk": [
+      0.44,
+      -0.4,
+      0
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "lh": [
+      0.4,
+      0,
+      0.24
+     ],
+     "le": [
+      0.3,
+      0.35,
+      0.4
+     ],
+     "rh": [
+      0.42,
+      0.02,
+      0.28
+     ],
+     "re": [
+      0.3,
+      -0.25,
+      0.35
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.19
+     ],
+     "look": [
+      0,
+      0,
+      1
+     ],
+     "lf": [
+      -0.4,
+      -0.14,
+      0.05
+     ],
+     "lk": [
+      -0.3,
+      -0.14,
+      1
+     ],
+     "rf": [
+      -0.4,
+      0.14,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      0.14,
+      1
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.36,
+      -0.1,
+      0.52
+     ],
+     "le": [
+      0.3,
+      -0.4,
+      0.3
+     ],
+     "rh": [
+      0.36,
+      0.1,
+      0.52
+     ],
+     "re": [
+      0.3,
+      0.4,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "red.lh",
+     "label": "Their straight arm pushes your chest"
+    },
+    {
+     "at": "blue.lh",
+     "label": "One hand on the middle of their chest"
+    },
+    {
+     "at": "blue.re",
+     "label": "Other arm wraps their arm and stacks on top"
+    }
+   ],
+   "view": {
+    "az": -60,
+    "el": 28
+   },
+   "zoom": {
+    "at": "blue.re",
+    "r": 0.42
+   }
+  },
+  {
+   "title": "Low squat",
+   "cue": "Lean your weight onto your hands and come up onto your feet. Stay low, do not lift your hips high.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.16,
+      0,
+      0.36
+     ],
+     "chest": [
+      0.4,
+      0,
+      0.7
+     ],
+     "front": [
+      1,
+      0,
+      -0.4
+     ],
+     "head": [
+      0.5,
+      0,
+      0.9
+     ],
+     "look": [
+      0.6,
+      0,
+      -0.8
+     ],
+     "lf": [
+      0.12,
+      0.3,
+      0.05
+     ],
+     "lk": [
+      0.5,
+      0.45,
+      0.6
+     ],
+     "rf": [
+      0.12,
+      -0.3,
+      0.05
+     ],
+     "rk": [
+      0.5,
+      -0.45,
+      0.6
+     ],
+     "lt": [
+      1,
+      0.2,
+      0
+     ],
+     "rt": [
+      1,
+      -0.2,
+      0
+     ],
+     "lh": [
+      0.4,
+      0,
+      0.24
+     ],
+     "le": [
+      0.3,
+      0.35,
+      0.4
+     ],
+     "rh": [
+      0.42,
+      0.02,
+      0.28
+     ],
+     "re": [
+      0.3,
+      -0.25,
+      0.35
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.19
+     ],
+     "look": [
+      0,
+      0,
+      1
+     ],
+     "lf": [
+      -0.4,
+      -0.14,
+      0.05
+     ],
+     "lk": [
+      -0.3,
+      -0.14,
+      1
+     ],
+     "rf": [
+      -0.4,
+      0.14,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      0.14,
+      1
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.38,
+      -0.12,
+      0.5
+     ],
+     "le": [
+      0.3,
+      -0.4,
+      0.3
+     ],
+     "rh": [
+      0.36,
+      0.1,
+      0.48
+     ],
+     "re": [
+      0.3,
+      0.4,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.hips",
+     "label": "Hips stay low, like a chicken squat"
+    },
+    {
+     "at": "blue.rf",
+     "label": "Up on your feet"
+    }
+   ],
+   "view": {
+    "az": -60,
+    "el": 28
+   }
+  },
+  {
+   "title": "Turn your knees",
+   "cue": "Pivot on your feet so your knees point at their free arm. Your feet end up tight against their side, by the arm you trapped.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.42,
+      -0.42,
+      0.36
+     ],
+     "chest": [
+      0.42,
+      -0.1,
+      0.72
+     ],
+     "front": [
+      0,
+      1,
+      -0.7
+     ],
+     "head": [
+      0.44,
+      0,
+      0.84
+     ],
+     "look": [
+      0,
+      0.5,
+      -0.9
+     ],
+     "lf": [
+      0.28,
+      -0.23,
+      0.05
+     ],
+     "lk": [
+      0.26,
+      0.1,
+      0.7
+     ],
+     "rf": [
+      0.58,
+      -0.23,
+      0.05
+     ],
+     "rk": [
+      0.6,
+      0.1,
+      0.7
+     ],
+     "lt": [
+      0,
+      1,
+      0
+     ],
+     "rt": [
+      0,
+      1,
+      0
+     ],
+     "lh": [
+      0.39,
+      -0.06,
+      0.52
+     ],
+     "le": [
+      0.2,
+      -0.1,
+      0.4
+     ],
+     "rh": [
+      0.46,
+      -0.05,
+      0.5
+     ],
+     "re": [
+      0.65,
+      -0.1,
+      0.4
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.19
+     ],
+     "look": [
+      0,
+      -0.3,
+      1
+     ],
+     "lf": [
+      -0.4,
+      -0.14,
+      0.05
+     ],
+     "lk": [
+      -0.3,
+      -0.14,
+      1
+     ],
+     "rf": [
+      -0.4,
+      0.14,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      0.14,
+      1
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.42,
+      -0.06,
+      0.54
+     ],
+     "le": [
+      0.3,
+      -0.5,
+      0.3
+     ],
+     "rh": [
+      0.36,
+      0.12,
+      0.4
+     ],
+     "re": [
+      0.3,
+      0.4,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lk",
+     "label": "Knees point toward their free arm"
+    },
+    {
+     "at": "blue.lf",
+     "label": "This foot tight against their side"
+    },
+    {
+     "at": "red.lh",
+     "label": "Their arm stays hugged to your chest"
+    }
+   ],
+   "view": {
+    "az": -140,
+    "el": 45
+   },
+   "zoom": {
+    "at": [
+     0.42,
+     -0.2,
+     0.3
+    ],
+    "r": 0.5
+   }
+  },
+  {
+   "title": "Leg over the head",
+   "cue": "Swing your head side leg over their face, gently, and plant that foot. Sit down tight against their shoulder.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.42,
+      -0.3,
+      0.12
+     ],
+     "chest": [
+      0.42,
+      -0.2,
+      0.54
+     ],
+     "front": [
+      0,
+      1,
+      0
+     ],
+     "head": [
+      0.42,
+      -0.14,
+      0.74
+     ],
+     "look": [
+      0,
+      0.8,
+      -0.6
+     ],
+     "lf": [
+      0.26,
+      -0.12,
+      0.08
+     ],
+     "lk": [
+      0.24,
+      0,
+      0.6
+     ],
+     "rf": [
+      0.7,
+      0.24,
+      0.05
+     ],
+     "rk": [
+      0.62,
+      -0.1,
+      0.6
+     ],
+     "lt": [
+      0,
+      1,
+      0
+     ],
+     "rt": [
+      0,
+      1,
+      0
+     ],
+     "lh": [
+      0.42,
+      -0.24,
+      0.52
+     ],
+     "le": [
+      0.25,
+      -0.1,
+      0.5
+     ],
+     "rh": [
+      0.44,
+      -0.22,
+      0.48
+     ],
+     "re": [
+      0.6,
+      -0.1,
+      0.45
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.19
+     ],
+     "look": [
+      0,
+      -0.3,
+      1
+     ],
+     "lf": [
+      -0.4,
+      -0.14,
+      0.05
+     ],
+     "lk": [
+      -0.3,
+      -0.14,
+      1
+     ],
+     "rf": [
+      -0.4,
+      0.14,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      0.14,
+      1
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.42,
+      -0.24,
+      0.52
+     ],
+     "le": [
+      0.3,
+      -0.5,
+      0.3
+     ],
+     "rh": [
+      0.36,
+      0.12,
+      0.4
+     ],
+     "re": [
+      0.3,
+      0.4,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rf",
+     "label": "This leg goes over their head (no kicking)"
+    },
+    {
+     "at": "blue.hips",
+     "label": "Sit tight against their shoulder, no gap"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0.62,
+      -0.3,
+      0.1
+     ],
+     "to": "blue.rf",
+     "via": [
+      0.66,
+      0,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hug, pinch, hips up slowly",
+   "cue": "Hug their arm, thumb pointing up. Pinch your knees and lie back. Lift your hips slowly and stop when they tap.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.42,
+      -0.3,
+      0.16
+     ],
+     "chest": [
+      0.42,
+      -0.72,
+      0.13
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.42,
+      -0.92,
+      0.2
+     ],
+     "look": [
+      0,
+      0.4,
+      1
+     ],
+     "lf": [
+      0.26,
+      0.3,
+      0.05
+     ],
+     "lk": [
+      0.28,
+      -0.05,
+      0.6
+     ],
+     "rf": [
+      0.66,
+      0.3,
+      0.05
+     ],
+     "rk": [
+      0.58,
+      -0.05,
+      0.6
+     ],
+     "lt": [
+      0,
+      1,
+      0.3
+     ],
+     "rt": [
+      0,
+      1,
+      0.3
+     ],
+     "lh": [
+      0.42,
+      -0.59,
+      0.31
+     ],
+     "le": [
+      0.3,
+      -0.75,
+      0
+     ],
+     "rh": [
+      0.43,
+      -0.56,
+      0.33
+     ],
+     "re": [
+      0.55,
+      -0.75,
+      0
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.19
+     ],
+     "look": [
+      0,
+      -0.4,
+      1
+     ],
+     "lf": [
+      -0.4,
+      -0.14,
+      0.05
+     ],
+     "lk": [
+      -0.3,
+      -0.14,
+      1
+     ],
+     "rf": [
+      -0.4,
+      0.14,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      0.14,
+      1
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.42,
+      -0.58,
+      0.3
+     ],
+     "le": [
+      0.42,
+      -0.4,
+      0.6
+     ],
+     "rh": [
+      0.24,
+      0.24,
+      0.16
+     ],
+     "re": [
+      0.2,
+      0.35,
+      0.2
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Hug their wrist, thumb up to the ceiling"
+    },
+    {
+     "at": "blue.lk",
+     "label": "Pinch your knees together"
+    },
+    {
+     "at": "red.le",
+     "label": "The pressure goes on their elbow"
+    },
+    {
+     "at": "red.rh",
+     "label": "They tap: let go right away"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0.42,
+      -0.3,
+      0.05
+     ],
+     "to": [
+      0.42,
+      -0.3,
+      0.3
+     ]
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Lifting your hips high in the squat, so they slip out.",
+   "fix": "Stay in a low chicken squat with your weight on their chest."
+  },
+  {
+   "wrong": "A gap between your bottom and their shoulder, or open knees.",
+   "fix": "Sit tight to the shoulder and pinch your knees around their arm."
+  },
+  {
+   "wrong": "Popping your hips or yanking the arm.",
+   "fix": "Thumb up, lift your hips slowly. Your partner taps early, and you let go the moment they tap. Only in class with a coach."
+  }
+ ],
+ "cues": [
+  "Control first: trap the arm, chicken squat.",
+  "Do not kick their head.",
+  "Thumb up, hips up slowly, let go at the tap."
+ ],
+ "quiz": [
+  {
+   "question": "In the finish, which way does their thumb point?",
+   "choices": [
+    "Down to the mat",
+    "Toward their feet",
+    "Up to the ceiling"
+   ],
+   "answer": 2,
+   "explain": "Thumb up keeps the elbow pointing the right way for a safe, slow armbar."
+  },
+  {
+   "question": "When you come up to the squat, your hips should be...",
+   "choices": [
+    "Low, weight on your hands",
+    "High in the air",
+    "Sitting on their face"
+   ],
+   "answer": 0,
+   "explain": "Low hips keep them trapped while you turn."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are in mount and they push your chest with straight arms. What do you do?",
+  "a": [
+   "Trap one arm on your chest.",
+   "Come up to a low squat and turn your knees.",
+   "Leg over the head, gently, sit tight to the shoulder.",
+   "Thumb up, pinch knees, hips up slowly. Let go at the tap."
+  ]
+ },
+ "practice": "With a coach watching, do 5 slow armbars from mount on each arm. Your partner taps as soon as the arm is straight.",
+ "sources": [
+  "https://kidsprofessor.squarespace.com/armbar",
+  "https://www.armywriter.com/TC3-25-150-combatives.pdf",
+  "https://www.gracieuniversity.com/Pages/Public/Lesson?sh=2421"
+ ],
+ "video": {
+  "title": "Gracie Insider: Armlock Finishes",
+  "url": "https://www.youtube.com/watch?v=7Hkx0SaWvEw"
+ }
+}

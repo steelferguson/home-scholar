@@ -1147,3 +1147,10 @@ positions spread out; every widget goal reachable by a perfect and a
 stubborn run; hints that do not quote the text; sort widgets with at least
 two made-up statements, each with a `why`; no em dash.
 Run `node --test tests/reading-widgets.test.js tests/reading-skills-content.test.js`.
+
+## Jiu jitsu pictures
+
+`grapple-move`, `grapple-cards` and `grapple-quiz` draw posable figures for the
+Jiu Jitsu course. They follow the same goal contract (`seen-all`, `all-known`,
+`solved`). The rig, the pose format and the authoring tools are in
+`docs/GRAPPLE.md`.

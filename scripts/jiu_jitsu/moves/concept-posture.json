@@ -1,0 +1,431 @@
+{
+ "id": "concept-posture",
+ "title": "Sit Tall in Their Guard",
+ "situation": "You are on your knees inside your partner's closed guard.",
+ "when": "In someone's closed guard, good posture keeps you safe from sweeps, armbars and chokes. Sit tall first, then work to open their legs.",
+ "view": {
+  "az": -100,
+  "el": 20
+ },
+ "steps": [
+  {
+   "title": "Not like this",
+   "cue": "Hunched over with your hands on the mat. Your partner can pull you down and attack your arms.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.5,
+      0,
+      0.3
+     ],
+     "chest": [
+      -0.17,
+      0,
+      0.5
+     ],
+     "front": [
+      1,
+      0,
+      -1
+     ],
+     "look": [
+      0.5,
+      0,
+      -1
+     ],
+     "lk": [
+      -0.22,
+      0.24,
+      0.07
+     ],
+     "lf": [
+      -0.57,
+      0.2,
+      0.13
+     ],
+     "rk": [
+      -0.22,
+      -0.24,
+      0.07
+     ],
+     "rf": [
+      -0.57,
+      -0.2,
+      0.13
+     ],
+     "lt": [
+      0.3,
+      0,
+      -1
+     ],
+     "rt": [
+      0.3,
+      0,
+      -1
+     ],
+     "lh": [
+      0.0,
+      0.27,
+      0.06
+     ],
+     "le": [
+      -0.15,
+      0.55,
+      0.4
+     ],
+     "rh": [
+      0.0,
+      -0.27,
+      0.06
+     ],
+     "re": [
+      -0.15,
+      -0.55,
+      0.4
+     ],
+     "bend": [
+      -0.3,
+      0,
+      0.8
+     ],
+     "head": [
+      0.02,
+      0,
+      0.36
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.25,
+      0,
+      0.3
+     ],
+     "chest": [
+      0.15,
+      0,
+      0.15
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.4,
+      0,
+      0.33
+     ],
+     "look": [
+      -0.7,
+      0,
+      0.7
+     ],
+     "lf": [
+      -0.64,
+      0.07,
+      0.42
+     ],
+     "lk": [
+      -0.45,
+      -0.7,
+      0.6
+     ],
+     "rf": [
+      -0.64,
+      -0.05,
+      0.46
+     ],
+     "rk": [
+      -0.45,
+      0.7,
+      0.6
+     ],
+     "lt": [
+      0,
+      1,
+      0.2
+     ],
+     "rt": [
+      0,
+      -1,
+      0.2
+     ],
+     "lh": [
+      -0.06,
+      -0.1,
+      0.44
+     ],
+     "le": [
+      0.05,
+      -0.35,
+      0.3
+     ],
+     "rh": [
+      -0.06,
+      0.1,
+      0.44
+     ],
+     "re": [
+      0.05,
+      0.35,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.head",
+     "label": "Head down: easy to pull"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Hand on the mat: armbar danger"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "blue.head",
+     "to": [
+      -0.3,
+      0,
+      0.86
+     ],
+     "via": [
+      -0.05,
+      0,
+      0.7
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Like this",
+   "cue": "Sit tall, head up, back straight. Elbows in, hands on their belly. Knees wide.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.47,
+      0,
+      0.3
+     ],
+     "chest": [
+      -0.37,
+      0,
+      0.72
+     ],
+     "front": [
+      1,
+      0,
+      0.2
+     ],
+     "look": [
+      1,
+      0,
+      -0.1
+     ],
+     "lk": [
+      -0.22,
+      0.24,
+      0.07
+     ],
+     "lf": [
+      -0.57,
+      0.2,
+      0.13
+     ],
+     "rk": [
+      -0.22,
+      -0.24,
+      0.07
+     ],
+     "rf": [
+      -0.57,
+      -0.2,
+      0.13
+     ],
+     "lt": [
+      0.3,
+      0,
+      -1
+     ],
+     "rt": [
+      0.3,
+      0,
+      -1
+     ],
+     "lh": [
+      -0.1,
+      0.1,
+      0.36
+     ],
+     "le": [
+      -0.3,
+      0.35,
+      0.3
+     ],
+     "rh": [
+      -0.1,
+      -0.1,
+      0.36
+     ],
+     "re": [
+      -0.3,
+      -0.35,
+      0.3
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.25,
+      0,
+      0.3
+     ],
+     "chest": [
+      0.15,
+      0,
+      0.15
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.4,
+      0,
+      0.33
+     ],
+     "look": [
+      -0.7,
+      0,
+      0.7
+     ],
+     "lf": [
+      -0.64,
+      0.07,
+      0.42
+     ],
+     "lk": [
+      -0.45,
+      -0.7,
+      0.6
+     ],
+     "rf": [
+      -0.64,
+      -0.05,
+      0.46
+     ],
+     "rk": [
+      -0.45,
+      0.7,
+      0.6
+     ],
+     "lt": [
+      0,
+      1,
+      0.2
+     ],
+     "rt": [
+      0,
+      -1,
+      0.2
+     ],
+     "lh": [
+      -0.15,
+      -0.12,
+      0.4
+     ],
+     "le": [
+      0.1,
+      -0.4,
+      0.1
+     ],
+     "rh": [
+      -0.15,
+      0.12,
+      0.4
+     ],
+     "re": [
+      0.1,
+      0.4,
+      0.1
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.head",
+     "label": "Head up, eyes forward"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Hands on their belly, elbows in"
+    },
+    {
+     "at": "blue.rk",
+     "label": "Knees wide, close to their hips"
+    },
+    {
+     "at": "blue.hips",
+     "label": "Hips sit back toward your heels"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Hunching forward.",
+   "fix": "Sit tall with a straight back."
+  },
+  {
+   "wrong": "Reaching with straight arms or a hand on the mat.",
+   "fix": "Elbows in, hands on their belly or hips."
+  },
+  {
+   "wrong": "Knees close together.",
+   "fix": "Knees wide for a strong base."
+  }
+ ],
+ "cues": [
+  "Sit tall.",
+  "Elbows in, hands on the belly.",
+  "Head up."
+ ],
+ "quiz": [
+  {
+   "question": "In someone's closed guard, where do your hands go?",
+   "choices": [
+    "On the mat by their head",
+    "On their belly, elbows in",
+    "Around their neck"
+   ],
+   "answer": 1,
+   "explain": "Hands on the belly with elbows in keep your arms safe."
+  },
+  {
+   "question": "Your partner pulls your head down. What do you do?",
+   "choices": [
+    "Put a hand on the mat",
+    "Give up",
+    "Sit back toward your heels and lift your head"
+   ],
+   "answer": 2,
+   "explain": "Sitting back brings your posture back."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are blue, inside their closed guard. What is wrong, and how do you fix it?",
+  "a": [
+   "Head down and a hand on the mat is dangerous.",
+   "Sit tall, head up.",
+   "Elbows in, hands on their belly."
+  ]
+ },
+ "practice": "Kneel in a partner's closed guard; they gently pull you down and you sit back up tall, 10 times.",
+ "sources": [
+  "https://jitsuiq.com/positions/guard/postured-guard.html",
+  "https://digitsu.com/t/combat-base",
+  "https://www.grapplearts.com/base-posture-structure-3-important-concepts-bjj/"
+ ]
+}

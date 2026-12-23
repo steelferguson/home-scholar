@@ -1,0 +1,831 @@
+{
+ "id": "guard-open",
+ "title": "Opening the Closed Guard (Log Splitter)",
+ "situation": "I'm inside my partner's closed guard and I want to open their legs.",
+ "when": "Use this standing guard break once your posture is good. It opens their legs so you can start passing.",
+ "view": {
+  "az": -103,
+  "el": 24
+ },
+ "steps": [
+  {
+   "title": "Grips and posture",
+   "cue": "Sit tall. One hand grips their collar, the other hand holds their belt or hip.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.34,
+      0,
+      0.3
+     ],
+     "chest": [
+      -0.28,
+      0,
+      0.72
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.25,
+      0,
+      1.1
+     ],
+     "look": [
+      1,
+      0,
+      0.05
+     ],
+     "lh": [
+      0.02,
+      0.03,
+      0.38
+     ],
+     "le": [
+      -0.3,
+      0.32,
+      0.45
+     ],
+     "rh": [
+      -0.1,
+      -0.15,
+      0.34
+     ],
+     "re": [
+      -0.42,
+      -0.24,
+      0.45
+     ],
+     "lf": [
+      -0.5,
+      0.22,
+      0.1
+     ],
+     "lk": [
+      -0.1,
+      0.27,
+      0.01
+     ],
+     "lt": [
+      0.5,
+      0.05,
+      -0.62
+     ],
+     "rf": [
+      -0.5,
+      -0.22,
+      0.1
+     ],
+     "rk": [
+      -0.1,
+      -0.27,
+      0.01
+     ],
+     "rt": [
+      0.5,
+      -0.05,
+      -0.62
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.05,
+      0,
+      0.25
+     ],
+     "chest": [
+      0.36,
+      0,
+      0.2
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.58,
+      0,
+      0.3
+     ],
+     "look": [
+      -0.6,
+      0,
+      0.8
+     ],
+     "lf": [
+      -0.57,
+      0.06,
+      0.4
+     ],
+     "lk": [
+      -0.25,
+      -0.55,
+      0.3
+     ],
+     "lt": [
+      0,
+      1,
+      0
+     ],
+     "rf": [
+      -0.57,
+      -0.06,
+      0.36
+     ],
+     "rk": [
+      -0.25,
+      0.55,
+      0.3
+     ],
+     "rt": [
+      0,
+      -1,
+      0
+     ],
+     "lh": [
+      -0.1,
+      -0.14,
+      0.42
+     ],
+     "le": [
+      0.15,
+      -0.4,
+      0.25
+     ],
+     "rh": [
+      -0.02,
+      0.08,
+      0.44
+     ],
+     "re": [
+      0.15,
+      0.4,
+      0.25
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "This hand grips their collar"
+    },
+    {
+     "at": "blue.rh",
+     "label": "This hand holds their belt or hip"
+    },
+    {
+     "at": "blue.head",
+     "label": "Head up, back straight"
+    }
+   ]
+  },
+  {
+   "title": "Stand up",
+   "cue": "Hips forward, shoulders back, and stand up. Keep pulling on the collar so you stay close and balanced.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.44,
+      0,
+      0.53
+     ],
+     "chest": [
+      -0.37,
+      0,
+      0.95
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.33,
+      0,
+      1.33
+     ],
+     "look": [
+      1,
+      0,
+      -0.15
+     ],
+     "lh": [
+      -0.1,
+      0.04,
+      0.53
+     ],
+     "le": [
+      -0.4,
+      0.35,
+      0.75
+     ],
+     "rh": [
+      -0.14,
+      -0.13,
+      0.53
+     ],
+     "re": [
+      -0.45,
+      -0.35,
+      0.7
+     ],
+     "lf": [
+      -0.36,
+      0.3,
+      0.05
+     ],
+     "lk": [
+      0.0,
+      0.45,
+      0.4
+     ],
+     "rf": [
+      -0.36,
+      -0.3,
+      0.05
+     ],
+     "rk": [
+      0.0,
+      -0.45,
+      0.4
+     ],
+     "lt": [
+      1,
+      0.2,
+      0
+     ],
+     "rt": [
+      1,
+      -0.2,
+      0
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.16,
+      0,
+      0.44
+     ],
+     "chest": [
+      0.13999999999999999,
+      0,
+      0.12
+     ],
+     "front": [
+      0.74,
+      0,
+      0.67
+     ],
+     "head": [
+      0.31999999999999995,
+      0,
+      0.16
+     ],
+     "look": [
+      -0.3,
+      0,
+      1
+     ],
+     "lf": [
+      -0.6,
+      0.06,
+      0.62
+     ],
+     "lk": [
+      -0.38,
+      -0.5,
+      0.55
+     ],
+     "lt": [
+      0,
+      1,
+      0
+     ],
+     "rf": [
+      -0.6,
+      -0.06,
+      0.58
+     ],
+     "rk": [
+      -0.38,
+      0.5,
+      0.55
+     ],
+     "rt": [
+      0,
+      -1,
+      0
+     ],
+     "lh": [
+      -0.13,
+      -0.13,
+      0.53
+     ],
+     "le": [
+      0.1,
+      -0.4,
+      0.4
+     ],
+     "rh": [
+      -0.1,
+      0.07,
+      0.55
+     ],
+     "re": [
+      0.1,
+      0.4,
+      0.4
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Keep pulling the collar"
+    },
+    {
+     "at": "blue.hips",
+     "label": "Hips forward, shoulders back"
+    },
+    {
+     "at": "blue.rf",
+     "label": "Feet wide, knees bent"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.4,
+      0,
+      0.32
+     ],
+     "to": [
+      -0.44,
+      0,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Knee to the tailbone",
+   "cue": "Bring the knee on your collar-hand side in behind their tailbone, with your foot right under that knee.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.48,
+      -0.03,
+      0.5
+     ],
+     "chest": [
+      -0.41,
+      -0.02,
+      0.92
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.37,
+      -0.02,
+      1.3
+     ],
+     "look": [
+      1,
+      0,
+      -0.15
+     ],
+     "lh": [
+      -0.12,
+      0.04,
+      0.51
+     ],
+     "le": [
+      -0.4,
+      0.35,
+      0.75
+     ],
+     "rh": [
+      -0.16,
+      -0.14,
+      0.5
+     ],
+     "re": [
+      -0.45,
+      -0.35,
+      0.7
+     ],
+     "lf": [
+      -0.3,
+      0.08,
+      0.05
+     ],
+     "lk": [
+      0.1,
+      0.08,
+      0.4
+     ],
+     "rf": [
+      -0.62,
+      -0.3,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      -0.45,
+      0.4
+     ],
+     "lt": [
+      1,
+      0,
+      0
+     ],
+     "rt": [
+      1,
+      -0.3,
+      -0.3
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.12,
+      0,
+      0.47
+     ],
+     "chest": [
+      0.18,
+      0,
+      0.12
+     ],
+     "front": [
+      0.74,
+      0,
+      0.67
+     ],
+     "head": [
+      0.36,
+      0,
+      0.16
+     ],
+     "look": [
+      -0.3,
+      0,
+      1
+     ],
+     "lf": [
+      -0.6,
+      0.06,
+      0.62
+     ],
+     "lk": [
+      -0.38,
+      -0.5,
+      0.55
+     ],
+     "lt": [
+      0,
+      1,
+      0
+     ],
+     "rf": [
+      -0.6,
+      -0.06,
+      0.58
+     ],
+     "rk": [
+      -0.38,
+      0.5,
+      0.55
+     ],
+     "rt": [
+      0,
+      -1,
+      0
+     ],
+     "lh": [
+      -0.15,
+      -0.14,
+      0.51
+     ],
+     "le": [
+      0.1,
+      -0.4,
+      0.4
+     ],
+     "rh": [
+      -0.12,
+      0.07,
+      0.53
+     ],
+     "re": [
+      0.1,
+      0.4,
+      0.4
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lk",
+     "label": "Knee behind their tailbone"
+    },
+    {
+     "at": "blue.lf",
+     "label": "Foot right under that knee"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Still holding the collar"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.42,
+      0.25,
+      0.25
+     ],
+     "to": [
+      -0.25,
+      0.1,
+      0.36
+     ]
+    }
+   ],
+   "view": {
+    "az": 75,
+    "el": 22
+   }
+  },
+  {
+   "title": "Sink to combat base",
+   "cue": "Let go of the collar and grab their pants at the hip. Push with your arms, sit your hips back and lower slowly until your back knee touches.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.52,
+      -0.05,
+      0.42
+     ],
+     "chest": [
+      -0.45,
+      -0.04,
+      0.84
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.41,
+      -0.03,
+      1.22
+     ],
+     "look": [
+      1,
+      0,
+      -0.15
+     ],
+     "lf": [
+      -0.2,
+      0.12,
+      0.05
+     ],
+     "lk": [
+      0.18,
+      0.12,
+      0.4
+     ],
+     "lt": [
+      1,
+      0,
+      0
+     ],
+     "rf": [
+      -0.88,
+      -0.2,
+      0.1
+     ],
+     "rk": [
+      -0.52,
+      -0.16,
+      0.01
+     ],
+     "rt": [
+      0.5,
+      0.05,
+      -0.62
+     ],
+     "lh": [
+      -0.22,
+      0.16,
+      0.52
+     ],
+     "le": [
+      -0.45,
+      0.38,
+      0.6
+     ],
+     "rh": [
+      -0.17,
+      -0.17,
+      0.44
+     ],
+     "re": [
+      -0.45,
+      -0.4,
+      0.55
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.12,
+      0,
+      0.42
+     ],
+     "chest": [
+      0.18,
+      0,
+      0.12
+     ],
+     "front": [
+      0.74,
+      0,
+      0.67
+     ],
+     "head": [
+      0.36,
+      0,
+      0.16
+     ],
+     "look": [
+      -0.3,
+      0,
+      1
+     ],
+     "lf": [
+      -0.4,
+      -0.62,
+      0.07
+     ],
+     "lk": [
+      -0.1,
+      -0.5,
+      0.45
+     ],
+     "lt": [
+      -0.3,
+      -1,
+      0.5
+     ],
+     "rf": [
+      -0.55,
+      0.36,
+      0.3
+     ],
+     "rk": [
+      -0.2,
+      0.45,
+      0.6
+     ],
+     "rt": [
+      0,
+      0.5,
+      -1
+     ],
+     "lh": [
+      -0.18,
+      -0.2,
+      0.47
+     ],
+     "le": [
+      0.1,
+      -0.4,
+      0.4
+     ],
+     "rh": [
+      -0.15,
+      0.18,
+      0.49
+     ],
+     "re": [
+      0.1,
+      0.4,
+      0.4
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Collar hand now grips their pants"
+    },
+    {
+     "at": "blue.rk",
+     "label": "Back knee down, slowly"
+    },
+    {
+     "at": "red.lf",
+     "label": "Their legs come open"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.5,
+      -0.05,
+      0.58
+     ],
+     "to": [
+      -0.53,
+      -0.05,
+      0.45
+     ]
+    },
+    {
+     "from": [
+      -0.5,
+      -0.35,
+      0.4
+     ],
+     "to": [
+      -0.4,
+      -0.62,
+      0.15
+     ]
+    }
+   ],
+   "view": {
+    "az": -110,
+    "el": 35
+   }
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Standing with your feet close together.",
+   "fix": "Feet wide and knees bent, or they can sweep your ankles."
+  },
+  {
+   "wrong": "Letting go of the collar when you stand.",
+   "fix": "Keep pulling the collar so you stay close and balanced."
+  },
+  {
+   "wrong": "Yanking their legs apart with your arms.",
+   "fix": "Let your knee and your weight pry the legs open."
+  }
+ ],
+ "cues": [
+  "Hips forward, stand up.",
+  "Knee to tailbone.",
+  "Combat base."
+ ],
+ "quiz": [
+  {
+   "question": "When you stand up in their closed guard, how should your feet be?",
+   "choices": [
+    "Close together",
+    "Wide apart with knees bent",
+    "On your tiptoes"
+   ],
+   "answer": 1,
+   "explain": "Feet close together make you easy to sweep."
+  },
+  {
+   "question": "What opens their legs in the Log Splitter?",
+   "choices": [
+    "Pulling their feet apart with your hands",
+    "Shaking your hips side to side",
+    "Your knee wedging behind their tailbone as you lower down"
+   ],
+   "answer": 2,
+   "explain": "The knee is the wedge that splits the legs open, like an axe in a log."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You have good posture in their closed guard. How do you open it standing up?",
+  "a": [
+   "Collar grip and hip grip, sit tall.",
+   "Stand up with feet wide, keep pulling the collar.",
+   "Knee on your collar-hand side behind their tailbone.",
+   "Grab their pants and lower slowly to combat base."
+  ]
+ },
+ "practice": "With a partner holding closed guard, stand up and sink to combat base 8 times on each side, going slowly.",
+ "sources": [
+  "https://kidsprofessor.squarespace.com/log-splitter",
+  "https://www.grapplearts.com/breaking-closed-guard/",
+  "https://evolve-mma.com/blog/the-beginners-guide-to-opening-the-guard-in-bjj/"
+ ],
+ "video": {
+  "title": "2 Ways To Open Closed Guard All Beginners MUST KNOW",
+  "url": "https://www.youtube.com/watch?v=J2M6ciNTVnI"
+ }
+}

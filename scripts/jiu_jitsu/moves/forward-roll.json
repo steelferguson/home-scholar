@@ -1,0 +1,487 @@
+{
+ "id": "forward-roll",
+ "title": "Forward Shoulder Roll",
+ "situation": "I am falling forward or want to roll forward safely.",
+ "when": "Use this to roll forward without landing on your head or neck. You roll across your back, from one shoulder to the other hip, and come right back up.",
+ "view": {
+  "az": -100,
+  "el": 18
+ },
+ "steps": [
+  {
+   "title": "Start in combat base",
+   "cue": "Back knee down, front foot flat. You will roll over the shoulder on the same side as your front foot.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.42
+     ],
+     "chest": [
+      0.06,
+      0,
+      0.84
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      0.08,
+      0,
+      1.05
+     ],
+     "look": [
+      1,
+      0,
+      -0.1
+     ],
+     "lh": [
+      0.27,
+      0.12,
+      0.7
+     ],
+     "le": [
+      0.08,
+      0.25,
+      0.5
+     ],
+     "rh": [
+      0.27,
+      -0.12,
+      0.72
+     ],
+     "re": [
+      0.08,
+      -0.25,
+      0.5
+     ],
+     "lf": [
+      -0.4,
+      0.16,
+      0.11
+     ],
+     "lk": [
+      0.05,
+      0.15,
+      -0.3
+     ],
+     "lt": [
+      0.55,
+      0,
+      -0.85
+     ],
+     "rf": [
+      0.36,
+      -0.22,
+      0.05
+     ],
+     "rk": [
+      0.45,
+      -0.25,
+      0.7
+     ],
+     "rt": [
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rf",
+     "label": "Front foot flat on the mat"
+    },
+    {
+     "at": "blue.lk",
+     "label": "Back knee down"
+    }
+   ]
+  },
+  {
+   "title": "Make a wheel",
+   "view": {
+    "az": 10,
+    "el": 22
+   },
+   "cue": "Both hands on the mat. Front side arm curves like a wheel. Tuck your chin and look under your other arm.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.02,
+      0,
+      0.4
+     ],
+     "chest": [
+      0.36,
+      -0.02,
+      0.34
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      0.42,
+      0.08,
+      0.18
+     ],
+     "look": [
+      -0.7,
+      0.6,
+      -0.2
+     ],
+     "lh": [
+      0.65,
+      0.42,
+      0.04
+     ],
+     "le": [
+      0.35,
+      0.45,
+      0.45
+     ],
+     "rh": [
+      0.47,
+      0.06,
+      0.04
+     ],
+     "re": [
+      0.4,
+      -0.6,
+      0.6
+     ],
+     "lf": [
+      -0.4,
+      0.16,
+      0.11
+     ],
+     "lk": [
+      0.05,
+      0.15,
+      -0.3
+     ],
+     "lt": [
+      0.55,
+      0,
+      -0.85
+     ],
+     "rf": [
+      0.3,
+      -0.22,
+      0.05
+     ],
+     "rk": [
+      0.35,
+      -0.25,
+      0.7
+     ],
+     "rt": [
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.re",
+     "label": "Wheel arm: elbow bent out, fingers point back"
+    },
+    {
+     "at": "blue.head",
+     "label": "Chin tucked, look under your other arm"
+    },
+    {
+     "at": "blue.le",
+     "label": "Other arm: hand flat on the mat"
+    }
+   ],
+   "zoom": {
+    "at": [
+     0.45,
+     0.06,
+     0.22
+    ],
+    "r": 0.4
+   }
+  },
+  {
+   "title": "Roll across your back",
+   "cue": "Push off your back foot. Roll from your shoulder across your back to the other hip. Stay round like a ball.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.7,
+      0.08,
+      0.32
+     ],
+     "chest": [
+      0.4,
+      -0.05,
+      0.14
+     ],
+     "front": [
+      -0.3,
+      -0.45,
+      0.9
+     ],
+     "head": [
+      0.32,
+      0.12,
+      0.3
+     ],
+     "look": [
+      0.3,
+      0.7,
+      0.6
+     ],
+     "lh": [
+      0.28,
+      0.28,
+      0.04
+     ],
+     "le": [
+      0.45,
+      0.35,
+      0.2
+     ],
+     "rh": [
+      0.12,
+      -0.22,
+      0.04
+     ],
+     "re": [
+      0.25,
+      -0.35,
+      0.15
+     ],
+     "lf": [
+      0.88,
+      0.18,
+      0.55
+     ],
+     "lk": [
+      0.55,
+      0.15,
+      0.7
+     ],
+     "lt": [
+      0.5,
+      0,
+      1
+     ],
+     "rf": [
+      0.88,
+      0.0,
+      0.55
+     ],
+     "rk": [
+      0.55,
+      -0.05,
+      0.7
+     ],
+     "rt": [
+      0.5,
+      0,
+      1
+     ],
+     "bend": [
+      0.48,
+      0.06,
+      0.14
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rsh",
+     "label": "Roll onto this shoulder, never your head"
+    },
+    {
+     "at": "blue.hips",
+     "label": "Roll across to the other hip"
+    },
+    {
+     "at": "blue.rf",
+     "label": "Legs tucked, round like a ball"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0.3,
+      -0.3,
+      0.35
+     ],
+     "to": [
+      0.95,
+      0.35,
+      0.35
+     ],
+     "via": [
+      0.62,
+      0.02,
+      0.85
+     ]
+    }
+   ],
+   "view": {
+    "az": -110,
+    "el": 45
+   }
+  },
+  {
+   "title": "Come up in base",
+   "cue": "Keep rolling and come right up to combat base, facing the same way you started.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.85,
+      0.12,
+      0.42
+     ],
+     "chest": [
+      0.91,
+      0.12,
+      0.84
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      0.93,
+      0.12,
+      1.05
+     ],
+     "look": [
+      1,
+      0,
+      -0.1
+     ],
+     "lh": [
+      1.12,
+      0.24,
+      0.7
+     ],
+     "le": [
+      0.93,
+      0.37,
+      0.5
+     ],
+     "rh": [
+      1.12,
+      0.0,
+      0.72
+     ],
+     "re": [
+      0.93,
+      -0.13,
+      0.5
+     ],
+     "lf": [
+      0.45,
+      0.28,
+      0.11
+     ],
+     "lk": [
+      0.9,
+      0.27,
+      -0.3
+     ],
+     "lt": [
+      0.55,
+      0,
+      -0.85
+     ],
+     "rf": [
+      1.21,
+      -0.1,
+      0.05
+     ],
+     "rk": [
+      1.3,
+      -0.13,
+      0.7
+     ],
+     "rt": [
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.head",
+     "label": "Head up, ready"
+    },
+    {
+     "at": "blue.rf",
+     "label": "Front foot flat, back knee down"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Rolling over the top of your head or neck.",
+   "fix": "Turn your head away and look at your other hip. Your shoulder touches, not your head."
+  },
+  {
+   "wrong": "Back straight and stiff, so you land flat with a thud.",
+   "fix": "Stay round like a ball the whole way."
+  },
+  {
+   "wrong": "Not pushing enough, so you stop halfway.",
+   "fix": "Push hard off your back foot."
+  }
+ ],
+ "cues": [
+  "Shoulder to opposite hip.",
+  "Make a wheel with your arm.",
+  "Look under your arm."
+ ],
+ "quiz": [
+  {
+   "question": "What touches the mat first in a forward roll?",
+   "choices": [
+    "The top of your head",
+    "Your shoulder",
+    "Your bottom"
+   ],
+   "answer": 1,
+   "explain": "You roll over the shoulder so your head and neck stay safe."
+  },
+  {
+   "question": "Where do you look as you roll?",
+   "choices": [
+    "Straight at the mat in front of you",
+    "Up at the ceiling",
+    "Under your other arm, toward your other hip"
+   ],
+   "answer": 2,
+   "explain": "Turning your head that way moves it out of the way of the roll."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are about to roll forward. Where do your arm and head go?",
+  "a": [
+   "Front side arm makes a wheel, elbow out.",
+   "Chin tucked, look under your other arm.",
+   "Roll shoulder to opposite hip."
+  ]
+ },
+ "practice": "Do 5 slow forward rolls over each shoulder, coming up to combat base each time.",
+ "sources": [
+  "https://jitsuiq.com/movement-mechanics/forward-roll.html",
+  "https://www.grapplearts.com/how-to-do-the-forward-roll"
+ ]
+}

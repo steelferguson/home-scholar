@@ -1,0 +1,959 @@
+{
+  "id": "elbow-knee-escape",
+  "title": "Elbow Knee Escape",
+  "situation": "Someone is in mount and they are too heavy or too balanced to roll.",
+  "when": "Use this when the trap and roll does not work. You slide your hips out and get your legs back in front of you: half guard first, then closed guard.",
+  "view": {
+    "az": -100,
+    "el": 55
+  },
+  "steps": [
+    {
+      "title": "Frame the hips",
+      "cue": "Hands on their hips, elbows tight to your ribs. Your arms are a frame, not a push.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            0,
+            0,
+            0.11
+          ],
+          "chest": [
+            0.42,
+            0,
+            0.12
+          ],
+          "front": [
+            0,
+            0,
+            1
+          ],
+          "head": [
+            0.62,
+            0,
+            0.2
+          ],
+          "look": [
+            0.4,
+            0,
+            1
+          ],
+          "lh": [
+            0.06,
+            -0.13,
+            0.3
+          ],
+          "le": [
+            0.25,
+            -0.25,
+            0.04
+          ],
+          "rh": [
+            0.06,
+            0.13,
+            0.3
+          ],
+          "re": [
+            0.25,
+            0.25,
+            0.04
+          ],
+          "lf": [
+            -0.36,
+            -0.15,
+            0.05
+          ],
+          "lk": [
+            -0.2,
+            -0.22,
+            1
+          ],
+          "rf": [
+            -0.36,
+            0.15,
+            0.05
+          ],
+          "rk": [
+            -0.2,
+            0.22,
+            1
+          ],
+          "lt": [
+            -1,
+            0,
+            0
+          ],
+          "rt": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.02,
+            0,
+            0.3
+          ],
+          "chest": [
+            0.18,
+            0,
+            0.7
+          ],
+          "front": [
+            1,
+            0,
+            -0.38
+          ],
+          "look": [
+            0.5,
+            0,
+            -1
+          ],
+          "lh": [
+            0.36,
+            0.08,
+            0.25
+          ],
+          "le": [
+            0.25,
+            0.4,
+            0.4
+          ],
+          "rh": [
+            0.36,
+            -0.08,
+            0.25
+          ],
+          "re": [
+            0.25,
+            -0.4,
+            0.4
+          ],
+          "lf": [
+            -0.27,
+            0.2,
+            0.05
+          ],
+          "lk": [
+            0.2,
+            0.6,
+            -0.2
+          ],
+          "rf": [
+            -0.27,
+            -0.2,
+            0.05
+          ],
+          "rk": [
+            0.2,
+            -0.6,
+            -0.2
+          ],
+          "lt": [
+            -1,
+            0,
+            -0.3
+          ],
+          "rt": [
+            -1,
+            0,
+            -0.3
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.lh",
+          "label": "Hands on their hips"
+        },
+        {
+          "at": "blue.le",
+          "label": "Elbows tight to your ribs"
+        },
+        {
+          "at": "blue.lf",
+          "label": "Feet flat, close to your bottom"
+        }
+      ]
+    },
+    {
+      "title": "Bridge, then turn",
+      "cue": "Small bridge, then turn onto your side so you face their knee.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            0,
+            0.03,
+            0.14
+          ],
+          "chest": [
+            0.42,
+            0.0,
+            0.16
+          ],
+          "front": [
+            0,
+            -0.85,
+            0.5
+          ],
+          "head": [
+            0.62,
+            -0.02,
+            0.15
+          ],
+          "look": [
+            -0.2,
+            -1,
+            0.3
+          ],
+          "lh": [
+            0.12,
+            -0.16,
+            0.16
+          ],
+          "le": [
+            0.25,
+            -0.3,
+            0.1
+          ],
+          "rh": [
+            0.08,
+            0.1,
+            0.33
+          ],
+          "re": [
+            0.3,
+            0.15,
+            0.3
+          ],
+          "lf": [
+            -0.4,
+            -0.08,
+            0.05
+          ],
+          "lk": [
+            -0.2,
+            -0.4,
+            0.2
+          ],
+          "rf": [
+            -0.32,
+            0.2,
+            0.05
+          ],
+          "rk": [
+            -0.15,
+            0.2,
+            1
+          ],
+          "lt": [
+            -1,
+            0,
+            0
+          ],
+          "rt": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.03,
+            0.02,
+            0.34
+          ],
+          "chest": [
+            0.2,
+            0.03,
+            0.74
+          ],
+          "front": [
+            1,
+            0,
+            -0.38
+          ],
+          "look": [
+            0.5,
+            0,
+            -1
+          ],
+          "lh": [
+            0.36,
+            0.08,
+            0.25
+          ],
+          "le": [
+            0.25,
+            0.4,
+            0.4
+          ],
+          "rh": [
+            0.36,
+            -0.08,
+            0.25
+          ],
+          "re": [
+            0.25,
+            -0.4,
+            0.4
+          ],
+          "lf": [
+            -0.27,
+            0.2,
+            0.05
+          ],
+          "lk": [
+            0.2,
+            0.6,
+            -0.2
+          ],
+          "rf": [
+            -0.27,
+            -0.2,
+            0.05
+          ],
+          "rk": [
+            0.2,
+            -0.6,
+            -0.2
+          ],
+          "lt": [
+            -1,
+            0,
+            -0.3
+          ],
+          "rt": [
+            -1,
+            0,
+            -0.3
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.lsh",
+          "label": "Turn onto this shoulder"
+        },
+        {
+          "at": "red.rk",
+          "label": "Face this knee"
+        },
+        {
+          "at": "blue.rf",
+          "label": "Top foot flat, ready to push"
+        }
+      ]
+    },
+    {
+      "title": "Elbow to knee",
+      "cue": "Push their knee down with your bottom elbow and push off your foot to slide your hips away. Make a C.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            -0.1,
+            0.2,
+            0.14
+          ],
+          "chest": [
+            0.32,
+            0.06,
+            0.16
+          ],
+          "bend": [
+            0.15,
+            0.25,
+            0.2
+          ],
+          "front": [
+            0.15,
+            -0.9,
+            0.4
+          ],
+          "head": [
+            0.53,
+            0.0,
+            0.15
+          ],
+          "look": [
+            -0.1,
+            -1,
+            0.3
+          ],
+          "lh": [
+            0.02,
+            -0.08,
+            0.13
+          ],
+          "le": [
+            0.2,
+            -0.35,
+            0.12
+          ],
+          "rh": [
+            0.08,
+            0.05,
+            0.35
+          ],
+          "re": [
+            0.25,
+            0.15,
+            0.3
+          ],
+          "lf": [
+            -0.75,
+            0.05,
+            0.05
+          ],
+          "lk": [
+            -0.4,
+            -0.05,
+            0.3
+          ],
+          "rf": [
+            -0.38,
+            0.45,
+            0.05
+          ],
+          "rk": [
+            -0.2,
+            0.4,
+            1
+          ],
+          "lt": [
+            -1,
+            0,
+            0.2
+          ],
+          "rt": [
+            -1,
+            0.3,
+            0
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.03,
+            0.02,
+            0.34
+          ],
+          "chest": [
+            0.2,
+            0.03,
+            0.74
+          ],
+          "front": [
+            1,
+            0,
+            -0.38
+          ],
+          "look": [
+            0.5,
+            0,
+            -1
+          ],
+          "lh": [
+            0.36,
+            0.08,
+            0.25
+          ],
+          "le": [
+            0.25,
+            0.4,
+            0.4
+          ],
+          "rh": [
+            0.36,
+            -0.08,
+            0.25
+          ],
+          "re": [
+            0.25,
+            -0.4,
+            0.4
+          ],
+          "lf": [
+            -0.27,
+            0.2,
+            0.05
+          ],
+          "lk": [
+            0.2,
+            0.6,
+            -0.2
+          ],
+          "rf": [
+            -0.25,
+            -0.24,
+            0.05
+          ],
+          "rk": [
+            0.15,
+            -0.7,
+            -0.2
+          ],
+          "lt": [
+            -1,
+            0,
+            -0.3
+          ],
+          "rt": [
+            -1,
+            0,
+            -0.3
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.le",
+          "label": "Bottom elbow pushes their knee down"
+        },
+        {
+          "at": "red.rk",
+          "label": "Their knee"
+        },
+        {
+          "at": "blue.hips",
+          "label": "Hips slide away"
+        },
+        {
+          "at": "blue.lf",
+          "label": "Bottom leg flat on the mat"
+        }
+      ],
+      "arrows": [
+        {
+          "from": "blue.hips",
+          "to": [
+            -0.2,
+            0.42,
+            0.15
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Knee through: half guard",
+      "cue": "Pull your bottom knee through. Their leg goes over your bottom leg, your top leg goes over theirs, feet crossed. That is half guard.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            -0.1,
+            0.17,
+            0.14
+          ],
+          "chest": [
+            0.32,
+            0.05,
+            0.17
+          ],
+          "bend": [
+            0.12,
+            0.25,
+            0.2
+          ],
+          "front": [
+            0.15,
+            -0.9,
+            0.4
+          ],
+          "head": [
+            0.52,
+            0.0,
+            0.16
+          ],
+          "look": [
+            -0.1,
+            -1,
+            0.3
+          ],
+          "lh": [
+            0.12,
+            -0.1,
+            0.38
+          ],
+          "le": [
+            0.15,
+            -0.2,
+            0.08
+          ],
+          "rh": [
+            0.08,
+            0.05,
+            0.4
+          ],
+          "re": [
+            0.25,
+            0.2,
+            0.3
+          ],
+          "lf": [
+            -0.4,
+            -0.38,
+            0.07
+          ],
+          "lk": [
+            -0.45,
+            0.2,
+            0.0
+          ],
+          "rf": [
+            -0.36,
+            -0.36,
+            0.13
+          ],
+          "rk": [
+            -0.2,
+            -0.1,
+            0.8
+          ],
+          "lt": [
+            -0.3,
+            -1,
+            0.2
+          ],
+          "rt": [
+            0.2,
+            -1,
+            -0.3
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.0,
+            0.02,
+            0.36
+          ],
+          "chest": [
+            0.22,
+            0.02,
+            0.74
+          ],
+          "front": [
+            1,
+            0,
+            -0.45
+          ],
+          "look": [
+            0.4,
+            0.2,
+            -1
+          ],
+          "lh": [
+            0.3,
+            0.12,
+            0.3
+          ],
+          "le": [
+            0.3,
+            0.45,
+            0.4
+          ],
+          "rh": [
+            0.32,
+            -0.05,
+            0.3
+          ],
+          "re": [
+            0.25,
+            -0.4,
+            0.4
+          ],
+          "lf": [
+            -0.25,
+            0.42,
+            0.05
+          ],
+          "lk": [
+            0.15,
+            0.4,
+            -0.2
+          ],
+          "rf": [
+            -0.5,
+            -0.2,
+            0.15
+          ],
+          "rk": [
+            0.0,
+            -0.3,
+            -0.2
+          ],
+          "lt": [
+            -1,
+            0,
+            -0.3
+          ],
+          "rt": [
+            -1,
+            0,
+            -0.8
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.lk",
+          "label": "Bottom knee came through: this leg is under their leg"
+        },
+        {
+          "at": "blue.rk",
+          "label": "Top leg goes over their leg"
+        },
+        {
+          "at": "blue.rf",
+          "label": "Feet cross on the outside"
+        },
+        {
+          "at": "red.rk",
+          "label": "Their leg, hugged between your legs"
+        }
+      ],
+      "view": {
+        "az": -100,
+        "el": 65
+      },
+      "zoom": {
+        "at": [
+          -0.2,
+          -0.12,
+          0.2
+        ],
+        "r": 0.55
+      }
+    },
+    {
+      "title": "Other side: closed guard",
+      "cue": "Do it again on the other side: turn, elbow to knee, hips away. Then wrap both legs and lock your ankles.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            0.08,
+            0.12,
+            0.13
+          ],
+          "chest": [
+            0.48,
+            0.12,
+            0.2
+          ],
+          "front": [
+            0.0,
+            0.0,
+            1
+          ],
+          "head": [
+            0.68,
+            0.12,
+            0.32
+          ],
+          "look": [
+            -0.5,
+            0.0,
+            0.85
+          ],
+          "lf": [
+            -0.44,
+            0.18,
+            0.42
+          ],
+          "lk": [
+            -0.07,
+            -0.43,
+            0.45
+          ],
+          "rf": [
+            -0.44,
+            0.06,
+            0.38
+          ],
+          "rk": [
+            -0.07,
+            0.67,
+            0.45
+          ],
+          "lt": [
+            0.0,
+            1.0,
+            0.3
+          ],
+          "rt": [
+            0.0,
+            -1.0,
+            0.3
+          ],
+          "lh": [
+            0.06,
+            -0.03,
+            0.32
+          ],
+          "le": [
+            0.38,
+            -0.28,
+            0.1
+          ],
+          "rh": [
+            0.06,
+            0.27,
+            0.32
+          ],
+          "re": [
+            0.38,
+            0.52,
+            0.1
+          ]
+        },
+        "red": {
+          "pelvis": [
+            -0.24,
+            0.12,
+            0.25
+          ],
+          "chest": [
+            -0.14,
+            0.12,
+            0.66
+          ],
+          "front": [
+            1.0,
+            0.0,
+            0
+          ],
+          "look": [
+            1.0,
+            0.0,
+            -0.2
+          ],
+          "lh": [
+            0.08,
+            0.25,
+            0.24
+          ],
+          "le": [
+            -0.07,
+            0.47,
+            0.3
+          ],
+          "rh": [
+            0.08,
+            -0.01,
+            0.24
+          ],
+          "re": [
+            -0.07,
+            -0.23,
+            0.3
+          ],
+          "lk": [
+            0.08,
+            0.62,
+            0
+          ],
+          "lf": [
+            -0.54,
+            0.34,
+            0.06
+          ],
+          "rk": [
+            0.08,
+            -0.38,
+            0
+          ],
+          "rf": [
+            -0.54,
+            -0.1,
+            0.06
+          ],
+          "lt": [
+            -1.0,
+            0.0,
+            -0.3
+          ],
+          "rt": [
+            -1.0,
+            0.0,
+            -0.3
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.lf",
+          "label": "Ankles locked behind their back"
+        },
+        {
+          "at": "blue.lk",
+          "label": "Knees squeeze"
+        }
+      ],
+      "view": {
+        "az": -100,
+        "el": 20
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Shrimping without bridging first, so their weight stays on you.",
+      "fix": "Bridge first to make space, then shrimp."
+    },
+    {
+      "wrong": "Pushing, then framing, then moving your hips, one at a time.",
+      "fix": "Elbow pushes and hips slide at the same time, or the knee slips back."
+    },
+    {
+      "wrong": "Elbows flaring out away from your body.",
+      "fix": "Keep your elbows tight to your ribs."
+    }
+  ],
+  "cues": [
+    "Frame. Hips away. Back to guard.",
+    "Elbow to knee.",
+    "Bridge, then shrimp."
+  ],
+  "quiz": [
+    {
+      "question": "What do you do right before you shrimp?",
+      "choices": [
+        "Let go of the frame",
+        "Push with straight arms",
+        "A small bridge"
+      ],
+      "answer": 2,
+      "explain": "The bridge lifts their weight so your hips can slide out."
+    },
+    {
+      "question": "After the first side, what position are you in?",
+      "choices": [
+        "Half guard",
+        "Mount",
+        "Back mount"
+      ],
+      "answer": 0,
+      "explain": "One of their legs is trapped between yours. Then you do the other side for closed guard."
+    }
+  ],
+  "card": {
+    "step": 0,
+    "q": "They are mounted and too heavy to roll. What do you do?",
+    "a": [
+      "Frame their hips, elbows tight.",
+      "Small bridge, turn to face their knee.",
+      "Elbow to knee, hips away: half guard.",
+      "Repeat on the other side: closed guard."
+    ]
+  },
+  "practice": "Do 10 solo shrimps down the mat, then 5 slow elbow knee escapes to each side with a partner in mount.",
+  "sources": [
+    "https://bjjfanatics.com/blogs/news/escaping-the-mount-with-extreme-efficiency-by-john-danaher",
+    "https://jitsuiq.com/escapes/elbow-escape.html",
+    "https://www.elitesports.com/blogs/news/how-to-escape-the-mount-in-bjj",
+    "https://www.gracieuniversity.com/Pages/Public/Lesson.aspx?sh=1887"
+  ],
+  "video": {
+    "title": "How to Escape the Mount with the Elbow Escape",
+    "url": "https://www.youtube.com/watch?v=EhA1-eJMsYs"
+  }
+}
