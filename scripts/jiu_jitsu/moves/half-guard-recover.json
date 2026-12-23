@@ -1,0 +1,976 @@
+{
+ "id": "half-guard-recover",
+ "title": "Half Guard: Get Back to Guard",
+ "situation": "My partner is on top, but one of their legs is trapped between my legs.",
+ "when": "Use this when you end up in half guard on the bottom. Get on your side and make space, then lock your full guard again.",
+ "view": {
+  "az": -100,
+  "el": 45
+ },
+ "steps": [
+  {
+   "title": "Flat is bad",
+   "cue": "They are on top with one leg trapped. Flat on your back, they can push your face away and pass.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      -0.03,
+      0.15
+     ],
+     "look": [
+      0,
+      -0.8,
+      0.6
+     ],
+     "lh": [
+      0.05,
+      -0.25,
+      0.12
+     ],
+     "le": [
+      0.15,
+      -0.4,
+      0.06
+     ],
+     "rh": [
+      0.1,
+      0.25,
+      0.25
+     ],
+     "re": [
+      0.2,
+      0.4,
+      0.1
+     ],
+     "lf": [
+      -0.45,
+      0.04,
+      0.15
+     ],
+     "lk": [
+      -0.12,
+      -0.4,
+      0.35
+     ],
+     "lt": [
+      0,
+      1,
+      0
+     ],
+     "rf": [
+      -0.42,
+      -0.14,
+      0.05
+     ],
+     "rk": [
+      -0.12,
+      0.2,
+      0.2
+     ],
+     "rt": [
+      0,
+      -1,
+      0
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.12,
+      0.16,
+      0.34
+     ],
+     "chest": [
+      0.3,
+      0.08,
+      0.34
+     ],
+     "front": [
+      0,
+      -0.2,
+      -1
+     ],
+     "head": [
+      0.5,
+      -0.04,
+      0.34
+     ],
+     "look": [
+      0.2,
+      -0.4,
+      -1
+     ],
+     "lh": [
+      0.58,
+      -0.12,
+      0.07
+     ],
+     "le": [
+      0.45,
+      0.3,
+      0.4
+     ],
+     "rh": [
+      0.3,
+      -0.32,
+      0.06
+     ],
+     "re": [
+      0.2,
+      -0.5,
+      0.3
+     ],
+     "rf": [
+      -0.62,
+      -0.06,
+      0.06
+     ],
+     "rk": [
+      -0.1,
+      -0.06,
+      0.1
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "lf": [
+      -0.42,
+      0.62,
+      0.05
+     ],
+     "lk": [
+      0.05,
+      0.6,
+      0.05
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lk",
+     "label": "Your legs trap one of their legs"
+    },
+    {
+     "at": "red.le",
+     "label": "Their arm pushes your face away"
+    },
+    {
+     "at": "blue.lhip",
+     "label": "Flat on your back: bad"
+    }
+   ]
+  },
+  {
+   "title": "On your side, underhook",
+   "cue": "Turn on your side to face them. Dig your top arm under their armpit and put your hand on their back.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      -0.02,
+      0.13
+     ],
+     "chest": [
+      0.4,
+      0.03,
+      0.18
+     ],
+     "front": [
+      0,
+      1,
+      0.6
+     ],
+     "head": [
+      0.58,
+      0.06,
+      0.24
+     ],
+     "look": [
+      0.1,
+      1,
+      0.3
+     ],
+     "lh": [
+      0.14,
+      0.14,
+      0.55
+     ],
+     "le": [
+      0.32,
+      -0.1,
+      0.38
+     ],
+     "rh": [
+      0.42,
+      0.24,
+      0.36
+     ],
+     "re": [
+      0.45,
+      0.2,
+      0.05
+     ],
+     "lf": [
+      -0.45,
+      0.04,
+      0.15
+     ],
+     "lk": [
+      -0.12,
+      -0.4,
+      0.35
+     ],
+     "lt": [
+      0,
+      1,
+      0
+     ],
+     "rf": [
+      -0.42,
+      -0.14,
+      0.05
+     ],
+     "rk": [
+      -0.12,
+      0.2,
+      0.2
+     ],
+     "rt": [
+      0,
+      -1,
+      0
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.12,
+      0.2,
+      0.33
+     ],
+     "chest": [
+      0.28,
+      0.14,
+      0.42
+     ],
+     "front": [
+      0,
+      -0.2,
+      -1
+     ],
+     "head": [
+      0.47,
+      0.1,
+      0.44
+     ],
+     "look": [
+      0.3,
+      -0.3,
+      -1
+     ],
+     "lh": [
+      0.42,
+      0.42,
+      0.05
+     ],
+     "le": [
+      0.3,
+      0.6,
+      0.4
+     ],
+     "rh": [
+      0.36,
+      -0.28,
+      0.06
+     ],
+     "re": [
+      0.3,
+      -0.4,
+      0.45
+     ],
+     "rf": [
+      -0.62,
+      -0.06,
+      0.06
+     ],
+     "rk": [
+      -0.1,
+      -0.06,
+      0.1
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "lf": [
+      -0.42,
+      0.62,
+      0.05
+     ],
+     "lk": [
+      0.05,
+      0.6,
+      0.05
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Underhook: hand on their back"
+    },
+    {
+     "at": "blue.head",
+     "label": "Head close to their chest"
+    },
+    {
+     "at": "blue.hips",
+     "label": "On your side, facing them"
+    }
+   ],
+   "view": {
+    "az": -60,
+    "el": 55
+   }
+  },
+  {
+   "title": "Or: knee shield",
+   "cue": "No underhook? Put your top knee and shin across their belly like a seat belt. Your other arm blocks their arm.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.04,
+      -0.04,
+      0.13
+     ],
+     "chest": [
+      0.36,
+      0.0,
+      0.32
+     ],
+     "bend": [
+      0.25,
+      0,
+      -0.05
+     ],
+     "front": [
+      -0.3,
+      0.8,
+      0.6
+     ],
+     "head": [
+      0.52,
+      0.04,
+      0.44
+     ],
+     "look": [
+      -0.6,
+      0.6,
+      0.4
+     ],
+     "lf": [
+      -0.24,
+      -0.08,
+      0.38
+     ],
+     "lk": [
+      0,
+      0.3,
+      0.9
+     ],
+     "lt": [
+      0,
+      -1,
+      0
+     ],
+     "rf": [
+      -0.5,
+      0.08,
+      0.08
+     ],
+     "rk": [
+      -0.18,
+      0.2,
+      0.1
+     ],
+     "rt": [
+      0,
+      -1,
+      0
+     ],
+     "lh": [
+      -0.02,
+      0.06,
+      0.66
+     ],
+     "le": [
+      0.2,
+      -0.3,
+      0.7
+     ],
+     "rh": [
+      0.14,
+      0.26,
+      0.36
+     ],
+     "re": [
+      0.4,
+      0.35,
+      0.05
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.34,
+      0.1,
+      0.38
+     ],
+     "chest": [
+      -0.08,
+      0.1,
+      0.68
+     ],
+     "front": [
+      1,
+      0,
+      -0.3
+     ],
+     "look": [
+      1,
+      -0.1,
+      -0.5
+     ],
+     "lh": [
+      0.14,
+      0.26,
+      0.36
+     ],
+     "le": [
+      0.0,
+      0.45,
+      0.4
+     ],
+     "rh": [
+      0.05,
+      -0.3,
+      0.42
+     ],
+     "re": [
+      -0.05,
+      -0.6,
+      0.6
+     ],
+     "rf": [
+      -0.66,
+      -0.04,
+      0.06
+     ],
+     "rk": [
+      -0.1,
+      -0.04,
+      0.05
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "lf": [
+      -0.55,
+      0.45,
+      0.05
+     ],
+     "lk": [
+      -0.1,
+      0.45,
+      0.6
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ]
+    }
+   },
+   "view": {
+    "az": 10,
+    "el": 40
+   },
+   "marks": [
+    {
+     "at": "blue.lk",
+     "label": "Knee and shin across their belly"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Grip their collar"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Block the arm that pushes your face"
+    }
+   ],
+   "zoom": {
+    "at": [
+     -0.08,
+     0.06,
+     0.5
+    ],
+    "r": 0.4
+   }
+  },
+  {
+   "title": "Shrimp, knee in",
+   "cue": "Hold their sleeves. Use your knee as a frame and shrimp your hips away. Pull your bottom leg out from under their leg.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.12,
+      -0.12,
+      0.13
+     ],
+     "chest": [
+      0.5,
+      -0.06,
+      0.24
+     ],
+     "bend": [
+      0.3,
+      -0.1,
+      -0.05
+     ],
+     "front": [
+      -0.4,
+      0.6,
+      0.8
+     ],
+     "head": [
+      0.68,
+      -0.04,
+      0.32
+     ],
+     "look": [
+      -0.6,
+      0.6,
+      0.5
+     ],
+     "lf": [
+      -0.34,
+      -0.2,
+      0.32
+     ],
+     "lk": [
+      -0.14,
+      -0.14,
+      0.46
+     ],
+     "lt": [
+      0,
+      1,
+      0
+     ],
+     "rf": [
+      -0.2,
+      0.14,
+      0.14
+     ],
+     "rk": [
+      0.0,
+      0.35,
+      0.5
+     ],
+     "rt": [
+      -0.3,
+      1,
+      0.3
+     ],
+     "lh": [
+      0.06,
+      -0.18,
+      0.36
+     ],
+     "le": [
+      0.3,
+      -0.4,
+      0.25
+     ],
+     "rh": [
+      0.06,
+      0.22,
+      0.32
+     ],
+     "re": [
+      0.3,
+      0.45,
+      0.2
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.42,
+      0.04,
+      0.34
+     ],
+     "chest": [
+      -0.2,
+      0.04,
+      0.68
+     ],
+     "front": [
+      1,
+      0,
+      -0.4
+     ],
+     "look": [
+      1,
+      -0.1,
+      -0.5
+     ],
+     "lh": [
+      0.04,
+      0.22,
+      0.3
+     ],
+     "le": [
+      -0.2,
+      0.45,
+      0.35
+     ],
+     "rh": [
+      0.04,
+      -0.18,
+      0.34
+     ],
+     "re": [
+      -0.2,
+      -0.45,
+      0.35
+     ],
+     "rf": [
+      -0.74,
+      -0.08,
+      0.06
+     ],
+     "rk": [
+      -0.1,
+      -0.12,
+      0.05
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "lf": [
+      -0.7,
+      0.3,
+      0.06
+     ],
+     "lk": [
+      -0.1,
+      0.35,
+      0.05
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.hips",
+     "label": "Shrimp your hips away"
+    },
+    {
+     "at": "blue.lk",
+     "label": "Knee stays in front of their hip"
+    },
+    {
+     "at": "blue.rf",
+     "label": "This foot slides out from under their leg"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0.0,
+      0.02,
+      0.14
+     ],
+     "to": "blue.hips"
+    },
+    {
+     "from": [
+      -0.5,
+      0.06,
+      0.08
+     ],
+     "to": "blue.rf"
+    }
+   ],
+   "view": {
+    "az": 75,
+    "el": 40
+   }
+  },
+  {
+   "title": "Lock full guard",
+   "cue": "Swing that leg around their back and cross your ankles. Squeeze your knees. You are back in closed guard.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.12
+     ],
+     "chest": [
+      0.36,
+      0,
+      0.26
+     ],
+     "bend": [
+      0.2,
+      0,
+      -0.1
+     ],
+     "front": [
+      -0.2,
+      0,
+      1
+     ],
+     "head": [
+      0.55,
+      0,
+      0.38
+     ],
+     "look": [
+      -1,
+      0,
+      0.6
+     ],
+     "lf": [
+      -0.62,
+      0.05,
+      0.38
+     ],
+     "rf": [
+      -0.62,
+      -0.05,
+      0.42
+     ],
+     "lk": [
+      -0.15,
+      -0.7,
+      0.5
+     ],
+     "rk": [
+      -0.15,
+      0.7,
+      0.5
+     ],
+     "lt": [
+      0,
+      1,
+      0.2
+     ],
+     "rt": [
+      0,
+      -1,
+      0.2
+     ],
+     "lh": [
+      -0.06,
+      -0.14,
+      0.26
+     ],
+     "le": [
+      0.15,
+      -0.4,
+      0.3
+     ],
+     "rh": [
+      -0.06,
+      0.14,
+      0.26
+     ],
+     "re": [
+      0.15,
+      0.4,
+      0.3
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.44,
+      0,
+      0.3
+     ],
+     "chest": [
+      -0.27,
+      0,
+      0.69
+     ],
+     "front": [
+      1,
+      0,
+      -0.3
+     ],
+     "look": [
+      1,
+      0,
+      -0.4
+     ],
+     "lk": [
+      0.3,
+      0.3,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      -0.3,
+      0.05
+     ],
+     "lf": [
+      -0.66,
+      0.16,
+      0.06
+     ],
+     "rf": [
+      -0.66,
+      -0.16,
+      0.06
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "lh": [
+      -0.08,
+      0.12,
+      0.22
+     ],
+     "le": [
+      -0.3,
+      0.35,
+      0.35
+     ],
+     "rh": [
+      -0.08,
+      -0.12,
+      0.22
+     ],
+     "re": [
+      -0.3,
+      -0.35,
+      0.35
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lf",
+     "label": "Ankles crossed behind their back"
+    },
+    {
+     "at": "blue.lk",
+     "label": "Knees squeeze their sides"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Lying flat on your back.",
+   "fix": "Turn on your side, facing them. Flat is almost passed."
+  },
+  {
+   "wrong": "No underhook and no knee shield.",
+   "fix": "Get one of the two right away."
+  },
+  {
+   "wrong": "Your head on the mat, turned away from them.",
+   "fix": "Keep your head inside, close to their chest."
+  }
+ ],
+ "cues": [
+  "On your side.",
+  "Underhook or knee shield.",
+  "Head inside."
+ ],
+ "quiz": [
+  {
+   "question": "In half guard on the bottom, how should you lie?",
+   "choices": [
+    "On your side, facing them",
+    "Flat on your back",
+    "On your belly"
+   ],
+   "answer": 0,
+   "explain": "On your back they can crossface you and pass."
+  },
+  {
+   "question": "You cannot get the underhook. What can you use instead?",
+   "choices": [
+    "Let go of their leg",
+    "A knee shield across their belly",
+    "Push their face with straight arms"
+   ],
+   "answer": 1,
+   "explain": "The knee shield keeps them away so you can make space."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "Your partner is on top and you have one of their legs trapped. What do you do?",
+  "a": [
+   "Turn on your side, facing them.",
+   "Get an underhook, or put a knee shield across them.",
+   "Block the crossface.",
+   "Shrimp away and lock full guard again."
+  ]
+ },
+ "practice": "Start in half guard with a partner on top. Turn on your side, get the underhook or knee shield, and get back to closed guard. Do it 5 times on each side.",
+ "sources": [
+  "https://bjjfanatics.com/blogs/news/knee-shield-basics-with-bernardo-faria",
+  "https://letsroll.co/blog/half-guard-for-beginners"
+ ],
+ "video": {
+  "title": "Knee Shield Half Guard Basics",
+  "url": "https://youtube.com/watch?v=q_ND-09HiWg"
+ }
+}

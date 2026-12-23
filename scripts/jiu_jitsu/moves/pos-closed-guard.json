@@ -1,0 +1,402 @@
+{
+ "id": "pos-closed-guard",
+ "title": "Closed Guard",
+ "situation": "You are on your back with your legs wrapped around your partner.",
+ "when": "Closed guard is a good spot for the person on the bottom. Your legs hold your partner, so you can attack and sweep. Nobody scores points here.",
+ "view": {
+  "az": -100,
+  "el": 30
+ },
+ "steps": [
+  {
+   "title": "Top: sit tall",
+   "cue": "The top person's first job is posture: sit up tall, head up, elbows in, hands on your belly. Only then do they try to open your legs.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.25,
+      0,
+      0.3
+     ],
+     "chest": [
+      0.15,
+      0,
+      0.15
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.4,
+      0,
+      0.33
+     ],
+     "look": [
+      -0.7,
+      0,
+      0.7
+     ],
+     "lf": [
+      -0.64,
+      0.07,
+      0.42
+     ],
+     "lk": [
+      -0.45,
+      -0.7,
+      0.6
+     ],
+     "rf": [
+      -0.64,
+      -0.05,
+      0.46
+     ],
+     "rk": [
+      -0.45,
+      0.7,
+      0.6
+     ],
+     "lt": [
+      0,
+      1,
+      0.2
+     ],
+     "rt": [
+      0,
+      -1,
+      0.2
+     ],
+     "lh": [
+      -0.15,
+      -0.12,
+      0.4
+     ],
+     "le": [
+      0.1,
+      -0.4,
+      0.1
+     ],
+     "rh": [
+      -0.15,
+      0.12,
+      0.4
+     ],
+     "re": [
+      0.1,
+      0.4,
+      0.1
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.47,
+      0,
+      0.3
+     ],
+     "chest": [
+      -0.37,
+      0,
+      0.72
+     ],
+     "front": [
+      1,
+      0,
+      0.2
+     ],
+     "look": [
+      1,
+      0,
+      -0.1
+     ],
+     "lk": [
+      -0.22,
+      0.24,
+      0.07
+     ],
+     "lf": [
+      -0.57,
+      0.2,
+      0.13
+     ],
+     "rk": [
+      -0.22,
+      -0.24,
+      0.07
+     ],
+     "rf": [
+      -0.57,
+      -0.2,
+      0.13
+     ],
+     "lt": [
+      0.3,
+      0,
+      -1
+     ],
+     "rt": [
+      0.3,
+      0,
+      -1
+     ],
+     "lh": [
+      -0.1,
+      0.1,
+      0.36
+     ],
+     "le": [
+      -0.3,
+      0.35,
+      0.3
+     ],
+     "rh": [
+      -0.1,
+      -0.1,
+      0.36
+     ],
+     "re": [
+      -0.3,
+      -0.35,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "red.head",
+     "label": "Head up, back straight"
+    },
+    {
+     "at": "red.rh",
+     "label": "Hands on the belly, elbows in"
+    },
+    {
+     "at": "red.rk",
+     "label": "Knees wide, close to your hips"
+    }
+   ]
+  },
+  {
+   "title": "Bottom: break posture",
+   "cue": "Your first job: pull them down. Keep your ankles crossed, pull your knees toward your chest, and grab their sleeves.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.25,
+      0,
+      0.3
+     ],
+     "chest": [
+      0.15,
+      0,
+      0.15
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.4,
+      0,
+      0.33
+     ],
+     "look": [
+      -0.7,
+      0,
+      0.7
+     ],
+     "lf": [
+      -0.64,
+      0.07,
+      0.42
+     ],
+     "lk": [
+      -0.45,
+      -0.7,
+      0.6
+     ],
+     "rf": [
+      -0.64,
+      -0.05,
+      0.46
+     ],
+     "rk": [
+      -0.45,
+      0.7,
+      0.6
+     ],
+     "lt": [
+      0,
+      1,
+      0.2
+     ],
+     "rt": [
+      0,
+      -1,
+      0.2
+     ],
+     "lh": [
+      -0.15,
+      -0.12,
+      0.4
+     ],
+     "le": [
+      0.1,
+      -0.4,
+      0.1
+     ],
+     "rh": [
+      -0.15,
+      0.12,
+      0.4
+     ],
+     "re": [
+      0.1,
+      0.4,
+      0.1
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.47,
+      0,
+      0.3
+     ],
+     "chest": [
+      -0.37,
+      0,
+      0.72
+     ],
+     "front": [
+      1,
+      0,
+      0.2
+     ],
+     "look": [
+      1,
+      0,
+      -0.1
+     ],
+     "lk": [
+      -0.22,
+      0.24,
+      0.07
+     ],
+     "lf": [
+      -0.57,
+      0.2,
+      0.13
+     ],
+     "rk": [
+      -0.22,
+      -0.24,
+      0.07
+     ],
+     "rf": [
+      -0.57,
+      -0.2,
+      0.13
+     ],
+     "lt": [
+      0.3,
+      0,
+      -1
+     ],
+     "rt": [
+      0.3,
+      0,
+      -1
+     ],
+     "lh": [
+      -0.1,
+      0.1,
+      0.36
+     ],
+     "le": [
+      -0.3,
+      0.35,
+      0.3
+     ],
+     "rh": [
+      -0.1,
+      -0.1,
+      0.36
+     ],
+     "re": [
+      -0.3,
+      -0.35,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lf",
+     "label": "Ankles crossed behind their back"
+    },
+    {
+     "at": "blue.lk",
+     "label": "Knees squeeze and pull them in"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Grab a sleeve or wrist"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Opening your ankles so they can sit up and get away.",
+   "fix": "Keep your ankles crossed and pull with your knees."
+  },
+  {
+   "wrong": "Lying flat and letting them sit tall.",
+   "fix": "Pull them down to break their posture and grab a sleeve."
+  }
+ ],
+ "cues": [
+  "Ankles crossed.",
+  "Knees pull, break the posture.",
+  "Top: sit tall, elbows in."
+ ],
+ "quiz": [
+  {
+   "question": "In closed guard, where are your ankles?",
+   "choices": [
+    "Crossed behind your partner's back",
+    "Flat on the mat",
+    "On your partner's chest"
+   ],
+   "answer": 0,
+   "explain": "Crossed ankles behind their back keep your partner trapped."
+  },
+  {
+   "question": "Your partner is in your closed guard. What is your first job?",
+   "choices": [
+    "Let go with your legs",
+    "Lie still and rest",
+    "Pull them down to break their posture"
+   ],
+   "answer": 2,
+   "explain": "Bent over, they cannot pass, and you can attack."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are blue. What position is this? What is your first job?",
+  "a": [
+   "Closed guard. You are on the bottom, and that is a good spot.",
+   "Break their posture: pull them down with your knees.",
+   "Grab a sleeve."
+  ]
+ },
+ "practice": "With a partner in your closed guard, pull them down with your knees and let them sit back up, slowly, 10 times.",
+ "sources": [
+  "https://gymdesk.com/blog/jiu-jitsu-point-system",
+  "https://en.wikipedia.org/wiki/Guard_(grappling)",
+  "https://jitsuiq.com/positions/guard/postured-guard.html"
+ ]
+}

@@ -1,0 +1,435 @@
+{
+ "id": "concept-on-your-side",
+ "title": "Get On Your Side",
+ "situation": "Someone is holding you in side control.",
+ "when": "On the bottom, flat on your back is the worst spot. Turning onto your side, facing your partner, lets your frames and shrimp work.",
+ "view": {
+  "az": -100,
+  "el": 35
+ },
+ "steps": [
+  {
+   "title": "Not like this",
+   "cue": "Flat on your back with your arms out and legs straight. Your partner can pin you and grab your arms.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      -0.03,
+      0.17
+     ],
+     "look": [
+      0,
+      0,
+      1
+     ],
+     "lf": [
+      -0.68,
+      -0.2,
+      0.05
+     ],
+     "lk": [
+      -0.3,
+      -0.2,
+      0.4
+     ],
+     "lt": [
+      -0.2,
+      0,
+      1
+     ],
+     "rf": [
+      -0.68,
+      0.18,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      0.18,
+      0.4
+     ],
+     "rt": [
+      -0.2,
+      0,
+      1
+     ],
+     "lh": [
+      0.55,
+      -0.56,
+      0.05
+     ],
+     "le": [
+      0.45,
+      -0.4,
+      0.05
+     ],
+     "rh": [
+      0.86,
+      0.24,
+      0.05
+     ],
+     "re": [
+      0.65,
+      0.3,
+      0.05
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.2,
+      0.38,
+      0.33
+     ],
+     "chest": [
+      0.45,
+      -0.05,
+      0.43
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      0.43,
+      -0.45,
+      0.5
+     ],
+     "look": [
+      0,
+      -0.5,
+      -0.8
+     ],
+     "lk": [
+      0.55,
+      0.24,
+      0.06
+     ],
+     "lf": [
+      0.6,
+      0.6,
+      0.06
+     ],
+     "lt": [
+      0,
+      -1,
+      -0.3
+     ],
+     "rk": [
+      -0.09,
+      0.22,
+      0.06
+     ],
+     "rf": [
+      -0.14,
+      0.58,
+      0.06
+     ],
+     "rt": [
+      0,
+      -1,
+      -0.3
+     ],
+     "lh": [
+      0.52,
+      -0.29,
+      0.08
+     ],
+     "le": [
+      0.7,
+      0.1,
+      0.25
+     ],
+     "rh": [
+      0.16,
+      -0.3,
+      0.1
+     ],
+     "re": [
+      0.05,
+      -0.1,
+      0.4
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.hips",
+     "label": "Flat on your back"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Arm out: easy to grab"
+    },
+    {
+     "at": "blue.lf",
+     "label": "Legs straight: you cannot push"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0.05,
+      -0.14,
+      0.2
+     ],
+     "via": [
+      0.05,
+      -0.26,
+      0.46
+     ],
+     "to": [
+      0.05,
+      0.06,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Like this",
+   "cue": "Turn onto your side, facing them. Forearms frame their neck and hip. Knees bent, feet ready. Now you can shrimp.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      -0.05,
+      0.15
+     ],
+     "chest": [
+      0.42,
+      -0.05,
+      0.19
+     ],
+     "front": [
+      0,
+      0.85,
+      0.5
+     ],
+     "head": [
+      0.62,
+      -0.03,
+      0.22
+     ],
+     "look": [
+      0,
+      0.8,
+      0.5
+     ],
+     "lf": [
+      -0.46,
+      -0.08,
+      0.15
+     ],
+     "lk": [
+      -0.25,
+      0.35,
+      0.22
+     ],
+     "lt": [
+      -1,
+      0.2,
+      0
+     ],
+     "rf": [
+      -0.45,
+      -0.05,
+      0.05
+     ],
+     "rk": [
+      -0.2,
+      0.3,
+      0.05
+     ],
+     "rt": [
+      -1,
+      0.2,
+      0
+     ],
+     "lh": [
+      0.53,
+      -0.2,
+      0.36
+     ],
+     "le": [
+      0.5,
+      -0.38,
+      0.12
+     ],
+     "rh": [
+      0.06,
+      0.28,
+      0.27
+     ],
+     "re": [
+      0.2,
+      0.25,
+      -0.1
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.2,
+      0.38,
+      0.33
+     ],
+     "chest": [
+      0.45,
+      -0.05,
+      0.43
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      0.43,
+      -0.45,
+      0.5
+     ],
+     "look": [
+      0,
+      -0.5,
+      -0.8
+     ],
+     "lk": [
+      0.55,
+      0.24,
+      0.06
+     ],
+     "lf": [
+      0.6,
+      0.6,
+      0.06
+     ],
+     "lt": [
+      0,
+      -1,
+      -0.3
+     ],
+     "rk": [
+      -0.09,
+      0.22,
+      0.06
+     ],
+     "rf": [
+      -0.14,
+      0.58,
+      0.06
+     ],
+     "rt": [
+      0,
+      -1,
+      -0.3
+     ],
+     "lh": [
+      0.52,
+      -0.29,
+      0.08
+     ],
+     "le": [
+      0.7,
+      0.1,
+      0.25
+     ],
+     "rh": [
+      0.16,
+      -0.3,
+      0.1
+     ],
+     "re": [
+      0.05,
+      -0.1,
+      0.4
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.hips",
+     "label": "On your side, facing them"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Forearm on their neck"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Forearm on their hip"
+    },
+    {
+     "at": "blue.rk",
+     "label": "Knees bent"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Lying flat and waiting.",
+   "fix": "Turn onto your side right away."
+  },
+  {
+   "wrong": "Turning away from your partner.",
+   "fix": "Face them, so your frames and knees can work."
+  }
+ ],
+ "cues": [
+  "Never flat.",
+  "Get on your side.",
+  "Face your partner."
+ ],
+ "quiz": [
+  {
+   "question": "On the bottom of side control, which way should you be?",
+   "choices": [
+    "Flat on your back",
+    "On your side, facing them",
+    "Face down"
+   ],
+   "answer": 1,
+   "explain": "On your side, your frames and hips can work."
+  },
+  {
+   "question": "Why turn onto your side?",
+   "choices": [
+    "To take a nap",
+    "To make them heavier",
+    "So your frames and shrimp can work"
+   ],
+   "answer": 2,
+   "explain": "Flat on your back, you cannot move your hips away."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are flat under side control like this. What do you change?",
+  "a": [
+   "Turn onto your side, facing them.",
+   "Forearm frames on their neck and hip.",
+   "Knees bent, ready to shrimp."
+  ]
+ },
+ "practice": "With a partner in side control, go from flat to on your side with frames, slowly, 10 times.",
+ "sources": [
+  "https://evolve-mma.com/blog/bjj-101-side-control/",
+  "https://evolve-mma.com/blog/3-reasons-why-having-a-strong-half-guard-in-bjj-is-a-must/",
+  "https://www.grapplearts.com/base-posture-structure-3-important-concepts-bjj/"
+ ]
+}

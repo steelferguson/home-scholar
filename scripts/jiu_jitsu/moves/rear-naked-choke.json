@@ -1,0 +1,782 @@
+{
+ "id": "rear-naked-choke",
+ "title": "Rear Naked Choke",
+ "situation": "I am behind my partner with both hooks in.",
+ "when": "Use it when you have their back with both hooks in and a seatbelt grip. It squeezes the sides of the neck, so it is held only until they tap.",
+ "view": {
+  "az": -38,
+  "el": 10
+ },
+ "steps": [
+  {
+   "title": "Seatbelt and hooks",
+   "cue": "Chest on their back. One arm over their shoulder, one under their armpit, hands together. Heels inside their thighs, feet never crossed.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.2,
+      0,
+      0.12
+     ],
+     "chest": [
+      -0.09,
+      0,
+      0.53
+     ],
+     "front": [
+      1,
+      0,
+      0.1
+     ],
+     "head": [
+      -0.08,
+      -0.32,
+      0.74
+     ],
+     "look": [
+      1,
+      0.3,
+      -0.1
+     ],
+     "lf": [
+      0.18,
+      0.12,
+      0.22
+     ],
+     "lk": [
+      0,
+      0.45,
+      0.45
+     ],
+     "rf": [
+      0.18,
+      -0.12,
+      0.22
+     ],
+     "rk": [
+      0,
+      -0.45,
+      0.45
+     ],
+     "lt": [
+      0.3,
+      -1,
+      0.2
+     ],
+     "rt": [
+      0.3,
+      1,
+      0.2
+     ],
+     "rh": [
+      0.12,
+      0.04,
+      0.42
+     ],
+     "re": [
+      -0.05,
+      -0.3,
+      0.75
+     ],
+     "lh": [
+      0.12,
+      0.08,
+      0.38
+     ],
+     "le": [
+      0,
+      0.35,
+      0.25
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.1,
+      0,
+      0.12
+     ],
+     "chest": [
+      0,
+      0,
+      0.52
+     ],
+     "front": [
+      1,
+      0,
+      0.2
+     ],
+     "head": [
+      0.06,
+      0,
+      0.75
+     ],
+     "look": [
+      1,
+      0,
+      -0.2
+     ],
+     "lf": [
+      0.55,
+      0.22,
+      0.05
+     ],
+     "lk": [
+      0.35,
+      0.55,
+      0.5
+     ],
+     "rf": [
+      0.55,
+      -0.22,
+      0.05
+     ],
+     "rk": [
+      0.35,
+      -0.55,
+      0.5
+     ],
+     "lt": [
+      1,
+      0.1,
+      0
+     ],
+     "rt": [
+      1,
+      -0.1,
+      0
+     ],
+     "lh": [
+      0.18,
+      0.32,
+      0.05
+     ],
+     "le": [
+      0,
+      0.45,
+      0.3
+     ],
+     "rh": [
+      0.18,
+      -0.32,
+      0.05
+     ],
+     "re": [
+      0,
+      -0.45,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.re",
+     "label": "Choking arm goes over their shoulder"
+    },
+    {
+     "at": "blue.le",
+     "label": "Other arm goes under their armpit"
+    },
+    {
+     "at": "blue.rf",
+     "label": "Heels hooked inside their thighs, feet not crossed"
+    },
+    {
+     "at": "blue.head",
+     "label": "Ear to ear, on the choking arm side"
+    }
+   ]
+  },
+  {
+   "title": "Arm around the neck",
+   "cue": "Slide your top arm around their neck. Your elbow goes right under their chin, and your hand reaches to their other shoulder.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.2,
+      0,
+      0.12
+     ],
+     "chest": [
+      -0.09,
+      0,
+      0.53
+     ],
+     "front": [
+      1,
+      0,
+      0.1
+     ],
+     "head": [
+      -0.08,
+      -0.32,
+      0.74
+     ],
+     "look": [
+      1,
+      0.3,
+      -0.1
+     ],
+     "lf": [
+      0.18,
+      0.12,
+      0.22
+     ],
+     "lk": [
+      0,
+      0.45,
+      0.45
+     ],
+     "rf": [
+      0.18,
+      -0.12,
+      0.22
+     ],
+     "rk": [
+      0,
+      -0.45,
+      0.45
+     ],
+     "lt": [
+      0.3,
+      -1,
+      0.2
+     ],
+     "rt": [
+      0.3,
+      1,
+      0.2
+     ],
+     "rh": [
+      0,
+      0.2,
+      0.6
+     ],
+     "re": [
+      0.3,
+      -0.04,
+      0.56
+     ],
+     "lh": [
+      0.12,
+      0.08,
+      0.38
+     ],
+     "le": [
+      0,
+      0.35,
+      0.25
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.1,
+      0,
+      0.12
+     ],
+     "chest": [
+      0,
+      0,
+      0.52
+     ],
+     "front": [
+      1,
+      0,
+      0.2
+     ],
+     "head": [
+      0.06,
+      0,
+      0.75
+     ],
+     "look": [
+      1,
+      0,
+      -0.2
+     ],
+     "lf": [
+      0.55,
+      0.22,
+      0.05
+     ],
+     "lk": [
+      0.35,
+      0.55,
+      0.5
+     ],
+     "rf": [
+      0.55,
+      -0.22,
+      0.05
+     ],
+     "rk": [
+      0.35,
+      -0.55,
+      0.5
+     ],
+     "lt": [
+      1,
+      0.1,
+      0
+     ],
+     "rt": [
+      1,
+      -0.1,
+      0
+     ],
+     "lh": [
+      0.18,
+      0.32,
+      0.05
+     ],
+     "le": [
+      0,
+      0.45,
+      0.3
+     ],
+     "rh": [
+      0.18,
+      -0.32,
+      0.05
+     ],
+     "re": [
+      0,
+      -0.45,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.re",
+     "label": "Elbow under their chin, not on the throat"
+    }
+   ]
+  },
+  {
+   "title": "Biceps and head",
+   "cue": "Grab your other biceps with that hand. Put your free hand on the back of their head.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.2,
+      0,
+      0.12
+     ],
+     "chest": [
+      -0.09,
+      0,
+      0.53
+     ],
+     "front": [
+      1,
+      0,
+      0.1
+     ],
+     "head": [
+      -0.08,
+      -0.32,
+      0.74
+     ],
+     "look": [
+      1,
+      0.3,
+      -0.1
+     ],
+     "lf": [
+      0.18,
+      0.12,
+      0.22
+     ],
+     "lk": [
+      0,
+      0.45,
+      0.45
+     ],
+     "rf": [
+      0.18,
+      -0.12,
+      0.22
+     ],
+     "rk": [
+      0,
+      -0.45,
+      0.45
+     ],
+     "lt": [
+      0.3,
+      -1,
+      0.2
+     ],
+     "rt": [
+      0.3,
+      1,
+      0.2
+     ],
+     "rh": [
+      -0.07,
+      0.17,
+      0.63
+     ],
+     "re": [
+      0.3,
+      -0.04,
+      0.56
+     ],
+     "lh": [
+      -0.07,
+      0.04,
+      0.79
+     ],
+     "le": [
+      -0.12,
+      0.35,
+      1
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.1,
+      0,
+      0.12
+     ],
+     "chest": [
+      0,
+      0,
+      0.52
+     ],
+     "front": [
+      1,
+      0,
+      0.2
+     ],
+     "head": [
+      0.06,
+      0,
+      0.75
+     ],
+     "look": [
+      1,
+      0,
+      -0.2
+     ],
+     "lf": [
+      0.55,
+      0.22,
+      0.05
+     ],
+     "lk": [
+      0.35,
+      0.55,
+      0.5
+     ],
+     "rf": [
+      0.55,
+      -0.22,
+      0.05
+     ],
+     "rk": [
+      0.35,
+      -0.55,
+      0.5
+     ],
+     "lt": [
+      1,
+      0.1,
+      0
+     ],
+     "rt": [
+      1,
+      -0.1,
+      0
+     ],
+     "lh": [
+      0.18,
+      0.32,
+      0.05
+     ],
+     "le": [
+      0,
+      0.45,
+      0.3
+     ],
+     "rh": [
+      0.18,
+      -0.32,
+      0.05
+     ],
+     "re": [
+      0,
+      -0.45,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rh",
+     "label": "This hand grabs your other biceps"
+    },
+    {
+     "at": "blue.le",
+     "label": "Free hand goes on the back of their head"
+    },
+    {
+     "at": "blue.re",
+     "label": "Elbow still under the chin"
+    }
+   ],
+   "view": {
+    "az": 0,
+    "el": 45
+   },
+   "zoom": {
+    "at": [
+     0,
+     0.05,
+     0.68
+    ],
+    "r": 0.35
+   }
+  },
+  {
+   "title": "Squeeze slowly",
+   "cue": "Bring your elbows together and squeeze slowly. Never pull their head back. Hold only until they tap, then let go right away.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.2,
+      0,
+      0.12
+     ],
+     "chest": [
+      -0.1,
+      0,
+      0.53
+     ],
+     "front": [
+      1,
+      0,
+      0.1
+     ],
+     "head": [
+      -0.08,
+      -0.32,
+      0.74
+     ],
+     "look": [
+      1,
+      0.3,
+      -0.1
+     ],
+     "lf": [
+      0.18,
+      0.12,
+      0.22
+     ],
+     "lk": [
+      0,
+      0.45,
+      0.45
+     ],
+     "rf": [
+      0.18,
+      -0.12,
+      0.22
+     ],
+     "rk": [
+      0,
+      -0.45,
+      0.45
+     ],
+     "lt": [
+      0.3,
+      -1,
+      0.2
+     ],
+     "rt": [
+      0.3,
+      1,
+      0.2
+     ],
+     "rh": [
+      -0.08,
+      0.15,
+      0.63
+     ],
+     "re": [
+      0.3,
+      -0.04,
+      0.56
+     ],
+     "lh": [
+      -0.06,
+      0.04,
+      0.78
+     ],
+     "le": [
+      -0.12,
+      0.35,
+      1
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.1,
+      0,
+      0.12
+     ],
+     "chest": [
+      0,
+      0,
+      0.52
+     ],
+     "front": [
+      1,
+      0,
+      0.2
+     ],
+     "head": [
+      0.06,
+      0,
+      0.75
+     ],
+     "look": [
+      1,
+      0,
+      -0.2
+     ],
+     "lf": [
+      0.55,
+      0.22,
+      0.05
+     ],
+     "lk": [
+      0.35,
+      0.55,
+      0.5
+     ],
+     "rf": [
+      0.55,
+      -0.22,
+      0.05
+     ],
+     "rk": [
+      0.35,
+      -0.55,
+      0.5
+     ],
+     "lt": [
+      1,
+      0.1,
+      0
+     ],
+     "rt": [
+      1,
+      -0.1,
+      0
+     ],
+     "lh": [
+      0.18,
+      0.32,
+      0.05
+     ],
+     "le": [
+      0,
+      0.45,
+      0.3
+     ],
+     "rh": [
+      0.3,
+      -0.3,
+      0.14
+     ],
+     "re": [
+      0.1,
+      -0.5,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": [
+      0.06,
+      -0.1,
+      0.59
+     ],
+     "label": "The squeeze is on the sides of their neck"
+    },
+    {
+     "at": "blue.le",
+     "label": "Elbows come together like scissors"
+    },
+    {
+     "at": "red.lh",
+     "label": "They tap: let go right away"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Your forearm presses on the front of their throat.",
+   "fix": "Elbow under the chin. Your arm squeezes the sides of the neck."
+  },
+  {
+   "wrong": "Leaning back and cranking their head.",
+   "fix": "Squeeze by bringing your elbows together, slowly. Never pull the head or neck back."
+  },
+  {
+   "wrong": "Holding on after they tap.",
+   "fix": "Your partner taps early. Hold a choke only until they tap, then let go at once. Only practice it in class with a coach watching."
+  }
+ ],
+ "cues": [
+  "Control first: seatbelt, hooks, ear to ear.",
+  "Elbow under the chin.",
+  "Squeeze slowly, let go at the tap."
+ ],
+ "quiz": [
+  {
+   "question": "Where does your choking elbow go?",
+   "choices": [
+    "On their shoulder",
+    "Right under their chin",
+    "Across the front of their throat"
+   ],
+   "answer": 1,
+   "explain": "The elbow sits under the chin so your arm squeezes the sides of the neck."
+  },
+  {
+   "question": "How long do you hold a choke in practice?",
+   "choices": [
+    "Ten seconds",
+    "Until the coach says stop",
+    "Only until they tap"
+   ],
+   "answer": 2,
+   "explain": "Chokes are held only until the tap. Let go right away."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are behind them with both hooks in. What do you do?",
+  "a": [
+   "Seatbelt, hooks in, feet never crossed.",
+   "Top arm around the neck, elbow under the chin.",
+   "Hand to your biceps, other hand behind their head.",
+   "Squeeze slowly. Let go the moment they tap."
+  ]
+ },
+ "practice": "With a coach watching, take the back and set up the choke 5 times on a partner who is not fighting it, squeezing gently and letting go at the tap.",
+ "sources": [
+  "https://kidsprofessor.squarespace.com/rear-naked-choke",
+  "https://www.armywriter.com/TC3-25-150-combatives.pdf",
+  "https://www.grapplearts.com/how-to-finish-rear-naked-choke/",
+  "https://www.gracieuniversity.com/Pages/Public/Lesson.aspx?sh=2057&se=293"
+ ],
+ "video": {
+  "title": "Seatbelt Control, Taking the Back, Rear Naked Choke",
+  "url": "https://www.youtube.com/watch?v=N_rQ0kuir6E"
+ }
+}

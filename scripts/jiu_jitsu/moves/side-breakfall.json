@@ -1,0 +1,395 @@
+{
+ "id": "side-breakfall",
+ "title": "Side Breakfall",
+ "situation": "I am falling to one side.",
+ "when": "Use this when you get tipped or swept to the side. You land on the side of your body and slap the mat, so the fall does not hurt and your head stays safe.",
+ "view": {
+  "az": -120,
+  "el": 25
+ },
+ "steps": [
+  {
+   "title": "Squat low",
+   "cue": "Squat down low with your arms out in front. Here you will fall to your left.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.12,
+      0,
+      0.32
+     ],
+     "chest": [
+      0.02,
+      0,
+      0.72
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      0.12,
+      0,
+      0.88
+     ],
+     "look": [
+      1,
+      0,
+      -0.5
+     ],
+     "lh": [
+      0.35,
+      0.12,
+      0.55
+     ],
+     "le": [
+      0.15,
+      0.28,
+      0.4
+     ],
+     "rh": [
+      0.35,
+      -0.12,
+      0.55
+     ],
+     "re": [
+      0.15,
+      -0.28,
+      0.4
+     ],
+     "lf": [
+      0.05,
+      0.13,
+      0.05
+     ],
+     "lk": [
+      0.45,
+      0.22,
+      0.5
+     ],
+     "lt": [
+      1,
+      0.2,
+      0
+     ],
+     "rf": [
+      0.05,
+      -0.13,
+      0.05
+     ],
+     "rk": [
+      0.45,
+      -0.22,
+      0.5
+     ],
+     "rt": [
+      1,
+      -0.2,
+      0
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.hips",
+     "label": "Hips low, close to the mat"
+    },
+    {
+     "at": "blue.head",
+     "label": "Chin tucked"
+    }
+   ]
+  },
+  {
+   "title": "Leg slides across",
+   "cue": "Slide your left leg across in front of your right leg. Chin tucked, turn your head away from the fall.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.15,
+      0.04,
+      0.26
+     ],
+     "chest": [
+      -0.02,
+      0.1,
+      0.66
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      0.1,
+      0.04,
+      0.8
+     ],
+     "look": [
+      0.5,
+      -0.8,
+      -0.4
+     ],
+     "lh": [
+      0.2,
+      -0.1,
+      0.48
+     ],
+     "le": [
+      0.25,
+      0.15,
+      0.35
+     ],
+     "rh": [
+      0.12,
+      -0.08,
+      0.78
+     ],
+     "re": [
+      0.1,
+      -0.3,
+      0.55
+     ],
+     "lf": [
+      0.32,
+      -0.28,
+      0.06
+     ],
+     "lk": [
+      0.15,
+      0.0,
+      0.5
+     ],
+     "lt": [
+      0.6,
+      -0.5,
+      0.2
+     ],
+     "rf": [
+      0.05,
+      -0.13,
+      0.05
+     ],
+     "rk": [
+      0.45,
+      -0.3,
+      0.4
+     ],
+     "rt": [
+      1,
+      -0.2,
+      0
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lf",
+     "label": "Falling side leg slides across in front"
+    },
+    {
+     "at": "blue.head",
+     "label": "Chin tucked, head turned away from the fall"
+    },
+    {
+     "at": "blue.lh",
+     "label": "This arm gets ready to slap"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.1,
+      0.3,
+      0.3
+     ],
+     "to": [
+      -0.3,
+      0.55,
+      0.1
+     ],
+     "via": [
+      -0.25,
+      0.45,
+      0.28
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Land and slap",
+   "cue": "Land on the side of your hip and back. Slap the mat with that arm and breathe out.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.2,
+      0.15,
+      0.13
+     ],
+     "chest": [
+      -0.42,
+      0.52,
+      0.17
+     ],
+     "front": [
+      0.8,
+      0.45,
+      0.4
+     ],
+     "head": [
+      -0.46,
+      0.64,
+      0.33
+     ],
+     "look": [
+      0.6,
+      0,
+      0.8
+     ],
+     "lh": [
+      -0.56,
+      0.12,
+      0.04
+     ],
+     "le": [
+      -0.6,
+      0.3,
+      0.2
+     ],
+     "rh": [
+      -0.24,
+      0.62,
+      0.45
+     ],
+     "re": [
+      -0.28,
+      0.45,
+      0.3
+     ],
+     "lf": [
+      0.42,
+      -0.05,
+      0.07
+     ],
+     "lk": [
+      0.1,
+      0.05,
+      0.3
+     ],
+     "lt": [
+      1,
+      -0.2,
+      0.3
+     ],
+     "rf": [
+      0.15,
+      0.3,
+      0.05
+     ],
+     "rk": [
+      0.0,
+      0.25,
+      0.55
+     ],
+     "rt": [
+      1,
+      0.2,
+      0
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Arm straight, palm down, slap the mat at a slant"
+    },
+    {
+     "at": "blue.rf",
+     "label": "Top knee bent, foot flat on the mat"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Other hand up by your face"
+    },
+    {
+     "at": "blue.head",
+     "label": "Head stays off the mat"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.64,
+      0.1,
+      0.42
+     ],
+     "to": [
+      -0.57,
+      0.12,
+      0.09
+     ]
+    }
+   ],
+   "view": {
+    "az": -125,
+    "el": 62
+   }
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Putting your hand down to catch yourself.",
+   "fix": "The hand slaps, it does not catch. Catching can hurt your wrist or elbow."
+  },
+  {
+   "wrong": "Your head snaps down and hits the mat.",
+   "fix": "Tuck your chin and turn your head away from the side you fall to."
+  },
+  {
+   "wrong": "Holding your breath when you land.",
+   "fix": "Breathe out hard as you slap."
+  }
+ ],
+ "cues": [
+  "Slap, don't catch.",
+  "Chin tucked, breathe out."
+ ],
+ "quiz": [
+  {
+   "question": "You fall to your left side. Which arm slaps the mat?",
+   "choices": [
+    "Your right arm",
+    "Your left arm",
+    "Neither, put your hands on your head"
+   ],
+   "answer": 1,
+   "explain": "The arm on the side you fall to slaps the mat."
+  },
+  {
+   "question": "What does your hand do when it hits the mat?",
+   "choices": [
+    "Slaps the mat to spread the fall",
+    "Catches you with a stiff arm",
+    "Grabs the mat"
+   ],
+   "answer": 0,
+   "explain": "A slap spreads out the bump. A stiff arm can get hurt."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are getting tipped over to your left. How do you fall?",
+  "a": [
+   "Slide your left leg across in front.",
+   "Chin tucked, head turned away.",
+   "Land on your side and slap with your left arm.",
+   "Breathe out."
+  ]
+ },
+ "practice": "From a low squat, do 5 side breakfalls to the left and 5 to the right, slapping and breathing out each time.",
+ "sources": [
+  "https://kidsprofessor.squarespace.com/four-fundamentals",
+  "https://evolve-mma.com/blog/bjj-101-breakfalls/"
+ ]
+}

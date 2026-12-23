@@ -1,0 +1,813 @@
+{
+ "id": "kimura",
+ "title": "Kimura from Closed Guard",
+ "situation": "My partner is in my closed guard and puts a hand on the mat.",
+ "when": "Use it from closed guard when they post a hand on the mat beside you. It is a shoulder lock: the bent arm turns behind their back.",
+ "view": {
+  "az": 100,
+  "el": 40
+ },
+ "steps": [
+  {
+   "title": "Grab their wrist",
+   "cue": "They put a hand on the mat. Grab that wrist with the hand on the same side, fingers and thumb together like a hook.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      -0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      -0.62,
+      0,
+      0.18
+     ],
+     "look": [
+      0.6,
+      0.2,
+      1
+     ],
+     "lf": [
+      0.62,
+      0.06,
+      0.33
+     ],
+     "lk": [
+      0.25,
+      0.4,
+      0.45
+     ],
+     "rf": [
+      0.62,
+      -0.06,
+      0.36
+     ],
+     "rk": [
+      0.25,
+      -0.4,
+      0.45
+     ],
+     "lt": [
+      0,
+      -1,
+      0
+     ],
+     "rt": [
+      0,
+      1,
+      0
+     ],
+     "lh": [
+      -0.05,
+      0.3,
+      0.08
+     ],
+     "le": [
+      -0.3,
+      0.4,
+      0.05
+     ],
+     "rh": [
+      0,
+      -0.24,
+      0.28
+     ],
+     "re": [
+      -0.3,
+      -0.35,
+      0.1
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.4,
+      0,
+      0.33
+     ],
+     "chest": [
+      0.01,
+      0,
+      0.48
+     ],
+     "front": [
+      -0.4,
+      0,
+      -1
+     ],
+     "head": [
+      -0.2,
+      0,
+      0.5
+     ],
+     "look": [
+      -1,
+      0,
+      -0.6
+     ],
+     "lf": [
+      0.72,
+      -0.15,
+      0.05
+     ],
+     "lk": [
+      0.3,
+      -0.2,
+      0
+     ],
+     "rf": [
+      0.72,
+      0.15,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      0.2,
+      0.1
+     ],
+     "lt": [
+      1,
+      0,
+      -0.3
+     ],
+     "rt": [
+      1,
+      0,
+      -0.3
+     ],
+     "lh": [
+      0.05,
+      -0.25,
+      0.25
+     ],
+     "le": [
+      0.2,
+      -0.4,
+      0.3
+     ],
+     "rh": [
+      -0.05,
+      0.3,
+      0.04
+     ],
+     "re": [
+      0.2,
+      0.4,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "red.rh",
+     "label": "Their hand is posted on the mat"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Your hand grabs their wrist, no thumb wrap"
+    }
+   ]
+  },
+  {
+   "title": "Open and sit up",
+   "cue": "Open your legs, sit up on your other elbow, and angle your hips away from the wrist you hold.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.02,
+      -0.08,
+      0.11
+     ],
+     "chest": [
+      -0.34,
+      -0.025,
+      0.275
+     ],
+     "front": [
+      0.427,
+      0.096,
+      0.899
+     ],
+     "bend": [
+      -0.26,
+      -0.053,
+      0.173
+     ],
+     "head": [
+      -0.4,
+      0.05,
+      0.5
+     ],
+     "look": [
+      1,
+      0.5,
+      0.1
+     ],
+     "lf": [
+      0.5,
+      0.3,
+      0.06
+     ],
+     "lk": [
+      0.25,
+      0.35,
+      0.5
+     ],
+     "rf": [
+      0.55,
+      -0.3,
+      0.15
+     ],
+     "rk": [
+      0.25,
+      -0.4,
+      0.45
+     ],
+     "lh": [
+      -0.05,
+      0.3,
+      0.08
+     ],
+     "le": [
+      -0.3,
+      0.4,
+      0.05
+     ],
+     "rh": [
+      -0.42,
+      -0.3,
+      0.04
+     ],
+     "re": [
+      -0.55,
+      -0.25,
+      0.2
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.4,
+      0,
+      0.33
+     ],
+     "chest": [
+      0.01,
+      0,
+      0.48
+     ],
+     "front": [
+      -0.4,
+      0,
+      -1
+     ],
+     "head": [
+      -0.2,
+      0,
+      0.5
+     ],
+     "look": [
+      -1,
+      0,
+      -0.6
+     ],
+     "lf": [
+      0.72,
+      -0.15,
+      0.05
+     ],
+     "lk": [
+      0.3,
+      -0.2,
+      0
+     ],
+     "rf": [
+      0.72,
+      0.15,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      0.2,
+      0.1
+     ],
+     "lt": [
+      1,
+      0,
+      -0.3
+     ],
+     "rt": [
+      1,
+      0,
+      -0.3
+     ],
+     "lh": [
+      0.05,
+      -0.25,
+      0.25
+     ],
+     "le": [
+      0.2,
+      -0.4,
+      0.3
+     ],
+     "rh": [
+      -0.05,
+      0.3,
+      0.04
+     ],
+     "re": [
+      0.2,
+      0.4,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Keep holding their wrist"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Post on your other hand or elbow to sit up"
+    },
+    {
+     "at": "blue.hips",
+     "label": "Hips angle away from the wrist you hold"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0.02,
+      0.1,
+      0.14
+     ],
+     "to": "blue.hips"
+    }
+   ]
+  },
+  {
+   "title": "Grab your own wrist",
+   "cue": "Reach your free arm over their shoulder, under their elbow, and grab your own wrist. Bend their arm.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      -0.02,
+      0.11
+     ],
+     "chest": [
+      -0.21,
+      0.27,
+      0.34
+     ],
+     "front": [
+      0.627,
+      0.709,
+      -0.322
+     ],
+     "bend": [
+      -0.225,
+      0.025,
+      0.225
+     ],
+     "head": [
+      -0.5,
+      0.08,
+      0.45
+     ],
+     "look": [
+      0.6,
+      0.6,
+      -0.2
+     ],
+     "lf": [
+      0.5,
+      0.3,
+      0.06
+     ],
+     "lk": [
+      0.25,
+      0.35,
+      0.6
+     ],
+     "rf": [
+      0.55,
+      -0.3,
+      0.15
+     ],
+     "rk": [
+      0.25,
+      -0.4,
+      0.45
+     ],
+     "lt": [
+      1,
+      0.2,
+      0.3
+     ],
+     "lh": [
+      -0.16,
+      0.43,
+      0.15
+     ],
+     "le": [
+      -0.4,
+      0.4,
+      0
+     ],
+     "rh": [
+      -0.19,
+      0.4,
+      0.17
+     ],
+     "re": [
+      0.35,
+      0.42,
+      0.4
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.4,
+      0,
+      0.33
+     ],
+     "chest": [
+      0.01,
+      0.02,
+      0.46
+     ],
+     "front": [
+      -0.4,
+      0,
+      -1
+     ],
+     "head": [
+      -0.2,
+      0,
+      0.5
+     ],
+     "look": [
+      -1,
+      0,
+      -0.6
+     ],
+     "lf": [
+      0.72,
+      -0.15,
+      0.05
+     ],
+     "lk": [
+      0.3,
+      -0.2,
+      0
+     ],
+     "rf": [
+      0.72,
+      0.15,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      0.2,
+      0.1
+     ],
+     "lt": [
+      1,
+      0,
+      -0.3
+     ],
+     "rt": [
+      1,
+      0,
+      -0.3
+     ],
+     "lh": [
+      0.05,
+      -0.25,
+      0.25
+     ],
+     "le": [
+      0.2,
+      -0.4,
+      0.3
+     ],
+     "rh": [
+      -0.16,
+      0.43,
+      0.12
+     ],
+     "re": [
+      0.1,
+      0.7,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": [
+      -0.05,
+      0.31,
+      0.37
+     ],
+     "label": "Your arm reaches over their shoulder"
+    },
+    {
+     "at": "red.re",
+     "label": "Then under their bent elbow"
+    },
+    {
+     "at": "blue.rh",
+     "label": "This hand grabs your own wrist"
+    }
+   ],
+   "view": {
+    "az": 110,
+    "el": 55
+   },
+   "zoom": {
+    "at": [
+     -0.06,
+     0.33,
+     0.36
+    ],
+    "r": 0.42
+   }
+  },
+  {
+   "title": "Knuckles to spine, slowly",
+   "cue": "Lie back, slide your hips toward the grip, leg over their back. Slowly turn their knuckles toward their spine. Stop at the tap.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.1,
+      0.18,
+      0.11
+     ],
+     "chest": [
+      -0.22,
+      0.3,
+      0.25
+     ],
+     "front": [
+      0.481,
+      0.746,
+      0.461
+     ],
+     "bend": [
+      -0.11,
+      0.16,
+      0.18
+     ],
+     "head": [
+      -0.48,
+      0.33,
+      0.32
+     ],
+     "look": [
+      0.6,
+      0.7,
+      0.6
+     ],
+     "lf": [
+      0.48,
+      -0.02,
+      0.5
+     ],
+     "lk": [
+      0.2,
+      0.3,
+      0.8
+     ],
+     "lt": [
+      0,
+      -1,
+      0
+     ],
+     "rf": [
+      0.45,
+      -0.22,
+      0.06
+     ],
+     "rk": [
+      0.3,
+      -0.2,
+      0.45
+     ],
+     "lh": [
+      0.1,
+      0.43,
+      0.47
+     ],
+     "le": [
+      -0.3,
+      0.6,
+      -0.3
+     ],
+     "rh": [
+      0.06,
+      0.42,
+      0.43
+     ],
+     "re": [
+      0,
+      0.5,
+      0
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.42,
+      0.04,
+      0.34
+     ],
+     "chest": [
+      0,
+      0.08,
+      0.36
+     ],
+     "front": [
+      -0.4,
+      0,
+      -1
+     ],
+     "head": [
+      -0.2,
+      0.02,
+      0.26
+     ],
+     "look": [
+      -0.6,
+      -0.3,
+      -1
+     ],
+     "lf": [
+      0.72,
+      -0.15,
+      0.05
+     ],
+     "lk": [
+      0.3,
+      -0.2,
+      0
+     ],
+     "rf": [
+      0.72,
+      0.15,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      0.2,
+      0.1
+     ],
+     "lt": [
+      1,
+      0,
+      -0.3
+     ],
+     "rt": [
+      1,
+      0,
+      -0.3
+     ],
+     "lh": [
+      -0.15,
+      -0.22,
+      0.04
+     ],
+     "le": [
+      0.1,
+      -0.4,
+      0.3
+     ],
+     "rh": [
+      0.1,
+      0.42,
+      0.5
+     ],
+     "re": [
+      -0.15,
+      0.8,
+      0.25
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "red.rh",
+     "label": "Their knuckles move slowly toward their back"
+    },
+    {
+     "at": "red.rsh",
+     "label": "The pressure goes into their shoulder"
+    },
+    {
+     "at": "blue.lk",
+     "label": "Leg over their back so they cannot roll"
+    },
+    {
+     "at": "red.lh",
+     "label": "They tap: let go right away"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.12,
+      0.56,
+      0.2
+     ],
+     "to": [
+      0.06,
+      0.5,
+      0.56
+     ],
+     "via": [
+      -0.1,
+      0.62,
+      0.48
+     ]
+    }
+   ],
+   "view": {
+    "az": 250,
+    "el": 35
+   }
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Wrapping your thumbs, so the grip pops open.",
+   "fix": "Hook grips: thumb on the same side as your fingers."
+  },
+  {
+   "wrong": "Keeping your guard locked and reaching with arms only.",
+   "fix": "Open your legs and move your hips out first, then turn your whole body."
+  },
+  {
+   "wrong": "Cranking fast or trying it with a straight arm.",
+   "fix": "Bend the arm first, then turn it slowly. Your partner taps early, and you let go the instant they tap. Only in class with a coach."
+  }
+ ],
+ "cues": [
+  "Control the wrist first.",
+  "Hips out.",
+  "Knuckles to spine slowly, let go at the tap."
+ ],
+ "quiz": [
+  {
+   "question": "Before you reach over for the figure four, what do your legs do?",
+   "choices": [
+    "Squeeze the guard tighter",
+    "Stay locked behind their back",
+    "Open so your hips can slide out"
+   ],
+   "answer": 2,
+   "explain": "Open the guard first so you can move your hips and sit up."
+  },
+  {
+   "question": "When should your partner tap in the kimura?",
+   "choices": [
+    "As soon as they feel the pressure",
+    "Only when it really hurts",
+    "Never, they should escape"
+   ],
+   "answer": 0,
+   "explain": "Tap early, before it hurts. Kids joints bend a lot and can get hurt without warning."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "They are in your closed guard and put a hand on the mat. What do you do?",
+  "a": [
+   "Grab that wrist with your same side hand.",
+   "Open your guard, sit up, hips out.",
+   "Over the shoulder, under the elbow, grab your own wrist.",
+   "Turn the knuckles to their spine slowly. Let go when they tap."
+  ]
+ },
+ "practice": "With a coach watching, do 5 slow kimuras on each side from closed guard. Your partner taps as soon as they feel it.",
+ "sources": [
+  "https://kidsprofessor.squarespace.com/closed-guard-kimura",
+  "https://www.bjjee.com/articles/2-mistakes-most-people-make-with-the-kimura-how-to-fix-them/",
+  "https://www.gracieuniversity.com/Pages/Public/Course?se=293"
+ ],
+ "video": {
+  "title": "Kimura from Closed Guard by Roy Dean",
+  "url": "https://www.youtube.com/watch?v=7lQ8eiYh-5w"
+ }
+}

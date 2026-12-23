@@ -1,0 +1,850 @@
+{
+ "id": "guard-open-kneeling",
+ "title": "Opening the Closed Guard on Your Knees",
+ "situation": "I'm on my knees inside my partner's closed guard and I want to open it without standing.",
+ "when": "Use this kneeling break when you have good posture and do not want to stand. It pries their ankles apart so you can pass.",
+ "view": {
+  "az": -100,
+  "el": 28
+ },
+ "steps": [
+  {
+   "title": "Hands on the hips",
+   "cue": "Sit tall. Both hands grip their belt or hips and press down so they cannot sit up.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.34,
+      0,
+      0.3
+     ],
+     "chest": [
+      -0.31,
+      0,
+      0.72
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.29,
+      0,
+      1.1
+     ],
+     "look": [
+      1,
+      0,
+      0.05
+     ],
+     "lh": [
+      -0.06,
+      0.1,
+      0.36
+     ],
+     "le": [
+      -0.42,
+      0.24,
+      0.45
+     ],
+     "rh": [
+      -0.06,
+      -0.1,
+      0.36
+     ],
+     "re": [
+      -0.42,
+      -0.24,
+      0.45
+     ],
+     "lf": [
+      -0.5,
+      0.22,
+      0.1
+     ],
+     "lk": [
+      -0.1,
+      0.27,
+      0.01
+     ],
+     "lt": [
+      0.5,
+      0.05,
+      -0.62
+     ],
+     "rf": [
+      -0.5,
+      -0.22,
+      0.1
+     ],
+     "rk": [
+      -0.1,
+      -0.27,
+      0.01
+     ],
+     "rt": [
+      0.5,
+      -0.05,
+      -0.62
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.05,
+      0,
+      0.25
+     ],
+     "chest": [
+      0.36,
+      0,
+      0.2
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.58,
+      0,
+      0.3
+     ],
+     "look": [
+      -0.6,
+      0,
+      0.8
+     ],
+     "lf": [
+      -0.57,
+      0.06,
+      0.4
+     ],
+     "lk": [
+      -0.25,
+      -0.55,
+      0.3
+     ],
+     "lt": [
+      0,
+      1,
+      0
+     ],
+     "rf": [
+      -0.57,
+      -0.06,
+      0.36
+     ],
+     "rk": [
+      -0.25,
+      0.55,
+      0.3
+     ],
+     "rt": [
+      0,
+      -1,
+      0
+     ],
+     "lh": [
+      -0.12,
+      -0.13,
+      0.43
+     ],
+     "le": [
+      0.15,
+      -0.4,
+      0.25
+     ],
+     "rh": [
+      -0.12,
+      0.13,
+      0.43
+     ],
+     "re": [
+      0.15,
+      0.4,
+      0.25
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rh",
+     "label": "Both hands press their hips down"
+    },
+    {
+     "at": "blue.le",
+     "label": "Elbows in"
+    },
+    {
+     "at": "blue.head",
+     "label": "Head up, back straight"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.06,
+      -0.1,
+      0.5
+     ],
+     "to": [
+      -0.06,
+      -0.1,
+      0.38
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Knee to the tailbone",
+   "view": {
+    "az": -112,
+    "el": 42
+   },
+   "cue": "Walk one knee to the middle so it pushes into their tailbone.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.34,
+      -0.03,
+      0.3
+     ],
+     "chest": [
+      -0.31,
+      -0.02,
+      0.72
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.29,
+      -0.02,
+      1.1
+     ],
+     "look": [
+      1,
+      0,
+      0.05
+     ],
+     "lh": [
+      -0.06,
+      0.1,
+      0.36
+     ],
+     "le": [
+      -0.42,
+      0.24,
+      0.45
+     ],
+     "rh": [
+      -0.06,
+      -0.1,
+      0.36
+     ],
+     "re": [
+      -0.42,
+      -0.24,
+      0.45
+     ],
+     "lf": [
+      -0.44,
+      0.05,
+      0.1
+     ],
+     "lk": [
+      -0.07,
+      0.02,
+      0.01
+     ],
+     "lt": [
+      0.5,
+      -0.05,
+      -0.62
+     ],
+     "rf": [
+      -0.5,
+      -0.22,
+      0.1
+     ],
+     "rk": [
+      -0.1,
+      -0.27,
+      0.01
+     ],
+     "rt": [
+      0.5,
+      -0.05,
+      -0.62
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.05,
+      0,
+      0.25
+     ],
+     "chest": [
+      0.36,
+      0,
+      0.2
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.58,
+      0,
+      0.3
+     ],
+     "look": [
+      -0.6,
+      0,
+      0.8
+     ],
+     "lf": [
+      -0.57,
+      0.06,
+      0.4
+     ],
+     "lk": [
+      -0.25,
+      -0.55,
+      0.3
+     ],
+     "lt": [
+      0,
+      1,
+      0
+     ],
+     "rf": [
+      -0.57,
+      -0.06,
+      0.36
+     ],
+     "rk": [
+      -0.25,
+      0.55,
+      0.3
+     ],
+     "rt": [
+      0,
+      -1,
+      0
+     ],
+     "lh": [
+      -0.12,
+      -0.13,
+      0.43
+     ],
+     "le": [
+      0.15,
+      -0.4,
+      0.25
+     ],
+     "rh": [
+      -0.12,
+      0.13,
+      0.43
+     ],
+     "re": [
+      0.15,
+      0.4,
+      0.25
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lk",
+     "label": "This knee goes right under their tailbone"
+    },
+    {
+     "at": "blue.rk",
+     "label": "Other knee stays wide for now"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.08,
+      0.3,
+      0.08
+     ],
+     "to": [
+      -0.08,
+      0.07,
+      0.08
+     ]
+    }
+   ],
+   "ghost": "red",
+   "zoom": {
+    "at": [
+     -0.15,
+     0.0,
+     0.22
+    ],
+    "r": 0.4
+   }
+  },
+  {
+   "title": "Other knee back and out",
+   "view": {
+    "az": -112,
+    "el": 42
+   },
+   "cue": "Slide your other knee back and out wide, like the corner of a square. Press their thigh down with that hand.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.38,
+      -0.08,
+      0.28
+     ],
+     "chest": [
+      -0.34,
+      -0.06,
+      0.7
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.31,
+      -0.05,
+      1.08
+     ],
+     "look": [
+      1,
+      0,
+      0.05
+     ],
+     "lh": [
+      -0.06,
+      0.1,
+      0.36
+     ],
+     "le": [
+      -0.42,
+      0.24,
+      0.45
+     ],
+     "rh": [
+      -0.17,
+      -0.18,
+      0.37
+     ],
+     "re": [
+      -0.42,
+      -0.4,
+      0.42
+     ],
+     "lf": [
+      -0.44,
+      0.05,
+      0.1
+     ],
+     "lk": [
+      -0.07,
+      0.02,
+      0.01
+     ],
+     "lt": [
+      0.5,
+      -0.05,
+      -0.62
+     ],
+     "rf": [
+      -0.88,
+      -0.3,
+      0.1
+     ],
+     "rk": [
+      -0.55,
+      -0.42,
+      0.01
+     ],
+     "rt": [
+      0.47,
+      -0.16,
+      -0.62
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.05,
+      0,
+      0.25
+     ],
+     "chest": [
+      0.36,
+      0,
+      0.2
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.58,
+      0,
+      0.3
+     ],
+     "look": [
+      -0.6,
+      0,
+      0.8
+     ],
+     "lf": [
+      -0.57,
+      0.06,
+      0.4
+     ],
+     "lk": [
+      -0.25,
+      -0.55,
+      0.3
+     ],
+     "lt": [
+      0,
+      1,
+      0
+     ],
+     "rf": [
+      -0.57,
+      -0.06,
+      0.36
+     ],
+     "rk": [
+      -0.25,
+      0.55,
+      0.3
+     ],
+     "rt": [
+      0,
+      -1,
+      0
+     ],
+     "lh": [
+      -0.12,
+      -0.13,
+      0.43
+     ],
+     "le": [
+      0.15,
+      -0.4,
+      0.25
+     ],
+     "rh": [
+      -0.12,
+      0.13,
+      0.43
+     ],
+     "re": [
+      0.15,
+      0.4,
+      0.25
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rk",
+     "label": "Knee slides back and out"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Hand presses down on the inside of their thigh"
+    },
+    {
+     "at": "blue.lh",
+     "label": "This hand keeps their hips down"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.2,
+      -0.3,
+      0.08
+     ],
+     "to": [
+      -0.52,
+      -0.42,
+      0.08
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sit back to open",
+   "cue": "Sit your hips back until their feet come apart. Pull that hand out from between their legs right away.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.45,
+      -0.1,
+      0.26
+     ],
+     "chest": [
+      -0.41,
+      -0.08,
+      0.68
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.38,
+      -0.07,
+      1.06
+     ],
+     "look": [
+      1,
+      0,
+      0.05
+     ],
+     "lh": [
+      -0.1,
+      0.1,
+      0.35
+     ],
+     "le": [
+      -0.42,
+      0.24,
+      0.45
+     ],
+     "rh": [
+      -0.22,
+      -0.37,
+      0.43
+     ],
+     "re": [
+      -0.45,
+      -0.45,
+      0.5
+     ],
+     "lf": [
+      -0.5,
+      0.06,
+      0.1
+     ],
+     "lk": [
+      -0.13,
+      0.02,
+      0.01
+     ],
+     "lt": [
+      0.5,
+      -0.05,
+      -0.62
+     ],
+     "rf": [
+      -0.95,
+      -0.32,
+      0.1
+     ],
+     "rk": [
+      -0.62,
+      -0.43,
+      0.01
+     ],
+     "rt": [
+      0.47,
+      -0.16,
+      -0.62
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.08,
+      0,
+      0.23
+     ],
+     "chest": [
+      0.36,
+      0,
+      0.2
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.58,
+      0,
+      0.3
+     ],
+     "look": [
+      -0.6,
+      0,
+      0.8
+     ],
+     "lf": [
+      -0.45,
+      -0.62,
+      0.08
+     ],
+     "lk": [
+      -0.15,
+      -0.5,
+      0.6
+     ],
+     "lt": [
+      -0.2,
+      -0.3,
+      1
+     ],
+     "rf": [
+      -0.62,
+      0.14,
+      0.38
+     ],
+     "rk": [
+      -0.28,
+      0.6,
+      0.35
+     ],
+     "rt": [
+      0,
+      -1,
+      0
+     ],
+     "lh": [
+      -0.12,
+      -0.13,
+      0.43
+     ],
+     "le": [
+      0.15,
+      -0.4,
+      0.25
+     ],
+     "rh": [
+      -0.12,
+      0.13,
+      0.43
+     ],
+     "re": [
+      0.15,
+      0.4,
+      0.25
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.hips",
+     "label": "Sit back slowly"
+    },
+    {
+     "at": "red.lf",
+     "label": "Their feet come apart"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Hand comes out, on top of their knee"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.3,
+      -0.1,
+      0.3
+     ],
+     "to": [
+      -0.48,
+      -0.1,
+      0.26
+     ]
+    },
+    {
+     "from": [
+      -0.55,
+      -0.2,
+      0.32
+     ],
+     "to": [
+      -0.47,
+      -0.55,
+      0.12
+     ]
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Yanking their legs open with your arms.",
+   "fix": "Pry it open slowly with your knee and hips, not your strength."
+  },
+  {
+   "wrong": "Leaving your hand between their legs after the guard opens.",
+   "fix": "Pull it out right away, or they can catch an armbar or triangle."
+  },
+  {
+   "wrong": "Letting your posture break while you move your knees.",
+   "fix": "Stay tall with hands pinning their hips the whole time."
+  }
+ ],
+ "cues": [
+  "Knee to tailbone.",
+  "Other knee back and out.",
+  "Pry it, do not yank it."
+ ],
+ "quiz": [
+  {
+   "question": "In the kneeling guard break, where does your first knee go?",
+   "choices": [
+    "Into their tailbone, in the middle",
+    "Out wide by their shoulder",
+    "Up on their belly"
+   ],
+   "answer": 0,
+   "explain": "The knee in the tailbone is the corner your other leg pries against."
+  },
+  {
+   "question": "Their ankles just came apart and one hand is between their legs. What now?",
+   "choices": [
+    "Leave it there to hold their belt",
+    "Put it on the mat for balance",
+    "Pull it out right away"
+   ],
+   "answer": 2,
+   "explain": "One arm in and one arm out sets up a triangle choke."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You have good posture in their closed guard. How do you open it on your knees?",
+  "a": [
+   "Both hands press their hips down.",
+   "One knee into their tailbone.",
+   "Other knee back and out, then sit back.",
+   "Pull your hand out from between their legs."
+  ]
+ },
+ "practice": "With a partner holding closed guard, do the kneeling break slowly 8 times, then 8 times with the other knee in front.",
+ "sources": [
+  "https://evolve-mma.com/blog/the-beginners-guide-to-opening-the-guard-in-bjj/",
+  "https://www.grapplearts.com/breaking-closed-guard/",
+  "https://www.grapplearts.com/bjj-guard-posture-mistakes-thatll-get-killed-mats/"
+ ],
+ "video": {
+  "title": "2 Ways To Open Closed Guard All Beginners MUST KNOW",
+  "url": "https://www.youtube.com/watch?v=J2M6ciNTVnI"
+ }
+}

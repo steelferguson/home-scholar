@@ -1,0 +1,419 @@
+{
+ "id": "pos-back-mount",
+ "title": "Back Mount",
+ "situation": "Your partner is behind you with their legs hooked around you.",
+ "when": "Back mount is the most dangerous spot for the bottom person. The top person scores 4 points with both hooks in. Protect your neck first.",
+ "view": {
+  "az": -50,
+  "el": 38
+ },
+ "steps": [
+  {
+   "title": "Top: seatbelt and hooks",
+   "cue": "Chest glued to their back. One arm over the shoulder, one under the arm, hands together. Heels hook inside the thighs, feet not crossed.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.12
+     ],
+     "chest": [
+      -0.1,
+      0,
+      0.53
+     ],
+     "front": [
+      1,
+      0,
+      0.15
+     ],
+     "head": [
+      0.03,
+      0,
+      0.74
+     ],
+     "look": [
+      1,
+      0,
+      -0.45
+     ],
+     "lf": [
+      0.45,
+      0.45,
+      0.05
+     ],
+     "lk": [
+      0.25,
+      0.55,
+      0.4
+     ],
+     "rf": [
+      0.45,
+      -0.45,
+      0.05
+     ],
+     "rk": [
+      0.25,
+      -0.55,
+      0.4
+     ],
+     "lt": [
+      1,
+      0.2,
+      0
+     ],
+     "rt": [
+      1,
+      -0.2,
+      0
+     ],
+     "lh": [
+      0.04,
+      0.05,
+      0.42
+     ],
+     "le": [
+      0.1,
+      0.2,
+      0.2
+     ],
+     "rh": [
+      0.0,
+      -0.04,
+      0.46
+     ],
+     "re": [
+      0.05,
+      -0.24,
+      0.22
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.19,
+      0,
+      0.12
+     ],
+     "chest": [
+      -0.25,
+      0,
+      0.55
+     ],
+     "front": [
+      1,
+      0,
+      0.1
+     ],
+     "head": [
+      -0.17,
+      -0.24,
+      0.7
+     ],
+     "look": [
+      1,
+      -0.1,
+      -0.3
+     ],
+     "lf": [
+      0.2,
+      0.16,
+      0.1
+     ],
+     "lk": [
+      0.02,
+      0.42,
+      0.38
+     ],
+     "rf": [
+      0.2,
+      -0.16,
+      0.1
+     ],
+     "rk": [
+      0.02,
+      -0.42,
+      0.38
+     ],
+     "lt": [
+      0.3,
+      1,
+      0
+     ],
+     "rt": [
+      0.3,
+      -1,
+      0
+     ],
+     "rh": [
+      0.05,
+      0.08,
+      0.43
+     ],
+     "re": [
+      -0.08,
+      -0.34,
+      0.78
+     ],
+     "lh": [
+      0.05,
+      0.04,
+      0.4
+     ],
+     "le": [
+      -0.08,
+      0.3,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "red.rh",
+     "label": "Seatbelt: hands clasped on the chest"
+    },
+    {
+     "at": "red.re",
+     "label": "This arm goes over the shoulder"
+    },
+    {
+     "at": "red.lf",
+     "label": "Heel hooks inside the thigh"
+    },
+    {
+     "at": "red.head",
+     "label": "Head on the same side as the top arm"
+    }
+   ]
+  },
+  {
+   "title": "Bottom: protect the neck",
+   "cue": "Your job: chin down, two hands on the arm across your chest, and pull it down. Then work your back to the mat.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.12
+     ],
+     "chest": [
+      -0.1,
+      0,
+      0.53
+     ],
+     "front": [
+      1,
+      0,
+      0.15
+     ],
+     "head": [
+      0.03,
+      0,
+      0.74
+     ],
+     "look": [
+      1,
+      0,
+      -0.45
+     ],
+     "lf": [
+      0.45,
+      0.45,
+      0.05
+     ],
+     "lk": [
+      0.25,
+      0.55,
+      0.4
+     ],
+     "rf": [
+      0.45,
+      -0.45,
+      0.05
+     ],
+     "rk": [
+      0.25,
+      -0.55,
+      0.4
+     ],
+     "lt": [
+      1,
+      0.2,
+      0
+     ],
+     "rt": [
+      1,
+      -0.2,
+      0
+     ],
+     "lh": [
+      0.04,
+      0.05,
+      0.42
+     ],
+     "le": [
+      0.1,
+      0.2,
+      0.2
+     ],
+     "rh": [
+      0.0,
+      -0.04,
+      0.46
+     ],
+     "re": [
+      0.05,
+      -0.24,
+      0.22
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.19,
+      0,
+      0.12
+     ],
+     "chest": [
+      -0.25,
+      0,
+      0.55
+     ],
+     "front": [
+      1,
+      0,
+      0.1
+     ],
+     "head": [
+      -0.17,
+      -0.24,
+      0.7
+     ],
+     "look": [
+      1,
+      -0.1,
+      -0.3
+     ],
+     "lf": [
+      0.2,
+      0.16,
+      0.1
+     ],
+     "lk": [
+      0.02,
+      0.42,
+      0.38
+     ],
+     "rf": [
+      0.2,
+      -0.16,
+      0.1
+     ],
+     "rk": [
+      0.02,
+      -0.42,
+      0.38
+     ],
+     "lt": [
+      0.3,
+      1,
+      0
+     ],
+     "rt": [
+      0.3,
+      -1,
+      0
+     ],
+     "rh": [
+      0.05,
+      0.08,
+      0.43
+     ],
+     "re": [
+      -0.08,
+      -0.34,
+      0.78
+     ],
+     "lh": [
+      0.05,
+      0.04,
+      0.4
+     ],
+     "le": [
+      -0.08,
+      0.3,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Two hands on the top arm"
+    },
+    {
+     "at": "blue.head",
+     "label": "Chin tucked"
+    },
+    {
+     "at": "blue.re",
+     "label": "Elbows tight"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Bottom: chin up, so the neck is open.",
+   "fix": "Chin down and both hands on the top arm."
+  },
+  {
+   "wrong": "Bottom: grabbing with only one hand.",
+   "fix": "Two hands on one arm."
+  },
+  {
+   "wrong": "Top: crossing your feet in front of them.",
+   "fix": "Keep your heels hooked inside their thighs, feet apart."
+  }
+ ],
+ "cues": [
+  "Chin down, two on one.",
+  "Top: hooks in, feet not crossed."
+ ],
+ "quiz": [
+  {
+   "question": "On top in back mount, what should you NOT do with your feet?",
+   "choices": [
+    "Hook your heels inside their thighs",
+    "Cross your ankles",
+    "Keep your heels in"
+   ],
+   "answer": 1,
+   "explain": "Crossed feet do not score and can get your foot locked."
+  },
+  {
+   "question": "Someone has your back. What do you do first?",
+   "choices": [
+    "Look up at the ceiling",
+    "Let go and relax",
+    "Tuck your chin and grab the top arm with both hands"
+   ],
+   "answer": 2,
+   "explain": "Protect the neck before anything else."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are blue. What position is this? What is your first job?",
+  "a": [
+   "Back mount. They score 4 points, and it is the most dangerous spot.",
+   "Chin down.",
+   "Two hands pull the top arm down."
+  ]
+ },
+ "practice": "Sit in front of your partner with their seatbelt on; tuck your chin and pull the top arm down with two hands, slowly, 10 times.",
+ "sources": [
+  "https://gymdesk.com/blog/jiu-jitsu-point-system",
+  "https://en.wikipedia.org/wiki/Back_mount",
+  "https://evolve-mma.com/blog/a-beginners-guide-to-the-seat-belt-in-bjj/"
+ ]
+}

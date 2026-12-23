@@ -1,0 +1,419 @@
+{
+ "id": "pos-half-guard",
+ "title": "Half Guard",
+ "situation": "Your partner is on top and your legs are trapping one of their legs.",
+ "when": "Half guard is in the middle. On your side with an underhook, you are doing fine. If they flatten you, they are winning. No points yet, but if they pass they score 3.",
+ "view": {
+  "az": -100,
+  "el": 45
+ },
+ "steps": [
+  {
+   "title": "Top: flatten them",
+   "cue": "The top person wants you flat: chest heavy, arm around your head, free leg wide. Then they work to free the trapped leg and pass.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.13
+     ],
+     "chest": [
+      0.42,
+      0.0,
+      0.17
+     ],
+     "front": [
+      0,
+      0.92,
+      0.4
+     ],
+     "head": [
+      0.62,
+      0.04,
+      0.2
+     ],
+     "look": [
+      0,
+      0.8,
+      0.4
+     ],
+     "lf": [
+      -0.44,
+      0.04,
+      0.09
+     ],
+     "lk": [
+      -0.2,
+      0.32,
+      0.3
+     ],
+     "lt": [
+      0,
+      -1,
+      0
+     ],
+     "rf": [
+      -0.48,
+      0.08,
+      0.06
+     ],
+     "rk": [
+      -0.3,
+      -0.14,
+      0.06
+     ],
+     "rt": [
+      0,
+      1,
+      0
+     ],
+     "lh": [
+      0.22,
+      0.32,
+      0.47
+     ],
+     "le": [
+      0.3,
+      0.1,
+      0.3
+     ],
+     "rh": [
+      0.55,
+      0.2,
+      0.2
+     ],
+     "re": [
+      0.4,
+      0.25,
+      0.05
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.02,
+      0.28,
+      0.3
+     ],
+     "chest": [
+      0.45,
+      0.18,
+      0.37
+     ],
+     "front": [
+      0,
+      -0.6,
+      -0.8
+     ],
+     "head": [
+      0.64,
+      0.24,
+      0.4
+     ],
+     "look": [
+      0.3,
+      -0.3,
+      -1
+     ],
+     "rk": [
+      -0.2,
+      0.14,
+      0.07
+     ],
+     "rf": [
+      -0.54,
+      0.14,
+      0.14
+     ],
+     "rt": [
+      -0.2,
+      0,
+      -1
+     ],
+     "lk": [
+      0.0,
+      0.75,
+      0.4
+     ],
+     "lf": [
+      -0.2,
+      0.85,
+      0.05
+     ],
+     "lt": [
+      0.3,
+      1,
+      0
+     ],
+     "lh": [
+      0.66,
+      -0.12,
+      0.08
+     ],
+     "le": [
+      0.6,
+      0.4,
+      0.3
+     ],
+     "rh": [
+      0.2,
+      -0.13,
+      0.22
+     ],
+     "re": [
+      0.3,
+      -0.2,
+      0.4
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "red.chest",
+     "label": "Chest heavy on you"
+    },
+    {
+     "at": "red.lh",
+     "label": "Arm reaches around your head"
+    },
+    {
+     "at": "red.lf",
+     "label": "Free leg out wide for balance"
+    },
+    {
+     "at": "red.rk",
+     "label": "This leg is trapped"
+    }
+   ]
+  },
+  {
+   "title": "Bottom: never flat",
+   "cue": "Your job: stay on your side, never flat. Dig your arm under their armpit for the underhook, and keep their leg locked.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.13
+     ],
+     "chest": [
+      0.42,
+      0.0,
+      0.17
+     ],
+     "front": [
+      0,
+      0.92,
+      0.4
+     ],
+     "head": [
+      0.62,
+      0.04,
+      0.2
+     ],
+     "look": [
+      0,
+      0.8,
+      0.4
+     ],
+     "lf": [
+      -0.44,
+      0.04,
+      0.09
+     ],
+     "lk": [
+      -0.2,
+      0.32,
+      0.3
+     ],
+     "lt": [
+      0,
+      -1,
+      0
+     ],
+     "rf": [
+      -0.48,
+      0.08,
+      0.06
+     ],
+     "rk": [
+      -0.3,
+      -0.14,
+      0.06
+     ],
+     "rt": [
+      0,
+      1,
+      0
+     ],
+     "lh": [
+      0.22,
+      0.32,
+      0.47
+     ],
+     "le": [
+      0.3,
+      0.1,
+      0.3
+     ],
+     "rh": [
+      0.55,
+      0.2,
+      0.2
+     ],
+     "re": [
+      0.4,
+      0.25,
+      0.05
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.02,
+      0.28,
+      0.3
+     ],
+     "chest": [
+      0.45,
+      0.18,
+      0.37
+     ],
+     "front": [
+      0,
+      -0.6,
+      -0.8
+     ],
+     "head": [
+      0.64,
+      0.24,
+      0.4
+     ],
+     "look": [
+      0.3,
+      -0.3,
+      -1
+     ],
+     "rk": [
+      -0.2,
+      0.14,
+      0.07
+     ],
+     "rf": [
+      -0.54,
+      0.14,
+      0.14
+     ],
+     "rt": [
+      -0.2,
+      0,
+      -1
+     ],
+     "lk": [
+      0.0,
+      0.75,
+      0.4
+     ],
+     "lf": [
+      -0.2,
+      0.85,
+      0.05
+     ],
+     "lt": [
+      0.3,
+      1,
+      0
+     ],
+     "lh": [
+      0.66,
+      -0.12,
+      0.08
+     ],
+     "le": [
+      0.6,
+      0.4,
+      0.3
+     ],
+     "rh": [
+      0.2,
+      -0.13,
+      0.22
+     ],
+     "re": [
+      0.3,
+      -0.2,
+      0.4
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Underhook: arm under their armpit"
+    },
+    {
+     "at": "blue.lhip",
+     "label": "On your side, not flat"
+    },
+    {
+     "at": "blue.lf",
+     "label": "Both legs lock one leg"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Lying flat on your back.",
+   "fix": "Turn onto your side, facing your partner."
+  },
+  {
+   "wrong": "Letting them get the underhook and the crossface.",
+   "fix": "Win the underhook first: dig your arm under their armpit."
+  },
+  {
+   "wrong": "Loose legs that let their leg slip out.",
+   "fix": "Lock your feet around their leg."
+  }
+ ],
+ "cues": [
+  "Never flat.",
+  "Win the underhook.",
+  "Lock the leg."
+ ],
+ "quiz": [
+  {
+   "question": "In half guard, how many of your partner's legs do you trap?",
+   "choices": [
+    "Both legs",
+    "One leg",
+    "No legs"
+   ],
+   "answer": 1,
+   "explain": "Half guard means your legs hold just one of their legs."
+  },
+  {
+   "question": "What is the bottom person's number one rule in half guard?",
+   "choices": [
+    "Never be flat on your back",
+    "Close your eyes",
+    "Let go of the leg"
+   ],
+   "answer": 0,
+   "explain": "Flat on your back is how the top person passes."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are blue. What position is this? What is your first job?",
+  "a": [
+   "Half guard. Your legs trap one of their legs.",
+   "Get on your side, never flat.",
+   "Dig the underhook under their arm."
+  ]
+ },
+ "practice": "From half guard, take turns: the bottom person turns to their side and digs the underhook 10 times while the top person gives light pressure.",
+ "sources": [
+  "https://gymdesk.com/blog/jiu-jitsu-point-system",
+  "https://evolve-mma.com/blog/3-reasons-why-having-a-strong-half-guard-in-bjj-is-a-must/"
+ ]
+}

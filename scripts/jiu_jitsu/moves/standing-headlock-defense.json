@@ -1,0 +1,799 @@
+{
+ "id": "standing-headlock-defense",
+ "title": "Standing Headlock Defense",
+ "situation": "Someone grabs my head from the side while we are standing.",
+ "when": "Use this if someone puts you in a side headlock standing up. You protect your air, get low and take them down so you end on top.",
+ "view": {
+  "az": 60,
+  "el": 22
+ },
+ "steps": [
+  {
+   "title": "Chin tucked, face in",
+   "cue": "Tuck your chin and turn your face into their body. Your free hand grabs the wrist by your neck and pulls it down.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.22,
+      0.12,
+      0.76
+     ],
+     "chest": [
+      0.04,
+      -0.02,
+      1.07
+     ],
+     "front": [
+      0.75,
+      -0.25,
+      -0.6
+     ],
+     "head": [
+      0.16,
+      -0.1,
+      1.04
+     ],
+     "look": [
+      0.2,
+      -1,
+      -0.1
+     ],
+     "lf": [
+      -0.25,
+      0.34,
+      0.05
+     ],
+     "lk": [
+      0.1,
+      0.55,
+      0.5
+     ],
+     "lt": [
+      1,
+      0.3,
+      0
+     ],
+     "rf": [
+      -0.1,
+      0.02,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      -0.1,
+      0.5
+     ],
+     "rt": [
+      1,
+      -0.2,
+      0
+     ],
+     "lh": [
+      0.265,
+      -0.03,
+      0.897
+     ],
+     "le": [
+      0,
+      0.35,
+      0.7
+     ],
+     "rh": [
+      -0.02,
+      -0.2,
+      0.82
+     ],
+     "re": [
+      -0.1,
+      -0.1,
+      0.6
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.02,
+      -0.3,
+      0.78
+     ],
+     "chest": [
+      0.06,
+      -0.29,
+      1.2
+     ],
+     "front": [
+      1,
+      0.1,
+      0
+     ],
+     "head": [
+      0.12,
+      -0.28,
+      1.6
+     ],
+     "look": [
+      1,
+      0.3,
+      -0.4
+     ],
+     "lf": [
+      0.06,
+      -0.18,
+      0.05
+     ],
+     "lk": [
+      0.4,
+      -0.15,
+      0.5
+     ],
+     "rf": [
+      -0.04,
+      -0.48,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      -0.5,
+      0.5
+     ],
+     "lt": [
+      1,
+      0,
+      0
+     ],
+     "rt": [
+      1,
+      -0.2,
+      0
+     ],
+     "le": [
+      0.175,
+      0.09,
+      1.157
+     ],
+     "lh": [
+      0.265,
+      -0.08,
+      0.937
+     ],
+     "rh": [
+      0.285,
+      -0.14,
+      0.937
+     ],
+     "re": [
+      0.3,
+      -0.6,
+      0.9
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.head",
+     "label": "Chin tucked, face turned into them"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Pull the wrist of their headlock arm down"
+    }
+   ]
+  },
+  {
+   "title": "Get low, hug their back",
+   "view": {
+    "az": -130,
+    "el": 18
+   },
+   "cue": "Bend your knees, feet wide, hips under your shoulders. Wrap the arm next to them behind their back to their far hip.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.12,
+      0.1,
+      0.52
+     ],
+     "chest": [
+      0.0,
+      -0.01,
+      0.93
+     ],
+     "front": [
+      0.9,
+      -0.3,
+      -0.3
+     ],
+     "head": [
+      0.12,
+      -0.1,
+      1.0
+     ],
+     "look": [
+      0.1,
+      -1,
+      0
+     ],
+     "lf": [
+      -0.3,
+      0.48,
+      0.05
+     ],
+     "lk": [
+      0.05,
+      0.5,
+      0.45
+     ],
+     "lt": [
+      1,
+      0.3,
+      0
+     ],
+     "rf": [
+      0.02,
+      -0.08,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      -0.05,
+      0.45
+     ],
+     "rt": [
+      1,
+      -0.2,
+      0
+     ],
+     "lh": [
+      0.265,
+      -0.03,
+      0.857
+     ],
+     "le": [
+      0.1,
+      0.3,
+      0.7
+     ],
+     "rh": [
+      -0.08,
+      -0.42,
+      0.78
+     ],
+     "re": [
+      -0.25,
+      -0.22,
+      0.9
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.02,
+      -0.3,
+      0.74
+     ],
+     "chest": [
+      0.07,
+      -0.29,
+      1.16
+     ],
+     "front": [
+      1,
+      0.1,
+      0
+     ],
+     "head": [
+      0.13,
+      -0.28,
+      1.56
+     ],
+     "look": [
+      1,
+      0.3,
+      -0.4
+     ],
+     "lf": [
+      0.06,
+      -0.18,
+      0.05
+     ],
+     "lk": [
+      0.4,
+      -0.15,
+      0.5
+     ],
+     "rf": [
+      -0.04,
+      -0.48,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      -0.5,
+      0.5
+     ],
+     "lt": [
+      1,
+      0,
+      0
+     ],
+     "rt": [
+      1,
+      -0.2,
+      0
+     ],
+     "le": [
+      0.175,
+      0.09,
+      1.077
+     ],
+     "lh": [
+      0.265,
+      -0.08,
+      0.857
+     ],
+     "rh": [
+      0.285,
+      -0.14,
+      0.857
+     ],
+     "re": [
+      0.3,
+      -0.6,
+      0.9
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lk",
+     "label": "Knees bent, feet wide"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Hand behind their back on the far hip"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.12,
+      0.1,
+      0.78
+     ],
+     "to": [
+      -0.12,
+      0.1,
+      0.58
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Leg behind",
+   "view": {
+    "az": -130,
+    "el": 18
+   },
+   "cue": "Step the leg next to them behind both of their legs. Pull them back over it.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.13,
+      0.08,
+      0.5
+     ],
+     "chest": [
+      -0.01,
+      -0.03,
+      0.91
+     ],
+     "front": [
+      0.9,
+      -0.3,
+      -0.3
+     ],
+     "head": [
+      0.11,
+      -0.12,
+      0.98
+     ],
+     "look": [
+      0.1,
+      -1,
+      0
+     ],
+     "lf": [
+      -0.3,
+      0.48,
+      0.05
+     ],
+     "lk": [
+      0.05,
+      0.5,
+      0.45
+     ],
+     "lt": [
+      1,
+      0.3,
+      0
+     ],
+     "rf": [
+      -0.32,
+      -0.42,
+      0.05
+     ],
+     "rk": [
+      -0.08,
+      -0.3,
+      0.42
+     ],
+     "rt": [
+      1,
+      -0.3,
+      0
+     ],
+     "lh": [
+      0.248,
+      -0.053,
+      0.817
+     ],
+     "le": [
+      0.1,
+      0.3,
+      0.7
+     ],
+     "rh": [
+      -0.14,
+      -0.43,
+      0.76
+     ],
+     "re": [
+      -0.3,
+      -0.22,
+      0.9
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.04,
+      -0.3,
+      0.72
+     ],
+     "chest": [
+      -0.03,
+      -0.28,
+      1.14
+     ],
+     "front": [
+      1,
+      0.1,
+      0.1
+     ],
+     "head": [
+      -0.02,
+      -0.27,
+      1.55
+     ],
+     "look": [
+      1,
+      0.3,
+      0.1
+     ],
+     "lf": [
+      0.12,
+      -0.18,
+      0.05
+     ],
+     "lk": [
+      0.4,
+      -0.15,
+      0.5
+     ],
+     "rf": [
+      0.06,
+      -0.46,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      -0.5,
+      0.5
+     ],
+     "lt": [
+      1,
+      0,
+      0.3
+     ],
+     "rt": [
+      1,
+      -0.2,
+      0.3
+     ],
+     "le": [
+      0.158,
+      0.067,
+      1.077
+     ],
+     "lh": [
+      0.248,
+      -0.103,
+      0.857
+     ],
+     "rh": [
+      0.268,
+      -0.163,
+      0.857
+     ],
+     "re": [
+      0.3,
+      -0.6,
+      0.9
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rf",
+     "label": "Your leg goes behind both of their legs"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Pull their hip back over your leg"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0.05,
+      -0.05,
+      0.1
+     ],
+     "to": [
+      -0.3,
+      -0.42,
+      0.1
+     ],
+     "via": [
+      -0.1,
+      -0.2,
+      0.25
+     ]
+    },
+    {
+     "from": "red.chest",
+     "to": [
+      -0.5,
+      -0.3,
+      0.8
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sit them down, hold",
+   "view": {
+    "az": 15,
+    "el": 45
+   },
+   "cue": "Sit them down and land on top in side control. Keep your head forward. Hold them, no hitting.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.55,
+      0.07,
+      0.3
+     ],
+     "chest": [
+      -0.6,
+      -0.36,
+      0.33
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      -0.6,
+      -0.68,
+      0.2
+     ],
+     "look": [
+      0,
+      -0.5,
+      -1
+     ],
+     "rh": [
+      -0.92,
+      -0.32,
+      0.07
+     ],
+     "re": [
+      -0.85,
+      -0.1,
+      0.3
+     ],
+     "lh": [
+      -0.3,
+      -0.55,
+      0.14
+     ],
+     "le": [
+      -0.3,
+      -0.2,
+      0.4
+     ],
+     "lf": [
+      -0.277,
+      0.192,
+      0.1
+     ],
+     "lk": [
+      -0.312,
+      -0.162,
+      0.01
+     ],
+     "lt": [
+      -0.05,
+      -0.498,
+      -0.62
+     ],
+     "rf": [
+      -0.839,
+      0.224,
+      0.1
+     ],
+     "rk": [
+      -0.803,
+      -0.13,
+      0.01
+     ],
+     "rt": [
+      0.05,
+      -0.498,
+      -0.62
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.3,
+      -0.38,
+      0.11
+     ],
+     "chest": [
+      -0.72,
+      -0.36,
+      0.13
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      -0.92,
+      -0.35,
+      0.2
+     ],
+     "look": [
+      0.3,
+      0.3,
+      1
+     ],
+     "lf": [
+      0.32,
+      -0.25,
+      0.05
+     ],
+     "lk": [
+      0,
+      -0.2,
+      0.25
+     ],
+     "rf": [
+      0.3,
+      -0.55,
+      0.05
+     ],
+     "rk": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "rh": [
+      -0.45,
+      -0.62,
+      0.12
+     ],
+     "re": [
+      -0.6,
+      -0.65,
+      0.05
+     ],
+     "lh": [
+      -0.55,
+      0.0,
+      0.36
+     ],
+     "le": [
+      -0.75,
+      0.1,
+      0.25
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.chest",
+     "label": "Chest on their chest"
+    },
+    {
+     "at": "blue.lk",
+     "label": "Knee tight to their hip"
+    },
+    {
+     "at": "blue.head",
+     "label": "Head forward, stay calm and hold"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Pulling your head straight up to escape.",
+   "fix": "Get low and get your base first."
+  },
+  {
+   "wrong": "Standing with straight legs.",
+   "fix": "Wide stance with bent knees so they cannot drag you around."
+  },
+  {
+   "wrong": "Leaving your face out where it can get hit.",
+   "fix": "Turn your face into their ribs."
+  }
+ ],
+ "cues": [
+  "Chin tucked, face in.",
+  "Get low.",
+  "Leg behind, sit them down."
+ ],
+ "quiz": [
+  {
+   "question": "Someone grabs you in a side headlock. What do you do first?",
+   "choices": [
+    "Tuck your chin, turn your face in and pull their wrist down",
+    "Yank your head straight up",
+    "Stand up tall and wait"
+   ],
+   "answer": 0,
+   "explain": "Protect your air and your face before anything else."
+  },
+  {
+   "question": "Where does your leg go to take them down?",
+   "choices": [
+    "In front of their feet",
+    "Behind both of their legs",
+    "Between their legs"
+   ],
+   "answer": 1,
+   "explain": "With your leg behind theirs, they sit right back over it."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "Someone has you in a headlock from the side while standing. What do you do?",
+  "a": [
+   "Chin tucked, face in, pull their wrist down.",
+   "Get low with your feet wide.",
+   "Arm behind their back, leg behind their legs.",
+   "Sit them down and hold side control."
+  ]
+ },
+ "practice": "With a partner holding a light side headlock, do 5 slow reps on each side, then land and hold side control for 5 seconds.",
+ "sources": [
+  "https://en.wikibooks.org/wiki/How_to_Escape_the_Headlock",
+  "https://bjjfanatics.com/blogs/news/escaping-the-headlock-standing-ground"
+ ],
+ "video": {
+  "title": "3 Standing Headlock Escapes - BJJ Self Defense",
+  "url": "https://www.youtube.com/watch?v=uRXdQnAEQ_s"
+ }
+}

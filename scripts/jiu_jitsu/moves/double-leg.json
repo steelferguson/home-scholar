@@ -1,0 +1,796 @@
+{
+  "id": "double-leg",
+  "title": "Double Leg Takedown",
+  "situation": "We are standing and I want to take my partner down.",
+  "when": "Use it when your partner stands tall in front of you. You drop low, grab both legs and drive them to the mat so you land on top.",
+  "view": {
+    "az": -80,
+    "el": 16
+  },
+  "steps": [
+    {
+      "title": "Change levels",
+      "cue": "Hands on their arms. Bend your knees, not your back, to drop your hips low. Head up.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            -0.38,
+            0,
+            0.5
+          ],
+          "chest": [
+            -0.26,
+            0,
+            0.9
+          ],
+          "front": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            -0.2,
+            0,
+            1.1
+          ],
+          "look": [
+            1,
+            0,
+            0.1
+          ],
+          "lh": [
+            0.238,
+            0.198,
+            1.007
+          ],
+          "le": [
+            -0.28,
+            0.4,
+            0.6
+          ],
+          "rh": [
+            0.218,
+            -0.193,
+            1.013
+          ],
+          "re": [
+            -0.28,
+            -0.4,
+            0.6
+          ],
+          "lf": [
+            -0.18,
+            0.22,
+            0.05
+          ],
+          "lk": [
+            0.22,
+            0.3,
+            0.4
+          ],
+          "rf": [
+            -0.64,
+            -0.22,
+            0.05
+          ],
+          "rk": [
+            -0.28,
+            -0.35,
+            0.3
+          ],
+          "lt": [
+            1,
+            0.15,
+            0
+          ],
+          "rt": [
+            1,
+            -0.2,
+            -0.3
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.38,
+            0,
+            0.68
+          ],
+          "chest": [
+            0.3,
+            0,
+            1.09
+          ],
+          "front": [
+            -1,
+            0,
+            0
+          ],
+          "head": [
+            0.27,
+            0,
+            1.3
+          ],
+          "look": [
+            -1,
+            0,
+            -0.05
+          ],
+          "lh": [
+            0.08,
+            -0.12,
+            1.04
+          ],
+          "le": [
+            0.23,
+            -0.3,
+            0.8
+          ],
+          "rh": [
+            0.1,
+            0.12,
+            1
+          ],
+          "re": [
+            0.25,
+            0.3,
+            0.8
+          ],
+          "lf": [
+            0.6,
+            -0.2,
+            0.05
+          ],
+          "lk": [
+            0.2,
+            -0.3,
+            0.45
+          ],
+          "rf": [
+            0.32,
+            0.2,
+            0.05
+          ],
+          "rk": [
+            0.08,
+            0.3,
+            0.45
+          ],
+          "lt": [
+            -1,
+            -0.15,
+            0
+          ],
+          "rt": [
+            -1,
+            0.3,
+            0
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.rh",
+          "label": "Hands on their arms, near the biceps"
+        },
+        {
+          "at": "blue.lk",
+          "label": "Bend your knees to get low"
+        },
+        {
+          "at": "blue.head",
+          "label": "Head up, back straight"
+        }
+      ],
+      "arrows": [
+        {
+          "from": [
+            -0.42,
+            -0.25,
+            0.85
+          ],
+          "to": [
+            -0.42,
+            -0.25,
+            0.55
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Penetration step",
+      "cue": "Take a big step with your front foot deep between their feet. Back straight, head up.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            -0.1,
+            -0.02,
+            0.32
+          ],
+          "chest": [
+            0.06,
+            -0.04,
+            0.7
+          ],
+          "front": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.12,
+            -0.05,
+            0.9
+          ],
+          "look": [
+            1,
+            0,
+            0.1
+          ],
+          "lh": [
+            0.225,
+            0.217,
+            0.93
+          ],
+          "le": [
+            0,
+            0.4,
+            0.5
+          ],
+          "rh": [
+            0.197,
+            -0.211,
+            0.94
+          ],
+          "re": [
+            0,
+            -0.4,
+            0.5
+          ],
+          "lf": [
+            -0.72,
+            0.22,
+            0.1
+          ],
+          "lk": [
+            -0.45,
+            0.3,
+            0.3
+          ],
+          "rf": [
+            0.16,
+            -0.06,
+            0.05
+          ],
+          "rk": [
+            0.45,
+            -0.08,
+            -0.1
+          ],
+          "lt": [
+            0.6,
+            0,
+            -0.55
+          ],
+          "rt": [
+            1,
+            0,
+            0
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.38,
+            0,
+            0.68
+          ],
+          "chest": [
+            0.3,
+            0,
+            1.09
+          ],
+          "front": [
+            -1,
+            0,
+            0
+          ],
+          "head": [
+            0.27,
+            0,
+            1.3
+          ],
+          "look": [
+            -1,
+            0,
+            -0.05
+          ],
+          "lh": [
+            0.08,
+            -0.12,
+            1.04
+          ],
+          "le": [
+            0.23,
+            -0.3,
+            0.8
+          ],
+          "rh": [
+            0.1,
+            0.12,
+            1
+          ],
+          "re": [
+            0.25,
+            0.3,
+            0.8
+          ],
+          "lf": [
+            0.6,
+            -0.2,
+            0.05
+          ],
+          "lk": [
+            0.2,
+            -0.3,
+            0.45
+          ],
+          "rf": [
+            0.32,
+            0.2,
+            0.05
+          ],
+          "rk": [
+            0.08,
+            0.3,
+            0.45
+          ],
+          "lt": [
+            -1,
+            -0.15,
+            0
+          ],
+          "rt": [
+            -1,
+            0.3,
+            0
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.rf",
+          "label": "Front foot steps deep between their feet"
+        },
+        {
+          "at": "blue.rk",
+          "label": "Front knee drops toward the mat"
+        },
+        {
+          "at": "blue.head",
+          "label": "Head up, eyes forward"
+        }
+      ],
+      "arrows": [
+        {
+          "from": [
+            -0.45,
+            -0.1,
+            0.06
+          ],
+          "to": [
+            0.02,
+            -0.1,
+            0.06
+          ],
+          "via": [
+            -0.2,
+            -0.1,
+            0.25
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Head in, grab the legs",
+      "cue": "Put your head tight against their side by the belt. Wrap your hands behind both of their knees.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            -0.14,
+            -0.06,
+            0.38
+          ],
+          "chest": [
+            0.15,
+            -0.13,
+            0.66
+          ],
+          "front": [
+            1,
+            0,
+            -0.4
+          ],
+          "head": [
+            0.32,
+            -0.34,
+            0.78
+          ],
+          "look": [
+            0.6,
+            -0.5,
+            0.2
+          ],
+          "lh": [
+            0.36,
+            0.25,
+            0.38
+          ],
+          "le": [
+            0.2,
+            0.5,
+            0.4
+          ],
+          "rh": [
+            0.5,
+            -0.2,
+            0.4
+          ],
+          "re": [
+            0.2,
+            -0.55,
+            0.4
+          ],
+          "lf": [
+            -0.76,
+            0.2,
+            0.1
+          ],
+          "lk": [
+            -0.5,
+            0.3,
+            0.3
+          ],
+          "rf": [
+            -0.14,
+            -0.08,
+            0.05
+          ],
+          "rk": [
+            0.3,
+            -0.08,
+            0
+          ],
+          "lt": [
+            0.6,
+            0,
+            -0.55
+          ],
+          "rt": [
+            -1,
+            0,
+            -0.3
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.38,
+            0,
+            0.68
+          ],
+          "chest": [
+            0.3,
+            0,
+            1.09
+          ],
+          "front": [
+            -1,
+            0,
+            0
+          ],
+          "head": [
+            0.27,
+            0,
+            1.3
+          ],
+          "look": [
+            -1,
+            0,
+            -0.05
+          ],
+          "lh": [
+            0.08,
+            -0.12,
+            1.04
+          ],
+          "le": [
+            0.23,
+            -0.3,
+            0.8
+          ],
+          "rh": [
+            0.1,
+            0.12,
+            1
+          ],
+          "re": [
+            0.25,
+            0.3,
+            0.8
+          ],
+          "lf": [
+            0.6,
+            -0.2,
+            0.05
+          ],
+          "lk": [
+            0.2,
+            -0.3,
+            0.45
+          ],
+          "rf": [
+            0.32,
+            0.2,
+            0.05
+          ],
+          "rk": [
+            0.08,
+            0.3,
+            0.45
+          ],
+          "lt": [
+            -1,
+            -0.15,
+            0
+          ],
+          "rt": [
+            -1,
+            0.3,
+            0
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.head",
+          "label": "Head tight on their side, by the belt"
+        },
+        {
+          "at": "blue.rh",
+          "label": "Hands behind their knees"
+        },
+        {
+          "at": "blue.rk",
+          "label": "Front knee on the mat between their feet"
+        }
+      ]
+    },
+    {
+      "title": "Drive and land on top",
+      "cue": "Drive forward and turn the corner until they fall. They breakfall. You land on top in side control.",
+      "view": {
+        "az": -70,
+        "el": 34
+      },
+      "figures": {
+        "blue": {
+          "pelvis": [
+            0.34,
+            -0.44,
+            0.22
+          ],
+          "chest": [
+            0.5,
+            0,
+            0.28
+          ],
+          "front": [
+            0,
+            0,
+            -1
+          ],
+          "head": [
+            0.52,
+            0.4,
+            0.25
+          ],
+          "look": [
+            0,
+            0.5,
+            -1
+          ],
+          "lh": [
+            0.46,
+            0.3,
+            0.07
+          ],
+          "le": [
+            0.34,
+            0.05,
+            0
+          ],
+          "rh": [
+            0.62,
+            0.13,
+            0.08
+          ],
+          "re": [
+            0.8,
+            -0.22,
+            0
+          ],
+          "lf": [
+            0.14,
+            -0.58,
+            0.07
+          ],
+          "lk": [
+            0.1,
+            -0.22,
+            0.12
+          ],
+          "rf": [
+            0.58,
+            -0.6,
+            0.06
+          ],
+          "rk": [
+            0.67,
+            -0.22,
+            0.1
+          ],
+          "lt": [
+            0,
+            -1,
+            -0.1
+          ],
+          "rt": [
+            0,
+            -1,
+            -0.1
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0.12,
+            0,
+            0.11
+          ],
+          "chest": [
+            0.54,
+            0,
+            0.12
+          ],
+          "front": [
+            0,
+            0,
+            1
+          ],
+          "head": [
+            0.74,
+            0.03,
+            0.2
+          ],
+          "look": [
+            0.3,
+            0,
+            1
+          ],
+          "lh": [
+            0.29,
+            -0.33,
+            0.22
+          ],
+          "le": [
+            0.38,
+            -0.2,
+            0
+          ],
+          "rh": [
+            0.42,
+            -0.1,
+            0.37
+          ],
+          "re": [
+            0.42,
+            0.5,
+            0.3
+          ],
+          "lf": [
+            -0.28,
+            -0.14,
+            0.05
+          ],
+          "lk": [
+            -0.18,
+            -0.14,
+            1
+          ],
+          "rf": [
+            -0.28,
+            0.14,
+            0.05
+          ],
+          "rk": [
+            -0.18,
+            0.14,
+            1
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.chest",
+          "label": "Chest on their chest"
+        },
+        {
+          "at": "red.head",
+          "label": "They tuck the chin as they land"
+        },
+        {
+          "at": "blue.lk",
+          "label": "Knees tight to their side"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Bending over at the waist and reaching with your arms.",
+      "fix": "Bend your knees to get low and keep your back straight."
+    },
+    {
+      "wrong": "Shooting from too far away.",
+      "fix": "Get close first, then step in deep between their feet."
+    },
+    {
+      "wrong": "Picking them up high and dropping them.",
+      "fix": "Never lift and slam. Drive forward and let them fall with a breakfall."
+    }
+  ],
+  "cues": [
+    "Knees bend, not your back.",
+    "Step deep, head tight.",
+    "Drive!"
+  ],
+  "quiz": [
+    {
+      "question": "How do you get low for a double leg?",
+      "choices": [
+        "Bend at the waist and look at the floor",
+        "Bend your knees and keep your back straight",
+        "Dive forward onto your hands"
+      ],
+      "answer": 1,
+      "explain": "Bending your knees keeps you strong and your head up."
+    },
+    {
+      "question": "Where does your head go when you grab the legs?",
+      "choices": [
+        "Tight against their side, by the belt",
+        "Out away from their body",
+        "Down at their feet"
+      ],
+      "answer": 0,
+      "explain": "Head tight on their side keeps you safe and lets you drive. Head outside is against kids rules on a single leg."
+    }
+  ],
+  "card": {
+    "step": 0,
+    "q": "You are standing in front of your partner and want to take them down. What are the steps?",
+    "a": [
+      "Hands on their arms, bend your knees to get low.",
+      "Big step deep between their feet.",
+      "Head tight on their side, hands behind their knees.",
+      "Drive forward and land on top."
+    ]
+  },
+  "practice": "Do 10 level changes and penetration steps alone, then 5 slow double legs on each side with a partner who knows how to breakfall.",
+  "sources": [
+    "https://www.armywriter.com/TC3-25-150-combatives.pdf",
+    "https://kidsprofessor.squarespace.com/double-leg",
+    "https://ibjjf.com/rule-changes-2027"
+  ],
+  "video": {
+    "title": "Double Leg Takedown Basics (Wrestling Fundamentals for MMA & BJJ)",
+    "url": "https://www.youtube.com/watch?v=eKIHtN-p8Ng"
+  }
+}

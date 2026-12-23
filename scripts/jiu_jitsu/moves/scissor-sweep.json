@@ -1,0 +1,960 @@
+{
+ "id": "scissor-sweep",
+ "title": "Scissor Sweep",
+ "situation": "My partner is in my closed guard, leaning forward, and I want to get on top.",
+ "when": "Use this when they lean toward you in your guard. Your legs work like scissors, they fall over, and you end up on top in mount.",
+ "view": {
+  "az": -55,
+  "el": 40
+ },
+ "steps": [
+  {
+   "title": "Collar and sleeve",
+   "cue": "Your right hand grabs their collar. Your left hand grabs their right sleeve, so that arm cannot catch them.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.13
+     ],
+     "chest": [
+      0.33,
+      0,
+      0.32
+     ],
+     "bend": [
+      0.2,
+      0,
+      -0.1
+     ],
+     "front": [
+      -0.2,
+      0,
+      1
+     ],
+     "head": [
+      0.5,
+      0,
+      0.45
+     ],
+     "look": [
+      -1,
+      0,
+      0.6
+     ],
+     "lf": [
+      -0.6,
+      0.05,
+      0.4
+     ],
+     "rf": [
+      -0.6,
+      -0.05,
+      0.44
+     ],
+     "lk": [
+      -0.15,
+      -0.7,
+      0.5
+     ],
+     "rk": [
+      -0.15,
+      0.7,
+      0.5
+     ],
+     "lt": [
+      0,
+      1,
+      0.2
+     ],
+     "rt": [
+      0,
+      -1,
+      0.2
+     ],
+     "lh": [
+      0.04,
+      -0.13,
+      0.28
+     ],
+     "le": [
+      0.3,
+      -0.45,
+      0.2
+     ],
+     "rh": [
+      -0.07,
+      -0.04,
+      0.52
+     ],
+     "re": [
+      0.3,
+      0.35,
+      0.35
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.44,
+      0,
+      0.3
+     ],
+     "chest": [
+      -0.12,
+      0,
+      0.6
+     ],
+     "front": [
+      1,
+      0,
+      -0.6
+     ],
+     "look": [
+      1,
+      0,
+      -0.5
+     ],
+     "lk": [
+      0.3,
+      0.3,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      -0.3,
+      0.05
+     ],
+     "lf": [
+      -0.62,
+      0.16,
+      0.06
+     ],
+     "rf": [
+      -0.62,
+      -0.16,
+      0.06
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "lh": [
+      0.06,
+      0.1,
+      0.24
+     ],
+     "le": [
+      -0.05,
+      0.4,
+      0.35
+     ],
+     "rh": [
+      0.06,
+      -0.1,
+      0.24
+     ],
+     "re": [
+      -0.05,
+      -0.4,
+      0.35
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rh",
+     "label": "Collar grip"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Sleeve grip on their right arm"
+    }
+   ]
+  },
+  {
+   "title": "Hip out",
+   "cue": "Open your legs and put your right foot flat. Push off it and slide your hips out to the right. Now you are on your side.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.04,
+      0.12,
+      0.15
+     ],
+     "chest": [
+      0.32,
+      -0.05,
+      0.32
+     ],
+     "bend": [
+      0.2,
+      0.15,
+      -0.1
+     ],
+     "front": [
+      -0.3,
+      -0.6,
+      0.7
+     ],
+     "head": [
+      0.48,
+      -0.12,
+      0.45
+     ],
+     "look": [
+      -1,
+      0,
+      0.6
+     ],
+     "lf": [
+      -0.5,
+      -0.3,
+      0.3
+     ],
+     "rf": [
+      -0.22,
+      0.45,
+      0.05
+     ],
+     "lk": [
+      -0.15,
+      -0.6,
+      0.45
+     ],
+     "rk": [
+      -0.02,
+      0.55,
+      0.6
+     ],
+     "lt": [
+      0,
+      -1,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "lh": [
+      0.04,
+      -0.13,
+      0.28
+     ],
+     "le": [
+      0.3,
+      -0.45,
+      0.2
+     ],
+     "rh": [
+      -0.07,
+      -0.04,
+      0.52
+     ],
+     "re": [
+      0.3,
+      0.35,
+      0.35
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.44,
+      0,
+      0.3
+     ],
+     "chest": [
+      -0.12,
+      0,
+      0.6
+     ],
+     "front": [
+      1,
+      0,
+      -0.6
+     ],
+     "look": [
+      1,
+      0,
+      -0.5
+     ],
+     "lk": [
+      0.3,
+      0.3,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      -0.3,
+      0.05
+     ],
+     "lf": [
+      -0.62,
+      0.16,
+      0.06
+     ],
+     "rf": [
+      -0.62,
+      -0.16,
+      0.06
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "lh": [
+      0.06,
+      0.1,
+      0.24
+     ],
+     "le": [
+      -0.05,
+      0.4,
+      0.35
+     ],
+     "rh": [
+      0.06,
+      -0.1,
+      0.24
+     ],
+     "re": [
+      -0.05,
+      -0.4,
+      0.35
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rf",
+     "label": "Right foot flat on the mat"
+    },
+    {
+     "at": "blue.hips",
+     "label": "Hips slide out, onto your side"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0.0,
+      -0.12,
+      0.16
+     ],
+     "to": "blue.hips"
+    }
+   ],
+   "view": {
+    "az": -55,
+    "el": 60
+   }
+  },
+  {
+   "title": "Shin across, then pull",
+   "cue": "Top shin across their belly, knee high. Bottom leg flat by their knee. Then pull them forward onto your shin.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.07,
+      0.03,
+      0.17
+     ],
+     "chest": [
+      0.36,
+      -0.14,
+      0.3
+     ],
+     "bend": [
+      0.2,
+      0.1,
+      -0.1
+     ],
+     "front": [
+      -0.3,
+      -0.8,
+      0.5
+     ],
+     "head": [
+      0.48,
+      -0.12,
+      0.45
+     ],
+     "look": [
+      -1,
+      0,
+      0.6
+     ],
+     "lf": [
+      -0.3,
+      -0.48,
+      0.05
+     ],
+     "rf": [
+      -0.2,
+      0.08,
+      0.42
+     ],
+     "lk": [
+      -0.1,
+      -0.4,
+      0.12
+     ],
+     "rk": [
+      -0.08,
+      -0.5,
+      0.42
+     ],
+     "lt": [
+      0,
+      -0.3,
+      1
+     ],
+     "rt": [
+      -0.3,
+      1,
+      0
+     ],
+     "lh": [
+      0.3,
+      -0.33,
+      0.3
+     ],
+     "le": [
+      0.4,
+      -0.5,
+      0.1
+     ],
+     "rh": [
+      0.08,
+      -0.04,
+      0.52
+     ],
+     "re": [
+      0.3,
+      0.35,
+      0.35
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.3,
+      0,
+      0.4
+     ],
+     "chest": [
+      0.04,
+      0,
+      0.6
+     ],
+     "front": [
+      1,
+      0,
+      -0.6
+     ],
+     "look": [
+      1,
+      0,
+      -0.5
+     ],
+     "lk": [
+      0.3,
+      0.3,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      -0.3,
+      0.05
+     ],
+     "lf": [
+      -0.62,
+      0.16,
+      0.08
+     ],
+     "rf": [
+      -0.62,
+      -0.16,
+      0.08
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.3
+     ],
+     "lh": [
+      0.18,
+      0.12,
+      0.22
+     ],
+     "le": [
+      0.05,
+      0.4,
+      0.35
+     ],
+     "rh": [
+      0.3,
+      -0.3,
+      0.3
+     ],
+     "re": [
+      0.15,
+      -0.5,
+      0.3
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rk",
+     "label": "Shin across their belly, knee high"
+    },
+    {
+     "at": "blue.lf",
+     "label": "Bottom leg flat on the mat by their knee"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Pull the sleeve and the collar"
+    },
+    {
+     "at": "red.hips",
+     "label": "Their weight comes off their knees"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "red.hips",
+     "to": [
+      -0.12,
+      0.0,
+      0.62
+     ]
+    }
+   ],
+   "ghost": "red"
+  },
+  {
+   "title": "Scissor!",
+   "cue": "Top leg kicks them over. Bottom leg chops their knee. Keep the sleeve so they cannot catch themselves.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.07,
+      0.03,
+      0.17
+     ],
+     "chest": [
+      0.36,
+      -0.14,
+      0.3
+     ],
+     "bend": [
+      0.2,
+      0.1,
+      -0.1
+     ],
+     "front": [
+      -0.3,
+      -0.8,
+      0.5
+     ],
+     "head": [
+      0.48,
+      -0.12,
+      0.45
+     ],
+     "look": [
+      -1,
+      0,
+      0.6
+     ],
+     "lf": [
+      -0.4,
+      -0.1,
+      0.06
+     ],
+     "rf": [
+      -0.12,
+      0.05,
+      0.66
+     ],
+     "lk": [
+      -0.12,
+      -0.35,
+      0.1
+     ],
+     "rk": [
+      0.08,
+      0.25,
+      0.75
+     ],
+     "lt": [
+      0,
+      -0.3,
+      1
+     ],
+     "rt": [
+      -0.3,
+      1,
+      0
+     ],
+     "lh": [
+      0.3,
+      -0.32,
+      0.3
+     ],
+     "le": [
+      0.3,
+      -0.45,
+      0.2
+     ],
+     "rh": [
+      0.08,
+      -0.22,
+      0.48
+     ],
+     "re": [
+      0.3,
+      0.35,
+      0.35
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.16,
+      -0.04,
+      0.56
+     ],
+     "chest": [
+      0.1,
+      -0.3,
+      0.44
+     ],
+     "front": [
+      0.3,
+      0.3,
+      -0.9
+     ],
+     "look": [
+      0.4,
+      0.2,
+      -1
+     ],
+     "lf": [
+      -0.52,
+      0.2,
+      0.3
+     ],
+     "lk": [
+      -0.2,
+      0.35,
+      0.35
+     ],
+     "rf": [
+      -0.45,
+      -0.05,
+      0.08
+     ],
+     "rk": [
+      -0.12,
+      0.12,
+      0.15
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.22,
+      0.0,
+      0.3
+     ],
+     "le": [
+      0.15,
+      0.2,
+      0.5
+     ],
+     "rh": [
+      0.3,
+      -0.32,
+      0.3
+     ],
+     "re": [
+      0.2,
+      -0.55,
+      0.45
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rf",
+     "label": "Top leg kicks"
+    },
+    {
+     "at": "blue.lf",
+     "label": "Bottom leg chops their knee"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Still holding the sleeve"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "red.head",
+     "to": [
+      0.3,
+      -0.72,
+      0.15
+     ]
+    },
+    {
+     "from": "blue.lf",
+     "to": [
+      -0.42,
+      0.12,
+      0.06
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Land in mount",
+   "cue": "Roll with them and come up on top. Knees on the mat by their ribs, still holding the sleeve.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.04,
+      -0.45,
+      0.25
+     ],
+     "chest": [
+      0.24,
+      -0.45,
+      0.68
+     ],
+     "front": [
+      1,
+      0,
+      -0.4
+     ],
+     "look": [
+      1,
+      0,
+      -0.8
+     ],
+     "lf": [
+      -0.08,
+      -0.21,
+      0.06
+     ],
+     "lk": [
+      0.2,
+      -0.17,
+      0.0
+     ],
+     "rf": [
+      -0.08,
+      -0.69,
+      0.06
+     ],
+     "rk": [
+      0.2,
+      -0.73,
+      0.0
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "lh": [
+      0.18,
+      -0.31,
+      0.22
+     ],
+     "le": [
+      0.1,
+      -0.1,
+      0.5
+     ],
+     "rh": [
+      0.36,
+      -0.52,
+      0.22
+     ],
+     "re": [
+      0.25,
+      -0.8,
+      0.5
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.08,
+      -0.45,
+      0.11
+     ],
+     "chest": [
+      0.34,
+      -0.45,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.54,
+      -0.45,
+      0.16
+     ],
+     "lf": [
+      -0.48,
+      -0.62,
+      0.05
+     ],
+     "lk": [
+      -0.35,
+      -0.65,
+      1
+     ],
+     "rf": [
+      -0.48,
+      -0.28,
+      0.05
+     ],
+     "rk": [
+      -0.35,
+      -0.25,
+      1
+     ],
+     "lh": [
+      0.24,
+      -0.56,
+      0.25
+     ],
+     "le": [
+      0.15,
+      -0.85,
+      0.1
+     ],
+     "rh": [
+      0.2,
+      -0.32,
+      0.22
+     ],
+     "re": [
+      0.15,
+      -0.1,
+      0.1
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rk",
+     "label": "Knees on the mat by their ribs"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Still holding the sleeve"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Doing the scissor while their weight is still on their knees.",
+   "fix": "Pull them forward onto your shin first. Then scissor."
+  },
+  {
+   "wrong": "Letting go of the sleeve.",
+   "fix": "Keep both grips all the way to mount, so they cannot put that hand down to stop the fall."
+  },
+  {
+   "wrong": "Staying flat on your back.",
+   "fix": "Hip out and get on your side first."
+  }
+ ],
+ "cues": [
+  "Collar, sleeve.",
+  "Pull, then chop.",
+  "Top leg kicks, bottom leg chops."
+ ],
+ "quiz": [
+  {
+   "question": "When do you do the scissor?",
+   "choices": [
+    "Right away, before you pull",
+    "After you pull them forward onto your shin",
+    "When they sit up tall"
+   ],
+   "answer": 1,
+   "explain": "Their weight has to come off their knees, or they will not fall."
+  },
+  {
+   "question": "Why do you keep holding their sleeve?",
+   "choices": [
+    "So they cannot put that hand down to stop the fall",
+    "To pull their gi off",
+    "You do not need to"
+   ],
+   "answer": 0,
+   "explain": "A free hand can post on the mat and stop the sweep."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "Your partner is in your closed guard, leaning forward. How do you sweep them?",
+  "a": [
+   "Grab collar and sleeve.",
+   "Hip out onto your side.",
+   "Shin across their belly, bottom leg on the mat by their knee.",
+   "Pull, then scissor your legs and follow them into mount."
+  ]
+ },
+ "practice": "Learn safe falling first. Then do 5 slow scissor sweeps to each side with a partner, holding the grips all the way to mount.",
+ "sources": [
+  "https://ultimatejujitsu.com/learn-jujitsu-techniques/brazilian-jiu-jitsu-techniques/transitions/scissor-sweep",
+  "https://www.akban.org/wiki/Scissor_sweep",
+  "https://kidsprofessor.squarespace.com/scissor-sweep",
+  "https://jitsuiq.com/sweeps/scissor-sweep.html",
+  "https://evolve-mma.com/blog/how-to-use-the-scissor-sweep-in-bjj-effectively/"
+ ],
+ "video": {
+  "title": "Perfect Your Basic Scissor Sweep in Jiu-Jitsu",
+  "url": "https://www.youtube.com/watch?v=zXM-s4SeA9Y"
+ }
+}
