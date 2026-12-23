@@ -1,0 +1,418 @@
+{
+ "id": "pos-knee-on-belly",
+ "title": "Knee on Belly",
+ "situation": "Your partner has a knee on your belly and the other leg out wide.",
+ "when": "Knee on belly is a strong spot for the top person and scores 2 points. With kids, the knee rests on the belly gently and never digs in.",
+ "view": {
+  "az": 120,
+  "el": 40
+ },
+ "steps": [
+  {
+   "title": "Top: balance up high",
+   "cue": "Shin across the belly, other leg out wide, head up. Rest the knee gently on the belly, never the chest. Follow when they move.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.6,
+      0,
+      0.26
+     ],
+     "look": [
+      -0.3,
+      -0.2,
+      1
+     ],
+     "lf": [
+      -0.36,
+      -0.16,
+      0.05
+     ],
+     "lk": [
+      -0.15,
+      -0.2,
+      0.7
+     ],
+     "rf": [
+      -0.36,
+      0.15,
+      0.05
+     ],
+     "rk": [
+      -0.15,
+      0.18,
+      0.7
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "lh": [
+      0.07,
+      -0.06,
+      0.4
+     ],
+     "le": [
+      0.3,
+      -0.45,
+      0.1
+     ],
+     "rh": [
+      0.12,
+      0.13,
+      0.27
+     ],
+     "re": [
+      0.3,
+      0.45,
+      0.05
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.12,
+      -0.2,
+      0.47
+     ],
+     "chest": [
+      0.03,
+      -0.17,
+      0.86
+     ],
+     "front": [
+      1,
+      0.2,
+      0
+     ],
+     "head": [
+      0.14,
+      -0.12,
+      1.04
+     ],
+     "look": [
+      0.6,
+      0.6,
+      -0.6
+     ],
+     "lk": [
+      0.06,
+      0.14,
+      0.2
+     ],
+     "lf": [
+      -0.06,
+      -0.27,
+      0.06
+     ],
+     "lt": [
+      -0.3,
+      -1,
+      0
+     ],
+     "rf": [
+      -0.2,
+      -0.8,
+      0.05
+     ],
+     "rk": [
+      -0.05,
+      -0.6,
+      0.45
+     ],
+     "rt": [
+      1,
+      0,
+      0
+     ],
+     "lh": [
+      0.3,
+      0.02,
+      0.45
+     ],
+     "le": [
+      0.2,
+      0.3,
+      0.7
+     ],
+     "rh": [
+      0.1,
+      -0.11,
+      0.43
+     ],
+     "re": [
+      0.0,
+      -0.5,
+      0.6
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "red.lk",
+     "label": "Knee on the belly, not the chest"
+    },
+    {
+     "at": "red.rf",
+     "label": "Other leg out wide"
+    },
+    {
+     "at": "red.lh",
+     "label": "Hand holds the collar"
+    },
+    {
+     "at": "red.head",
+     "label": "Torso up, head up"
+    }
+   ]
+  },
+  {
+   "title": "Bottom: push the knee",
+   "cue": "Your job: hands on their knee, push it down off your belly, and shrimp away. Turn toward them to get your knee back in.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.6,
+      0,
+      0.26
+     ],
+     "look": [
+      -0.3,
+      -0.2,
+      1
+     ],
+     "lf": [
+      -0.36,
+      -0.16,
+      0.05
+     ],
+     "lk": [
+      -0.15,
+      -0.2,
+      0.7
+     ],
+     "rf": [
+      -0.36,
+      0.15,
+      0.05
+     ],
+     "rk": [
+      -0.15,
+      0.18,
+      0.7
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "lh": [
+      0.07,
+      -0.06,
+      0.4
+     ],
+     "le": [
+      0.3,
+      -0.45,
+      0.1
+     ],
+     "rh": [
+      0.12,
+      0.13,
+      0.27
+     ],
+     "re": [
+      0.3,
+      0.45,
+      0.05
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.12,
+      -0.2,
+      0.47
+     ],
+     "chest": [
+      0.03,
+      -0.17,
+      0.86
+     ],
+     "front": [
+      1,
+      0.2,
+      0
+     ],
+     "head": [
+      0.14,
+      -0.12,
+      1.04
+     ],
+     "look": [
+      0.6,
+      0.6,
+      -0.6
+     ],
+     "lk": [
+      0.06,
+      0.14,
+      0.2
+     ],
+     "lf": [
+      -0.06,
+      -0.27,
+      0.06
+     ],
+     "lt": [
+      -0.3,
+      -1,
+      0
+     ],
+     "rf": [
+      -0.2,
+      -0.8,
+      0.05
+     ],
+     "rk": [
+      -0.05,
+      -0.6,
+      0.45
+     ],
+     "rt": [
+      1,
+      0,
+      0
+     ],
+     "lh": [
+      0.3,
+      0.02,
+      0.45
+     ],
+     "le": [
+      0.2,
+      0.3,
+      0.7
+     ],
+     "rh": [
+      0.1,
+      -0.11,
+      0.43
+     ],
+     "re": [
+      0.0,
+      -0.5,
+      0.6
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rh",
+     "label": "Hands push their knee down"
+    },
+    {
+     "at": "blue.re",
+     "label": "Elbows bent, arms close"
+    },
+    {
+     "at": "blue.hips",
+     "label": "Shrimp your hips away"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Reaching up with straight arms.",
+   "fix": "Keep your elbows bent and push the knee instead."
+  },
+  {
+   "wrong": "Lying still under the knee.",
+   "fix": "Push the knee down and shrimp away."
+  },
+  {
+   "wrong": "On top: pressing the knee down hard.",
+   "fix": "Rest the knee gently on the belly. This is practice."
+  }
+ ],
+ "cues": [
+  "Push the knee, move your hips.",
+  "Top: knee on the belly, gently."
+ ],
+ "quiz": [
+  {
+   "question": "Where does the top person's knee go?",
+   "choices": [
+    "On the chest",
+    "On the belly",
+    "On the neck"
+   ],
+   "answer": 1,
+   "explain": "The knee goes on the belly, and gently."
+  },
+  {
+   "question": "You are under knee on belly. What do you do?",
+   "choices": [
+    "Reach up with straight arms",
+    "Lie still",
+    "Push the knee down and shrimp away"
+   ],
+   "answer": 2,
+   "explain": "Move the knee and move your hips."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You are blue. What position is this? What is your first job?",
+  "a": [
+   "Knee on belly. They score 2 points here.",
+   "Push their knee down off your belly.",
+   "Shrimp away and turn toward them."
+  ]
+ },
+ "practice": "Partner rests a knee gently on your belly; push it off and shrimp away 5 times on each side.",
+ "sources": [
+  "https://gymdesk.com/blog/jiu-jitsu-point-system",
+  "https://bjjfanatics.com/blogs/news/knee-on-belly-positional-concepts"
+ ]
+}

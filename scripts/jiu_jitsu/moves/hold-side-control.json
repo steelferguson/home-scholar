@@ -1,0 +1,586 @@
+{
+  "id": "hold-side-control",
+  "title": "Holding Side Control",
+  "situation": "I am lying across my partner, chest to chest, and they try to wiggle away.",
+  "when": "Use this after you pass the guard. Keep them flat and stuck so you can move to mount or a submission.",
+  "view": {
+    "az": 150,
+    "el": 40
+  },
+  "steps": [
+    {
+      "title": "Chest to chest",
+      "cue": "Chest heavy on their chest. Near arm crossfaces under their head, far arm underhooks their far arm. Hips low.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            0.22,
+            0.44,
+            0.22
+          ],
+          "chest": [
+            0.38,
+            0.0,
+            0.28
+          ],
+          "front": [
+            0,
+            0,
+            -1
+          ],
+          "head": [
+            0.4,
+            -0.4,
+            0.25
+          ],
+          "look": [
+            0,
+            -0.5,
+            -1
+          ],
+          "lh": [
+            0.5,
+            -0.13,
+            0.08
+          ],
+          "le": [
+            0.68,
+            0.22,
+            0.0
+          ],
+          "rh": [
+            0.34,
+            -0.3,
+            0.07
+          ],
+          "re": [
+            0.22,
+            -0.05,
+            0.0
+          ],
+          "lf": [
+            0.46,
+            0.6,
+            0.06
+          ],
+          "lk": [
+            0.55,
+            0.22,
+            0.1
+          ],
+          "rf": [
+            0.02,
+            0.58,
+            0.07
+          ],
+          "rk": [
+            -0.02,
+            0.22,
+            0.12
+          ],
+          "lt": [
+            0,
+            1,
+            -0.1
+          ],
+          "rt": [
+            0,
+            1,
+            -0.1
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0,
+            0,
+            0.11
+          ],
+          "chest": [
+            0.42,
+            0,
+            0.12
+          ],
+          "front": [
+            0,
+            0,
+            1
+          ],
+          "head": [
+            0.62,
+            -0.04,
+            0.17
+          ],
+          "look": [
+            0,
+            -1,
+            0.7
+          ],
+          "lh": [
+            0.3,
+            0.1,
+            0.37
+          ],
+          "le": [
+            0.3,
+            -0.5,
+            0.3
+          ],
+          "rh": [
+            0.17,
+            0.33,
+            0.22
+          ],
+          "re": [
+            0.26,
+            0.2,
+            0.0
+          ],
+          "lf": [
+            -0.4,
+            -0.14,
+            0.05
+          ],
+          "lk": [
+            -0.3,
+            -0.14,
+            1
+          ],
+          "rf": [
+            -0.4,
+            0.14,
+            0.05
+          ],
+          "rk": [
+            -0.3,
+            0.14,
+            1
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.lh",
+          "label": "Crossface: this arm goes under their head and turns their face away"
+        },
+        {
+          "at": "blue.rh",
+          "label": "Underhook: this hand goes under their far armpit"
+        },
+        {
+          "at": "blue.rk",
+          "label": "Knee touching their hip"
+        },
+        {
+          "at": "blue.hips",
+          "label": "Hips low to the mat"
+        }
+      ]
+    },
+    {
+      "title": "They shrimp away",
+      "cue": "Your partner turns on their side and moves their hips away. Now there is a gap by your knee.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            0.22,
+            0.44,
+            0.22
+          ],
+          "chest": [
+            0.38,
+            0.0,
+            0.28
+          ],
+          "front": [
+            0,
+            0,
+            -1
+          ],
+          "head": [
+            0.4,
+            -0.4,
+            0.25
+          ],
+          "look": [
+            0,
+            -0.5,
+            -1
+          ],
+          "lh": [
+            0.5,
+            -0.13,
+            0.08
+          ],
+          "le": [
+            0.68,
+            0.22,
+            0.0
+          ],
+          "rh": [
+            0.34,
+            -0.3,
+            0.07
+          ],
+          "re": [
+            0.22,
+            -0.05,
+            0.0
+          ],
+          "lf": [
+            0.46,
+            0.6,
+            0.06
+          ],
+          "lk": [
+            0.55,
+            0.22,
+            0.1
+          ],
+          "rf": [
+            0.02,
+            0.58,
+            0.07
+          ],
+          "rk": [
+            -0.02,
+            0.22,
+            0.12
+          ],
+          "lt": [
+            0,
+            1,
+            -0.1
+          ],
+          "rt": [
+            0,
+            1,
+            -0.1
+          ]
+        },
+        "red": {
+          "pelvis": [
+            -0.04,
+            -0.22,
+            0.14
+          ],
+          "chest": [
+            0.4,
+            -0.06,
+            0.15
+          ],
+          "front": [
+            0,
+            0.7,
+            0.7
+          ],
+          "head": [
+            0.6,
+            -0.05,
+            0.19
+          ],
+          "look": [
+            0,
+            -0.2,
+            1
+          ],
+          "lh": [
+            0.3,
+            0.08,
+            0.37
+          ],
+          "le": [
+            0.3,
+            -0.5,
+            0.3
+          ],
+          "rh": [
+            0.17,
+            0.33,
+            0.22
+          ],
+          "re": [
+            0.24,
+            0.12,
+            0.0
+          ],
+          "lf": [
+            -0.32,
+            -0.42,
+            0.05
+          ],
+          "lk": [
+            -0.2,
+            -0.3,
+            1
+          ],
+          "rf": [
+            -0.42,
+            -0.12,
+            0.05
+          ],
+          "rk": [
+            -0.25,
+            0.05,
+            0.6
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "red.hips",
+          "label": "Their hips slide away"
+        },
+        {
+          "at": "blue.rk",
+          "label": "Gap between your knee and their hip"
+        }
+      ],
+      "arrows": [
+        {
+          "from": [
+            0,
+            0,
+            0.14
+          ],
+          "to": [
+            -0.04,
+            -0.3,
+            0.14
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Follow and stay tight",
+      "cue": "Walk your knees right back to their hip. Drop your chest and hips heavy so they end up flat again.",
+      "figures": {
+        "blue": {
+          "pelvis": [
+            0.22,
+            0.27,
+            0.22
+          ],
+          "chest": [
+            0.38,
+            -0.17,
+            0.28
+          ],
+          "front": [
+            0,
+            0,
+            -1
+          ],
+          "head": [
+            0.4,
+            -0.57,
+            0.25
+          ],
+          "look": [
+            0,
+            -0.5,
+            -1
+          ],
+          "lh": [
+            0.5,
+            -0.3,
+            0.08
+          ],
+          "le": [
+            0.68,
+            0.05,
+            0.0
+          ],
+          "rh": [
+            0.34,
+            -0.47,
+            0.07
+          ],
+          "re": [
+            0.22,
+            -0.22,
+            0.0
+          ],
+          "lf": [
+            0.46,
+            0.43,
+            0.06
+          ],
+          "lk": [
+            0.55,
+            0.05,
+            0.1
+          ],
+          "rf": [
+            0.02,
+            0.41,
+            0.07
+          ],
+          "rk": [
+            -0.02,
+            0.05,
+            0.12
+          ],
+          "lt": [
+            0,
+            1,
+            -0.1
+          ],
+          "rt": [
+            0,
+            1,
+            -0.1
+          ]
+        },
+        "red": {
+          "pelvis": [
+            0,
+            -0.17,
+            0.11
+          ],
+          "chest": [
+            0.42,
+            -0.17,
+            0.12
+          ],
+          "front": [
+            0,
+            0,
+            1
+          ],
+          "head": [
+            0.62,
+            -0.2,
+            0.17
+          ],
+          "look": [
+            0,
+            -1,
+            0.7
+          ],
+          "lh": [
+            0.3,
+            -0.07,
+            0.37
+          ],
+          "le": [
+            0.3,
+            -0.67,
+            0.3
+          ],
+          "rh": [
+            0.17,
+            0.16,
+            0.22
+          ],
+          "re": [
+            0.26,
+            0.03,
+            0.0
+          ],
+          "lf": [
+            -0.4,
+            -0.31,
+            0.05
+          ],
+          "lk": [
+            -0.3,
+            -0.31,
+            1
+          ],
+          "rf": [
+            -0.4,
+            -0.03,
+            0.05
+          ],
+          "rk": [
+            -0.3,
+            -0.03,
+            1
+          ]
+        }
+      },
+      "marks": [
+        {
+          "at": "blue.rk",
+          "label": "Knee back against their hip"
+        },
+        {
+          "at": "blue.chest",
+          "label": "Chest heavy, they are flat again"
+        }
+      ],
+      "arrows": [
+        {
+          "from": [
+            0.15,
+            0.5,
+            0.25
+          ],
+          "to": [
+            0.15,
+            0.3,
+            0.25
+          ]
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Hips high in the air and chest light, so they shrimp out and get guard back.",
+      "fix": "Drop your hips low and keep your chest heavy on theirs."
+    },
+    {
+      "wrong": "A gap between your knee and their hip, so their knee slides in.",
+      "fix": "Keep your knee touching their hip. When they move, your knees move too."
+    },
+    {
+      "wrong": "A soft crossface, so they turn in toward you.",
+      "fix": "Use your shoulder and forearm to turn their face away from you. Firm, but never on the throat or mouth."
+    }
+  ],
+  "cues": [
+    "Chest to chest.",
+    "Turn their face away.",
+    "Knees touching."
+  ],
+  "quiz": [
+    {
+      "question": "Your partner shrimps and makes a gap by your knee. What do you do?",
+      "choices": [
+        "Let go and stand up.",
+        "Wait and see what they do.",
+        "Walk your knees back to their hip and get heavy."
+      ],
+      "answer": 2,
+      "explain": "Follow them right away, before their knee can slide into the gap."
+    },
+    {
+      "question": "What does the crossface do?",
+      "choices": [
+        "Turns their face away so they cannot turn in to you.",
+        "Chokes them.",
+        "Holds their legs."
+      ],
+      "answer": 0,
+      "explain": "People go where their head goes, so turning the face away stops them turning in."
+    }
+  ],
+  "card": {
+    "step": 1,
+    "q": "You have side control and your partner shrimps away. What do you do?",
+    "a": [
+      "Walk your knees back against their hip.",
+      "Keep the crossface and underhook.",
+      "Drop your chest and hips heavy so they are flat again."
+    ]
+  },
+  "practice": "Your partner shrimps slowly away 10 times while you follow and get your knee back to their hip each time.",
+  "sources": [
+    "https://www.armywriter.com/TC3-25-150-combatives.pdf",
+    "https://www.gracieuniversity.com/Pages/Public/Course?se=293",
+    "https://kidsprofessor.squarespace.com/knee-pull-to-mount",
+    "https://evolve-mma.com/blog/bjj-101-side-control/",
+    "https://en.wikipedia.org/wiki/Side_control"
+  ]
+}

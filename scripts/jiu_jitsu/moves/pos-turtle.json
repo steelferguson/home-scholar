@@ -1,0 +1,425 @@
+{
+ "id": "pos-turtle",
+ "title": "Turtle",
+ "situation": "You are on your knees and elbows, curled up, and your partner is on your back.",
+ "when": "Turtle is a quick stop, not a place to stay. It is about as risky as side control. If the top person gets hooks in, it becomes back mount.",
+ "view": {
+  "az": -100,
+  "el": 16
+ },
+ "steps": [
+  {
+   "title": "Top: chest on the back",
+   "cue": "The top person stays at your side, chest on your back, hips low, holding around your body. They want to get hooks in and take your back.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.34
+     ],
+     "chest": [
+      0.36,
+      0,
+      0.24
+     ],
+     "bend": [
+      0.16,
+      0,
+      0.75
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      0.5,
+      0,
+      0.06
+     ],
+     "look": [
+      0.3,
+      0,
+      -1
+     ],
+     "lf": [
+      -0.22,
+      0.14,
+      0.05
+     ],
+     "lk": [
+      0.3,
+      0.16,
+      0.0
+     ],
+     "rf": [
+      -0.22,
+      -0.14,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      -0.16,
+      0.0
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "le": [
+      0.2,
+      0.14,
+      0.0
+     ],
+     "lh": [
+      0.44,
+      0.07,
+      0.15
+     ],
+     "re": [
+      0.2,
+      -0.14,
+      0.0
+     ],
+     "rh": [
+      0.44,
+      -0.07,
+      0.15
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.0,
+      0.42,
+      0.34
+     ],
+     "chest": [
+      0.2,
+      0.1,
+      0.58
+     ],
+     "front": [
+      0,
+      -0.5,
+      -1
+     ],
+     "head": [
+      0.36,
+      0.0,
+      0.62
+     ],
+     "look": [
+      0.3,
+      -0.4,
+      -1
+     ],
+     "lk": [
+      0.22,
+      0.3,
+      0.1
+     ],
+     "lf": [
+      0.06,
+      0.76,
+      0.05
+     ],
+     "rk": [
+      -0.12,
+      0.3,
+      0.1
+     ],
+     "rf": [
+      -0.22,
+      0.74,
+      0.05
+     ],
+     "lt": [
+      0,
+      1,
+      -0.25
+     ],
+     "rt": [
+      0,
+      1,
+      -0.25
+     ],
+     "lh": [
+      0.3,
+      -0.2,
+      0.2
+     ],
+     "le": [
+      0.4,
+      0.1,
+      0.55
+     ],
+     "rh": [
+      -0.05,
+      -0.15,
+      0.3
+     ],
+     "re": [
+      -0.1,
+      0.2,
+      0.6
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "red.chest",
+     "label": "Chest on their back"
+    },
+    {
+     "at": "red.lh",
+     "label": "Arm reaches around the body"
+    },
+    {
+     "at": "red.rk",
+     "label": "Knees close, hips low"
+    }
+   ],
+   "view": {
+    "az": 70,
+    "el": 22
+   }
+  },
+  {
+   "title": "Bottom: tight ball",
+   "cue": "Your job: elbows tight to your knees, chin tucked, hands guarding your collar. Then stand up or get back to guard. Don't stay here.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0,
+      0,
+      0.34
+     ],
+     "chest": [
+      0.36,
+      0,
+      0.24
+     ],
+     "bend": [
+      0.16,
+      0,
+      0.75
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      0.5,
+      0,
+      0.06
+     ],
+     "look": [
+      0.3,
+      0,
+      -1
+     ],
+     "lf": [
+      -0.22,
+      0.14,
+      0.05
+     ],
+     "lk": [
+      0.3,
+      0.16,
+      0.0
+     ],
+     "rf": [
+      -0.22,
+      -0.14,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      -0.16,
+      0.0
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "le": [
+      0.2,
+      0.14,
+      0.0
+     ],
+     "lh": [
+      0.44,
+      0.07,
+      0.15
+     ],
+     "re": [
+      0.2,
+      -0.14,
+      0.0
+     ],
+     "rh": [
+      0.44,
+      -0.07,
+      0.15
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.0,
+      0.42,
+      0.34
+     ],
+     "chest": [
+      0.2,
+      0.1,
+      0.58
+     ],
+     "front": [
+      0,
+      -0.5,
+      -1
+     ],
+     "head": [
+      0.36,
+      0.0,
+      0.62
+     ],
+     "look": [
+      0.3,
+      -0.4,
+      -1
+     ],
+     "lk": [
+      0.22,
+      0.3,
+      0.1
+     ],
+     "lf": [
+      0.06,
+      0.76,
+      0.05
+     ],
+     "rk": [
+      -0.12,
+      0.3,
+      0.1
+     ],
+     "rf": [
+      -0.22,
+      0.74,
+      0.05
+     ],
+     "lt": [
+      0,
+      1,
+      -0.25
+     ],
+     "rt": [
+      0,
+      1,
+      -0.25
+     ],
+     "lh": [
+      0.3,
+      -0.2,
+      0.2
+     ],
+     "le": [
+      0.4,
+      0.1,
+      0.55
+     ],
+     "rh": [
+      -0.05,
+      -0.15,
+      0.3
+     ],
+     "re": [
+      -0.1,
+      0.2,
+      0.6
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.re",
+     "label": "Elbows touch your knees"
+    },
+    {
+     "at": "blue.head",
+     "label": "Chin tucked, hands by your collar"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Reaching out with an arm.",
+   "fix": "Keep your elbows glued to your knees."
+  },
+  {
+   "wrong": "Staying in turtle.",
+   "fix": "Turtle is a quick stop. Stand up or get back to guard."
+  },
+  {
+   "wrong": "Head up, neck open.",
+   "fix": "Chin tucked, hands by your collar."
+  }
+ ],
+ "cues": [
+  "Elbows to knees.",
+  "Chin tucked.",
+  "Don't stay, get out."
+ ],
+ "quiz": [
+  {
+   "question": "In turtle, where do your elbows go?",
+   "choices": [
+    "Out wide",
+    "Behind your back",
+    "Tight against your knees"
+   ],
+   "answer": 2,
+   "explain": "No space between elbows and knees means no room for hooks."
+  },
+  {
+   "question": "What happens if the top person gets hooks in from turtle?",
+   "choices": [
+    "You win",
+    "It becomes back mount",
+    "Nothing"
+   ],
+   "answer": 1,
+   "explain": "Hooks in from behind is back mount."
+  }
+ ],
+ "card": {
+  "step": 1,
+  "q": "You are blue. What position is this? What is your first job?",
+  "a": [
+   "Turtle. It is a quick stop, not a place to stay.",
+   "Elbows to knees, chin tucked.",
+   "Then stand up or get back to guard."
+  ]
+ },
+ "practice": "Go to turtle and check elbows to knees and chin tucked, then come back up, 10 times.",
+ "sources": [
+  "https://gymdesk.com/blog/jiu-jitsu-point-system",
+  "https://evolve-mma.com/blog/the-complete-guide-to-the-bjj-turtle-position/"
+ ]
+}

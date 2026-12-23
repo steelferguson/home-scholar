@@ -1,0 +1,100 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { goalSupported, isGated, validateWidget } from '../src/components/visual/widgets/kids/goals.js'
+import { LESSONS, COURSE } from '../scripts/jiu_jitsu/plan.mjs'
+
+// Jiu Jitsu: White Belt. Every lesson is built by scripts/jiu_jitsu/build.mjs
+// from the move files, so the checks here cover both: every pose must be
+// reachable and above the mat, every lesson a child can finish, and the
+// built files must match their sources.
+const dir = new URL('../public/content/jiu-jitsu/', import.meta.url)
+const moveDir = new URL('../scripts/jiu_jitsu/moves/', import.meta.url)
+const files = readdirSync(dir).filter(f => f.endsWith('.json')).sort()
+const lessons = files.map(file => ({ file, raw: readFileSync(new URL(file, dir), 'utf8') })).map(l => ({ ...l, json: JSON.parse(l.raw) }))
+const moves = readdirSync(moveDir).filter(f => f.endsWith('.json')).map(f => ({ file: f, raw: readFileSync(new URL(f, moveDir), 'utf8') })).map(m => ({ ...m, json: JSON.parse(m.raw) }))
+const seed = readFileSync(new URL('../scripts/seed_jiu_jitsu.sql', import.meta.url), 'utf8')
+const EM_DASH = '\u2014'
+const words = s => s.trim().split(/\s+/).length
+
+test('one lesson file per planned lesson, each listed in the seed with its title', () => {
+  assert.equal(files.length, LESSONS.length)
+  files.forEach((f, i) => assert.equal(f, `lesson_${String(i + 1).padStart(2, '0')}.json`))
+  const rows = [...seed.matchAll(/\((\d+), '((?:[^']|'')+)', '\/content\/jiu-jitsu\/(lesson_\d+\.json)'\)/g)]
+  assert.deepEqual(rows.map(m => m[3]), files)
+  rows.forEach((m, i) => {
+    assert.equal(m[2].replace(/''/g, "'"), lessons[i].json.title)
+    assert.equal(lessons[i].json.title, LESSONS[i].title)
+  })
+  assert.ok(seed.includes(`('${COURSE.slug}', '${COURSE.title}'`))
+  assert.ok(seed.includes(`${files.length}, 'kids'`))
+  assert.match(seed, /lower\(trim\(p\.name\)\) = 'rush'/)
+})
+
+test('every planned move has a file, and every move file is used', () => {
+  const planned = new Set(LESSONS.flatMap(l => [...(l.moves || []), ...(l.cards || [])]))
+  const have = new Set(moves.map(m => m.json.id))
+  assert.deepEqual([...planned].filter(id => !have.has(id)), [])
+  assert.deepEqual([...have].filter(id => !planned.has(id)), [])
+  for (const { file, json } of moves) assert.equal(file, `${json.id}.json`)
+})
+
+test('every move file is complete and written for a young reader', () => {
+  for (const { file, raw, json: move } of moves) {
+    assert.ok(!raw.includes(EM_DASH), `${file} has an em dash`)
+    assert.ok(move.title && move.when, `${file} needs title and when`)
+    assert.ok(move.steps.length >= 1 && move.steps.length <= 6, `${file} has ${move.steps.length} steps`)
+    assert.deepEqual(validateWidget('grapple-move', { steps: move.steps }), [], file)
+    for (const [i, step] of move.steps.entries()) {
+      assert.ok(step.figures.blue, `${file} step ${i + 1} needs the learner`)
+      assert.ok(step.title && step.cue, `${file} step ${i + 1} needs a title and a cue`)
+      assert.ok(words(step.cue) <= 34, `${file} step ${i + 1} cue is ${words(step.cue)} words`)
+      assert.ok((step.marks || []).length >= 1 && step.marks.length <= 4, `${file} step ${i + 1} needs 1 to 4 marks`)
+    }
+    assert.ok(move.mistakes?.length >= 2 && move.mistakes.every(m => m.wrong && m.fix), `${file} mistakes`)
+    assert.ok(move.cues?.length >= 2, `${file} cues`)
+    assert.equal(move.quiz?.length, 2, `${file} needs two questions`)
+    for (const q of move.quiz) {
+      assert.ok(q.question && q.explain && q.choices.length === 3, `${file} quiz shape`)
+      assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 3, `${file} quiz answer`)
+      assert.equal(new Set(q.choices).size, 3, `${file} quiz choices repeat`)
+    }
+    assert.ok(move.card?.q && move.card.a.length >= 1 && move.card.a.length <= 5 && move.steps[move.card.step], `${file} card`)
+    assert.ok(move.practice, `${file} practice`)
+    for (const url of [...(move.sources || []), ...(move.video ? [move.video.url] : [])]) assert.match(url, /^https:\/\//, `${file} source ${url}`)
+  }
+})
+
+test('every lesson is a kid visual lesson a child can finish', () => {
+  for (const { file, raw, json: lesson } of lessons) {
+    assert.ok(!raw.includes(EM_DASH), `${file} has an em dash`)
+    assert.equal(lesson.type, 'visual', file)
+    assert.equal(lesson.theme, 'kid', file)
+    assert.equal(lesson.steps[0].type, 'text', `${file} should open with words`)
+    assert.ok(lesson.steps.length >= 3 && lesson.steps.length <= 24, `${file} has ${lesson.steps.length} steps`)
+    assert.ok(lesson.steps.some(s => s.type === 'widget'), `${file} needs a picture`)
+    for (const [i, step] of lesson.steps.entries()) {
+      const where = `${file} step ${i + 1}`
+      assert.ok(['text', 'quiz', 'widget'].includes(step.type), `${where}: ${step.type}`)
+      if (step.type === 'quiz') assert.ok(isGated(step), `${where}: quiz cannot be answered`)
+      if (step.type !== 'widget') continue
+      assert.ok(['grapple-move', 'grapple-cards', 'grapple-quiz'].includes(step.widget), where)
+      assert.deepEqual(validateWidget(step.widget, step.props), [], where)
+      if (step.goal) assert.ok(goalSupported(step.widget, step.goal) && step.goal.hint, `${where}: goal`)
+      if (step.widget === 'grapple-move' && step.props.steps.length > 1) assert.equal(step.goal?.type, 'seen-all', where)
+    }
+  }
+})
+
+test('built lessons carry the current move files (run node scripts/jiu_jitsu/build.mjs)', () => {
+  const byId = Object.fromEntries(moves.map(m => [m.json.id, m.json]))
+  LESSONS.forEach((plan, i) => {
+    const built = lessons[i].json.steps.filter(s => s.widget === 'grapple-move').map(s => s.props.steps)
+    // Compared as JSON text: a move file may hold -0, which JSON writes as 0.
+    if (plan.moves) assert.equal(JSON.stringify(built), JSON.stringify(plan.moves.map(id => byId[id].steps)), `${files[i]} is stale`)
+    else {
+      const cards = lessons[i].json.steps.filter(s => s.widget === 'grapple-cards').flatMap(s => s.props.cards.map(c => c.q))
+      assert.deepEqual(cards, plan.cards.map(id => byId[id].card.q), `${files[i]} is stale`)
+    }
+  })
+})

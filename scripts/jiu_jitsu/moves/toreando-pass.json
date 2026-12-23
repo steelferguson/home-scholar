@@ -1,0 +1,818 @@
+{
+ "id": "toreando-pass",
+ "title": "Bullfighter Pass (Toreando)",
+ "situation": "My partner is on their back with their feet on my hips.",
+ "when": "Use this when you are standing and they are lying back with their feet on your belt or belly. You get around their legs to side control without going between them.",
+ "view": {
+  "az": -70,
+  "el": 32
+ },
+ "steps": [
+  {
+   "title": "C grips on the ankles",
+   "cue": "Stand wide with your knees bent. Grab both of their ankles with C grips.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.56,
+      0,
+      0.55
+     ],
+     "chest": [
+      -0.37,
+      0,
+      0.92
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.24,
+      0,
+      1.3
+     ],
+     "look": [
+      1,
+      0,
+      -0.3
+     ],
+     "lf": [
+      -0.58,
+      0.34,
+      0.05
+     ],
+     "lk": [
+      -0.3,
+      0.45,
+      0.5
+     ],
+     "rf": [
+      -0.58,
+      -0.34,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      -0.45,
+      0.5
+     ],
+     "lt": [
+      1,
+      0.3,
+      0
+     ],
+     "rt": [
+      1,
+      -0.3,
+      0
+     ],
+     "lh": [
+      -0.4,
+      0.15,
+      0.55
+     ],
+     "le": [
+      -0.6,
+      0.4,
+      0.75
+     ],
+     "rh": [
+      -0.4,
+      -0.15,
+      0.55
+     ],
+     "re": [
+      -0.6,
+      -0.4,
+      0.75
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.12
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.16
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.26
+     ],
+     "look": [
+      -0.6,
+      0,
+      0.8
+     ],
+     "lf": [
+      -0.42,
+      -0.13,
+      0.5
+     ],
+     "lk": [
+      -0.1,
+      -0.3,
+      0.6
+     ],
+     "rf": [
+      -0.42,
+      0.13,
+      0.5
+     ],
+     "rk": [
+      -0.1,
+      0.3,
+      0.6
+     ],
+     "lt": [
+      0,
+      0,
+      1
+     ],
+     "rt": [
+      0,
+      0,
+      1
+     ],
+     "lh": [
+      0.2,
+      -0.25,
+      0.25
+     ],
+     "le": [
+      0.35,
+      -0.35,
+      0.05
+     ],
+     "rh": [
+      0.2,
+      0.25,
+      0.25
+     ],
+     "re": [
+      0.35,
+      0.35,
+      0.05
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rh",
+     "label": "C grip on each ankle"
+    },
+    {
+     "at": "blue.rf",
+     "label": "Feet wide"
+    },
+    {
+     "at": "blue.rk",
+     "label": "Knees bent"
+    }
+   ]
+  },
+  {
+   "title": "Push past one hip",
+   "cue": "Push both of their feet past one of your hips.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.6,
+      0,
+      0.46
+     ],
+     "chest": [
+      -0.4,
+      -0.16,
+      0.8
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.3,
+      -0.24,
+      1.15
+     ],
+     "look": [
+      1,
+      -0.5,
+      -0.4
+     ],
+     "lf": [
+      -0.58,
+      0.34,
+      0.05
+     ],
+     "lk": [
+      -0.3,
+      0.45,
+      0.5
+     ],
+     "rf": [
+      -0.58,
+      -0.34,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      -0.45,
+      0.5
+     ],
+     "lt": [
+      1,
+      0.3,
+      0
+     ],
+     "rt": [
+      1,
+      -0.3,
+      0
+     ],
+     "lh": [
+      -0.42,
+      -0.3,
+      0.47
+     ],
+     "le": [
+      -0.6,
+      0.3,
+      0.7
+     ],
+     "rh": [
+      -0.38,
+      -0.48,
+      0.4
+     ],
+     "re": [
+      -0.65,
+      -0.5,
+      0.7
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.12
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.16
+     ],
+     "front": [
+      0,
+      -0.25,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.26
+     ],
+     "look": [
+      -0.6,
+      0,
+      0.8
+     ],
+     "lf": [
+      -0.36,
+      -0.5,
+      0.36
+     ],
+     "lk": [
+      -0.05,
+      -0.55,
+      0.5
+     ],
+     "rf": [
+      -0.4,
+      -0.32,
+      0.42
+     ],
+     "rk": [
+      -0.05,
+      -0.25,
+      0.6
+     ],
+     "lt": [
+      0,
+      -0.5,
+      1
+     ],
+     "rt": [
+      0,
+      -0.5,
+      1
+     ],
+     "lh": [
+      0.2,
+      -0.25,
+      0.25
+     ],
+     "le": [
+      0.35,
+      -0.35,
+      0.05
+     ],
+     "rh": [
+      0.2,
+      0.25,
+      0.25
+     ],
+     "re": [
+      0.35,
+      0.35,
+      0.05
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rh",
+     "label": "Push their feet to this side first"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.42,
+      0,
+      0.5
+     ],
+     "to": [
+      -0.4,
+      -0.36,
+      0.42
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Throw them away",
+   "cue": "Quickly swing their legs back across and throw them up and away. Step around to the open side.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.28,
+      -0.4,
+      0.38
+     ],
+     "chest": [
+      0,
+      -0.17,
+      0.6
+     ],
+     "front": [
+      0.6,
+      0.8,
+      -0.3
+     ],
+     "head": [
+      0.08,
+      -0.06,
+      0.9
+     ],
+     "look": [
+      0.4,
+      0.8,
+      -0.6
+     ],
+     "lf": [
+      -0.58,
+      -0.3,
+      0.05
+     ],
+     "lk": [
+      -0.35,
+      -0.05,
+      0.5
+     ],
+     "rf": [
+      -0.1,
+      -0.62,
+      0.05
+     ],
+     "rk": [
+      0.1,
+      -0.4,
+      0.5
+     ],
+     "lt": [
+      0.5,
+      0.8,
+      0
+     ],
+     "rt": [
+      0.8,
+      0.4,
+      0
+     ],
+     "lh": [
+      -0.145,
+      0.251,
+      0.339
+     ],
+     "le": [
+      -0.4,
+      0,
+      0.7
+     ],
+     "rh": [
+      -0.073,
+      0.062,
+      0.27
+     ],
+     "re": [
+      0.1,
+      -0.5,
+      0.6
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.13
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.14
+     ],
+     "front": [
+      0,
+      0.5,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.22
+     ],
+     "look": [
+      -0.3,
+      -0.3,
+      1
+     ],
+     "lf": [
+      -0.32,
+      0.52,
+      0.08
+     ],
+     "lk": [
+      -0.05,
+      0.25,
+      0.6
+     ],
+     "rf": [
+      -0.28,
+      0.62,
+      0.22
+     ],
+     "rk": [
+      -0.05,
+      0.45,
+      0.7
+     ],
+     "lt": [
+      0,
+      1,
+      0.3
+     ],
+     "rt": [
+      0,
+      1,
+      0.3
+     ],
+     "lh": [
+      0.2,
+      -0.25,
+      0.25
+     ],
+     "le": [
+      0.35,
+      -0.35,
+      0.05
+     ],
+     "rh": [
+      0.2,
+      0.25,
+      0.25
+     ],
+     "re": [
+      0.35,
+      0.35,
+      0.05
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Throw their legs up and away"
+    },
+    {
+     "at": "blue.rf",
+     "label": "Step around to the open side"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -0.4,
+      -0.3,
+      0.42
+     ],
+     "to": [
+      -0.2,
+      0.55,
+      0.3
+     ],
+     "via": [
+      -0.45,
+      0.2,
+      0.6
+     ]
+    },
+    {
+     "from": [
+      -0.4,
+      -0.5,
+      0.05
+     ],
+     "to": [
+      -0.1,
+      -0.62,
+      0.05
+     ]
+    }
+   ],
+   "view": {
+    "az": -125,
+    "el": 42
+   }
+  },
+  {
+   "title": "Drop to side control",
+   "cue": "Drop down from your squat. Hand on their hip first, knee tight to their hip, chest across their chest.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.3,
+      -0.42,
+      0.3
+     ],
+     "chest": [
+      0.32,
+      0,
+      0.32
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      0.35,
+      0.2,
+      0.3
+     ],
+     "look": [
+      0,
+      0.3,
+      -1
+     ],
+     "lh": [
+      0.02,
+      -0.19,
+      0.16
+     ],
+     "le": [
+      0,
+      -0.35,
+      0.35
+     ],
+     "rh": [
+      0.6,
+      0.06,
+      0.07
+     ],
+     "re": [
+      0.4,
+      -0.15,
+      0.35
+     ],
+     "lf": [
+      0.059,
+      -0.552,
+      0.1
+     ],
+     "lk": [
+      0.059,
+      -0.196,
+      0.01
+     ],
+     "lt": [
+      0,
+      0.5,
+      -0.62
+     ],
+     "rf": [
+      0.6,
+      -0.617,
+      0.1
+     ],
+     "rk": [
+      0.6,
+      -0.261,
+      0.01
+     ],
+     "rt": [
+      0,
+      0.5,
+      -0.62
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.12
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.13
+     ],
+     "front": [
+      0,
+      0.25,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.2
+     ],
+     "look": [
+      -0.2,
+      0,
+      1
+     ],
+     "lf": [
+      -0.4,
+      0.5,
+      0.06
+     ],
+     "lk": [
+      -0.15,
+      0.3,
+      0.5
+     ],
+     "rf": [
+      -0.36,
+      0.58,
+      0.12
+     ],
+     "rk": [
+      -0.1,
+      0.45,
+      0.55
+     ],
+     "lt": [
+      -0.5,
+      0.5,
+      0
+     ],
+     "rt": [
+      -0.5,
+      0.5,
+      0
+     ],
+     "lh": [
+      0.15,
+      -0.2,
+      0.3
+     ],
+     "le": [
+      0.3,
+      -0.3,
+      0.05
+     ],
+     "rh": [
+      0.2,
+      0.3,
+      0.06
+     ],
+     "re": [
+      0.35,
+      0.35,
+      0.05
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Hand on their hip first, knee tight against it"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Arm under their head"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0.25,
+      -0.4,
+      0.6
+     ],
+     "to": [
+      0.3,
+      -0.3,
+      0.35
+     ]
+    }
+   ],
+   "view": {
+    "az": -100,
+    "el": 50
+   }
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Letting go of their legs too early.",
+   "fix": "Hold their legs until your chest is across them, or they get their guard back."
+  },
+  {
+   "wrong": "Belly flopping onto them.",
+   "fix": "Drop from a squat and land with your knee by their hip."
+  },
+  {
+   "wrong": "Standing tall with straight legs.",
+   "fix": "Wide stance and bent knees so they cannot pull you over."
+  }
+ ],
+ "cues": [
+  "C grip.",
+  "Throw them away.",
+  "Don't belly flop."
+ ],
+ "quiz": [
+  {
+   "question": "After you throw their legs to one side, where do you go?",
+   "choices": [
+    "Around their legs to the other side",
+    "Back between their legs",
+    "Straight onto their face"
+   ],
+   "answer": 0,
+   "explain": "You step around to the open side and drop into side control."
+  },
+  {
+   "question": "What do you grab first when you land?",
+   "choices": [
+    "Their ear",
+    "Their foot",
+    "Their hip"
+   ],
+   "answer": 2,
+   "explain": "Controlling the hip stops them from turning back into guard."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "They are on their back with their feet on your hips. How do you pass?",
+  "a": [
+   "Wide stance, C grips on both ankles.",
+   "Push their feet past one hip.",
+   "Swing them across and throw them away.",
+   "Step around and drop into side control, hip first."
+  ]
+ },
+ "practice": "With a partner lying back and feet on your hips, do 10 slow bullfighter passes to each side.",
+ "sources": [
+  "https://kidsprofessor.squarespace.com/bullfighter"
+ ],
+ "video": {
+  "title": "Toreando Guard Pass",
+  "url": "https://www.youtube.com/watch?v=FNKo08pajYk"
+ }
+}
