@@ -11,6 +11,8 @@ import LoadState from '../components/LoadState'
 import AppHeader from '../components/AppHeader'
 import EngagementStrip from '../components/kid/EngagementStrip'
 import MyBooks, { LogBookStepButton } from '../components/kid/MyBooks'
+import PaperStep from '../components/kid/PaperStep'
+import PhotoOutbox from '../components/kid/PhotoOutbox'
 import ReviewNotes from '../components/family/ReviewNotes'
 import TimeBudgetCard from '../components/family/TimeBudgetCard'
 import { stepForm } from '../lib/engagement'
@@ -119,6 +121,7 @@ export default function ChildPlan({ user }) {
           <Link key={course.slug} className="plan-practice-link" to={`/course/${course.slug}`}>Practice {course.title}</Link>)}</div>}
       </section>}
       {tickError && <p role="alert" className="inline-notice">{tickError}</p>}
+      <PhotoOutbox client={supabase} send={[active.id]} />
       <ol className="plan-list">{steps.map((step, i) => {
         const startable = canStart(step, state)
         const isNext = startable && (!state.anyOrder || step === state.next)
@@ -132,11 +135,16 @@ export default function ChildPlan({ user }) {
             {step.note && !step.completed && <p className="plan-step-note">{step.note}</p>}
           </div>
           <div className="plan-step-action">
-            {step.completed ? <span className="plan-status">Done</span>
+            {step.completed ? step.kind === 'offline' && stepForm(step) !== 'reading_log'
+              ? <div className="pp-stepactions"><span className="plan-status">Done</span><PaperStep key={step.school_day} client={supabase} profile={active} step={step} disabled={ticking != null} /></div>
+              : <span className="plan-status">Done</span>
               : step.skipped ? <span className="plan-status">Skipped today</span>
               : !startable ? <span className="plan-status">Up next</span>
               : stepForm(step) === 'reading_log' ? <LogBookStepButton client={supabase} profile={active} disabled={ticking != null} busy={ticking === step.slot} onDone={() => tick(step)} />
-              : step.kind === 'offline' ? <button className="plan-tick" disabled={ticking != null} onClick={() => tick(step)}>{ticking === step.slot ? 'Saving…' : 'I did it'}</button>
+              : step.kind === 'offline' ? <div className="pp-stepactions">
+                <button className="plan-tick" disabled={ticking != null} onClick={() => tick(step)}>{ticking === step.slot ? 'Saving…' : 'I did it'}</button>
+                <PaperStep key={step.school_day} client={supabase} profile={active} step={step} disabled={ticking != null} onDone={() => tick(step)} />
+              </div>
               : href ? <Link className={isNext ? 'plan-start' : 'plan-start is-secondary'} to={href}>Start</Link>
               : <span className="plan-status">Not ready</span>}
           </div>

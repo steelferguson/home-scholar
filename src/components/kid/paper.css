@@ -1,0 +1,35 @@
+/* Pictures of paper work (PaperPhoto, PaperStep, PhotoOutbox). Plain CSS so it
+   looks the same on the plan, in a lesson and on the parent page, where
+   .family-panel styles every button. */
+.pp { display: grid; gap: 12px; color: #222326; text-align: left; }
+.pp-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pp .pp-btn, .pp-outbox .pp-btn { flex: 1 1 auto; min-height: 60px; padding: 10px 18px; border: 2px solid #222326; border-radius: 16px; background: #ffffff; color: #222326; font-size: 19px; font-weight: 700; }
+.pp .pp-btn.is-camera { flex-grow: 3; background: #222326; color: #ffffff; }
+.pp .pp-btn.is-yes { background: #2f7d4b; border-color: #2f7d4b; color: #ffffff; }
+.pp .pp-btn:disabled { opacity: .5; }
+.pp-look { display: grid; gap: 10px; }
+.pp-look img { display: block; max-width: 100%; max-height: 52vh; margin: 0 auto; border-radius: 12px; border: 1px solid #d1d2d4; background: #ffffff; }
+.pp-ask { font-size: 19px; font-weight: 700; text-align: center; }
+.pp-taken { display: flex; flex-wrap: wrap; gap: 14px; }
+.pp-taken li { position: relative; }
+.pp-taken img { display: block; height: 116px; width: auto; max-width: 180px; object-fit: cover; border-radius: 12px; border: 2px solid #d1d2d4; background: #ffffff; }
+.pp .pp-x { position: absolute; top: -8px; right: -8px; display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; padding: 0; border: 3px solid #ffffff; border-radius: 999px; background: #222326; color: #ffffff; font-size: 16px; font-weight: 700; }
+.pp-status, .pp-hint { font-size: 17px; font-weight: 600; color: #57595f; }
+.pp-problem { padding: 10px 14px; border: 2px solid #f0d58a; border-radius: 14px; background: #fff8e6; font-size: 17px; font-weight: 700; }
+
+.pp-outbox { display: grid; gap: 8px; margin-bottom: 14px; padding: 12px 16px; border: 2px solid #d1d2d4; border-radius: 16px; background: #ffffff; color: #222326; font-size: 17px; font-weight: 600; text-align: left; }
+.pp-outbox.is-sent { border-color: #9fd0a8; background: #e8f5ea; }
+.pp-outbox .pp-row:empty { display: none; }
+.pp-outbox .pp-btn.is-small { flex-grow: 0; min-height: 48px; border-radius: 12px; font-size: 16px; }
+.pp-bar { height: 12px; border-radius: 999px; background: #e3e4e6; overflow: hidden; }
+.pp-bar span { display: block; height: 100%; border-radius: 999px; background: #2f9e5a; transition: width .3s; }
+
+.pp-step { min-height: 52px; padding: 8px 16px; border: 2px solid #222326; border-radius: 16px; background: #ffffff; color: #222326; font-size: 18px; font-weight: 700; white-space: nowrap; }
+.pp-step:disabled { opacity: .5; }
+.pp-stepnote { font-size: 15px; font-weight: 600; color: #57595f; white-space: nowrap; }
+.pp-stepactions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.is-done .pp-stepactions { align-items: flex-end; }
+.pp-sheet { display: grid; gap: 16px; }
+.pp-sheet > p { font-size: 18px; font-weight: 600; color: #3e424a; }
+.pp-send { min-height: 64px; border-radius: 18px; background: #2f7d4b; color: #ffffff; font-size: 23px; font-weight: 800; }
+.pp-send:disabled { opacity: .6; }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import confetti from 'canvas-confetti'
 import EarnedBanner from '../wallet/EarnedBanner'
+import PaperPhoto from '../kid/PaperPhoto'
 import {
   GENRE_ICONS, GENRE_LABELS, plannerFor, checklistFor, workItemFor, countWords, MAX_BODY, MAX_PLAN_BOX,
   examplesFor, draftFor, revisesOwn,
@@ -28,21 +29,25 @@ function writeDraft(key, value) {
 // Props:
 //   content      the writing_prompt JSON
 //   onExit()     leave the lesson
-//   onFinish(record) -> Promise<earned | null>  save and pay; throw to offer a retry.
-//                record is workItemFor(...) from lib/writing.js
+//   onFinish(record, photos) -> Promise<earned | null>  save and pay; throw to offer a retry.
+//                record is workItemFor(...) from lib/writing.js; photos are the
+//                pictures of a paper piece (PaperPhoto.jsx), [] without any
 //   waitForSave  block leaving while onFinish runs (daily plan, free choice)
 //   allowReplay  offer "Write another one" on the done screen
 //   pieces       for `"revise": "own"` prompts: his earlier typed pieces
 //                [{ id, title, body }] to pick one to make better (optional;
 //                without them he finds a piece on paper)
+//   canPhoto     offer a picture of a piece written on paper
+//   photoStatus  shown on the done screen: how sending the pictures is going
 //   draftKey     where to keep his unfinished words on this device (optional)
-export default function WritingPrompt({ content, onExit, onFinish, waitForSave = false, allowReplay = true, pieces = [], draftKey }) {
+export default function WritingPrompt({ content, onExit, onFinish, waitForSave = false, allowReplay = true, pieces = [], canPhoto = false, photoStatus = null, draftKey }) {
   const [kept] = useState(() => readDraft(draftKey))
   const [screen, setScreen] = useState(['plan', 'write', 'check'].includes(kept.screen) ? kept.screen : 'prompt') // prompt | plan | write | check | done
   const [plan, setPlan] = useState(() => plannerFor(content).map((_, i) => String(kept.plan?.[i] ?? '')))
   const [mode, setMode] = useState(kept.mode === 'typed' ? 'typed' : 'paper') // paper | typed
   const [body, setBody] = useState(typeof kept.body === 'string' ? kept.body : '')
   const [checked, setChecked] = useState(() => checklistFor(content).map(() => false))
+  const [photos, setPhotos] = useState([])
   const [save, setSave] = useState({ status: 'idle', earned: null })
   const [chosen, setChosen] = useState(null) // id of the earlier piece he is making better
   const ownPieces = revisesOwn(content) ? (Array.isArray(pieces) ? pieces : []) : []
@@ -58,7 +63,7 @@ export default function WritingPrompt({ content, onExit, onFinish, waitForSave =
   const finish = async () => {
     const record = workItemFor(content, { mode, body, plan, checked, draft: draftText })
     setSave({ status: 'saving', earned: null })
-    try { setSave({ status: 'done', earned: await onFinish?.(record) ?? null }) }
+    try { setSave({ status: 'done', earned: await onFinish?.(record, mode === 'paper' ? photos : []) ?? null }) }
     catch { setSave({ status: 'error', earned: null }) }
   }
   const toDone = () => {
@@ -68,7 +73,7 @@ export default function WritingPrompt({ content, onExit, onFinish, waitForSave =
   }
   const restart = () => {
     setPlan(plannerFor(content).map(() => '')); setBody(''); setMode('paper')
-    setChecked(checklistFor(content).map(() => false)); setSave({ status: 'idle', earned: null }); setChosen(null); setScreen('prompt')
+    setChecked(checklistFor(content).map(() => false)); setSave({ status: 'idle', earned: null }); setChosen(null); setPhotos([]); setScreen('prompt')
   }
   // Typing a "make it better" prompt starts from the draft, ready to change.
   const toTyped = () => { setBody(b => b || draftText); setMode('typed') }
@@ -199,6 +204,11 @@ export default function WritingPrompt({ content, onExit, onFinish, waitForSave =
             </button>
           </li>)}
         </ul>
+        {canPhoto && mode === 'paper' && <section className="grid gap-3 rounded-3xl bg-white p-5 text-stone-900 shadow-lg" aria-labelledby="writing-photo">
+          <h2 id="writing-photo" className="text-2xl font-extrabold text-rose-800">Show your writing</h2>
+          <p className="text-lg -mt-2">Mom or Dad can read it from a picture. You can skip this.</p>
+          <PaperPhoto photos={photos} onChange={setPhotos} />
+        </section>}
         <div className="flex flex-col items-center gap-2 pt-2">
           <button type="button" onClick={toDone} className={bigButton}>All done! 🎉</button>
           <button type="button" onClick={() => setScreen('write')} className={quietButton}>Go back to my writing</button>
@@ -211,8 +221,9 @@ export default function WritingPrompt({ content, onExit, onFinish, waitForSave =
     <main className="flex-1 flex flex-col items-center justify-center gap-5 px-6 text-center pb-10">
       <p className="text-7xl animate-bounce-in" aria-hidden="true">🏅</p>
       <h1 className="text-4xl font-extrabold">You did it, writer!</h1>
-      <p className="text-2xl max-w-md">{mode === 'paper' ? 'Show your paper to Mom or Dad.' : 'Mom or Dad will read it soon.'} They might send you a sticker!</p>
+      <p className="text-2xl max-w-md">{mode === 'paper' && !photos.length ? 'Show your paper to Mom or Dad.' : 'Mom or Dad will read it soon.'} They might send you a sticker!</p>
       <EarnedBanner earned={save.earned} error={save.status === 'error' ? 'Couldn’t save this step.' : null} className="text-yellow-200" />
+      {mode === 'paper' && photos.length > 0 && photoStatus}
       {pending && <p role="status">Saving your writing…</p>}
       {save.status === 'error' && <button type="button" onClick={finish} className="bg-white text-rose-900 font-bold rounded-full px-6 py-2">Retry save</button>}
       <div className="flex flex-wrap justify-center gap-4">

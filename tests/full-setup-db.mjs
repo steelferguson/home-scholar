@@ -55,6 +55,7 @@ for (const list of [runNow, fresh]) {
   for (const dep of ['seed_science.sql', 'seed_social.sql']) assert.ok(at(list, dep) < at(list, 'seed_science_social_practice.sql'), dep)
   for (const dep of ['setup_review.sql', 'setup_skills.sql']) assert.ok(at(list, dep) < at(list, 'setup_review_rating.sql'), dep)
   assert.ok(at(list, 'setup_review.sql') < at(list, 'setup_investigation_log.sql'))
+  assert.ok(at(list, 'setup_investigation_log.sql') < at(list, 'setup_paper_photos.sql'))
   for (const dep of ['daily_plan_v2.sql', 'setup_checkpoints.sql', 'seed_math_practice_2.sql', 'seed_grammar_writing_2.sql', 'seed_science_social_practice.sql']) assert.ok(at(list, dep) < at(list, 'setup_plan_order.sql'), dep)
   for (const dep of ['daily_plan_v2.sql', 'setup_skills.sql', 'setup_review.sql', 'setup_reading.sql']) assert.ok(at(list, dep) < at(list, 'setup_engagement.sql'), dep)
 }
@@ -104,9 +105,9 @@ async function check(db, label) {
   assert.equal((await rows(db, `SELECT lesson_count FROM courses WHERE slug='math-ideas'`))[0].lesson_count, 52, `${label}: math-ideas lesson_count`)
   for (const [slug, n] of Object.entries(GRADE2).filter(([slug]) => slug !== 'math-facts'))
     assert.equal((await rows(db, `SELECT lesson_count FROM courses WHERE slug=$1`, [slug]))[0].lesson_count, n, `${label}: ${slug} lesson_count`)
-  // Plan order: set for the appended lessons only, and the kind check keeps investigation.
+  // Plan order: set for the appended lessons only, and the kind check keeps investigation and paper.
   assert.equal((await rows(db, `SELECT count(*)::int AS n FROM lessons WHERE plan_order IS NOT NULL`))[0].n, 114, `${label}: plan_order values`)
-  assert.match((await rows(db, `SELECT pg_get_constraintdef(oid) AS d FROM pg_constraint WHERE conname='work_items_kind_check'`))[0].d, /investigation/)
+  assert.match((await rows(db, `SELECT pg_get_constraintdef(oid) AS d FROM pg_constraint WHERE conname='work_items_kind_check'`))[0].d, /investigation.*paper/)
   const check = (await rows(db, `SELECT pg_get_constraintdef(oid) AS d FROM pg_constraint WHERE conrelid='public.lessons'::regclass AND contype='c' AND pg_get_constraintdef(oid) ILIKE '%lesson_type%'`))
   assert.equal(check.length, 1, JSON.stringify(check))
   for (const t of ['reading_passage', 'skill_practice', 'word_work', 'writing_prompt', 'cog_practice', 'typing_practice', 'checkpoint']) assert.match(check[0].d, new RegExp(t), `${label}: ${t} allowed`)

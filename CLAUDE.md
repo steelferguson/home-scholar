@@ -52,6 +52,10 @@ from `SECOND_GRADE_PLAN.md`.
   `glossary` (passages and kid visual lessons), sound from `speakWord()` in
   `lib/speech.js` (recording, else the device voice, else syllables from
   `lib/respell.js`); taps are saved by `lib/wordTaps.js`
+- Paper work by photo: `components/kid/PaperPhoto.jsx` collects pictures,
+  `lib/photoOutbox.js` keeps them on the device and sends them,
+  `lib/paperPhotos.js` holds the rules, paths and signed links. The bucket is
+  private; `work_items.photos` holds paths only (`scripts/setup_paper_photos.sql`)
 - Visual lessons = JSON step arrays (text | image | math | quiz | widget |
   video). Widgets are React components registered by id in
   `components/visual/widgets/index.js`; content JSON never contains code

@@ -69,7 +69,8 @@ in the app) the plan is:
    first; enrichment gets Fridays.
 8. Two off-screen cards: **Read a real book for 20 minutes** (your child
    taps **Log my book**, writes what they read and it is ticked) and
-   **Handwriting on paper** (ticked with "I did it").
+   **Handwriting on paper** (ticked with "I did it", or by adding a picture of
+   the page).
 
 Courses that are not set up yet are left out, and a rotation skips them and
 picks among the rest. Weekends follow the same rotation if you use them.
@@ -166,8 +167,8 @@ weeks; with more than one child on a daily plan, pick the child at the top.
 - **Newly mastered** and what slipped back.
 - **Where to help.** Each stuck skill with one thing to do at home: five
   minutes, no screen.
-- **Your child's work.** Writing and science logs with a few lines of each and
-  your sticker or note.
+- **Your child's work.** Writing, science logs and paper work with a few lines
+  or a small picture of each, and your sticker or note.
 - **Waiting on you.** Work to look at, a check-up to apply, or a fluency check
   (due two weeks after the last one). This is always as of today.
 - **A question to ask.** Taken from a passage, lesson or book of the week,
@@ -236,6 +237,8 @@ Writing pieces (typed or done on paper) and typed answers to reading
 questions land in **Review**, newest first. Read each one, pick a sticker
 or write a short note, and save. Your child sees your latest stickers and
 notes in the app. Reviewed work stays in the history under each child.
+Work done on paper can arrive with a picture of the page: see **Paper work and
+the portfolio** below.
 
 ### Rating a piece on its skill
 
@@ -273,6 +276,70 @@ to 42 practice revising: a weak draft to fix up, a draft that needs juicy
 details, and **Make My Story Better**, where your child picks one of their own
 earlier typed pieces (or one on paper) and improves it. The piece you review
 shows the draft they started from under the prompt.
+
+## Paper work and the portfolio
+
+Your child can take a picture of work done on paper, so you can read it and
+answer it like typed work. A picture is never required: every step can still
+be finished without one.
+
+**Where the camera is**
+
+- **Handwriting on paper**, and any other off-screen card in the plan except
+  the book log: **Add a picture**, next to **I did it**. Sending the picture
+  also ticks the card. A card already ticked can still get one that day.
+- **Writing prompts** written on paper: on the **Check your work** page.
+- **Science logs**: after ticking **I drew it on paper**.
+- **Spelling tests** and anything else with no step in the app: open the
+  portfolio and tap **Add paper work**.
+
+Each piece holds up to three pictures. Your child looks at each one first and
+taps **Use this picture** or **Take it again**. If the camera does not open
+(older versions of the iPad app may not have it), **Choose a photo** picks one
+from the photo library.
+
+**If the connection drops**, the picture stays on that iPad or phone and the
+plan says it is waiting. It is sent the next time the app is open with a
+connection, or when someone taps **Try again**. Until then only that device has
+it, so do not delete the app or clear its data while pictures are waiting.
+
+**In Review** the pictures show large. Tap one to zoom, drag to move around,
+and tap **Turn** if it came in sideways. Leave a sticker, a note and, for
+writing, a rating, as always. **Add a picture** puts one on a piece that came
+without, waiting or already reviewed. **This week** shows a small picture next
+to each photographed piece.
+
+**The portfolio** lists all of a child's work, newest first: writing, paper
+work, science logs, reading answers and book logs, each with its date, sticker
+and note. Choose a kind or a month to narrow it. **Print or save** lays out what
+is listed for paper; to keep a file, choose PDF in the print dialog. A month at
+a time prints fastest when there are many pictures. A printed or saved copy now
+and then is worth keeping as your homeschool record: the app has no backup of
+its own.
+
+### Where the pictures are kept, and how to delete them
+
+The pictures are stored in your own Supabase project, the same place as the
+rest of the family's data, in a private storage folder (a "bucket") named
+`paper-work`. They have no public web address. The app shows them through links
+that stop working after 15 minutes, and only while someone is signed in to the
+family account. Before a picture is sent the app makes it smaller and removes
+the hidden details a camera adds, such as where it was taken.
+
+Your children share one family sign-in. The app shows a child only the
+pictures of the piece they are working on, and everything else is behind the
+parent password.
+
+To delete a picture, open it in **Review** or the portfolio, tap **Delete**, then
+**Yes, delete**. It is removed from the storage for good; the piece, its sticker
+and its note stay. To delete everything at once, open your Supabase dashboard,
+then **Storage**, then `paper-work`: each folder is one child, named by an id. If
+you ever remove a child's profile from the database, delete that folder there
+first, because the app can no longer reach it afterwards.
+
+Pictures need `scripts/setup_paper_photos.sql` on the database. Until it has
+been run your child sees no camera button, Review says what is missing, and
+everything else works as before.
 
 ## Words he asked to hear
 

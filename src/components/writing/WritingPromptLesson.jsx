@@ -6,6 +6,9 @@ import { useWallet } from '../../hooks/useWallet'
 import { supabase } from '../../supabaseClient'
 import { saveWorkItem, loadOwnPieces } from '../../lib/workItems'
 import { revisesOwn } from '../../lib/writing'
+import { outbox } from '../../lib/photoOutbox'
+import { usePhotosState } from '../../hooks/usePaperPhotos'
+import PhotoOutbox from '../kid/PhotoOutbox'
 import WritingPrompt from './WritingPrompt'
 
 const shell = 'min-h-screen bg-gradient-to-b from-orange-400 to-rose-600 text-white flex flex-col items-center justify-center gap-4'
@@ -20,6 +23,8 @@ export default function WritingPromptLesson({ lesson, onExit, onComplete, finish
   const freeFinish = useFreeChoiceFinish()
   const attempt = useRef(null)
   const savedFor = useRef(null)
+  const photosState = usePhotosState(supabase)
+  const [pieceId, setPieceId] = useState(null) // the piece just saved, for how its pictures are doing
   const [pieces, setPieces] = useState([])
   const own = revisesOwn(content)
   const profileId = active?.id
@@ -32,12 +37,19 @@ export default function WritingPromptLesson({ lesson, onExit, onComplete, finish
     return () => { stale = true }
   }, [own, profileId])
 
-  const onFinish = async record => {
+  const onFinish = async (record, photos = []) => {
     attempt.current ??= crypto.randomUUID()
     // Save once per attempt, even if paying needs a retry.
     if (savedFor.current !== attempt.current) {
       savedFor.current = attempt.current
-      await saveWorkItem(supabase, { ...record, profile_id: active?.id, lesson_id: lesson.id })
+      const row = { ...record, id: attempt.current, profile_id: active?.id, lesson_id: lesson.id }
+      const saved = await saveWorkItem(supabase, row)
+      if (photos.length && active?.id) {
+        // Kept on the device first, then sent while he goes on. A piece that
+        // could not be saved is kept with its pictures and saved with them.
+        await outbox.add(photos, { profileId: active.id, workItemId: row.id, row: saved ? null : row })
+        setPieceId(row.id)
+      }
     }
     let earned
     if (freeFinish) earned = await freeFinish(lesson.id, attempt.current)
@@ -56,5 +68,6 @@ export default function WritingPromptLesson({ lesson, onExit, onComplete, finish
 
   return <WritingPrompt content={content} onExit={onExit} onFinish={onFinish}
     waitForSave={Boolean(finishPlan || freeFinish)} allowReplay={!finishPlan || Boolean(extraPractice)} pieces={pieces}
+    canPhoto={photosState === 'ready' && Boolean(profileId)} photoStatus={pieceId && <PhotoOutbox client={supabase} send={[profileId]} workItemId={pieceId} />}
     draftKey={profileId ? `writing-draft:${profileId}:${lesson.id}` : undefined} />
 }

@@ -6,7 +6,8 @@
 -- Run in the Supabase SQL Editor AFTER scripts/setup_review.sql. Additive and
 -- safe to re-run: it only widens the kind check, keeping every older kind.
 -- If a later script also widens work_items_kind_check, its list must keep
--- 'investigation' (and this list must keep its kinds).
+-- 'investigation' (and this list must keep its kinds: 'paper' comes from
+-- scripts/setup_paper_photos.sql).
 BEGIN;
 
 DO $$
@@ -18,7 +19,7 @@ END $$;
 
 ALTER TABLE public.work_items DROP CONSTRAINT IF EXISTS work_items_kind_check;
 ALTER TABLE public.work_items ADD CONSTRAINT work_items_kind_check
-  CHECK (kind IN ('writing', 'short_response', 'reading_log', 'investigation'));
+  CHECK (kind IN ('writing', 'short_response', 'reading_log', 'investigation', 'paper'));
 
 COMMIT;
 

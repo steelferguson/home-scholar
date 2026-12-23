@@ -19,7 +19,18 @@ async function saveInvestigation(profileId, lessonId, activity, fields) {
   const [{ supabase }, { saveWorkItem }, { investigationRow }] = await Promise.all([
     import('../../supabaseClient'), import('../../lib/workItems'), import('../../lib/investigation'),
   ])
-  return saveWorkItem(supabase, investigationRow(profileId, lessonId, { activity, ...fields }))
+  const row = { ...investigationRow(profileId, lessonId, { activity, ...fields }), id: crypto.randomUUID() }
+  const saved = await saveWorkItem(supabase, row)
+  if (saved && fields.photos?.length) {
+    const { outbox } = await import('../../lib/photoOutbox')
+    await outbox.add(fields.photos, { profileId, workItemId: row.id })
+    void outbox.flush(supabase, [profileId])
+  }
+  return saved
+}
+async function canPhoto() {
+  const [{ supabase }, { photosState }] = await Promise.all([import('../../supabaseClient'), import('../../lib/paperPhotos')])
+  return await photosState(supabase) === 'ready'
 }
 
 export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onSaveStep, onMarkComplete, onExit }) {
@@ -126,6 +137,7 @@ export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onS
           saved: logSaved,
           onSaved: () => setLogSaved(true),
           onSave: profileId ? fields => saveInvestigation(profileId, lesson.id, content.activity, fields) : undefined,
+          canPhoto: profileId ? canPhoto : undefined,
         }}
       />
     )

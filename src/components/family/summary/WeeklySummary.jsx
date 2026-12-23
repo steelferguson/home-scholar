@@ -5,6 +5,7 @@ import { currentWeekStart, shiftWeek, weekLabel, canGoForward, centsText } from 
 import { summaryText, itemsText, minutesText, readingLines, possessive } from '../../../lib/weeklySummary'
 import { useLoad } from '../report/reportApi'
 import { LoadState } from '../report/Common'
+import PhotoImage from '../photos/PhotoImage'
 import { loadSummary } from './summaryApi'
 import './summary.css'
 
@@ -40,8 +41,8 @@ export default function WeeklySummary({ client, profiles, links }) {
     <LoadState load={load}>{summary => <>
       <p className="ws-headline" data-testid="summary-headline">{summary.headline}</p>
       <ShareBar key={`${child.id}:${start}`} summary={summary} onPrint={print.run} />
-      <div className="ws-grid"><SummarySections summary={summary} links={{ ...LINKS, ...links }} /></div>
-      {print.on && createPortal(<PrintPage summary={summary} />, document.body)}
+      <div className="ws-grid"><SummarySections client={client} summary={summary} links={{ ...LINKS, ...links }} /></div>
+      {print.on && createPortal(<PrintPage client={client} summary={summary} />, document.body)}
     </>}</LoadState>
   </section>
 }
@@ -75,7 +76,7 @@ function Block({ title, id, wide, children }) {
 
 // The sections, shared by the screen and the printed page. `limits` caps the
 // long lists on paper; links are left out there.
-function SummarySections({ summary: s, links = null, limits = null }) {
+function SummarySections({ client, summary: s, links = null, limits = null }) {
   const g = s.glance
   const cut = (items, n) => (limits ? items.slice(0, n) : items)
   const rest = (items, n) => (limits && items.length > n ? <li className="ws-muted">and {items.length - n} more in the app</li> : null)
@@ -115,7 +116,9 @@ function SummarySections({ summary: s, links = null, limits = null }) {
     </Block>}
 
     {s.work.length > 0 && <Block title={`${possessive(s.name)} work`} id={tid('summary-work')}>
-      <ul className="ws-list">{cut(s.work, limits?.work).map(w => <li key={w.key}><b>{w.title || w.kind}</b> <span className="ws-muted">{w.kind}{w.paper ? ', on paper' : ''}</span>
+      <ul className="ws-list">{cut(s.work, limits?.work).map(w => <li key={w.key} className={w.photos.length ? 'has-photo' : undefined}>
+        {w.photos.length > 0 && <span className="ws-thumb"><PhotoImage client={client} photo={w.photos[0]} thumb tight alt={`Picture of ${w.title}`} maxHeight={limits ? '46px' : '84px'} /></span>}
+        <b>{w.title || w.kind}</b> <span className="ws-muted">{w.kind}{w.paper && !w.photos.length ? ', on paper' : ''}</span>
         {w.excerpt && <><br /><q>{w.excerpt}</q></>}
         {w.reviewed ? (w.sticker || w.note) && <><br />{w.sticker} {w.note && <>Your note: {w.note}</>}</> : links && <><br /><Go to={links.review}>Look at it and leave a sticker</Go></>}
       </li>)}{rest(s.work, limits?.work)}</ul>
@@ -158,7 +161,7 @@ function usePrintPage() {
 
 // CSS px that fit on US Letter with 14 mm margins (a little to spare).
 const PAGE_WIDTH = 706, PAGE_HEIGHT = 940
-function PrintPage({ summary }) {
+function PrintPage({ client, summary }) {
   const ref = useRef(null)
   // A very full week is scaled down, still full width, to stay on one page.
   // Measured on the parent: browsers differ on the size of a zoomed element.
@@ -169,7 +172,7 @@ function PrintPage({ summary }) {
   return <div className="ws-print" data-testid="summary-print" aria-hidden="true"><div ref={ref} className="ws-print-page">
     <h1>{possessive(summary.name)} week, {summary.week}</h1>
     <p className="ws-headline">{summary.headline}</p>
-    <div className="ws-grid"><SummarySections summary={summary} limits={PRINT_LIMITS} /></div>
+    <div className="ws-grid"><SummarySections client={client} summary={summary} limits={PRINT_LIMITS} /></div>
     <p className="ws-foot">Printed from Home Scholar</p>
   </div></div>
 }

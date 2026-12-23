@@ -143,6 +143,12 @@ _Last updated: 2026-12-22_
     checkpoint, wallet, review, reports, engagement, investigation, weekly-summary, word-taps), and the browser suites
     `node tests/profiles-serve.mjs` then `node tests/<name>-browser.mjs`
     (all pass, including `printables-browser`)
+  - Paper work by photo: pictures of handwriting, stories and science drawings
+    (`src/components/kid/PaperPhoto.jsx`, `src/lib/photoOutbox.js`) go to the
+    review queue, the weekly summary and a parent portfolio that prints
+    (`src/components/family/portfolio/`). Needs `scripts/setup_paper_photos.sql`,
+    which makes the private `paper-work` storage bucket. Checks:
+    `node tests/paper-photos-db.mjs`, `node tests/paper-photos-browser.mjs`
   - Printables (weekly plan checklist, practice sheets) are at `/parent/print`.
     Not built: audio stories. A parent should skim lesson text
     before each unit is used
