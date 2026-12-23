@@ -1,0 +1,206 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Hole Behind the Bush",
+  "series": {
+    "title": "The Dog Who Would Not Stay",
+    "chapter": 2,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🐕",
+  "lexile_estimate": 460,
+  "word_count": 260,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "Max and Nell got a dog named Turbo from the shelter. Their fence was tall, and the gate was latched. But Turbo kept getting out!",
+      "Each time, he sat on the front porch and waited. On Tuesday, he had mud on his nose and paws. That night, Max watched from his window. Turbo went behind a bush, and dirt flew into the air."
+    ],
+    "prediction": "The clues said Turbo was digging a hole.",
+    "came_true": "p1.s3",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "Where was Turbo when the kids came home from school?",
+        "choices": [
+          "At the school",
+          "On the front porch",
+          "In his bed by the kitchen door"
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "not_in_text",
+          null,
+          "wrong_part"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What was on Turbo's nose on Tuesday?",
+        "choices": [
+          "Peanut butter",
+          "Snow",
+          "Mud"
+        ],
+        "answer": 2,
+        "why_wrong": [
+          "not_in_text",
+          "not_in_text",
+          null
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "The next morning, I ran outside in my pajamas. I looked behind the bush. There was a hole under the fence! It was just big enough for a small brown dog. \"Turbo made a tunnel!\" I yelled."
+    },
+    {
+      "id": "p2",
+      "text": "Dad and I got to work. We filled the hole with dirt. Then we put six big rocks on top. Turbo sat in the grass and watched us. He tipped his head to one side. I think he was taking notes."
+    },
+    {
+      "id": "p3",
+      "text": "\"That is the end of that,\" said Dad. He looked very proud."
+    },
+    {
+      "id": "p4",
+      "text": "It was not the end of that. On Thursday, my class was doing math. I heard a sound in the hall. Click, click, click. It sounded like tiny shoes. Then a brown head looked around the door. It had long, floppy ears."
+    },
+    {
+      "id": "p5",
+      "text": "\"Turbo!\" I said. Everyone giggled. Turbo walked right to my desk and sat down. My teacher, Mr. Ruiz, laughed so hard that he dropped his marker. The principal had to call my mom. \"Your dog is here,\" she said. \"He is very good at math.\""
+    },
+    {
+      "id": "p6",
+      "text": "When we got home, I ran to the bush. The six rocks were still there. Nobody had moved them. So how did he get out this time?"
+    },
+    {
+      "id": "p7",
+      "text": "I walked slowly along the fence and looked for clues. I looked down low. Nothing. Then I looked up high. Our trash can sits next to the gate. It has a flat lid. On top of the lid, I saw four muddy paw prints. There was one more print on the very top of the gate."
+    }
+  ],
+  "glossary": {
+    "tunnel": "a long hole that goes under something",
+    "proud": "happy about what you did",
+    "principal": "the person in charge of a school",
+    "giggled": "laughed in a silly way"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How did Max know Turbo did not use the hole again? Tap a sentence that tells you.",
+      "answer": [
+        "p6.s2",
+        "p6.s3"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Turbo came to school during math.",
+      "answer": "yes",
+      "evidence": "p4.s2",
+      "key_facts": [
+        "my class was doing math"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "What did Max mean when he said Turbo was \"taking notes\"?",
+      "choices": [
+        "Turbo could write with a pencil.",
+        "Turbo was sleeping in the grass.",
+        "Turbo was watching to learn what they did."
+      ],
+      "answer": 2,
+      "evidence": [
+        "p2.s4",
+        "p2.s5"
+      ],
+      "key_facts": [
+        "Turbo sat in the grass and watched",
+        "tipped his head"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mr. Ruiz has a dog of his own.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Turbo made a \"tunnel.\" What is a tunnel?",
+      "word": "tunnel",
+      "choices": [
+        "a hole that goes under something",
+        "a tall wooden wall",
+        "a loud barking noise that a dog makes"
+      ],
+      "answer": 0,
+      "evidence": [
+        "p1.s3",
+        "p1.s5"
+      ],
+      "key_facts": [
+        "a hole under the fence",
+        "made a tunnel"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? How did Turbo get out this time? Pick the one the clues point to.",
+      "choices": [
+        "He moved the six rocks.",
+        "He climbed on the trash can and went over the gate.",
+        "He hid in Max's backpack."
+      ],
+      "answer": 1,
+      "evidence": [
+        "p7.s7",
+        "p7.s8",
+        "p7.s5"
+      ],
+      "key_facts": [
+        "four muddy paw prints",
+        "the very top of the gate",
+        "next to the gate"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        null,
+        "not_in_text"
+      ]
+    }
+  ]
+}

@@ -52,7 +52,16 @@
         "get a library card"
       ],
       "answer": 3,
-      "evidence": "p1.s2"
+      "evidence": "p1.s2",
+      "key_facts": [
+        "every kid should have a library card"
+      ],
+      "why_wrong": [
+        "opposite",
+        "too_small",
+        "too_small",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -72,7 +81,15 @@
         "to tell you that books can melt in the sun"
       ],
       "answer": 1,
-      "evidence": "p4.s4"
+      "evidence": "p4.s4",
+      "key_facts": [
+        "great place to spend"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q4",
@@ -80,7 +97,10 @@
       "skill": "comp.evidence",
       "statement": "You can keep library books forever.",
       "answer": "no",
-      "evidence": "p2.s3"
+      "evidence": "p2.s3",
+      "key_facts": [
+        "bring them back"
+      ]
     },
     {
       "id": "q5",
@@ -94,7 +114,14 @@
         "take it and give it back later"
       ],
       "answer": 2,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s3",
+        "p2.s2"
+      ],
+      "key_facts": [
+        "bring them back",
+        "you can borrow books"
+      ]
     },
     {
       "id": "q6",

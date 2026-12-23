@@ -1,0 +1,214 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Sparks at the Metal Shop",
+  "series": {
+    "title": "The Case of the Missing Bell",
+    "chapter": 4,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🔔",
+  "lexile_estimate": 620,
+  "word_count": 307,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "Mr. Boone said he took the bell, but he did not steal it. He asked Ada and Luis to trust him until Saturday.",
+      "Ada remembered that the bell went clunk last week, not bong. Then they found a note in Mr. Boone's library book. It said something was four inches long, and it said to ask Mr. Tran at the metal shop."
+    ],
+    "prediction": "The clues said the bell had a crack and Mr. Boone wanted to fix it.",
+    "came_true": "p2.s4",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What sound did the bell make last week?",
+        "choices": [
+          "Clunk",
+          "Bong",
+          "Squeak"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "Where did they find Mr. Boone's note?",
+        "choices": [
+          "In his raincoat",
+          "In a library book",
+          "Under the tower"
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "not_in_text",
+          null,
+          "not_in_text"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Blue light flashed in the window of the metal shop. Ada and Luis knocked. Mr. Tran opened the door. He pushed up his mask. Behind him, on a thick table, sat the bell."
+    },
+    {
+      "id": "p2",
+      "text": "Mr. Boone was there, too. He sighed. \"I should have known you would find us,\" he said. He showed them a long, dark crack at the bottom of the bell. \"I heard it go clunk on Friday, and I knew.\""
+    },
+    {
+      "id": "p3",
+      "text": "\"Why didn't you tell anyone?\" asked Ada."
+    },
+    {
+      "id": "p4",
+      "text": "\"You heard that man in the tie,\" said Mr. Boone. \"If people knew it was cracked, they might throw it out and buy a loudspeaker. They would play a recording. My father rang this bell. His father rang it, too. I had to try to save it first.\""
+    },
+    {
+      "id": "p5",
+      "text": "Mr. Tran put on his mask. Sparks jumped like tiny stars. He had to heat the metal slowly and let it cool slowly, so it would take until Saturday. \"We can keep a secret,\" said Luis."
+    },
+    {
+      "id": "p6",
+      "text": "On Saturday morning, the bell was done. The crack was gone. But when Ada and Luis got to the shop, Mr. Boone was sitting on the step with his head in his hands. His truck had a flat tire. The big wagon was ready, and the bell was on it. But the bell was as heavy as a horse."
+    },
+    {
+      "id": "p7",
+      "text": "\"I pulled it here on Tuesday, but it was all downhill,\" he said. \"I can't pull it up Main Street alone. It is nine thirty. Founders Day starts at ten.\""
+    },
+    {
+      "id": "p8",
+      "text": "Ada looked down the street. The parade was getting ready. Forty kids from school were standing in line with nothing to do yet. Some of them were in the tug-of-war club. Ada looked at the long rope on the wagon. She looked back at the kids. \"Luis,\" she said, \"how fast can you run?\""
+    }
+  ],
+  "glossary": {
+    "sparks": "tiny bits of fire",
+    "crack": "a thin broken line",
+    "recording": "a sound saved to play again",
+    "parade": "a line of people marching down a street"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did Mr. Boone keep the crack a secret? Tap a sentence that tells you.",
+      "answer": [
+        "p4.s2",
+        "p4.s6"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mr. Boone's father used to ring the bell.",
+      "answer": "yes",
+      "evidence": "p4.s4",
+      "key_facts": [
+        "My father rang this bell"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why couldn't Mr. Boone pull the bell by himself this time?",
+      "choices": [
+        "He had to go uphill.",
+        "The wagon had lost a wheel.",
+        "He had hurt his hand."
+      ],
+      "answer": 0,
+      "evidence": [
+        "p7.s1",
+        "p6.s6",
+        "p7.s2"
+      ],
+      "key_facts": [
+        "it was all downhill",
+        "as heavy as a horse",
+        "pull it up Main Street alone"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mr. Tran did the work for free.",
+      "answer": "not_said",
+      "evidence": "p5"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "\"Sparks\" jumped like tiny stars. What are sparks?",
+      "word": "sparks",
+      "choices": [
+        "drops of rain",
+        "loud bells",
+        "tiny bits of fire"
+      ],
+      "answer": 2,
+      "evidence": [
+        "p5.s2",
+        "p1.s1"
+      ],
+      "key_facts": [
+        "Sparks jumped like tiny stars",
+        "Blue light flashed"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? How will they get the bell to the square? Pick the one the clues point to.",
+      "choices": [
+        "Mr. Boone will fix the flat tire on his truck.",
+        "The kids will pull the wagon with the rope.",
+        "A horse will pull the wagon."
+      ],
+      "answer": 1,
+      "evidence": [
+        "p8.s3",
+        "p8.s4",
+        "p8.s5",
+        "p8.s7"
+      ],
+      "key_facts": [
+        "Forty kids from school",
+        "tug-of-war club",
+        "the long rope on the wagon",
+        "how fast can you run"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    }
+  ]
+}

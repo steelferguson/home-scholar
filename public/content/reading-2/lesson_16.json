@@ -60,7 +60,15 @@
         "It hid behind the fence."
       ],
       "answer": 0,
-      "evidence": "p4.s3"
+      "evidence": "p4.s3",
+      "key_facts": [
+        "without making a sound"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q3",
@@ -72,6 +80,10 @@
         "They heard a strange sound.",
         "Marcus pointed the flashlight at the tree.",
         "The owl flew away."
+      ],
+      "evidence": "p1.s2",
+      "key_facts": [
+        "set up the tent"
       ]
     },
     {
@@ -86,7 +98,10 @@
         "took a quick look"
       ],
       "answer": 2,
-      "evidence": "p4"
+      "evidence": "p4.s1",
+      "key_facts": [
+        "Ivy peeked out"
+      ]
     },
     {
       "id": "q5",

@@ -61,7 +61,10 @@
       "skill": "comp.evidence",
       "statement": "Mateo sprinkled the cheese on the pizza.",
       "answer": "no",
-      "evidence": "p1.s3"
+      "evidence": "p1.s3",
+      "key_facts": [
+        "Grandpa sprinkled the cheese"
+      ]
     },
     {
       "id": "q3",
@@ -82,7 +85,15 @@
         "The oven timer never beeped."
       ],
       "answer": 1,
-      "evidence": "p6.s3"
+      "evidence": "p6.s3",
+      "key_facts": [
+        "not melted at all"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -95,7 +106,14 @@
         "20 minutes"
       ],
       "answer": 2,
-      "evidence": "p4.s2"
+      "evidence": [
+        "p4.s2",
+        "p4.s3"
+      ],
+      "key_facts": [
+        "five minutes pass",
+        "count by fives"
+      ]
     },
     {
       "id": "q6",
@@ -109,7 +127,14 @@
         "fell off the clock"
       ],
       "answer": 0,
-      "evidence": "p5"
+      "evidence": [
+        "p5.s3",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "hand crept to the 1",
+        "waited and waited"
+      ]
     }
   ]
 }

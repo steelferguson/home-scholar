@@ -370,6 +370,52 @@ Pictures need `scripts/setup_paper_photos.sql` on the database. Until it has
 been run your child sees no camera button, Review says what is missing, and
 everything else works as before.
 
+## Reading: the proof coach and chapter stories
+
+**The proof coach.** When a first answer about a passage is wrong, the app does
+not show the right one. It says in a few words what kind of slip it was
+("Good thinking, but does the story SAY that?"), opens the text, and asks your
+child to tap the sentence that proves the answer.
+
+- The right sentence is pinned above the choices, and your child answers again.
+- After two wrong sentences the right paragraph turns yellow; after one more,
+  the sentence turns green. **I need help** does the same without guessing.
+- For "Figure it out" questions the coach asks for a clue, then shows the
+  thinking: "The story says (clue). So you can tell (answer)."
+- Some questions are about things the text never says. A miss there explains
+  that there is no sentence to find, so the answer is "It does not say."
+
+Only the first answer counts for mastery and for the reports. The coach teaches;
+it is not a second chance at the score.
+
+**Which slips come up most.** Each first miss is sorted into a kind: a made-up
+fact, the opposite of what the text says, a detail that answers another
+question, one small detail in place of the big idea, and a few more. When there
+are at least three misses in a week, **Reports** and **Weekly summary** name
+the most common kind, such as "5 of 8 first-try misses this week were made-up
+facts (the text never says them)." What helps with made-up facts: after any
+answer about a book, ask to see the sentence.
+
+**Leaving partway.** If your child leaves a passage and comes back the same day
+on the same device, it opens at the same question with the earlier answers
+kept, and does not ask for the whole text to be read again. Leaving does not
+erase a miss.
+
+**Chapter Stories** is a course of six stories, five chapters each: a dog who
+will not stay home, a mixed-up camping trip, a bathtub race car, a monarch
+butterfly raised from an egg (true to life), a missing town bell, and a bone in
+a creek. They get a little harder as they go.
+
+- From chapter 2 on, your child first answers two questions about what happened
+  earlier, from memory, then reads **The story so far**.
+- Chapters 1 to 4 end with a prediction. The right one is the one the clues
+  point to, and the next chapter tells what happened.
+- The last chapter ends with one sentence to write. It lands in your review
+  queue, and it can be skipped.
+
+The chapters go in order, so start each story at its chapter 1. They need
+`scripts/seed_reading_stories.sql` on the database.
+
 ## Words he asked to hear
 
 Your child does the reading: in Reading lessons the app never reads a
@@ -449,7 +495,7 @@ grown-up's page always last, so you can tear it off.
   middle. There is no cursive tracing yet: a real school cursive needs a
   font the app does not include. For cursive, print blank paper (its dotted
   line is in the middle) and copy from a cursive chart.
-- **Reading passage.** Any of the 90 Reading passages by number (Previous
+- **Reading passage.** Any of the 120 Reading passages by number (Previous
   and Next to browse), with its "words to know", then the questions on their
   own page: circle the answer, underline the sentence that proves it, number
   events in order, or write a few lines. The key is the last page.

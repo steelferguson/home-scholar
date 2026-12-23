@@ -65,7 +65,14 @@
       "skill": "comp.evidence",
       "statement": "George Washington is on the front of the nickel.",
       "answer": "no",
-      "evidence": "p3.s3"
+      "evidence": [
+        "p3.s3",
+        "p5.s3"
+      ],
+      "key_facts": [
+        "Thomas Jefferson",
+        "George Washington"
+      ]
     },
     {
       "id": "q3",
@@ -85,6 +92,10 @@
         "nickel",
         "dime",
         "quarter"
+      ],
+      "evidence": "p2.s1",
+      "key_facts": [
+        "penny is worth one cent"
       ]
     },
     {
@@ -98,7 +109,14 @@
         "21 cents"
       ],
       "answer": 0,
-      "evidence": "p4.s1"
+      "evidence": [
+        "p4.s1",
+        "p3.s1"
+      ],
+      "key_facts": [
+        "dime is worth ten cents",
+        "nickel is worth five cents"
+      ]
     },
     {
       "id": "q6",
@@ -112,7 +130,10 @@
         "equal to an amount of money"
       ],
       "answer": 2,
-      "evidence": "p1"
+      "evidence": "p1.s3",
+      "key_facts": [
+        "worth a different amount"
+      ]
     }
   ]
 }

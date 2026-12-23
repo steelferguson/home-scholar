@@ -1,0 +1,162 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "No Bong Today",
+  "series": {
+    "title": "The Case of the Missing Bell",
+    "chapter": 1,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🔔",
+  "lexile_estimate": 605,
+  "word_count": 296,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Every school day at eight o'clock, the big bell in Button Creek went BONG. It hung in a little wooden tower in the town square. It had hung there for more than one hundred years. People set their clocks by it. Dogs howled along with it."
+    },
+    {
+      "id": "p2",
+      "text": "But on Tuesday, eight o'clock came, and there was no bong."
+    },
+    {
+      "id": "p3",
+      "text": "Ada Flores looked up from her cereal. \"Something is wrong,\" she said. She grabbed her notebook and ran next door to get her best friend, Luis. The two of them had solved three mysteries already. The best one was the Case of the Sock in the Soup."
+    },
+    {
+      "id": "p4",
+      "text": "A crowd stood in the square. Everyone was pointing up. The tower was there. The rope was there. The bell was not."
+    },
+    {
+      "id": "p5",
+      "text": "\"Who would take a bell?\" asked the mayor. \"Founders Day is on Saturday! We ring it every year at ten o'clock.\""
+    },
+    {
+      "id": "p6",
+      "text": "\"Maybe we should get a loudspeaker,\" said a man in a tie. \"It could play a recording of a bell.\""
+    },
+    {
+      "id": "p7",
+      "text": "\"That is not the same,\" said Mr. Boone. He was the caretaker at the school, and he had rung the bell every morning for thirty years. He looked down at his shoes when he said it. Then he hurried away."
+    },
+    {
+      "id": "p8",
+      "text": "Ada and Luis did not look up like everyone else. They looked down. It had rained in the night, and the grass was wet. \"Look,\" said Luis. Two long, thin tracks ran side by side through the mud. They started right under the tower."
+    },
+    {
+      "id": "p9",
+      "text": "Ada bent down. Next to the tracks, something small and round was shining. It was a red button. She put it in her pocket. Then she followed the tracks with her finger. They crossed the square, went around the fountain, and turned toward the library."
+    }
+  ],
+  "glossary": {
+    "square": "an open place in the middle of a town",
+    "caretaker": "a person who looks after a building",
+    "tracks": "marks left by feet or wheels",
+    "fountain": "water that shoots up in a pool"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How long had Mr. Boone been ringing the bell? Tap the sentence that tells you.",
+      "answer": "p7.s2"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The rope was missing from the tower.",
+      "answer": "no",
+      "evidence": "p4.s4",
+      "key_facts": [
+        "The rope was there"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Ada and Luis look down and not up?",
+      "choices": [
+        "The sun was in their eyes.",
+        "They were looking for clues on the ground.",
+        "Luis had dropped his notebook."
+      ],
+      "answer": 1,
+      "evidence": [
+        "p8.s3",
+        "p8.s5"
+      ],
+      "key_facts": [
+        "the grass was wet",
+        "thin tracks ran side by side"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The bell was made in Texas.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Mr. Boone is the school \"caretaker.\" What does a caretaker do?",
+      "word": "caretaker",
+      "choices": [
+        "leads the whole town",
+        "teaches music",
+        "looks after a building"
+      ],
+      "answer": 2,
+      "evidence": "p7.s2",
+      "key_facts": [
+        "caretaker at the school"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? What will Ada and Luis do next? Pick the one the clues point to.",
+      "choices": [
+        "Follow the tracks to the library",
+        "Buy a loudspeaker for the town",
+        "Go back home and finish breakfast"
+      ],
+      "answer": 0,
+      "evidence": [
+        "p9.s5",
+        "p9.s6",
+        "p3.s4"
+      ],
+      "key_facts": [
+        "followed the tracks with her finger",
+        "turned toward the library",
+        "solved three mysteries"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
+    }
+  ]
+}

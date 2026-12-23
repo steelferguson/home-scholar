@@ -62,7 +62,7 @@ async function loadPlan(client, profileId, today, map, runs, reports) {
 
 // The passages read in the week, newest first, with their content.
 async function loadPassages(report, courses, fetchJson) {
-  const lessons = courses.find(c => c.slug === 'reading-2')?.lessons || []
+  const lessons = courses.filter(c => ['reading-2', 'reading-stories'].includes(c.slug)).flatMap(c => c.lessons)
   const read = [...report.days].reverse().flatMap(d => [...d.steps.filter(s => s.completed), ...d.extraLessons]).filter(s => s.lesson_type === 'reading_passage')
   const picked = [...new Set(read.map(s => lessons.find(l => l.id === s.lesson_id) || lessons.find(l => l.title === s.title)).filter(l => l?.content_url))].slice(0, PASSAGES)
   return Promise.all(picked.map(async l => ({ title: l.title, content: await Promise.resolve(fetchJson(l.content_url)).catch(() => null) })))

@@ -4,6 +4,7 @@ import {
   currentWeekStart, shiftWeek, weekLabel, canGoForward, shapeReport, evidenceSentence, outOfTen, centsText, pct, shortDate,
 } from '../../../lib/report'
 import { loadWeek, useLoad } from './reportApi'
+import { slipLine } from '../../../lib/readingSlips'
 import { LoadState, Tile, MissingNote } from './Common'
 
 const STATUS = {
@@ -82,6 +83,7 @@ function WeekBody({ report, child }) {
       {reading ? <>
         <p className="rp-big" data-testid="evidence-sentence">{evidenceSentence(reading.evidence)}</p>
         <p className="rp-muted">Proof-it and figure-it-out questions: the text has the answer, and {child.name} has to find it, not guess it.</p>
+        {slipLine(reading.slips) && <p data-testid="slip-line">{slipLine(reading.slips)}</p>}
         <dl className="rp-facts">
           <div><dt>Passages read</dt><dd>{reading.passages}</dd></div>
           <div><dt>All questions, first try</dt><dd>{reading.firstTry.total ? `${reading.firstTry.correct} of ${reading.firstTry.total} (${pct(reading.firstTry.correct, reading.firstTry.total)}%)` : 'none'}</dd></div>

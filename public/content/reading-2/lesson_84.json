@@ -63,7 +63,19 @@
         "Build a bike path"
       ],
       "answer": 2,
-      "evidence": "p2.s2"
+      "evidence": [
+        "p2.s2",
+        "p7.s1"
+      ],
+      "key_facts": [
+        "should build a bike path",
+        "vote yes for a bike path"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -78,7 +90,10 @@
       "skill": "comp.evidence",
       "statement": "The council voted yes for the bike path that night.",
       "answer": "no",
-      "evidence": "p8.s2"
+      "evidence": "p8.s2",
+      "key_facts": [
+        "talk about the idea at the next meeting"
+      ]
     },
     {
       "id": "q4",
@@ -99,7 +114,21 @@
         "To show the path might not cost so much"
       ],
       "answer": 2,
-      "evidence": "p6.s3"
+      "evidence": [
+        "p6.s2",
+        "p6.s3",
+        "p6.s1"
+      ],
+      "key_facts": [
+        "already owns an empty strip",
+        "only need to pave it",
+        "costs too much"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -113,7 +142,10 @@
         "fill up with creek water"
       ],
       "answer": 1,
-      "evidence": "p6"
+      "evidence": "p6.s3",
+      "key_facts": [
+        "only need to pave it"
+      ]
     },
     {
       "id": "q7",

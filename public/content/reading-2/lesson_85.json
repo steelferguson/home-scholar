@@ -57,7 +57,21 @@
         "Why a city should build a new pool"
       ],
       "answer": 0,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s3",
+        "p2.s2",
+        "p6.s4"
+      ],
+      "key_facts": [
+        "people who work for it",
+        "hires many workers",
+        "works best when everyone"
+      ],
+      "why_wrong": [
+        null,
+        "too_small",
+        "too_small"
+      ]
     },
     {
       "id": "q2",
@@ -72,7 +86,10 @@
       "skill": "comp.evidence",
       "statement": "In some towns, the firefighters are volunteers.",
       "answer": "yes",
-      "evidence": "p5.s6"
+      "evidence": "p5.s6",
+      "key_facts": [
+        "even the firefighters are volunteers"
+      ]
     },
     {
       "id": "q4",
@@ -93,7 +110,15 @@
         "The volunteer coaches"
       ],
       "answer": 0,
-      "evidence": "p4.s3"
+      "evidence": "p4.s3",
+      "key_facts": [
+        "decides how to spend"
+      ],
+      "why_wrong": [
+        null,
+        "wrong_part",
+        "wrong_part"
+      ]
     },
     {
       "id": "q6",
@@ -107,7 +132,14 @@
         "people who help for free"
       ],
       "answer": 2,
-      "evidence": "p5"
+      "evidence": [
+        "p5.s3",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "give their time for free",
+        "helper gets paid"
+      ]
     },
     {
       "id": "q7",

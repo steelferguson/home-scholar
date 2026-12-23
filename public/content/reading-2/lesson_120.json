@@ -61,7 +61,15 @@
         "The third clue was in the mailbox."
       ],
       "answer": 1,
-      "evidence": "p5.s1"
+      "evidence": "p5.s1",
+      "key_facts": [
+        "I spin and spin"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        null,
+        "wrong_part"
+      ]
     },
     {
       "id": "q2",
@@ -73,6 +81,10 @@
         "Dad looks under the kitchen table.",
         "Dad finds a card in his boot.",
         "Dad opens the dryer."
+      ],
+      "evidence": "p3.s1",
+      "key_facts": [
+        "taped to his coffee mug"
       ]
     },
     {
@@ -99,7 +111,14 @@
       "skill": "comp.evidence",
       "statement": "Dad found the present in the closet.",
       "answer": "no",
-      "evidence": "p6.s3"
+      "evidence": [
+        "p6.s3",
+        "p2.s2"
+      ],
+      "key_facts": [
+        "He opened the dryer",
+        "hid it in the clothes dryer"
+      ]
     },
     {
       "id": "q6",
@@ -113,7 +132,10 @@
         "put in a snug place"
       ],
       "answer": 2,
-      "evidence": "p4"
+      "evidence": "p4.s3",
+      "key_facts": [
+        "tucked inside his left boot"
+      ]
     },
     {
       "id": "q7",
@@ -126,7 +148,19 @@
         "On a school day"
       ],
       "answer": 0,
-      "evidence": "p3.s1"
+      "evidence": [
+        "p3.s1",
+        "p1.s1"
+      ],
+      "key_facts": [
+        "On Sunday morning",
+        "birthday was on Sunday"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     }
   ]
 }

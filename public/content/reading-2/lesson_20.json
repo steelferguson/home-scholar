@@ -51,7 +51,19 @@
         "why wagons have four wheels"
       ],
       "answer": 0,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s1",
+        "p1.s4"
+      ],
+      "key_facts": [
+        "a push or a pull made it move",
+        "call a push or a pull a force"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -66,7 +78,10 @@
       "skill": "comp.evidence",
       "statement": "Opening a drawer is a pull.",
       "answer": "yes",
-      "evidence": "p1.s3"
+      "evidence": "p1.s3",
+      "key_facts": [
+        "open a drawer"
+      ]
     },
     {
       "id": "q4",
@@ -74,7 +89,10 @@
       "skill": "comp.evidence",
       "statement": "The goalie stops the ball with her feet.",
       "answer": "no",
-      "evidence": "p2.s4"
+      "evidence": "p2.s4",
+      "key_facts": [
+        "her hands push against it"
+      ]
     },
     {
       "id": "q5",
@@ -87,7 +105,19 @@
         "no pull at all"
       ],
       "answer": 1,
-      "evidence": "p4.s4"
+      "evidence": [
+        "p4.s4",
+        "p4.s5"
+      ],
+      "key_facts": [
+        "need a bigger force",
+        "full of rocks"
+      ],
+      "why_wrong": [
+        "opposite",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",
@@ -101,7 +131,14 @@
         "the way something is going"
       ],
       "answer": 2,
-      "evidence": "p3"
+      "evidence": [
+        "p3.s1",
+        "p3.s2"
+      ],
+      "key_facts": [
+        "way something is going",
+        "change its direction"
+      ]
     }
   ]
 }

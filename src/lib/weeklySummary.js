@@ -10,6 +10,7 @@ import { minutesUsed } from './timeBudget.js'
 import { DEFAULT_PLAN, WEEKDAY_NAMES, isGroup, entryCourses, rotationPick } from './dailyPlan.js'
 import { planKey } from './planOrder.js'
 import { sentenceText } from './reading.js'
+import { slipLine } from './readingSlips.js'
 
 const list = v => (Array.isArray(v) ? v : [])
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
@@ -530,6 +531,7 @@ export function buildSummary({ name, start, today = chicagoDate(), report, prev 
     reading: {
       known: Boolean(reading), passages: reading?.passages || 0,
       proof: reading?.evidence.total ? { ...reading.evidence, text: `Found the proof on the first try ${outOfTen(reading.evidence.correct, reading.evidence.total)}.`, compare: proofCompare(reading.evidence, prev?.reading?.evidence) } : null,
+      slips: slipLine(reading?.slips),
       books, fluency: fluencyLine(fluency, addDays(monday, 6)),
     },
     skillsKnown: Boolean(report.skills),
@@ -571,6 +573,7 @@ export function readingLines(r) {
   return [
     ...(r.passages ? [`${plural(r.passages, 'passage')} read`] : []),
     ...(r.proof ? [`${r.proof.text} ${r.proof.compare.text}`] : []),
+    ...(r.slips ? [r.slips] : []),
     ...(r.books.length ? [`${plural(r.books.length, 'book')} logged${minutes ? ` (${minutes} minutes)` : ''}: ${[...new Set(r.books.map(b => b.title))].join(', ')}`] : []),
     ...(r.fluency ? [`Fluency: ${r.fluency.text}`] : []),
   ]

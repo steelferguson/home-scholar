@@ -61,7 +61,15 @@
         "At Hana's school"
       ],
       "answer": 1,
-      "evidence": "p1.s1"
+      "evidence": "p1.s1",
+      "key_facts": [
+        "checked the garden behind"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -74,7 +82,19 @@
         "The footprints were small."
       ],
       "answer": 2,
-      "evidence": "p4.s2"
+      "evidence": [
+        "p4.s2",
+        "p3.s4"
+      ],
+      "key_facts": [
+        "those prints are small",
+        "found small footprints"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "wrong_part",
+        null
+      ]
     },
     {
       "id": "q3",
@@ -99,9 +119,16 @@
       "id": "q5",
       "type": "in_text",
       "skill": "comp.evidence",
-      "statement": "Hana and Grandpa caught the rabbit in a box.",
+      "statement": "The garden thief was a deer.",
       "answer": "no",
-      "evidence": "p7.s3"
+      "evidence": [
+        "p6.s2",
+        "p6.s3"
+      ],
+      "key_facts": [
+        "A brown rabbit",
+        "hopped to the lettuce"
+      ]
     },
     {
       "id": "q6",
@@ -115,7 +142,10 @@
         "bright and green"
       ],
       "answer": 0,
-      "evidence": "p2"
+      "evidence": "p2.s4",
+      "key_facts": [
+        "had ragged holes"
+      ]
     },
     {
       "id": "q7",
@@ -128,7 +158,15 @@
         "Grandpa sells clover at the market."
       ],
       "answer": 1,
-      "evidence": "p7.s4"
+      "evidence": "p7.s4",
+      "key_facts": [
+        "just for the rabbit"
+      ],
+      "why_wrong": [
+        "opposite",
+        null,
+        "not_in_text"
+      ]
     }
   ]
 }

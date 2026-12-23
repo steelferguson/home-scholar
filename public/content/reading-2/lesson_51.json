@@ -61,7 +61,10 @@
       "skill": "comp.evidence",
       "statement": "Wes bought the glow-in-the-dark slime.",
       "answer": "no",
-      "evidence": "p6.s5"
+      "evidence": "p6.s5",
+      "key_facts": [
+        "set the slime back"
+      ]
     },
     {
       "id": "q3",
@@ -82,7 +85,21 @@
         "Dad told him he could not have it."
       ],
       "answer": 0,
-      "evidence": "p6"
+      "evidence": [
+        "p6.s3",
+        "p6.s2",
+        "p6.s4"
+      ],
+      "key_facts": [
+        "10 more dollars instead of 6",
+        "only 8 dollars left",
+        "silver reel clicking"
+      ],
+      "why_wrong": [
+        null,
+        "opposite",
+        "opposite"
+      ]
     },
     {
       "id": "q5",
@@ -94,6 +111,10 @@
         "Mom gave Wes an empty pickle jar.",
         "Wes saw slime near the checkout.",
         "Wes counted his money and fell asleep."
+      ],
+      "evidence": "p1.s2",
+      "key_facts": [
+        "he had found the perfect one"
       ]
     },
     {
@@ -108,7 +129,10 @@
         "the price tag on something"
       ],
       "answer": 1,
-      "evidence": "p1"
+      "evidence": "p1.s3",
+      "key_facts": [
+        "shiny silver reel"
+      ]
     }
   ]
 }

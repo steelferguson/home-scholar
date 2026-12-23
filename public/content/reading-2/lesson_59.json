@@ -61,7 +61,15 @@
         "how the tacos were cooked"
       ],
       "answer": 1,
-      "evidence": "p1"
+      "evidence": "p1.s3",
+      "key_facts": [
+        "on a Sunday morning"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -76,13 +84,20 @@
       "skill": "comp.evidence",
       "statement": "There were five tacos on the plate at the start.",
       "answer": "no",
-      "evidence": "p1.s4"
+      "evidence": [
+        "p1.s4",
+        "p2.s4"
+      ],
+      "key_facts": [
+        "holds three breakfast tacos",
+        "only three tacos"
+      ]
     },
     {
       "id": "q4",
       "type": "in_text",
       "skill": "comp.evidence",
-      "statement": "Abuela made the tacos that morning.",
+      "statement": "Abuela learned to cook from her own mother.",
       "answer": "not_said",
       "evidence": "p1"
     },
@@ -97,7 +112,15 @@
         "She did not like the egg and potato tacos at all."
       ],
       "answer": 0,
-      "evidence": "p5.s4"
+      "evidence": "p5.s4",
+      "key_facts": [
+        "cannot be shared the same"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",
@@ -111,7 +134,10 @@
         "a cloth worn over clothes while cooking"
       ],
       "answer": 2,
-      "evidence": "p4"
+      "evidence": "p4.s1",
+      "key_facts": [
+        "wiping her hands on her apron"
+      ]
     },
     {
       "id": "q7",

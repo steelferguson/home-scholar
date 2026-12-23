@@ -57,13 +57,16 @@
       "skill": "comp.evidence",
       "statement": "The raccoon ate every one of the marshmallows.",
       "answer": "no",
-      "evidence": "p5.s1"
+      "evidence": "p5.s1",
+      "key_facts": [
+        "last few marshmallows"
+      ]
     },
     {
       "id": "q3",
       "type": "in_text",
       "skill": "comp.evidence",
-      "statement": "Aunt Rosa was angry at the raccoon.",
+      "statement": "Aunt Rosa had seen raccoons at this river before.",
       "answer": "not_said",
       "evidence": "p4"
     },
@@ -78,6 +81,10 @@
         "The raccoon ran into the bushes.",
         "Aunt Rosa found the torn bag.",
         "Jonah left a note on the table."
+      ],
+      "evidence": "p1.s2",
+      "key_facts": [
+        "roasted hot dogs"
       ]
     },
     {
@@ -91,7 +98,19 @@
         "so the raccoon could not get it"
       ],
       "answer": 2,
-      "evidence": "p4.s5"
+      "evidence": [
+        "p4.s5",
+        "p4.s4"
+      ],
+      "key_facts": [
+        "goes in the car at night",
+        "can open bags"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -105,7 +124,10 @@
         "climbed up slowly"
       ],
       "answer": 1,
-      "evidence": "p3"
+      "evidence": "p3.s7",
+      "key_facts": [
+        "scampered into the bushes"
+      ]
     }
   ]
 }

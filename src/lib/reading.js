@@ -23,7 +23,9 @@ export const GENRES = ['realistic', 'fable', 'folktale', 'informational', 'poem'
 export const RECALL_SKILLS = ['comp.key_details']
 export const EM_DASH = '\u2014'
 
-const ABBREVIATIONS = ['Mr.', 'Mrs.', 'Ms.', 'Dr.', 'St.', 'Mt.', 'Jr.', 'Sr.', 'vs.', 'e.g.', 'i.e.']
+const ABBREVIATIONS = ['Mr.', 'Mrs.', 'Ms.', 'Dr.', 'St.', 'Mt.', 'Jr.', 'Sr.', 'vs.', 'e.g.', 'i.e.', 'MR.', 'MRS.', 'MS.', 'DR.']
+// "Franklin D. Roosevelt": a middle initial after a capitalized word.
+const INITIAL = /(^|\s)[A-Z][a-z]+\s[A-Z]\.$/
 
 // Split a paragraph into sentences. A sentence ends at . ! or ? (plus any
 // closing quotes or brackets) followed by a space, except after a known
@@ -40,6 +42,7 @@ export function splitSentences(text) {
     const piece = source.slice(start, end)
     const isAbbreviation = abbr => piece.endsWith(abbr) && /(^|\s)$/.test(piece.slice(0, piece.length - abbr.length))
     if (match[0] === '.' && ABBREVIATIONS.some(isAbbreviation)) continue
+    if (match[0] === '.' && INITIAL.test(piece) && /^\s+[A-Z][a-z]/.test(source.slice(end))) continue
     // "Is it hot?" she asked. stays one sentence: the next word is lowercase.
     if (/^\s+[a-z]/.test(source.slice(end))) continue
     sentences.push(piece.trim())
@@ -98,20 +101,51 @@ export const isGraded = question => GRADED_TYPES.includes(question?.type)
 // Accepted sentence ids for a find_evidence question (one id or a list).
 export const evidenceAnswers = question => [].concat(question?.answer ?? []).filter(id => typeof id === 'string')
 
-// The paragraph that holds a question's evidence: its `evidence` field
-// ('p2' or 'p2.s3'), or for find_evidence the paragraph of the answer.
+// Every place `evidence` points at: one id or a list, best one first. An id is
+// a sentence ('p2.s3') or, where no one sentence proves it, a paragraph ('p2').
+export const evidenceRefs = question => [].concat(question?.evidence ?? []).filter(id => typeof id === 'string')
+
+// The sentences that prove the answer, best one first. Empty for "It does not
+// say": there the evidence is only the closest place to look.
+export function evidenceSentences(question) {
+  if (question?.type === 'find_evidence') return evidenceAnswers(question)
+  if (isNotSaid(question)) return []
+  return evidenceRefs(question).filter(id => id.includes('.'))
+}
+export const isNotSaid = question => question?.type === 'in_text' && question.answer === 'not_said'
+
+// The paragraph that holds a question's evidence: its `evidence` field, or for
+// find_evidence the paragraph of the answer.
 export function evidenceParagraph(question) {
-  const ref = typeof question?.evidence === 'string' ? question.evidence
-    : question?.type === 'find_evidence' ? evidenceAnswers(question)[0] : null
+  const ref = evidenceRefs(question)[0] ?? (question?.type === 'find_evidence' ? evidenceAnswers(question)[0] : null)
   return ref ? ref.split('.')[0] : null
 }
 
 // The single sentence to show when the answer is revealed, if known.
 export function evidenceSentence(question) {
-  if (typeof question?.evidence === 'string' && question.evidence.includes('.')) return question.evidence
+  const ref = evidenceRefs(question)[0]
+  if (ref?.includes('.')) return ref
   if (question?.type === 'find_evidence') return evidenceAnswers(question)[0] || null
   return null
 }
+
+// Why a wrong choice is wrong, one tag per choice in `why_wrong` (null on the
+// right one, and where no kind fits):
+//   not_in_text  a made-up fact: the text never says it
+//   opposite     the text says something different
+//   wrong_part   true in the text, but it answers another question
+//   too_small    one small detail where the big idea is asked for
+export const WHY_WRONG = ['not_in_text', 'opposite', 'wrong_part', 'too_small']
+
+// Tries before the answer is shown. "It does not say" has no sentence to go
+// back for, so a miss explains at once; tapping the proof in the text gets one
+// more try, because the paragraph is pointed out in between.
+export const triesFor = question => (isNotSaid(question) ? 1 : question?.type === 'find_evidence' ? 3 : 2)
+
+// The questions a lesson asks, in order: a later chapter first asks what
+// happened earlier (recap.questions), then come the chapter's own.
+export const recallQuestions = content => (Array.isArray(content?.recap?.questions) ? content.recap.questions : []).filter(isSupported)
+export const lessonQuestions = content => [...recallQuestions(content), ...(Array.isArray(content?.questions) ? content.questions : [])]
 
 // Is this response right? Responses: choice and vocab_context take a choice
 // index; in_text takes 'yes' | 'no' | 'not_said'; find_evidence a sentence id;
@@ -131,6 +165,24 @@ export function checkAnswer(question, response) {
         && response.every((item, i) => item === i)
     default:
       return false
+  }
+}
+
+// The kind of slip a wrong answer is, or null when it is right or no kind fits.
+// Choices carry it (why_wrong); the other types follow from what he answered:
+//   overlooked  "It does not say" when it does     order    events out of order
+//   meaning     a word meaning that does not fit   wrong_part  another sentence
+export function slipFor(question, response) {
+  if (!isGraded(question) || checkAnswer(question, response)) return null
+  switch (question.type) {
+    case 'choice': return WHY_WRONG.includes(question.why_wrong?.[response]) ? question.why_wrong[response] : null
+    case 'in_text':
+      if (question.answer === 'not_said') return response === 'yes' ? 'not_in_text' : null
+      return response === 'not_said' ? 'overlooked' : 'opposite'
+    case 'vocab_context': return 'meaning'
+    case 'sequence': return 'order'
+    case 'find_evidence': return 'wrong_part'
+    default: return null
   }
 }
 
@@ -157,17 +209,32 @@ export function sequenceOrder(question) {
   return order
 }
 
+const cleanResult = (question, i) => ({
+  id: question.id || `q${i + 1}`, type: question.type, skill: question.skill || null,
+  tries: 0, correct: false, firstTry: false, revealed: false, response: null, slip: null,
+})
+
+// The saved half of a session ({ index, results }, from snapshot()), checked
+// against today's questions. null when it does not fit.
+function savedSession(saved, clean) {
+  const { index, results } = saved || {}
+  if (!Number.isInteger(index) || index < 0 || index > clean.length || !Array.isArray(results) || results.length !== clean.length) return null
+  const fits = results.every((r, i) => r && r.id === clean[i].id && r.type === clean[i].type && Number.isInteger(r.tries) && r.tries >= 0
+    && (i >= index || r.tries > 0) && !(r.firstTry && r.tries !== 1))
+  return fits ? { index, results: results.map((r, i) => ({ ...clean[i], ...r, skill: clean[i].skill })) } : null
+}
+
 // A session walks the supported questions in order. A graded question allows
-// two tries: a miss highlights the evidence ('retry'), a second miss shows the
-// answer ('reveal'). Short responses are saved, never graded. Questions of an
-// unknown type are skipped.
-export function createReadingSession(questions) {
+// triesFor() tries: a miss goes back to the text ('retry'), the last one shows
+// the answer ('reveal'). Only the first try counts. Short responses are saved,
+// never graded. Questions of an unknown type are skipped.
+// saved: snapshot() of an attempt he left, to go on from there.
+export function createReadingSession(questions, saved = null) {
   const list = (Array.isArray(questions) ? questions : []).filter(isSupported)
-  const results = list.map((question, i) => ({
-    id: question.id || `q${i + 1}`, type: question.type, skill: question.skill || null,
-    tries: 0, correct: false, firstTry: false, revealed: false, response: null,
-  }))
-  let index = 0
+  const clean = list.map(cleanResult)
+  const kept = saved && savedSession(saved, clean)
+  const results = kept ? kept.results : clean
+  let index = kept ? kept.index : 0
   const current = () => list[index] || null
   return {
     get questions() { return list },
@@ -176,6 +243,7 @@ export function createReadingSession(questions) {
     get total() { return list.length },
     get done() { return index >= list.length },
     get result() { return results[index] || null },
+    snapshot() { return { index, results: results.map(r => ({ ...r })) } },
     // Returns { outcome: 'correct' | 'retry' | 'reveal' | 'saved', correct }
     answer(response) {
       const question = current()
@@ -193,7 +261,8 @@ export function createReadingSession(questions) {
         entry.firstTry = entry.tries === 1
         return { outcome: 'correct', correct: true }
       }
-      if (entry.tries >= 2) { entry.revealed = true; return { outcome: 'reveal', correct: false } }
+      if (entry.tries === 1) entry.slip = slipFor(question, response)
+      if (entry.tries >= triesFor(question)) { entry.revealed = true; return { outcome: 'reveal', correct: false } }
       return { outcome: 'retry', correct: false }
     },
     // Move on. A short response may be skipped (saved as empty).
@@ -261,11 +330,12 @@ const SKILL_ID = /^[a-z]+\.[a-z_]+$/
 
 // Every problem with a passage, as readable strings. An empty list means the
 // content is good. Options: wordBand [min, max], lexileBand [min, max],
-// questionCount [min, max], glossaryCount [min, max].
+// questionCount [min, max], glossaryCount [min, max], coached (every graded
+// question must name the sentence that proves it, with its key fact).
 export function validatePassage(content, options = {}) {
   const {
     wordBand = [100, 400], lexileBand = [200, 800],
-    questionCount = [4, 8], glossaryCount = [2, 4],
+    questionCount = [4, 8], glossaryCount = [2, 4], coached = false,
   } = options
   const problems = []
   const add = message => problems.push(message)
@@ -315,7 +385,28 @@ export function validatePassage(content, options = {}) {
     else ids.add(q.id)
     if (!QUESTION_TYPES.includes(q.type)) { add(`${label} has unknown type ${JSON.stringify(q.type)}`); return }
     if (typeof q.skill !== 'string' || !SKILL_ID.test(q.skill)) add(`${label} skill ${JSON.stringify(q.skill)} is not a skill id like "comp.inference"`)
-    if (q.evidence !== undefined && !refExists(q.evidence)) add(`${label} evidence "${q.evidence}" is not a paragraph or sentence id`)
+    const refs = [].concat(q.evidence ?? [])
+    if (q.evidence !== undefined && !refs.length) add(`${label} evidence is empty`)
+    for (const ref of refs) if (!refExists(ref)) add(`${label} evidence "${ref}" is not a paragraph or sentence id`)
+    if (new Set(refs).size !== refs.length) add(`${label} repeats an evidence sentence`)
+    if (q.key_facts !== undefined) {
+      const facts = Array.isArray(q.key_facts) ? q.key_facts : []
+      if (facts.length !== refs.length) add(`${label} needs one key fact for each evidence sentence`)
+      facts.forEach((fact, k) => {
+        const sentence = typeof refs[k] === 'string' ? sentenceText(passage, refs[k]) : null
+        if (typeof fact !== 'string' || !fact.trim() || !sentence?.replace(/\s+/g, ' ').includes(fact)) add(`${label} evidence ${refs[k]} does not contain its key fact "${fact}"`)
+      })
+    }
+    if (coached && isGraded(q) && !isNotSaid(q)) {
+      if (!evidenceSentences(q).length) add(`${label} needs the sentence that proves the answer`)
+      if (q.type !== 'find_evidence' && q.key_facts === undefined) add(`${label} needs key_facts`)
+    }
+    if (q.why_wrong !== undefined) {
+      const tags = Array.isArray(q.why_wrong) ? q.why_wrong : []
+      if (q.type !== 'choice' || tags.length !== q.choices?.length) add(`${label} why_wrong needs one entry for each choice`)
+      if (tags.some(t => t !== null && !WHY_WRONG.includes(t))) add(`${label} why_wrong has an unknown kind`)
+      if (tags[q.answer] !== null) add(`${label} why_wrong must be null on the right answer`)
+    }
     const needsPrompt = q.type !== 'in_text'
     if (needsPrompt && (typeof q.prompt !== 'string' || !q.prompt.trim())) add(`${label} has no prompt`)
 

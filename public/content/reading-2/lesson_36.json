@@ -60,7 +60,15 @@
         "to teach you how to build a weather tool"
       ],
       "answer": 2,
-      "evidence": "p1.s6"
+      "evidence": "p1.s6",
+      "key_facts": [
+        "make your own rain gauge"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -80,6 +88,10 @@
         "Mark a line for every inch.",
         "Put the gauge in an open spot.",
         "Check the water after it rains."
+      ],
+      "evidence": "p3.s1",
+      "key_facts": [
+        "cut off the top of the bottle"
       ]
     },
     {
@@ -88,7 +100,14 @@
       "skill": "comp.evidence",
       "statement": "A rain gauge shows which way the wind is blowing.",
       "answer": "no",
-      "evidence": "p1.s4"
+      "evidence": [
+        "p1.s4",
+        "p1.s5"
+      ],
+      "key_facts": [
+        "A wind vane shows",
+        "measures how much rain falls"
+      ]
     },
     {
       "id": "q5",
@@ -101,7 +120,15 @@
         "It would blow away in a strong wind."
       ],
       "answer": 1,
-      "evidence": "p6.s2"
+      "evidence": "p6.s2",
+      "key_facts": [
+        "make the water too high"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",
@@ -115,7 +142,14 @@
         "a lid that keeps all the rain out"
       ],
       "answer": 0,
-      "evidence": "p4"
+      "evidence": [
+        "p4.s3",
+        "p4.s1"
+      ],
+      "key_facts": [
+        "funnel catches the rain",
+        "like a funnel"
+      ]
     }
   ]
 }

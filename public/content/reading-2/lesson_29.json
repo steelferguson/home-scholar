@@ -61,7 +61,15 @@
         "to teach Sofia how to build a dome"
       ],
       "answer": 1,
-      "evidence": "p3"
+      "evidence": "p3.s1",
+      "key_facts": [
+        "drove to Austin"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -76,7 +84,10 @@
       "skill": "comp.evidence",
       "statement": "Mateo met the governor.",
       "answer": "no",
-      "evidence": "p5.s2"
+      "evidence": "p5.s2",
+      "key_facts": [
+        "governor was not there"
+      ]
     },
     {
       "id": "q4",
@@ -89,7 +100,21 @@
         "It was very far above him."
       ],
       "answer": 2,
-      "evidence": "p4.s3"
+      "evidence": [
+        "p4.s3",
+        "p4.s4",
+        "p4.s5"
+      ],
+      "key_facts": [
+        "at the very top",
+        "much bigger than it looks",
+        "high in the sky"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "opposite",
+        null
+      ]
     },
     {
       "id": "q5",
@@ -103,7 +128,10 @@
         "a gold star on a ceiling"
       ],
       "answer": 0,
-      "evidence": "p3"
+      "evidence": "p3.s4",
+      "key_facts": [
+        "Our guide said"
+      ]
     },
     {
       "id": "q6",

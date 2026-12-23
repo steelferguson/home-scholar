@@ -58,7 +58,19 @@
         "How to keep a prairie dog as a pet"
       ],
       "answer": 1,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s2",
+        "p2.s3"
+      ],
+      "key_facts": [
+        "live in big groups",
+        "dig long tunnels"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -71,7 +83,19 @@
         "Calls for Danger"
       ],
       "answer": 2,
-      "evidence": "p4.s1"
+      "evidence": [
+        "p4.s1",
+        "p4.s2"
+      ],
+      "key_facts": [
+        "Calls for Danger",
+        "gives a loud call"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "wrong_part",
+        null
+      ]
     },
     {
       "id": "q3",
@@ -97,7 +121,14 @@
       "skill": "comp.evidence",
       "statement": "Prairie dogs are a kind of small dog.",
       "answer": "no",
-      "evidence": "p1.s3"
+      "evidence": [
+        "p1.s3",
+        "p1.s4"
+      ],
+      "key_facts": [
+        "not really dogs",
+        "kind of ground squirrel"
+      ]
     },
     {
       "id": "q6",
@@ -111,7 +142,10 @@
         "chase and bite at each other"
       ],
       "answer": 0,
-      "evidence": "p5"
+      "evidence": "p5.s4",
+      "key_facts": [
+        "groom each other's fur"
+      ]
     },
     {
       "id": "q7",
@@ -124,7 +158,15 @@
         "Build a new mound"
       ],
       "answer": 1,
-      "evidence": "p4.s5"
+      "evidence": "p4.s5",
+      "key_facts": [
+        "dive into their holes"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        null,
+        "wrong_part"
+      ]
     }
   ]
 }

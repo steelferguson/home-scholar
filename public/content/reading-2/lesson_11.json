@@ -56,7 +56,10 @@
       "skill": "comp.evidence",
       "statement": "Eli painted the birdhouse blue.",
       "answer": "no",
-      "evidence": "p4.s1"
+      "evidence": "p4.s1",
+      "key_facts": [
+        "bright yellow"
+      ]
     },
     {
       "id": "q3",
@@ -69,7 +72,15 @@
         "so the yellow paint would dry faster"
       ],
       "answer": 1,
-      "evidence": "p3.s5"
+      "evidence": "p3.s5",
+      "key_facts": [
+        "big enough for a small bird"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q4",
@@ -81,6 +92,10 @@
         "Eli and Grandma nailed on the roof.",
         "Eli painted the birdhouse.",
         "A little brown bird moved in."
+      ],
+      "evidence": "p2.s2",
+      "key_facts": [
+        "it went in crooked"
       ]
     },
     {
@@ -95,7 +110,14 @@
         "too short to use"
       ],
       "answer": 0,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s2",
+        "p2.s7"
+      ],
+      "key_facts": [
+        "it went in crooked",
+        "nice and straight"
+      ]
     },
     {
       "id": "q6",

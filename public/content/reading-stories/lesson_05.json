@@ -1,0 +1,185 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Good Dog, Turbo",
+  "series": {
+    "title": "The Dog Who Would Not Stay",
+    "chapter": 5,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🐕",
+  "lexile_estimate": 480,
+  "word_count": 266,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "recap": {
+    "text": [
+      "Turbo had a secret friend! Mrs. Pruitt at the Blue Door Bakery was lonely at lunch. Turbo visited her every day at two. Max and Nell began to walk him there.",
+      "On Friday, the shop was open, but nobody was at the counter. Turbo sat by the pantry door and howled. Mrs. Pruitt had told them that door sticks."
+    ],
+    "prediction": "The clues said Mrs. Pruitt was stuck in the pantry.",
+    "came_true": "p1.s3",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "Who was Turbo's secret friend?",
+        "choices": [
+          "Mr. Ruiz, the teacher",
+          "Mrs. Pruitt, the baker",
+          "The lady at the shelter"
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "wrong_part",
+          null,
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did Mrs. Pruitt say about the pantry door?",
+        "choices": [
+          "It sticks.",
+          "It opens by itself.",
+          "It is painted blue."
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "opposite",
+          "not_in_text"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "\"Hello?\" said a muffled voice. \"Is that my good dog? I am in here with the pickles!\""
+    },
+    {
+      "id": "p2",
+      "text": "It was Mrs. Pruitt! I pulled on the pantry door. It did not move. Nell held on to me, and we both pulled. Turbo grabbed the back of Nell's shirt with his teeth. He pulled, too. One, two, three. Pop! The door flew open, and we all fell down in a pile."
+    },
+    {
+      "id": "p3",
+      "text": "Mrs. Pruitt stepped out. She had a pickle in one hand. \"I was only in there for ten minutes,\" she said. \"But I ate four pickles. I was getting worried about number five.\""
+    },
+    {
+      "id": "p4",
+      "text": "She hugged Nell. She hugged me. Then she got down on the floor and hugged Turbo for a long time. \"You are a hero,\" she told him. He licked the pickle."
+    },
+    {
+      "id": "p5",
+      "text": "The next day, Dad brought his tools to the bakery. He fixed the pantry door so it would never stick again. Mrs. Pruitt made him a dozen sausage biscuits. Turbo got the biggest one."
+    },
+    {
+      "id": "p6",
+      "text": "Now Turbo has a job. There is a small sign in the bakery window. It says, \"Turbo works here, two o'clock to three o'clock.\" Kids stop by to pet him. Mrs. Pruitt is not lonely at all. Some days she can hardly eat her lunch!"
+    },
+    {
+      "id": "p7",
+      "text": "And Turbo does not run away anymore. He does not have to. Every day at two, he brings me his leash and drops it on my foot."
+    },
+    {
+      "id": "p8",
+      "text": "The lady at the shelter was right about one thing. It is hard to keep Turbo at home. But that is because he has two of them."
+    }
+  ],
+  "glossary": {
+    "muffled": "hard to hear, as if under a pillow",
+    "hero": "someone who does a brave or helpful thing",
+    "biscuits": "small, soft breads",
+    "leash": "a strap for walking a dog"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How did Dad help Mrs. Pruitt? Tap the sentence that tells you.",
+      "answer": "p5.s2"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mrs. Pruitt was in the pantry all night.",
+      "answer": "no",
+      "evidence": "p3.s3",
+      "key_facts": [
+        "only in there for ten minutes"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "What does Max mean when he says Turbo has \"two of them\"?",
+      "choices": [
+        "Turbo has two leashes.",
+        "Turbo has two bowls of food.",
+        "Turbo has two homes."
+      ],
+      "answer": 2,
+      "evidence": [
+        "p8.s2",
+        "p6.s3"
+      ],
+      "key_facts": [
+        "hard to keep Turbo at home",
+        "Turbo works here"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Max wants to be a baker when he grows up.",
+      "answer": "not_said",
+      "evidence": "p6"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "They heard a \"muffled\" voice. What does muffled mean?",
+      "word": "muffled",
+      "choices": [
+        "very loud and close",
+        "hard to hear",
+        "singing a song"
+      ],
+      "answer": 1,
+      "evidence": [
+        "p1.s1",
+        "p1.s3"
+      ],
+      "key_facts": [
+        "said a muffled voice",
+        "I am in here with the pickles"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "Turbo has a job at the bakery. If you had a dog, what job would you give it? Write one sentence."
+    }
+  ]
+}

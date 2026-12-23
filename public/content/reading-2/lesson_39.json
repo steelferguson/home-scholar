@@ -64,7 +64,19 @@
         "sweet"
       ],
       "answer": 1,
-      "evidence": "p1.s1"
+      "evidence": [
+        "p1.s1",
+        "p1.s2"
+      ],
+      "key_facts": [
+        "s'mores are eaten up",
+        "into my camping cup"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        null,
+        "wrong_part"
+      ]
     },
     {
       "id": "q2",
@@ -82,7 +94,10 @@
       "skill": "comp.evidence",
       "statement": "Sailors used the North Star to find their way home.",
       "answer": "yes",
-      "evidence": "p5"
+      "evidence": "p5.s1",
+      "key_facts": [
+        "used that star to steer"
+      ]
     },
     {
       "id": "q4",
@@ -95,7 +110,19 @@
         "in the car on the way home"
       ],
       "answer": 0,
-      "evidence": "p7"
+      "evidence": [
+        "p7.s3",
+        "p2.s1"
+      ],
+      "key_facts": [
+        "carries me inside the tent",
+        "on a scratchy quilt"
+      ],
+      "why_wrong": [
+        null,
+        "wrong_part",
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -109,7 +136,10 @@
         "make a boat go the right way"
       ],
       "answer": 2,
-      "evidence": "p5"
+      "evidence": "p5.s1",
+      "key_facts": [
+        "used that star to steer"
+      ]
     },
     {
       "id": "q6",

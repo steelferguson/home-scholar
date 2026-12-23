@@ -69,7 +69,10 @@
       "skill": "comp.evidence",
       "statement": "Kofi kept the anole as a pet.",
       "answer": "no",
-      "evidence": "p7.s3"
+      "evidence": "p7.s3",
+      "key_facts": [
+        "let the anole go"
+      ]
     },
     {
       "id": "q3",
@@ -90,7 +93,15 @@
         "He was excited to do it again."
       ],
       "answer": 2,
-      "evidence": "p8.s2"
+      "evidence": "p8.s2",
+      "key_facts": [
+        "check the laundry for lizards"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q5",
@@ -103,7 +114,19 @@
         "It was breathing very hard."
       ],
       "answer": 0,
-      "evidence": "p6.s1"
+      "evidence": [
+        "p6.s1",
+        "p6.s2"
+      ],
+      "key_facts": [
+        "skin popped out",
+        "puffed out and folded back"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",
@@ -117,7 +140,10 @@
         "change color"
       ],
       "answer": 1,
-      "evidence": "p4"
+      "evidence": "p4.s5",
+      "key_facts": [
+        "help them cling to walls"
+      ]
     }
   ]
 }

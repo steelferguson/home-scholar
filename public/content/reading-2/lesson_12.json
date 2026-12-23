@@ -48,7 +48,20 @@
         "what matter is and how we sort it"
       ],
       "answer": 3,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s1",
+        "p1.s3"
+      ],
+      "key_facts": [
+        "sort matter by its properties",
+        "takes up space"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -56,7 +69,10 @@
       "skill": "comp.evidence",
       "statement": "Air is made of matter.",
       "answer": "yes",
-      "evidence": "p1.s2"
+      "evidence": "p1.s2",
+      "key_facts": [
+        "even the air you breathe"
+      ]
     },
     {
       "id": "q3",
@@ -71,7 +87,10 @@
       "skill": "comp.evidence",
       "statement": "A cork sinks in water.",
       "answer": "no",
-      "evidence": "p3.s4"
+      "evidence": "p3.s4",
+      "key_facts": [
+        "like a cork"
+      ]
     },
     {
       "id": "q5",
@@ -85,7 +104,10 @@
         "things you can notice about an object"
       ],
       "answer": 2,
-      "evidence": "p2"
+      "evidence": "p2.s2",
+      "key_facts": [
+        "something you can notice"
+      ]
     },
     {
       "id": "q6",
@@ -98,7 +120,21 @@
         "to show that both of them float"
       ],
       "answer": 0,
-      "evidence": "p3.s3"
+      "evidence": [
+        "p3.s3",
+        "p3.s1",
+        "p3.s2"
+      ],
+      "key_facts": [
+        "break if you bend them",
+        "bend without breaking",
+        "snap back"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     }
   ]
 }

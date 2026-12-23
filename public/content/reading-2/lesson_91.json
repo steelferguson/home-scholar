@@ -62,7 +62,19 @@
         "A narrator who is not in the story"
       ],
       "answer": 1,
-      "evidence": "p3.s1"
+      "evidence": [
+        "p3.s1",
+        "p3.s3"
+      ],
+      "key_facts": [
+        "can you find the flashlights",
+        "I felt my way"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        null,
+        "opposite"
+      ]
     },
     {
       "id": "q2",
@@ -77,7 +89,10 @@
       "skill": "comp.evidence",
       "statement": "The family cooked hot soup for dinner.",
       "answer": "no",
-      "evidence": "p5.s3"
+      "evidence": "p5.s3",
+      "key_facts": [
+        "peanut butter sandwiches"
+      ]
     },
     {
       "id": "q4",
@@ -99,7 +114,14 @@
         "hung down low"
       ],
       "answer": 2,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s3",
+        "p1.s2"
+      ],
+      "key_facts": [
+        "branches drooped low",
+        "covered in shiny ice"
+      ]
     },
     {
       "id": "q6",
@@ -112,7 +134,21 @@
         "She was cold from the ice."
       ],
       "answer": 1,
-      "evidence": "p3"
+      "evidence": [
+        "p3.s5",
+        "p3.s4",
+        "p2.s4"
+      ],
+      "key_facts": [
+        "did not let go",
+        "held on tight",
+        "quiet and dark"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q7",
@@ -125,7 +161,15 @@
         "Finish his math homework"
       ],
       "answer": 0,
-      "evidence": "p7.s3"
+      "evidence": "p7.s3",
+      "key_facts": [
+        "already missed our night"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "wrong_part"
+      ]
     }
   ]
 }

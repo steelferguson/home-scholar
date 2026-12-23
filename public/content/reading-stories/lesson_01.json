@@ -1,0 +1,156 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Turbo Gets Out",
+  "series": {
+    "title": "The Dog Who Would Not Stay",
+    "chapter": 1,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🐕",
+  "lexile_estimate": 455,
+  "word_count": 292,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "We got Turbo on a Saturday. He was a small brown dog with long, floppy ears. The lady at the shelter gave my dad a funny look. \"Good luck keeping this one at home,\" she said."
+    },
+    {
+      "id": "p2",
+      "text": "I did not know what she meant. Our backyard has a wooden fence. It is as tall as my dad. \"No dog can jump that,\" Dad said. My sister, Nell, made Turbo a bed out of an old quilt. He licked her chin."
+    },
+    {
+      "id": "p3",
+      "text": "On Monday, Nell and I came home from school. Turbo was sitting on the front porch! He wagged his tail as if he had been waiting for a bus."
+    },
+    {
+      "id": "p4",
+      "text": "\"Max, did you leave the gate open?\" Mom asked me. I ran to check. The gate was shut and latched. Dad walked all the way around the yard. He pushed on every board. \"This fence is fine,\" he said. He scratched his head."
+    },
+    {
+      "id": "p5",
+      "text": "On Tuesday, it happened again. This time, Turbo had mud on his nose. He had mud on his front paws, too. There were even little bits of dirt in his whiskers. Nell gave him a bath. He shook water all over the kitchen, and all over Nell."
+    },
+    {
+      "id": "p6",
+      "text": "\"He is a magic dog,\" said Nell. I did not think so. I think there is a reason for everything. So I made a plan. I would be a spy."
+    },
+    {
+      "id": "p7",
+      "text": "That night, I turned off my lamp and sat by my window. The moon was bright. The back door creaked, and Dad let Turbo out one last time. Turbo sniffed the grass. He looked left. He looked right. Then he trotted behind the big bush by the fence. I could not see him anymore. But I could see dirt flying up into the air!"
+    }
+  ],
+  "glossary": {
+    "shelter": "a place that cares for pets with no home",
+    "latched": "closed tight with a small hook",
+    "whiskers": "stiff hairs by an animal's mouth",
+    "creaked": "made a squeaky sound"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How did Max know the gate was not open? Tap the sentence that tells you.",
+      "answer": "p4.s4"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Dad found a broken board in the fence.",
+      "answer": "no",
+      "evidence": "p4.s7",
+      "key_facts": [
+        "This fence is fine"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Max sit by his window in the dark?",
+      "choices": [
+        "He was afraid of the moon.",
+        "He wanted to see how Turbo got out.",
+        "He was waiting for Dad to come home."
+      ],
+      "answer": 1,
+      "evidence": [
+        "p6.s5",
+        "p6.s4"
+      ],
+      "key_facts": [
+        "I would be a spy",
+        "So I made a plan"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "opposite"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Turbo is three years old.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The gate was \"latched.\" What does latched mean?",
+      "word": "latched",
+      "choices": [
+        "painted a new color",
+        "left wide open",
+        "closed tight"
+      ],
+      "answer": 2,
+      "evidence": "p4.s4",
+      "key_facts": [
+        "shut and latched"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? How is Turbo getting out? Pick the one the clues point to.",
+      "choices": [
+        "He digs a hole under the fence.",
+        "He jumps over the fence.",
+        "A neighbor opens the gate for him."
+      ],
+      "answer": 0,
+      "evidence": [
+        "p7.s9",
+        "p5.s2",
+        "p5.s3",
+        "p5.s4"
+      ],
+      "key_facts": [
+        "dirt flying up",
+        "mud on his nose",
+        "mud on his front paws",
+        "bits of dirt in his whiskers"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
+    }
+  ]
+}

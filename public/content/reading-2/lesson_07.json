@@ -47,7 +47,15 @@
         "to tell you why beans taste good"
       ],
       "answer": 1,
-      "evidence": "p1.s4"
+      "evidence": "p1.s4",
+      "key_facts": [
+        "how to plant one"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -66,6 +74,10 @@
         "Make a hole with your finger.",
         "Drop in a bean and cover it.",
         "Water the soil."
+      ],
+      "evidence": "p3.s1",
+      "key_facts": [
+        "Fill the cup with soil"
       ]
     },
     {
@@ -74,7 +86,10 @@
       "skill": "comp.evidence",
       "statement": "You should water the bean until the soil is muddy.",
       "answer": "no",
-      "evidence": "p3.s4"
+      "evidence": "p3.s4",
+      "key_facts": [
+        "but not muddy"
+      ]
     },
     {
       "id": "q5",
@@ -96,7 +111,10 @@
         "very hot from the sun"
       ],
       "answer": 0,
-      "evidence": "p3.s4"
+      "evidence": "p3.s4",
+      "key_facts": [
+        "damp, but not muddy"
+      ]
     }
   ]
 }

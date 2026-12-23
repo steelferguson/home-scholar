@@ -14,6 +14,17 @@ _Last updated: 2026-12-23_
   shell's own voice for tapped words need shell build 1.1.0. Arcade points now
   show as 💎; 🪙 is real money only. Offline check:
   `node tests/profiles-serve.mjs` then `node tests/feel-browser.mjs`.
+- **Proof coach and Chapter Stories** (built, not live: the coach needs only a
+  deploy, the course also needs `scripts/seed_reading_stories.sql`): a first
+  miss on a passage question sends him back to tap the sentence that proves it
+  (`components/reading/Coach.jsx`, rules in `lib/readingCoach.js`). Every
+  passage question names its proof sentences (`evidence`, `key_facts`) and its
+  wrong choices carry a `why_wrong` kind; first misses are saved as `slip:<kind>`
+  in `reading_responses.response` and counted by `lib/readingSlips.js`. Passages
+  resume the same day through `lib/lessonMemory.js`. Course `reading-stories`:
+  six stories of five chapters with `series` and `recap`. What the review of the
+  120 passages changed: `docs/READING_REVIEW.md`. Offline check:
+  `node tests/profiles-serve.mjs` then `node tests/reading-coach-browser.mjs`.
 - **Parent dashboard** (built, live with the next deploy; no SQL): `/parent` is a dashboard
   with a section per URL (`src/components/family/shell/`, list in
   `sections.js`), all behind the parent lock in `ParentPage.jsx`. Today shows

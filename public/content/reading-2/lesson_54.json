@@ -57,6 +57,10 @@
         "The shoemaker and his wife hid behind a curtain.",
         "The wife sewed tiny clothes.",
         "The elves danced out the door."
+      ],
+      "evidence": "p1.s4",
+      "key_facts": [
+        "cut out the pieces and laid them"
       ]
     },
     {
@@ -75,7 +79,10 @@
       "skill": "comp.evidence",
       "statement": "The elves wore warm coats when they first came.",
       "answer": "no",
-      "evidence": "p4.s4"
+      "evidence": "p4.s4",
+      "key_facts": [
+        "thin and full of holes"
+      ]
     },
     {
       "id": "q4",
@@ -96,7 +103,19 @@
         "disappointed"
       ],
       "answer": 1,
-      "evidence": "p5.s1"
+      "evidence": [
+        "p5.s1",
+        "p6.s4"
+      ],
+      "key_facts": [
+        "have helped us so much",
+        "never forgot them"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",
@@ -110,7 +129,10 @@
         "a loud tapping noise at night"
       ],
       "answer": 0,
-      "evidence": "p4"
+      "evidence": "p4.s5",
+      "key_facts": [
+        "their hands were a blur"
+      ]
     },
     {
       "id": "q7",
