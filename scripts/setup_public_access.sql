@@ -1,8 +1,8 @@
 -- The line between the family and everyone else. Safe to re-run.
 -- A family account (a row in family_accounts) sees every course, as today.
 -- Any other signed-in account sees only the free courses (courses.tier =
--- 'free') and their lessons, no flashcard decks, and can assign only those
--- courses to its own children. Full order: scripts/README.md.
+-- 'free') and their lessons, and can assign only those courses to its own
+-- children. Flashcard decks (slug and title only) are readable when signed in. Full order: scripts/README.md.
 --
 -- This file adds nobody to family_accounts. Right after running it, run this
 -- once with your own user id (Authentication > Users in the dashboard), or the
@@ -10,7 +10,9 @@
 --   INSERT INTO public.family_accounts (user_id) VALUES ('<your user id>') ON CONFLICT DO NOTHING;
 
 -- 1. Who is family. Row security on and no policies or grants: only
---    is_family_account() and the SQL editor read it.
+--    is_family_account() and the SQL editor read it. A signed-in caller can
+--    only ask about itself (any other id answers false); with no signed-in
+--    user (the SQL editor, the seeds) it answers for any id.
 CREATE TABLE IF NOT EXISTS public.family_accounts (
   user_id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE
 );
@@ -19,7 +21,8 @@ REVOKE ALL ON public.family_accounts FROM PUBLIC, anon, authenticated;
 
 CREATE OR REPLACE FUNCTION public.is_family_account(p_user_id uuid DEFAULT auth.uid())
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
-  SELECT EXISTS (SELECT FROM public.family_accounts f WHERE f.user_id = p_user_id)
+  SELECT CASE WHEN auth.uid() IS NOT NULL AND p_user_id IS DISTINCT FROM auth.uid() THEN false
+    ELSE EXISTS (SELECT FROM public.family_accounts f WHERE f.user_id = p_user_id) END
 $$;
 REVOKE ALL ON FUNCTION public.is_family_account(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.is_family_account(uuid) TO authenticated;
@@ -57,10 +60,13 @@ DROP POLICY IF EXISTS lessons_read_by_tier ON public.lessons;
 CREATE POLICY lessons_read_by_tier ON public.lessons FOR SELECT TO authenticated
   USING (course_id IN (SELECT c.id FROM public.courses c));
 
+-- Decks hold only a slug and a title; free Math Facts needs its deck to steer
+-- practice by misses.
 DROP POLICY IF EXISTS decks_public_read ON public.flashcard_decks;
 DROP POLICY IF EXISTS decks_family_read ON public.flashcard_decks;
-CREATE POLICY decks_family_read ON public.flashcard_decks FOR SELECT TO authenticated
-  USING (public.is_family_account());
+DROP POLICY IF EXISTS decks_signed_in_read ON public.flashcard_decks;
+CREATE POLICY decks_signed_in_read ON public.flashcard_decks FOR SELECT TO authenticated
+  USING (true);
 
 -- 4. Assign only a course you can read, to your own child.
 DROP POLICY IF EXISTS assignments_insert_own ON public.course_assignments;

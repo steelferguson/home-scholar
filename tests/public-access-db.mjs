@@ -62,8 +62,8 @@ try {
     [{ slug: 'easy-math', tier: 'free' }, { slug: 'new-course', tier: 'family' }], 'a free slug seeded later starts free; a new course is family')
 
   const as = uid => db.exec(`SELECT set_config('test.uid', '${uid}', false)`)
-  const q = async (sql, args) => {
-    await db.exec('SET ROLE authenticated')
+  const q = async (sql, args, role = 'authenticated') => {
+    await db.exec(`SET ROLE ${role}`)
     try { return await db.query(sql, args) } finally { await db.exec('RESET ROLE') }
   }
   const slugs = result => result.rows.map(r => r.slug)
@@ -74,12 +74,13 @@ try {
   assert.equal(count(await q(`select 1 from lessons`)), 1, 'stranger sees the free course lesson only')
   assert.equal(count(await q(`select 1 from profiles`)), 2, 'own parent and child only')
   assert.equal(count(await q(`select 1 from course_assignments`)), 0, "the family's rows are invisible")
-  assert.equal(count(await q(`select 1 from flashcard_decks`)), 0, 'decks are family only')
+  assert.equal(count(await q(`select 1 from flashcard_decks`)), 1, 'a signed-in stranger reads the deck (free Math Facts steering)')
   await assert.rejects(q(`insert into course_assignments values ($1,$2)`, [strangerChild, familyCourse]), /row-level security/, 'cannot assign a family course')
   await assert.rejects(q(`insert into course_assignments values ($1,$2)`, [strangerChild, paidCourse]), /row-level security/, 'cannot assign a paid course')
   await assert.rejects(q(`insert into course_assignments values ($1,$2)`, [familyChild, freeCourse]), /row-level security/, "cannot assign to another family's child")
   await q(`insert into course_assignments values ($1,$2)`, [strangerChild, freeCourse])
   assert.equal((await q(`select is_family_account()`)).rows[0].is_family_account, false)
+  assert.equal((await q(`select is_family_account($1)`, [family])).rows[0].is_family_account, false, 'a stranger cannot probe the family id')
   await assert.rejects(q(`select 1 from family_accounts`), /permission denied/, 'family_accounts has no grants')
   // A stranger who signed up before launch and had a family course ticked.
   await db.query(`INSERT INTO course_assignments VALUES ($1,$2)`, [strangerChild, familyCourse])
@@ -93,5 +94,10 @@ try {
   assert.equal((await q(`select is_family_account()`)).rows[0].is_family_account, true)
   assert.equal(await planned(strangerChild), false, 'a stranger child gets no second grade seed')
   assert.equal(await planned(familyChild), true, 'the family child still does')
-  console.log('PASS: setup_public_access.sql applies twice; strangers see free courses only and assign only free courses to their own children; decks and family_accounts closed; the family sees everything; is_planned_child is family only')
+  await as('')
+  assert.equal(count(await q(`select 1 from flashcard_decks`, [], 'anon')), 0, 'signed out: no decks')
+  assert.equal(count(await q(`select 1 from courses`, [], 'anon')), 0, 'signed out: no courses')
+  assert.equal((await db.query(`select is_family_account($1)`, [family])).rows[0].is_family_account, true, 'no signed-in user (seeds): answers for any id')
+  assert.equal((await db.query(`select is_family_account($1)`, [stranger])).rows[0].is_family_account, false)
+  console.log('PASS: setup_public_access.sql applies twice; strangers see free courses only and assign only free courses to their own children; decks signed-in only, family_accounts closed, is_family_account answers only for the caller; the family sees everything; is_planned_child is family only')
 } finally { await db.close() }
