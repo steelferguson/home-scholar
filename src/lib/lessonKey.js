@@ -55,7 +55,7 @@ const block = (type, heading, body) => ({ type, heading, ...body })
 const IN_TEXT = { yes: 'Yes, the text says this.', no: 'No, the text says something different.', not_said: 'It does not say.' }
 function proofFor(content, q) {
   if (q.type === 'in_text' && q.answer === 'not_said') return `The text never says it. The closest part is ${place(content, evidenceRefs(q)[0])}.`
-  const refs = q.type === 'find_evidence' ? evidenceAnswers(q) : evidenceRefs(q)
+  const refs = q.type === 'find_evidence' ? evidenceAnswers(q) : evidenceRefs(q).slice(0, 1) // the best one
   const lines = refs.map(ref => sentenceText(content.passage, ref) || list(content.passage).find(p => p.id === ref)?.text).filter(Boolean)
   return lines.length ? lines.join(' ... or ') : null
 }

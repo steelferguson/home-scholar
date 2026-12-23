@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { sentenceText } from '../../lib/reading'
 
 // Pieces for chapter stories (content.series and content.recap): the chapter
-// label, "The story so far", and whether last time's prediction came true.
+// label, "The story so far", and whether last time's prediction was right.
 
 export function ChapterLabel({ series, className = '' }) {
   if (!series?.chapter) return null
@@ -24,7 +24,7 @@ export function StorySoFar({ content, exitButton, shell, onDone }) {
       <article className="rounded-3xl bg-amber-50 p-6 shadow-2xl sm:p-8">
         <h1 className="mb-4 text-3xl font-extrabold text-purple-900">The story so far</h1>
         <RecapText recap={recap} />
-        {recap.prediction && <p className="mt-5 rounded-xl bg-violet-100 px-4 py-3 text-lg font-bold text-violet-900" data-testid="recap-prediction">🔮 {recap.prediction} Will it come true? Read to find out.</p>}
+        {recap.prediction && <p className="mt-5 rounded-xl bg-violet-100 px-4 py-3 text-lg font-bold text-violet-900" data-testid="recap-prediction">🔮 {recap.prediction} Is that right? Read to find out.</p>}
       </article>
       <div className="text-center"><button type="button" onClick={onDone} className="min-h-14 rounded-full bg-yellow-300 px-10 py-4 text-2xl font-extrabold text-purple-950 shadow-lg">Read Chapter {series?.chapter}</button></div>
     </main>
@@ -52,7 +52,7 @@ export function PredictionCheck({ content }) {
   const proof = sentenceText(content.passage, content.recap?.came_true)
   if (!proof || !content.recap.prediction) return null
   return <div className="rounded-2xl bg-white/15 px-4 py-3 text-lg" data-testid="prediction-check">
-    <p className="font-extrabold">🔮 {content.recap.prediction} It came true!</p>
+    <p className="font-extrabold">🔮 {content.recap.prediction} That was right!</p>
     <p className="mt-1">The story says: {proof}</p>
   </div>
 }

@@ -440,8 +440,37 @@ async function readPassage(w) {
   await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.innerText.includes('I finished reading') && !b.disabled), null, { timeout: 25000 })
   await w.tap(finished)
 }
+// The proof coach after a first miss (Coach.jsx): he taps the right sentence
+// for the first question, and wrong ones until it is shown for the others.
+async function coach(w, q, i, m) {
+  const { page } = w
+  const hunt = page.getByTestId('coach-hunt')
+  if (!(await hunt.count())) return
+  if (await page.getByTestId('reveal').count()) w.note(`question ${i + 1}: the answer is shown on a first miss`)
+  w.think(15)
+  const proof = [].concat(q.evidence)
+  const all = await hunt.locator('[data-sentence]').evaluateAll(els => els.map(e => e.getAttribute('data-sentence')))
+  const taps = i === 0 ? [proof[0]] : [...all.filter(id => !proof.includes(id)).slice(0, 3)]
+  for (const id of taps) { await w.tap(hunt.locator(`[data-sentence="${id}"]`), 4); await page.waitForTimeout(100) }
+  await w.snap(`question ${i + 1} miss ${m + 1} coach`)
+}
+// A chapter after the first: questions about earlier (one of them missed), then the story so far.
+async function beforeYouRead(w) {
+  const { page } = w
+  await page.getByTestId('before-you-read').or(button(page, 'I finished reading')).first().waitFor()
+  for (let i = 0; await page.getByTestId('before-you-read').count(); i++) {
+    await w.snap(`before you read ${i + 1}`)
+    const q = await prop(page.locator('main').getByRole('button', { name: 'Check' }), 'question') ?? await prop(page.locator('main h1 ~ * button'), 'question')
+    w.think(6)
+    if (i === 1) { await answerReading(w, q, true); await w.snap('the story so far, to check'); await w.tap(button(page, 'Back to the question')) }
+    await answerReading(w, q, false)
+    await w.tap(button(page, 'Next')); await page.waitForTimeout(150)
+  }
+  if (await page.getByTestId('story-so-far').count()) { await w.snap('story so far'); await w.tap(button(page, /^Read Chapter/)) }
+}
 async function playReading(w) {
   const { page } = w
+  await beforeYouRead(w)
   await readPassage(w)
   for (let i = 0; i < 12; i++) {
     if (await page.getByTestId('stars').count()) break
@@ -457,6 +486,7 @@ async function playReading(w) {
     if (i === 1 && await button(page, 'Look back', false).count()) { await w.tap(button(page, 'Look back', false)); await w.snap('look back'); await w.tap(button(page, 'Back to the question')) }
     const style = i === 0 ? 1 : i === 3 ? 2 : 0 // first question: one miss; fourth: two misses
     for (let m = 0; m < style; m++) {
+      if (await button(page, 'Next').count()) break // "It does not say" explains after one miss
       if (m === 1 && q.type !== 'sequence') { // a second, different wrong pick
         const wrong2 = { ...q }
         if (q.choices) { await w.tap(page.locator('main button:not([data-hear-word])').nth((q.answer + 2) % q.choices.length)); await w.tap(button(page, 'Check')) }
@@ -465,6 +495,7 @@ async function playReading(w) {
       } else await answerReading(w, q, true)
       await page.waitForTimeout(200)
       await w.snap(`question ${i + 1} miss ${m + 1}`)
+      await coach(w, q, i, m)
       const back = button(page, 'Back to the question')
       if (await back.count()) { await w.tap(back); await page.waitForTimeout(100); await w.snap(`question ${i + 1} try again`) }
     }

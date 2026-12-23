@@ -206,7 +206,7 @@ export default function ReadingPassage({ content, onExit, onFinish, waitForSave 
       <h1 className="text-2xl sm:text-3xl font-extrabold leading-snug drop-shadow-sm"><GlossaryText text={promptFor(question)} glossary={glossary} look="light" withMeaning={false} /></h1>
       {question.type === 'in_text' && <blockquote className="rounded-2xl bg-white text-stone-900 px-5 py-4 text-2xl font-bold shadow-md">“{question.statement}”</blockquote>}
       {question.type === 'vocab_context' && <WordInSentence passage={content.passage} word={question.word} />}
-      {(state === 'retry' || state === 'correct') && <PinnedSentence label={pinLabel(question, content.genre)} text={pin} />}
+      {state === 'retry' && <PinnedSentence label={pinLabel(question, content.genre)} text={pin} />}
 
       {isEvidence && <div className="rounded-3xl bg-amber-50 p-5 sm:p-6 shadow-xl">
         <p className="text-base font-bold text-purple-800 mb-3">Tap a sentence to choose it.</p>
@@ -318,7 +318,7 @@ function Right({ question, content, firstTry, recalling, beat, pin, onNext }) {
     {!firstTry && !step && !recalling && <p className="text-xl font-bold">You went back and found it.</p>}
     {recalling && <p className="text-xl font-bold">{firstTry ? 'You remembered!' : 'Now you remember.'}</p>}
     {step && <ThinkingStep step={step} />}
-    {question.predict && <p className="text-lg font-bold">Read the next chapter to see if it comes true.</p>}
+    {question.predict && <p className="text-lg font-bold">Read the next chapter to see if you are right.</p>}
     <button type="button" onClick={onNext} autoFocus className={nextButton}>Next</button>
   </div>
 }

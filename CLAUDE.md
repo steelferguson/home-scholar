@@ -46,6 +46,10 @@ from `SECOND_GRADE_PLAN.md`.
   `node scripts/link_content_sources.mjs` and commit the map
 - Daily plan: templates and slots in `scripts/daily_plan_v2.sql`, mirrored in
   `lib/dailyPlan.js`; only Math Facts slots pay (Steel, 2026-12-17)
+- Reading questions: `evidence` is one sentence id or a list (best first) with a
+  matching `key_facts` quote for each; `why_wrong` tags each wrong choice
+  (`WHY_WRONG` in `lib/reading.js`). Edit a passage and the content tests say
+  which quotes no longer match
 - Reading: he does the reading. No read-aloud; only glossary words are
   tappable with sound (Steel, 2026-12-17). One component everywhere,
   `components/kid/HearWord.jsx`; words come from a lesson's top-level
