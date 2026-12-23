@@ -217,8 +217,8 @@
       -0.8
      ],
      "lf": [
-      0.04,
-      -0.22,
+      0.18,
+      -0.24,
       0.05
      ],
      "lk": [
@@ -347,7 +347,7 @@
    },
    "marks": [
     {
-     "at": "blue.rf",
+     "at": "blue.lf",
      "label": "This foot flat on the mat, tight against their side"
     },
     {
@@ -428,8 +428,8 @@
       0.55
      ],
      "rf": [
-      0.75,
-      -0.22,
+      0.68,
+      -0.06,
       0.5
      ],
      "rk": [
@@ -552,11 +552,7 @@
      "label": "This leg swings over their head (no kicking)"
     },
     {
-     "at": [
-      0.4,
-      -0.22,
-      0.14
-     ],
+     "at": "blue.hips",
      "label": "Sit tight against their shoulder, no gap"
     }
    ],
@@ -569,9 +565,9 @@
       0.08
      ],
      "via": [
-      0.82,
-      0.04,
-      0.62
+      0.76,
+      0.16,
+      0.48
      ]
     }
    ]

@@ -1,813 +1,825 @@
 {
-  "id": "take-the-back",
-  "title": "Taking the Back",
-  "situation": "My partner is in turtle on their knees and elbows, and I am behind them.",
-  "when": "The back is the best spot in jiu jitsu. Get the seatbelt, put your hooks in, and sit back so they are stuck in front of you.",
-  "view": {
+ "id": "take-the-back",
+ "title": "Taking the Back",
+ "situation": "My partner is in turtle on their knees and elbows, and I am behind them.",
+ "when": "The back is the best spot in jiu jitsu. Get the seatbelt, put your hooks in, and sit back so they are stuck in front of you.",
+ "view": {
+  "az": -65,
+  "el": 24
+ },
+ "steps": [
+  {
+   "title": "Get behind the turtle",
+   "cue": "Your partner is in turtle on knees and elbows. Kneel behind them, to one side, with your hands on their back.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.52,
+      -0.08,
+      0.42
+     ],
+     "chest": [
+      -0.38,
+      -0.06,
+      0.84
+     ],
+     "front": [
+      1,
+      0,
+      -0.3
+     ],
+     "head": [
+      -0.3,
+      -0.06,
+      1.0
+     ],
+     "look": [
+      1,
+      0,
+      -0.5
+     ],
+     "lf": [
+      -0.85,
+      0.1,
+      0.05
+     ],
+     "lk": [
+      -0.4,
+      0.15,
+      -0.3
+     ],
+     "rf": [
+      -0.85,
+      -0.26,
+      0.05
+     ],
+     "rk": [
+      -0.4,
+      -0.3,
+      -0.3
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "rh": [
+      -0.12,
+      -0.14,
+      0.5
+     ],
+     "re": [
+      -0.3,
+      -0.35,
+      0.5
+     ],
+     "lh": [
+      0.0,
+      0.0,
+      0.52
+     ],
+     "le": [
+      -0.1,
+      0.25,
+      0.7
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.12,
+      0,
+      0.42
+     ],
+     "chest": [
+      0.22,
+      0,
+      0.24
+     ],
+     "bend": [
+      0.08,
+      0,
+      0.75
+     ],
+     "front": [
+      0.3,
+      0,
+      -1
+     ],
+     "head": [
+      0.36,
+      0,
+      0.1
+     ],
+     "look": [
+      0.3,
+      0,
+      -1
+     ],
+     "lh": [
+      0.32,
+      0.09,
+      0.05
+     ],
+     "le": [
+      0.08,
+      0.24,
+      0.0
+     ],
+     "rh": [
+      0.32,
+      -0.09,
+      0.05
+     ],
+     "re": [
+      0.08,
+      -0.24,
+      0.0
+     ],
+     "lf": [
+      -0.46,
+      0.16,
+      0.05
+     ],
+     "lk": [
+      0.3,
+      0.18,
+      0.0
+     ],
+     "rf": [
+      -0.46,
+      -0.16,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      -0.18,
+      0.0
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": [
+      0.0,
+      -0.2,
+      0.05
+     ],
+     "label": "Turtle: knees and elbows on the mat, elbows tight to the knees"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Your hands on their back"
+    }
+   ]
+  },
+  {
+   "title": "Chest on back, seatbelt",
+   "cue": "Lay your chest on their back. Top arm goes OVER their shoulder and across their chest. Other arm goes UNDER their other armpit. Hands meet on their chest.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.26,
+      0,
+      0.62
+     ],
+     "chest": [
+      0.15,
+      -0.02,
+      0.5
+     ],
+     "front": [
+      0.2,
+      0,
+      -1
+     ],
+     "head": [
+      0.32,
+      -0.2,
+      0.5
+     ],
+     "look": [
+      0.5,
+      -0.4,
+      -1
+     ],
+     "lf": [
+      -0.55,
+      0.22,
+      0.05
+     ],
+     "lk": [
+      -0.3,
+      0.28,
+      0.2
+     ],
+     "rf": [
+      -0.55,
+      -0.22,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      -0.28,
+      0.2
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ],
+     "rh": [
+      0.08,
+      -0.02,
+      0.13
+     ],
+     "re": [
+      0.25,
+      -0.32,
+      0.32
+     ],
+     "lh": [
+      0.08,
+      0.02,
+      0.12
+     ],
+     "le": [
+      0.05,
+      0.5,
+      0.18
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.12,
+      0,
+      0.42
+     ],
+     "chest": [
+      0.22,
+      0,
+      0.24
+     ],
+     "bend": [
+      0.08,
+      0,
+      0.75
+     ],
+     "front": [
+      0.3,
+      0,
+      -1
+     ],
+     "head": [
+      0.36,
+      0,
+      0.1
+     ],
+     "look": [
+      0.3,
+      0,
+      -1
+     ],
+     "lh": [
+      0.32,
+      0.09,
+      0.05
+     ],
+     "le": [
+      0.08,
+      0.24,
+      0.0
+     ],
+     "rh": [
+      0.32,
+      -0.09,
+      0.05
+     ],
+     "re": [
+      0.08,
+      -0.24,
+      0.0
+     ],
+     "lf": [
+      -0.46,
+      0.16,
+      0.05
+     ],
+     "lk": [
+      0.3,
+      0.18,
+      0.0
+     ],
+     "rf": [
+      -0.46,
+      -0.16,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      -0.18,
+      0.0
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.re",
+     "label": "Top arm goes OVER their shoulder, then across their chest"
+    },
+    {
+     "at": [
+      -0.06,
+      -0.04,
+      0.64
+     ],
+     "label": "Chest flat on their back"
+    },
+    {
+     "at": "blue.le",
+     "label": "Other arm goes UNDER their armpit"
+    }
+   ],
+   "view": {
     "az": -65,
-    "el": 24
+    "el": 45
+   }
   },
-  "steps": [
-    {
-      "title": "Get behind the turtle",
-      "cue": "Your partner is in turtle on knees and elbows. Kneel behind them, to one side, with your hands on their back.",
-      "figures": {
-        "blue": {
-          "pelvis": [
-            -0.52,
-            -0.08,
-            0.42
-          ],
-          "chest": [
-            -0.38,
-            -0.06,
-            0.84
-          ],
-          "front": [
-            1,
-            0,
-            -0.3
-          ],
-          "head": [
-            -0.3,
-            -0.06,
-            1.0
-          ],
-          "look": [
-            1,
-            0,
-            -0.5
-          ],
-          "lf": [
-            -0.85,
-            0.1,
-            0.05
-          ],
-          "lk": [
-            -0.4,
-            0.15,
-            -0.3
-          ],
-          "rf": [
-            -0.85,
-            -0.26,
-            0.05
-          ],
-          "rk": [
-            -0.4,
-            -0.3,
-            -0.3
-          ],
-          "lt": [
-            -1,
-            0,
-            0
-          ],
-          "rt": [
-            -1,
-            0,
-            0
-          ],
-          "rh": [
-            -0.12,
-            -0.14,
-            0.5
-          ],
-          "re": [
-            -0.3,
-            -0.35,
-            0.5
-          ],
-          "lh": [
-            0.0,
-            0.0,
-            0.52
-          ],
-          "le": [
-            -0.1,
-            0.25,
-            0.7
-          ]
-        },
-        "red": {
-          "pelvis": [
-            -0.12,
-            0,
-            0.42
-          ],
-          "chest": [
-            0.22,
-            0,
-            0.24
-          ],
-          "bend": [
-            0.08,
-            0,
-            0.75
-          ],
-          "front": [
-            0.3,
-            0,
-            -1
-          ],
-          "head": [
-            0.36,
-            0,
-            0.1
-          ],
-          "look": [
-            0.3,
-            0,
-            -1
-          ],
-          "lh": [
-            0.32,
-            0.09,
-            0.05
-          ],
-          "le": [
-            0.08,
-            0.24,
-            0.0
-          ],
-          "rh": [
-            0.32,
-            -0.09,
-            0.05
-          ],
-          "re": [
-            0.08,
-            -0.24,
-            0.0
-          ],
-          "lf": [
-            -0.46,
-            0.16,
-            0.05
-          ],
-          "lk": [
-            0.3,
-            0.18,
-            0.0
-          ],
-          "rf": [
-            -0.46,
-            -0.16,
-            0.05
-          ],
-          "rk": [
-            0.3,
-            -0.18,
-            0.0
-          ],
-          "lt": [
-            -1,
-            0,
-            0
-          ],
-          "rt": [
-            -1,
-            0,
-            0
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": [
-            0.0,
-            -0.2,
-            0.05
-          ],
-          "label": "Turtle: knees and elbows on the mat, elbows tight to the knees"
-        },
-        {
-          "at": "blue.rh",
-          "label": "Your hands on their back"
-        }
-      ]
+  {
+   "title": "Hooks in",
+   "cue": "Keep the seatbelt tight. Slide one foot in front of their thigh so your heel is inside it, then the other foot on the other side. Your feet never cross.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.26,
+      0,
+      0.62
+     ],
+     "chest": [
+      0.15,
+      -0.02,
+      0.5
+     ],
+     "front": [
+      0.2,
+      0,
+      -1
+     ],
+     "head": [
+      0.32,
+      -0.2,
+      0.5
+     ],
+     "look": [
+      0.5,
+      -0.4,
+      -1
+     ],
+     "rh": [
+      0.08,
+      -0.02,
+      0.13
+     ],
+     "re": [
+      0.25,
+      -0.32,
+      0.32
+     ],
+     "lh": [
+      0.08,
+      0.02,
+      0.12
+     ],
+     "le": [
+      0.02,
+      0.36,
+      0.25
+     ],
+     "rf": [
+      0.1,
+      -0.05,
+      0.18
+     ],
+     "rk": [
+      -0.05,
+      -0.8,
+      0.35
+     ],
+     "rt": [
+      0.3,
+      -0.6,
+      0
+     ],
+     "lf": [
+      0.1,
+      0.05,
+      0.18
+     ],
+     "lk": [
+      -0.05,
+      0.8,
+      0.35
+     ],
+     "lt": [
+      0.3,
+      0.6,
+      0
+     ]
     },
-    {
-      "title": "Chest on back, seatbelt",
-      "cue": "Lay your chest on their back. Top arm goes OVER their shoulder and across their chest. Other arm goes UNDER their other armpit. Hands meet on their chest.",
-      "figures": {
-        "blue": {
-          "pelvis": [
-            -0.26,
-            0,
-            0.62
-          ],
-          "chest": [
-            0.15,
-            -0.02,
-            0.5
-          ],
-          "front": [
-            0.2,
-            0,
-            -1
-          ],
-          "head": [
-            0.32,
-            -0.2,
-            0.5
-          ],
-          "look": [
-            0.5,
-            -0.4,
-            -1
-          ],
-          "lf": [
-            -0.55,
-            0.22,
-            0.05
-          ],
-          "lk": [
-            -0.3,
-            0.28,
-            0.2
-          ],
-          "rf": [
-            -0.55,
-            -0.22,
-            0.05
-          ],
-          "rk": [
-            -0.3,
-            -0.28,
-            0.2
-          ],
-          "lt": [
-            -1,
-            0,
-            0
-          ],
-          "rt": [
-            -1,
-            0,
-            0
-          ],
-          "rh": [
-            0.08,
-            -0.02,
-            0.13
-          ],
-          "re": [
-            0.25,
-            -0.32,
-            0.32
-          ],
-          "lh": [
-            0.08,
-            0.02,
-            0.12
-          ],
-          "le": [
-            0.02,
-            0.36,
-            0.25
-          ]
-        },
-        "red": {
-          "pelvis": [
-            -0.12,
-            0,
-            0.42
-          ],
-          "chest": [
-            0.22,
-            0,
-            0.24
-          ],
-          "bend": [
-            0.08,
-            0,
-            0.75
-          ],
-          "front": [
-            0.3,
-            0,
-            -1
-          ],
-          "head": [
-            0.36,
-            0,
-            0.1
-          ],
-          "look": [
-            0.3,
-            0,
-            -1
-          ],
-          "lh": [
-            0.32,
-            0.09,
-            0.05
-          ],
-          "le": [
-            0.08,
-            0.24,
-            0.0
-          ],
-          "rh": [
-            0.32,
-            -0.09,
-            0.05
-          ],
-          "re": [
-            0.08,
-            -0.24,
-            0.0
-          ],
-          "lf": [
-            -0.46,
-            0.16,
-            0.05
-          ],
-          "lk": [
-            0.3,
-            0.18,
-            0.0
-          ],
-          "rf": [
-            -0.46,
-            -0.16,
-            0.05
-          ],
-          "rk": [
-            0.3,
-            -0.18,
-            0.0
-          ],
-          "lt": [
-            -1,
-            0,
-            0
-          ],
-          "rt": [
-            -1,
-            0,
-            0
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": "blue.re",
-          "label": "Top arm goes OVER their shoulder, then across their chest"
-        },
-        {
-          "at": [
-            -0.06,
-            -0.04,
-            0.64
-          ],
-          "label": "Chest flat on their back"
-        }
-      ],
-      "view": {
-        "az": -65,
-        "el": 32
-      }
-    },
-    {
-      "title": "Hooks in",
-      "cue": "Keep the seatbelt tight. Slide one foot in front of their thigh so your heel is inside it, then the other foot on the other side. Your feet never cross.",
-      "figures": {
-        "blue": {
-          "pelvis": [
-            -0.26,
-            0,
-            0.62
-          ],
-          "chest": [
-            0.15,
-            -0.02,
-            0.5
-          ],
-          "front": [
-            0.2,
-            0,
-            -1
-          ],
-          "head": [
-            0.32,
-            -0.2,
-            0.5
-          ],
-          "look": [
-            0.5,
-            -0.4,
-            -1
-          ],
-          "rh": [
-            0.08,
-            -0.02,
-            0.13
-          ],
-          "re": [
-            0.25,
-            -0.32,
-            0.32
-          ],
-          "lh": [
-            0.08,
-            0.02,
-            0.12
-          ],
-          "le": [
-            0.02,
-            0.36,
-            0.25
-          ],
-          "rf": [
-            0.0,
-            -0.12,
-            0.24
-          ],
-          "rk": [
-            -0.18,
-            -0.45,
-            0.4
-          ],
-          "rt": [
-            0.3,
-            -0.6,
-            0
-          ],
-          "lf": [
-            0.0,
-            0.12,
-            0.24
-          ],
-          "lk": [
-            -0.18,
-            0.45,
-            0.4
-          ],
-          "lt": [
-            0.3,
-            0.6,
-            0
-          ]
-        },
-        "red": {
-          "pelvis": [
-            -0.12,
-            0,
-            0.42
-          ],
-          "chest": [
-            0.22,
-            0,
-            0.24
-          ],
-          "bend": [
-            0.08,
-            0,
-            0.75
-          ],
-          "front": [
-            0.3,
-            0,
-            -1
-          ],
-          "head": [
-            0.36,
-            0,
-            0.1
-          ],
-          "look": [
-            0.3,
-            0,
-            -1
-          ],
-          "lh": [
-            0.32,
-            0.09,
-            0.05
-          ],
-          "le": [
-            0.08,
-            0.24,
-            0.0
-          ],
-          "rh": [
-            0.32,
-            -0.09,
-            0.05
-          ],
-          "re": [
-            0.08,
-            -0.24,
-            0.0
-          ],
-          "lf": [
-            -0.46,
-            0.16,
-            0.05
-          ],
-          "lk": [
-            0.3,
-            0.18,
-            0.0
-          ],
-          "rf": [
-            -0.46,
-            -0.16,
-            0.05
-          ],
-          "rk": [
-            0.3,
-            -0.18,
-            0.0
-          ],
-          "lt": [
-            -1,
-            0,
-            0
-          ],
-          "rt": [
-            -1,
-            0,
-            0
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": "blue.rf",
-          "label": "Heel hooks inside their thigh"
-        },
-        {
-          "at": "blue.rk",
-          "label": "Knee wraps around the outside"
-        }
-      ],
-      "arrows": [
-        {
-          "from": [
-            -0.2,
-            -0.4,
-            0.3
-          ],
-          "via": [
-            -0.12,
-            -0.3,
-            0.3
-          ],
-          "to": "blue.rf"
-        }
-      ],
-      "view": {
-        "az": -65,
-        "el": 32
-      }
-    },
-    {
-      "title": "Sit back, chest to back",
-      "cue": "Sit back and bring them with you onto your chest. Head next to theirs on your top arm side, ear to ear.",
-      "figures": {
-        "blue": {
-          "pelvis": [
-            -0.22,
-            -0.03,
-            0.12
-          ],
-          "chest": [
-            -0.1,
-            -0.09,
-            0.53
-          ],
-          "front": [
-            1,
-            0.1,
-            0.1
-          ],
-          "head": [
-            -0.1,
-            -0.5,
-            0.74
-          ],
-          "look": [
-            1,
-            0.25,
-            -0.1
-          ],
-          "lf": [
-            0.26,
-            0.1,
-            0.1
-          ],
-          "lk": [
-            0.0,
-            0.45,
-            0.5
-          ],
-          "rf": [
-            0.26,
-            -0.1,
-            0.1
-          ],
-          "rk": [
-            0.0,
-            -0.45,
-            0.5
-          ],
-          "lt": [
-            0.4,
-            0.8,
-            0
-          ],
-          "rt": [
-            0.4,
-            -0.8,
-            0
-          ],
-          "rh": [
-            0.15,
-            0.06,
-            0.3
-          ],
-          "re": [
-            0.08,
-            -0.2,
-            0.62
-          ],
-          "lh": [
-            0.14,
-            0.1,
-            0.28
-          ],
-          "le": [
-            0.0,
-            0.3,
-            0.3
-          ]
-        },
-        "red": {
-          "pelvis": [
-            0.1,
-            0,
-            0.12
-          ],
-          "chest": [
-            0,
-            0,
-            0.52
-          ],
-          "front": [
-            1,
-            0,
-            0.15
-          ],
-          "head": [
-            0.08,
-            0.14,
-            0.76
-          ],
-          "look": [
-            1,
-            0,
-            -0.15
-          ],
-          "lf": [
-            0.72,
-            0.34,
-            0.05
-          ],
-          "lk": [
-            0.4,
-            0.6,
-            0.3
-          ],
-          "rf": [
-            0.72,
-            -0.34,
-            0.05
-          ],
-          "rk": [
-            0.4,
-            -0.6,
-            0.3
-          ],
-          "lt": [
-            1,
-            0.3,
-            0.2
-          ],
-          "rt": [
-            1,
-            -0.3,
-            0.2
-          ],
-          "lh": [
-            0.14,
-            0.06,
-            0.4
-          ],
-          "le": [
-            0.05,
-            0.3,
-            0.25
-          ],
-          "rh": [
-            0.14,
-            -0.06,
-            0.42
-          ],
-          "re": [
-            0.05,
-            -0.3,
-            0.25
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": "blue.head",
-          "label": "Your head on the top arm side, ear to ear"
-        },
-        {
-          "at": "blue.rh",
-          "label": "Seatbelt: top arm over the shoulder, hands on their chest"
-        },
-        {
-          "at": "blue.rf",
-          "label": "Heel hooked inside their thigh"
-        },
-        {
-          "at": "blue.lf",
-          "label": "Other hook in, feet apart, never crossed"
-        }
-      ],
-      "view": {
-        "az": -30,
-        "el": 42
-      }
+    "red": {
+     "pelvis": [
+      -0.12,
+      0,
+      0.42
+     ],
+     "chest": [
+      0.22,
+      0,
+      0.24
+     ],
+     "bend": [
+      0.08,
+      0,
+      0.75
+     ],
+     "front": [
+      0.3,
+      0,
+      -1
+     ],
+     "head": [
+      0.36,
+      0,
+      0.1
+     ],
+     "look": [
+      0.3,
+      0,
+      -1
+     ],
+     "lh": [
+      0.32,
+      0.09,
+      0.05
+     ],
+     "le": [
+      0.08,
+      0.24,
+      0.0
+     ],
+     "rh": [
+      0.32,
+      -0.09,
+      0.05
+     ],
+     "re": [
+      0.08,
+      -0.24,
+      0.0
+     ],
+     "lf": [
+      -0.46,
+      0.16,
+      0.05
+     ],
+     "lk": [
+      0.3,
+      0.18,
+      0.0
+     ],
+     "rf": [
+      -0.46,
+      -0.16,
+      0.05
+     ],
+     "rk": [
+      0.3,
+      -0.18,
+      0.0
+     ],
+     "lt": [
+      -1,
+      0,
+      0
+     ],
+     "rt": [
+      -1,
+      0,
+      0
+     ]
     }
-  ],
-  "mistakes": [
+   },
+   "marks": [
     {
-      "wrong": "Crossing your feet in front of them.",
-      "fix": "Keep both heels hooked inside their thighs with your feet apart. Crossed feet can get your ankle hurt."
+     "at": "blue.rf",
+     "label": "Heel hooks inside their thigh"
     },
     {
-      "wrong": "A gap between your chest and their back, so they slide out.",
-      "fix": "Chest glued to their back, head ear to ear with theirs."
-    },
-    {
-      "wrong": "Leaving your top hand on its own, so they peel it off.",
-      "fix": "Bottom hand holds and covers your top hand."
+     "at": "blue.rk",
+     "label": "Knee wraps around the outside"
     }
-  ],
-  "cues": [
-    "Seatbelt.",
-    "Hooks in, feet never crossed.",
-    "Ear to ear."
-  ],
-  "quiz": [
+   ],
+   "arrows": [
     {
-      "question": "In the seatbelt grip, where do your arms go?",
-      "choices": [
-        "One over their shoulder, one under their other armpit.",
-        "Both around their neck.",
-        "Both around their belly."
-      ],
-      "answer": 0,
-      "explain": "Over and under, hands meet on their chest, like a seatbelt in a car."
-    },
-    {
-      "question": "You have both hooks in. What do you do with your feet?",
-      "choices": [
-        "Cross them to squeeze.",
-        "Keep them apart with heels inside their thighs.",
-        "Take them out and sit on their back."
-      ],
-      "answer": 1,
-      "explain": "Feet apart, heels hooked. Never cross your feet."
+     "from": [
+      -0.2,
+      -0.4,
+      0.3
+     ],
+     "via": [
+      -0.12,
+      -0.3,
+      0.3
+     ],
+     "to": "blue.rf"
     }
-  ],
-  "card": {
-    "step": 0,
-    "q": "Your partner is in turtle and you are behind them. How do you take the back?",
-    "a": [
-      "Chest on their back, seatbelt grip.",
-      "One hook in, then the other. Feet never cross.",
-      "Sit back and bring them onto your chest, ear to ear."
-    ]
+   ],
+   "view": {
+    "az": -65,
+    "el": 32
+   },
+   "zoom": {
+    "at": [
+     -0.05,
+     -0.2,
+     0.35
+    ],
+    "r": 0.5
+   }
   },
-  "practice": "With your partner in turtle, get the seatbelt, put in both hooks and sit back, slowly, 5 times on each side.",
-  "sources": [
-    "https://www.armywriter.com/TC3-25-150-combatives.pdf",
-    "https://bjjfanatics.com/blogs/news/back-control-take-the-back-and-keep-the-back",
-    "https://www.grapplearts.com/how-to-finish-rear-naked-choke/",
-    "https://www.grapplearts.com/hidden-techniques-for-maintaining-rear-mount/",
-    "https://evolve-mma.com/blog/a-beginners-guide-to-the-seat-belt-in-bjj/",
-    "https://evolve-mma.com/blog/the-complete-guide-to-the-bjj-turtle-position/"
-  ],
-  "video": {
-    "title": "Seatbelt Control, Taking the Back, Rear Naked Choke",
-    "url": "https://www.youtube.com/watch?v=N_rQ0kuir6E"
+  {
+   "title": "Sit back, chest to back",
+   "cue": "Sit back and bring them with you onto your chest. Head next to theirs on your top arm side, ear to ear.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      -0.22,
+      -0.03,
+      0.12
+     ],
+     "chest": [
+      -0.1,
+      -0.09,
+      0.53
+     ],
+     "front": [
+      1,
+      0.1,
+      0.1
+     ],
+     "head": [
+      -0.1,
+      -0.5,
+      0.74
+     ],
+     "look": [
+      1,
+      0.25,
+      -0.1
+     ],
+     "lf": [
+      0.26,
+      0.1,
+      0.1
+     ],
+     "lk": [
+      0.0,
+      0.45,
+      0.5
+     ],
+     "rf": [
+      0.26,
+      -0.1,
+      0.1
+     ],
+     "rk": [
+      0.0,
+      -0.45,
+      0.5
+     ],
+     "lt": [
+      0.4,
+      0.8,
+      0
+     ],
+     "rt": [
+      0.4,
+      -0.8,
+      0
+     ],
+     "rh": [
+      0.15,
+      0.06,
+      0.3
+     ],
+     "re": [
+      0.08,
+      -0.2,
+      0.62
+     ],
+     "lh": [
+      0.14,
+      0.1,
+      0.28
+     ],
+     "le": [
+      0.0,
+      0.3,
+      0.3
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0.1,
+      0,
+      0.12
+     ],
+     "chest": [
+      0,
+      0,
+      0.52
+     ],
+     "front": [
+      1,
+      0,
+      0.15
+     ],
+     "head": [
+      0.08,
+      0.14,
+      0.76
+     ],
+     "look": [
+      1,
+      0,
+      -0.15
+     ],
+     "lf": [
+      0.72,
+      0.34,
+      0.05
+     ],
+     "lk": [
+      0.4,
+      0.6,
+      0.3
+     ],
+     "rf": [
+      0.72,
+      -0.34,
+      0.05
+     ],
+     "rk": [
+      0.4,
+      -0.6,
+      0.3
+     ],
+     "lt": [
+      1,
+      0.3,
+      0.2
+     ],
+     "rt": [
+      1,
+      -0.3,
+      0.2
+     ],
+     "lh": [
+      0.14,
+      0.06,
+      0.4
+     ],
+     "le": [
+      0.05,
+      0.3,
+      0.25
+     ],
+     "rh": [
+      0.14,
+      -0.06,
+      0.42
+     ],
+     "re": [
+      0.05,
+      -0.3,
+      0.25
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.head",
+     "label": "Your head on the top arm side, ear to ear"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Seatbelt: top arm over the shoulder, hands on their chest"
+    },
+    {
+     "at": "blue.rf",
+     "label": "Heel hooked inside their thigh"
+    },
+    {
+     "at": "blue.lf",
+     "label": "Other hook in, feet apart, never crossed"
+    }
+   ],
+   "view": {
+    "az": -30,
+    "el": 42
+   }
   }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Crossing your feet in front of them.",
+   "fix": "Keep both heels hooked inside their thighs with your feet apart. Crossed feet can get your ankle hurt."
+  },
+  {
+   "wrong": "A gap between your chest and their back, so they slide out.",
+   "fix": "Chest glued to their back, head ear to ear with theirs."
+  },
+  {
+   "wrong": "Leaving your top hand on its own, so they peel it off.",
+   "fix": "Bottom hand holds and covers your top hand."
+  }
+ ],
+ "cues": [
+  "Seatbelt.",
+  "Hooks in, feet never crossed.",
+  "Ear to ear."
+ ],
+ "quiz": [
+  {
+   "question": "In the seatbelt grip, where do your arms go?",
+   "choices": [
+    "One over their shoulder, one under their other armpit.",
+    "Both around their neck.",
+    "Both around their belly."
+   ],
+   "answer": 0,
+   "explain": "Over and under, hands meet on their chest, like a seatbelt in a car."
+  },
+  {
+   "question": "You have both hooks in. What do you do with your feet?",
+   "choices": [
+    "Cross them to squeeze.",
+    "Keep them apart with heels inside their thighs.",
+    "Take them out and sit on their back."
+   ],
+   "answer": 1,
+   "explain": "Feet apart, heels hooked. Never cross your feet."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "Your partner is in turtle and you are behind them. How do you take the back?",
+  "a": [
+   "Chest on their back, seatbelt grip.",
+   "One hook in, then the other. Feet never cross.",
+   "Sit back and bring them onto your chest, ear to ear."
+  ]
+ },
+ "practice": "With your partner in turtle, get the seatbelt, put in both hooks and sit back, slowly, 5 times on each side.",
+ "sources": [
+  "https://www.armywriter.com/TC3-25-150-combatives.pdf",
+  "https://bjjfanatics.com/blogs/news/back-control-take-the-back-and-keep-the-back",
+  "https://www.grapplearts.com/how-to-finish-rear-naked-choke/",
+  "https://www.grapplearts.com/hidden-techniques-for-maintaining-rear-mount/",
+  "https://evolve-mma.com/blog/a-beginners-guide-to-the-seat-belt-in-bjj/",
+  "https://evolve-mma.com/blog/the-complete-guide-to-the-bjj-turtle-position/"
+ ],
+ "video": {
+  "title": "Seatbelt Control, Taking the Back, Rear Naked Choke",
+  "url": "https://www.youtube.com/watch?v=N_rQ0kuir6E"
+ }
 }

@@ -1,583 +1,579 @@
 {
-  "id": "side-to-mount",
-  "title": "Side Control to Mount",
-  "situation": "I have side control and I want to get to mount.",
-  "when": "Mount is a better spot than side control. Slide your knee across while they are flat and stuck.",
-  "view": {
+ "id": "side-to-mount",
+ "title": "Side Control to Mount",
+ "situation": "I have side control and I want to get to mount.",
+ "when": "Mount is a better spot than side control. Slide your knee across while they are flat and stuck.",
+ "view": {
+  "az": -90,
+  "el": 55
+ },
+ "steps": [
+  {
+   "title": "Crossface and block the hip",
+   "cue": "Keep your chest heavy. Crossface arm goes under their head, hand on their far shoulder. Hip-side hand blocks their near hip so they cannot turn in.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.25,
+      0.46,
+      0.22
+     ],
+     "chest": [
+      0.32,
+      0.0,
+      0.26
+     ],
+     "front": [
+      0,
+      0,
+      -1
+     ],
+     "head": [
+      0.2,
+      -0.32,
+      0.25
+     ],
+     "look": [
+      0,
+      -0.5,
+      -1
+     ],
+     "lh": [
+      0.47,
+      -0.2,
+      0.07
+     ],
+     "le": [
+      0.78,
+      0.12,
+      0.0
+     ],
+     "rh": [
+      0.02,
+      0.18,
+      0.1
+     ],
+     "re": [
+      0.1,
+      0.3,
+      0.4
+     ],
+     "lf": [
+      0.56,
+      0.6,
+      0.05
+     ],
+     "lk": [
+      0.62,
+      0.15,
+      0.06
+     ],
+     "rf": [
+      -0.06,
+      0.6,
+      0.05
+     ],
+     "rk": [
+      -0.12,
+      0.15,
+      0.06
+     ],
+     "lt": [
+      0,
+      1,
+      -0.2
+     ],
+     "rt": [
+      0,
+      1,
+      -0.2
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      -0.04,
+      0.17
+     ],
+     "look": [
+      0,
+      -1,
+      0.8
+     ],
+     "lh": [
+      0.14,
+      0.02,
+      0.26
+     ],
+     "le": [
+      0.22,
+      -0.28,
+      0.14
+     ],
+     "rh": [
+      0.3,
+      0.08,
+      0.26
+     ],
+     "re": [
+      0.18,
+      0.24,
+      0.05
+     ],
+     "lf": [
+      -0.69,
+      -0.16,
+      0.05
+     ],
+     "lk": [
+      -0.3,
+      -0.2,
+      1
+     ],
+     "rf": [
+      -0.69,
+      0.16,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      0.2,
+      1
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.lh",
+     "label": "Crossface hand holds their far shoulder"
+    },
+    {
+     "at": "blue.rh",
+     "label": "This hand blocks their near hip"
+    }
+   ]
+  },
+  {
+   "title": "Slide the knee across",
+   "cue": "Hips up, chest still heavy, hand still blocking their hip. Slide your knee across their belly, low and tight, to the mat on the other side.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.12,
+      0.26,
+      0.46
+     ],
+     "chest": [
+      0.36,
+      -0.06,
+      0.42
+     ],
+     "front": [
+      0.3,
+      0,
+      -1
+     ],
+     "head": [
+      0.26,
+      -0.32,
+      0.34
+     ],
+     "look": [
+      0.3,
+      -0.4,
+      -1
+     ],
+     "lh": [
+      0.47,
+      -0.2,
+      0.07
+     ],
+     "le": [
+      0.72,
+      0.1,
+      0.0
+     ],
+     "rh": [
+      0.02,
+      0.18,
+      0.1
+     ],
+     "re": [
+      0.1,
+      0.3,
+      0.4
+     ],
+     "lf": [
+      0.0,
+      0.6,
+      0.05
+     ],
+     "lk": [
+      0.4,
+      0.45,
+      0.06
+     ],
+     "rf": [
+      0.12,
+      0.26,
+      0.1
+     ],
+     "rk": [
+      0.1,
+      -0.3,
+      0.3
+     ],
+     "lt": [
+      0,
+      1,
+      -0.2
+     ],
+     "rt": [
+      0,
+      1,
+      0
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      -0.04,
+      0.17
+     ],
+     "look": [
+      0,
+      -1,
+      0.8
+     ],
+     "lh": [
+      0.14,
+      0.02,
+      0.26
+     ],
+     "le": [
+      0.22,
+      -0.28,
+      0.14
+     ],
+     "rh": [
+      0.3,
+      0.08,
+      0.26
+     ],
+     "re": [
+      0.18,
+      0.24,
+      0.05
+     ],
+     "lf": [
+      -0.69,
+      -0.16,
+      0.05
+     ],
+     "lk": [
+      -0.3,
+      -0.2,
+      1
+     ],
+     "rf": [
+      -0.69,
+      0.16,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      0.2,
+      1
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rk",
+     "label": "Knee slides low across their belly"
+    },
+    {
+     "at": [
+      0.28,
+      0.08,
+      0.44
+     ],
+     "label": "Chest stays heavy on them"
+    },
+    {
+     "at": "blue.rh",
+     "label": "Hand keeps blocking their hip"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "blue.rk",
+     "to": [
+      0.15,
+      -0.36,
+      0.06
+     ],
+     "via": [
+      0.14,
+      -0.25,
+      0.24
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Land in mount",
+   "cue": "Knee down on the mat on the far side. Sit your hips on their belly, knees tight to their sides. Hands ready to post if they bridge.",
+   "figures": {
+    "blue": {
+     "pelvis": [
+      0.08,
+      0,
+      0.25
+     ],
+     "chest": [
+      0.16,
+      0,
+      0.67
+     ],
+     "front": [
+      0.2,
+      0,
+      -1
+     ],
+     "head": [
+      0.2,
+      0,
+      0.9
+     ],
+     "look": [
+      1,
+      0,
+      -0.4
+     ],
+     "lh": [
+      0.46,
+      0.36,
+      0.3
+     ],
+     "le": [
+      0.2,
+      0.5,
+      0.5
+     ],
+     "rh": [
+      0.46,
+      -0.36,
+      0.3
+     ],
+     "re": [
+      0.2,
+      -0.5,
+      0.5
+     ],
+     "lf": [
+      -0.04,
+      0.22,
+      0.05
+     ],
+     "lk": [
+      0.32,
+      0.27,
+      0.04
+     ],
+     "rf": [
+      -0.04,
+      -0.22,
+      0.05
+     ],
+     "rk": [
+      0.32,
+      -0.27,
+      0.04
+     ],
+     "lt": [
+      -1,
+      0,
+      -0.2
+     ],
+     "rt": [
+      -1,
+      0,
+      -0.2
+     ]
+    },
+    "red": {
+     "pelvis": [
+      0,
+      0,
+      0.11
+     ],
+     "chest": [
+      0.42,
+      0,
+      0.12
+     ],
+     "front": [
+      0,
+      0,
+      1
+     ],
+     "head": [
+      0.62,
+      0,
+      0.19
+     ],
+     "look": [
+      0.4,
+      0,
+      1
+     ],
+     "lh": [
+      0.32,
+      -0.07,
+      0.25
+     ],
+     "le": [
+      0.24,
+      -0.22,
+      0.03
+     ],
+     "rh": [
+      0.32,
+      0.07,
+      0.25
+     ],
+     "re": [
+      0.24,
+      0.22,
+      0.03
+     ],
+     "lf": [
+      -0.69,
+      -0.16,
+      0.05
+     ],
+     "lk": [
+      -0.3,
+      -0.2,
+      1
+     ],
+     "rf": [
+      -0.69,
+      0.16,
+      0.05
+     ],
+     "rk": [
+      -0.3,
+      0.2,
+      1
+     ]
+    }
+   },
+   "marks": [
+    {
+     "at": "blue.rk",
+     "label": "Knee lands on the mat on the far side"
+    },
+    {
+     "at": "blue.hips",
+     "label": "Hips sit on their belly"
+    },
+    {
+     "at": "blue.lh",
+     "label": "Hands ready to post"
+    }
+   ],
+   "view": {
     "az": -90,
     "el": 55
+   }
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Lifting your chest off and swinging your leg over high.",
+   "fix": "Keep your chest heavy and slide the knee low across the belly."
   },
-  "steps": [
-    {
-      "title": "Crossface and block the hip",
-      "cue": "Keep your chest heavy. Crossface arm goes under their head, hand on their far shoulder. Hip-side hand blocks their near hip so they cannot turn in.",
-      "figures": {
-        "blue": {
-          "pelvis": [
-            0.25,
-            0.46,
-            0.22
-          ],
-          "chest": [
-            0.32,
-            0.0,
-            0.26
-          ],
-          "front": [
-            0,
-            0,
-            -1
-          ],
-          "head": [
-            0.2,
-            -0.32,
-            0.25
-          ],
-          "look": [
-            0,
-            -0.5,
-            -1
-          ],
-          "lh": [
-            0.47,
-            -0.2,
-            0.07
-          ],
-          "le": [
-            0.78,
-            0.12,
-            0.0
-          ],
-          "rh": [
-            0.02,
-            0.18,
-            0.1
-          ],
-          "re": [
-            0.1,
-            0.3,
-            0.4
-          ],
-          "lf": [
-            0.56,
-            0.6,
-            0.05
-          ],
-          "lk": [
-            0.62,
-            0.15,
-            0.06
-          ],
-          "rf": [
-            -0.06,
-            0.6,
-            0.05
-          ],
-          "rk": [
-            -0.12,
-            0.15,
-            0.06
-          ],
-          "lt": [
-            0,
-            1,
-            -0.2
-          ],
-          "rt": [
-            0,
-            1,
-            -0.2
-          ]
-        },
-        "red": {
-          "pelvis": [
-            0,
-            0,
-            0.11
-          ],
-          "chest": [
-            0.42,
-            0,
-            0.12
-          ],
-          "front": [
-            0,
-            0,
-            1
-          ],
-          "head": [
-            0.62,
-            -0.04,
-            0.17
-          ],
-          "look": [
-            0,
-            -1,
-            0.8
-          ],
-          "lh": [
-            0.14,
-            0.02,
-            0.26
-          ],
-          "le": [
-            0.22,
-            -0.28,
-            0.14
-          ],
-          "rh": [
-            0.3,
-            0.08,
-            0.26
-          ],
-          "re": [
-            0.18,
-            0.24,
-            0.05
-          ],
-          "lf": [
-            -0.69,
-            -0.16,
-            0.05
-          ],
-          "lk": [
-            -0.3,
-            -0.2,
-            1
-          ],
-          "rf": [
-            -0.69,
-            0.16,
-            0.05
-          ],
-          "rk": [
-            -0.3,
-            0.2,
-            1
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": "blue.lh",
-          "label": "Crossface hand holds their far shoulder"
-        },
-        {
-          "at": "blue.rh",
-          "label": "This hand blocks their near hip"
-        }
-      ]
-    },
-    {
-      "title": "Slide the knee across",
-      "cue": "Hips up, chest still heavy, hand still blocking their hip. Slide your knee across their belly, low and tight, to the mat on the other side.",
-      "figures": {
-        "blue": {
-          "pelvis": [
-            0.12,
-            0.26,
-            0.46
-          ],
-          "chest": [
-            0.36,
-            -0.06,
-            0.42
-          ],
-          "front": [
-            0.3,
-            0,
-            -1
-          ],
-          "head": [
-            0.26,
-            -0.32,
-            0.34
-          ],
-          "look": [
-            0.3,
-            -0.4,
-            -1
-          ],
-          "lh": [
-            0.47,
-            -0.2,
-            0.07
-          ],
-          "le": [
-            0.72,
-            0.1,
-            0.0
-          ],
-          "rh": [
-            0.02,
-            0.18,
-            0.1
-          ],
-          "re": [
-            0.1,
-            0.3,
-            0.4
-          ],
-          "lf": [
-            0.0,
-            0.6,
-            0.05
-          ],
-          "lk": [
-            0.4,
-            0.45,
-            0.06
-          ],
-          "rf": [
-            0.12,
-            0.26,
-            0.1
-          ],
-          "rk": [
-            0.1,
-            -0.3,
-            0.3
-          ],
-          "lt": [
-            0,
-            1,
-            -0.2
-          ],
-          "rt": [
-            0,
-            1,
-            0
-          ]
-        },
-        "red": {
-          "pelvis": [
-            0,
-            0,
-            0.11
-          ],
-          "chest": [
-            0.42,
-            0,
-            0.12
-          ],
-          "front": [
-            0,
-            0,
-            1
-          ],
-          "head": [
-            0.62,
-            -0.04,
-            0.17
-          ],
-          "look": [
-            0,
-            -1,
-            0.8
-          ],
-          "lh": [
-            0.14,
-            0.02,
-            0.26
-          ],
-          "le": [
-            0.22,
-            -0.28,
-            0.14
-          ],
-          "rh": [
-            0.3,
-            0.08,
-            0.26
-          ],
-          "re": [
-            0.18,
-            0.24,
-            0.05
-          ],
-          "lf": [
-            -0.69,
-            -0.16,
-            0.05
-          ],
-          "lk": [
-            -0.3,
-            -0.2,
-            1
-          ],
-          "rf": [
-            -0.69,
-            0.16,
-            0.05
-          ],
-          "rk": [
-            -0.3,
-            0.2,
-            1
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": "blue.rk",
-          "label": "Knee slides low across their belly"
-        },
-        {
-          "at": [
-            0.28,
-            0.08,
-            0.44
-          ],
-          "label": "Chest stays heavy on them"
-        },
-        {
-          "at": "blue.rh",
-          "label": "Hand keeps blocking their hip"
-        }
-      ],
-      "arrows": [
-        {
-          "from": "blue.rk",
-          "to": [
-            0.15,
-            -0.36,
-            0.06
-          ],
-          "via": [
-            0.14,
-            -0.25,
-            0.24
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Land in mount",
-      "cue": "Knee down on the mat on the far side. Sit your hips on their belly, knees tight to their sides. Hands ready to post if they bridge.",
-      "figures": {
-        "blue": {
-          "pelvis": [
-            0.22,
-            0,
-            0.25
-          ],
-          "chest": [
-            0.3,
-            0,
-            0.67
-          ],
-          "front": [
-            0.2,
-            0,
-            -1
-          ],
-          "head": [
-            0.34,
-            0,
-            0.9
-          ],
-          "look": [
-            1,
-            0,
-            -0.4
-          ],
-          "lh": [
-            0.46,
-            0.2,
-            0.2
-          ],
-          "le": [
-            0.4,
-            0.45,
-            0.4
-          ],
-          "rh": [
-            0.46,
-            -0.2,
-            0.2
-          ],
-          "re": [
-            0.4,
-            -0.45,
-            0.4
-          ],
-          "lf": [
-            0.1,
-            0.22,
-            0.05
-          ],
-          "lk": [
-            0.46,
-            0.27,
-            0.04
-          ],
-          "rf": [
-            0.1,
-            -0.22,
-            0.05
-          ],
-          "rk": [
-            0.46,
-            -0.27,
-            0.04
-          ],
-          "lt": [
-            -1,
-            0,
-            -0.2
-          ],
-          "rt": [
-            -1,
-            0,
-            -0.2
-          ]
-        },
-        "red": {
-          "pelvis": [
-            0,
-            0,
-            0.11
-          ],
-          "chest": [
-            0.42,
-            0,
-            0.12
-          ],
-          "front": [
-            0,
-            0,
-            1
-          ],
-          "head": [
-            0.62,
-            0,
-            0.19
-          ],
-          "look": [
-            0.4,
-            0,
-            1
-          ],
-          "lh": [
-            0.32,
-            -0.07,
-            0.25
-          ],
-          "le": [
-            0.24,
-            -0.22,
-            0.03
-          ],
-          "rh": [
-            0.32,
-            0.07,
-            0.25
-          ],
-          "re": [
-            0.24,
-            0.22,
-            0.03
-          ],
-          "lf": [
-            -0.69,
-            -0.16,
-            0.05
-          ],
-          "lk": [
-            -0.3,
-            -0.2,
-            1
-          ],
-          "rf": [
-            -0.69,
-            0.16,
-            0.05
-          ],
-          "rk": [
-            -0.3,
-            0.2,
-            1
-          ]
-        }
-      },
-      "marks": [
-        {
-          "at": "blue.rk",
-          "label": "Knee lands on the mat on the far side"
-        },
-        {
-          "at": [
-            0.18,
-            -0.07,
-            0.25
-          ],
-          "label": "Hips sit on their belly"
-        },
-        {
-          "at": "blue.rh",
-          "label": "Hands ready to post"
-        }
-      ],
-      "view": {
-        "az": -90,
-        "el": 55
-      }
-    }
-  ],
-  "mistakes": [
-    {
-      "wrong": "Lifting your chest off and swinging your leg over high.",
-      "fix": "Keep your chest heavy and slide the knee low across the belly."
-    },
-    {
-      "wrong": "Going for mount with no control, so they turn in and catch your leg in half guard.",
-      "fix": "Crossface and block their hip first, then slide the knee."
-    },
-    {
-      "wrong": "Landing with your knee up in the air.",
-      "fix": "Put the knee all the way down on the mat on their far side, then post your hands."
-    }
-  ],
-  "cues": [
-    "Block the hip.",
-    "Knee slides low across the belly.",
-    "Land and post."
-  ],
-  "quiz": [
-    {
-      "question": "When you slide to mount, how does your knee go across?",
-      "choices": [
-        "High in the air, like jumping a fence.",
-        "Low and tight across their belly.",
-        "Around their feet."
-      ],
-      "answer": 1,
-      "explain": "A low knee keeps them pinned, so they cannot slip their knee in."
-    },
-    {
-      "question": "What do you do before you slide your knee across?",
-      "choices": [
-        "Let go so you can move fast.",
-        "Stand up.",
-        "Crossface and block their near hip."
-      ],
-      "answer": 2,
-      "explain": "Control first, then move. Blocking the hip stops them turning in to you."
-    }
-  ],
-  "card": {
-    "step": 0,
-    "q": "You have side control and want mount. What are the steps?",
-    "a": [
-      "Crossface and block their near hip.",
-      "Slide your knee low across their belly.",
-      "Knee to the mat on the far side, then post your hands."
-    ]
+  {
+   "wrong": "Going for mount with no control, so they turn in and catch your leg in half guard.",
+   "fix": "Crossface and block their hip first, then slide the knee."
   },
-  "practice": "With a partner lying still, slide from side control to mount and back 10 times on each side, slowly.",
-  "sources": [
-    "https://www.armywriter.com/TC3-25-150-combatives.pdf",
-    "https://kidsprofessor.squarespace.com/knee-pull-to-mount",
-    "https://www.gracieuniversity.com/Pages/Public/Course?se=293"
+  {
+   "wrong": "Landing with your knee up in the air.",
+   "fix": "Put the knee all the way down on the mat on their far side, then post your hands."
+  }
+ ],
+ "cues": [
+  "Block the hip.",
+  "Knee slides low across the belly.",
+  "Land and post."
+ ],
+ "quiz": [
+  {
+   "question": "When you slide to mount, how does your knee go across?",
+   "choices": [
+    "High in the air, like jumping a fence.",
+    "Low and tight across their belly.",
+    "Around their feet."
+   ],
+   "answer": 1,
+   "explain": "A low knee keeps them pinned, so they cannot slip their knee in."
+  },
+  {
+   "question": "What do you do before you slide your knee across?",
+   "choices": [
+    "Let go so you can move fast.",
+    "Stand up.",
+    "Crossface and block their near hip."
+   ],
+   "answer": 2,
+   "explain": "Control first, then move. Blocking the hip stops them turning in to you."
+  }
+ ],
+ "card": {
+  "step": 0,
+  "q": "You have side control and want mount. What are the steps?",
+  "a": [
+   "Crossface and block their near hip.",
+   "Slide your knee low across their belly.",
+   "Knee to the mat on the far side, then post your hands."
   ]
+ },
+ "practice": "With a partner lying still, slide from side control to mount and back 10 times on each side, slowly.",
+ "sources": [
+  "https://www.armywriter.com/TC3-25-150-combatives.pdf",
+  "https://kidsprofessor.squarespace.com/knee-pull-to-mount",
+  "https://www.gracieuniversity.com/Pages/Public/Course?se=293"
+ ]
 }

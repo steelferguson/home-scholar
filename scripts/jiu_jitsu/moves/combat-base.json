@@ -278,7 +278,11 @@
      "label": "Back toes curled under, heel up"
     }
    ],
-   "arrows": []
+   "arrows": [],
+   "view": {
+    "az": 75,
+    "el": 40
+   }
   }
  ],
  "mistakes": [

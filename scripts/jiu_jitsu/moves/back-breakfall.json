@@ -256,7 +256,7 @@
      "chest": [
       -0.46,
       0,
-      0.2
+      0.27
      ],
      "front": [
       0,
@@ -264,18 +264,18 @@
       1
      ],
      "head": [
-      -0.5,
+      -0.36,
       0,
-      0.55
+      0.62
      ],
      "look": [
       1,
       0,
-      0.6
+      0.25
      ],
      "lh": [
-      -0.16,
-      0.52,
+      -0.2,
+      0.48,
       0.04
      ],
      "le": [
@@ -284,8 +284,8 @@
       0.14
      ],
      "rh": [
-      -0.16,
-      -0.52,
+      -0.2,
+      -0.48,
       0.04
      ],
      "re": [
@@ -331,8 +331,8 @@
      "label": "Palm down, arm straight, slap the mat"
     },
     {
-     "at": "blue.lh",
-     "label": "Arms out at a slant, between hips and shoulders"
+     "at": "blue.re",
+     "label": "Arms straight, out at a slant, between hips and shoulders"
     },
     {
      "at": "blue.head",
@@ -346,25 +346,25 @@
    "arrows": [
     {
      "from": [
-      -0.16,
-      -0.52,
+      -0.2,
+      -0.48,
       0.42
      ],
      "to": [
-      -0.16,
-      -0.52,
+      -0.2,
+      -0.48,
       0.1
      ]
     },
     {
      "from": [
-      -0.16,
-      0.52,
+      -0.2,
+      0.48,
       0.42
      ],
      "to": [
-      -0.16,
-      0.52,
+      -0.2,
+      0.48,
       0.1
      ]
     }
