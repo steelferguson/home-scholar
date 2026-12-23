@@ -108,12 +108,17 @@ belly, mount, back mount, turtle) are checked starting shapes for new moves.
 
 ## The widgets
 
-All three take the scene fields (`figures`, `marks`, `arrows`, `view`).
+A scene is `figures`, `marks`, `arrows`, `view`, `zoom` and `ghost`. A card and
+a quiz are each one scene; a move is a list of them. With no `view` the
+widgets look from az -65, el 22 (`render.mjs` uses az -90, el 18), so give
+every move a `view`. A widget that cannot draw its content shows a note and
+never holds Next.
 
 - `grapple-move`: `{ steps, view }`. Next step, Back, Play the move. Goal
   `seen-all`: every step has been shown. One step makes a plain picture.
 - `grapple-cards`: `{ cards: [{ ...scene, q, a: [lines] }] }`. Say the
-  answer, tap to check, then Got it or Again. Goal `all-known`.
+  answer, tap to check, then Got it or Again. Goal `all-known`. Cards draw no marks: the answer
+  lines are the content.
 - `grapple-quiz`: `{ ...scene, question, choices, answer, explain }`. Goal
   `solved`. Marks stay hidden until the answer is right.
 

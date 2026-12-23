@@ -32,7 +32,7 @@ export function sceneSvg(step, { view, steps, frame = frameFor(steps || [step]),
   let svg = `<polygon points="${mat.map(p => `${p.x},${p.y}`).join(' ')}" fill="#E8F0F7" stroke="#CBD8E4" stroke-width="2" stroke-linejoin="round"/>`
   // A see-through figure is drawn last, as one faded layer, so the body
   // behind it shows through.
-  const faded = ghost && solved[ghost] && Object.keys(solved).length > 1 ? ghost : null
+  const faded = ghost && Object.hasOwn(solved, ghost) && Object.keys(solved).length > 1 ? ghost : null
   svg += shapesToSvg(shapes.filter(s => s.who !== faded), { scale, cx, cy, outline })
   if (faded) svg += `<g opacity="0.3">${shapesToSvg(shapes.filter(s => s.who === faded), { scale, cx, cy, outline })}</g>`
 

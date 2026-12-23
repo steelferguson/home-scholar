@@ -104,6 +104,17 @@ test('widget logic: goals, cards and validation', () => {
   assert.equal(GRAPPLE_LOGIC['grapple-cards'].goalMet({ type: 'all-known' }, cards), true)
   assert.match(validateWidget('grapple-cards', { cards: [{ ...step, q: 'Q', a: [] }, { ...step, q: 'Q', a: ['A'] }] }).join(), /card 1 needs 1 to 5 answer lines/)
 
+  // Content the renderer must never choke on is refused by the validator...
+  assert.match(sceneErrors({ figures: { blue: lying }, marks: [{ at: 'constructor.head', label: 'x' }] }).join(), /points at nothing/)
+  assert.match(sceneErrors({ figures: { blue: lying }, ghost: 'constructor' }).join(), /ghost/)
+  assert.match(sceneErrors({ figures: { blue: lying }, view: { az: 'left' } }).join(), /view.az must be a number/)
+  assert.match(validateWidget('grapple-move', { steps: [null] }).join(), /every step must be an object/)
+  // ...and the renderer survives it anyway.
+  assert.equal(resolvePoint('constructor.head', {}), null)
+  assert.doesNotMatch(sceneSvg({ figures: { blue: { ...lying, front: 'up', lh: [1] } }, ghost: 'constructor' }, { view: { az: -65, el: 22 } }), /NaN/)
+  assert.doesNotThrow(() => blendPose({ ...lying, bend: [0, 0, 1] }, { front: [1, 0, 0] }, 0.5))
+  assert.doesNotThrow(() => boundsFor([null, { figures: { blue: lying } }], { az: 0, el: 0 }))
+
   const quiz = { ...step, question: 'Q?', choices: ['a', 'b'], answer: 1 }
   assert.deepEqual(validateWidget('grapple-quiz', quiz), [])
   assert.match(validateWidget('grapple-quiz', { ...quiz, answer: 2 }).join(), /answer must be/)

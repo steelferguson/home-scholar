@@ -9,12 +9,13 @@ export function sceneErrors(scene, where = 'scene') {
   const errors = []
   const figures = scene?.figures
   if (!figures || typeof figures !== 'object' || !figures.blue) return [`${where} needs a blue figure`]
+  for (const key of ['az', 'el']) if (scene.view && scene.view[key] !== undefined && !Number.isFinite(scene.view[key])) errors.push(`${where}: view.${key} must be a number`)
   for (const [who, pose] of Object.entries(figures)) {
     if (who !== 'blue' && who !== 'red') errors.push(`${where}: unknown figure ${who}`)
     else errors.push(...poseProblems(pose).map(p => `${where} ${who}: ${p}`))
   }
   if (scene.zoom && !(pointOk(scene.zoom.at, figures) && scene.zoom.r >= 0.2 && scene.zoom.r <= 1.5)) errors.push(`${where}: zoom needs a point and a radius from 0.2 to 1.5`)
-  if (scene.ghost !== undefined && !figures[scene.ghost]) errors.push(`${where}: ghost must be a figure in the picture`)
+  if (scene.ghost !== undefined && scene.ghost !== null && !(FIGURES.has(scene.ghost) && figures[scene.ghost])) errors.push(`${where}: ghost must be a figure in the picture`)
   for (const [i, mark] of (scene.marks || []).entries()) {
     if (!isText(mark?.label)) errors.push(`${where} mark ${i + 1} needs a label`)
     if (!pointOk(mark?.at, figures)) errors.push(`${where} mark ${i + 1} points at nothing`)
@@ -25,12 +26,13 @@ export function sceneErrors(scene, where = 'scene') {
   return errors
 }
 
+const FIGURES = new Set(['blue', 'red'])
 const PARTS = new Set(['head', 'chest', 'hips', 'pelvis', 'lh', 'rh', 'le', 're', 'lk', 'rk', 'lf', 'rf', 'lsh', 'rsh', 'lhip', 'rhip'])
 function pointOk(ref, figures) {
   if (Array.isArray(ref)) return ref.length === 3 && ref.every(Number.isFinite)
   if (typeof ref !== 'string') return false
   const [who, part] = ref.split('.')
-  return Boolean(figures[who]) && PARTS.has(part)
+  return FIGURES.has(who) && Boolean(figures[who]) && PARTS.has(part)
 }
 
 // grapple-move: step through a move. state = { seen, total }.
@@ -39,6 +41,7 @@ export const move = {
   goalMet: (goal, state) => goal?.type === 'seen-all' && state.total > 0 && state.seen >= state.total,
   validate({ steps } = {}) {
     if (!Array.isArray(steps) || steps.length < 1 || steps.length > 8) return ['steps must be 1 to 8']
+    if (steps.some(step => !step || typeof step !== 'object')) return ['every step must be an object']
     return steps.flatMap((step, i) => [
       ...(steps.length > 1 && !isText(step?.title) ? [`step ${i + 1} needs a title`] : []),
       ...sceneErrors(step, `step ${i + 1}`),
@@ -60,6 +63,7 @@ export const cards = {
   goalMet: (goal, state) => goal?.type === 'all-known' && state.total > 0 && state.known >= state.total,
   validate({ cards: list } = {}) {
     if (!Array.isArray(list) || list.length < 2 || list.length > 12) return ['cards must be 2 to 12']
+    if (list.some(card => !card || typeof card !== 'object')) return ['every card must be an object']
     return list.flatMap((card, i) => [
       ...(isText(card?.q) ? [] : [`card ${i + 1} needs a question`]),
       ...(Array.isArray(card?.a) && card.a.length >= 1 && card.a.length <= 5 && card.a.every(isText) ? [] : [`card ${i + 1} needs 1 to 5 answer lines`]),

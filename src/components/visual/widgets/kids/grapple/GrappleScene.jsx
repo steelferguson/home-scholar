@@ -8,14 +8,15 @@ const HOME = { az: -65, el: 22 }
 // The picture: two posable figures on a mat. Drag sideways to walk around
 // them; Top view looks straight down; See through fades one body so the
 // other shows behind it. Up and down swipes still scroll.
-export default function GrappleScene({ step, steps, view, showMarks = true, label, box }) {
+export default function GrappleScene({ step, steps, view, showMarks = true, label, box, stepKey = 0 }) {
   const home = { ...HOME, ...view }
   const [turn, setTurn] = useState(0)
   const [top, setTop] = useState(false)
   const [ghost, setGhost] = useState(undefined) // undefined: the step decides
-  const [wide, setWide] = useState(false) // show everything on a close-up step
+  const [wideAt, setWideAt] = useState(null) // the step whose close-up was zoomed out
+  const wide = wideAt === stepKey
   const drag = useRef(null)
-  const all = steps || [step]
+  const all = (steps || [step]).filter(Boolean)
   const two = all.some(s => s.figures?.red)
   const seeThrough = ghost === undefined ? step.ghost || null : ghost
   const now = { az: home.az + turn, el: top ? 82 : home.el }
@@ -40,12 +41,12 @@ export default function GrappleScene({ step, steps, view, showMarks = true, labe
         <span className="hidden sm:inline">Drag to turn</span>
         <button type="button" onClick={() => setTop(t => !t)} aria-pressed={top} style={{ touchAction: 'manipulation' }}
           className={`min-h-11 rounded-full border-2 px-4 ${top ? 'border-sky-500 bg-sky-100 text-sky-900' : 'border-slate-200 bg-white text-slate-700'}`}>{top ? 'Side view' : 'Top view'}</button>
-        {step.zoom && <button type="button" onClick={() => setWide(w => !w)} style={{ touchAction: 'manipulation' }} data-testid="grapple-zoom"
+        {step.zoom && <button type="button" onClick={() => setWideAt(wide ? null : stepKey)} aria-pressed={wide} style={{ touchAction: 'manipulation' }} data-testid="grapple-zoom"
           className="min-h-11 rounded-full border-2 border-slate-200 bg-white px-4 text-slate-700">{wide ? 'Close up' : 'Zoom out'}</button>}
-        {two && <button type="button" onClick={() => setGhost(seeThrough === 'red' ? 'blue' : seeThrough === 'blue' ? null : 'red')} aria-label="See through a body" style={{ touchAction: 'manipulation' }}
+        {two && <button type="button" onClick={() => setGhost(seeThrough === 'red' ? 'blue' : seeThrough === 'blue' ? null : 'red')} aria-pressed={Boolean(seeThrough)} style={{ touchAction: 'manipulation' }}
           className={`min-h-11 rounded-full border-2 px-4 ${seeThrough ? 'border-sky-500 bg-sky-100 text-sky-900' : 'border-slate-200 bg-white text-slate-700'}`} data-testid="grapple-ghost">
           {seeThrough === 'red' ? 'See through: partner' : seeThrough === 'blue' ? 'See through: you' : 'See through'}</button>}
-        {(turn !== 0 || top || ghost !== undefined) && <button type="button" onClick={() => { setTurn(0); setTop(false); setGhost(undefined) }} style={{ touchAction: 'manipulation' }}
+        {(turn !== 0 || top || ghost !== undefined || wide) && <button type="button" onClick={() => { setTurn(0); setTop(false); setGhost(undefined); setWideAt(null) }} style={{ touchAction: 'manipulation' }}
           className="min-h-11 rounded-full border-2 border-slate-200 bg-white px-4 text-slate-700">Reset</button>}
       </span>
     </div>

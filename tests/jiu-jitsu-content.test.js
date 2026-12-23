@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { goalSupported, isGated, validateWidget } from '../src/components/visual/widgets/kids/goals.js'
 import { LESSONS, COURSE } from '../scripts/jiu_jitsu/plan.mjs'
+import { buildCourse } from '../scripts/jiu_jitsu/build.mjs'
 
 // Jiu Jitsu: White Belt. Every lesson is built by scripts/jiu_jitsu/build.mjs
 // from the move files, so the checks here cover both: every pose must be
@@ -86,15 +87,16 @@ test('every lesson is a kid visual lesson a child can finish', () => {
   }
 })
 
-test('built lessons carry the current move files (run node scripts/jiu_jitsu/build.mjs)', () => {
-  const byId = Object.fromEntries(moves.map(m => [m.json.id, m.json]))
-  LESSONS.forEach((plan, i) => {
-    const built = lessons[i].json.steps.filter(s => s.widget === 'grapple-move').map(s => s.props.steps)
-    // Compared as JSON text: a move file may hold -0, which JSON writes as 0.
-    if (plan.moves) assert.equal(JSON.stringify(built), JSON.stringify(plan.moves.map(id => byId[id].steps)), `${files[i]} is stale`)
-    else {
-      const cards = lessons[i].json.steps.filter(s => s.widget === 'grapple-cards').flatMap(s => s.props.cards.map(c => c.q))
-      assert.deepEqual(cards, plan.cards.map(id => byId[id].card.q), `${files[i]} is stale`)
-    }
-  })
+test('the lesson files and the seed are exactly what the build writes (run node scripts/jiu_jitsu/build.mjs)', () => {
+  const built = buildCourse()
+  assert.deepEqual(Object.keys(built.files), files)
+  for (const { file, raw } of lessons) assert.ok(built.files[file] === raw, `${file} is stale`)
+  assert.ok(built.sql === seed, 'scripts/seed_jiu_jitsu.sql is stale')
+})
+
+test('nothing can hold Next forever', () => {
+  for (const { file, json: lesson } of lessons) for (const [i, step] of lesson.steps.entries()) {
+    if (step.widget === 'grapple-move' && step.props.steps.length === 1) assert.equal(step.goal, undefined, `${file} step ${i + 1}: one picture cannot be gated`)
+    if (step.widget === 'grapple-cards') assert.ok(step.props.cards.length >= 2, `${file} step ${i + 1}`)
+  }
 })

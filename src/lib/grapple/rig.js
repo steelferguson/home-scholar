@@ -64,7 +64,7 @@ export function solve(pose, body = BODY) {
   }
   const spine = norm(sub(bent ? chest : pose.chest, pelvis))
   if (!bent) { chest = add(pelvis, mul(spine, body.torso)); waist = add(pelvis, mul(spine, body.waist)); upper = spine }
-  let front = reject(pose.front || [1, 0, 0], spine)
+  let front = reject(isVec(pose.front) ? pose.front : [1, 0, 0], spine)
   if (len(front) < 1e-6) front = reject([0, 0, 1], spine)
   if (len(front) < 1e-6) front = reject([1, 0, 0], spine)
   front = norm(front)
@@ -78,11 +78,11 @@ export function solve(pose, body = BODY) {
     const side = mul(left, sign)
     const sh = add(chest, mul(side, body.shoulder))
     const hip = add(pelvis, mul(side, body.hip))
-    const hand = pose[`${s}h`] || add(add(sh, mul(spine, -0.4)), mul(front, 0.08))
-    const elbowHint = pose[`${s}e`] || add(add(sh, mul(side, 0.3)), add(mul(front, -0.3), mul(spine, -0.3)))
+    const hand = isVec(pose[`${s}h`]) ? pose[`${s}h`] : add(add(sh, mul(spine, -0.4)), mul(front, 0.08))
+    const elbowHint = isVec(pose[`${s}e`]) ? pose[`${s}e`] : add(add(sh, mul(side, 0.3)), add(mul(front, -0.3), mul(spine, -0.3)))
     const arm = twoBone(sh, hand, body.upperArm, body.forearm, elbowHint)
-    const foot = pose[`${s}f`] || add(add(hip, mul(spine, -0.7)), mul(front, 0.02))
-    const kneeHint = pose[`${s}k`] || add(add(hip, mul(front, 0.5)), mul(spine, -0.2))
+    const foot = isVec(pose[`${s}f`]) ? pose[`${s}f`] : add(add(hip, mul(spine, -0.7)), mul(front, 0.02))
+    const kneeHint = isVec(pose[`${s}k`]) ? pose[`${s}k`] : add(add(hip, mul(front, 0.5)), mul(spine, -0.2))
     const leg = twoBone(hip, foot, body.thigh, body.shin, kneeHint)
     let toeDir = pose[`${s}t`]
     if (!isVec(toeDir)) {
@@ -106,7 +106,7 @@ export function solve(pose, body = BODY) {
 export function blendPose(a, b, t) {
   // A straight pose glides into a bent one through its own solved chest and waist.
   if (isVec(a.bend) !== isVec(b.bend)) {
-    const fill = pose => { if (isVec(pose.bend)) return pose; const { joints } = solve(pose); return { ...pose, chest: joints.chest, bend: joints.waist } }
+    const fill = pose => { if (isVec(pose.bend) || !isVec(pose.pelvis) || !isVec(pose.chest)) return pose; const { joints } = solve(pose); return { ...pose, chest: joints.chest, bend: joints.waist } }
     a = fill(a); b = fill(b)
   }
   const out = {}
@@ -134,7 +134,7 @@ export function resolvePoint(ref, solved) {
   if (typeof ref !== 'string') return null
   const [who, part] = ref.split('.')
   const joint = MARK_JOINTS[part]
-  return (joint && solved[who]?.joints[joint]) || null
+  return (joint && Object.hasOwn(solved, who) && solved[who].joints[joint]) || null
 }
 
 export function camera(view = {}) {
@@ -276,7 +276,7 @@ function shadowShapes(solved, cam, body) {
 export function boundsFor(steps, view, body = BODY) {
   const cam = camera(view)
   const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity }
-  for (const step of steps) for (const pose of Object.values(step.figures || {})) {
+  for (const step of steps) for (const pose of Object.values(step?.figures || {})) {
     if (!pose || !isVec(pose.pelvis) || !isVec(pose.chest)) continue
     for (const p of Object.values(solve(pose, body).joints)) for (const q of [project(p, cam), project([p[0], p[1], 0], cam)]) {
       box.x0 = Math.min(box.x0, q.x); box.x1 = Math.max(box.x1, q.x); box.y0 = Math.min(box.y0, q.y); box.y1 = Math.max(box.y1, q.y)
@@ -291,7 +291,7 @@ export function boundsFor(steps, view, body = BODY) {
 // every joint of every step, so the picture never zooms while it plays.
 export function frameFor(steps, body = BODY) {
   let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]
-  for (const step of steps) for (const pose of Object.values(step.figures || {})) {
+  for (const step of steps) for (const pose of Object.values(step?.figures || {})) {
     if (!pose || !isVec(pose.pelvis) || !isVec(pose.chest)) continue
     for (const p of Object.values(solve(pose, body).joints)) {
       lo = lo.map((v, i) => Math.min(v, p[i])); hi = hi.map((v, i) => Math.max(v, p[i]))

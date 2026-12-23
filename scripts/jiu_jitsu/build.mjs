@@ -2,10 +2,10 @@
 // from the lesson plan and the move files. usage: node scripts/jiu_jitsu/build.mjs
 // Pass --allow-missing to skip moves that are not written yet.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
 import { COURSE, LESSONS } from './plan.mjs'
 
 const root = new URL('../../', import.meta.url)
-const allowMissing = process.argv.includes('--allow-missing')
 const moveFile = id => new URL(`scripts/jiu_jitsu/moves/${id}.json`, root)
 const load = id => (existsSync(moveFile(id)) ? JSON.parse(readFileSync(moveFile(id), 'utf8')) : null)
 const scene = (move, step) => ({ figures: step.figures, view: step.view || move.view, marks: step.marks, arrows: step.arrows, ghost: step.ghost, zoom: step.zoom })
@@ -29,40 +29,44 @@ function cardSteps(moves) {
   for (let i = 0; i < cards.length; i += 6) {
     const pile = cards.slice(i, i + 6)
     if (pile.length === 1 && out.length) { out[out.length - 1].props.cards.push(pile[0]); break }
+    if (pile.length === 1) throw new Error('a cards lesson needs at least two cards')
     out.push({ type: 'widget', widget: 'grapple-cards', md: i === 0 ? 'Look at the picture. **Say your answer out loud.** Then check it.' : 'More cards. You know the drill.',
       props: { cards: pile }, goal: { type: 'all-known', hint: 'Keep going until every card is a "Got it".' } })
   }
   return out
 }
 
-const dir = new URL('public/content/jiu-jitsu/', root)
-mkdirSync(dir, { recursive: true })
-for (const f of readdirSync(dir)) if (/^lesson_\d+\.json$/.test(f)) rmSync(new URL(f, dir))
-const missing = new Set()
-const rows = []
-LESSONS.forEach((lesson, i) => {
-  const ids = lesson.moves || lesson.cards
-  const moves = ids.map(id => load(id) || (missing.add(id), null)).filter(Boolean)
-  if (!moves.length) return
-  const steps = []
-  if (lesson.cards) {
-    steps.push({ type: 'text', md: `## ${lesson.title}\n\n${lesson.intro || 'Flash card time. These are the pictures and questions from the lessons you finished.'}` })
-    steps.push(...cardSteps(moves))
-    if (!lesson.after) steps.push({ type: 'text', md: '## Nice work\n\nAny card you had to do again is a good one to drill on the mat. Show a partner the picture and walk through it slowly.' })
-  } else {
-    steps.push({ type: 'text', md: `## ${lesson.title}\n\n${lesson.intro}` }, ...(lesson.before || []))
-    for (const move of moves) steps.push(...moveSteps(move))
-  }
-  steps.push(...(lesson.after || []))
-  const n = rows.length + 1
-  const file = `lesson_${String(n).padStart(2, '0')}.json`
-  writeFileSync(new URL(file, dir), JSON.stringify(clean({ type: 'visual', theme: 'kid', title: lesson.title, steps })) + '\n')
-  rows.push({ n, title: lesson.title, file, planIndex: i })
-})
-if (missing.size && !allowMissing) { console.error(`Missing move files: ${[...missing].join(', ')}`); process.exit(1) }
+// Every lesson file and the seed, as text. Pure: nothing is written here, so
+// the content test can compare this with what is on disk.
+export function buildCourse({ allowMissing = false } = {}) {
+  const missing = new Set()
+  const rows = []
+  const files = {}
+  LESSONS.forEach(lesson => {
+    const ids = lesson.moves || lesson.cards
+    const moves = ids.map(id => load(id) || (missing.add(id), null)).filter(Boolean)
+    if (!moves.length) return
+    const steps = []
+    if (lesson.cards) {
+      steps.push({ type: 'text', md: `## ${lesson.title}\n\n${lesson.intro || 'Flash card time. These are the pictures and questions from the lessons you finished.'}` })
+      steps.push(...cardSteps(moves))
+      if (!lesson.after) steps.push({ type: 'text', md: '## Nice work\n\nAny card you had to do again is a good one to drill on the mat. Show a partner the picture and walk through it slowly.' })
+    } else {
+      steps.push({ type: 'text', md: `## ${lesson.title}\n\n${lesson.intro}` }, ...(lesson.before || []))
+      for (const move of moves) steps.push(...moveSteps(move))
+    }
+    steps.push(...(lesson.after || []))
+    const n = rows.length + 1
+    const file = `lesson_${String(n).padStart(2, '0')}.json`
+    files[file] = JSON.stringify(clean({ type: 'visual', theme: 'kid', title: lesson.title, steps })) + '\n'
+    rows.push({ n, title: lesson.title, file })
+  })
+  if (missing.size && !allowMissing) throw new Error(`Missing move files: ${[...missing].join(', ')}`)
+  return { files, sql: seedSql(rows), missing: [...missing] }
+}
 
 const q = s => s.replace(/'/g, "''")
-const sql = `-- Jiu Jitsu: White Belt. ${rows.length} kid-theme visual lessons drawn by the figure rig (docs/GRAPPLE.md).
+const seedSql = rows => `-- Jiu Jitsu: White Belt. ${rows.length} kid-theme visual lessons drawn by the figure rig (docs/GRAPPLE.md).
 -- Written by scripts/jiu_jitsu/build.mjs; do not edit by hand.
 -- Run in the Supabase SQL Editor after the release that ships /content/${COURSE.slug}. Safe to re-run.
 -- Parents see every course. Rush is assigned this one; other children are untouched.
@@ -93,5 +97,15 @@ SELECT c.title, c.lesson_count, (SELECT count(*) FROM public.lessons l WHERE l.c
   (SELECT string_agg(p.name, ', ') FROM public.course_assignments a JOIN public.profiles p ON p.id = a.profile_id WHERE a.course_id = c.id) AS assigned_to
 FROM public.courses c WHERE c.slug = '${COURSE.slug}';
 `
-writeFileSync(new URL('scripts/seed_jiu_jitsu.sql', root), sql)
-console.log(`${rows.length} lessons written${missing.size ? `; skipped missing moves: ${[...missing].join(', ')}` : ''}`)
+
+// Run as a script: write the files. A missing move stops the run before
+// anything on disk changes.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const { files, sql, missing } = buildCourse({ allowMissing: process.argv.includes('--allow-missing') })
+  const dir = new URL('public/content/jiu-jitsu/', root)
+  mkdirSync(dir, { recursive: true })
+  for (const f of readdirSync(dir)) if (/^lesson_\d+\.json$/.test(f)) rmSync(new URL(f, dir))
+  for (const [file, text] of Object.entries(files)) writeFileSync(new URL(file, dir), text)
+  writeFileSync(new URL('scripts/seed_jiu_jitsu.sql', root), sql)
+  console.log(`${Object.keys(files).length} lessons written${missing.length ? `; skipped missing moves: ${missing.join(', ')}` : ''}`)
+}
