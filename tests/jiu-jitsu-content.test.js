@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { goalSupported, isGated, validateWidget } from '../src/components/visual/widgets/kids/goals.js'
 import { LESSONS, COURSE } from '../scripts/jiu_jitsu/plan.mjs'
 import { buildCourse } from '../scripts/jiu_jitsu/build.mjs'
@@ -72,14 +72,14 @@ test('every lesson is a kid visual lesson a child can finish', () => {
     assert.equal(lesson.type, 'visual', file)
     assert.equal(lesson.theme, 'kid', file)
     assert.equal(lesson.steps[0].type, 'text', `${file} should open with words`)
-    assert.ok(lesson.steps.length >= 3 && lesson.steps.length <= 24, `${file} has ${lesson.steps.length} steps`)
+    assert.ok(lesson.steps.length >= 3 && lesson.steps.length <= 26, `${file} has ${lesson.steps.length} steps`)
     assert.ok(lesson.steps.some(s => s.type === 'widget'), `${file} needs a picture`)
     for (const [i, step] of lesson.steps.entries()) {
       const where = `${file} step ${i + 1}`
       assert.ok(['text', 'quiz', 'widget'].includes(step.type), `${where}: ${step.type}`)
       if (step.type === 'quiz') assert.ok(isGated(step), `${where}: quiz cannot be answered`)
       if (step.type !== 'widget') continue
-      assert.ok(['grapple-move', 'grapple-cards', 'grapple-quiz'].includes(step.widget), where)
+      assert.ok(['grapple-move', 'grapple-cards', 'grapple-quiz', 'real-look'].includes(step.widget), where)
       assert.deepEqual(validateWidget(step.widget, step.props), [], where)
       if (step.goal) assert.ok(goalSupported(step.widget, step.goal) && step.goal.hint, `${where}: goal`)
       if (step.widget === 'grapple-move' && step.props.steps.length > 1) assert.equal(step.goal?.type, 'seen-all', where)
@@ -92,6 +92,23 @@ test('the lesson files and the seed are exactly what the build writes (run node 
   assert.deepEqual(Object.keys(built.files), files)
   for (const { file, raw } of lessons) assert.ok(built.files[file] === raw, `${file} is stale`)
   assert.ok(built.sql === seed, 'scripts/seed_jiu_jitsu.sql is stale')
+})
+
+test('real photos and videos: files exist, every one is credited, nothing holds Next', () => {
+  const media = JSON.parse(readFileSync(new URL('../scripts/jiu_jitsu/media.json', import.meta.url), 'utf8'))
+  const credits = readFileSync(new URL('../scripts/jiu_jitsu/MEDIA.md', import.meta.url), 'utf8')
+  const ids = new Set(moves.map(m => m.json.id))
+  for (const [id, entry] of Object.entries(media)) {
+    assert.ok(ids.has(id), `media.json names an unknown move ${id}`)
+    assert.deepEqual(validateWidget('real-look', { photos: entry.photos?.length ? entry.photos : undefined, video: entry.video }), [], id)
+    for (const photo of entry.photos || []) {
+      assert.ok(existsSync(new URL(`../public${photo.src}`, import.meta.url)), `${photo.src} is missing`)
+      assert.ok(credits.includes(photo.src.split('/').pop()), `${photo.src} is not listed in MEDIA.md`)
+      assert.ok(!photo.caption.includes(EM_DASH) && !photo.credit.includes(EM_DASH))
+    }
+    if (entry.video) assert.ok(credits.includes(entry.video.id), `video ${entry.video.id} is not listed in MEDIA.md`)
+  }
+  for (const { file, json: lesson } of lessons) for (const step of lesson.steps) if (step.widget === 'real-look') assert.equal(isGated(step), false, file)
 })
 
 test('nothing can hold Next forever', () => {

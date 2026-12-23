@@ -5,6 +5,7 @@ import { Component, createElement } from 'react'
 import GrappleMove from './GrappleMove'
 import GrappleCards from './GrappleCards'
 import GrappleQuiz from './GrappleQuiz'
+import RealLook from './RealLook'
 
 const safe = (Widget, done) => class extends Component {
   state = { failed: false }
@@ -21,4 +22,5 @@ export const GRAPPLE_WIDGETS = {
   'grapple-move': safe(GrappleMove, { seen: 1, total: 1 }),
   'grapple-cards': safe(GrappleCards, { pile: [], shown: false, known: 1, total: 1 }),
   'grapple-quiz': safe(GrappleQuiz, { solved: true }),
+  'real-look': safe(RealLook, {}),
 }

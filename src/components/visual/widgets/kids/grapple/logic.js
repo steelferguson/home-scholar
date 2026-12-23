@@ -86,4 +86,22 @@ export const quiz = {
   },
 }
 
-export const GRAPPLE_LOGIC = { 'grapple-move': move, 'grapple-cards': cards, 'grapple-quiz': quiz }
+// real-look: real photos and a coach video. Never holds Next.
+// A photo is served by the app itself; a video is a YouTube id, nothing else.
+export const photoOk = photo => Boolean(photo) && typeof photo.src === 'string' && /^\/content\/jiu-jitsu\/photos\/[a-z0-9_-]+\.(jpg|jpeg|png|webp)$/.test(photo.src) && isText(photo.caption) && isText(photo.credit)
+export const videoOk = video => Boolean(video) && typeof video.id === 'string' && /^[A-Za-z0-9_-]{11}$/.test(video.id) && isText(video.title) && isText(video.by)
+  && (video.start === undefined || (Number.isFinite(video.start) && video.start >= 0))
+export const real = {
+  goalTypes: [],
+  goalMet: () => false,
+  validate({ photos, video } = {}) {
+    const errors = []
+    if (photos !== undefined && !Array.isArray(photos)) errors.push('photos must be a list')
+    for (const [i, photo] of (Array.isArray(photos) ? photos : []).entries()) if (!photoOk(photo)) errors.push(`photo ${i + 1} needs src under /content/jiu-jitsu/photos/, a caption and a credit`)
+    if (video !== undefined && !videoOk(video)) errors.push('video needs an 11 character YouTube id, a title and by')
+    if (!(Array.isArray(photos) && photos.length) && video === undefined) errors.push('needs a photo or a video')
+    return errors
+  },
+}
+
+export const GRAPPLE_LOGIC = { 'grapple-move': move, 'grapple-cards': cards, 'grapple-quiz': quiz, 'real-look': real }
