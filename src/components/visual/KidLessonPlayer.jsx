@@ -5,19 +5,16 @@ import { isGated, checkGoal } from './widgets/kids/goals'
 import { HearWordsContext } from '../kid/hearWords'
 import { speakEnglish } from '../../lib/speech'
 import { kidLessonSkillResults } from '../../lib/skillResults'
+import { recallLesson, rememberLesson } from '../../lib/lessonMemory'
 
 const DEFAULT_HINT = 'Do the activity first, then tap Next.'
 
 // First answers and finished steps of a lesson he left part way, kept on the
 // device under memoryKey so coming back neither locks a finished step again
-// nor loses what he answered. Cleared at Finish.
-function recall(key) {
-  try { const saved = key && JSON.parse(localStorage.getItem(key)); return saved && typeof saved === 'object' ? saved : {} } catch { return {} }
-}
-function remember(key, value) {
-  if (!key) return
-  try { if (value) localStorage.setItem(key, JSON.stringify(value)); else localStorage.removeItem(key) } catch { /* private mode */ }
-}
+// nor loses what he answered. Cleared at Finish. Kept across days, unlike the
+// other players, because the step itself is kept in the database.
+const recall = key => recallLesson(key) || {}
+const remember = (key, value) => rememberLesson(key, value, { days: 30 })
 
 // Full-screen kid presentation of a visual lesson (content "theme": "kid").
 // One step per screen, a progress bar, a big Next button that waits for

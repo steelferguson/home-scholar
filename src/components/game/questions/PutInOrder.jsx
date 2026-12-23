@@ -5,7 +5,7 @@ import { Prompt, Explain, Hint, CardFace } from './shared'
 
 // put-in-order: the cards are mixed up; tap them in order, first to last.
 // A wrong tap shakes and counts as a miss; the card stays to try again.
-export default function PutInOrder({ question, onDone }) {
+export default function PutInOrder({ question, onMiss, onDone }) {
   const items = question.items || []
   const [order] = useState(() => mixed(items.length))
   const [placed, setPlaced] = useState(0)
@@ -19,7 +19,7 @@ export default function PutInOrder({ question, onDone }) {
       const next = placed + 1
       setPlaced(next)
       if (next === items.length) smallBurst()
-    } else { shake(index); setMistakes(n => n + 1) }
+    } else { shake(index); setMistakes(n => n + 1); onMiss?.() }
   }
 
   return <div className="max-w-xl mx-auto">

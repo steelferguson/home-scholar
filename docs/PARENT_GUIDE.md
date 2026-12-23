@@ -87,6 +87,18 @@ about 60 minutes by default), a card at the top of the plan says that is
 enough screen time for today. Tapping **OK** hides it for the rest of the
 day; nothing is locked.
 
+### If your child stops partway
+
+Dinner, a sibling, a sleeping iPad, a closed app: nothing is lost. When your
+child opens the same lesson again that day, it says "Welcome back! You are on
+question 7 of 20." and goes on from there, with the same questions and the
+answers so far. This covers Math Facts, practice sets, Word Work, grammar,
+science and social studies rounds, Mind Quest and typing. The check-up goes on
+from the exact question too, even on a later day. Time away does not count as
+slow. **Start over** is allowed, but it asks the same questions and the first
+answers still count, so it cannot turn a miss into a perfect score. It is kept
+on the device your child was using, and a new day starts a fresh set.
+
 ## Editing the plan
 
 In **Plan**, tap **Edit (name)'s plan**. You can:

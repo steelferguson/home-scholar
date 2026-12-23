@@ -6,7 +6,7 @@ import { Prompt, Explain, Hint, Picture, CardFace } from './shared'
 // pick-one: a question (with an optional picture) and two to four picture
 // cards. A miss can be tried again, except with two cards, where a second
 // try is a giveaway: then the answer and the reason show right away.
-export default function PickOne({ question, onDone }) {
+export default function PickOne({ question, onMiss, onDone }) {
   const [wrong, setWrong] = useState([])
   const [answered, setAnswered] = useState(false)
   const [shaking, shake] = useShake()
@@ -18,7 +18,7 @@ export default function PickOne({ question, onDone }) {
     if (answered || wrong.includes(i)) return
     if (isRightPick(question, i)) { setAnswered(true); smallBurst() }
     else {
-      setWrong(w => [...w, i]); shake(i)
+      setWrong(w => [...w, i]); onMiss?.(); shake(i)
       if (two) setAnswered(true)
     }
   }

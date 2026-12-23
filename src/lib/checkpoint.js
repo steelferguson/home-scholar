@@ -351,6 +351,15 @@ export function answerSurvey(section, results, answers) {
   return withSection(results, section.id, { answers: clean, done: true })
 }
 
+// How far a run has come, to choose between the copy on this device and the saved one.
+export function answersGiven(results) {
+  return Object.values(results?.sections || {}).reduce((n, s) => n + (s?.done ? 1 : 0) + (Array.isArray(s?.answers)
+    ? s.answers.reduce((k, a) => k + 1 + (Array.isArray(a?.answers) ? a.answers.length : 0), 0) : s?.at || 0), 0)
+}
+
+// Partway through a survey: what he picked so far and which question is next.
+export const surveyProgress = (section, results, answers, at) => withSection(results, section.id, { answers, at, done: false })
+
 // ---- The outcome for the parent ----
 const RANK = { learning: 0, practicing: 1, mastered: 2 }
 const better = (a, b) => (RANK[a] ?? 0) >= (RANK[b] ?? 0) ? a : b

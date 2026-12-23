@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import confetti from 'canvas-confetti'
+import { useKeepLesson, useSavedLesson } from '../../hooks/useLessonMemory'
+import { fingerprint } from '../../lib/lessonMemory'
 import EarnedBanner from '../wallet/EarnedBanner'
+import WelcomeBack from '../kid/WelcomeBack'
 import { KeyboardDiagram, Hands } from './KeyboardDiagram'
-import { FINGERS, DEFAULT_GOAL, createTypingState, pressKey, expectedChar, keyFor, keyLabel, typingSummary } from '../../lib/typing'
+import { FINGERS, DEFAULT_GOAL, createTypingState, pressKey, expectedChar, keyFor, keyLabel, typingSummary, isDone, pauseTyping, restartTyping, restoreTyping, typingSnapshot } from '../../lib/typing'
 
 const shell = 'min-h-screen bg-gradient-to-b from-slate-700 to-slate-900 text-white flex flex-col'
 const STAGE_TIP = {
@@ -21,11 +24,15 @@ const STAGE_TIP = {
 // Presentational: no Supabase here, so /preview.html can render it.
 //
 // Props: content (the typing_practice JSON), onExit(), onFinish(summary) ->
-//   Promise<earned | null>, waitForSave, allowReplay.
-export default function TypingPractice({ content, onExit, onFinish, waitForSave = false, allowReplay = true }) {
+//   Promise<earned | null>, waitForSave, allowReplay, memoryKey (where to keep
+//   an unfinished lesson, lib/lessonMemory.js; none = not kept).
+export default function TypingPractice({ content, onExit, onFinish, waitForSave = false, allowReplay = true, memoryKey = null }) {
+  const saved = useSavedLesson(memoryKey)
+  const [fits] = useState(() => fingerprint(content.lines))
+  const [kept] = useState(() => (saved?.fits === fits ? restoreTyping(content.lines, saved.typing) : null))
   const goal = Number.isFinite(content.goal_accuracy) ? content.goal_accuracy : DEFAULT_GOAL
   const [screen, setScreen] = useState('intro') // intro | play | results
-  const [state, setState] = useState(() => createTypingState(content.lines))
+  const [state, setState] = useState(() => kept || createTypingState(content.lines))
   const [shake, setShake] = useState(0)
   const [miss, setMiss] = useState(false) // the last press was wrong
   const [summary, setSummary] = useState(null)
@@ -39,6 +46,19 @@ export default function TypingPractice({ content, onExit, onFinish, waitForSave 
     catch { setSave({ status: 'error', earned: null }) }
   }, [onFinish])
 
+  useKeepLesson(memoryKey, () => {
+    if (screen === 'intro') return undefined
+    if (save.status === 'done') return null
+    return { fits, typing: typingSnapshot(stateRef.current) }
+  }, { onReturn: () => { if (!isDone(stateRef.current)) stateRef.current = pauseTyping(stateRef.current) } })
+
+  const toResults = useCallback(done => {
+    const sum = typingSummary(done, goal)
+    setSummary(sum); setScreen('results')
+    confetti({ particleCount: sum.met ? 150 : 60, spread: 100, origin: { y: 0.6 } })
+    finish(sum)
+  }, [goal, finish])
+
   const press = useCallback(key => {
     const { state: nextState, result } = pressKey(stateRef.current, key)
     if (result === 'ignored') return
@@ -46,21 +66,18 @@ export default function TypingPractice({ content, onExit, onFinish, waitForSave 
     setState(nextState)
     if (result === 'wrong') setShake(s => s + 1)
     setMiss(result === 'wrong')
-    if (result === 'done') {
-      const sum = typingSummary(nextState, goal)
-      setSummary(sum); setScreen('results')
-      confetti({ particleCount: sum.met ? 150 : 60, spread: 100, origin: { y: 0.6 } })
-      finish(sum)
-    }
-  }, [goal, finish])
+    if (result === 'done') toResults(nextState)
+  }, [toResults])
 
-  const start = useCallback(() => {
-    const fresh = createTypingState(content.lines)
-    stateRef.current = fresh
+  const begin = useCallback(from => {
+    stateRef.current = from
     // An iPad or phone opens its keyboard only for a box focused inside the tap itself.
-    flushSync(() => { setState(fresh); setSummary(null); setSave({ status: 'idle', earned: null }); setScreen('play') })
+    flushSync(() => { setState(from); setSummary(null); setSave({ status: 'idle', earned: null }); setScreen('play') })
     inputRef.current?.focus({ preventScroll: true })
-  }, [content.lines])
+  }, [])
+  const start = useCallback(() => begin(createTypingState(content.lines)), [begin, content.lines])
+  const back = Boolean(kept && kept.correct + kept.wrong > 0)
+  const goOn = useCallback(() => (isDone(kept) ? toResults(kept) : begin(kept)), [kept, begin, toResults])
 
   // Physical keys, wherever focus is.
   useEffect(() => {
@@ -68,7 +85,7 @@ export default function TypingPractice({ content, onExit, onFinish, waitForSave 
     const onKey = e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return
       if (screen === 'intro') {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start() }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (back) goOn(); else start() }
         return
       }
       if (e.key.length !== 1) return // Shift, arrows, Backspace and the like
@@ -77,7 +94,7 @@ export default function TypingPractice({ content, onExit, onFinish, waitForSave 
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [screen, press, start])
+  }, [screen, press, start, back, goOn])
 
   // On-screen keyboards that do not send real key events arrive here.
   const onInput = e => {
@@ -95,10 +112,13 @@ export default function TypingPractice({ content, onExit, onFinish, waitForSave 
     <div className="flex-1 flex flex-col items-center justify-center gap-5 px-6 text-center pb-10">
       <p className="text-6xl" aria-hidden="true">⌨️</p>
       <h1 className="text-4xl font-extrabold">{content.title || 'Typing'}</h1>
+      {back && <WelcomeBack what="line" at={kept.line + 1} total={lines.length} finished={isDone(kept)} onKeep={goOn} onStartOver={() => begin(restartTyping(kept))} />}
+      {!back && <>
       <p className="text-xl opacity-90 max-w-md">{STAGE_TIP[content.stage] || STAGE_TIP.home_row}</p>
       <p className="text-lg opacity-80">{lines.length} lines. Go slow and get them right.</p>
       <Hands target={keyFor(lines[0]?.[0])} />
       <button type="button" onClick={start} className="bg-yellow-300 text-slate-900 text-2xl font-extrabold rounded-full px-12 py-4 shadow-lg">Start</button>
+      </>}
     </div>
   </div>
 

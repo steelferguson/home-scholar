@@ -17,7 +17,7 @@ function shuffle(arr) {
 const smallBurst = () => confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } })
 
 /* ---------- Tap the picture / Listen and choose ---------- */
-function TapPicture({ question, hidePromptText, onDone }) {
+function TapPicture({ question, hidePromptText, onMiss, onDone }) {
   const [wrong, setWrong] = useState([])
   const [answered, setAnswered] = useState(false)
 
@@ -36,7 +36,7 @@ function TapPicture({ question, hidePromptText, onDone }) {
       smallBurst()
       setTimeout(() => onDone(wrong.length === 0), 1100)
     } else {
-      setWrong(w => [...w, i])
+      setWrong(w => [...w, i]); onMiss()
       speakSpanish(question.prompt_es, question.audio_url)
     }
   }
@@ -76,7 +76,7 @@ function TapPicture({ question, hidePromptText, onDone }) {
 }
 
 /* ---------- Sight word: hear an English word, tap it in print ---------- */
-function SightWord({ question, onDone }) {
+function SightWord({ question, onMiss, onDone }) {
   const [wrong, setWrong] = useState([])
   const [answered, setAnswered] = useState(false)
   const play = useCallback(() => speakEnglish(question.word, question.audio_url), [question])
@@ -91,7 +91,7 @@ function SightWord({ question, onDone }) {
       smallBurst()
       setTimeout(() => onDone(wrong.length === 0), 1100)
     } else {
-      setWrong(w => [...w, choice])
+      setWrong(w => [...w, choice]); onMiss()
       play()
     }
   }
@@ -119,7 +119,7 @@ function SightWord({ question, onDone }) {
 }
 
 /* ---------- Match the pairs ---------- */
-function MatchPairs({ question, onDone }) {
+function MatchPairs({ question, onMiss, onDone }) {
   const [left] = useState(() => shuffle(question.pairs.map(p => p.es)))
   const [right] = useState(() => shuffle(question.pairs.map(p => p.emoji)))
   const [selectedWord, setSelectedWord] = useState(null)
@@ -141,7 +141,7 @@ function MatchPairs({ question, onDone }) {
         setTimeout(() => onDone(mistakes === 0), 1100)
       }
     } else {
-      setMistakes(m => m + 1)
+      setMistakes(m => m + 1); onMiss()
       setShakeEmoji(emoji)
       setTimeout(() => setShakeEmoji(null), 450)
     }
@@ -192,7 +192,7 @@ function MatchPairs({ question, onDone }) {
 }
 
 /* ---------- Build the sentence ---------- */
-function WordOrder({ question, lang, onDone }) {
+function WordOrder({ question, lang, onMiss, onDone }) {
   const [available, setAvailable] = useState(() => shuffle(question.words.map((w, i) => ({ w, id: i }))))
   const [placed, setPlaced] = useState([])
   const [status, setStatus] = useState(null) // null | 'wrong' | 'right'
@@ -219,7 +219,7 @@ function WordOrder({ question, lang, onDone }) {
       setTimeout(() => onDone(mistakes === 0), 1300)
     } else {
       setStatus('wrong')
-      setMistakes(m => m + 1)
+      setMistakes(m => m + 1); onMiss()
     }
   }
 
@@ -269,19 +269,28 @@ function WordOrder({ question, lang, onDone }) {
 /* ---------- Round driver ----------
    onRoundEnd(firstTryCorrect, total, coins, answers): answers is one
    { skill, firstTry } per question asked, in order (skill null when the
-   question has none), for the skill map. */
-export default function QuestionRound({ questions: allQuestions, coinPerCorrect, lang, onRoundEnd }) {
+   question has none), for the skill map.
+   saved, onKeep: { index, firsts, total } to come back to and to keep now
+   (lib/lessonMemory.js). firsts[i] is question i's first answer, right or
+   wrong; it is set once, the moment it is known, so neither leaving nor
+   starting over can change it. */
+export default function QuestionRound({ questions: allQuestions, coinPerCorrect, lang, onRoundEnd, saved = null, onKeep }) {
   // Skip question types this app version doesn't know — newer content must
   // never soft-lock the round
   const questions = useMemo(
     () => allQuestions.filter(q => SUPPORTED_TYPES.has(q.type)),
     [allQuestions],
   )
-  const [index, setIndex] = useState(0)
-  const [firstTryCorrect, setFirstTryCorrect] = useState(0)
-  const [coins, setCoins] = useState(0)
+  const [index, setIndex] = useState(saved?.index || 0)
+  const [firsts, setFirsts] = useState(saved?.firsts || [])
   const [coinPop, setCoinPop] = useState(false)
-  const [answers, setAnswers] = useState([])
+  const [ended, setEnded] = useState(false)
+  // What the answered questions add up to: always from the first answers.
+  const totals = (list, count) => {
+    const answers = questions.slice(0, count).map((q, i) => ({ skill: typeof q.skill === 'string' ? q.skill : null, firstTry: list[i] === true }))
+    const correct = answers.filter(a => a.firstTry).length
+    return { answers, correct, coins: correct * coinPerCorrect + (count - correct) }
+  }
 
   const empty = questions.length === 0
   useEffect(() => {
@@ -289,26 +298,43 @@ export default function QuestionRound({ questions: allQuestions, coinPerCorrect,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [empty])
 
-  if (empty) return null
+  // Everything was answered and only the save was missing: end the round now.
+  const over = !empty && !ended && index >= questions.length
+  useEffect(() => {
+    if (!over) return
+    const { correct, coins, answers } = totals(firsts, questions.length)
+    onRoundEnd(correct, questions.length, coins, answers)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [over])
+
+  if (empty || over) return null
 
   const question = questions[index]
   const Grammar = ENGLISH_QUESTIONS[question.type]
 
+  const settle = first => {
+    const list = [...firsts]
+    list[index] ??= Boolean(first)
+    setFirsts(list)
+    return list
+  }
+  const keep = (nextIndex, list) => onKeep?.({ index: nextIndex, firsts: list, total: questions.length })
+  const handleMiss = () => keep(index, settle(false))
   const handleDone = (wasFirstTry) => {
-    const nextCorrect = firstTryCorrect + (wasFirstTry ? 1 : 0)
-    const nextCoins = coins + (wasFirstTry ? coinPerCorrect : 1)
-    const nextAnswers = [...answers, { skill: typeof question.skill === 'string' ? question.skill : null, firstTry: Boolean(wasFirstTry) }]
-    setAnswers(nextAnswers)
-    setFirstTryCorrect(nextCorrect)
-    setCoins(nextCoins)
+    if (ended) return
+    const list = settle(wasFirstTry)
+    keep(index + 1, list)
     setCoinPop(true)
     setTimeout(() => setCoinPop(false), 400)
     if (index + 1 < questions.length) {
       setIndex(index + 1)
     } else {
-      setTimeout(() => onRoundEnd(nextCorrect, questions.length, nextCoins, nextAnswers), 600)
+      setEnded(true)
+      const { correct, coins, answers } = totals(list, questions.length)
+      setTimeout(() => onRoundEnd(correct, questions.length, coins, answers), 600)
     }
   }
+  const { coins } = totals(firsts, ended ? questions.length : index)
 
   return (
     <div className="px-4 pb-8">
@@ -324,21 +350,21 @@ export default function QuestionRound({ questions: allQuestions, coinPerCorrect,
       </div>
 
       {question.type === 'tap-picture' && (
-        <TapPicture key={index} question={question} hidePromptText={false} onDone={handleDone} />
+        <TapPicture key={index} question={question} hidePromptText={false} onMiss={handleMiss} onDone={handleDone} />
       )}
       {question.type === 'listen-choose' && (
-        <TapPicture key={index} question={question} hidePromptText onDone={handleDone} />
+        <TapPicture key={index} question={question} hidePromptText onMiss={handleMiss} onDone={handleDone} />
       )}
       {question.type === 'match-pairs' && (
-        <MatchPairs key={index} question={question} onDone={handleDone} />
+        <MatchPairs key={index} question={question} onMiss={handleMiss} onDone={handleDone} />
       )}
       {question.type === 'sight-word' && (
-        <SightWord key={index} question={question} onDone={handleDone} />
+        <SightWord key={index} question={question} onMiss={handleMiss} onDone={handleDone} />
       )}
       {question.type === 'word-order' && (
-        <WordOrder key={index} question={question} lang={lang} onDone={handleDone} />
+        <WordOrder key={index} question={question} lang={lang} onMiss={handleMiss} onDone={handleDone} />
       )}
-      {Grammar && <Grammar key={index} question={question} onDone={handleDone} />}
+      {Grammar && <Grammar key={index} question={question} onMiss={handleMiss} onDone={handleDone} />}
     </div>
   )
 }

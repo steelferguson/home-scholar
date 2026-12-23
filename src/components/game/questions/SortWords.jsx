@@ -6,7 +6,7 @@ import { Prompt, Explain, Hint } from './shared'
 const BIN_COLORS = ['bg-sky-100 border-sky-400', 'bg-orange-100 border-orange-400', 'bg-lime-100 border-lime-500']
 
 // sort-words: one word card at a time; tap the bin it belongs in.
-export default function SortWords({ question, onDone }) {
+export default function SortWords({ question, onMiss, onDone }) {
   const [order] = useState(() => shuffle(question.items))
   const [placed, setPlaced] = useState([]) // words sorted so far
   const [mistakes, setMistakes] = useState(0)
@@ -23,7 +23,7 @@ export default function SortWords({ question, onDone }) {
       if (next.length === order.length) smallBurst()
     } else {
       shake(bin)
-      setMistakes(n => n + 1)
+      setMistakes(n => n + 1); onMiss?.()
       setHint(`Not "${bin}". Try another box.`)
     }
   }

@@ -5,7 +5,7 @@ import { Prompt, Explain, Hint, CardFace } from './shared'
 
 // match-up: words on the left, meanings or pictures on the right (mixed up).
 // Tap a word, then its partner. A wrong partner shakes and counts as a miss.
-export default function MatchUp({ question, onDone }) {
+export default function MatchUp({ question, onMiss, onDone }) {
   const pairs = question.pairs || []
   const [rightOrder] = useState(() => shuffle(pairs.map((_, i) => i)))
   const [selected, setSelected] = useState(null)
@@ -21,7 +21,7 @@ export default function MatchUp({ question, onDone }) {
       const next = [...matched, index]
       setMatched(next); setSelected(null)
       if (next.length === pairs.length) smallBurst()
-    } else { shake(`r${index}`); setMistakes(n => n + 1) }
+    } else { shake(`r${index}`); setMistakes(n => n + 1); onMiss?.() }
   }
 
   return <div className="max-w-xl mx-auto">

@@ -95,6 +95,11 @@ All three have been run on the production project (July 2026).
 
 - Player components are keyed by lesson id in Lesson.jsx — state must not
   leak across lessons; StepRenderer is keyed by step index
+- Lessons left partway: `lib/lessonMemory.js` (rules at the top of the file)
+  is the one way a player remembers an attempt, through
+  `hooks/useLessonMemory.js` and `components/kid/WelcomeBack.jsx`. A wrapper
+  passes `memoryKey={attemptMemoryKey(...)}`; previews pass none. Never add
+  another localStorage scheme for this. Check: `tests/resume-browser.mjs`
 - Never let step navigation write progress on a completed lesson (it would
   un-complete it); replays of kid quiz rounds are practice — coins bank once
 - `usePlayerState` re-reads the DB row before every coin write (races);

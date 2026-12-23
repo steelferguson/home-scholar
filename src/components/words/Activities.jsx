@@ -1,17 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { canSpeak, speakEnglish } from '../../lib/speech'
-import { checkSpelling, findWordInSentence, pickWords, scramble, abcSorted } from '../../lib/wordWork'
+import { checkSpelling, findWordInSentence, scramble, abcSorted } from '../../lib/wordWork'
+import { isIndexList } from '../../lib/lessonMemory'
 import LetterKeyboard from './LetterKeyboard'
 import useStepDriver from './useStepDriver'
 import { Prompt, FeedbackBar, Choices } from './parts'
 
 // One component per activity kind. Every activity gets:
 //   activity    its content entry
-//   stats       per-word spelling stats ({ word: { correct_count, incorrect_count } })
+//   order       positions into its list: what is asked, in this order (dealLesson)
 //   rng         random source (tests can pin it)
 //   track(key, word, correct)  every answer, for the lesson summary
 //   onProgress(share)          0..1 through this activity
 //   onDone()                   the activity is finished
+//   part, onKeep(part)         what he had done here before he left, and what to
+//                              keep now (small plain data; { done: true } at the end)
 // Misses show the right answer and never cost anything.
 
 const DEFAULT_PROMPTS = {
@@ -35,16 +38,17 @@ const main = 'flex-1 w-full max-w-2xl mx-auto px-4 flex flex-col gap-5 pb-44'
 
 // ---------------- spell ----------------
 
+const inOrder = (list, order) => order.map(i => list[i])
 const sayWord = step => speakEnglish(`${step.word}. ${step.sentence} ${step.word}.`)
 
-export function SpellActivity({ activity, stats, rng, track, onProgress, onDone }) {
-  const driver = useStepDriver(() => pickWords(activity.words, stats, activity.count, rng), w => w.word, track, onDone, onProgress)
+export function SpellActivity({ activity, order, ...keep }) {
+  const driver = useStepDriver(inOrder(activity.words, order), w => w.word, keep)
   const apostrophe = activity.words.some(w => w.word.includes("'"))
   return <SpellStep key={driver.turn} step={driver.step} returning={driver.returning} counter={driver.counter}
-    prompt={canSpeak() ? promptFor(activity) : 'Look at the word, hide it, then spell it.'} apostrophe={apostrophe} keyboard={activity.keyboard} onNext={driver.finishStep} />
+    prompt={canSpeak() ? promptFor(activity) : 'Look at the word, hide it, then spell it.'} apostrophe={apostrophe} keyboard={activity.keyboard} onMiss={driver.miss} onNext={driver.finishStep} />
 }
 
-function SpellStep({ step, returning, counter, prompt, apostrophe, keyboard, onNext }) {
+function SpellStep({ step, returning, counter, prompt, apostrophe, keyboard, onMiss, onNext }) {
   const audio = canSpeak()
   const [typed, setTyped] = useState('')
   const [result, setResult] = useState(null) // { correct, wrong, typed }
@@ -58,6 +62,7 @@ function SpellStep({ step, returning, counter, prompt, apostrophe, keyboard, onN
     const check = checkSpelling(typed, step.word)
     setResult({ ...check, typed })
     if (check.correct) timer.current = setTimeout(() => onNext(true), 900)
+    else onMiss()
   }
 
   const where = findWordInSentence(step.sentence, step.word)
@@ -109,17 +114,17 @@ function SpellingFix({ word, result, returning, onNext }) {
 
 // ---------------- build ----------------
 
-export function BuildActivity({ activity, rng, track, onProgress, onDone }) {
-  const driver = useStepDriver(() => activity.words, w => w.word, track, onDone, onProgress)
-  return <BuildStep key={driver.turn} step={driver.step} returning={driver.returning} counter={driver.counter} prompt={promptFor(activity)} rng={rng} onNext={driver.finishStep} />
+export function BuildActivity({ activity, order, rng, ...keep }) {
+  const driver = useStepDriver(inOrder(activity.words, order), w => w.word, keep)
+  return <BuildStep key={driver.turn} step={driver.step} returning={driver.returning} counter={driver.counter} prompt={promptFor(activity)} rng={rng} onMiss={driver.miss} onNext={driver.finishStep} />
 }
 
-function BuildStep({ step, returning, counter, prompt, rng, onNext }) {
+function BuildStep({ step, returning, counter, prompt, rng, onMiss, onNext }) {
   const [bank] = useState(() => scramble([...step.tiles, ...(step.extra || [])], rng).map((text, id) => ({ id, text })))
   const [placed, setPlaced] = useState([]) // tile ids in order
   const [result, setResult] = useState(null) // true | false
   const built = placed.map(id => bank[id].text).join('')
-  const check = () => setResult(built === step.word)
+  const check = () => { setResult(built === step.word); if (built !== step.word) onMiss() }
   const toggle = id => {
     if (result !== null) return
     setPlaced(list => list.includes(id) ? list.filter(x => x !== id) : [...list, id])
@@ -156,10 +161,10 @@ function BuildStep({ step, returning, counter, prompt, rng, onNext }) {
 
 const BIN_COLORS = ['bg-sky-100 border-sky-300 text-sky-950', 'bg-lime-100 border-lime-300 text-lime-950', 'bg-fuchsia-100 border-fuchsia-300 text-fuchsia-950']
 
-export function SortActivity({ activity, rng, track, onProgress, onDone }) {
-  const [cards] = useState(() => shuffleWithIds(activity.items, rng))
-  const [placed, setPlaced] = useState({}) // card id -> { bin, helped }
-  const [misses, setMisses] = useState({}) // card id -> count
+export function SortActivity({ activity, order, track, onProgress, onDone, part, onKeep }) {
+  const cards = useMemo(() => inOrder(activity.items, order).map((item, id) => ({ ...item, id })), [activity, order])
+  const [placed, setPlaced] = useState(() => sortedBefore(cards, part)) // card id -> { bin, helped }
+  const [misses, setMisses] = useState(() => ({ ...(part?.misses || {}) })) // card id -> count
   const [selected, setSelected] = useState(null)
   const [note, setNote] = useState(null) // { tone, text, bin }
   const left = cards.filter(card => !placed[card.id])
@@ -169,22 +174,29 @@ export function SortActivity({ activity, rng, track, onProgress, onDone }) {
     const next = { ...placed, [card.id]: { bin, helped } }
     setPlaced(next)
     onProgress?.(Object.keys(next).length / total)
+    return next
   }
+  const keep = (nowPlaced, nowMisses) => onKeep?.(Object.keys(nowPlaced).length === total ? { done: true }
+    : { placed: Object.entries(nowPlaced).map(([id, p]) => [Number(id), p.helped ? 1 : 0]), misses: nowMisses })
   const drop = binId => {
     if (selected === null) { setNote({ tone: 'info', text: 'Tap a word first.' }); return }
     const card = cards[selected]
     const right = card.bin === binId
     track(card.word, card.word, right)
-    if (right) { place(card, binId); setNote(null); setSelected(null); return }
+    if (right) { keep(place(card, binId), misses); setNote(null); setSelected(null); return }
     const count = (misses[card.id] || 0) + 1
-    setMisses(m => ({ ...m, [card.id]: count }))
+    const nowMisses = { ...misses, [card.id]: count }
+    setMisses(nowMisses)
     if (count >= 2) {
       // Second miss: put it where it goes and say why.
-      place(card, card.bin, true)
+      keep(place(card, card.bin, true), nowMisses)
       const label = activity.bins.find(b => b.id === card.bin).label
       setNote({ tone: 'oops', text: `${card.word} goes with ${label}.`, bin: card.bin })
       setSelected(null)
-    } else setNote({ tone: 'oops', text: 'Not that box. Look at the letters again.', shake: binId, n: (note?.n || 0) + 1 })
+    } else {
+      keep(placed, nowMisses)
+      setNote({ tone: 'oops', text: 'Not that box. Look at the letters again.', shake: binId, n: (note?.n || 0) + 1 })
+    }
   }
 
   return <main className={main}>
@@ -209,16 +221,18 @@ export function SortActivity({ activity, rng, track, onProgress, onDone }) {
   </main>
 }
 
-function shuffleWithIds(items, rng) {
-  return scramble(items, rng).map((item, id) => ({ ...item, id }))
+function sortedBefore(cards, part) {
+  const ids = Array.isArray(part?.placed) ? part.placed.map(p => p?.[0]) : []
+  if (!ids.length || !isIndexList(ids, cards.length)) return {}
+  return Object.fromEntries(part.placed.map(([id, helped]) => [id, { bin: cards[id].bin, helped: Boolean(helped) }]))
 }
 
 // ---------------- match ----------------
 
-export function MatchActivity({ activity, rng, track, onProgress, onDone }) {
-  const [right] = useState(() => scramble(activity.pairs.map((pair, i) => ({ text: pair[1], pair: i })), rng))
+export function MatchActivity({ activity, order, track, onProgress, onDone, part, onKeep }) {
+  const right = useMemo(() => order.map(i => ({ text: activity.pairs[i][1], pair: i })), [activity, order])
   const [pick, setPick] = useState({ left: null, right: null })
-  const [matched, setMatched] = useState([]) // pair indexes
+  const [matched, setMatched] = useState(() => (isIndexList(part?.matched, activity.pairs.length) ? part.matched : [])) // pair indexes
   const [shake, setShake] = useState(null) // { left, right, n }
   const total = activity.pairs.length
 
@@ -232,7 +246,11 @@ export function MatchActivity({ activity, rng, track, onProgress, onDone }) {
     if (ok) {
       const done = [...matched, next.left]
       setMatched(done); onProgress?.(done.length / total)
-    } else setShake({ left: next.left, right: next.right, n: (shake?.n || 0) + 1 })
+      onKeep?.(done.length === total ? { done: true } : { matched: done })
+    } else {
+      onKeep?.({ matched }) // the miss is on record now
+      setShake({ left: next.left, right: next.right, n: (shake?.n || 0) + 1 })
+    }
     setPick({ left: null, right: null })
   }
 
@@ -259,12 +277,12 @@ export function MatchActivity({ activity, rng, track, onProgress, onDone }) {
 
 // ---------------- abc order ----------------
 
-export function AbcOrderActivity({ activity, rng, track, onProgress, onDone }) {
-  const driver = useStepDriver(() => activity.sets, set => set.answer.join(' '), track, onDone, onProgress)
-  return <AbcStep key={driver.turn} step={driver.step} counter={driver.counter} prompt={promptFor(activity)} rng={rng} onNext={driver.finishStep} />
+export function AbcOrderActivity({ activity, order, rng, ...keep }) {
+  const driver = useStepDriver(inOrder(activity.sets, order), set => set.answer.join(' '), keep)
+  return <AbcStep key={driver.turn} step={driver.step} counter={driver.counter} prompt={promptFor(activity)} rng={rng} onMiss={driver.miss} onNext={driver.finishStep} />
 }
 
-function AbcStep({ step, counter, prompt, rng, onNext }) {
+function AbcStep({ step, counter, prompt, rng, onMiss, onNext }) {
   const answer = useMemo(() => abcSorted(step.words), [step])
   const [cards] = useState(() => {
     const mixed = scramble(step.words, rng)
@@ -281,7 +299,7 @@ function AbcStep({ step, counter, prompt, rng, onNext }) {
     if (done || placed.includes(word)) return
     const want = answer[placed.length]
     if (word === want) { setPlaced(p => [...p, word]); setStrikes(0); setHint(null); return }
-    setMissedAny(true)
+    setMissedAny(true); onMiss()
     setStrikes(s => s + 1)
     setHint({ text: letterHint(want, word), word, n: (hint?.n || 0) + 1 })
   }
@@ -313,12 +331,12 @@ function letterHint(want, tapped) {
 
 // ---------------- context ----------------
 
-export function ContextActivity({ activity, track, onProgress, onDone }) {
-  const driver = useStepDriver(() => activity.items, item => `${item.word}: ${item.sentence}`, track, onDone, onProgress)
-  return <ContextStep key={driver.turn} step={driver.step} returning={driver.returning} counter={driver.counter} prompt={promptFor(activity)} onNext={driver.finishStep} />
+export function ContextActivity({ activity, order, ...keep }) {
+  const driver = useStepDriver(inOrder(activity.items, order), item => `${item.word}: ${item.sentence}`, keep)
+  return <ContextStep key={driver.turn} step={driver.step} returning={driver.returning} counter={driver.counter} prompt={promptFor(activity)} onMiss={driver.miss} onNext={driver.finishStep} />
 }
 
-function ContextStep({ step, returning, counter, prompt, onNext }) {
+function ContextStep({ step, returning, counter, prompt, onMiss, onNext }) {
   const [missed, setMissed] = useState(null)
   const [got, setGot] = useState(false)
   const at = step.sentence.indexOf(step.word)
@@ -329,7 +347,7 @@ function ContextStep({ step, returning, counter, prompt, onNext }) {
     </p>
     <p className="text-xl sm:text-2xl font-bold">{step.question || <>What does <span className="border-b-4 border-white box-decoration-clone">{step.word}</span> mean here?</>}</p>
     <Choices choices={step.choices} right={got || missed !== null ? step.answer : null} missed={missed} locked={got || missed !== null}
-      onPick={i => { if (i === step.answer) setGot(true); else setMissed(i) }} />
+      onPick={i => { if (i === step.answer) setGot(true); else { setMissed(i); onMiss() } }} />
     {got && <FeedbackBar tone="good" title="Yes! 🎉" onAction={() => onNext(true)} />}
     {missed !== null && <FeedbackBar tone="oops" title="The answer is in green." onAction={() => onNext(false)} actionLabel="Got it">
       {step.why || 'Read the sentence again with that meaning. It makes sense!'} {returning ? '' : 'You will see this one again.'}
@@ -339,12 +357,12 @@ function ContextStep({ step, returning, counter, prompt, onNext }) {
 
 // ---------------- word parts ----------------
 
-export function WordPartsActivity({ activity, rng, track, onProgress, onDone }) {
-  const driver = useStepDriver(() => activity.items, item => `${item.base} ${item.part}`, track, onDone, onProgress)
-  return <WordPartsStep key={driver.turn} step={driver.step} returning={driver.returning} counter={driver.counter} prompt={promptFor(activity)} rng={rng} onNext={driver.finishStep} />
+export function WordPartsActivity({ activity, order, rng, ...keep }) {
+  const driver = useStepDriver(inOrder(activity.items, order), item => `${item.base} ${item.part}`, keep)
+  return <WordPartsStep key={driver.turn} step={driver.step} returning={driver.returning} counter={driver.counter} prompt={promptFor(activity)} rng={rng} onMiss={driver.miss} onNext={driver.finishStep} />
 }
 
-function WordPartsStep({ step, returning, counter, prompt, rng, onNext }) {
+function WordPartsStep({ step, returning, counter, prompt, rng, onMiss, onNext }) {
   const [choices] = useState(() => scramble(step.result_choices, rng))
   const [phase, setPhase] = useState('build') // build | meaning
   const [buildMiss, setBuildMiss] = useState(null)
@@ -369,12 +387,12 @@ function WordPartsStep({ step, returning, counter, prompt, rng, onNext }) {
     {phase === 'build' && <>
       <p className="text-xl sm:text-2xl font-bold">Which word do they make?</p>
       <Choices choices={choices} right={built || buildMiss !== null ? answerIndex : null} missed={buildMiss} locked={built || buildMiss !== null}
-        onPick={i => { if (i === answerIndex) setBuilt(true); else setBuildMiss(i) }} />
+        onPick={i => { if (i === answerIndex) setBuilt(true); else { setBuildMiss(i); onMiss() } }} />
     </>}
     {phase === 'meaning' && <>
       <p className="text-xl sm:text-2xl font-bold">What does <span className="border-b-4 border-white box-decoration-clone">{step.result}</span> mean?</p>
       <Choices choices={step.meaning_choices} right={meant || meaningMiss !== null ? step.meaning_answer : null} missed={meaningMiss} locked={meant || meaningMiss !== null}
-        onPick={i => { if (i === step.meaning_answer) setMeant(true); else setMeaningMiss(i) }} />
+        onPick={i => { if (i === step.meaning_answer) setMeant(true); else { setMeaningMiss(i); onMiss() } }} />
     </>}
     {phase === 'build' && built && <FeedbackBar tone="good" title={`Yes! ${step.result}`} onAction={() => setPhase('meaning')} />}
     {phase === 'build' && buildMiss !== null && <FeedbackBar tone="oops" title={`It is ${step.result}.`} onAction={() => setPhase('meaning')}>

@@ -5,6 +5,7 @@ import KidLessonPlayer from './KidLessonPlayer'
 import { lessonSteps } from './activity'
 import { useFamily } from '../../hooks/useFamily'
 import { useWordTapLog } from '../../hooks/useWordTapLog'
+import { lessonMemoryKey } from '../../lib/lessonMemory'
 
 // Kid lessons report quiz results to the skill map (docs/SKILLS.md). Loaded on
 // demand so /preview.html (no family, no Supabase settings) never loads the client.
@@ -117,7 +118,7 @@ export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onS
         goTo={goTo}
         isCompleted={isCompleted}
         onMarkComplete={onMarkComplete}
-        memoryKey={profileId ? `kid-lesson:${profileId}:${lesson.id}` : null}
+        memoryKey={lessonMemoryKey({ profileId, lessonId: lesson.id, scope: 'visual' })}
         onExit={onExit}
         glossary={content.glossary}
         onHear={onHear}

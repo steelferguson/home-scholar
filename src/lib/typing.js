@@ -1,6 +1,8 @@
 // Typing practice (lesson_type 'typing_practice'). Pure logic: the keyboard
 // map with the finger for each key, a typing session, accuracy and speed.
 
+import { isCount } from './lessonMemory.js'
+
 export const STAGES = ['home_row', 'top_row', 'bottom_row', 'words', 'sentences']
 export const DEFAULT_GOAL = 90
 
@@ -64,18 +66,53 @@ export function pressKey(state, rawKey, now = Date.now()) {
   if (isDone(state) || typeof rawKey !== 'string' || rawKey.length !== 1) return { state, result: 'ignored' }
   const key = normalizeKey(rawKey)
   const want = expectedChar(state)
+  if (offsetOf(state) < (state.far || 0)) return retype(state, key === want)
   const startedAt = state.startedAt ?? now
   if (key !== want) {
-    return { state: { ...state, startedAt, wrong: state.wrong + 1, missed: { ...state.missed, [want]: (state.missed[want] || 0) + 1 } }, result: 'wrong' }
+    return { state: { ...state, startedAt, wrong: state.wrong + 1, missed: { ...state.missed, [want]: (state.missed[want] || 0) + 1 }, lastAt: now }, result: 'wrong' }
   }
-  let { line, pos } = state
-  pos++
-  let result = 'right'
-  if (pos >= state.lines[line].length) {
-    line++; pos = 0
-    result = line >= state.lines.length ? 'done' : 'line'
-  }
-  return { state: { ...state, startedAt, line, pos, correct: state.correct + 1, endedAt: result === 'done' ? now : state.endedAt }, result }
+  const { line, pos, result } = advance(state)
+  return { state: { ...state, startedAt, line, pos, correct: state.correct + 1, lastAt: now, endedAt: result === 'done' ? now : state.endedAt }, result }
+}
+
+function advance({ lines, line, pos }) {
+  if (pos + 1 < lines[line].length) return { line, pos: pos + 1, result: 'right' }
+  return { line: line + 1, pos: 0, result: line + 1 >= lines.length ? 'done' : 'line' }
+}
+
+// ---- Coming back to a lesson (rules in lib/lessonMemory.js) ----
+// How many letters lie before where he is.
+export const offsetOf = state => state.lines.slice(0, state.line).reduce((n, l) => n + l.length, 0) + state.pos
+
+// Letters he typed before he tapped Start over move along but count for
+// nothing, right or wrong: the first time he typed them is the one that counts.
+function retype(state, right) {
+  if (!right) return { state, result: 'wrong' }
+  const { line, pos, result } = advance(state)
+  return { state: { ...state, line, pos }, result }
+}
+export const restartTyping = state => ({ ...pauseTyping(state), line: 0, pos: 0, far: Math.max(state.far || 0, offsetOf(state)) })
+
+// Stop the clock at his last key; the next key starts it again. Time away
+// from the lesson never makes him slower.
+export function pauseTyping(state) {
+  if (state.startedAt == null) return state
+  return { ...state, ms: (state.ms || 0) + Math.max(0, (state.endedAt ?? state.lastAt ?? state.startedAt) - state.startedAt), startedAt: null, endedAt: null, lastAt: null }
+}
+
+export function typingSnapshot(state) {
+  const { line, pos, correct, wrong, missed, ms = 0, far = 0 } = pauseTyping(state)
+  return { line, pos, correct, wrong, missed, ms, far }
+}
+export function restoreTyping(lines, saved) {
+  try {
+    const { line, pos, correct, wrong, missed, ms, far } = saved
+    const fresh = createTypingState(lines)
+    const length = fresh.lines[line]?.length ?? 1 // past the last line: finished
+    const fits = isCount(line, fresh.lines.length) && isCount(pos, length - 1) && [correct, wrong, far].every(n => isCount(n)) && Number.isFinite(ms) && ms >= 0
+      && Object.values(missed).every(n => isCount(n))
+    return fits ? { ...fresh, line, pos, correct, wrong, missed: { ...missed }, ms, far } : null
+  } catch { return null }
 }
 
 // Share of presses that were right, 0 to 100 (whole number).
@@ -92,7 +129,7 @@ export function wordsPerMinute(chars, ms) {
 
 export function typingSummary(state, goal = DEFAULT_GOAL) {
   const acc = accuracy(state)
-  const ms = state.startedAt != null && state.endedAt != null ? state.endedAt - state.startedAt : 0
+  const ms = (state.ms || 0) + (state.startedAt != null && state.endedAt != null ? state.endedAt - state.startedAt : 0)
   const met = acc >= goal
   // Keys missed twice or more are worth naming; a single slip is not.
   const tricky = Object.entries(state.missed).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k)
