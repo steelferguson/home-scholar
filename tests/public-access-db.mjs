@@ -161,6 +161,12 @@ try {
   assert.equal(count(await su(`select 1 from child_daily_steps where profile_id = $1`, [strangerChild])), 0, 'no plan rows for a public child')
   await as(family)
   assert.ok(count(await q(`select * from daily_plan($1)`, [familyChild])) > 0, 'Rush still lands on the daily plan')
+  // With a Math Facts set to plan, Rush's paid step still pays (family_accounts present).
+  await su(`INSERT INTO lessons(course_id, lesson_number, title, lesson_type) SELECT id, 1, 'Set 1', 'math_practice' FROM courses WHERE slug = 'math-facts'`)
+  await q(`select rebuild_today_plan($1)`, [familyChild])
+  const paidStep = (await q(`select * from daily_plan($1)`, [familyChild])).rows.find(s => s.paid)
+  assert.equal(paidStep?.slug, 'math-facts', 'a paid Math Facts step on the plan')
+  assert.equal((await q(`select * from finish_daily_step($1, $2, $3, $4)`, [familyChild, paidStep.school_day, paidStep.slot, paidStep.lesson_id])).rows[0].cents, 10, 'Rush is still paid 10 cents')
 
   // A stranger cannot read or write the family child's data through any of
   // them. Rows for the family to aim at: a check-up run, a fluency check, a
@@ -203,6 +209,22 @@ try {
   // Free courses use skills: a stranger still records them for its own child.
   assert.equal(count(await q(`select * from record_skill_results($1, $2, '[{"skill":"math.add","correct":1,"attempts":1}]')`, [strangerChild, freeLesson])), 1)
   assert.equal(count(await q(`select * from skill_progress_for($1)`, [strangerChild])), 1)
+  // The same reads succeed for the family's own child, so each refusal above is about whose child it is.
+  await as(family)
+  const familyReads = [
+    [`select * from checkpoint_resume($1, $2)`, [familyChild, familyLesson]],
+    [`select * from checkpoint_runs_for($1)`, [familyChild]],
+    [`select child_engagement($1)`, [familyChild]],
+    [`select fluency_checks_for($1)`, [familyChild]],
+    [`select child_week_report($1, ${today})`, [familyChild]],
+    [`select * from child_records($1, ${today} - 7, ${today})`, [familyChild]],
+    [`select child_settings_get($1)`, [familyChild]],
+    [`select child_screen_time_today($1)`, [familyChild]],
+    [`select * from skill_progress_for($1)`, [familyChild]],
+  ]
+  for (const [call, args] of familyReads) await q(call, args).catch(error => assert.fail(`${call}: ${error.message}`))
+  assert.ok(count(await q(`select * from checkpoint_runs_for($1)`, [familyChild])) > 0, "the family reads its child's check-up run")
+  assert.match(JSON.stringify((await q(`select fluency_checks_for($1) as v`, [familyChild])).rows[0].v), new RegExp(fluency), "the family reads its child's fluency check")
   await as('')
-  console.log('PASS: setup_public_access.sql applies twice; strangers see free courses only and assign only free courses to their own children; decks signed-in only, family_accounts closed, is_family_account answers only for the caller; the family sees everything; is_planned_child is family only; public children finish free lessons with no wallet and no daily plan; strangers cannot reach the family child through any profile function')
+  console.log('PASS: setup_public_access.sql applies twice; strangers see free courses only and assign only free courses to their own children; decks signed-in only, family_accounts closed, is_family_account answers only for the caller; the family sees everything; is_planned_child is family only; public children finish free lessons with no wallet and no daily plan; strangers cannot reach the family child through any profile function, while the family reads every one and Rush is still paid')
 } finally { await db.close() }

@@ -123,7 +123,7 @@ export const supabase = {
       insert: value => { payload = { id: crypto.randomUUID(), ...value }; return query },
       delete: () => { remove = true; return query },
       upsert: value => { payload = value; return query },
-      // flashcard_progress upserts a batch keyed by card; everything else is one row keyed by lesson.
+      // flashcard_progress upserts a batch keyed by card, course_assignments rows are keyed by course; everything else is one row keyed by lesson.
       then: resolve => {
         if (payload && table === 'wallet_entries') {
           const row = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...payload }
@@ -134,7 +134,8 @@ export const supabase = {
           rows = rows.filter(row => !filters.every(([k,v]) => row[k] === v)); localStorage.setItem(key, JSON.stringify(rows))
         } else if (payload) {
           for (const item of Array.isArray(payload) ? payload : [payload]) {
-            rows = rows.filter(row => !(row.profile_id === item.profile_id && (item.card_key ? row.card_key === item.card_key : row.lesson_id === item.lesson_id && row.course_id === item.course_id) && table !== 'profiles'))
+            rows = rows.filter(row => !(table !== 'profiles' && row.profile_id === item.profile_id
+              && (table === 'course_assignments' ? row.course_id === item.course_id : item.card_key ? row.card_key === item.card_key : row.lesson_id === item.lesson_id)))
             rows.push(item)
           }
           localStorage.setItem(key, JSON.stringify(rows))

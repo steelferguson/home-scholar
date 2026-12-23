@@ -77,7 +77,7 @@ export function createFamilyStore(client, user, storage) {
       if (attempt === generation) publish({ profiles: [...state.profiles, data] })
       else await this.load()
       try { for (const courseId of courseIds) await this.assign(data.id, courseId, true) }
-      catch { throw new Error('Added, but we could not add the courses. Tick them below.') }
+      catch { throw Object.assign(new Error('Added, but we could not add the courses. Tick them below.'), { childAdded: true }) }
     },
     // Public accounts only (the database refuses a family account).
     async deleteAccount(password) {

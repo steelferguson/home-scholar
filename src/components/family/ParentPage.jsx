@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useFamily } from '../../hooks/useFamily'
 import { stop } from '../../lib/playbackStore'
@@ -28,6 +28,7 @@ export default function ParentPage({ user, onSignOut }) {
   const [error, setError] = useState(null)
   const [emailSent, setEmailSent] = useState(false)
   const [busy, setBusy] = useState(false)
+  const creating = useRef(false) // two taps can land before busy re-renders the Add button
   const [adjusting, setAdjusting] = useState({}) // profileId -> { cents, reason }
   const [deleting, setDeleting] = useState(false)
   const [deletePassword, setDeletePassword] = useState('')
@@ -50,12 +51,15 @@ export default function ParentPage({ user, onSignOut }) {
     finally { setBusy(false) }
   }
   // Public accounts add a child here; the free courses (all row security returns) start ticked.
-  const whoIsLearning = <form className="login-form" aria-labelledby="who-is-learning-heading" onSubmit={event => { event.preventDefault(); run(async () => {
+  const whoIsLearning = <form className="login-form" aria-labelledby="who-is-learning-heading" onSubmit={event => { event.preventDefault()
+    if (creating.current) return
+    creating.current = true
+    run(async () => {
       const picked = (courses || []).map(c => c.id).filter(id => !unticked.includes(id))
       const added = () => { setName(''); setUnticked([]) }
       try { await store.create(name, 'child', picked); added() }
-      catch (err) { if (err.message.startsWith('Added,')) added(); throw err }
-    }) }}>
+      catch (err) { if (err.childAdded) added(); throw err }
+    }).finally(() => { creating.current = false }) }}>
     <h2 id="who-is-learning-heading">Who is learning?</h2>
     <label htmlFor="child-nickname">Nickname</label><input id="child-nickname" maxLength={60} required value={name} onChange={event => setName(event.target.value)} />
     {coursesFailed && <div className="inline-notice" role="alert">We couldn’t load the courses. <button type="button" onClick={() => setCoursesFailed(false)}>Try again</button></div>}

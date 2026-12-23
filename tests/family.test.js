@@ -154,7 +154,7 @@ test('creating a child assigns the given courses; a failed assignment keeps the 
       ? { insert: () => ({ then: resolve => Promise.resolve({ error: true }).then(resolve) }) }
       : failingReal(table)
   const other = failing.create(); await other.load(); await other.unlock('test-parent-password'); writes = 0
-  await assert.rejects(other.create('Ava', 'child', ['c1', 'c2']), { message: 'Added, but we could not add the courses. Tick them below.' })
+  await assert.rejects(other.create('Ava', 'child', ['c1', 'c2']), { message: 'Added, but we could not add the courses. Tick them below.', childAdded: true })
   assert.ok(other.getSnapshot().profiles.some(p => p.id === 'ava'))
   assert.deepEqual(other.getSnapshot().assignments.ava, ['c1'])
 })
