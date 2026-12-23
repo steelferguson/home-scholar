@@ -34,8 +34,8 @@ export default function GrappleScene({ step, steps, view, showMarks = true, labe
       dangerouslySetInnerHTML={{ __html: svg }} />
     <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-base font-bold text-slate-500">
       <span className="flex items-center gap-3">
-        <span className="flex items-center gap-1"><i className="inline-block h-4 w-4 rounded-full" style={{ background: '#3B82F6' }} /> You</span>
-        {two && <span className="flex items-center gap-1"><i className="inline-block h-4 w-4 rounded-full" style={{ background: '#EF4444' }} /> Partner</span>}
+        <span className="flex items-center gap-1"><i className="inline-block h-4 w-4 rounded-full" style={{ background: '#4A90F7' }} /> You</span>
+        {two && <span className="flex items-center gap-1"><i className="inline-block h-4 w-4 rounded-full" style={{ background: '#F25C5C' }} /> Partner</span>}
       </span>
       <span className="flex items-center gap-2">
         <span className="hidden sm:inline">Drag to turn</span>
