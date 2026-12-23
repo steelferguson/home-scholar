@@ -5,13 +5,14 @@ import { createProgressStore } from '../src/lib/progressStore.js'
 import { visibleCourses, isAssigned } from '../src/lib/courseAccess.js'
 
 const profiles = [{ id: 'zinc', user_id: 'family', name: 'Zinc', role: 'child' }, { id: 'rush', user_id: 'family', name: 'Rush', role: 'child' }, { id: 'parent', user_id: 'family', name: 'Parent', role: 'parent' }]
-function fixture(saved = 'zinc', assigned = [{ profile_id: 'zinc', course_id: 'spanish-kids' }]) {
+function fixture(saved = 'zinc', assigned = [{ profile_id: 'zinc', course_id: 'spanish-kids' }], family = { data: true }) {
   const memory = new Map([['home-scholar:child:family', saved]])
   const storage = { getItem: key => memory.get(key), setItem: (key, value) => memory.set(key, value) }
   const assignments = [...assigned]
   const client = {
     auth: { signInWithPassword: async ({ password }) => password === 'test-parent-password' ? { data: { user: { id: 'family' } } } : { error: true } },
     from: table => table === 'course_assignments' ? assignmentsTable(assignments) : ({ select: () => ({ eq: () => ({ order: async () => ({ data: profiles }) }) }) }),
+    rpc: async name => name === 'is_family_account' ? family : { error: { message: `unknown rpc ${name}` } },
   }
   const create = () => createFamilyStore(client, { id: 'family', email: 'parent@example.test' }, storage)
   return { create, client, storage, assignments }
@@ -132,4 +133,15 @@ test('an assignments load failure keeps the family locked and visible as an erro
   const { create, client } = fixture(); const real = client.from
   client.from = table => table === 'course_assignments' ? { select: () => ({ then: resolve => Promise.resolve({ error: true }).then(resolve) }) } : real(table)
   const store = create(); await store.load(); assert.ok(store.getSnapshot().error); assert.equal(store.getSnapshot().active, null)
+})
+test('the family flag loads with the profiles; a failed check is a load error, never a default', async () => {
+  for (const [answer, expected] of [[true, true], [false, false]]) {
+    const store = fixture('zinc', undefined, { data: answer }).create(); await store.load()
+    assert.equal(store.getSnapshot().isFamily, expected)
+    assert.equal(store.getSnapshot().error, null)
+  }
+  const failed = fixture('zinc', undefined, { error: { message: 'down' } }).create(); await failed.load()
+  assert.ok(failed.getSnapshot().error)
+  assert.equal(failed.getSnapshot().isFamily, undefined)
+  assert.equal(failed.getSnapshot().active, null)
 })

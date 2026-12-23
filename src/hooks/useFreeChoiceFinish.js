@@ -1,20 +1,31 @@
 import { useFamily } from './useFamily'
 import { useWallet } from './useWallet'
 import { useProgress } from './useProgress'
-import { hasFreeChoice } from '../lib/courseAccess'
+import { addCoins } from './usePlayerState'
+import { picksFreely, COINS_FIRST, COINS_REPEAT } from '../lib/courseAccess'
 import { supabase } from '../supabaseClient'
 
-export function useFreeChoiceFinish() {
+// Family free choice resolves { cents } (paid by the database); a public child
+// resolves { coins } (the database answers 0 for a first finish, -1 for a
+// repeat). withCoins: false is for the quiz game, which banks its own coins.
+export function useFreeChoiceFinish({ withCoins = true } = {}) {
   const family = useFamily()
   const wallet = useWallet()
   const progress = useProgress()
-  if (!hasFreeChoice(family?.active)) return null
+  if (!picksFreely(family?.active, family?.isFamily)) return null
   return async (lessonId, attemptId) => {
+    const { active, isFamily } = family
     const { data, error } = await supabase.rpc('finish_free_choice', {
-      p_profile_id: family.active.id, p_lesson_id: lessonId, p_attempt_id: attemptId,
+      p_profile_id: active.id, p_lesson_id: lessonId, p_attempt_id: attemptId,
     })
-    if (error || !Number.isInteger(data)) throw new Error('Couldn’t save this lesson. Try again.')
-    await Promise.allSettled([wallet.retry(), progress.retry()])
-    return { cents: data }
+    if (error || !Number.isInteger(data) || (!isFamily && data !== 0 && data !== -1)) throw new Error('Couldn’t save this lesson. Try again.')
+    if (isFamily) {
+      await Promise.allSettled([wallet.retry(), progress.retry()])
+      return { cents: data }
+    }
+    const coins = withCoins ? (data === 0 ? COINS_FIRST : COINS_REPEAT) : 0
+    if (coins) await addCoins(active.user_id, active.id, coins)
+    await Promise.allSettled([progress.retry()])
+    return { coins }
   }
 }

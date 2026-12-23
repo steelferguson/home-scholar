@@ -1,12 +1,27 @@
 // Offline browser fixture: all auth and data stay in this browser.
-import { supabase as coursesBackend } from './fixtures/supabase'
+import { supabase as coursesBackend, courses, lessons } from './fixtures/supabase'
 import { awardCents, chicagoDate } from '../src/lib/wallet'
 import { planRpc } from './fixtures/daily-plan'
 import { skillRpc } from './fixtures/skills'
 import { engagementRpc, workItemsFrom } from './fixtures/engagement'
 import { reportRpc } from './fixtures/report'
-const user = { id: 'family', email: 'parent@example.test' }
-const initial = [{ id: 'zinc', free_choice_profiles: { profile_id: 'zinc' }, user_id: 'family', name: 'Zinc', role: 'child' }, { id: 'rush', user_id: 'family', name: 'Rush', role: 'child' }, { id: 'parent', user_id: 'family', name: 'Parent', role: 'parent' }]
+// localStorage fixture:account = "stranger" (then reload) signs in a public
+// account: one child, Sam, and only the free courses (setup_public_access.sql).
+const stranger = localStorage.getItem('fixture:account') === 'stranger'
+const user = stranger ? { id: 'stranger', email: 'stranger@example.test' } : { id: 'family', email: 'parent@example.test' }
+const initial = stranger
+  ? [{ id: 'sam', user_id: 'stranger', name: 'Sam', role: 'child' }, { id: 'stranger-parent', user_id: 'stranger', name: 'Parent', role: 'parent' }]
+  : [{ id: 'zinc', free_choice_profiles: { profile_id: 'zinc' }, user_id: 'family', name: 'Zinc', role: 'child' }, { id: 'rush', user_id: 'family', name: 'Rush', role: 'child' }, { id: 'parent', user_id: 'family', name: 'Parent', role: 'parent' }]
+const FREE_SLUGS = ['math-facts', 'times-tables', 'easy-math', 'spanish-kids-1', 'spanish-easy']
+const freeCourseIds = courses.filter(c => FREE_SLUGS.includes(c.slug)).map(c => c.id)
+const freeLesson = id => lessons.some(l => l.id === id && freeCourseIds.includes(l.course_id))
+const FAMILY_ONLY_RPCS = ['award_wallet', 'daily_plan', 'finish_daily_step', 'plan_template', 'save_plan_template', 'set_plan_any_order', 'skip_plan_step', 'rebuild_today_plan']
+// Every table and rpc touched since localStorage was cleared, so a test can
+// prove a screen never loaded one (fixture:touched).
+const touch = name => {
+  const all = JSON.parse(localStorage.getItem('fixture:touched') || '[]')
+  if (!all.includes(name)) localStorage.setItem('fixture:touched', JSON.stringify([...all, name]))
+}
 const listeners = new Set()
 export const supabase = {
   auth: {
@@ -21,6 +36,24 @@ export const supabase = {
   },
   // Mirrors award_wallet() and wallet_summary() from scripts/setup_wallet.sql.
   rpc: async (name, args = {}) => {
+    touch(`rpc:${name}`)
+    if (name === 'is_family_account') return { data: !stranger }
+    // Mirrors the public branch of finish_free_choice() in scripts/free_choice.sql.
+    if (stranger && name === 'finish_free_choice') {
+      const profiles = JSON.parse(localStorage.getItem('fixture:profiles') || 'null') || initial
+      if (!profiles.some(p => p.id === args.p_profile_id && p.role === 'child') || !freeLesson(args.p_lesson_id)) return { error: { message: 'not available' } }
+      const receipts = JSON.parse(localStorage.getItem('fixture:free-receipts') || '{}')
+      if (args.p_attempt_id in receipts) return { data: receipts[args.p_attempt_id].repeat ? -1 : 0 }
+      const progress = JSON.parse(localStorage.getItem('fixture:user_progress') || '[]')
+      const repeat = progress.some(r => r.profile_id === args.p_profile_id && r.lesson_id === args.p_lesson_id && r.status === 'completed')
+        || Object.values(receipts).some(r => r.profile === args.p_profile_id && r.lesson === args.p_lesson_id)
+      receipts[args.p_attempt_id] = { profile: args.p_profile_id, lesson: args.p_lesson_id, repeat }
+      localStorage.setItem('fixture:free-receipts', JSON.stringify(receipts))
+      await supabase.from('user_progress').upsert({ profile_id: args.p_profile_id, user_id: user.id, lesson_id: args.p_lesson_id, status: 'completed' })
+      return { data: repeat ? -1 : 0 }
+    }
+    if (stranger && FAMILY_ONLY_RPCS.includes(name)) return { error: { message: 'not available' } }
+    if (stranger && name === 'wallet_summary') return { data: [] }
     const key = 'fixture:wallet_entries'
     const rows = JSON.parse(localStorage.getItem(key) || '[]')
     const today = profileId => rows.filter(r => r.profile_id === profileId && r.kind !== 'adjustment' && chicagoDate(new Date(r.created_at)) === chicagoDate()).reduce((sum, r) => sum + r.cents, 0)
@@ -61,10 +94,13 @@ export const supabase = {
     return { error: { message: `fixture: unknown rpc ${name}` } }
   },
   from(table) {
+    touch(table)
     if (table === 'work_items') return workItemsFrom()
+    if (stranger && ['courses', 'lessons'].includes(table)) return freeOnly(table)
     if (!['profiles','user_progress','player_state','quiz_results','course_assignments','flashcard_decks','flashcard_progress','wallet_entries'].includes(table)) return coursesBackend.from(table)
     const key = `fixture:${table}`
-    let rows = JSON.parse(localStorage.getItem(key) || 'null') || (table === 'profiles' ? initial : table === 'flashcard_decks' ? [{ id: 'deck-math', slug: 'math-facts' }] : [])
+    let rows = JSON.parse(localStorage.getItem(key) || 'null') || (table === 'profiles' ? initial : table === 'flashcard_decks' ? [{ id: 'deck-math', slug: 'math-facts' }]
+      : stranger && table === 'course_assignments' ? [{ profile_id: 'sam', course_id: 'kids' }, { profile_id: 'sam', course_id: 'math' }] : [])
     let filters = [], payload, single = false, remove = false
     const query = {
       select: () => query, order: () => query, limit: () => query,
@@ -94,4 +130,14 @@ export const supabase = {
       },
     }; return query
   },
+}
+
+// Row security for a public account: only free courses and their lessons.
+function freeOnly(table) {
+  const query = coursesBackend.from(table)
+  const then = query.then
+  const free = row => freeCourseIds.includes(table === 'courses' ? row.id : row.course_id)
+  query.then = (resolve, reject) => then(({ data, error }) => resolve({ error,
+    data: Array.isArray(data) ? data.filter(free) : data && free(data) ? data : null }), reject)
+  return query
 }

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useFamily } from '../hooks/useFamily'
 import { useProgress } from '../hooks/useProgress'
 import { useSkills } from '../hooks/useSkills'
-import { hasFreeChoice, isAssigned } from '../lib/courseAccess'
+import { isPlanned, isAssigned } from '../lib/courseAccess'
 import {
   chicagoDate, skillIndex, skillState, missingPrereqs, nextUp, isReviewDue, masteryProgress, ruleFor, pathOrder, SUBJECTS,
 } from '../lib/skills'
@@ -83,11 +83,11 @@ const ROW_SOON = 120
 const BUBBLE = 46
 
 export default function Path({ user }) {
-  const { active, assignments } = useFamily()
+  const { active, assignments, isFamily } = useFamily()
   const saved = useProgress()
   const skills = useSkills(active?.id)
   const today = chicagoDate()
-  const planned = active?.role === 'child' && !hasFreeChoice(active)
+  const planned = isPlanned(active, isFamily)
   const [picked, setPicked] = useState(() => sessionStorage.getItem('path-subject'))
   const [sheet, setSheet] = useState(null)
   const data = skills.data

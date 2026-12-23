@@ -25,7 +25,7 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
   const { playerState, recordQuizResult, spendCoins } = usePlayerState(user.id)
   const { active } = useFamily()
   const wallet = useWallet()
-  const freeFinish = useFreeChoiceFinish()
+  const freeFinish = useFreeChoiceFinish({ withCoins: false }) // the round banks its own coins
   const attempt = useRef(null)
   const skillsSent = useRef(false) // the first finished round only: a replay asks the same questions
   const finishRound = () => {

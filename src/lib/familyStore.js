@@ -29,11 +29,12 @@ export function createFamilyStore(client, user, storage) {
     async load() {
       publish({ loading: true, error: null })
       try {
-        const [{ data, error }, assigned] = await Promise.all([
+        const [{ data, error }, assigned, family] = await Promise.all([
           client.from('profiles').select('id,user_id,name,role,avatar_color,free_choice_profiles(profile_id)').eq('user_id', user.id).order('created_at'),
           client.from('course_assignments').select('profile_id,course_id'),
+          client.rpc('is_family_account'),
         ])
-        if (error || assigned.error) throw error || assigned.error
+        if (error || assigned.error || family.error || typeof family.data !== 'boolean') throw error || assigned.error || family.error || new Error('No family answer')
         const profiles = data || []
         const assignments = {}
         for (const row of assigned.data || []) (assignments[row.profile_id] ||= []).push(row.course_id)
@@ -45,7 +46,7 @@ export function createFamilyStore(client, user, storage) {
             ? profiles.find(p => p.id === legacyChild && p.role === 'child') || null
             : profiles.find(p => p.role === 'parent') || null
         const unlocked = active?.role === 'parent' || (saved == null && legacyChild == null)
-        publish({ profiles, assignments, active, unlocked, loading: false })
+        publish({ profiles, assignments, isFamily: family.data, active, unlocked, loading: false })
       } catch { publish({ loading: false, error: 'Could not load your family. Please try again.' }) }
     },
     async unlock(password) {

@@ -15,8 +15,9 @@ import FamilyProvider from './components/family/FamilyProvider'
 import PasswordSetup from './components/family/PasswordSetup'
 import ParentPage from './components/family/ParentPage'
 import WalletProvider from './components/wallet/WalletProvider'
+import { WalletContext } from './hooks/useWallet'
 import { useFamily } from './hooks/useFamily'
-import { hasFreeChoice } from './lib/courseAccess'
+import { isPlanned } from './lib/courseAccess'
 import { stop } from './lib/playbackStore'
 
 // Shell only: audio keeps playing after you leave the lesson page
@@ -25,8 +26,8 @@ const MiniPlayer = lazy(() => import('./components/audio/MiniPlayer'))
 const Printables = lazy(() => import('./pages/Printables'))
 
 function ParentPrint({ user, onSignOut }) {
-  const { unlocked } = useFamily()
-  if (!unlocked) return <ParentPage user={user} onSignOut={onSignOut} />
+  const { unlocked, isFamily } = useFamily()
+  if (!unlocked || !isFamily) return <ParentPage user={user} onSignOut={onSignOut} />
   return <Suspense fallback={<p role="status">Loading printables…</p>}><Printables /></Suspense>
 }
 
@@ -35,9 +36,18 @@ function NativeAudioSync({ userId }) {
   return retry ? <div role="alert" className="inline-notice">Your audio lesson is waiting to save. <button onClick={retry}>Retry save</button></div> : null
 }
 
+// A public account has no wallet: nothing on its screens loads wallet rows, and
+// a parent's finish pays nothing, as award() answers for any non-child.
+const NO_WALLET = { award: async () => null }
+function FamilyWallet({ userId, children }) {
+  const { isFamily } = useFamily()
+  if (!isFamily) return <WalletContext.Provider value={NO_WALLET}>{children}</WalletContext.Provider>
+  return <WalletProvider userId={userId}>{children}</WalletProvider>
+}
+
 function FamilyApp({ user, signOut }) {
-  const { active, loading, store } = useFamily()
-  const planned = active?.role === 'child' && !hasFreeChoice(active)
+  const { active, isFamily, loading, store } = useFamily()
+  const planned = isPlanned(active, isFamily)
   const handleSignOut = async () => {
     stop()
     const { error } = await signOut()
@@ -51,7 +61,7 @@ function FamilyApp({ user, signOut }) {
         <Route path="*" element={<ParentPage user={user} onSignOut={handleSignOut} />} />
       </Routes> :
       <ProgressProvider key={active.id} userId={user.id} profileId={active.id}>
-        <WalletProvider userId={user.id}>
+        <FamilyWallet userId={user.id}>
         <NativeAudioSync userId={user.id} />
         <Routes>
           <Route path="/parent" element={<ParentPage user={user} onSignOut={handleSignOut} />} />
@@ -63,7 +73,7 @@ function FamilyApp({ user, signOut }) {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         {isNativeShell && <Suspense fallback={null}><MiniPlayer /></Suspense>}
-        </WalletProvider>
+        </FamilyWallet>
       </ProgressProvider>}
   </BrowserRouter>
 }

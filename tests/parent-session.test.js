@@ -5,7 +5,7 @@ function fixture() {
   const rows = [{ id: 'parent', role: 'parent' }, { id: 'zinc', role: 'child' }]
   const memory = new Map()
   const storage = { getItem: key => memory.get(key) ?? null, setItem: (key, value) => memory.set(key, value) }
-  const client = { auth: { signInWithPassword: async ({ password }) => password === 'test-password' ? { data: { user: { id: 'family' } } } : { error: true } }, from: () => ({ select: () => ({ eq: () => ({ order: async () => ({ data: rows }) }) }) }) }
+  const client = { auth: { signInWithPassword: async ({ password }) => password === 'test-password' ? { data: { user: { id: 'family' } } } : { error: true } }, from: () => ({ select: () => ({ eq: () => ({ order: async () => ({ data: rows }) }) }) }), rpc: async () => ({ data: true }) }
   return { create: () => createFamilyStore(client, { id: 'family', email: 'parent@example.test' }, storage), storage }
 }
 test('an authenticated family session starts in parent mode without a second login', async () => {
