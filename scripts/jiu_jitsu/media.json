@@ -3,7 +3,8 @@
   "video": {
    "id": "SlPrqwwiaOY",
    "title": "Gracie Insider January 2007 Technique of Month - Americana",
-   "by": "Gracie Jiu-jitsu Academy"
+   "by": "Gracie Jiu-jitsu Academy",
+   "start": 20
   }
  },
  "armbar-guard": {
@@ -66,14 +67,6 @@
    "title": "Bridge Solo Drill",
    "by": "Absolute MMA St Kilda - Melbourne",
    "start": 9
-  }
- },
- "concept-elbows-in": {
-  "video": {
-   "id": "eX6JF1yY4tA",
-   "title": "Elbows Tight - Concepts of Jiu Jitsu - Haven BJJ",
-   "by": "Haven BJJ",
-   "start": 140
   }
  },
  "concept-posture": {
