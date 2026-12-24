@@ -21,6 +21,13 @@ it is open. Looking at Today never starts your child's plan: until your child
 opens the app it says **Not opened yet**. A free-choice child has a short card
 with their balance and what they earned money for today.
 
+To put today's plan in **Home Base**, open **School day** in Home Base and
+start the import from Home Scholar. Unlock **Parent** and choose whose plan
+to send. If your child just started the day, tap **Refresh**. You'll review
+the child's name, date, lesson labels, titles and progress in Home Base.
+Scores, answers and earnings stay in Home Scholar. Send a fresh copy when
+you want to update the day's progress.
+
 The other sections:
 
 - **This week**: the weekly summary.
