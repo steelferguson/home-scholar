@@ -186,7 +186,7 @@
   },
   {
    "title": "Like this",
-   "cue": "Turn onto your side, facing them. Frame their neck and hip with your forearms. Knees bent, feet ready. Now you can shrimp.",
+   "cue": "Turn onto your side, facing them. Frame on their collarbone and hip with your forearms, never the throat. Knees bent, feet ready. Now you can shrimp.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -350,7 +350,7 @@
     },
     {
      "at": "blue.lh",
-     "label": "Frame on their neck"
+     "label": "Frame on their collarbone"
     },
     {
      "at": "blue.rh",
@@ -411,7 +411,7 @@
   "q": "You are flat under side control like this. What do you change?",
   "a": [
    "Turn onto your side, facing them.",
-   "Forearm frames on their neck and hip.",
+   "Forearm frames on their collarbone and hip.",
    "Knees bent, ready to shrimp."
   ]
  },
