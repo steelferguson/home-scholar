@@ -3,14 +3,16 @@
   "video": {
    "id": "SlPrqwwiaOY",
    "title": "Gracie Insider January 2007 Technique of Month - Americana",
-   "by": "Gracie Jiu-jitsu Academy"
+   "by": "Gracie Jiu-jitsu Academy",
+   "start": 20
   }
  },
  "armbar-guard": {
   "video": {
    "id": "VRYCMYJOn4g",
    "title": "BJJ For Beginners: How To Do An Armbar From Closed Guard",
-   "by": "Alliance Jiu Jitsu | Knoxville TN"
+   "by": "Alliance Jiu Jitsu | Knoxville TN",
+   "start": 22
   },
   "photos": [
    {
@@ -21,11 +23,6 @@
   ]
  },
  "armbar-mount": {
-  "video": {
-   "id": "6W5eTSsM6EY",
-   "title": "BJJ For Beginners: How to Apply an Armbar from Mount Position",
-   "by": "Alliance Jiu Jitsu | Knoxville TN"
-  },
   "photos": [
    {
     "src": "/content/jiu-jitsu/photos/armbar-mount.jpg",
@@ -38,7 +35,8 @@
   "video": {
    "id": "BLhqDMqVQqo",
    "title": "Seated Break Fall by Deborah Gracie",
-   "by": "BJJ Fanatics"
+   "by": "BJJ Fanatics",
+   "start": 30
   },
   "photos": [
    {
@@ -52,7 +50,8 @@
   "video": {
    "id": "h2VYrm85l9A",
    "title": "BJJ Fundamentals: Back Escape by Stephen Whittier",
-   "by": "BJJ Fanatics"
+   "by": "BJJ Fanatics",
+   "start": 100
   }
  },
  "back-roll": {
@@ -66,22 +65,11 @@
   "video": {
    "id": "4O6-xLJNYQo",
    "title": "Bridge Solo Drill",
-   "by": "Absolute MMA St Kilda - Melbourne"
-  }
- },
- "concept-elbows-in": {
-  "video": {
-   "id": "eX6JF1yY4tA",
-   "title": "Elbows Tight - Concepts of Jiu Jitsu - Haven BJJ",
-   "by": "Haven BJJ"
+   "by": "Absolute MMA St Kilda - Melbourne",
+   "start": 9
   }
  },
  "concept-posture": {
-  "video": {
-   "id": "64hLZiKSrYI",
-   "title": "How to Stay Safe & Postured in Closed Guard",
-   "by": "fightTIPS"
-  },
   "photos": [
    {
     "src": "/content/jiu-jitsu/photos/closed-guard.jpg",
@@ -89,13 +77,6 @@
     "credit": "MartialArtsNomad.com, CC BY 2.0, via Wikimedia Commons"
    }
   ]
- },
- "cross-collar-choke": {
-  "video": {
-   "id": "Mo3sY5zqd8s",
-   "title": "Jiu-Jitsu Fundamentals | Collar Chokes from the Mount & Closed Guard",
-   "by": "Danny Fung"
-  }
  },
  "double-leg": {
   "video": {
@@ -108,14 +89,8 @@
   "video": {
    "id": "vNFawo7P-vo",
    "title": "Shrimp Elbow Escape from Mount - Brazilian Jiu-Jitsu for Kids",
-   "by": "Utopia Martial Arts"
-  }
- },
- "forward-roll": {
-  "video": {
-   "id": "MJYYgqxkl5Q",
-   "title": "The 3 Most Common Forward Shoulder Roll Mistakes",
-   "by": "Stephan Kesting"
+   "by": "Utopia Martial Arts",
+   "start": 20
   }
  },
  "grips-and-balance": {
@@ -128,11 +103,6 @@
   ]
  },
  "guard-break-posture": {
-  "video": {
-   "id": "KJ5zWkGROM0",
-   "title": "How to Break Posture in Closed Guard",
-   "by": "Stephan Kesting"
-  },
   "photos": [
    {
     "src": "/content/jiu-jitsu/photos/closed-guard-above.jpg",
@@ -145,7 +115,8 @@
   "video": {
    "id": "fsVX7eEe6oA",
    "title": "DCJJ - Breaking the closed guard on the knees",
-   "by": "Dimitri Chrisos Jiu Jitsu Academy"
+   "by": "Dimitri Chrisos Jiu Jitsu Academy",
+   "start": 40
   }
  },
  "guard-posture": {
@@ -170,11 +141,6 @@
   }
  },
  "headlock-escape": {
-  "video": {
-   "id": "BKTLVBKy2VM",
-   "title": "How to escape the Headlock using frames",
-   "by": "Eddie Kone Academy Of Jiu-Jitsu"
-  },
   "photos": [
    {
     "src": "/content/jiu-jitsu/photos/headlock.jpg",
@@ -183,26 +149,15 @@
    }
   ]
  },
- "hip-bump-sweep": {
-  "video": {
-   "id": "K8N70M96reo",
-   "title": "Hip Bump Sweep Tutorial | Powerful Closed Guard Sweep for BJJ Beginners",
-   "by": "Gracie Barra Jiu-jitsu"
-  }
- },
  "hip-throw": {
   "video": {
    "id": "SzvNadh7zMs",
    "title": "O Goshi Judo Throw Tutorial | Major Hip Throw | Yellow Belt Throw Lesson 1",
-   "by": "Kodokwai Judo Club"
+   "by": "Kodokwai Judo Club",
+   "start": 60
   }
  },
  "hold-mount": {
-  "video": {
-   "id": "uUwx477ZKjQ",
-   "title": "How To Not Lose The Mount In Brazilian Jiu Jitsu by Bernardo Faria",
-   "by": "Bernardo Faria BJJ Fanatics"
-  },
   "photos": [
    {
     "src": "/content/jiu-jitsu/photos/mount-above.jpg",
@@ -210,13 +165,6 @@
     "credit": "Kim Williams, U.S. Navy. Public domain (U.S. government work), via Wikimedia Commons"
    }
   ]
- },
- "hold-side-control": {
-  "video": {
-   "id": "S3K16FFJCBM",
-   "title": "Roger Gracie Shows How To Dominate With Side Control Fundamentals",
-   "by": "FloGrappling"
-  }
  },
  "kimura": {
   "video": {
@@ -243,7 +191,8 @@
   "video": {
    "id": "ivz28GEBB8k",
    "title": "How to do Osoto Gari",
-   "by": "Sampson Judo"
+   "by": "Sampson Judo",
+   "start": 38
   },
   "photos": [
    {
@@ -257,7 +206,8 @@
   "video": {
    "id": "YNhX_TOZUT8",
    "title": "Back control",
-   "by": "Absolute MMA St Kilda - Melbourne"
+   "by": "Absolute MMA St Kilda - Melbourne",
+   "start": 9
   },
   "photos": [
    {
@@ -268,11 +218,6 @@
   ]
  },
  "pos-closed-guard": {
-  "video": {
-   "id": "5F9DmyR1DrE",
-   "title": "BJJ FUNDAMENTALS - The Guard Position Explained for Beginners",
-   "by": "Gracie Barra Jiu-jitsu"
-  },
   "photos": [
    {
     "src": "/content/jiu-jitsu/photos/closed-guard.jpg",
@@ -291,11 +236,6 @@
   ]
  },
  "pos-knee-on-belly": {
-  "video": {
-   "id": "XdK0fI48r3I",
-   "title": "Knee on Belly Escape: 2 Ways Out",
-   "by": "ROYDEAN"
-  },
   "photos": [
    {
     "src": "/content/jiu-jitsu/photos/knee-on-belly.jpg",
@@ -308,7 +248,8 @@
   "video": {
    "id": "45kbVdNfIbI",
    "title": "Escaping The Mount",
-   "by": "Absolute MMA St Kilda - Melbourne"
+   "by": "Absolute MMA St Kilda - Melbourne",
+   "start": 20
   },
   "photos": [
    {
@@ -319,11 +260,6 @@
   ]
  },
  "pos-side-control": {
-  "video": {
-   "id": "CA1uP2THJdY",
-   "title": "Escaping Side Control",
-   "by": "Absolute MMA St Kilda - Melbourne"
-  },
   "photos": [
    {
     "src": "/content/jiu-jitsu/photos/side-control.jpg",
@@ -336,7 +272,8 @@
   "video": {
    "id": "_Q8zH2_-X9o",
    "title": "101 Turtle Position Fundamentals",
-   "by": "Drysdale Virtual BJJ Academy"
+   "by": "Drysdale Virtual BJJ Academy",
+   "start": 40
   },
   "photos": [
    {
@@ -346,19 +283,7 @@
    }
   ]
  },
- "pull-guard": {
-  "video": {
-   "id": "JDJYWBbzspQ",
-   "title": "BJJ for Beginners: How To Properly Pull Guard in Brazilian Jiu Jitsu (2020 Tutorial)",
-   "by": "Alliance Jiu Jitsu | Knoxville TN"
-  }
- },
  "rear-naked-choke": {
-  "video": {
-   "id": "N_rQ0kuir6E",
-   "title": "Seatbelt Control, Taking the Back, Rear Naked Choke",
-   "by": "MGInActionOnline"
-  },
   "photos": [
    {
     "src": "/content/jiu-jitsu/photos/rear-naked-choke.jpg",
@@ -371,14 +296,16 @@
   "video": {
    "id": "VIu4ByuOo3c",
    "title": "Gracie Barra Scottsdale: Scissor Sweep from Closed Guard - Week 1",
-   "by": "Gracie Barra Scottsdale"
+   "by": "Gracie Barra Scottsdale",
+   "start": 15
   }
  },
  "shrimp": {
   "video": {
    "id": "8hi3cpzU3KQ",
    "title": "Hip out Drill",
-   "by": "Absolute MMA St Kilda - Melbourne"
+   "by": "Absolute MMA St Kilda - Melbourne",
+   "start": 11
   }
  },
  "side-breakfall": {
@@ -395,25 +322,11 @@
    }
   ]
  },
- "side-control-escape": {
-  "video": {
-   "id": "-JdtL-dBP7k",
-   "title": "Gracie Insider April Technique of the Month",
-   "by": "Gracie Jiu-jitsu Academy"
-  }
- },
  "side-control-to-knees": {
   "video": {
    "id": "v7kmKKtBIpg",
    "title": "Side Control Escape - Underhook Go To Your Knees",
    "by": "Mark Mullen Bjj"
-  }
- },
- "side-to-mount": {
-  "video": {
-   "id": "aYZTcm5gUHo",
-   "title": "Side Control to Full Mount - Beginner's Guide | BJJ Basics & Fundamental Technique",
-   "by": "Gracie Barra Jiu-jitsu"
   }
  },
  "sprawl": {
@@ -434,22 +347,11 @@
   "video": {
    "id": "navVO2rtovY",
    "title": "BJJ Stance and Posture for Beginners | Jiu Jitsu Fundamentals",
-   "by": "Coach Nic G Jiu-Jitsu"
-  }
- },
- "standing-headlock-defense": {
-  "video": {
-   "id": "0oEZsfDU0tE",
-   "title": "Standing Headlock Defense to Rear Trip Takedown | Intro to Self Defense | Procel BJJ",
-   "by": "Procel Brazilian Jiu-Jitsu"
+   "by": "Coach Nic G Jiu-Jitsu",
+   "start": 15
   }
  },
  "take-the-back": {
-  "video": {
-   "id": "870SanfJTns",
-   "title": "Jiu Jitsu Basics - Back Take vs Turtle",
-   "by": "BJJ Fanatics"
-  },
   "photos": [
    {
     "src": "/content/jiu-jitsu/photos/back-mount-above.jpg",
@@ -458,26 +360,7 @@
    }
   ]
  },
- "tap": {
-  "video": {
-   "id": "vPXmHnB9nsY",
-   "title": "Applying Submissions and When to Tap",
-   "by": "Absolute MMA St Kilda - Melbourne"
-  }
- },
- "technical-standup": {
-  "video": {
-   "id": "Thp7ipnjyTI",
-   "title": "BJJ Self Defense Lesson 4: The Technical Standup",
-   "by": "Stephan Kesting"
-  }
- },
  "toreando-pass": {
-  "video": {
-   "id": "Bcdc55dVCw0",
-   "title": "Toreando Pass by Kyle Sleeman",
-   "by": "BJJ Fanatics"
-  },
   "photos": [
    {
     "src": "/content/jiu-jitsu/photos/toreando.jpg",
@@ -485,12 +368,5 @@
     "credit": "MartialArtsNomad.com, CC BY 2.0, via Wikimedia Commons"
    }
   ]
- },
- "trap-and-roll": {
-  "video": {
-   "id": "pDtpd1c2Bt0",
-   "title": "Trap and Roll with Ryron Gracie - Livingston County MI Level 1 GST",
-   "by": "Gracie Jiu-Jitsu Keego Harbor"
-  }
  }
 }
