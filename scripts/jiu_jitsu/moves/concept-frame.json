@@ -10,7 +10,7 @@
  "steps": [
   {
    "title": "Frame holds the space",
-   "cue": "Forearms against their neck and hip, elbows bent. Don't push them away. Just hold the space with your bones.",
+   "cue": "One forearm under their jaw, never on the throat. The other on their hip. Elbows bent. Don't push them away. Just hold the space with your bones.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -170,7 +170,7 @@
    "marks": [
     {
      "at": "blue.lh",
-     "label": "Frame on their neck"
+     "label": "Frame under their jaw"
     },
     {
      "at": "blue.rh",
