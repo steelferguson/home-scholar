@@ -329,9 +329,9 @@
       0.54
      ],
      "le": [
-      0.4,
-      -0.4,
-      0.3
+      0.1,
+      -0.2,
+      0.35
      ],
      "rh": [
       0.3,
@@ -347,7 +347,7 @@
    },
    "marks": [
     {
-     "at": "blue.lf",
+     "at": "blue.rf",
      "label": "This foot flat on the mat, tight against their side"
     },
     {
@@ -376,7 +376,7 @@
    ],
    "view": {
     "az": 0.0,
-    "el": 65
+    "el": 48
    },
    "zoom": {
     "at": [
