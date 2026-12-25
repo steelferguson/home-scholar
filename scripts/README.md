@@ -200,8 +200,9 @@ content first, so every `content_url` the seeds add already loads.
 41. `seed_communication_course.sql` - adult course (README: in progress)
 42. `seed_jiu_jitsu.sql` - Jiu Jitsu: White Belt, assigned to Rush (written by `scripts/jiu_jitsu/build.mjs`)
 43. `seed_guitar.sql` - Guitar: Chords, Songs and Theory, adult course (pages in `public/guitar`)
-44. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
-45. `setup_account_deletion.sql` - delete account; follow the four steps in its header first (it refuses to install while `family_accounts` is empty)
+44. `setup_guitar_songs.sql` - songs each person marked as learned in the guitar course
+45. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
+46. `setup_account_deletion.sql` - delete account; follow the four steps in its header first (it refuses to install while `family_accounts` is empty)
 
 ## B. A fresh database
 
@@ -266,8 +267,9 @@ content first, so every `content_url` the seeds add already loads.
 59. `seed_reddit_coding.sql`
 60. `seed_jiu_jitsu.sql` - needs the Rush profile to assign it
 61. `seed_guitar.sql`
-62. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
-63. `setup_account_deletion.sql` - needs the family account row from step 7
+62. `setup_guitar_songs.sql`
+63. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
+64. `setup_account_deletion.sql` - needs the family account row from step 7
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.
