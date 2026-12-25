@@ -473,6 +473,20 @@ BEGIN
   RETURN v_user;
 END $$;
 
+-- The daily plan is a family feature: once setup_public_access.sql has run, a
+-- child of any other account has none. Every plan function below that a
+-- signed-in account can call starts here. (Skills and check-ups, which free
+-- courses use, keep plan_child_user.)
+CREATE OR REPLACE FUNCTION public.plan_family_child_user(p_profile_id uuid)
+RETURNS uuid LANGUAGE plpgsql STABLE SET search_path = '' AS $$
+DECLARE v_user uuid := public.plan_child_user(p_profile_id);
+BEGIN
+  IF to_regclass('public.family_accounts') IS NOT NULL THEN
+    IF NOT public.is_family_account() THEN RAISE EXCEPTION 'not available'; END IF;
+  END IF;
+  RETURN v_user;
+END $$;
+
 DROP FUNCTION IF EXISTS public.daily_plan(uuid);
 CREATE FUNCTION public.daily_plan(p_profile_id uuid)
 RETURNS TABLE (school_day date, slot integer, kind text, label text, lesson_id uuid, slug text, course_title text,
@@ -483,7 +497,7 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 DECLARE
   today date := (now() AT TIME ZONE 'America/Chicago')::date;
 BEGIN
-  PERFORM public.plan_child_user(p_profile_id);
+  PERFORM public.plan_family_child_user(p_profile_id);
   PERFORM pg_advisory_xact_lock(hashtext(p_profile_id::text));
   IF NOT EXISTS (SELECT FROM public.child_daily_steps s WHERE s.profile_id = p_profile_id AND s.school_day = today) THEN
     PERFORM public.plan_build_steps(p_profile_id, today);
@@ -509,7 +523,7 @@ DECLARE
   amount integer;
   award_kind text;
 BEGIN
-  child_user := public.plan_child_user(p_profile_id);
+  child_user := public.plan_family_child_user(p_profile_id);
   PERFORM pg_advisory_xact_lock(hashtext(p_profile_id::text));
   IF p_day IS DISTINCT FROM (now() AT TIME ZONE 'America/Chicago')::date THEN RAISE EXCEPTION 'Open today’s plan'; END IF;
   SELECT * INTO step FROM public.child_daily_steps s
@@ -552,7 +566,7 @@ RETURNS TABLE (pos integer, kind text, config jsonb, paid boolean, label text, i
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 #variable_conflict use_column
 BEGIN
-  PERFORM public.plan_child_user(p_profile_id);
+  PERFORM public.plan_family_child_user(p_profile_id);
   RETURN QUERY SELECT t.pos, t.kind, t.config, t.paid, t.label, t.is_default,
     coalesce((SELECT cs.any_order FROM public.child_settings cs WHERE cs.profile_id = p_profile_id), false)
   FROM public.plan_template_rows(p_profile_id) t ORDER BY t.pos;
@@ -571,7 +585,7 @@ DECLARE
   v_paid boolean;
   v_label text;
 BEGIN
-  PERFORM public.plan_child_user(p_profile_id);
+  PERFORM public.plan_family_child_user(p_profile_id);
   PERFORM pg_advisory_xact_lock(hashtext(p_profile_id::text));
   IF p_slots IS NOT NULL AND jsonb_typeof(p_slots) <> 'array' THEN RAISE EXCEPTION 'Slots must be a list'; END IF;
   IF jsonb_array_length(coalesce(p_slots, '[]'::jsonb)) > 20 THEN RAISE EXCEPTION 'At most 20 slots'; END IF;
@@ -623,7 +637,7 @@ END $$;
 CREATE OR REPLACE FUNCTION public.set_plan_any_order(p_profile_id uuid, p_any_order boolean)
 RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 BEGIN
-  PERFORM public.plan_child_user(p_profile_id);
+  PERFORM public.plan_family_child_user(p_profile_id);
   INSERT INTO public.child_settings AS cs (profile_id, any_order) VALUES (p_profile_id, coalesce(p_any_order, false))
   ON CONFLICT (profile_id) DO UPDATE SET any_order = excluded.any_order, updated_at = now();
   RETURN coalesce(p_any_order, false);
@@ -637,7 +651,7 @@ DECLARE
   today date := (now() AT TIME ZONE 'America/Chicago')::date;
   changed integer;
 BEGIN
-  PERFORM public.plan_child_user(p_profile_id);
+  PERFORM public.plan_family_child_user(p_profile_id);
   PERFORM pg_advisory_xact_lock(hashtext(p_profile_id::text));
   IF NOT EXISTS (SELECT FROM public.child_daily_steps s WHERE s.profile_id = p_profile_id AND s.school_day = today) THEN
     PERFORM public.plan_build_steps(p_profile_id, today);
@@ -660,7 +674,7 @@ DECLARE
   today date := (now() AT TIME ZONE 'America/Chicago')::date;
   added integer;
 BEGIN
-  PERFORM public.plan_child_user(p_profile_id);
+  PERFORM public.plan_family_child_user(p_profile_id);
   PERFORM pg_advisory_xact_lock(hashtext(p_profile_id::text));
   DELETE FROM public.child_daily_steps s
   WHERE s.profile_id = p_profile_id AND s.school_day = today AND NOT s.completed AND NOT s.skipped;
@@ -678,6 +692,7 @@ REVOKE ALL ON FUNCTION public.default_plan_template(), public.plan_template_rows
   public.plan_slot_lesson(uuid, text, jsonb, date), public.plan_entry_courses(jsonb), public.plan_rotate_slugs(jsonb),
   public.plan_course_open(uuid, text, date, text),
   public.plan_next_lesson(uuid, uuid, date, text), public.plan_build_steps(uuid, date), public.plan_child_user(uuid),
+  public.plan_family_child_user(uuid),
   public.daily_plan(uuid), public.finish_daily_step(uuid, date, integer, uuid), public.plan_template(uuid),
   public.save_plan_template(uuid, jsonb), public.set_plan_any_order(uuid, boolean), public.skip_plan_step(uuid, integer, boolean),
   public.rebuild_today_plan(uuid), public.award_wallet(uuid, text, uuid)

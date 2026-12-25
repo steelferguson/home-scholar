@@ -60,7 +60,9 @@ _Last updated: 2026-12-24_
   `sections.js`), all behind the parent lock in `ParentPage.jsx`. Today shows
   each child's plan and a Needs you list (rules in `needs.js`); it reads
   `child_week_report()`, never `daily_plan()`, because that one builds the
-  child's day. The Guide section renders `docs/PARENT_GUIDE.md`.
+  child's day. The Guide section renders `docs/PARENT_GUIDE.md`. A public
+  account (not in `family_accounts`) gets only Family, Account and Support
+  (`sectionsFor()`); every other `/parent` URL lands on Family.
   Offline check: `node tests/profiles-serve.mjs` then `node tests/parent-shell-browser.mjs`.
 - **Jett's courses** (age 5, free choice): `easy-math` (addition 0-5, ten
   questions, counting dots on set 1), `spanish-easy` (colors, numbers, family,

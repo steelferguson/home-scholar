@@ -66,6 +66,10 @@ CREATE OR REPLACE FUNCTION public.child_word_taps(p_profile_id uuid, p_from date
 RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = '' AS $$
 BEGIN
   PERFORM public.plan_child_user(p_profile_id);
+  -- A parent-side read with lesson titles: a family feature, like the reports.
+  IF to_regclass('public.family_accounts') IS NOT NULL THEN
+    IF NOT public.is_family_account() THEN RAISE EXCEPTION 'not available'; END IF;
+  END IF;
   RETURN coalesce((SELECT jsonb_agg(to_jsonb(w) ORDER BY w.taps DESC, w.last_day DESC, w.word)
     FROM (
       SELECT t.word, (array_agg(t.meaning ORDER BY t.school_day DESC) FILTER (WHERE t.meaning IS NOT NULL))[1] AS meaning,

@@ -52,7 +52,7 @@ ON CONFLICT (course_id, lesson_number) DO UPDATE SET title = EXCLUDED.title, con
 INSERT INTO public.course_assignments (profile_id, course_id)
 SELECT p.id, c.id FROM public.profiles p
 JOIN public.courses c ON c.slug = 'jiu-jitsu'
-WHERE lower(trim(p.name)) = 'rush' AND p.role = 'child'
+WHERE lower(trim(p.name)) = 'rush' AND p.role = 'child' AND public.is_family_account(p.user_id)
 ON CONFLICT (profile_id, course_id) DO NOTHING;
 
 COMMIT;

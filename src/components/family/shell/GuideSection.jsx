@@ -3,6 +3,7 @@ import ReactMarkdown from 'react-markdown'
 import { Link } from 'react-router-dom'
 import source from '../../../../docs/PARENT_GUIDE.md?raw'
 import { parseGuide } from './guide'
+import HelpLinks from './HelpLinks'
 import { sectionPath } from './sections'
 
 const guide = parseGuide(source)
@@ -40,5 +41,6 @@ export default function GuideSection() {
     {guide.sections.map(section => <section key={section.id} className="pd-prose" aria-labelledby={section.id}>
       <h2 id={section.id}>{section.title}</h2><Blocks blocks={section.blocks} />
     </section>)}
+    <HelpLinks />
   </div>
 }

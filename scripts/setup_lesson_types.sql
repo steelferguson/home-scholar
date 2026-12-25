@@ -24,10 +24,15 @@ ALTER TABLE public.lessons ADD CONSTRAINT lessons_lesson_type_check
 -- second grade course assigned to the five year old would be both clutter and
 -- pay. A parent can still tick any course for any child on the parent page.
 -- Works before free_choice.sql has run (then every child follows a plan).
+-- Once setup_public_access.sql has run, only a family account's children
+-- (family_accounts) count: a public account never gets a second grade course.
 CREATE OR REPLACE FUNCTION public.is_planned_child(p_profile_id uuid)
 RETURNS boolean LANGUAGE plpgsql STABLE SET search_path = '' AS $$
 BEGIN
   IF NOT EXISTS (SELECT FROM public.profiles p WHERE p.id = p_profile_id AND p.role = 'child') THEN RETURN false; END IF;
+  IF to_regclass('public.family_accounts') IS NOT NULL THEN
+    IF NOT EXISTS (SELECT FROM public.profiles p WHERE p.id = p_profile_id AND public.is_family_account(p.user_id)) THEN RETURN false; END IF;
+  END IF;
   IF to_regclass('public.free_choice_profiles') IS NULL THEN RETURN true; END IF;
   RETURN NOT EXISTS (SELECT FROM public.free_choice_profiles f WHERE f.profile_id = p_profile_id);
 END $$;

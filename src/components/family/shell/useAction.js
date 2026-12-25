@@ -9,5 +9,5 @@ export function useAction() {
     try { await action() } catch (err) { setError(err.message || 'Please try again.') }
     finally { setBusy(false) }
   }
-  return { busy, error, run }
+  return { busy, error, run, setError }
 }

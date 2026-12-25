@@ -5,13 +5,14 @@ import { createProgressStore } from '../src/lib/progressStore.js'
 import { visibleCourses, isAssigned } from '../src/lib/courseAccess.js'
 
 const profiles = [{ id: 'zinc', user_id: 'family', name: 'Zinc', role: 'child' }, { id: 'rush', user_id: 'family', name: 'Rush', role: 'child' }, { id: 'parent', user_id: 'family', name: 'Parent', role: 'parent' }]
-function fixture(saved = 'zinc', assigned = [{ profile_id: 'zinc', course_id: 'spanish-kids' }]) {
+function fixture(saved = 'zinc', assigned = [{ profile_id: 'zinc', course_id: 'spanish-kids' }], family = { data: true }) {
   const memory = new Map([['home-scholar:child:family', saved]])
-  const storage = { getItem: key => memory.get(key), setItem: (key, value) => memory.set(key, value) }
+  const storage = { getItem: key => memory.get(key), setItem: (key, value) => memory.set(key, value), removeItem: key => memory.delete(key) }
   const assignments = [...assigned]
   const client = {
     auth: { signInWithPassword: async ({ password }) => password === 'test-parent-password' ? { data: { user: { id: 'family' } } } : { error: true } },
     from: table => table === 'course_assignments' ? assignmentsTable(assignments) : ({ select: () => ({ eq: () => ({ order: async () => ({ data: profiles }) }) }) }),
+    rpc: async name => name === 'is_family_account' ? family : { error: { message: `unknown rpc ${name}` } },
   }
   const create = () => createFamilyStore(client, { id: 'family', email: 'parent@example.test' }, storage)
   return { create, client, storage, assignments }
@@ -132,4 +133,67 @@ test('an assignments load failure keeps the family locked and visible as an erro
   const { create, client } = fixture(); const real = client.from
   client.from = table => table === 'course_assignments' ? { select: () => ({ then: resolve => Promise.resolve({ error: true }).then(resolve) }) } : real(table)
   const store = create(); await store.load(); assert.ok(store.getSnapshot().error); assert.equal(store.getSnapshot().active, null)
+})
+test('creating a child assigns the given courses; a failed assignment keeps the child', async () => {
+  const { create, client, assignments } = fixture('zinc', [])
+  const real = client.from
+  const inserted = []
+  client.from = table => table === 'profiles'
+    ? { ...real(table), insert: row => ({ select: () => ({ single: async () => { inserted.push(row); return { data: { id: 'sam', ...row } } } }) }) }
+    : real(table)
+  const store = create(); await store.load(); await store.unlock('test-parent-password')
+  await store.create('Sam', 'child', ['c1', 'c2'])
+  assert.equal(inserted.length, 1)
+  assert.deepEqual(assignments, [{ profile_id: 'sam', course_id: 'c1' }, { profile_id: 'sam', course_id: 'c2' }])
+  assert.deepEqual(store.getSnapshot().assignments.sam, ['c1', 'c2'])
+
+  const failing = fixture('zinc', []); const failingReal = failing.client.from; let writes = 0
+  failing.client.from = table => table === 'profiles'
+    ? { ...failingReal(table), insert: row => ({ select: () => ({ single: async () => ({ data: { id: 'ava', ...row } }) }) }) }
+    : table === 'course_assignments' && writes++ > 0
+      ? { insert: () => ({ then: resolve => Promise.resolve({ error: true }).then(resolve) }) }
+      : failingReal(table)
+  const other = failing.create(); await other.load(); await other.unlock('test-parent-password'); writes = 0
+  await assert.rejects(other.create('Ava', 'child', ['c1', 'c2']), { message: 'Added, but we could not add the courses. Tick them below.', childAdded: true })
+  assert.ok(other.getSnapshot().profiles.some(p => p.id === 'ava'))
+  assert.deepEqual(other.getSnapshot().assignments.ava, ['c1'])
+})
+test('the family flag loads with the profiles; a failed check is a load error, never a default', async () => {
+  for (const [answer, expected] of [[true, true], [false, false]]) {
+    const store = fixture('zinc', undefined, { data: answer }).create(); await store.load()
+    assert.equal(store.getSnapshot().isFamily, expected)
+    assert.equal(store.getSnapshot().error, null)
+  }
+  const failed = fixture('zinc', undefined, { error: { message: 'down' } }).create(); await failed.load()
+  assert.ok(failed.getSnapshot().error)
+  assert.equal(failed.getSnapshot().isFamily, undefined)
+  assert.equal(failed.getSnapshot().active, null)
+})
+test('deleting the account re-checks the password, then deletes, clears this account and signs out', async () => {
+  const { create, client, storage } = fixture('zinc', undefined, { data: false })
+  const calls = []
+  const rpc = client.rpc
+  client.rpc = async name => { calls.push(name); return name === 'delete_my_account' ? { data: null } : rpc(name) }
+  client.auth.signOut = async options => { calls.push(`signOut:${options?.scope}`); return {} }
+  storage.setItem('home-scholar:profile:family', 'parent')
+  const store = create(); await store.load(); await store.unlock('test-parent-password'); calls.length = 0
+  await assert.rejects(store.deleteAccount('wrong'), { message: 'Check your password and try again.' })
+  assert.deepEqual(calls, [], 'a wrong password calls nothing')
+  await store.deleteAccount('test-parent-password')
+  assert.deepEqual(calls, ['delete_my_account', 'signOut:local'])
+  assert.equal(storage.getItem('home-scholar:profile:family'), undefined)
+  assert.equal(storage.getItem('home-scholar:child:family'), undefined)
+})
+test('a failed delete keeps the account signed in and says so', async () => {
+  const { create, client, storage } = fixture('zinc', undefined, { data: false })
+  let signedOut = false
+  const rpc = client.rpc
+  client.rpc = async name => name === 'delete_my_account' ? { error: { message: 'Family accounts are removed by hand' } } : rpc(name)
+  client.auth.signOut = async () => { signedOut = true; return {} }
+  const store = create(); await store.load()
+  await assert.rejects(store.deleteAccount('test-parent-password'), { message: 'Parent sign-in required.' })
+  await store.unlock('test-parent-password')
+  await assert.rejects(store.deleteAccount('test-parent-password'), { message: 'We couldn’t delete your account. Please try again.' })
+  assert.equal(signedOut, false)
+  assert.equal(storage.getItem('home-scholar:child:family'), 'zinc')
 })

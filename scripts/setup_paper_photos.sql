@@ -177,11 +177,14 @@ BEGIN
       USING (bucket_id = 'paper-work' AND (storage.foldername(name))[1] IN
         (SELECT p.id::text FROM public.profiles p WHERE p.user_id = auth.uid())) $q$;
   EXECUTE 'DROP POLICY IF EXISTS paper_work_insert_own ON storage.objects';
+  -- Once setup_public_access.sql has run, only a family account may add a
+  -- photo: a public account's children never upload pictures.
   EXECUTE $q$
     CREATE POLICY paper_work_insert_own ON storage.objects FOR INSERT TO authenticated
       WITH CHECK (bucket_id = 'paper-work' AND name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}/[0-9]{1,15}(_thumb)?\.jpg$'
         AND (storage.foldername(name))[1] IN
-        (SELECT p.id::text FROM public.profiles p WHERE p.user_id = auth.uid())) $q$;
+        (SELECT p.id::text FROM public.profiles p WHERE p.user_id = auth.uid())$q$
+    || CASE WHEN to_regclass('public.family_accounts') IS NOT NULL THEN ' AND public.is_family_account()' ELSE '' END || ')';
   EXECUTE 'DROP POLICY IF EXISTS paper_work_delete_own ON storage.objects';
   EXECUTE $q$
     CREATE POLICY paper_work_delete_own ON storage.objects FOR DELETE TO authenticated

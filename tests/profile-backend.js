@@ -1,5 +1,5 @@
 // Offline browser fixture: all auth and data stay in this browser.
-import { supabase as coursesBackend } from './fixtures/supabase'
+import { supabase as coursesBackend, courses, lessons } from './fixtures/supabase'
 import { awardCents, chicagoDate } from '../src/lib/wallet'
 import { planRpc } from './fixtures/daily-plan'
 import { skillRpc } from './fixtures/skills'
@@ -8,8 +8,30 @@ import { reportRpc } from './fixtures/report'
 import { wordTapRpc } from './fixtures/word-taps'
 import { checkpointRpc } from './fixtures/checkpoint'
 import { photoRpc, photoStorage } from './fixtures/paper-photos'
-const user = { id: 'family', email: 'parent@example.test' }
-const initial = [{ id: 'zinc', free_choice_profiles: { profile_id: 'zinc' }, user_id: 'family', name: 'Zinc', role: 'child' }, { id: 'rush', user_id: 'family', name: 'Rush', role: 'child' }, { id: 'parent', user_id: 'family', name: 'Parent', role: 'parent' }]
+// localStorage fixture:account = "stranger" (then reload) signs in a public
+// account: one child, Sam, and only the free courses (setup_public_access.sql).
+// "newcomer" is a brand-new public account with no profiles yet.
+const account = localStorage.getItem('fixture:account')
+const stranger = account === 'stranger' || account === 'newcomer'
+const user = stranger ? { id: account, email: `${account}@example.test` } : { id: 'family', email: 'parent@example.test' }
+const initial = account === 'newcomer' ? []
+  : stranger ? [{ id: 'sam', user_id: 'stranger', name: 'Sam', role: 'child' }, { id: 'stranger-parent', user_id: 'stranger', name: 'Parent', role: 'parent' }]
+  : [{ id: 'zinc', free_choice_profiles: { profile_id: 'zinc' }, user_id: 'family', name: 'Zinc', role: 'child' }, { id: 'rush', user_id: 'family', name: 'Rush', role: 'child' }, { id: 'parent', user_id: 'family', name: 'Parent', role: 'parent' }]
+const FREE_SLUGS = ['math-facts', 'times-tables', 'easy-math', 'spanish-kids-1', 'spanish-easy']
+// The other three free courses, so a public account sees all five (titles from scripts/).
+if (stranger) courses.push(
+  { id: 'times-tables', slug: 'times-tables', title: 'Times Tables', audience: 'kids' },
+  { id: 'easy-math', slug: 'easy-math', title: 'Easy Math', audience: 'kids' },
+  { id: 'spanish-easy', slug: 'spanish-easy', title: 'Easy Spanish', audience: 'kids' })
+const freeCourseIds = courses.filter(c => FREE_SLUGS.includes(c.slug)).map(c => c.id)
+const freeLesson = id => lessons.some(l => l.id === id && freeCourseIds.includes(l.course_id))
+const FAMILY_ONLY_RPCS = ['award_wallet', 'child_word_taps', 'daily_plan', 'finish_daily_step', 'plan_template', 'save_plan_template', 'set_plan_any_order', 'skip_plan_step', 'rebuild_today_plan']
+// Every table and rpc touched since localStorage was cleared, so a test can
+// prove a screen never loaded one (fixture:touched).
+const touch = name => {
+  const all = JSON.parse(localStorage.getItem('fixture:touched') || '[]')
+  if (!all.includes(name)) localStorage.setItem('fixture:touched', JSON.stringify([...all, name]))
+}
 const listeners = new Set()
 export const supabase = {
   storage: photoStorage, // scripts/setup_paper_photos.sql
@@ -22,9 +44,35 @@ export const supabase = {
       return { data: { user, session: { user } } }
     },
     signOut: async () => { listeners.forEach(fn => fn('SIGNED_OUT', null)); return {} },
+    // Records each reset request in fixture:reset-emails; fixture:fail-reset makes the call reject like a network failure.
+    resetPasswordForEmail: async (email, options) => {
+      if (localStorage.getItem('fixture:fail-reset')) throw new TypeError('Failed to fetch')
+      localStorage.setItem('fixture:reset-emails', JSON.stringify([...JSON.parse(localStorage.getItem('fixture:reset-emails') || '[]'), [email, options]]))
+      return {}
+    },
   },
   // Mirrors award_wallet() and wallet_summary() from scripts/setup_wallet.sql.
   rpc: async (name, args = {}) => {
+    touch(`rpc:${name}`)
+    if (name === 'is_family_account') return { data: !stranger }
+    // Mirrors delete_my_account() in scripts/setup_account_deletion.sql.
+    if (name === 'delete_my_account') return stranger ? { data: null } : { error: { message: 'Family accounts are removed by hand' } }
+    // Mirrors the public branch of finish_free_choice() in scripts/free_choice.sql.
+    if (stranger && name === 'finish_free_choice') {
+      const profiles = JSON.parse(localStorage.getItem('fixture:profiles') || 'null') || initial
+      if (!profiles.some(p => p.id === args.p_profile_id && p.role === 'child') || !freeLesson(args.p_lesson_id)) return { error: { message: 'not available' } }
+      const receipts = JSON.parse(localStorage.getItem('fixture:free-receipts') || '{}')
+      if (args.p_attempt_id in receipts) return { data: receipts[args.p_attempt_id].repeat ? -1 : 0 }
+      const progress = JSON.parse(localStorage.getItem('fixture:user_progress') || '[]')
+      const repeat = progress.some(r => r.profile_id === args.p_profile_id && r.lesson_id === args.p_lesson_id && r.status === 'completed')
+        || Object.values(receipts).some(r => r.profile === args.p_profile_id && r.lesson === args.p_lesson_id)
+      receipts[args.p_attempt_id] = { profile: args.p_profile_id, lesson: args.p_lesson_id, repeat }
+      localStorage.setItem('fixture:free-receipts', JSON.stringify(receipts))
+      await supabase.from('user_progress').upsert({ profile_id: args.p_profile_id, user_id: user.id, lesson_id: args.p_lesson_id, status: 'completed' })
+      return { data: repeat ? -1 : 0 }
+    }
+    if (stranger && FAMILY_ONLY_RPCS.includes(name)) return { error: { message: 'not available' } }
+    if (stranger && name === 'wallet_summary') return { data: [] }
     const key = 'fixture:wallet_entries'
     const rows = JSON.parse(localStorage.getItem(key) || '[]')
     const today = profileId => rows.filter(r => r.profile_id === profileId && r.kind !== 'adjustment' && chicagoDate(new Date(r.created_at)) === chicagoDate()).reduce((sum, r) => sum + r.cents, 0)
@@ -86,10 +134,18 @@ export const supabase = {
     return { error: { message: `fixture: unknown rpc ${name}` } }
   },
   from(table) {
+    touch(table)
     if (table === 'work_items') return workItemsFrom()
+    // fixture:fail-courses makes a public account's courses query fail until removed.
+    if (stranger && table === 'courses' && localStorage.getItem('fixture:fail-courses')) {
+      const failed = { select: () => failed, order: () => failed, then: resolve => Promise.resolve({ data: null, error: { message: 'fixture: courses down' } }).then(resolve) }
+      return failed
+    }
+    if (stranger && ['courses', 'lessons'].includes(table)) return freeOnly(table)
     if (!['profiles','user_progress','player_state','quiz_results','course_assignments','flashcard_decks','flashcard_progress','wallet_entries'].includes(table)) return coursesBackend.from(table)
     const key = `fixture:${table}`
-    let rows = JSON.parse(localStorage.getItem(key) || 'null') || (table === 'profiles' ? initial : table === 'flashcard_decks' ? [{ id: 'deck-math', slug: 'math-facts' }] : [])
+    let rows = JSON.parse(localStorage.getItem(key) || 'null') || (table === 'profiles' ? initial : table === 'flashcard_decks' ? [{ id: 'deck-math', slug: 'math-facts' }]
+      : account === 'stranger' && table === 'course_assignments' ? [{ profile_id: 'sam', course_id: 'kids' }, { profile_id: 'sam', course_id: 'math' }] : [])
     let filters = [], payload, single = false, remove = false
     const query = {
       select: () => query, order: () => query, limit: () => query,
@@ -98,7 +154,7 @@ export const supabase = {
       insert: value => { payload = { id: crypto.randomUUID(), ...value }; return query },
       delete: () => { remove = true; return query },
       upsert: value => { payload = value; return query },
-      // flashcard_progress upserts a batch keyed by card; everything else is one row keyed by lesson.
+      // flashcard_progress upserts a batch keyed by card, course_assignments rows are keyed by course; everything else is one row keyed by lesson.
       then: resolve => {
         if (payload && table === 'wallet_entries') {
           const row = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...payload }
@@ -109,7 +165,8 @@ export const supabase = {
           rows = rows.filter(row => !filters.every(([k,v]) => row[k] === v)); localStorage.setItem(key, JSON.stringify(rows))
         } else if (payload) {
           for (const item of Array.isArray(payload) ? payload : [payload]) {
-            rows = rows.filter(row => !(row.profile_id === item.profile_id && (item.card_key ? row.card_key === item.card_key : row.lesson_id === item.lesson_id) && table !== 'profiles'))
+            rows = rows.filter(row => !(table !== 'profiles' && row.profile_id === item.profile_id
+              && (table === 'course_assignments' ? row.course_id === item.course_id : item.card_key ? row.card_key === item.card_key : row.lesson_id === item.lesson_id)))
             rows.push(item)
           }
           localStorage.setItem(key, JSON.stringify(rows))
@@ -119,4 +176,14 @@ export const supabase = {
       },
     }; return query
   },
+}
+
+// Row security for a public account: only free courses and their lessons.
+function freeOnly(table) {
+  const query = coursesBackend.from(table)
+  const then = query.then
+  const free = row => freeCourseIds.includes(table === 'courses' ? row.id : row.course_id)
+  query.then = (resolve, reject) => then(({ data, error }) => resolve({ error,
+    data: Array.isArray(data) ? data.filter(free) : data && free(data) ? data : null }), reject)
+  return query
 }

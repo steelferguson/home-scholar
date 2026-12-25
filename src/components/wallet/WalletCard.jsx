@@ -1,10 +1,27 @@
 import { useWallet } from '../../hooks/useWallet'
+import { useFamily } from '../../hooks/useFamily'
+import { usePlayerState } from '../../hooks/usePlayerState'
 import { formatCents, entryLabel } from '../../lib/wallet'
+import { ARCADE_GEM } from '../game/constants'
 
 // A child's money: balance, the daily goal bar, and the last few entries.
+// A child of a public account has no money: the card is their game gems (the coin means real money).
 export default function WalletCard({ profile }) {
+  const { isFamily } = useFamily()
+  if (profile?.role !== 'child') return null
+  return isFamily ? <FamilyWallet profile={profile} /> : <CoinCount profile={profile} />
+}
+
+function CoinCount({ profile }) {
+  const { playerState } = usePlayerState(profile.user_id)
+  return <section className="wallet-card" aria-label="My gems">
+    <div className="wallet-balance"><h2>My gems</h2><strong data-testid="coin-count">{playerState.coins} {ARCADE_GEM}</strong></div>
+  </section>
+}
+
+function FamilyWallet({ profile }) {
   const wallet = useWallet()
-  if (!wallet || profile?.role !== 'child') return null
+  if (!wallet) return null
   const { balance, earnedToday, cap } = wallet.summaryOf(profile.id)
   const recent = (wallet.entries[profile.id] || []).slice(0, 5)
   const full = earnedToday >= cap

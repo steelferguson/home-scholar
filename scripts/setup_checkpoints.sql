@@ -102,6 +102,10 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 #variable_conflict use_column
 BEGIN
   PERFORM public.plan_child_user(p_profile_id);
+  -- Check-up results are a family feature: no other account sees lesson titles here.
+  IF to_regclass('public.family_accounts') IS NOT NULL THEN
+    IF NOT public.is_family_account() THEN RAISE EXCEPTION 'not available'; END IF;
+  END IF;
   RETURN QUERY SELECT r.id, r.lesson_id, l.title, r.started_at, r.finished_at, r.outcome, r.applied, r.applied_at
   FROM public.checkpoint_runs r LEFT JOIN public.lessons l ON l.id = r.lesson_id
   WHERE r.profile_id = p_profile_id ORDER BY r.started_at DESC LIMIT 50;

@@ -8,7 +8,9 @@
 //   B. a fresh database: the whole list.
 // The lists are read from scripts/README.md, so the page and this test agree.
 // The two July profile scripts are not in this repo; a stand-in creates the
-// three tables the later scripts use from them.
+// three tables the later scripts use from them, with the live policies.
+// A second account (a stranger, not in family_accounts) with one child signs
+// up early and must end with no course assigned.
 // Usage: node tests/full-setup-db.mjs [/abs/path/package.json with @electric-sql/pglite]
 import { createRequire } from 'node:module'
 import { readFile, access } from 'node:fs/promises'
@@ -20,7 +22,7 @@ const { PGlite } = require('@electric-sql/pglite')
 const scriptUrl = file => new URL(`../scripts/${file}`, import.meta.url)
 const read = file => readFile(scriptUrl(file), 'utf8')
 const exists = file => access(scriptUrl(file)).then(() => true, () => false)
-const family = '00000000-0000-4000-8000-000000000001'
+const family = '00000000-0000-4000-8000-000000000001', stranger = '00000000-0000-4000-8000-000000000002'
 
 // ---- The lists in scripts/README.md ----
 const readme = await read('README.md')
@@ -60,6 +62,7 @@ for (const list of [runNow, fresh]) {
   for (const dep of ['daily_plan_v2.sql', 'setup_checkpoints.sql', 'seed_math_practice_2.sql', 'seed_grammar_writing_2.sql', 'seed_science_social_practice.sql',
     'seed_math_facts_2.sql', 'seed_math_ideas_2.sql', 'seed_enrichment.sql', ...list.map(x => x.file).filter(f => /^seed_reading/.test(f))]) assert.ok(at(list, dep) < at(list, 'setup_plan_order.sql'), dep)
   for (const dep of ['daily_plan_v2.sql', 'setup_skills.sql', 'setup_review.sql', 'setup_reading.sql']) assert.ok(at(list, dep) < at(list, 'setup_engagement.sql'), dep)
+  for (const s of list.filter(x => /^seed_/.test(x.file) && x.file !== 'seed_visual_lessons.sql')) assert.ok(at(list, 'setup_public_access.sql') < at(list, s.file), `setup_public_access.sql before ${s.file}`)
 }
 assert.ok(at(fresh, 'daily_plan.sql') < at(fresh, 'daily_plan_v2.sql'))
 assert.equal(at(runNow, 'daily_plan.sql'), -1, 'production never runs daily_plan.sql again')
@@ -71,22 +74,57 @@ async function start() {
   await db.exec(`CREATE SCHEMA auth; CREATE TABLE auth.users(id uuid PRIMARY KEY);
     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('test.uid', true), '')::uuid $$;
     CREATE ROLE authenticated; CREATE ROLE anon;
-    INSERT INTO auth.users VALUES ('${family}');`)
+    INSERT INTO auth.users VALUES ('${family}'),('${stranger}');`)
   return db
 }
 // Stand-in for the July scripts (branch profiles-flashcards-wip): the three
-// tables later scripts read, with the keys they rely on.
+// tables later scripts read, with the keys they rely on and the policies live
+// on production (read 2026-12-22). The assignment policies read profiles,
+// which migrate_child_profiles.sql makes here, so they are added after it.
 const july = db => db.exec(`
   CREATE TABLE IF NOT EXISTS public.course_assignments (profile_id uuid NOT NULL, course_id uuid NOT NULL REFERENCES public.courses(id) ON DELETE CASCADE,
     assigned_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (profile_id, course_id));
+  ALTER TABLE public.course_assignments ENABLE ROW LEVEL SECURITY;
   CREATE TABLE IF NOT EXISTS public.flashcard_decks (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), slug text UNIQUE NOT NULL, title text, description text,
     category text, card_count integer, sort_order integer);
+  ALTER TABLE public.flashcard_decks ENABLE ROW LEVEL SECURITY;
+  DO $$ BEGIN
+    IF NOT EXISTS (SELECT FROM pg_policies WHERE tablename = 'flashcard_decks') THEN
+      CREATE POLICY decks_public_read ON public.flashcard_decks FOR SELECT USING (true);
+    END IF;
+  END $$;
   CREATE TABLE IF NOT EXISTS public.flashcard_progress (profile_id uuid, deck_id uuid, card_key text, misses integer DEFAULT 0,
     PRIMARY KEY (profile_id, deck_id, card_key));`)
-const apply = async (db, file, log) => {
+const own = `profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid())`
+const julyAssignmentPolicies = db => db.exec(`DO $$ BEGIN
+  IF NOT EXISTS (SELECT FROM pg_policies WHERE tablename = 'course_assignments') THEN
+    CREATE POLICY assignments_select_own ON public.course_assignments FOR SELECT USING (${own});
+    CREATE POLICY assignments_insert_own ON public.course_assignments FOR INSERT WITH CHECK (${own});
+    CREATE POLICY assignments_delete_own ON public.course_assignments FOR DELETE USING (${own});
+  END IF;
+END $$;`)
+// Production ran the two kids seeds before setup_public_access.sql existed,
+// so its history replays them as they were then: every child, no family check.
+const FAMILY_ONLY = ' AND public.is_family_account(p.user_id)'
+const apply = async (db, file, log, { historic = false } = {}) => {
   if (JULY.includes(file)) { await july(db); log.push(file); return }
-  try { await db.exec(await read(file)) } catch (error) { throw new Error(`${file}: ${error.message}`) }
+  let sql = await read(file)
+  if (historic) sql = sql.replace(FAMILY_ONLY, '')
+  try { await db.exec(sql) } catch (error) { throw new Error(`${file}: ${error.message}`) }
+  if (file === 'migrate_child_profiles.sql') await julyAssignmentPolicies(db)
+  // Steel adds the family account straight after the script (its header).
+  if (file === 'setup_public_access.sql') await db.query(`INSERT INTO public.family_accounts(user_id) VALUES ($1) ON CONFLICT DO NOTHING`, [family])
   log.push(file)
+}
+// The stranger's child, as the open web sign-up made it (migrate_child_profiles.sql
+// gives every account its parent profile).
+const addStranger = db => db.query(`INSERT INTO profiles(user_id,name,role) SELECT $1,'Stranger kid','child'
+  WHERE NOT EXISTS (SELECT FROM profiles WHERE user_id = $1 AND role = 'child')`, [stranger])
+const strangerAssignments = async db => {
+  const [{ kids, n }] = await rows(db, `SELECT count(DISTINCT p.id)::int AS kids, count(a.course_id)::int AS n FROM profiles p
+    LEFT JOIN course_assignments a ON a.profile_id = p.id WHERE p.user_id = $1 AND p.role = 'child'`, [stranger])
+  assert.equal(kids, 1, 'the stranger has a child')
+  return n
 }
 const rows = async (db, q, args) => (await db.query(q, args)).rows
 const as = (db, uid) => db.exec(`SELECT set_config('test.uid', '${uid || ''}', false)`)
@@ -107,6 +145,10 @@ async function check(db, label) {
   assert.equal((await rows(db, `SELECT lesson_count FROM courses WHERE slug='math-ideas'`))[0].lesson_count, 52, `${label}: math-ideas lesson_count`)
   for (const [slug, n] of Object.entries(GRADE2).filter(([slug]) => slug !== 'math-facts'))
     assert.equal((await rows(db, `SELECT lesson_count FROM courses WHERE slug=$1`, [slug]))[0].lesson_count, n, `${label}: ${slug} lesson_count`)
+  // Tiers: the five free courses, everything else family (some are seeded after setup_public_access.sql).
+  assert.deepEqual((await rows(db, `SELECT slug FROM courses WHERE tier = 'free' ORDER BY slug`)).map(r => r.slug),
+    ['easy-math', 'math-facts', 'spanish-easy', 'spanish-kids-1', 'times-tables'], `${label}: the free courses`)
+  assert.equal((await rows(db, `SELECT count(*)::int AS n FROM courses WHERE tier <> 'free' AND tier <> 'family'`))[0].n, 0, `${label}: no paid course`)
   // Plan order: set for the listed lessons only (a course not seeded is skipped), and the kind check keeps investigation and paper.
   const seeded = new Set((await rows(db, 'SELECT slug FROM courses')).map(r => r.slug))
   const ordered = Object.entries(PLAN_ORDER).filter(([slug]) => seeded.has(slug)).reduce((n, [, table]) => n + Object.keys(table).length, 0)
@@ -203,8 +245,10 @@ async function today(db, id) {
           await addChild(db, 'Rush'); await addChild(db, 'Zinc')
         }
         await apply(db, file, log)
+        if (file === 'migrate_child_profiles.sql' && pass === 1) await addStranger(db)
       }
       await check(db, `fresh, pass ${pass}`)
+      assert.equal(await strangerAssignments(db), 0, `fresh, pass ${pass}: the stranger's child gets no course`)
     }
     assert.equal(log.length, fresh.length * 2 - 3)
     const rush = await profile(db, 'Rush')
@@ -234,9 +278,10 @@ async function today(db, id) {
     for (const file of alreadyRun) assert.ok(history.includes(file) || /^seed_/.test(file), `${file}: already-run list`)
     for (const file of history) {
       if (file === 'free_choice.sql') { await db.query(`INSERT INTO profiles(user_id,name,role) VALUES ($1,'Rush','child'),($1,'Zinc','child')`, [family]) }
-      await apply(db, file, log)
+      await apply(db, file, log, { historic: true })
     }
     for (const file of alreadyRun.filter(f => !history.includes(f))) await apply(db, file, log)
+    await addStranger(db)
     // The five-slot day under way: two Math Facts sets done.
     const rush = await profile(db, 'Rush')
     await as(db, family)
@@ -247,6 +292,7 @@ async function today(db, id) {
     for (const pass of [1, 2]) {
       for (const { file } of runNow) await apply(db, file, log)
       await check(db, `production, pass ${pass}`)
+      assert.equal(await strangerAssignments(db), 0, `production, pass ${pass}: the stranger's child gets no course`)
     }
     await as(db, family)
     const kept = await rows(db, 'SELECT * FROM daily_plan($1)', [rush])

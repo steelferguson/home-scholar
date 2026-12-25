@@ -20,6 +20,13 @@ try {
     INSERT INTO courses(id,slug,title,language_from,language_to) VALUES ('${course}','test','Test','en','es');
     INSERT INTO lessons(id,course_id,lesson_number,title) VALUES ('${lesson}','${course}',1,'One'),('${lesson2}','${course}',2,'Two');`)
   await db.exec(await read('migrate_child_profiles.sql'))
+  // The family line (setup_public_access.sql) with the July tables it needs;
+  // the test family is a family account, as Steel's is.
+  await db.exec(`CREATE ROLE anon;
+    CREATE TABLE public.course_assignments (profile_id uuid NOT NULL, course_id uuid NOT NULL REFERENCES public.courses(id) ON DELETE CASCADE, PRIMARY KEY (profile_id, course_id));
+    CREATE TABLE public.flashcard_decks (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), slug text UNIQUE NOT NULL, title text);`)
+  await db.exec(await read('setup_public_access.sql'))
+  await db.exec(`INSERT INTO public.family_accounts(user_id) VALUES ('${family}')`)
   const wallet = await read('setup_wallet.sql')
   await db.exec(wallet); await db.exec(wallet)
   const as = uid => db.exec(`SELECT set_config('test.uid', '${uid || ''}', false)`)
@@ -52,5 +59,13 @@ try {
   await as(other)
   await assert.rejects(award('practice', null), /not your child/, 'another family cannot award this child')
   assert.equal((await db.query(`SELECT count(*)::int AS n FROM wallet_summary()`)).rows[0].n, 0)
-  console.log('PASS: setup_wallet.sql applies twice; 10/5/10 cents, 50 cent cap, Chicago day reset, adjustments in balance not cap, reason required, child-only, family-scoped')
+
+  // A family child on free choice is still paid, with a wallet row.
+  await as(family)
+  const [zinc] = (await db.query(`INSERT INTO profiles(user_id,name) VALUES ($1,'Zinc') RETURNING id`, [family])).rows
+  await db.exec(await read('free_choice.sql'))
+  await db.exec(await read('daily_plan.sql')) // finish_free_choice reads the plan's steps
+  assert.equal((await db.query(`SELECT finish_free_choice($1,$2,$3) AS cents`, [zinc.id, lesson2, crypto.randomUUID()])).rows[0].cents, 10, 'family free choice pays 10')
+  assert.equal((await db.query(`SELECT count(*)::int AS n FROM wallet_entries WHERE profile_id=$1 AND cents=10 AND kind='lesson'`, [zinc.id])).rows[0].n, 1, 'with a wallet row')
+  console.log('PASS: setup_wallet.sql applies twice; 10/5/10 cents, 50 cent cap, Chicago day reset, adjustments in balance not cap, reason required, child-only, family-scoped; a family free-choice child is still paid')
 } finally { await db.close() }

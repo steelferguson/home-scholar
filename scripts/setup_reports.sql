@@ -81,6 +81,10 @@ DECLARE
   ev record;
 BEGIN
   PERFORM public.plan_child_user(p_profile_id);
+  -- Reports are a family feature: no other account sees lesson titles here.
+  IF to_regclass('public.family_accounts') IS NOT NULL THEN
+    IF NOT public.is_family_account() THEN RAISE EXCEPTION 'not available'; END IF;
+  END IF;
   v_start := coalesce(p_week_start, today);
   v_start := v_start - (extract(isodow FROM v_start)::integer - 1);
   v_end := v_start + 6;
@@ -329,6 +333,9 @@ DECLARE
   v_extra jsonb;
 BEGIN
   PERFORM public.plan_child_user(p_profile_id);
+  IF to_regclass('public.family_accounts') IS NOT NULL THEN
+    IF NOT public.is_family_account() THEN RAISE EXCEPTION 'not available'; END IF;
+  END IF;
   IF p_from IS NULL OR p_to IS NULL OR p_from > p_to THEN RAISE EXCEPTION 'Choose a start date on or before the end date'; END IF;
   IF p_to - p_from > 400 THEN RAISE EXCEPTION 'Choose at most 400 days'; END IF;
   IF has_skills THEN

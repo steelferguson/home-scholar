@@ -11,6 +11,28 @@ function yesterdayString() {
   return d.toDateString()
 }
 
+async function readPlayerState(userId, profileId) {
+  const { data, error } = await supabase
+    .from('player_state').select('*').eq('user_id', userId).eq('profile_id', profileId).maybeSingle()
+  if (error) throw new Error('Could not load coins. Please try again.')
+  return data || DEFAULT_STATE
+}
+
+async function writePlayerState(userId, profileId, updates) {
+  const { data, error } = await supabase
+    .from('player_state')
+    .upsert({ user_id: userId, profile_id: profileId, ...updates }, { onConflict: 'user_id,profile_id' })
+    .select()
+  if (error || !data?.[0]) throw new Error('Could not save coins. Please try again.')
+  return data[0]
+}
+
+// Coins for a finished lesson outside the quiz game (public children).
+export async function addCoins(userId, profileId, coins) {
+  const fresh = await readPlayerState(userId, profileId)
+  return writePlayerState(userId, profileId, { coins: fresh.coins + coins })
+}
+
 // Coins + daily streak for the kids' game loop (player_state table),
 // plus quiz round history (quiz_results table).
 //
@@ -30,20 +52,10 @@ export function usePlayerState(userId) {
     return () => { stale = true }
   }, [userId, profileId])
 
-  const fetchFresh = useCallback(async () => {
-    const { data, error } = await supabase
-      .from('player_state').select('*').eq('user_id', userId).eq('profile_id', profileId).maybeSingle()
-    if (error) throw new Error('Could not load coins. Please try again.')
-    return data || DEFAULT_STATE
-  }, [userId, profileId])
+  const fetchFresh = useCallback(() => readPlayerState(userId, profileId), [userId, profileId])
 
   const save = useCallback(async (updates) => {
-    const { data, error } = await supabase
-      .from('player_state')
-      .upsert({ user_id: userId, profile_id: profileId, ...updates }, { onConflict: 'user_id,profile_id' })
-      .select()
-    if (error || !data?.[0]) throw new Error('Could not save coins. Please try again.')
-    if (data?.[0]) setState(data[0])
+    setState(await writePlayerState(userId, profileId, updates))
   }, [userId, profileId])
 
   const recordQuizResult = useCallback(async (lessonId, correctCount, totalCount, coinsEarned) => {

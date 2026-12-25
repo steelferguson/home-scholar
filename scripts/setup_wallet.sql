@@ -23,10 +23,15 @@ DROP POLICY IF EXISTS wallet_select_own ON public.wallet_entries;
 CREATE POLICY wallet_select_own ON public.wallet_entries FOR SELECT
   USING (profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid()));
 -- Only adjustments may be written directly; awards go through award_wallet().
-DROP POLICY IF EXISTS wallet_insert_adjustment ON public.wallet_entries;
-CREATE POLICY wallet_insert_adjustment ON public.wallet_entries FOR INSERT
-  WITH CHECK (kind = 'adjustment' AND user_id = auth.uid()
-    AND profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid()));
+-- Once setup_public_access.sql has run, only a family account adjusts.
+DO $$
+BEGIN
+  DROP POLICY IF EXISTS wallet_insert_adjustment ON public.wallet_entries;
+  EXECUTE 'CREATE POLICY wallet_insert_adjustment ON public.wallet_entries FOR INSERT
+    WITH CHECK (kind = ''adjustment'' AND user_id = auth.uid()
+      AND profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid())'
+    || CASE WHEN to_regclass('public.family_accounts') IS NOT NULL THEN ' AND (SELECT public.is_family_account())' ELSE '' END || ')';
+END $$;
 
 CREATE OR REPLACE FUNCTION public.wallet_today(p_profile_id uuid)
 RETURNS int LANGUAGE sql STABLE AS $$
@@ -50,6 +55,9 @@ DECLARE
 BEGIN
   SELECT user_id INTO v_user FROM public.profiles WHERE id = p_profile_id AND role = 'child';
   IF v_user IS NULL OR v_user <> auth.uid() THEN RAISE EXCEPTION 'not your child profile'; END IF;
+  IF to_regclass('public.family_accounts') IS NOT NULL THEN
+    IF NOT public.is_family_account() THEN RAISE EXCEPTION 'not available'; END IF;
+  END IF;
   IF p_kind NOT IN ('lesson', 'practice') THEN RAISE EXCEPTION 'unknown award kind %', p_kind; END IF;
   -- One award at a time per profile so two tabs cannot both squeeze under the cap.
   PERFORM pg_advisory_xact_lock(hashtext(p_profile_id::text));
@@ -78,12 +86,18 @@ BEGIN
   END IF;
 END $$;
 
--- Balance and today's total for every child profile the caller owns.
+-- Balance and today's total for every child profile the caller owns. No rows
+-- for an account outside family_accounts (setup_public_access.sql).
 CREATE OR REPLACE FUNCTION public.wallet_summary()
 RETURNS TABLE (profile_id uuid, balance int, earned_today int, cap int)
-LANGUAGE sql STABLE AS $$
-  SELECT p.id, coalesce(sum(w.cents), 0)::int, public.wallet_today(p.id), 50
+LANGUAGE plpgsql STABLE AS $$
+#variable_conflict use_column
+BEGIN
+  IF to_regclass('public.family_accounts') IS NOT NULL THEN
+    IF NOT public.is_family_account() THEN RETURN; END IF;
+  END IF;
+  RETURN QUERY SELECT p.id, coalesce(sum(w.cents), 0)::int, public.wallet_today(p.id), 50
   FROM public.profiles p LEFT JOIN public.wallet_entries w ON w.profile_id = p.id
   WHERE p.user_id = auth.uid() AND p.role = 'child'
-  GROUP BY p.id
-$$;
+  GROUP BY p.id;
+END $$;

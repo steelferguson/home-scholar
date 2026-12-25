@@ -29,11 +29,12 @@ export function createFamilyStore(client, user, storage) {
     async load() {
       publish({ loading: true, error: null })
       try {
-        const [{ data, error }, assigned] = await Promise.all([
+        const [{ data, error }, assigned, family] = await Promise.all([
           client.from('profiles').select('id,user_id,name,role,avatar_color,free_choice_profiles(profile_id)').eq('user_id', user.id).order('created_at'),
           client.from('course_assignments').select('profile_id,course_id'),
+          client.rpc('is_family_account'),
         ])
-        if (error || assigned.error) throw error || assigned.error
+        if (error || assigned.error || family.error || typeof family.data !== 'boolean') throw error || assigned.error || family.error || new Error('No family answer')
         const profiles = data || []
         const assignments = {}
         for (const row of assigned.data || []) (assignments[row.profile_id] ||= []).push(row.course_id)
@@ -45,7 +46,7 @@ export function createFamilyStore(client, user, storage) {
             ? profiles.find(p => p.id === legacyChild && p.role === 'child') || null
             : profiles.find(p => p.role === 'parent') || null
         const unlocked = active?.role === 'parent' || (saved == null && legacyChild == null)
-        publish({ profiles, assignments, active, unlocked, loading: false })
+        publish({ profiles, assignments, isFamily: family.data, active, unlocked, loading: false })
       } catch { publish({ loading: false, error: 'Could not load your family. Please try again.' }) }
     },
     async unlock(password) {
@@ -67,7 +68,7 @@ export function createFamilyStore(client, user, storage) {
       storage.setItem(key, active.id)
       publish({ active, unlocked: active.role === 'parent' })
     },
-    async create(name, role = 'child') {
+    async create(name, role = 'child', courseIds = []) {
       if (!state.unlocked) throw new Error('Parent sign-in required.')
       if (!name.trim() || !['parent', 'child'].includes(role)) throw new Error('Enter a name.')
       const attempt = generation
@@ -75,6 +76,20 @@ export function createFamilyStore(client, user, storage) {
       if (error || !data) throw new Error('Could not add this profile. Please try again.')
       if (attempt === generation) publish({ profiles: [...state.profiles, data] })
       else await this.load()
+      try { for (const courseId of courseIds) await this.assign(data.id, courseId, true) }
+      catch { throw Object.assign(new Error('Added, but we could not add the courses. Tick them below.'), { childAdded: true }) }
+    },
+    // Public accounts only (the database refuses a family account).
+    async deleteAccount(password) {
+      if (!state.unlocked) throw new Error('Parent sign-in required.')
+      const { data, error } = await client.auth.signInWithPassword({ email: user.email, password })
+      if (error || data?.user?.id !== user.id) throw new Error('Check your password and try again.')
+      const deleted = await client.rpc('delete_my_account')
+      if (deleted.error) throw new Error('We couldn’t delete your account. Please try again.')
+      storage.removeItem(key)
+      storage.removeItem(childKey)
+      // The sessions went with the account, so only this device signs out.
+      await client.auth.signOut({ scope: 'local' })
     },
     async assign(profileId, courseId, assigned) {
       if (!state.unlocked) throw new Error('Parent sign-in required.')

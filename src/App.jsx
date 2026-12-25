@@ -15,8 +15,9 @@ import FamilyProvider from './components/family/FamilyProvider'
 import PasswordSetup from './components/family/PasswordSetup'
 import ParentPage from './components/family/ParentPage'
 import WalletProvider from './components/wallet/WalletProvider'
+import { WalletContext } from './hooks/useWallet'
 import { useFamily } from './hooks/useFamily'
-import { hasFreeChoice } from './lib/courseAccess'
+import { isPlanned } from './lib/courseAccess'
 import { stop } from './lib/playbackStore'
 import { useTapTicks } from './hooks/useFeedback'
 
@@ -28,10 +29,19 @@ function NativeAudioSync({ userId }) {
   return retry ? <div role="alert" className="inline-notice">Your audio lesson is waiting to save. <button onClick={retry}>Retry save</button></div> : null
 }
 
+// A public account has no wallet: nothing on its screens loads wallet rows, and
+// a parent's finish pays nothing, as award() answers for any non-child.
+const NO_WALLET = { award: async () => null }
+function FamilyWallet({ userId, children }) {
+  const { isFamily } = useFamily()
+  if (!isFamily) return <WalletContext.Provider value={NO_WALLET}>{children}</WalletContext.Provider>
+  return <WalletProvider userId={userId}>{children}</WalletProvider>
+}
+
 function FamilyApp({ user, signOut }) {
-  const { active, loading, store } = useFamily()
+  const { active, isFamily, loading, store } = useFamily()
   useTapTicks(active?.role === 'child')
-  const planned = active?.role === 'child' && !hasFreeChoice(active)
+  const planned = isPlanned(active, isFamily)
   const handleSignOut = async () => {
     stop()
     const { error } = await signOut()
@@ -40,28 +50,28 @@ function FamilyApp({ user, signOut }) {
   }
   if (loading) return <p role="status">Loading your family…</p>
   return <BrowserRouter>
-    {!active ? <WalletProvider userId={user.id}><ParentPage user={user} onSignOut={handleSignOut} /></WalletProvider> :
+    {!active ? <FamilyWallet userId={user.id}><ParentPage user={user} onSignOut={handleSignOut} /></FamilyWallet> :
       <ProgressProvider key={active.id} userId={user.id} profileId={active.id}>
-        <WalletProvider userId={user.id}>
+        <FamilyWallet userId={user.id}>
         <NativeAudioSync userId={user.id} />
         <Routes>
           <Route path="/parent/*" element={<ParentPage user={user} onSignOut={handleSignOut} />} />
           <Route path="/" element={planned ? <ChildPlan user={user} /> : <Dashboard user={user} />} />
-          <Route path="/path" element={<Path user={user} />} />
+          <Route path="/path" element={isFamily ? <Path user={user} /> : <Navigate to="/" replace />} />
           <Route path="/course/:slug" element={planned ? <ChildPlan user={user} /> : <Course user={user} />} />
           <Route path="/course/:slug/lesson/:number" element={planned ? <ChildPlan user={user} /> : <Lesson user={user} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         {isNativeShell && <Suspense fallback={null}><MiniPlayer /></Suspense>}
-        </WalletProvider>
+        </FamilyWallet>
       </ProgressProvider>}
   </BrowserRouter>
 }
 
 export default function App() {
-  const { user, loading, signInWithEmail, signUpWithEmail, signInWithGoogle, signOut, recoveryUserId, setRecoveryPassword, cancelRecovery } = useAuth()
+  const { user, loading, signInWithEmail, signUpWithEmail, signInWithGoogle, sendPasswordResetLink, signOut, recoveryUserId, setRecoveryPassword, cancelRecovery } = useAuth()
   if (loading) return <div className="login-page" role="status"><Brand large /><p>Opening your learning space…</p></div>
   if (recoveryUserId) return <PasswordSetup onSave={setRecoveryPassword} onCancel={cancelRecovery} />
-  if (!user) return <Login onEmailSignIn={signInWithEmail} onEmailSignUp={signUpWithEmail} onGoogleSignIn={signInWithGoogle} />
+  if (!user) return <Login onEmailSignIn={signInWithEmail} onEmailSignUp={signUpWithEmail} onGoogleSignIn={signInWithGoogle} onForgotPassword={sendPasswordResetLink} />
   return <FamilyProvider key={user.id} user={user}><FamilyApp user={user} signOut={signOut} /></FamilyProvider>
 }

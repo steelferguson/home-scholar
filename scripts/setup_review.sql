@@ -107,6 +107,10 @@ BEGIN
      WHERE r.id = p_response_id
        AND r.profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid());
     IF v_src.id IS NULL THEN RAISE EXCEPTION 'not your response'; END IF;
+    -- The review queue is a family feature: no other account gets a lesson title back.
+    IF to_regclass('public.family_accounts') IS NOT NULL THEN
+      IF NOT public.is_family_account() THEN RAISE EXCEPTION 'not available'; END IF;
+    END IF;
     INSERT INTO public.work_items (profile_id, lesson_id, kind, mode, title, body, source_id, reviewed_at, sticker, parent_note)
     VALUES (v_src.profile_id, v_src.lesson_id, 'short_response', 'typed', left(coalesce(v_src.title, 'Reading answer'), 200),
             left(v_src.response, 5000), v_src.id, now(), nullif(p_sticker, ''), nullif(trim(p_note), ''))

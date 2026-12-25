@@ -5,7 +5,9 @@ import { stop } from '../../../lib/playbackStore'
 import { useAction } from './useAction'
 import SoundSettings from './SoundSettings'
 
-export default function FamilySection({ onSignOut }) {
+// `adder` replaces the add-child form (a public account's PublicFamily passes
+// its own, or null for none).
+export default function FamilySection({ onSignOut, adder }) {
   const { profiles, store } = useFamily()
   const { busy, error, run } = useAction()
   const [name, setName] = useState('')
@@ -16,10 +18,10 @@ export default function FamilySection({ onSignOut }) {
     <div className="family-profiles">{profiles.map(profile => <button key={profile.id} disabled={busy} onClick={() => run(() => {
       stop(); store.select(profile.id); navigate('/', { replace: true })
     })}>{profile.name}<span>{profile.role === 'parent' ? 'Parent' : 'Child'}</span></button>)}</div>
-    <form className="login-form" onSubmit={event => { event.preventDefault(); run(async () => { await store.create(name); setName('') }) }}>
-      <label htmlFor="child-name">Add a child</label><input id="child-name" maxLength={60} required value={name} onChange={event => setName(event.target.value)} placeholder="Child’s name" />
+    {adder === undefined ? <form className="login-form" onSubmit={event => { event.preventDefault(); run(async () => { await store.create(name); setName('') }) }}>
+      <label htmlFor="child-name">Nickname</label><input id="child-name" maxLength={60} required value={name} onChange={event => setName(event.target.value)} />
       <button disabled={busy}>Add child</button>
-    </form>
+    </form> : adder}
     {!profiles.some(p => p.role === 'parent') && <button disabled={busy} onClick={() => run(() => store.create('Parent', 'parent'))}>Create parent profile</button>}
     <SoundSettings />
     <button className="quiet-button" disabled={busy} onClick={() => run(async () => { if (!store.getSnapshot().unlocked) throw new Error('Parent sign-in required.'); await onSignOut() })}>Sign out of family account</button>

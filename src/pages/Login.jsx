@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { isNativeShell } from '../lib/nativeBridge'
 import Brand from '../components/Brand'
 
-export default function Login({ onEmailSignIn, onEmailSignUp, onGoogleSignIn }) {
+export default function Login({ onEmailSignIn, onEmailSignUp, onGoogleSignIn, onForgotPassword }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [isSignUp, setIsSignUp] = useState(false)
@@ -22,6 +22,19 @@ export default function Login({ onEmailSignIn, onEmailSignUp, onGoogleSignIn }) 
       if (error) setError(error.message)
       else if (isSignUp && !data?.session) setNotice('Check your email to confirm your account, then sign in.')
     } catch { setError('We couldn’t connect. Please try again.') }
+    finally { setLoading(false) }
+  }
+
+  // Same setup link and recovery screen as the locked parent page; the reply never says whether the account exists.
+  const handleForgotPassword = async () => {
+    setError(null)
+    setNotice(null)
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError('Enter your email first.')
+    setLoading(true)
+    try {
+      await onForgotPassword(email.trim())
+      setNotice('If that email has an account, we sent a link to reset your password.')
+    } catch { setError('We couldn’t send the link. Please try again.') }
     finally { setLoading(false) }
   }
 
@@ -57,6 +70,7 @@ export default function Login({ onEmailSignIn, onEmailSignUp, onGoogleSignIn }) 
               required
               minLength={6}
             />
+            {!isSignUp && <button type="button" onClick={handleForgotPassword} disabled={loading} className="mt-2 text-sm text-blue-600 hover:underline">Forgot password?</button>}
           </div>
 
           {error && <p role="alert" className="text-red-600 text-sm">{error}</p>}
@@ -69,6 +83,7 @@ export default function Login({ onEmailSignIn, onEmailSignUp, onGoogleSignIn }) 
           >
             {loading ? 'One moment…' : isSignUp ? 'Sign Up' : 'Sign In'}
           </button>
+          {isSignUp && <p className="text-center text-sm text-gray-500">By creating an account you agree to our <a href="/privacy.html" className="text-blue-600 hover:underline">Privacy Policy</a>.</p>}
 
           {/* Google refuses OAuth from an embedded webview
               (disallowed_useragent), so the shell is email/password only */}

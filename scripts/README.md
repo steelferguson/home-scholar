@@ -26,6 +26,16 @@ later script). Everything else is safe to re-run.
   and `setup_reading.sql` also touch the check, but only to widen it: once
   `setup_lesson_types.sql` has run they leave it alone, so they can be
   re-run.
+- **`setup_public_access.sql`, then at once the family account row.** The
+  script draws the line between the family (rows in `family_accounts`) and
+  everyone else, who see only the five free courses; it adds nobody, so
+  until the one-line insert in its header runs, the family sees only the free
+  courses too. It needs `courses`, `lessons`, `profiles` and the July tables,
+  and it comes before `seed_kids_course_assignments.sql`, `seed_math_facts.sql`
+  and every second grade seed, which assign courses to family children only
+  (`is_family_account()`, and `is_planned_child()` once the table exists).
+  On production it comes right after `setup_lesson_types.sql`; on a fresh
+  database right after `migrate_child_profiles.sql`.
 - **`seed_math_ideas_2.sql` after `seed_math_ideas.sql`.** Re-running the first
   puts `lesson_count` back to 17; run the second again after it.
 - **`seed_reading.sql` to `seed_reading_6.sql` in number order, then
@@ -64,7 +74,20 @@ later script). Everything else is safe to re-run.
   with versions that also know the semester dates.
 - **`free_choice.sql` needs the family's profiles** (Rush and Zinc) to exist
   the first time, and `seed_jett_courses.sql` needs Rush. On a fresh database,
-  sign in and add the children on the parent page before running them.
+  sign in and add the children on the parent page before running them. Once
+  `setup_public_access.sql` has run, both look for those names in family
+  accounts only.
+- **`setup_wallet.sql` after `setup_public_access.sql`.** The wallet
+  adjustment policy is written when `setup_wallet.sql` runs: run after it,
+  only a family account can adjust a wallet. The functions in
+  `setup_wallet.sql`, `free_choice.sql` and `daily_plan_v2.sql` look for
+  `family_accounts` each time they are called (a public account gets no
+  wallet, no pay and no daily plan), so for them the order does not matter.
+  The same holds for the reports (`child_week_report`, `child_records` in
+  `setup_reports.sql`), check-up results (`checkpoint_runs_for` in
+  `setup_checkpoints.sql`) and short-response review
+  (`review_short_response` in `setup_review.sql`): not available to a public
+  account. Their positions above are unchanged.
 
 ## Production already runs `daily_plan_v2.sql`: the round 4 change
 
@@ -88,7 +111,8 @@ one. `plan_build_steps()` and `plan_next_lesson()` did not change.
 
 ## Who gets the second grade courses
 
-The second grade seeds assign their courses to every child profile **on a
+The second grade seeds assign their courses to every child profile of a
+family account (`family_accounts`, `setup_public_access.sql`) **on a
 daily plan**, that is, not on free choice (`is_planned_child()` in
 `setup_lesson_types.sql`, the same line the app draws in
 `src/lib/courseAccess.js`). A free-choice child (Jett, 5, and Zinc) sees every
@@ -135,44 +159,49 @@ content first, so every `content_url` the seeds add already loads.
 
 1. `setup_fact_speed.sql` - fact speed columns (if not run yet)
 2. `setup_lesson_types.sql` - full lesson type check, `is_planned_child()`
-3. `setup_reading.sql` - reading responses
-4. `daily_plan_v2.sql` - configurable plan; keeps today's five-slot day
-5. `setup_skills.sql` - skill progress, the Review slot
-6. `setup_checkpoints.sql` - check-ups, placement, reading start
-7. `setup_review.sql` - parent review queue
-8. `setup_review_rating.sql` - parent rating of reviewed work feeds mastery
-9. `setup_investigation_log.sql` - science log work items
-10. `setup_paper_photos.sql` - photos of paper work: private storage bucket, `paper` work items
-11. `setup_engagement.sql` - streaks, weekly quest, reading log, fluency
-12. `setup_reports.sql` - reports, child settings, screen time
-13. `setup_semester.sql` - semester dates for the Progress section (after `setup_reports.sql`)
-14. `setup_word_taps.sql` - words he tapped to hear
-15. `setup_cog.sql` - Mind Quest progress
-16. `seed_math_facts_2.sql`
-17. `seed_math_ideas.sql`
-18. `seed_math_ideas_2.sql`
-19. `seed_math_practice.sql`
-20. `seed_math_practice_2.sql` - math practice 51 to 85
-21. `seed_reading.sql`
-22. `seed_reading_2.sql`
-23. `seed_reading_3.sql`
-24. `seed_reading_4.sql`
-25. `seed_reading_5.sql`
-26. `seed_reading_6.sql` - passages 91 to 120
-27. `seed_reading_skills.sql` - Reading Detective
-28. `seed_reading_stories.sql` - Chapter Stories
-29. `seed_word_work.sql`
-30. `seed_grammar_writing.sql`
-31. `seed_grammar_writing_2.sql` - grammar 19 to 36, writing 37 to 42, Grammar Ideas
-32. `seed_science.sql`
-33. `seed_social.sql`
-34. `seed_science_social_practice.sql` - Science Practice, Social Studies Practice
-35. `seed_enrichment.sql`
-36. `seed_checkups.sql`
-37. `setup_plan_order.sql` - where appended lessons come in the plan
-38. `seed_communication_course.sql` - adult course (README: in progress)
-39. `seed_jiu_jitsu.sql` - Jiu Jitsu: White Belt, assigned to Rush (written by `scripts/jiu_jitsu/build.mjs`)
-40. `seed_guitar.sql` - Guitar: Chords, Songs and Theory, adult course (pages in `public/guitar`)
+3. `setup_public_access.sql` - free and family courses; then add the family account (its header)
+4. `setup_wallet.sql` - again: no wallet for an account outside the family
+5. `free_choice.sql` - again: public children finish free lessons with no pay
+6. `setup_reading.sql` - reading responses
+7. `daily_plan_v2.sql` - configurable plan; keeps today's five-slot day
+8. `setup_skills.sql` - skill progress, the Review slot
+9. `setup_checkpoints.sql` - check-ups, placement, reading start
+10. `setup_review.sql` - parent review queue
+11. `setup_review_rating.sql` - parent rating of reviewed work feeds mastery
+12. `setup_investigation_log.sql` - science log work items
+13. `setup_paper_photos.sql` - photos of paper work: private storage bucket, `paper` work items
+14. `setup_engagement.sql` - streaks, weekly quest, reading log, fluency
+15. `setup_reports.sql` - reports, child settings, screen time
+16. `setup_semester.sql` - semester dates for the Progress section (after `setup_reports.sql`)
+17. `setup_word_taps.sql` - words he tapped to hear
+18. `setup_cog.sql` - Mind Quest progress
+19. `seed_math_facts_2.sql`
+20. `seed_math_ideas.sql`
+21. `seed_math_ideas_2.sql`
+22. `seed_math_practice.sql`
+23. `seed_math_practice_2.sql` - math practice 51 to 85
+24. `seed_reading.sql`
+25. `seed_reading_2.sql`
+26. `seed_reading_3.sql`
+27. `seed_reading_4.sql`
+28. `seed_reading_5.sql`
+29. `seed_reading_6.sql` - passages 91 to 120
+30. `seed_reading_skills.sql` - Reading Detective
+31. `seed_reading_stories.sql` - Chapter Stories
+32. `seed_word_work.sql`
+33. `seed_grammar_writing.sql`
+34. `seed_grammar_writing_2.sql` - grammar 19 to 36, writing 37 to 42, Grammar Ideas
+35. `seed_science.sql`
+36. `seed_social.sql`
+37. `seed_science_social_practice.sql` - Science Practice, Social Studies Practice
+38. `seed_enrichment.sql`
+39. `seed_checkups.sql`
+40. `setup_plan_order.sql` - where appended lessons come in the plan
+41. `seed_communication_course.sql` - adult course (README: in progress)
+42. `seed_jiu_jitsu.sql` - Jiu Jitsu: White Belt, assigned to Rush (written by `scripts/jiu_jitsu/build.mjs`)
+43. `seed_guitar.sql` - Guitar: Chords, Songs and Theory, adult course (pages in `public/guitar`)
+44. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
+45. `setup_account_deletion.sql` - delete account; follow the four steps in its header first (it refuses to install while `family_accounts` is empty)
 
 ## B. A fresh database
 
@@ -182,60 +211,63 @@ content first, so every `content_url` the seeds add already loads.
 4. `setup_profiles.sql` (not in this repo) - July script, branch `profiles-flashcards-wip`
 5. `setup_learning_plans.sql` (not in this repo) - July script, same branch
 6. `migrate_child_profiles.sql` - family profiles
-7. `seed_kids_course_assignments.sql`
-8. `seed_math_facts.sql`
-9. `setup_wallet.sql`
-10. `free_choice.sql` - needs the Rush and Zinc profiles
-11. `seed_jett_courses.sql` - needs the Rush profile
-12. `daily_plan.sql` (run once) - never again after `daily_plan_v2.sql`
-13. `setup_fact_speed.sql`
-14. `setup_lesson_types.sql`
-15. `setup_reading.sql`
-16. `daily_plan_v2.sql`
-17. `setup_skills.sql`
-18. `setup_checkpoints.sql`
-19. `setup_review.sql`
-20. `setup_review_rating.sql`
-21. `setup_investigation_log.sql`
-22. `setup_paper_photos.sql`
-23. `setup_engagement.sql`
-24. `setup_reports.sql`
-25. `setup_semester.sql`
-26. `setup_word_taps.sql`
-27. `setup_cog.sql`
-28. `seed_math_facts_2.sql`
-29. `seed_math_ideas.sql`
-30. `seed_math_ideas_2.sql`
-31. `seed_math_practice.sql`
-32. `seed_math_practice_2.sql`
-33. `seed_reading.sql`
-34. `seed_reading_2.sql`
-35. `seed_reading_3.sql`
-36. `seed_reading_4.sql`
-37. `seed_reading_5.sql`
-38. `seed_reading_6.sql`
-39. `seed_reading_skills.sql`
-40. `seed_reading_stories.sql`
-41. `seed_word_work.sql`
-42. `seed_grammar_writing.sql`
-43. `seed_grammar_writing_2.sql`
-44. `seed_science.sql`
-45. `seed_social.sql`
-46. `seed_science_social_practice.sql`
-47. `seed_enrichment.sql`
-48. `seed_checkups.sql`
-49. `setup_plan_order.sql`
-50. `seed_communication_course.sql`
-51. `seed_ai_systems_design.sql`
-52. `seed_coding_with_ai.sql`
-53. `seed_llm_training_scale.sql`
-54. `seed_mle_coding_refresh.sql`
-55. `seed_pipeline_craft.sql`
-56. `seed_practical_python.sql`
-57. `seed_pytorch_speedrun.sql`
-58. `seed_reddit_coding.sql`
-59. `seed_jiu_jitsu.sql` - needs the Rush profile to assign it
-60. `seed_guitar.sql`
+7. `setup_public_access.sql` - free and family courses; then add the family account (its header)
+8. `seed_kids_course_assignments.sql`
+9. `seed_math_facts.sql`
+10. `setup_wallet.sql`
+11. `free_choice.sql` - needs the Rush and Zinc profiles
+12. `seed_jett_courses.sql` - needs the Rush profile
+13. `daily_plan.sql` (run once) - never again after `daily_plan_v2.sql`
+14. `setup_fact_speed.sql`
+15. `setup_lesson_types.sql`
+16. `setup_reading.sql`
+17. `daily_plan_v2.sql`
+18. `setup_skills.sql`
+19. `setup_checkpoints.sql`
+20. `setup_review.sql`
+21. `setup_review_rating.sql`
+22. `setup_investigation_log.sql`
+23. `setup_paper_photos.sql`
+24. `setup_engagement.sql`
+25. `setup_reports.sql`
+26. `setup_semester.sql`
+27. `setup_word_taps.sql`
+28. `setup_cog.sql`
+29. `seed_math_facts_2.sql`
+30. `seed_math_ideas.sql`
+31. `seed_math_ideas_2.sql`
+32. `seed_math_practice.sql`
+33. `seed_math_practice_2.sql`
+34. `seed_reading.sql`
+35. `seed_reading_2.sql`
+36. `seed_reading_3.sql`
+37. `seed_reading_4.sql`
+38. `seed_reading_5.sql`
+39. `seed_reading_6.sql`
+40. `seed_reading_skills.sql`
+41. `seed_reading_stories.sql`
+42. `seed_word_work.sql`
+43. `seed_grammar_writing.sql`
+44. `seed_grammar_writing_2.sql`
+45. `seed_science.sql`
+46. `seed_social.sql`
+47. `seed_science_social_practice.sql`
+48. `seed_enrichment.sql`
+49. `seed_checkups.sql`
+50. `setup_plan_order.sql`
+51. `seed_communication_course.sql`
+52. `seed_ai_systems_design.sql`
+53. `seed_coding_with_ai.sql`
+54. `seed_llm_training_scale.sql`
+55. `seed_mle_coding_refresh.sql`
+56. `seed_pipeline_craft.sql`
+57. `seed_practical_python.sql`
+58. `seed_pytorch_speedrun.sql`
+59. `seed_reddit_coding.sql`
+60. `seed_jiu_jitsu.sql` - needs the Rush profile to assign it
+61. `seed_guitar.sql`
+62. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
+63. `setup_account_deletion.sql` - needs the family account row from step 7
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.

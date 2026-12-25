@@ -1,12 +1,12 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
 import { useFamily } from '../../../hooks/useFamily'
-import { hasFreeChoice } from '../../../lib/courseAccess'
+import { isPlanned } from '../../../lib/courseAccess'
 import { stop } from '../../../lib/playbackStore'
 import { supabase } from '../../../supabaseClient'
 import Brand from '../../Brand'
 import SectionBoundary from './SectionBoundary'
-import { SECTIONS, chosenChild, sectionFor, sectionPath } from './sections'
+import { chosenChild, sectionFor, sectionPath, sectionsFor } from './sections'
 import './shell.css'
 
 const TodayView = lazy(() => import('./TodayView'))
@@ -22,18 +22,22 @@ const MoneySection = lazy(() => import('./MoneySection'))
 const Printables = lazy(() => import('../../../pages/Printables'))
 const FamilySection = lazy(() => import('./FamilySection'))
 const GuideSection = lazy(() => import('./GuideSection'))
+const PublicFamily = lazy(() => import('./PublicFamily'))
+const AccountSection = lazy(() => import('./AccountSection'))
+const HelpLinks = lazy(() => import('./HelpLinks'))
 
 // Everything behind the parent lock (ParentPage renders it only while
 // unlocked): header, section nav, and the section the URL names.
 export default function ParentShell({ onSignOut }) {
-  const { profiles, active, store } = useFamily()
+  const { profiles, active, isFamily, store } = useFamily()
   const { pathname, hash } = useLocation()
   const [params, setParams] = useSearchParams()
   const [moreOpen, setMoreOpen] = useState(false)
   const main = useRef(null)
   const more = useRef(null)
   const shown = useRef(null)
-  const section = sectionFor(pathname)
+  const sections = sectionsFor(isFamily)
+  const section = sectionFor(pathname, sections)
   const id = section?.id
 
   // A new section starts at the top, with focus on it for the keyboard and
@@ -49,10 +53,10 @@ export default function ParentShell({ onSignOut }) {
     return () => document.removeEventListener('keydown', onKey)
   }, [moreOpen])
 
-  if (!section) return <Navigate to={pathname.startsWith('/parent') ? '/parent' : sectionPath('family')} replace />
+  if (!section) return <Navigate to={pathname.startsWith('/parent') ? sections[0].path : sectionPath('family')} replace />
 
   const children = profiles.filter(p => p.role === 'child')
-  const planned = children.filter(child => !hasFreeChoice(child))
+  const planned = children.filter(child => isPlanned(child, isFamily))
   const chosen = chosenChild(planned, params.get('child'))
   const shownPlanned = chosen ? [chosen] : planned
   const search = chosen ? `?child=${encodeURIComponent(chosen.id)}` : ''
@@ -61,7 +65,7 @@ export default function ParentShell({ onSignOut }) {
 
   return <div className="pd-shell" data-section={id}>
     <header className="pd-header">
-      <Link className="pd-brand" to="/parent" aria-label="Parent page, today"><Brand /></Link>
+      <Link className="pd-brand" to={sections[0].path} aria-label={`Parent page, ${sections[0].nav.toLowerCase()}`}><Brand /></Link>
       {planned.length > 1 && section.perChild && <label className="pd-picker"><span>Child</span>
         <select value={chosen?.id || ''} onChange={event => choose(event.target.value)}>
           <option value="">Everyone</option>{planned.map(child => <option key={child.id} value={child.id}>{child.name}</option>)}
@@ -72,15 +76,17 @@ export default function ParentShell({ onSignOut }) {
       </div>
     </header>
     <nav className={`pd-nav ${moreOpen ? 'is-open' : ''}`} aria-label="Parent sections">
-      <ul className="pd-navmain">{SECTIONS.filter(item => item.main).map(link)}</ul>
-      <button type="button" ref={more} className={`pd-more ${section.main ? '' : 'is-here'}`} aria-expanded={moreOpen} aria-controls="pd-navrest" onClick={() => setMoreOpen(!moreOpen)}>More</button>
-      <ul className="pd-navrest" id="pd-navrest">{SECTIONS.filter(item => !item.main).map(link)}</ul>
+      <ul className="pd-navmain">{sections.filter(item => item.main).map(link)}</ul>
+      {sections.some(item => !item.main) && <>
+        <button type="button" ref={more} className={`pd-more ${section.main ? '' : 'is-here'}`} aria-expanded={moreOpen} aria-controls="pd-navrest" onClick={() => setMoreOpen(!moreOpen)}>More</button>
+        <ul className="pd-navrest" id="pd-navrest">{sections.filter(item => !item.main).map(link)}</ul>
+      </>}
     </nav>
     {moreOpen && <div className="pd-scrim" onClick={() => setMoreOpen(false)} />}
     <main className="pd-main" ref={main} tabIndex={-1}>
       {id !== 'print' && <div className="pd-title"><h1>{section.title}</h1>{section.lead && <p>{section.lead}</p>}</div>}
       <SectionBoundary key={id}><Suspense fallback={<p role="status" className="pd-loading">Loading {section.nav}…</p>}>
-        <SectionBody id={id} children={children} planned={planned} shownPlanned={shownPlanned} chosen={chosen} first={params.get('child')} onSignOut={onSignOut} />
+        <SectionBody id={id} isFamily={isFamily} children={children} planned={planned} shownPlanned={shownPlanned} chosen={chosen} first={params.get('child')} onSignOut={onSignOut} />
       </Suspense></SectionBoundary>
     </main>
   </div>
@@ -88,7 +94,7 @@ export default function ParentShell({ onSignOut }) {
 
 // .family-panel is the look the housed components were built in (buttons,
 // inputs, spacing); report.css also prints by it.
-function SectionBody({ id, children, planned, shownPlanned, chosen, first, onSignOut }) {
+function SectionBody({ id, isFamily, children, planned, shownPlanned, chosen, first, onSignOut }) {
   const needs = { week: planned, progress: planned, plan: planned, reports: planned, review: children, checkups: children, money: children }[id]
   if (needs && !needs.length) return <section className="pd-card pd-empty">
     <h2>{children.length ? 'No child is on a daily plan' : 'No children yet'}</h2>
@@ -98,6 +104,7 @@ function SectionBody({ id, children, planned, shownPlanned, chosen, first, onSig
   if (id === 'today') return <TodayView client={supabase} children={children} planned={planned} chosen={chosen} />
   if (id === 'print') return <Printables />
   if (id === 'guide') return <GuideSection />
+  if (id === 'help') return <HelpLinks />
   return <div className="family-panel">
     {id === 'week' && <WeeklySummary client={supabase} profiles={shownPlanned} links={{ review: sectionPath('review'), checkups: sectionPath('checkups'), fluency: sectionPath('checkups') }} />}
     {id === 'progress' && <><ParentProgress client={supabase} profiles={shownPlanned} /><WordsHeard client={supabase} profiles={shownPlanned} /></>}
@@ -107,6 +114,7 @@ function SectionBody({ id, children, planned, shownPlanned, chosen, first, onSig
     {id === 'reports' && <ParentReport client={supabase} profiles={shownPlanned} />}
     {id === 'checkups' && <CheckupsSection client={supabase} profiles={children} planned={planned} first={first} />}
     {id === 'money' && <MoneySection profiles={children} />}
-    {id === 'family' && <FamilySection onSignOut={onSignOut} />}
+    {id === 'family' && (isFamily ? <FamilySection onSignOut={onSignOut} /> : <PublicFamily onSignOut={onSignOut} />)}
+    {id === 'account' && <AccountSection />}
   </div>
 }

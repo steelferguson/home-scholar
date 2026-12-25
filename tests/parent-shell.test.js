@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { needsYou, missedDays, waitingCheckup, fluencyDue, todayPlan, appTime, questParts } from '../src/components/family/shell/needs.js'
-import { SECTIONS, sectionFor, sectionPath, chosenChild } from '../src/components/family/shell/sections.js'
+import { SECTIONS, sectionFor, sectionPath, sectionsFor, chosenChild } from '../src/components/family/shell/sections.js'
 import { parseGuide, blocksOf } from '../src/components/family/shell/guide.js'
 
 const rush = { id: 'rush', name: 'Rush' }, jett = { id: 'jett', name: 'Jett' }
@@ -84,6 +84,16 @@ test('sections: every URL resolves, unknown ones do not, four sit in the phone b
   assert.equal(chosenChild([rush], 'rush'), null, 'one planned child: no picker')
   assert.equal(chosenChild([rush, jett], 'jett'), jett)
   assert.equal(chosenChild([rush, jett], 'zinc'), null)
+})
+
+test('sections by account: the family gets every family section, a public account only Family, Account and Support', () => {
+  assert.deepEqual(sectionsFor(true).map(s => s.id), ['today', 'week', 'review', 'progress', 'plan', 'reports', 'checkups', 'money', 'print', 'portfolio', 'family', 'guide'])
+  assert.deepEqual(sectionsFor(true).filter(s => s.main).map(s => s.id), ['today', 'week', 'review', 'progress'])
+  const open = sectionsFor(false)
+  assert.deepEqual(open.map(s => [s.id, s.path, s.main]), [['family', '/parent/family', true], ['account', '/parent/account', true], ['help', '/parent/help', true]])
+  for (const path of ['/parent', '/parent/week', '/parent/plan', '/parent/money', '/parent/print', '/parent/reports', '/parent/checkups', '/parent/review', '/parent/progress', '/parent/portfolio', '/parent/guide'])
+    assert.equal(sectionFor(path, open), null, `${path} is not a public section`)
+  for (const s of open) assert.doesNotMatch(`${s.title} ${s.lead || ''}`, /plan|money|report|second grade|homeschool/i)
 })
 
 test('the in-app guide has every section and table row of docs/PARENT_GUIDE.md', () => {
