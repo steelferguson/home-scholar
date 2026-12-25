@@ -8,7 +8,6 @@ import { isGated, checkGoal, validateWidget } from '../src/components/visual/wid
 
 // The figure rig behind the Jiu Jitsu course (docs/GRAPPLE.md).
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
-const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 const near = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${a} is not ${b}`)
 const standing = { pelvis: [0, 0, 0.77], chest: [0, 0, 1.2], front: [1, 0, 0], lf: [0, 0.1, 0.05], rf: [0, -0.1, 0.05], lh: [0.3, 0.15, 1.0], rh: [0.3, -0.15, 1.0] }
 const lying = { pelvis: [0, 0, 0.11], chest: [0.42, 0, 0.12], front: [0, 0, 1], lf: [-0.42, -0.14, 0.05], lk: [-0.3, -0.14, 1], rf: [-0.42, 0.14, 0.05], rk: [-0.3, 0.14, 1] }
@@ -76,7 +75,7 @@ test('a scene draws far shapes first and marks resolve to joints', () => {
   assert.equal(resolvePoint('blue.nose', solved), null)
 })
 
-test('the picture holds every step of a move at one zoom', () => {
+test('a box can hold every step of a move, and a scene draws marks and arrows', () => {
   const steps = [{ figures: { blue: lying } }, { figures: { blue: standing } }]
   const box = boundsFor(steps, { az: -90, el: 0 })
   assert.ok(box.y0 < -1.3 && box.y1 > 0, 'tall enough for the standing step')
@@ -93,21 +92,19 @@ test('each step is framed on its own figures and arrows', () => {
   assert.ok(low.y1 - low.y0 < (tall.y1 - tall.y0) * 0.6, 'a lying step is not framed for a standing one')
   const arrow = stepBox({ figures: { blue: lying }, arrows: [{ from: 'blue.hips', to: [3, 0, 0.1] }] }, view)
   assert.ok(arrow.x1 > low.x1 + 1 || arrow.x0 < low.x0 - 1, 'an arrow that leaves the body stays in the picture')
-  // Every joint and arrow point of every lesson picture lands inside the 600 by 400 picture.
-  const W = 600, H = 400
+  // The picture itself uses that box: a lying step in a move that also stands is drawn large.
+  const steps = [{ figures: { blue: lying } }, { figures: { blue: standing } }]
+  assert.equal(sceneSvg(steps[0], { view, steps }), sceneSvg(steps[0], { view, steps, box: low }))
+  assert.notEqual(sceneSvg(steps[0], { view, steps }), sceneSvg(steps[0], { view, steps, box: boundsFor(steps, view) }))
+  // In every lesson picture that is not a close-up, every head, ear, mark and arrow tip is inside the 600 by 400 picture.
   for (const file of readdirSync('scripts/jiu_jitsu/moves')) {
     const move = JSON.parse(readFileSync(`scripts/jiu_jitsu/moves/${file}`, 'utf8'))
     move.steps.forEach((step, i) => {
       if (step.zoom) return
-      const v = step.view || move.view || { az: -65, el: 22 }
-      const { solved, cam } = sceneShapes(step.figures, v)
-      const box = stepBox(step, v), scale = Math.min(W / (box.x1 - box.x0), H / (box.y1 - box.y0), H / 1.1)
-      const points = [...Object.values(solved).flatMap(f => Object.values(f.joints)), ...(step.arrows || []).flatMap(a => [a.from, a.to, a.via].map(r => resolvePoint(r, solved)).filter(Boolean))]
-      for (const p of points) {
-        const x = dot3(p, cam.right), y = -dot3(p, cam.up)
-        const px = W / 2 + (x - (box.x0 + box.x1) / 2) * scale, py = H / 2 + (y - (box.y0 + box.y1) / 2) * scale
-        assert.ok(px >= 0 && px <= W && py >= 0 && py <= H, `${file} step ${i + 1}: a point is outside the picture`)
-      }
+      const svg = sceneSvg(step, { view: step.view || move.view || { az: -65, el: 22 }, steps: move.steps })
+      const spots = [...svg.matchAll(/<circle cx="([-\d.]+)" cy="([-\d.]+)"/g), ...svg.matchAll(/<polygon points="([-\d.]+),([-\d.]+) [^"]*" fill="#F97316"/g)]
+      assert.ok(spots.length > 3, `${file} step ${i + 1}: nothing to check`)
+      for (const [, x, y] of spots) assert.ok(x >= 0 && x <= 600 && y >= 0 && y <= 400, `${file} step ${i + 1}: something is drawn outside the picture at ${x}, ${y}`)
     })
   }
 })

@@ -303,8 +303,8 @@ function shadowShapes(solved, cam, body) {
     ({ kind: 'cap', a: flat(j[a]), b: flat(j[b]), w: w * body.torso / 0.42, fill: '#D3DFEA', d: -Infinity })))
 }
 
-// Where every joint of every step lands in a view: the box the picture must
-// hold, so it never zooms while a move plays.
+// Where every joint of the given steps lands in a view: the box a picture of
+// them must hold.
 export function boundsFor(steps, view, body = BODY) {
   const cam = camera(view)
   const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity }
@@ -320,7 +320,7 @@ export function boundsFor(steps, view, body = BODY) {
 }
 
 // A fixed frame for a whole move: the center and radius (meters) that hold
-// every joint of every step, so the picture never zooms while it plays.
+// every joint of every step. It places the mat, which stays put while a move plays.
 export function frameFor(steps, body = BODY) {
   let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]
   for (const step of steps) for (const pose of Object.values(step?.figures || {})) {
