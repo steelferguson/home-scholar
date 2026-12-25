@@ -359,10 +359,7 @@
      "label": "Both legs lock one leg"
     }
    ],
-   "view": {
-    "az": -50,
-    "el": 58
-   }
+   "view": { "az": -50, "el": 20 }
   }
  ],
  "mistakes": [

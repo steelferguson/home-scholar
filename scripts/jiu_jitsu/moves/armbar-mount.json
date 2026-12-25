@@ -181,10 +181,7 @@
      "label": "Other arm wraps around their arm"
     }
    ],
-   "view": {
-    "az": 0.0,
-    "el": 48
-   }
+   "view": { "az": 90, "el": 32 }
   },
   {
    "title": "Low squat, turn your knees",
@@ -388,6 +385,7 @@
    }
   },
   {
+   "view": { "az": 90, "el": 20 },
    "title": "Leg over the head",
    "cue": "Swing your head side leg over their face, gently, and plant that foot. Sit down tight against their shoulder.",
    "figures": {
@@ -750,10 +748,7 @@
     }
    ],
    "arrows": [],
-   "view": {
-    "az": 0.0,
-    "el": 75
-   }
+   "view": { "az": 90, "el": 32 }
   }
  ],
  "mistakes": [

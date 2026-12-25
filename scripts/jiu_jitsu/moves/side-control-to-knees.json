@@ -9,6 +9,7 @@
   },
   "steps": [
     {
+      "view": { "az": -90, "el": 30 },
       "title": "Get the underhook",
       "cue": "Slide your near arm under their arm, the one by your hip. Hand on their back.",
       "figures": {
@@ -342,10 +343,7 @@
           ]
         }
       },
-      "view": {
-        "az": -105,
-        "el": 45
-      },
+      "view": { "az": -65, "el": 32 },
       "marks": [
         {
           "at": "blue.hips",

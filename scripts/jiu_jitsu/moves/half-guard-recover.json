@@ -9,6 +9,7 @@
  },
  "steps": [
   {
+   "view": { "az": -85, "el": 32 },
    "title": "Flat is bad",
    "cue": "They are on top with one leg trapped. Flat on your back, they can push your face away and pass.",
    "figures": {
@@ -183,6 +184,7 @@
    ]
   },
   {
+   "view": { "az": -85, "el": 20 },
    "title": "On your side, underhook",
    "cue": "Turn on your side to face them. Dig your top arm under their armpit and put your hand on their back.",
    "figures": {
@@ -357,6 +359,7 @@
    ]
   },
   {
+   "view": { "az": -85, "el": 20 },
    "title": "Or: knee shield",
    "cue": "No underhook? Put your top shin across their belly like a seat belt. Top hand grips their collar. Bottom arm blocks the arm that pushes your face.",
    "figures": {
@@ -535,6 +538,7 @@
    ]
   },
   {
+   "view": { "az": -85, "el": 32 },
    "title": "Shrimp, knee in",
    "cue": "Keep blocking their arm. Use your knee as a frame and shrimp your hips away. Pull your bottom leg out from under their leg.",
    "figures": {
@@ -731,6 +735,7 @@
    ]
   },
   {
+   "view": { "az": -85, "el": 32 },
    "title": "Lock full guard",
    "cue": "Swing that leg around their back and cross your ankles. Squeeze your knees. You are back in closed guard.",
    "figures": {

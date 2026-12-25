@@ -342,10 +342,7 @@
      "label": "Their sleeve, near the wrist"
     }
    ],
-   "view": {
-    "az": -125,
-    "el": 62
-   }
+   "view": { "az": -90, "el": 20 }
   },
   {
    "title": "Knees to your chest",
@@ -540,6 +537,7 @@
    }
   },
   {
+   "view": { "az": -90, "el": 32 },
    "title": "Hug head and arm",
    "cue": "Wrap one arm over their head and shoulder, not the neck. Hug their arm with the other. Hold them tight so they cannot sit up.",
    "figures": {

@@ -9,6 +9,7 @@
  },
  "steps": [
   {
+   "view": { "az": -95, "el": 32 },
    "title": "Frame holds the space",
    "cue": "One forearm across their collarbone, never on the throat. The other on their hip. Elbows bent. Don't push them away. Just hold the space with your bones.",
    "figures": {
@@ -184,6 +185,7 @@
    "arrows": []
   },
   {
+   "view": { "az": -150, "el": 20 },
    "title": "Shrimp, knee in",
    "cue": "Push off your foot and slide your hips away from them. Then bring your knee into the space you made.",
    "figures": {

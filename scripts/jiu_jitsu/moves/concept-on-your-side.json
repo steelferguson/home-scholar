@@ -9,6 +9,7 @@
  },
  "steps": [
   {
+   "view": { "az": -90, "el": 32 },
    "title": "Not like this",
    "cue": "Flat on your back with your arms out and legs straight. Your partner can pin you and grab your arms.",
    "figures": {

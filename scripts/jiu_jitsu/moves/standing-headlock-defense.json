@@ -731,10 +731,7 @@
      "label": "Head forward, chin tucked, stay calm and hold"
     }
    ],
-   "view": {
-    "az": -20,
-    "el": 65
-   }
+   "view": { "az": -95, "el": 32 }
   }
  ],
  "mistakes": [

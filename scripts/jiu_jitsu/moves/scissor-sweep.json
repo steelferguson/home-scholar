@@ -9,6 +9,7 @@
  },
  "steps": [
   {
+   "view": { "az": -95, "el": 20 },
    "title": "Collar and sleeve",
    "cue": "Your right hand grabs their collar. Your left hand grabs their right sleeve, so that arm cannot catch them.",
    "figures": {
@@ -556,6 +557,7 @@
    ]
   },
   {
+   "view": { "az": -115, "el": 20 },
    "title": "Scissor!",
    "cue": "Top leg kicks them over. Bottom leg chops low, behind their knee. Keep the sleeve so they cannot catch themselves.",
    "figures": {
@@ -758,6 +760,7 @@
    ]
   },
   {
+   "view": { "az": -95, "el": 32 },
    "title": "Land in mount",
    "cue": "Roll with them and come up on top. Knees on the mat by their ribs, still holding the sleeve.",
    "figures": {

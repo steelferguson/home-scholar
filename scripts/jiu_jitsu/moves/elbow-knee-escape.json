@@ -178,6 +178,7 @@
       ]
     },
     {
+      "view": { "az": -90, "el": 20 },
       "title": "Bridge, then turn",
       "cue": "Small bridge, then turn onto your side so you face their knee.",
       "figures": {
@@ -879,10 +880,7 @@
           "label": "Knees squeeze"
         }
       ],
-      "view": {
-        "az": -125,
-        "el": 50
-      }
+      "view": { "az": -90, "el": 20 }
     }
   ],
   "mistakes": [

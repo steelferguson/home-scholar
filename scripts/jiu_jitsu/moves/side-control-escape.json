@@ -177,10 +177,7 @@
      "label": "Other hand on their hip"
     }
    ],
-   "view": {
-    "az": -110,
-    "el": 62
-   }
+   "view": { "az": -80, "el": 20 }
   },
   {
    "title": "Bridge into them",
@@ -368,6 +365,7 @@
    ]
   },
   {
+   "view": { "az": -80, "el": 20 },
    "title": "Shrimp away",
    "cue": "As you come down, turn on your side to face them and push your hips away. Keep the frames locked.",
    "figures": {

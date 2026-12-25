@@ -89,6 +89,16 @@ shows a close-up of radius `r` meters around that point or body part instead
 of both whole bodies. Use it for small details (a grip, a figure four,
 crossed wrists). The camera glides in and out, and the child can tap Zoom out.
 
+Choosing the camera for ground work (round eight, 91 ground pictures, three
+blind judges, each pose drawn at its old camera and two or three lower
+ones): a camera lower than el 35 or side-on to the body on the bottom won
+clearly on 43 pictures and the old one stayed on 48. Start a ground step
+side-on to the bottom body (az at a right angle to its spine) at el 20 to
+32: it shows who is on top and spreads the marks along each body. Go higher
+(el 45 and up) only when the detail stacks along that line of sight: a
+figure four, crossed wrists, a collar grip, or two bodies lying across each
+other at a right angle. Test both before keeping a high camera.
+
 Every other step is framed on its own figures and arrows, as large as they
 fit, and the framing glides from step to step. Blind tests in round seven
 scored this 3.4 of 5 against 2.5 for one frame sized for the whole move,
@@ -130,7 +140,8 @@ no words. Show it to someone (or a fresh agent) who knows jiu jitsu but not
 which move it is, and ask what each picture shows. A picture they cannot
 read is not done, whatever the pose numbers say. What the first round of
 blind tests taught: keep one camera side through a move (a mirrored view
-reads as a new step), look at bodies lying across each other from above,
+reads as a new step), look at bodies lying across each other at a right
+angle from above (and at other ground work from low and side-on),
 never let heads overlap, make consecutive steps visibly different, start
 arrows on the part that moves, and use close-ups only after a wide picture.
 

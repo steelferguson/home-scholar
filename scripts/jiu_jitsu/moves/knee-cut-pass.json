@@ -177,10 +177,7 @@
      "label": "Front knee up, your shield"
     }
    ],
-   "view": {
-    "az": -100,
-    "el": 35
-   }
+   "view": { "az": -100, "el": 30 }
   },
   {
    "title": "Lunge step",
@@ -747,10 +744,7 @@
      ]
     }
    ],
-   "view": {
-    "az": -100,
-    "el": 68
-   }
+   "view": { "az": -100, "el": 20 }
   },
   {
    "title": "Side control",
