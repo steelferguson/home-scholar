@@ -97,6 +97,20 @@ back look different) and mitten hands, and threw out two ideas: dashed
 outlines for covered limbs (clutter on the very spot the marks point at) and
 a paler partner (it blends with skin).
 
+Choosing the camera for ground work (round eight, 91 ground pictures, three
+blind judges, each pose drawn at its old camera and two or three lower
+ones): a camera lower than el 35 or side-on to the body on the bottom won
+clearly on 43 pictures and the old one stayed on 48. Two more judges then
+compared old against new on the 43 and chose new in 74 of 86 votes; two
+steps that lost that check or a later review kept their old camera, so 41
+changed. Start a ground step side-on to the bottom body (az at a right
+angle to its spine) at el 20 to 32: it shows who is on top and spreads the
+marks along each body. Go higher (el 45 and up) when the side-on camera
+puts one head or body in front of the detail: a figure four on the mat, or
+two bodies lying across each other at a right angle. A collar grip from
+mount read best low and from past the bottom person's head. These are
+starting points, not rules: draw both and test before keeping either.
+
 A step may carry `"verdict": "wrong"` or `"right"`: a red cross or a green
 tick in the corner, for a mistake picture and its fix.
 
@@ -130,7 +144,8 @@ no words. Show it to someone (or a fresh agent) who knows jiu jitsu but not
 which move it is, and ask what each picture shows. A picture they cannot
 read is not done, whatever the pose numbers say. What the first round of
 blind tests taught: keep one camera side through a move (a mirrored view
-reads as a new step), look at bodies lying across each other from above,
+reads as a new step), look at bodies lying across each other at a right
+angle from above (and at other ground work from low and side-on),
 never let heads overlap, make consecutive steps visibly different, start
 arrows on the part that moves, and use close-ups only after a wide picture.
 

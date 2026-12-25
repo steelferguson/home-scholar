@@ -9,6 +9,7 @@
  },
  "steps": [
   {
+   "view": { "az": -90, "el": 30 },
    "title": "Control the arm",
    "cue": "They push on your chest. Hold that arm just above the elbow with your hand on the same side as their arm, and keep it there.",
    "figures": {
@@ -560,6 +561,7 @@
    ]
   },
   {
+   "view": { "az": -20, "el": 32 },
    "title": "Thumb up, hips up slowly",
    "cue": "Hold their wrist with the thumb pointing up. Lift your hips a little, slowly. Their arm is already straight, so stop the moment they tap.",
    "figures": {

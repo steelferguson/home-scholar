@@ -9,6 +9,7 @@
  },
  "steps": [
   {
+   "view": { "az": 0, "el": 20 },
    "title": "Open the collar",
    "cue": "Stay heavy in mount and pinch your knees. One hand pulls their collar open.",
    "figures": {
@@ -194,6 +195,7 @@
    ]
   },
   {
+   "view": { "az": 0, "el": 20 },
    "title": "First hand deep",
    "cue": "Your other hand reaches across into that collar, fingers inside, thumb outside. Slide it deep, almost to the tag.",
    "figures": {
@@ -544,10 +546,7 @@
      "label": "Your wrists make an X"
     }
    ],
-   "view": {
-    "az": 0,
-    "el": 50
-   }
+   "view": { "az": 0, "el": 20 }
   },
   {
    "title": "Chest to chest, slowly",
@@ -726,10 +725,7 @@
      "label": "They tap: let go right away"
     }
    ],
-   "view": {
-    "az": 0,
-    "el": 55
-   }
+   "view": { "az": 90, "el": 20 }
   }
  ],
  "mistakes": [

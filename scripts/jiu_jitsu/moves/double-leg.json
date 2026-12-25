@@ -758,10 +758,7 @@
     {
       "title": "Land on top",
       "cue": "They land on their back and breakfall. You land on top in side control, chest on their chest.",
-      "view": {
-        "az": -90,
-        "el": 60
-      },
+      "view": { "az": -90, "el": 30 },
       "figures": {
         "blue": {
           "pelvis": [

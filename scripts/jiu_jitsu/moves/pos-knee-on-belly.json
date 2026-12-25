@@ -9,6 +9,7 @@
  },
  "steps": [
   {
+   "view": { "az": 120, "el": 20 },
    "title": "Top: balance up high",
    "cue": "The top person puts a shin across the belly, other leg out wide, head up. The knee rests gently on the belly, never the chest. They follow when you move.",
    "figures": {
@@ -187,6 +188,7 @@
    ]
   },
   {
+   "view": { "az": 85, "el": 32 },
    "title": "Bottom: push the knee",
    "cue": "Your job: both hands on their knee, push it down off your belly, and shrimp your hips away. Then turn toward them and get your knee back in.",
    "figures": {

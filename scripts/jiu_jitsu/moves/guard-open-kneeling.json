@@ -9,6 +9,7 @@
  },
  "steps": [
   {
+   "view": { "az": 90, "el": 20 },
    "title": "Hands on the hips",
    "cue": "Sit tall. Both hands grip their belt or hips and press down so they cannot sit up.",
    "figures": {

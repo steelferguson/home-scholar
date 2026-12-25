@@ -189,10 +189,7 @@
     {
       "title": "Slide to the choking arm side",
       "cue": "Keep both hands on the choking arm and scoot your hips toward that side. Lean back as you slide.",
-      "view": {
-        "az": -62,
-        "el": 38
-      },
+      "view": { "az": -62, "el": 38 },
       "figures": {
         "blue": {
           "pelvis": [
@@ -383,10 +380,7 @@
     {
       "title": "Head to the mat",
       "cue": "Keep sliding until your head and shoulders reach the mat on the choking arm side. Bridge your hips up high.",
-      "view": {
-        "az": -62,
-        "el": 38
-      },
+      "view": { "az": -95, "el": 20 },
       "figures": {
         "blue": {
           "pelvis": [
@@ -574,10 +568,7 @@
     {
       "title": "Clear the bottom hook",
       "cue": "Now drop your hips down to the mat past their bottom leg, so that hook comes off. Your hands stay on the choking arm.",
-      "view": {
-        "az": -62,
-        "el": 38
-      },
+      "view": { "az": -95, "el": 20 },
       "figures": {
         "blue": {
           "pelvis": [
@@ -757,10 +748,7 @@
     {
       "title": "Turn to face them",
       "cue": "Turn in toward them and come up on your knees, chest on their chest. Let go of their arm only after you have turned.",
-      "view": {
-        "az": -62,
-        "el": 42
-      },
+      "view": { "az": -95, "el": 32 },
       "figures": {
         "blue": {
           "pelvis": [
