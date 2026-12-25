@@ -92,20 +92,16 @@ crossed wrists). The camera glides in and out, and the child can tap Zoom out.
 Choosing the camera for ground work (round eight, 91 ground pictures, three
 blind judges, each pose drawn at its old camera and two or three lower
 ones): a camera lower than el 35 or side-on to the body on the bottom won
-clearly on 43 pictures and the old one stayed on 48. Start a ground step
-side-on to the bottom body (az at a right angle to its spine) at el 20 to
-32: it shows who is on top and spreads the marks along each body. Go higher
-(el 45 and up) only when the detail stacks along that line of sight: a
-figure four, crossed wrists, a collar grip, or two bodies lying across each
-other at a right angle. Test both before keeping a high camera.
-
-Every other step is framed on its own figures and arrows, as large as they
-fit, and the framing glides from step to step. Blind tests in round seven
-scored this 3.4 of 5 against 2.5 for one frame sized for the whole move,
-where figures were often small. The same tests kept jacket lapels (front and
-back look different) and mitten hands, and threw out two ideas: dashed
-outlines for covered limbs (clutter on the very spot the marks point at) and
-a paler partner (it blends with skin).
+clearly on 43 pictures and the old one stayed on 48. Two more judges then
+compared old against new on the 43 and chose new in 74 of 86 votes; two
+steps that lost that check or a later review kept their old camera, so 41
+changed. Start a ground step side-on to the bottom body (az at a right
+angle to its spine) at el 20 to 32: it shows who is on top and spreads the
+marks along each body. Go higher (el 45 and up) when the side-on camera
+puts one head or body in front of the detail: a figure four on the mat, or
+two bodies lying across each other at a right angle. A collar grip from
+mount read best low and from past the bottom person's head. These are
+starting points, not rules: draw both and test before keeping either.
 
 A step may carry `"verdict": "wrong"` or `"right"`: a red cross or a green
 tick in the corner, for a mistake picture and its fix.
