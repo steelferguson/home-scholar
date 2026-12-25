@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { solve, blendPose, poseProblems, sceneShapes, boundsFor, resolvePoint, BODY } from '../src/lib/grapple/rig.js'
 import { readFileSync, readdirSync } from 'node:fs'
-import { sceneSvg, stepBox } from '../src/lib/grapple/scene.js'
+import { sceneSvg, stepBox, glideBox } from '../src/lib/grapple/scene.js'
 import { GRAPPLE_LOGIC, initCards, showAnswer, gradeCard, sceneErrors } from '../src/components/visual/widgets/kids/grapple/logic.js'
 import { isGated, checkGoal, validateWidget } from '../src/components/visual/widgets/kids/goals.js'
 
@@ -103,10 +103,32 @@ test('each step is framed on its own figures and arrows', () => {
       if (step.zoom) return
       const svg = sceneSvg(step, { view: step.view || move.view || { az: -65, el: 22 }, steps: move.steps })
       const spots = [...svg.matchAll(/<circle cx="([-\d.]+)" cy="([-\d.]+)"/g), ...svg.matchAll(/<polygon points="([-\d.]+),([-\d.]+) [^"]*" fill="#F97316"/g)]
-      assert.ok(spots.length > 3, `${file} step ${i + 1}: nothing to check`)
+      // Arms, legs, hands and feet are lines; the mat grid and the shadows are not part of a body.
+      for (const [, x1, y1, x2, y2, color] of svg.matchAll(/<line x1="([-\d.]+)" y1="([-\d.]+)" x2="([-\d.]+)" y2="([-\d.]+)"[^>]* stroke="(#\w+)"/g)) if (color !== '#D9E5F0' && color !== '#D3DFEA') spots.push([0, x1, y1], [0, x2, y2])
+      assert.ok(spots.length > 20, `${file} step ${i + 1}: nothing to check`)
       for (const [, x, y] of spots) assert.ok(x >= 0 && x <= 600 && y >= 0 && y <= 400, `${file} step ${i + 1}: something is drawn outside the picture at ${x}, ${y}`)
     })
   }
+})
+
+test('the frame glides from one step to the next without a jump at either end', () => {
+  const close = { figures: { blue: lying }, zoom: { at: 'blue.lh', r: 0.3 } }, wide = { figures: { blue: standing }, arrows: [{ from: 'blue.hips', to: [1, 0, 0.5] }] }
+  const same = (a, b) => { for (const k of ['x0', 'y0', 'x1', 'y1']) near(a[k], b[k]) }
+  for (const view of [{ az: -65, el: 22 }, { az: 5, el: 22 }, { az: -65, el: 82 }]) {
+    for (const [before, now] of [[close, wide], [wide, close], [wide, { figures: { blue: lying } }]]) {
+      const start = glideBox(before, now, before.figures, 0, view), end = glideBox(before, now, now.figures, 1, view)
+      same(start, stepBox(before, view)); same(end, stepBox(now, view))
+      // Mid-glide the player draws the figures with the new step's zoom; the first
+      // frame must still be as close in as the old step's still picture.
+      assert.equal(sceneSvg({ figures: before.figures, zoom: now.zoom }, { view, box: start }), sceneSvg({ figures: before.figures, zoom: before.zoom }, { view, box: stepBox(before, view) }))
+      assert.equal(sceneSvg({ figures: now.figures, zoom: now.zoom }, { view, box: end }), sceneSvg({ figures: now.figures, zoom: now.zoom }, { view, box: stepBox(now, view) }))
+    }
+    // A zoomed-out close-up starts the glide zoomed out.
+    same(glideBox(close, wide, close.figures, 0, view, true), stepBox({ ...close, zoom: null }, view))
+  }
+  // Mid-glide the box holds the moving figure even where it leaves both end boxes.
+  const up = { figures: { blue: { ...standing, lh: [0.3, 0.15, 1.9] } } }, mid = glideBox({ figures: { blue: lying } }, { figures: { blue: lying } }, up.figures, 0.5, { az: -90, el: 0 })
+  assert.ok(mid.y0 < stepBox({ figures: { blue: lying } }, { az: -90, el: 0 }).y0 - 1)
 })
 
 test('lapels show on the front of a jacket only, and hands are mittens', () => {

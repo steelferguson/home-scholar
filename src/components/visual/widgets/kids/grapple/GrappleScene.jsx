@@ -21,7 +21,7 @@ export default function GrappleScene({ step, steps, view, showMarks = true, labe
   const seeThrough = ghost === undefined ? step.ghost || null : ghost
   const now = { az: home.az + turn, el: top ? 82 : home.el }
   const svg = sceneSvg(step, { view: now, steps: all, frame: frameFor(all), width: W, height: H, marks: showMarks, ghost: seeThrough,
-    box: boxAt ? boxAt(now, wide) : wide ? stepBox({ ...step, zoom: null }, now) : undefined })
+    box: boxAt ? boxAt(now, wideAt) : wide ? stepBox({ ...step, zoom: null }, now) : undefined })
 
   const down = e => { drag.current = { x: e.clientX, turn }; e.currentTarget.setPointerCapture?.(e.pointerId) }
   const moveTo = e => { if (drag.current) setTurn(drag.current.turn - (e.clientX - drag.current.x) * 0.6) }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import GrappleScene, { Marks } from './GrappleScene'
 import { blendPose } from '../../../../../lib/grapple/rig.js'
-import { stepBox } from '../../../../../lib/grapple/scene.js'
+import { glideBox } from '../../../../../lib/grapple/scene.js'
 import { WidgetBox, KidButton } from '../ui'
 
 const MOVE_MS = 800, HOLD_MS = 1300
@@ -32,7 +32,7 @@ export default function GrappleMove({ steps: given, view, onState }) {
     onState?.({ seen: seen.current.size, total: steps.length })
     const next = () => { timer.current.wait = setTimeout(() => go(to + 1, to, true), HOLD_MS) }
     // No glide for a child whose device asks for less motion.
-    if (from === to || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setGlide(null); if (thenPlay) next(); return }
+    if (from === to || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setGlide(null); if (thenPlay && to + 1 < steps.length) next(); else setPlaying(false); return }
     let start = null
     const tick = now => {
       start ??= now
@@ -63,15 +63,8 @@ export default function GrappleMove({ steps: given, view, onState }) {
     const swing = ((to.az - from.az + 540) % 360) - 180
     shownView = { az: from.az + swing * t, el: from.el + (to.el - from.el) * t }
     // ...and so does the framing: each step fills the picture on its own.
-    // It is worked out for the view really drawn (turned, top, zoomed out),
-    // and widened to hold the figures wherever they are mid-move.
-    boxAt = (v, wide) => {
-      const of = s => stepBox(wide ? { ...s, zoom: null } : s, v)
-      const a = of(before), b = of(now), mix = k => a[k] + (b[k] - a[k]) * t
-      if (!wide && (before.zoom || now.zoom)) return { x0: mix('x0'), y0: mix('y0'), x1: mix('x1'), y1: mix('y1') }
-      const f = stepBox({ figures }, v)
-      return { x0: Math.min(mix('x0'), f.x0), y0: Math.min(mix('y0'), f.y0), x1: Math.max(mix('x1'), f.x1), y1: Math.max(mix('y1'), f.y1) }
-    }
+    // It is worked out for the view really drawn (turned, top, zoomed out).
+    boxAt = (v, wideAt) => glideBox(before, now, figures, t, v, wideAt === glide.from, wideAt === index)
   }
   const many = steps.length > 1
   return <WidgetBox>
