@@ -65,7 +65,19 @@
         "Always run fast when you hear a shout."
       ],
       "answer": 0,
-      "evidence": "p8.s3"
+      "evidence": [
+        "p8.s3",
+        "p7.s3"
+      ],
+      "key_facts": [
+        "Nobody believes a liar",
+        "playing another trick"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -80,7 +92,10 @@
       "skill": "comp.evidence",
       "statement": "The villagers ran up the hill the first time Pim shouted.",
       "answer": "yes",
-      "evidence": "p3.s6"
+      "evidence": "p3.s6",
+      "key_facts": [
+        "raced up the steep hill"
+      ]
     },
     {
       "id": "q4",
@@ -88,7 +103,10 @@
       "skill": "comp.evidence",
       "statement": "The wolf ate all of the sheep.",
       "answer": "no",
-      "evidence": "p8.s1"
+      "evidence": "p8.s1",
+      "key_facts": [
+        "find most of the sheep"
+      ]
     },
     {
       "id": "q5",
@@ -109,6 +127,10 @@
         "Pim played the same trick again.",
         "A real wolf came out of the forest.",
         "An old woman talked to Pim."
+      ],
+      "evidence": "p1.s6",
+      "key_facts": [
+        "most boring job"
       ]
     },
     {
@@ -123,7 +145,10 @@
         "ran off in many directions"
       ],
       "answer": 2,
-      "evidence": "p7"
+      "evidence": "p7.s5",
+      "key_facts": [
+        "scattered far into the woods"
+      ]
     }
   ]
 }

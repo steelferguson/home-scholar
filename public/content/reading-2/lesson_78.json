@@ -53,7 +53,19 @@
         "Why kids in Australia swim"
       ],
       "answer": 1,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s4",
+        "p1.s1"
+      ],
+      "key_facts": [
+        "real reason for the seasons",
+        "Why is July so hot"
+      ],
+      "why_wrong": [
+        "too_small",
+        null,
+        "too_small"
+      ]
     },
     {
       "id": "q2",
@@ -61,7 +73,14 @@
       "skill": "comp.evidence",
       "statement": "Summer is hot because Earth moves closer to the Sun.",
       "answer": "no",
-      "evidence": "p1.s3"
+      "evidence": [
+        "p1.s3",
+        "p1.s4"
+      ],
+      "key_facts": [
+        "it is not true",
+        "real reason for the seasons"
+      ]
     },
     {
       "id": "q3",
@@ -81,7 +100,15 @@
         "It hits at a slant and spreads out."
       ],
       "answer": 2,
-      "evidence": "p4.s3"
+      "evidence": "p4.s3",
+      "key_facts": [
+        "hits us at a slant"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q5",
@@ -94,7 +121,19 @@
         "Spring"
       ],
       "answer": 0,
-      "evidence": "p5.s2"
+      "evidence": [
+        "p5.s2",
+        "p5.s4"
+      ],
+      "key_facts": [
+        "winter in Australia",
+        "bottom half tips away"
+      ],
+      "why_wrong": [
+        null,
+        "wrong_part",
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",
@@ -116,7 +155,14 @@
         "a loud, sudden noise"
       ],
       "answer": 1,
-      "evidence": "p4"
+      "evidence": [
+        "p4.s3",
+        "p2.s5"
+      ],
+      "key_facts": [
+        "hits us at a slant",
+        "leans to one side"
+      ]
     }
   ]
 }

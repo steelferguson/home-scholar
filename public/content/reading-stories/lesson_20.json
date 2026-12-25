@@ -1,0 +1,181 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Long Way South",
+  "series": {
+    "title": "Pearl the Monarch",
+    "chapter": 5,
+    "of": 5
+  },
+  "genre": "informational",
+  "icon": "🦋",
+  "lexile_estimate": 600,
+  "word_count": 301,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "recap": {
+    "text": [
+      "Pearl came out of the case with wet, crumpled wings. He had to wait for them to dry. June saw two black spots on his wings, so she knew that Pearl was a boy.",
+      "Monarchs that hatch in the fall fly to the mountains of Mexico for the winter. June saw other monarchs in the sky. She opened the door of the cage."
+    ],
+    "prediction": "The clues said Pearl would fly south with the others.",
+    "came_true": "p1.s5",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "How did June know that Pearl was a boy?",
+        "choices": [
+          "He had two black spots on his wings.",
+          "He was much bigger than all the others.",
+          "He had green stripes."
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did Pearl have to wait for?",
+        "choices": [
+          "The sun to go down",
+          "More milkweed to grow",
+          "His wings to dry"
+        ],
+        "answer": 2,
+        "why_wrong": [
+          "not_in_text",
+          "not_in_text",
+          null
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Pearl walked to the edge of the open door. He sat there for a moment and felt the wind. Then he lifted off. He flew over the milkweed, over the fence, and up past the oak tree. He circled once and turned south. June waved until her arm was tired."
+    },
+    {
+      "id": "p2",
+      "text": "She could not see the rest of the trip, but scientists have studied it. This is what a monarch's journey is like."
+    },
+    {
+      "id": "p3",
+      "text": "Monarchs fly in the daytime. They ride on moving air, like a kite, so they do not have to flap very much. They stop to drink nectar from fall flowers. At night, they rest together in trees. From Texas, they still have hundreds of miles to go. Each one weighs less than a paper clip!"
+    },
+    {
+      "id": "p4",
+      "text": "In November, they reach a few high mountains in the middle of Mexico. Tall fir trees grow there. Millions of monarchs hang from the branches in one big cluster. There are so many that the trees look orange. They stay close together all winter to keep out the cold."
+    },
+    {
+      "id": "p5",
+      "text": "Here is the most amazing part. None of these butterflies has ever been there before. Nobody shows them the way. Scientists think they use the sun to help them, but they are still working on this puzzle."
+    },
+    {
+      "id": "p6",
+      "text": "In March, the days get warm. The monarchs fly north again, back to Texas. The females look for milkweed, and they lay their eggs. Those eggs will become a new generation."
+    },
+    {
+      "id": "p7",
+      "text": "June thought about Pearl all winter. She planted six more milkweeds by the fence. One morning in March, an orange butterfly landed on the smallest one. It had no black spots. It stayed for a minute and flew away."
+    },
+    {
+      "id": "p8",
+      "text": "June turned over the leaf. There, as small as the head of a pin, was a white dot."
+    }
+  ],
+  "glossary": {
+    "nectar": "sweet juice inside flowers",
+    "cluster": "a group packed close together",
+    "journey": "a long trip",
+    "generation": "a family group born around the same time"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "How do monarchs keep out the cold in Mexico? Tap the sentence that tells you.",
+      "answer": "p4.s5"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Monarchs rest in trees at night.",
+      "answer": "yes",
+      "evidence": "p3.s4",
+      "key_facts": [
+        "At night, they rest together"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "How do you know the butterfly in March was not Pearl?",
+      "choices": [
+        "It was blue.",
+        "It did not have two black spots.",
+        "It was too big."
+      ],
+      "answer": 1,
+      "evidence": "p7.s4",
+      "key_facts": [
+        "It had no black spots"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "June went to Mexico to look for Pearl.",
+      "answer": "not_said",
+      "evidence": "p7"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The monarchs hang in one big \"cluster.\" What is a cluster?",
+      "word": "cluster",
+      "choices": [
+        "a wooden cage",
+        "a long, straight line",
+        "a group packed close together"
+      ],
+      "answer": 2,
+      "evidence": [
+        "p4.s3",
+        "p4.s4"
+      ],
+      "key_facts": [
+        "one big cluster",
+        "There are so many"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "What was the most amazing thing you learned about monarchs? Write one sentence."
+    }
+  ]
+}

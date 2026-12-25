@@ -66,6 +66,10 @@
         "Take notes.",
         "Sort your facts.",
         "Share what you learned."
+      ],
+      "evidence": "p3.s1",
+      "key_facts": [
+        "Pick a question"
       ]
     },
     {
@@ -81,7 +85,10 @@
       "skill": "comp.evidence",
       "statement": "You should copy whole sentences from a book into your notes.",
       "answer": "no",
-      "evidence": "p5.s3"
+      "evidence": "p5.s3",
+      "key_facts": [
+        "Do not copy whole sentences"
+      ]
     },
     {
       "id": "q4",
@@ -102,7 +109,21 @@
         "What is every fact about animals?"
       ],
       "answer": 1,
-      "evidence": "p3.s4"
+      "evidence": [
+        "p3.s5",
+        "p3.s3",
+        "p3.s4"
+      ],
+      "key_facts": [
+        "is just right",
+        "is not too big",
+        "is too big."
+      ],
+      "why_wrong": [
+        "opposite",
+        null,
+        "opposite"
+      ]
     },
     {
       "id": "q6",
@@ -116,7 +137,10 @@
         "pictures that you draw"
       ],
       "answer": 0,
-      "evidence": "p4"
+      "evidence": "p4.s2",
+      "key_facts": [
+        "place where you get facts"
+      ]
     },
     {
       "id": "q7",

@@ -1,8 +1,12 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { supabase } from '../../supabaseClient'
 import { queryData } from '../../hooks/useQuery'
+import { semesterFor } from '../../lib/parentProgress'
+import { planVerdict, weekMinutes } from '../../lib/planPace'
+import { TIMES_TABLES, hasTimesTables, swapInTimesTables, timesTablesReady } from '../../lib/timesTables'
+import { loadProgress } from './progress/progressApi'
 import {
-  SLOT_KINDS, KIND_LABELS, canPay, newSlot, changeKind, moveSlot, slotProblem,
+  SLOT_KINDS, KIND_LABELS, PAY_RULE, WEEKDAY_NAMES, canPay, newSlot, changeKind, moveSlot, slotProblem,
   fromTemplateRows, toTemplateJson, describeSlot, weekdayRotation, PRACTICE_PARTNERS, rotationCourses, isGroup,
 } from '../../lib/dailyPlan'
 
@@ -24,8 +28,13 @@ function dropCourse(config, slug) {
 
 // Parent controls for one child's daily plan: the template (from tomorrow, or
 // today after "Rebuild"), the any-order setting, and today-only skips.
-export default function PlanEditor({ child, courses }) {
-  const [open, setOpen] = useState(false)
+// startOpen: opened from Today's times tables suggestion.
+export default function PlanEditor({ child, courses, startOpen = false }) {
+  const [open, setOpen] = useState(startOpen)
+  const [resetting, setResetting] = useState(false)
+  const [swapped, setSwapped] = useState(false) // Times Tables just went in
+  const [pace, setPace] = useState(null) // { data } from the Progress section, or { failed }
+  const swapCard = useRef(null)
   const [slots, setSlots] = useState(null)
   const [isDefault, setIsDefault] = useState(false)
   const [anyOrder, setAnyOrder] = useState(false)
@@ -46,7 +55,7 @@ export default function PlanEditor({ child, courses }) {
     setIsDefault(Boolean(rows?.[0]?.is_default))
     setAnyOrder(Boolean(rows?.[0]?.any_order))
     setToday(steps || [])
-    setDirty(false)
+    setDirty(false); setResetting(false)
   }, [id])
 
   useEffect(() => {
@@ -55,6 +64,24 @@ export default function PlanEditor({ child, courses }) {
     load().catch(() => { if (live) setError('Could not load the plan. Please try again.') })
     return () => { live = false }
   }, [open, slots, load])
+
+  // His progress and the skill map, for the pace line. The editor works without them.
+  useEffect(() => {
+    if (!open || pace) return
+    let live = true
+    loadProgress(supabase, id).then(data => { if (live) setPace({ data }) }, () => { if (live) setPace({ failed: true }) })
+    return () => { live = false }
+  }, [open, pace, id])
+  const verdict = useMemo(() => {
+    if (!pace?.data || !slots || slots.some(slotProblem)) return null
+    const { data } = pace
+    return planVerdict({ courses: data.courses, slots: toTemplateJson(slots), map: data.map, semester: semesterFor(data.settings, data.today), today: data.today,
+      readingStart: data.settings?.reading_start || 0, todayBuilt: today.length > 0 })
+  }, [pace, slots, today])
+  const known = new Set(courses.map(course => course.slug))
+  const minutes = slots ? weekMinutes(slots, slug => known.has(slug)) : []
+  const offerTimes = Boolean(slots) && known.has(TIMES_TABLES) && timesTablesReady(pace?.data?.progress) && !hasTimesTables(slots) && Boolean(swapInTimesTables(slots))
+  useEffect(() => { if (startOpen && offerTimes) swapCard.current?.scrollIntoView({ block: 'center' }) }, [startOpen, offerTimes])
 
   const run = async (action, done) => {
     setBusy(true); setError(null); setMessage(null)
@@ -99,8 +126,25 @@ export default function PlanEditor({ child, courses }) {
         onChange={event => { const value = event.target.checked; run(async () => { await rpc('set_plan_any_order', { p_any_order: value }); setAnyOrder(value); setToday(today.map(s => ({ ...s, any_order: value }))) }, value ? 'Steps can be done in any order.' : 'Steps unlock in order.') }} />
         Let {child.name} do steps in any order</label>
 
-      <h3>Plan template {isDefault && !dirty ? '(the default plan)' : ''}</h3>
+      {offerTimes && <div className="plan-suggest" ref={swapCard} data-testid={`times-${child.name}`}>
+        <h3>{child.name} is ready for times tables</h3>
+        <p>Adding and taking away to 20 are mastered. This swaps the last Math Facts set of the day for the next Times Tables lesson: 14 lessons, one a day, starting with times 2. It pays like the set it replaces.</p>
+        <button type="button" disabled={busy || dirty} onClick={() => run(async () => { await rpc('save_plan_template', { p_slots: toTemplateJson(swapInTimesTables(slots)) }); await load(); setSwapped(true) })}>Swap in Times Tables</button>
+        {dirty && <p className="plan-slot-note">Save or discard your other changes first.</p>}
+      </div>}
+
+      {swapped && hasTimesTables(slots) && <p className="plan-suggest" role="status">Times Tables is in the plan. It starts tomorrow.</p>}
+
+      <h3>Plan template {isDefault && !dirty ? '(the recommended plan)' : ''}</h3>
       <p className="plan-slot-note">Changes start tomorrow, or today after “Rebuild today”. Courses not added yet are skipped until they exist.</p>
+      <div className="plan-summary" data-testid={`plan-summary-${child.name}`}>
+        <h4>Minutes in the app</h4>
+        <dl>{minutes.map((day, i) => <div key={i}><dt>{WEEKDAY_NAMES[i]}</dt><dd>{day.minutes}</dd></div>)}</dl>
+        <p className="plan-slot-note">About, for a day with every step done.{minutes[0]?.review > 0 ? ` A review adds about ${minutes[0].review} when one is due.` : ''} Off-screen cards{slots.some(s => s.config?.once === true) ? ' and the one-time check-up' : ''} are not counted.</p>
+        <p role="status" className={`plan-verdict ${verdict && !verdict.ok ? 'is-short' : ''}`} data-testid={`plan-verdict-${child.name}`}>
+          {verdict ? verdict.line : pace?.failed ? 'The pace could not be checked just now.' : problems.some(Boolean) ? 'Finish the slot marked below to check the pace.' : pace ? '' : 'Checking the pace…'}</p>
+        {verdict?.ok === false && <p className="plan-slot-note">Give {verdict.short.length > 1 ? 'these courses' : 'this course'} more days, or reset to the recommended plan. Progress shows each course on its own.</p>}
+      </div>
       {slots.map((slot, index) => <div className="plan-slot" key={index} data-testid={`slot-${child.name}-${index + 1}`}>
         <div className="plan-slot-head">
           <strong>{index + 1}. {slot.label || describeSlot(slot, courses)}{slot.paid ? ' 🪙' : ''}</strong>
@@ -124,7 +168,7 @@ export default function PlanEditor({ child, courses }) {
             <label className="plan-check" key={course.slug}><input type="checkbox" checked={rotationCourses(slot.config.courses).includes(course.slug)}
               onChange={event => replaceConfig(index, event.target.checked ? { ...slot.config, courses: [...(slot.config.courses || []), course.slug] } : dropCourse(slot.config, course.slug))} />{course.title}</label>)}
           {(slot.config.courses || []).some(isGroup) && <span className="plan-slot-note">Courses grouped on one day take turns there, one a day, skipping finished ones.</span>}
-          {[...new Set((slot.config.courses || []).filter(entry => !isGroup(entry)))].filter(slug => PRACTICE_PARTNERS[slug] || slot.config.pairs?.[slug]).map(slug => {
+          {[...new Set((slot.config.courses || []).filter(entry => !isGroup(entry)))].filter(slug => known.has(slot.config.pairs?.[slug] || PRACTICE_PARTNERS[slug])).map(slug => {
             const partner = slot.config.pairs?.[slug] || PRACTICE_PARTNERS[slug]
             const title = s => courses.find(c => c.slug === s)?.title || s
             return <label className="plan-check" key={`pair-${slug}`}><input type="checkbox" checked={Boolean(slot.config.pairs?.[slug])} data-testid={`pair-${child.name}-${index + 1}-${slug}`}
@@ -140,7 +184,9 @@ export default function PlanEditor({ child, courses }) {
             </select></label>
           {weekdayRotation(slot, courses) && <span className="plan-slot-note" data-testid={`rotation-${child.name}-${index + 1}`}>{weekdayRotation(slot, courses)}</span>}
         </div>}
-        {slot.config.once === true && <p className="plan-slot-note">Offered until it is done once. Skipping it for a day retires it.</p>}
+        {slot.config.once === true && <p className="plan-slot-note">Offered until it is done once. If you skip it, it is back the next day.</p>}
+        <label className="plan-check"><input type="checkbox" checked={slot.config.free === true}
+          onChange={event => replaceConfig(index, event.target.checked ? { ...slot.config, free: true } : withoutKey(slot.config, 'free'))} />Can be done any time (later steps do not wait for it)</label>
         {slot.kind === 'offline' && slot.config.form === 'reading_log' && <p className="plan-slot-note">Opens the reading log: {child.name} writes down the book.</p>}
         {slot.kind === 'offline' && <>
           <label>Card title<input maxLength={120} value={slot.config.title || ''} onChange={event => setConfig(index, { title: event.target.value })} placeholder="Read a real book for 20 minutes" /></label>
@@ -149,7 +195,7 @@ export default function PlanEditor({ child, courses }) {
         {slot.kind === 'review' && <p className="plan-slot-note">Plans a lesson for a mastered skill that is due for review (needs scripts/setup_skills.sql). Skipped on days when nothing is due.</p>}
         <label>Label shown to {child.name} (optional)<input maxLength={40} value={slot.label} onChange={event => edit(index, { ...slot, label: event.target.value })} placeholder={slot.kind === 'offline' ? 'Off screen' : 'Course name'} /></label>
         <label className="plan-check"><input type="checkbox" checked={slot.paid} disabled={!canPay(slot)} onChange={event => edit(index, { ...slot, paid: event.target.checked })} />Pays (10¢ new, 5¢ repeat, 50¢ a day)</label>
-        {!canPay(slot) && <p className="plan-slot-note">Only Math Facts slots can pay for now.</p>}
+        {!canPay(slot) && <p className="plan-slot-note">{PAY_RULE}</p>}
         {problems[index] && <p className="plan-slot-problem">{problems[index]}</p>}
       </div>)}
       <div className="plan-actions">
@@ -158,11 +204,19 @@ export default function PlanEditor({ child, courses }) {
         </select>
         <button type="button" disabled={busy || slots.length >= 20} onClick={() => { setSlots([...slots, newSlot(addKind, courseChoices)]); setDirty(true) }}>Add slot</button>
       </div>
+      {dirty && verdict && <p className={`plan-verdict ${verdict.ok ? '' : 'is-short'}`} data-testid={`plan-verdict-save-${child.name}`}>{verdict.line}</p>}
       <div className="plan-actions">
         <button type="button" disabled={busy || !dirty || problems.some(Boolean) || slots.length === 0} onClick={() => run(async () => { await rpc('save_plan_template', { p_slots: toTemplateJson(slots) }); await load() }, 'Template saved. It starts tomorrow.')}>Save {child.name}’s template</button>
-        <button type="button" disabled={busy || (isDefault && !dirty)} onClick={() => run(async () => { await rpc('save_plan_template', { p_slots: null }); await load() }, 'Back to the default plan.')}>Use the default plan</button>
         {dirty && <button type="button" disabled={busy} onClick={() => run(load)}>Discard changes</button>}
+        {!resetting && <button type="button" disabled={busy || (isDefault && !dirty)} onClick={() => setResetting(true)}>Reset to the recommended plan</button>}
       </div>
+      {resetting && <div className="plan-suggest" role="group" aria-label="Reset the plan">
+        <p>This replaces {child.name}’s own plan{hasTimesTables(slots) ? ', Times Tables included,' : ''} with the recommended one, from tomorrow. Finished work is kept.</p>
+        <div className="plan-actions">
+          <button type="button" disabled={busy} onClick={() => run(async () => { await rpc('save_plan_template', { p_slots: null }); await load() }, 'Back to the recommended plan. It starts tomorrow.')}>Yes, reset</button>
+          <button type="button" disabled={busy} onClick={() => setResetting(false)}>Keep this plan</button>
+        </div>
+      </div>}
     </>}
     {message && <p role="status">{message}</p>}
     {error && <p role="alert">{error}</p>}

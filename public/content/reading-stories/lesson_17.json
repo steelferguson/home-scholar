@@ -1,0 +1,203 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Eat, Eat, Eat",
+  "series": {
+    "title": "Pearl the Monarch",
+    "chapter": 2,
+    "of": 5
+  },
+  "genre": "informational",
+  "icon": "🦋",
+  "lexile_estimate": 570,
+  "word_count": 311,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "June found a tiny white egg under a milkweed leaf. It was a monarch egg, and she named it Pearl. She and her dad put it in a mesh cage to keep it safe from ants.",
+      "June looked at the egg each morning and wrote in her notebook. On day four, the top of the egg turned dark. Something inside was moving."
+    ],
+    "prediction": "The clues said a caterpillar would come out.",
+    "came_true": "p1.s2",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "Where did June find the egg?",
+        "choices": [
+          "Under a milkweed leaf",
+          "On a rose",
+          "In a jar"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "wrong_part"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did the egg look like on day four?",
+        "choices": [
+          "It was bright green.",
+          "The top had turned dark.",
+          "It was all white."
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "not_in_text",
+          null,
+          "opposite"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "The next morning, the egg was empty. Pearl had hatched! She was so small that June almost missed her. She was a pale little caterpillar with a black head, no longer than a grain of rice. In fact, she was much shorter than that."
+    },
+    {
+      "id": "p2",
+      "text": "The first thing Pearl ate was her own eggshell. Then she turned to the milkweed and made a hole in the leaf. After that, she hardly ever stopped."
+    },
+    {
+      "id": "p3",
+      "text": "Soon Pearl had stripes of black, yellow, and white. She had two black antennae at the front. She had two more black feelers at the back, so it was hard to tell which end was which. June learned to look for the end that was chewing."
+    },
+    {
+      "id": "p4",
+      "text": "Birds do not like to eat monarchs. Milkweed has a bitter juice inside. It does not hurt the caterpillar, but it makes the caterpillar taste terrible. The bright stripes are like a sign that says, \"Do not eat me!\""
+    },
+    {
+      "id": "p5",
+      "text": "Every few days, Pearl stopped eating and sat still. Her skin was too tight. It split open, and she crawled out in a new, bigger skin. This is called molting. A monarch caterpillar does it five times before it is done."
+    },
+    {
+      "id": "p6",
+      "text": "Dad and June had to bring fresh milkweed every day. They also had to clean the cage, because a caterpillar that eats all day makes a big mess. \"She eats more than your brother,\" said Dad."
+    },
+    {
+      "id": "p7",
+      "text": "In two weeks, Pearl was as long as June's little finger. Then, on a Tuesday, she did something new. She walked away from her food. She climbed up the side of the cage, all the way to the top. She made a small button of white silk there. She held on to it with her back feet and let go with the rest. Pearl was hanging upside down, and her body was curled like the letter J."
+    }
+  ],
+  "glossary": {
+    "stripes": "long bands of color",
+    "molting": "shedding old skin",
+    "antennae": "feelers on an insect's head",
+    "silk": "thin, strong thread"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did Pearl need a new skin? Tap the sentence that tells you.",
+      "answer": "p5.s2"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "A monarch caterpillar tastes bad to birds.",
+      "answer": "yes",
+      "evidence": [
+        "p4.s3",
+        "p4.s1"
+      ],
+      "key_facts": [
+        "taste terrible",
+        "Birds do not like to eat monarchs"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why was it hard to tell which end of Pearl was her head?",
+      "choices": [
+        "She was always hiding under a leaf.",
+        "She had black feelers at both ends.",
+        "She had no eyes at all."
+      ],
+      "answer": 1,
+      "evidence": "p3.s3",
+      "key_facts": [
+        "two more black feelers at the back"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "June's brother is afraid of caterpillars.",
+      "answer": "not_said",
+      "evidence": "p6"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "What is \"molting\"?",
+      "word": "molting",
+      "choices": [
+        "eating a lot of leaves",
+        "hanging upside down from a leaf",
+        "getting rid of old skin"
+      ],
+      "answer": 2,
+      "evidence": [
+        "p5.s4",
+        "p5.s3"
+      ],
+      "key_facts": [
+        "This is called molting",
+        "crawled out in a new, bigger skin"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? What is Pearl getting ready to do? Pick the one the clues point to.",
+      "choices": [
+        "Change into a chrysalis",
+        "Go back into her egg",
+        "Eat even more milkweed"
+      ],
+      "answer": 0,
+      "evidence": [
+        "p7.s7",
+        "p7.s3",
+        "p7.s5"
+      ],
+      "key_facts": [
+        "curled like the letter J",
+        "walked away from her food",
+        "small button of white silk"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
+    }
+  ]
+}

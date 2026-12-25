@@ -9,10 +9,10 @@ import { sectionPath } from './sections'
 const guide = parseGuide(source)
 
 const FIRST_WEEK = [
-  ['Do the Getting Started Check-up together.', 'It is the first step of the first plan. Sit close, but let your child answer alone. You can stop after any part and come back.'],
+  ['Do the Getting Started Check-up together.', 'It is on the first plan until it is done, and nothing else waits for it. Sit close, but let your child answer alone. You can stop after any part and come back, the same day or the next.'],
   ['Apply the starting points.', 'When the check-up is finished, open its results and apply them, so lessons start in the right place.', 'checkups', 'Open Check-ups'],
   ['Sit with your child on day one.', 'Show how a step opens, how it gets ticked, and where the off-screen cards are.'],
-  ['Review the writing on Thursday.', 'Thursday is writing day. Read the piece, leave a sticker or a note, and rate it if you like.', 'review', 'Open Review'],
+  ['Review the writing.', 'Tuesday and Thursday are writing days. Read each piece, leave a sticker or a note, and rate it if you like.', 'review', 'Open Review'],
   ['Read the summary on Friday.', 'See how the week went and pick one thing to help with next week.', 'week', 'Open This week'],
 ]
 

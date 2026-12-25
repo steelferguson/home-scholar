@@ -60,6 +60,10 @@
         "Set the plate outside in a sunny spot.",
         "Draw a line on the shadow at 9 o'clock.",
         "Draw a new line every hour."
+      ],
+      "evidence": "p2.s2",
+      "key_facts": [
+        "Poke the pencil"
       ]
     },
     {
@@ -80,7 +84,15 @@
         "Bright red"
       ],
       "answer": 1,
-      "evidence": "p7.s5"
+      "evidence": "p7.s5",
+      "key_facts": [
+        "the shadow is short"
+      ],
+      "why_wrong": [
+        "opposite",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q4",
@@ -96,7 +108,10 @@
       "skill": "comp.evidence",
       "statement": "You should check the shadow every hour.",
       "answer": "yes",
-      "evidence": "p5.s2"
+      "evidence": "p5.s2",
+      "key_facts": [
+        "every hour until the afternoon"
+      ]
     },
     {
       "id": "q6",
@@ -110,7 +125,10 @@
         "right at that time"
       ],
       "answer": 2,
-      "evidence": "p4"
+      "evidence": "p4.s2",
+      "key_facts": [
+        "exactly 9 o'clock"
+      ]
     },
     {
       "id": "q7",
@@ -123,7 +141,21 @@
         "To get you to buy a clock"
       ],
       "answer": 0,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s2",
+        "p1.s4",
+        "p1.s3"
+      ],
+      "key_facts": [
+        "You can, too",
+        "You will need a paper plate",
+        "is a simple tool"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     }
   ]
 }

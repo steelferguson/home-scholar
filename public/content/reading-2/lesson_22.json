@@ -58,7 +58,14 @@
       "skill": "comp.evidence",
       "statement": "A soft tap makes a booming sound.",
       "answer": "no",
-      "evidence": "p5.s2"
+      "evidence": [
+        "p5.s2",
+        "p5.s1"
+      ],
+      "key_facts": [
+        "soft tap sounds quite small",
+        "hard bang makes a booming"
+      ]
     },
     {
       "id": "q3",
@@ -71,7 +78,19 @@
         "side and wide"
       ],
       "answer": 2,
-      "evidence": "p4"
+      "evidence": [
+        "p4.s2",
+        "p4.s4"
+      ],
+      "key_facts": [
+        "from side to side",
+        "goes far and wide"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "wrong_part",
+        null
+      ]
     },
     {
       "id": "q4",
@@ -85,7 +104,10 @@
         "a big drum in a band"
       ],
       "answer": 1,
-      "evidence": "p3"
+      "evidence": "p3.s1",
+      "key_facts": [
+        "shaking is vibration"
+      ]
     },
     {
       "id": "q5",
@@ -98,7 +120,15 @@
         "The sound will get higher."
       ],
       "answer": 0,
-      "evidence": "p5.s3"
+      "evidence": "p5.s3",
+      "key_facts": [
+        "when the shaking stops"
+      ],
+      "why_wrong": [
+        null,
+        "opposite",
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",

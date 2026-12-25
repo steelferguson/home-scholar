@@ -4,8 +4,8 @@
  "situation": "Your partner is lying across your chest from the side.",
  "when": "Side control is good for the top person. They score 3 points for passing your guard to get here. On the bottom, make space and escape.",
  "view": {
-  "az": -80,
-  "el": 60
+  "az": 100,
+  "el": 30
  },
  "steps": [
   {
@@ -25,80 +25,80 @@
      ],
      "front": [
       0,
-      0.25,
+      0,
       1
      ],
      "head": [
       0.62,
-      -0.06,
-      0.17
+      0.03,
+      0.14
      ],
      "look": [
-      0.1,
-      -0.7,
-      0.7
+      0,
+      0.5,
+      1
      ],
      "lf": [
-      -0.46,
-      -0.21,
+      -0.68,
+      -0.14,
       0.05
      ],
      "lk": [
-      -0.2,
-      -0.4,
-      0.6
+      -0.33,
+      -0.12,
+      0.08
+     ],
+     "rf": [
+      -0.5,
+      0.16,
+      0.05
+     ],
+     "rk": [
+      -0.22,
+      0.45,
+      0.4
      ],
      "lt": [
       -1,
       0,
-      -0.2
-     ],
-     "rf": [
-      -0.42,
-      0.1,
-      0.05
-     ],
-     "rk": [
-      -0.2,
-      0.0,
-      0.7
+      -0.1
      ],
      "rt": [
       -1,
       0,
-      -0.2
+      -0.1
      ],
      "lh": [
-      0.48,
-      -0.21,
-      0.34
+      0.15,
+      -0.42,
+      0.05
      ],
      "le": [
-      0.42,
-      -0.5,
-      0.2
+      0.3,
+      -0.3,
+      0.3
      ],
      "rh": [
-      0.0,
-      0.3,
-      0.29
+      0.15,
+      0.4,
+      0.05
      ],
      "re": [
-      0.2,
+      0.3,
       0.35,
-      0.0
+      0.05
      ]
     },
     "red": {
      "pelvis": [
-      0.2,
-      0.38,
-      0.33
+      0.12,
+      -0.5,
+      0.3
      ],
      "chest": [
-      0.45,
-      -0.05,
-      0.43
+      0.2,
+      0,
+      0.36
      ],
      "front": [
       0,
@@ -106,89 +106,93 @@
       -1
      ],
      "head": [
-      0.43,
-      -0.45,
-      0.5
+      0.22,
+      0.3,
+      0.26
      ],
      "look": [
       0,
-      -0.5,
-      -0.8
+      0.3,
+      -1
      ],
      "lk": [
-      0.55,
-      0.24,
-      0.06
+      -0.02,
+      -0.15,
+      0.15
      ],
      "lf": [
-      0.6,
-      0.6,
-      0.06
-     ],
-     "lt": [
-      0,
-      -1,
-      -0.3
+      -0.22,
+      -0.5,
+      0.05
      ],
      "rk": [
-      -0.09,
-      0.22,
-      0.06
+      0.4,
+      -0.26,
+      0.2
      ],
      "rf": [
-      -0.14,
-      0.58,
-      0.06
+      0.5,
+      -0.6,
+      0.05
+     ],
+     "lt": [
+      -0.5,
+      -1,
+      -0.1
      ],
      "rt": [
       0,
       -1,
-      -0.3
-     ],
-     "lh": [
-      0.52,
-      -0.29,
-      0.08
-     ],
-     "le": [
-      0.7,
-      0.1,
-      0.25
+      -0.1
      ],
      "rh": [
-      0.16,
-      -0.3,
-      0.1
+      0.48,
+      0.2,
+      0.08
      ],
      "re": [
-      0.05,
-      -0.1,
-      0.4
+      0.62,
+      -0.05,
+      0.18
+     ],
+     "lh": [
+      0.08,
+      0.24,
+      0.07
+     ],
+     "le": [
+      0.14,
+      0.1,
+      0.35
      ]
     }
    },
    "marks": [
     {
-     "at": "red.lh",
-     "label": "Crossface arm across your face"
+     "at": "red.re",
+     "label": "Crossface arm across your jaw"
     },
     {
      "at": "red.chest",
      "label": "Chest heavy, across you"
     },
     {
-     "at": "red.rk",
+     "at": "red.lk",
      "label": "Knee tight to your hip"
     },
     {
-     "at": "red.rh",
+     "at": "red.lh",
      "label": "Hand holds your far side"
     }
-   ]
+   ],
+   "view": {
+    "az": 100,
+    "el": 48
+   }
   },
   {
    "title": "Bottom: build frames",
-   "cue": "Your job: forearm frames with bent elbows, one against the neck and one against the hip. Knees bent, then shrimp.",
+   "cue": "Your job: forearm frames with bent elbows, one on their collarbone and one against their hip. Knees bent, then shrimp your hips away.",
    "figures": {
     "blue": {
      "pelvis": [
@@ -203,43 +207,43 @@
      ],
      "front": [
       0,
-      0.25,
+      0,
       1
      ],
      "head": [
       0.62,
-      -0.06,
-      0.17
+      0.03,
+      0.14
      ],
      "look": [
-      0.1,
-      -0.7,
-      0.7
+      0,
+      0.5,
+      1
      ],
      "lf": [
-      -0.46,
-      -0.21,
+      -0.4,
+      -0.17,
       0.05
      ],
      "lk": [
       -0.2,
+      -0.2,
+      0.7
+     ],
+     "rf": [
       -0.4,
-      0.6
+      0.17,
+      0.05
+     ],
+     "rk": [
+      -0.2,
+      0.2,
+      0.7
      ],
      "lt": [
       -1,
       0,
       -0.2
-     ],
-     "rf": [
-      -0.42,
-      0.1,
-      0.05
-     ],
-     "rk": [
-      -0.2,
-      0.0,
-      0.7
      ],
      "rt": [
       -1,
@@ -247,36 +251,36 @@
       -0.2
      ],
      "lh": [
-      0.48,
-      -0.21,
-      0.34
+      0.12,
+      -0.34,
+      0.32
      ],
      "le": [
-      0.42,
-      -0.5,
-      0.2
+      0.32,
+      -0.3,
+      0.05
      ],
      "rh": [
-      0.0,
-      0.3,
-      0.29
+      0.17,
+      0.03,
+      0.34
      ],
      "re": [
-      0.2,
-      0.35,
-      0.0
+      0.38,
+      0.02,
+      0.32
      ]
     },
     "red": {
      "pelvis": [
-      0.2,
-      0.38,
-      0.33
+      0.12,
+      -0.54,
+      0.36
      ],
      "chest": [
-      0.45,
-      -0.05,
-      0.43
+      0.2,
+      0,
+      0.48
      ],
      "front": [
       0,
@@ -284,85 +288,96 @@
       -1
      ],
      "head": [
-      0.43,
-      -0.45,
-      0.5
+      0.22,
+      0.3,
+      0.26
      ],
      "look": [
       0,
-      -0.5,
-      -0.8
+      0.3,
+      -1
      ],
      "lk": [
-      0.55,
-      0.24,
-      0.06
+      -0.02,
+      -0.15,
+      0.15
      ],
      "lf": [
-      0.6,
-      0.6,
-      0.06
-     ],
-     "lt": [
-      0,
-      -1,
-      -0.3
+      -0.22,
+      -0.5,
+      0.05
      ],
      "rk": [
-      -0.09,
-      0.22,
-      0.06
+      0.4,
+      -0.26,
+      0.2
      ],
      "rf": [
-      -0.14,
-      0.58,
-      0.06
+      0.5,
+      -0.6,
+      0.05
+     ],
+     "lt": [
+      -0.5,
+      -1,
+      -0.1
      ],
      "rt": [
       0,
       -1,
-      -0.3
-     ],
-     "lh": [
-      0.52,
-      -0.29,
-      0.08
-     ],
-     "le": [
-      0.7,
-      0.1,
-      0.25
+      -0.1
      ],
      "rh": [
-      0.16,
-      -0.3,
-      0.1
+      0.48,
+      0.2,
+      0.08
      ],
      "re": [
+      0.62,
+      -0.05,
+      0.18
+     ],
+     "lh": [
+      0,
+      0.22,
+      0.07
+     ],
+     "le": [
+      -0.12,
       0.05,
-      -0.1,
-      0.4
+      0.3
      ]
     }
    },
    "marks": [
     {
-     "at": "blue.lh",
-     "label": "Forearm against their neck"
+     "at": "blue.re",
+     "label": "Bent arm, forearm on their collarbone"
     },
     {
-     "at": "blue.rh",
-     "label": "Forearm against their hip"
+     "at": "red.lhip",
+     "label": "Your other forearm blocks this hip (hidden under them)"
     },
     {
-     "at": "blue.lk",
+     "at": "blue.rk",
      "label": "Knees bent, feet flat"
     }
    ],
-   "view": {
-    "az": -110,
-    "el": 35
-   }
+   "arrows": [
+    {
+     "from": "blue.hips",
+     "to": [
+      -0.22,
+      0.42,
+      0.12
+     ],
+     "via": [
+      -0.08,
+      0.26,
+      0.32
+     ]
+    }
+   ]
   }
  ],
  "mistakes": [
@@ -390,7 +405,7 @@
    "choices": [
     "Wave in the air",
     "Hug your partner",
-    "Frame against their neck and hip"
+    "Frame on their collarbone and hip"
    ],
    "answer": 2,
    "explain": "Frames use your bones to hold space."
@@ -411,7 +426,7 @@
   "q": "You are blue. What position is this? What is your first job?",
   "a": [
    "Side control. They are across you, and that is bad for you.",
-   "Frame: forearms on their neck and hip.",
+   "Frame: forearms on their collarbone and hip.",
    "Then turn to your side and shrimp."
   ]
  },

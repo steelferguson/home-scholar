@@ -2,6 +2,7 @@
 // in tests/parent-shell.test.js; the data comes from todayData.js.
 import { addDays, isoWeekday } from '../../../lib/engagement.js'
 import { minutesUsed } from '../../../lib/timeBudget.js'
+import { hasTimesTables, timesTablesReady } from '../../../lib/timesTables.js'
 
 export const FLUENCY_DUE_DAYS = 21
 // How many school days back an unopened or unfinished plan is worth a mention.
@@ -41,7 +42,8 @@ export function fluencyDue(checks = [], today) {
 
 // today: 'YYYY-MM-DD'. waiting: { [childId]: count } from the review queue, or
 // null when it could not be read. children: [{ child, planned, runs, checks,
-// week, lastWeek }]; week and lastWeek are shaped reports. A part that could
+// week, lastWeek, facts, template }]; week and lastWeek are shaped reports,
+// facts are skill progress rows and template the plan template rows. A part that could
 // not be read is null and adds nothing.
 // Returns [{ id, section, hash, childId, title, detail }], most pressing first.
 export function needsYou({ today, waiting = null, children = [] }) {
@@ -83,6 +85,10 @@ export function needsYou({ today, waiting = null, children = [] }) {
     if (due) items.push({ id: `fluency-${child.id}`, section: 'checkups', hash: '#fluency', childId: child.id, title: `Time for a reading fluency check with ${child.name}`,
       detail: last ? `The last one was ${dayName(last)}. It takes one minute of reading.` : 'There is none yet. It takes one minute of reading.' })
   }
+
+  for (const { child, facts, template } of planned) if (template?.length && timesTablesReady(facts) && !hasTimesTables(template)) items.push({
+    id: `times-${child.id}`, section: 'plan', hash: '#times-tables', childId: child.id, title: `${child.name} is ready for times tables`,
+    detail: 'Adding and taking away to 20 are mastered. One tap in Plan swaps a Math Facts set for them.' })
   return items
 }
 

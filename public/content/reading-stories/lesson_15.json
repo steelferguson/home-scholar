@@ -1,0 +1,189 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Golden Duck",
+  "series": {
+    "title": "The Great Bathtub Derby",
+    "chapter": 5,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🛁",
+  "lexile_estimate": 560,
+  "word_count": 267,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "lit.theme",
+    "vocab.context",
+    "comp.connect"
+  ],
+  "recap": {
+    "text": [
+      "Dez fixed Harper's brake before the race. They both won their first races, so the last race was The Pickle against the silver car.",
+      "Dez was in front, and he could see the finish line. Then a mother duck and her ducklings walked onto the road. Dez's hand moved to the brake."
+    ],
+    "prediction": "The clues said Dez would stop for the ducks.",
+    "came_true": "p1.s1",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "Who was in front when the ducks came out?",
+        "choices": [
+          "Harper",
+          "Dez",
+          "The boy in the shoe car"
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "opposite",
+          null,
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did Dez fix for Harper?",
+        "choices": [
+          "Her brake",
+          "Her helmet",
+          "Her steering rope"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "not_in_text"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Dez pulled the brake as hard as he could. The old tire screeched on the road. \"Ducks!\" he yelled. \"Harper, stop! Ducks!\""
+    },
+    {
+      "id": "p2",
+      "text": "Harper pulled her brake, too. It worked! The silver car slid to a stop right next to The Pickle. The mother duck was only a few steps away."
+    },
+    {
+      "id": "p3",
+      "text": "She was not in a hurry. She looked at the bathtub. She looked at the rubber duck on the front of it for a long time. Then she said, \"Quack,\" and waddled across the road. Five ducklings waddled after her. The last one stopped to scratch its ear."
+    },
+    {
+      "id": "p4",
+      "text": "The whole crowd was quiet. Then somebody began to clap. Soon everybody was clapping."
+    },
+    {
+      "id": "p5",
+      "text": "Dez and Harper looked at each other. Their cars were not moving. The finish line was still far away, and the road was almost flat here. \"Now what?\" asked Harper."
+    },
+    {
+      "id": "p6",
+      "text": "\"Now we push,\" said Dez. They climbed out. They pushed their cars side by side, laughing the whole way. They crossed the line at the very same time."
+    },
+    {
+      "id": "p7",
+      "text": "\"It is a tie!\" said the judge. \"It is also the slowest race in the history of Muddy Hill.\""
+    },
+    {
+      "id": "p8",
+      "text": "There was only one trophy for the winner. The judge did not know what to do. Then Grandpa Joe whispered in her ear. She smiled. She borrowed the rubber duck from The Pickle, and she painted it gold."
+    },
+    {
+      "id": "p9",
+      "text": "Now the Golden Duck lives at Dez's house for six months. Then it lives at Harper's house for six months. And next year, there will be a new rule on the poster. It says, \"All cars must stop for ducks.\""
+    }
+  ],
+  "glossary": {
+    "screeched": "made a loud, high sound",
+    "waddled": "walked with short steps, side to side",
+    "trophy": "a prize you can keep on a shelf",
+    "tie": "when two people finish at the same time"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did Dez and Harper have to push their cars? Tap the sentence that tells you.",
+      "answer": "p5.s3"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Harper won the final race.",
+      "answer": "no",
+      "evidence": [
+        "p6.s4",
+        "p7.s1"
+      ],
+      "key_facts": [
+        "very same time",
+        "It is a tie"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "lit.theme",
+      "prompt": "What does this story teach?",
+      "choices": [
+        "Being kind matters more than winning.",
+        "Store cars are better than homemade cars.",
+        "Ducks should not live near roads."
+      ],
+      "answer": 0,
+      "evidence": [
+        "p4.s3",
+        "p1.s1"
+      ],
+      "key_facts": [
+        "Soon everybody was clapping",
+        "Dez pulled the brake"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Six hundred people watched the race.",
+      "answer": "not_said",
+      "evidence": "p4"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "The tire \"screeched.\" What does screeched mean?",
+      "word": "screeched",
+      "choices": [
+        "rolled very softly",
+        "fell off",
+        "made a loud, high sound"
+      ],
+      "answer": 2,
+      "evidence": "p1.s2",
+      "key_facts": [
+        "old tire screeched"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short_response",
+      "skill": "comp.connect",
+      "prompt": "If you could build a derby car out of anything, what would you use? Write one sentence."
+    }
+  ]
+}

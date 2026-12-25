@@ -4,8 +4,8 @@
  "situation": "I am falling forward or want to roll forward safely.",
  "when": "Use this to roll forward without landing on your head or neck. You roll across your back, from one shoulder to the other hip, and come right back up.",
  "view": {
-  "az": -100,
-  "el": 18
+  "az": -75,
+  "el": 14
  },
  "steps": [
   {
@@ -103,32 +103,28 @@
   },
   {
    "title": "Make a wheel",
-   "view": {
-    "az": 10,
-    "el": 22
-   },
    "cue": "Both hands on the mat. Front side arm curves like a wheel. Tuck your chin and look under your other arm.",
    "figures": {
     "blue": {
      "pelvis": [
-      -0.02,
+      -0.05,
       0,
-      0.4
+      0.5
      ],
      "chest": [
       0.36,
-      -0.02,
-      0.34
+      -0.03,
+      0.46
      ],
      "front": [
       0,
-      0,
+      0.5,
       -1
      ],
      "head": [
-      0.42,
-      0.08,
-      0.18
+      0.52,
+      0.1,
+      0.44
      ],
      "look": [
       -0.7,
@@ -136,24 +132,24 @@
       -0.2
      ],
      "lh": [
-      0.65,
-      0.42,
+      0.55,
+      0.22,
       0.04
      ],
      "le": [
-      0.35,
       0.45,
-      0.45
+      0.45,
+      0.4
      ],
      "rh": [
-      0.47,
-      0.06,
+      0.38,
+      -0.1,
       0.04
      ],
      "re": [
-      0.4,
-      -0.6,
-      0.6
+      0.8,
+      -0.4,
+      0.3
      ],
      "lf": [
       -0.4,
@@ -171,14 +167,14 @@
       -0.85
      ],
      "rf": [
-      0.3,
-      -0.22,
+      0.12,
+      -0.34,
       0.05
      ],
      "rk": [
-      0.35,
-      -0.25,
-      0.7
+      0.15,
+      -0.5,
+      0.6
      ],
      "rt": [
       1,
@@ -190,24 +186,16 @@
    "marks": [
     {
      "at": "blue.re",
-     "label": "Wheel arm: elbow bent out, fingers point back"
+     "label": "Wheel arm: elbow bends out to the side"
     },
     {
      "at": "blue.head",
-     "label": "Chin tucked, look under your other arm"
-    },
-    {
-     "at": "blue.le",
-     "label": "Other arm: hand flat on the mat"
+     "label": "Chin tucked, look under your other arm. Head stays off the mat"
     }
    ],
-   "zoom": {
-    "at": [
-     0.45,
-     0.06,
-     0.22
-    ],
-    "r": 0.4
+   "view": {
+    "az": -75,
+    "el": 30
    }
   },
   {
@@ -216,84 +204,84 @@
    "figures": {
     "blue": {
      "pelvis": [
-      0.7,
-      0.08,
-      0.32
+      0.78,
+      0.12,
+      0.2
      ],
      "chest": [
-      0.4,
-      -0.05,
-      0.14
+      0.42,
+      -0.06,
+      0.16
+     ],
+     "bend": [
+      0.6,
+      0.03,
+      0.04
      ],
      "front": [
-      -0.3,
-      -0.45,
-      0.9
+      0.3,
+      0,
+      1
      ],
      "head": [
-      0.32,
-      0.12,
-      0.3
+      0.56,
+      0.06,
+      0.42
      ],
      "look": [
-      0.3,
-      0.7,
-      0.6
+      0.6,
+      0.35,
+      0.7
      ],
      "lh": [
-      0.28,
-      0.28,
+      0.62,
+      0.4,
       0.04
      ],
      "le": [
-      0.45,
-      0.35,
-      0.2
+      0.4,
+      0.4,
+      0.15
      ],
      "rh": [
-      0.12,
-      -0.22,
+      0.3,
+      -0.38,
       0.04
      ],
      "re": [
-      0.25,
-      -0.35,
-      0.15
+      0.3,
+      -0.3,
+      0.3
      ],
      "lf": [
-      0.88,
-      0.18,
-      0.55
+      1.12,
+      0.24,
+      0.32
      ],
      "lk": [
-      0.55,
-      0.15,
-      0.7
+      0.85,
+      0.24,
+      0.8
      ],
      "lt": [
-      0.5,
+      1,
       0,
-      1
+      0.3
      ],
      "rf": [
-      0.88,
-      0.0,
-      0.55
+      1.14,
+      0.04,
+      0.3
      ],
      "rk": [
-      0.55,
-      -0.05,
-      0.7
+      0.87,
+      0.0,
+      0.8
      ],
      "rt": [
-      0.5,
+      1,
       0,
-      1
-     ],
-     "bend": [
-      0.48,
-      0.06,
-      0.14
+      0.3
      ]
     }
    },
@@ -303,36 +291,28 @@
      "label": "Roll onto this shoulder, never your head"
     },
     {
-     "at": "blue.hips",
+     "at": "blue.lhip",
      "label": "Roll across to the other hip"
     },
     {
-     "at": "blue.rf",
-     "label": "Legs tucked, round like a ball"
+     "at": "blue.head",
+     "label": "Head tucked, it never touches the mat"
     }
    ],
    "arrows": [
     {
-     "from": [
-      0.3,
-      -0.3,
-      0.35
-     ],
-     "to": [
-      0.95,
-      0.35,
-      0.35
-     ],
+     "from": "blue.rsh",
+     "to": "blue.lhip",
      "via": [
       0.62,
-      0.02,
-      0.85
+      0.0,
+      0.3
      ]
     }
    ],
    "view": {
-    "az": -110,
-    "el": 45
+    "az": -75,
+    "el": 22
    }
   },
   {

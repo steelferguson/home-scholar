@@ -77,6 +77,10 @@
         "The stem grows very tall.",
         "The flower opens.",
         "Seeds fall to the ground."
+      ],
+      "evidence": "p1.s1",
+      "key_facts": [
+        "one striped sunflower seed"
       ]
     },
     {
@@ -92,7 +96,14 @@
       "skill": "comp.evidence",
       "statement": "The seed sprouted on the very first day.",
       "answer": "no",
-      "evidence": "p3.s1"
+      "evidence": [
+        "p3.s1",
+        "p2.s2"
+      ],
+      "key_facts": [
+        "after one long week",
+        "dirt stayed bare"
+      ]
     },
     {
       "id": "q4",
@@ -113,7 +124,15 @@
         "It was soft and flat like a leaf."
       ],
       "answer": 0,
-      "evidence": "p6.s1"
+      "evidence": "p6.s1",
+      "key_facts": [
+        "held itself up tight"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",
@@ -126,7 +145,19 @@
         "The speaker saved some seeds."
       ],
       "answer": 2,
-      "evidence": "p10.s1"
+      "evidence": [
+        "p10.s1",
+        "p11.s1"
+      ],
+      "key_facts": [
+        "saved inside a jar",
+        "plant a seed or two"
+      ],
+      "why_wrong": [
+        "opposite",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q7",
@@ -140,7 +171,10 @@
         "for one last time ever"
       ],
       "answer": 1,
-      "evidence": "p11"
+      "evidence": "p11.s1",
+      "key_facts": [
+        "start its life anew"
+      ]
     }
   ]
 }

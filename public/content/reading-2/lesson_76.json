@@ -64,7 +64,15 @@
         "The family could not agree."
       ],
       "answer": 2,
-      "evidence": "p3.s1"
+      "evidence": "p3.s1",
+      "key_facts": [
+        "Everyone had a different idea"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -79,7 +87,14 @@
       "skill": "comp.evidence",
       "statement": "Biscuit and Pepper got the same number of votes the first time.",
       "answer": "yes",
-      "evidence": "p5.s2"
+      "evidence": [
+        "p5.s2",
+        "p5.s1"
+      ],
+      "key_facts": [
+        "Pepper had three tally marks",
+        "Biscuit had three tally marks"
+      ]
     },
     {
       "id": "q4",
@@ -100,7 +115,15 @@
         "Biscuit and Pepper"
       ],
       "answer": 2,
-      "evidence": "p6.s3"
+      "evidence": "p6.s3",
+      "key_facts": [
+        "exactly the same height"
+      ],
+      "why_wrong": [
+        "opposite",
+        "opposite",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -114,7 +137,14 @@
         "whispered a secret very quietly"
       ],
       "answer": 1,
-      "evidence": "p5"
+      "evidence": [
+        "p5.s5",
+        "p5.s4"
+      ],
+      "key_facts": [
+        "Lucy groaned",
+        "It's a tie"
+      ]
     },
     {
       "id": "q7",
@@ -127,6 +157,10 @@
         "Mateo made a bar graph.",
         "The puppy grabbed Dad's slipper.",
         "Everyone voted for Slipper."
+      ],
+      "evidence": "p3.s1",
+      "key_facts": [
+        "Everyone had a different idea"
       ]
     }
   ]

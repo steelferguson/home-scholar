@@ -37,7 +37,7 @@ async function loadPlan(client, profileId, today, map, runs, reports) {
   const wanted = new Set(['reading-2', ...slots.flatMap(({ config: c = {} }) => [c.course, ...rotationCourses(Array.isArray(c.courses) ? c.courses : []), ...Object.values(c.pairs || {})])])
   const courses = await Promise.all(courseRows.filter(c => wanted.has(c.slug)).map(async c => ({ slug: c.slug, title: c.title, lessons: await lessonsOf(client, c.id) })))
 
-  const done = {}, planned = {}, retired = []
+  const done = {}, planned = {}
   const later = (into, key, day) => { if (key && (into[key] === undefined || into[key] < day)) into[key] = day }
   for (const row of progress) if (row.status === 'completed') later(done, row.lesson_id, row.completed_at ? chicagoDate(new Date(row.completed_at)) : '')
   const byTitle = new Map(courses.map(c => [c.title, c]))
@@ -48,29 +48,21 @@ async function loadPlan(client, profileId, today, map, runs, reports) {
     const lesson = course.lessons.find(l => l.title === r.lesson_title)
     if (!lesson) continue
     if (r.result !== 'Skipped') later(done, lesson.id, r.day)
-    else if (r.day < today) retired.push(lesson.id)
   }
   for (const d of reports.flatMap(r => r?.days || [])) for (const s of d.steps) {
     later(planned, s.course_slug, d.day)
     if (s.completed) later(done, s.lesson_id, d.day)
   }
-  // A "once" lesson missing from every recent plan was skipped before the
-  // history read here starts, so it is not coming back.
-  const built = reports.flatMap(r => r?.days || []).filter(d => d.steps.length)
-  if (new Set(built.map(d => d.day)).size >= 5) for (const { config: c = {} } of slots.filter(s => s.config?.once === true && s.kind === 'course_lesson')) {
-    const lesson = courses.find(x => x.slug === c.course)?.lessons.find(l => l.lesson_number === Number(c.lesson_number))
-    if (lesson && !built.some(d => d.steps.some(s => s.course_slug === c.course))) retired.push(lesson.id)
-  }
   const names = new Map((map?.skills || []).map(s => [s.id, s.name]))
   const reviews = (skills || []).filter(s => s.state === 'mastered' && s.next_review).map(s => ({ name: names.get(s.skill_id) || s.skill_id, due: s.next_review }))
   // Applied check-ups set the reading start (apply_placement()); the newest one counts.
   const applied = (runs || []).filter(r => r.applied && Number(r.outcome?.reading?.start_lesson) > 0).sort((a, b) => String(b.applied_at).localeCompare(String(a.applied_at)))[0]
-  return { courses, plan: { slots, courses, done, planned, retired, reviews, readingStart: Number(applied?.outcome.reading.start_lesson) || 0 } }
+  return { courses, plan: { slots, courses, done, planned, reviews, readingStart: Number(applied?.outcome.reading.start_lesson) || 0 } }
 }
 
 // The passages read in the week, newest first, with their content.
 async function loadPassages(report, courses, fetchJson) {
-  const lessons = courses.find(c => c.slug === 'reading-2')?.lessons || []
+  const lessons = courses.filter(c => ['reading-2', 'reading-stories'].includes(c.slug)).flatMap(c => c.lessons)
   const read = [...report.days].reverse().flatMap(d => [...d.steps.filter(s => s.completed), ...d.extraLessons]).filter(s => s.lesson_type === 'reading_passage')
   const picked = [...new Set(read.map(s => lessons.find(l => l.id === s.lesson_id) || lessons.find(l => l.title === s.title)).filter(l => l?.content_url))].slice(0, PASSAGES)
   return Promise.all(picked.map(async l => ({ title: l.title, content: await Promise.resolve(fetchJson(l.content_url)).catch(() => null) })))

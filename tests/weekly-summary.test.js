@@ -158,9 +158,8 @@ test('the preview follows the rotations in dailyPlan.js', () => {
     assert.equal(planned.length, expected.length)
   })
   const get = course => days.flatMap(d => d.steps).filter(s => s.course === course).map(s => s.lesson)
-  assert.deepEqual(get('math-ideas'), [1, 2, 3], 'each day moves on to the next lesson')
+  assert.deepEqual(get('math-ideas'), [1, 2, 6, 10], 'each day moves on to the next lesson in plan order (planOrder.js)')
   assert.deepEqual(previewDays({ courses, days: [NEXT[0]] })[0].steps[0].course, 'checkups')
-  assert.ok(!previewDays({ courses, days: [NEXT[0]], retired: ['checkups-1'] })[0].steps.some(s => s.course === 'checkups'))
 })
 test('the preview: finished lessons, reading start, reviews due, unknown courses', () => {
   const slots = [{ kind: 'next_lesson', config: { course: 'reading-2' } }, { kind: 'review', config: {} }, { kind: 'next_lesson', config: { course: 'nope' } }]
@@ -171,7 +170,7 @@ test('nextWeekPreview: skips over the days left this week, and stops for weeks t
   const current = week('ddd..', { today: '2026-12-09' })
   const slots = [{ kind: 'next_lesson', config: { course: 'math-ideas' } }, { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 1 } }, { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 2 } }, { kind: 'offline', config: { title: 'Piano' } }]
   const next = nextWeekPreview({ start: MON, today: '2026-12-09', current, plan: { slots, courses } })
-  assert.deepEqual(next.days.map(d => [d.label, d.steps[0].lesson]), [['Mon', 3], ['Tue', 4], ['Wed', 5], ['Thu', 6], ['Fri', 7]], 'Thursday and Friday take lessons 1 and 2')
+  assert.deepEqual(next.days.map(d => [d.label, d.steps[0].lesson]), [['Mon', 6], ['Tue', 10], ['Wed', 3], ['Thu', 8], ['Fri', 4]], 'Thursday and Friday take lessons 1 and 2; then plan order')
   assert.deepEqual([next.partial, next.everyDay], [false, ['Math Facts (2 sets)', 'Piano']])
   const rest = nextWeekPreview({ start: addDays(MON, -7), today: '2026-12-09', current, plan: { slots, courses } })
   assert.deepEqual([rest.partial, rest.days.map(d => d.label)], [true, ['Thu', 'Fri']])

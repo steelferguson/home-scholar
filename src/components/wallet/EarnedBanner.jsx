@@ -1,7 +1,10 @@
+import { useEarnedFeedback } from '../../hooks/useFeedback'
+
 // Shown on a results screen after an award: what this finish paid. Unpaid plan
 // steps get a plain "Done" instead of a money message. A public child's finish
 // carries { coins } and never shows money.
 export default function EarnedBanner({ earned, error, className = '' }) {
+  useEarnedFeedback(earned, error)
   if (error) return <p role="alert" className={`text-xl font-bold ${className}`}>{error}</p>
   if (!earned) return null
   if ('coins' in earned) return earned.coins > 0 ? <p className={`text-3xl font-black ${className}`} data-testid="earned">+{earned.coins} coins 🪙</p> : null

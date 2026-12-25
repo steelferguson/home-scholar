@@ -13,6 +13,7 @@ const TodayView = lazy(() => import('./TodayView'))
 const WeeklySummary = lazy(() => import('../summary/WeeklySummary'))
 const ParentProgress = lazy(() => import('../progress/ParentProgress'))
 const WordsHeard = lazy(() => import('../words/WordsHeard'))
+const Portfolio = lazy(() => import('../portfolio/Portfolio'))
 const PlanSection = lazy(() => import('./PlanSection'))
 const ReviewQueue = lazy(() => import('../ReviewQueue'))
 const ParentReport = lazy(() => import('../report/ParentReport'))
@@ -109,6 +110,7 @@ function SectionBody({ id, isFamily, children, planned, shownPlanned, chosen, fi
     {id === 'progress' && <><ParentProgress client={supabase} profiles={shownPlanned} /><WordsHeard client={supabase} profiles={shownPlanned} /></>}
     {id === 'plan' && <PlanSection profiles={shownPlanned} />}
     {id === 'review' && <ReviewQueue client={supabase} profiles={children} />}
+    {id === 'portfolio' && <Portfolio client={supabase} profiles={children} />}
     {id === 'reports' && <ParentReport client={supabase} profiles={shownPlanned} />}
     {id === 'checkups' && <CheckupsSection client={supabase} profiles={children} planned={planned} first={first} />}
     {id === 'money' && <MoneySection profiles={children} />}

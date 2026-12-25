@@ -11,11 +11,15 @@ import LoadState from '../components/LoadState'
 import AppHeader from '../components/AppHeader'
 import EngagementStrip from '../components/kid/EngagementStrip'
 import MyBooks, { LogBookStepButton } from '../components/kid/MyBooks'
+import PaperStep from '../components/kid/PaperStep'
+import PhotoOutbox from '../components/kid/PhotoOutbox'
 import ReviewNotes from '../components/family/ReviewNotes'
 import TimeBudgetCard from '../components/family/TimeBudgetCard'
 import { stepForm } from '../lib/engagement'
 import Lesson from './Lesson'
 import Course from './Course'
+import { feel } from '../lib/feedback'
+import SoundToggle from '../components/kid/SoundToggle'
 
 // Today's plan comes from daily_plan() (scripts/daily_plan_v2.sql): the
 // subjects, titles and order are data, fixed when first opened that day.
@@ -92,13 +96,14 @@ export default function ChildPlan({ user }) {
     setTicking(step.slot); setTickError(null)
     try {
       await queryData(supabase.rpc('finish_daily_step', { p_profile_id: active.id, p_day: step.school_day, p_slot: step.slot, p_lesson_id: null }))
+      feel('step')
       setReload(value => value + 1)
-    } catch { setTickError('Couldn’t save that. Try again.') }
+    } catch { feel('error'); setTickError('Couldn’t save that. Try again.') }
     finally { setTicking(null) }
   }
 
   return <div className="app-page"><AppHeader user={user} /><main className="dashboard-main plan-main">
-    <h1 className="plan-heading">Today’s learning plan</h1>
+    <div className="flex items-start justify-between gap-3"><h1 className="plan-heading">Today’s learning plan</h1><SoundToggle /></div>
     {screenTime && !budgetOk && <TimeBudgetCard budgetMinutes={screenTime.daily_minutes_budget} completedAt={screenTime.completed_at || []} name={active.name} onClose={closeBudget} />}
     <Link to="/path" className="path-link"><span aria-hidden="true">🗺️</span> My path</Link>
     <MyBooks client={supabase} profile={active} />
@@ -118,10 +123,13 @@ export default function ChildPlan({ user }) {
         {practice.length > 0 && <div className="plan-practice">{practice.map(course =>
           <Link key={course.slug} className="plan-practice-link" to={`/course/${course.slug}`}>Practice {course.title}</Link>)}</div>}
       </section>}
+      {state.onlyFree && <section className="plan-complete is-soft"><h2>Great work!</h2>
+        <p>Only “{state.next.label}” is left. Do some of it now, or come back to it tomorrow.</p></section>}
       {tickError && <p role="alert" className="inline-notice">{tickError}</p>}
+      <PhotoOutbox client={supabase} send={[active.id]} />
       <ol className="plan-list">{steps.map((step, i) => {
         const startable = canStart(step, state)
-        const isNext = startable && (!state.anyOrder || step === state.next)
+        const isNext = startable && step === state.next
         const href = stepHref(step)
         const status = step.completed ? 'is-done' : step.skipped ? 'is-skipped' : startable ? 'is-open' : 'is-locked'
         return <li className={`plan-step ${status} ${isNext ? 'is-next' : ''}`} key={step.slot}>
@@ -129,14 +137,20 @@ export default function ChildPlan({ user }) {
           <div className="plan-step-text">
             <span className="plan-step-label">{step.label}{step.paid && <span className="plan-coin" title="Earns money" aria-label="Earns money"> 🪙</span>}</span>
             <h2>{step.title}</h2>
+            {step.free && !step.completed && !step.skipped && <p className="plan-step-free">Any time today</p>}
             {step.note && !step.completed && <p className="plan-step-note">{step.note}</p>}
           </div>
           <div className="plan-step-action">
-            {step.completed ? <span className="plan-status">Done</span>
+            {step.completed ? step.kind === 'offline' && stepForm(step) !== 'reading_log'
+              ? <div className="pp-stepactions"><span className="plan-status">Done</span><PaperStep key={step.school_day} client={supabase} profile={active} step={step} disabled={ticking != null} /></div>
+              : <span className="plan-status">Done</span>
               : step.skipped ? <span className="plan-status">Skipped today</span>
               : !startable ? <span className="plan-status">Up next</span>
               : stepForm(step) === 'reading_log' ? <LogBookStepButton client={supabase} profile={active} disabled={ticking != null} busy={ticking === step.slot} onDone={() => tick(step)} />
-              : step.kind === 'offline' ? <button className="plan-tick" disabled={ticking != null} onClick={() => tick(step)}>{ticking === step.slot ? 'Saving…' : 'I did it'}</button>
+              : step.kind === 'offline' ? <div className="pp-stepactions">
+                <button className="plan-tick" disabled={ticking != null} onClick={() => tick(step)}>{ticking === step.slot ? 'Saving…' : 'I did it'}</button>
+                <PaperStep key={step.school_day} client={supabase} profile={active} step={step} disabled={ticking != null} onDone={() => tick(step)} />
+              </div>
               : href ? <Link className={isNext ? 'plan-start' : 'plan-start is-secondary'} to={href}>Start</Link>
               : <span className="plan-status">Not ready</span>}
           </div>

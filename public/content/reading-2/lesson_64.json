@@ -60,7 +60,15 @@
         "help a grown-up cook dinner"
       ],
       "answer": 2,
-      "evidence": "p1.s4"
+      "evidence": "p1.s4",
+      "key_facts": [
+        "Kids should help cook dinner"
+      ],
+      "why_wrong": [
+        "opposite",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -78,7 +86,10 @@
       "skill": "comp.evidence",
       "statement": "The author says kids should cook alone so they learn faster.",
       "answer": "no",
-      "evidence": "p6.s2"
+      "evidence": "p6.s2",
+      "key_facts": [
+        "with a grown-up nearby"
+      ]
     },
     {
       "id": "q4",
@@ -99,7 +110,15 @@
         "so the flour is measured right"
       ],
       "answer": 0,
-      "evidence": "p3.s4"
+      "evidence": "p3.s4",
+      "key_facts": [
+        "so nothing burns"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "wrong_part"
+      ]
     },
     {
       "id": "q6",
@@ -113,7 +132,14 @@
         "a list of things to buy at the store"
       ],
       "answer": 1,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s2",
+        "p2.s4"
+      ],
+      "key_facts": [
+        "might ask for two cups",
+        "double a recipe"
+      ]
     },
     {
       "id": "q7",

@@ -1,0 +1,203 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Green Case",
+  "series": {
+    "title": "Pearl the Monarch",
+    "chapter": 3,
+    "of": 5
+  },
+  "genre": "informational",
+  "icon": "🦋",
+  "lexile_estimate": 580,
+  "word_count": 294,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "Pearl hatched! She was a tiny caterpillar with a black head. She ate milkweed all day, and she grew too big for her skin again and again.",
+      "After two weeks, Pearl stopped eating. She climbed to the top of the cage and made a small button of silk. Then she hung upside down in the shape of a J."
+    ],
+    "prediction": "The clues said Pearl would change into a chrysalis.",
+    "came_true": "p3.s3",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did Pearl eat?",
+        "choices": [
+          "Milkweed",
+          "Bread crumbs",
+          "Rose petals"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What letter did Pearl look like when she hung upside down?",
+        "choices": [
+          "The letter S",
+          "The letter O",
+          "The letter J"
+        ],
+        "answer": 2,
+        "why_wrong": [
+          "not_in_text",
+          "not_in_text",
+          null
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Pearl hung in a J all night. In the morning, June pulled up a chair. She did not want to miss anything."
+    },
+    {
+      "id": "p2",
+      "text": "At first, nothing happened. Then Pearl's long feelers went limp, and her body began to wiggle. Her striped skin split open behind her head. She twisted and turned, and the skin slid up like a sock coming off a foot. It took only a few minutes."
+    },
+    {
+      "id": "p3",
+      "text": "There was no caterpillar underneath. There was something soft and green. It was a chrysalis. By lunch, it was smooth and hard, and it had a ring of tiny gold dots. June thought it looked like a king's earring."
+    },
+    {
+      "id": "p4",
+      "text": "\"What is she doing in there?\" June asked. Dad looked in the guidebook. Inside the case, a caterpillar's body breaks down into a kind of soup. Then the soup turns into new parts. It makes wings, long legs, and a tongue like a straw. \"Pearl is soup?\" said June. \"For a little while,\" said Dad."
+    },
+    {
+      "id": "p5",
+      "text": "They did not touch the case or shake the cage. A bump could hurt Pearl while she was changing. June told her brother that he could not play drums on the porch."
+    },
+    {
+      "id": "p6",
+      "text": "Then came the hard part. They had to be patient. Day after day, the green case just hung there. It did not eat. It did not move. In her notebook, June wrote the same word nine times. Green, green, green."
+    },
+    {
+      "id": "p7",
+      "text": "On day ten, June ran out to the porch before school. The case was not green! It looked black. She moved closer and held up her magnifying glass. The case was not really black. It had turned clear, like a window. Through it she could see something folded up tight. It was orange, with black lines and small white spots."
+    }
+  ],
+  "glossary": {
+    "chrysalis": "the hard case a caterpillar changes inside",
+    "twisted": "turned around and around",
+    "patient": "able to wait without getting upset",
+    "clear": "easy to see through"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did they not shake the cage? Tap the sentence that tells you.",
+      "answer": "p5.s2"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "It took Pearl all day to get out of her striped skin.",
+      "answer": "no",
+      "evidence": "p2.s5",
+      "key_facts": [
+        "It took only a few minutes"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did June write \"green\" nine times?",
+      "choices": [
+        "The case looked the same for nine days.",
+        "Green is her favorite color.",
+        "She was learning how to spell it for school."
+      ],
+      "answer": 0,
+      "evidence": [
+        "p6.s3",
+        "p6.s6"
+      ],
+      "key_facts": [
+        "green case just hung there",
+        "June wrote the same word nine times"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "June took a picture of the chrysalis.",
+      "answer": "not_said",
+      "evidence": "p6"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "They had to be \"patient.\" What does patient mean?",
+      "word": "patient",
+      "choices": [
+        "sick in bed",
+        "able to wait calmly",
+        "very loud"
+      ],
+      "answer": 1,
+      "evidence": [
+        "p6.s1",
+        "p6.s3"
+      ],
+      "key_facts": [
+        "Then came the hard part",
+        "Day after day"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? What will happen soon? Pick the one the clues point to.",
+      "choices": [
+        "The case will turn green again.",
+        "A new caterpillar will come out.",
+        "A butterfly will come out."
+      ],
+      "answer": 2,
+      "evidence": [
+        "p7.s8",
+        "p7.s7",
+        "p4.s6"
+      ],
+      "key_facts": [
+        "orange, with black lines",
+        "something folded up tight",
+        "It makes wings"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
+    }
+  ]
+}

@@ -56,6 +56,10 @@
         "She passes the nectar to another bee at the hive.",
         "Bees fan their wings to dry the nectar.",
         "Bees seal the cell with a wax cap."
+      ],
+      "evidence": "p2.s3",
+      "key_facts": [
+        "sip a sweet juice"
       ]
     },
     {
@@ -79,7 +83,19 @@
         "Why Bees Need Honey"
       ],
       "answer": 1,
-      "evidence": "p4.s1"
+      "evidence": [
+        "p4.s1",
+        "p4.s5"
+      ],
+      "key_facts": [
+        "Drying It Out",
+        "dries out the nectar"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        null,
+        "wrong_part"
+      ]
     },
     {
       "id": "q4",
@@ -87,7 +103,14 @@
       "skill": "comp.evidence",
       "statement": "Bees make honey to give to people.",
       "answer": "no",
-      "evidence": "p5.s2"
+      "evidence": [
+        "p5.s2",
+        "p5.s3"
+      ],
+      "key_facts": [
+        "do not make honey for us",
+        "for themselves"
+      ]
     },
     {
       "id": "q5",
@@ -109,7 +132,10 @@
         "the stinger at the end of a bee"
       ],
       "answer": 1,
-      "evidence": "p2"
+      "evidence": "p2.s3",
+      "key_facts": [
+        "a sweet juice called nectar"
+      ]
     },
     {
       "id": "q7",
@@ -122,7 +148,19 @@
         "How bees make honey, and why"
       ],
       "answer": 2,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s2",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "whole team of bees to make it",
+        "Bees do not make honey for us"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     }
   ]
 }

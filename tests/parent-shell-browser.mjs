@@ -15,6 +15,7 @@ const SECTIONS = [
   ['today', '/parent', 'Today', 'Today'], ['week', '/parent/week', 'This week', 'This week'], ['review', '/parent/review', 'Review', 'Review work'],
   ['progress', '/parent/progress', 'Progress', 'Progress'], ['plan', '/parent/plan', 'Plan', 'Daily plans'], ['reports', '/parent/reports', 'Reports', 'Reports'],
   ['checkups', '/parent/checkups', 'Check-ups', 'Check-ups and fluency'], ['money', '/parent/money', 'Money', 'Money'], ['print', '/parent/print', 'Printables', 'Printables'],
+  ['portfolio', '/parent/portfolio', 'Portfolio', 'Portfolio'],
   ['family', '/parent/family', 'Family', 'Family profiles'], ['guide', '/parent/guide', 'Guide', 'Parent guide'],
 ]
 const MAIN = ['today', 'week', 'review', 'progress']

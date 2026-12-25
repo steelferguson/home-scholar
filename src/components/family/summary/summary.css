@@ -41,6 +41,8 @@
 .ws-table th:last-child, .ws-table td:last-child { text-align: right; padding-right: 0; }
 .ws-table .ws-num { font-variant-numeric: tabular-nums; font-weight: 600; }
 .ws-list { display: grid; gap: 8px; }
+.ws-list .has-photo { display: flow-root; }
+.ws-thumb { float: right; margin-left: 10px; border: 1px solid #d1d2d4; }
 .ws-list q { font-style: italic; color: #3c3f45; }
 .ws-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .ws-chips li { padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #e8f5ea; color: #14532d; border: 1px solid #9fd0a8; }
@@ -73,6 +75,7 @@
 .ws-print .ws-days li, .ws-print .ws-chips li { padding: 0 6px; background: none; border: 1px solid #777777; }
 .ws-print .ws-table :is(th, td) { padding: 1.5px 8px 1.5px 0; }
 .ws-print .ws-list { gap: 3px; }
+.ws-print .ws-thumb { margin-left: 6px; }
 .ws-print .ws-next { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 2px 0; }
 .ws-print .ws-next li { padding: 1px 0; }
 .ws-print .ws-foot { margin-top: 6px; font-size: 9px; }

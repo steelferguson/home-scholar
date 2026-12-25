@@ -39,7 +39,8 @@ later script). Everything else is safe to re-run.
 - **`seed_math_ideas_2.sql` after `seed_math_ideas.sql`.** Re-running the first
   puts `lesson_count` back to 17; run the second again after it.
 - **`seed_reading.sql` to `seed_reading_6.sql` in number order, then
-  `seed_reading_skills.sql`**, after `setup_reading.sql`.
+  `seed_reading_skills.sql` and `seed_reading_stories.sql`**, after
+  `setup_reading.sql`.
 - **`seed_math_practice_2.sql` after `seed_math_practice.sql`**, and
   **`seed_grammar_writing_2.sql` after `seed_grammar_writing.sql`**: the part 2
   seeds raise the lesson counts, the first ones never lower them.
@@ -49,17 +50,21 @@ later script). Everything else is safe to re-run.
   re-run it whenever either of them is re-run.** `setup_investigation_log.sql`
   after `setup_review.sql` (it widens the work item kind check; it is safe
   to re-run, and `setup_review.sql` never narrows it again).
+  `setup_paper_photos.sql` after both (it adds the `paper` kind and the
+  photos). It also makes the private `paper-work` storage bucket and its
+  policies, so there is nothing to click in the Storage page.
 - **Plan order.** `daily_plan_v2.sql` adds the nullable `lessons.plan_order`
   column and orders the plan's next lesson by it (else by `lesson_number`);
   `setup_checkpoints.sql` replaces `plan_next_lesson()` with the same order
   plus the reading start, so both must keep the `coalesce(plan_order,
   lesson_number)` ordering (and the reading start compares lesson numbers).
-  `setup_plan_order.sql` sets the values and comes **after
-  `seed_math_practice_2.sql`, `seed_grammar_writing_2.sql` and
-  `seed_science_social_practice.sql`**; re-run it after re-running any seed
-  of math-practice, writing-2, grammar-ideas, science-practice or
-  social-practice. It owns plan_order for those five courses (values not in
-  its table go back to NULL). The Course page and the path stay in `lesson_number` order.
+  `setup_plan_order.sql` sets the values and comes **after the seeds of the
+  courses it orders** (math ideas, practice and strategies, money-smart,
+  writing, grammar-ideas, reading-2, science and social practice, and the
+  chapter stories, `reading-stories`, once they have a seed); a course that
+  is not seeded yet is skipped, so re-run it after adding or re-running any
+  of them. It owns plan_order for those courses (values not in its table go
+  back to NULL). The Course page and the path stay in `lesson_number` order.
 - **`setup_engagement.sql` after `daily_plan_v2.sql`, `setup_skills.sql`,
   `setup_review.sql` and `setup_reading.sql`.** `setup_reports.sql` after
   `daily_plan_v2.sql` (and `setup_skills.sql`). `setup_word_taps.sql` after
@@ -84,6 +89,26 @@ later script). Everything else is safe to re-run.
   (`review_short_response` in `setup_review.sql`): not available to a public
   account. Their positions above are unchanged.
 
+## Production already runs `daily_plan_v2.sql`: the round 4 change
+
+Only these functions of `daily_plan_v2.sql` changed. Paste these blocks alone
+(not the whole file, which would undo `setup_skills.sql` and
+`setup_checkpoints.sql`), then re-run `setup_plan_order.sql`:
+
+- `default_plan_template()`, `plan_slot_payable()`, `plan_once_retired()`,
+  `plan_step_free()` (new), `finish_daily_step()`
+- `daily_plan()`: it returns one more column, so paste its
+  `DROP FUNCTION IF EXISTS` line too, and afterwards
+
+```sql
+REVOKE ALL ON FUNCTION public.daily_plan(uuid), public.plan_step_free(uuid, date, integer) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.daily_plan(uuid) TO authenticated;
+```
+
+Paste them in one go, `plan_step_free()` before the two that call it. A day
+that is already built keeps its steps; the new default starts with the next
+one. `plan_build_steps()` and `plan_next_lesson()` did not change.
+
 ## Who gets the second grade courses
 
 The second grade seeds assign their courses to every child profile of a
@@ -104,7 +129,7 @@ the free-choice children existed, they will have those courses. Check with:
 SELECT p.name, c.slug FROM course_assignments a
 JOIN profiles p ON p.id = a.profile_id JOIN courses c ON c.id = a.course_id
 JOIN free_choice_profiles f ON f.profile_id = p.id
-WHERE c.slug IN ('math-strategies', 'times-tables', 'math-ideas', 'math-practice', 'reading-2', 'reading-skills',
+WHERE c.slug IN ('math-strategies', 'times-tables', 'math-ideas', 'math-practice', 'reading-2', 'reading-skills', 'reading-stories',
   'word-work-2', 'grammar-2', 'grammar-ideas', 'writing-2', 'science-2', 'science-practice', 'social-2',
   'social-practice', 'mind-quest', 'typing-1', 'money-smart', 'checkups');
 ```
@@ -144,36 +169,38 @@ content first, so every `content_url` the seeds add already loads.
 10. `setup_review.sql` - parent review queue
 11. `setup_review_rating.sql` - parent rating of reviewed work feeds mastery
 12. `setup_investigation_log.sql` - science log work items
-13. `setup_engagement.sql` - streaks, weekly quest, reading log, fluency
-14. `setup_reports.sql` - reports, child settings, screen time
-15. `setup_semester.sql` - semester dates for the Progress section (after `setup_reports.sql`)
-16. `setup_word_taps.sql` - words he tapped to hear
-17. `setup_cog.sql` - Mind Quest progress
-18. `seed_math_facts_2.sql`
-19. `seed_math_ideas.sql`
-20. `seed_math_ideas_2.sql`
-21. `seed_math_practice.sql`
-22. `seed_math_practice_2.sql` - math practice 51 to 85
-23. `seed_reading.sql`
-24. `seed_reading_2.sql`
-25. `seed_reading_3.sql`
-26. `seed_reading_4.sql`
-27. `seed_reading_5.sql`
-28. `seed_reading_6.sql` - passages 91 to 120
-29. `seed_reading_skills.sql` - Reading Detective
-30. `seed_word_work.sql`
-31. `seed_grammar_writing.sql`
-32. `seed_grammar_writing_2.sql` - grammar 19 to 36, writing 37 to 42, Grammar Ideas
-33. `seed_science.sql`
-34. `seed_social.sql`
-35. `seed_science_social_practice.sql` - Science Practice, Social Studies Practice
-36. `seed_enrichment.sql`
-37. `seed_checkups.sql`
-38. `setup_plan_order.sql` - where appended lessons come in the plan
-39. `seed_communication_course.sql` - adult course (README: in progress)
-40. `seed_jiu_jitsu.sql` - Jiu Jitsu: White Belt, assigned to Rush (written by `scripts/jiu_jitsu/build.mjs`)
-41. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
-42. `setup_account_deletion.sql` - delete account; follow the four steps in its header first (it refuses to install while `family_accounts` is empty)
+13. `setup_paper_photos.sql` - photos of paper work: private storage bucket, `paper` work items
+14. `setup_engagement.sql` - streaks, weekly quest, reading log, fluency
+15. `setup_reports.sql` - reports, child settings, screen time
+16. `setup_semester.sql` - semester dates for the Progress section (after `setup_reports.sql`)
+17. `setup_word_taps.sql` - words he tapped to hear
+18. `setup_cog.sql` - Mind Quest progress
+19. `seed_math_facts_2.sql`
+20. `seed_math_ideas.sql`
+21. `seed_math_ideas_2.sql`
+22. `seed_math_practice.sql`
+23. `seed_math_practice_2.sql` - math practice 51 to 85
+24. `seed_reading.sql`
+25. `seed_reading_2.sql`
+26. `seed_reading_3.sql`
+27. `seed_reading_4.sql`
+28. `seed_reading_5.sql`
+29. `seed_reading_6.sql` - passages 91 to 120
+30. `seed_reading_skills.sql` - Reading Detective
+31. `seed_reading_stories.sql` - Chapter Stories
+32. `seed_word_work.sql`
+33. `seed_grammar_writing.sql`
+34. `seed_grammar_writing_2.sql` - grammar 19 to 36, writing 37 to 42, Grammar Ideas
+35. `seed_science.sql`
+36. `seed_social.sql`
+37. `seed_science_social_practice.sql` - Science Practice, Social Studies Practice
+38. `seed_enrichment.sql`
+39. `seed_checkups.sql`
+40. `setup_plan_order.sql` - where appended lessons come in the plan
+41. `seed_communication_course.sql` - adult course (README: in progress)
+42. `seed_jiu_jitsu.sql` - Jiu Jitsu: White Belt, assigned to Rush (written by `scripts/jiu_jitsu/build.mjs`)
+43. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
+44. `setup_account_deletion.sql` - delete account; follow the four steps in its header first (it refuses to install while `family_accounts` is empty)
 
 ## B. A fresh database
 
@@ -199,44 +226,46 @@ content first, so every `content_url` the seeds add already loads.
 20. `setup_review.sql`
 21. `setup_review_rating.sql`
 22. `setup_investigation_log.sql`
-23. `setup_engagement.sql`
-24. `setup_reports.sql`
-25. `setup_semester.sql`
-26. `setup_word_taps.sql`
-27. `setup_cog.sql`
-28. `seed_math_facts_2.sql`
-29. `seed_math_ideas.sql`
-30. `seed_math_ideas_2.sql`
-31. `seed_math_practice.sql`
-32. `seed_math_practice_2.sql`
-33. `seed_reading.sql`
-34. `seed_reading_2.sql`
-35. `seed_reading_3.sql`
-36. `seed_reading_4.sql`
-37. `seed_reading_5.sql`
-38. `seed_reading_6.sql`
-39. `seed_reading_skills.sql`
-40. `seed_word_work.sql`
-41. `seed_grammar_writing.sql`
-42. `seed_grammar_writing_2.sql`
-43. `seed_science.sql`
-44. `seed_social.sql`
-45. `seed_science_social_practice.sql`
-46. `seed_enrichment.sql`
-47. `seed_checkups.sql`
-48. `setup_plan_order.sql`
-49. `seed_communication_course.sql`
-50. `seed_ai_systems_design.sql`
-51. `seed_coding_with_ai.sql`
-52. `seed_llm_training_scale.sql`
-53. `seed_mle_coding_refresh.sql`
-54. `seed_pipeline_craft.sql`
-55. `seed_practical_python.sql`
-56. `seed_pytorch_speedrun.sql`
-57. `seed_reddit_coding.sql`
-58. `seed_jiu_jitsu.sql` - needs the Rush profile to assign it
-59. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
-60. `setup_account_deletion.sql` - needs the family account row from step 7
+23. `setup_paper_photos.sql`
+24. `setup_engagement.sql`
+25. `setup_reports.sql`
+26. `setup_semester.sql`
+27. `setup_word_taps.sql`
+28. `setup_cog.sql`
+29. `seed_math_facts_2.sql`
+30. `seed_math_ideas.sql`
+31. `seed_math_ideas_2.sql`
+32. `seed_math_practice.sql`
+33. `seed_math_practice_2.sql`
+34. `seed_reading.sql`
+35. `seed_reading_2.sql`
+36. `seed_reading_3.sql`
+37. `seed_reading_4.sql`
+38. `seed_reading_5.sql`
+39. `seed_reading_6.sql`
+40. `seed_reading_skills.sql`
+41. `seed_reading_stories.sql`
+42. `seed_word_work.sql`
+43. `seed_grammar_writing.sql`
+44. `seed_grammar_writing_2.sql`
+45. `seed_science.sql`
+46. `seed_social.sql`
+47. `seed_science_social_practice.sql`
+48. `seed_enrichment.sql`
+49. `seed_checkups.sql`
+50. `setup_plan_order.sql`
+51. `seed_communication_course.sql`
+52. `seed_ai_systems_design.sql`
+53. `seed_coding_with_ai.sql`
+54. `seed_llm_training_scale.sql`
+55. `seed_mle_coding_refresh.sql`
+56. `seed_pipeline_craft.sql`
+57. `seed_practical_python.sql`
+58. `seed_pytorch_speedrun.sql`
+59. `seed_reddit_coding.sql`
+60. `seed_jiu_jitsu.sql` - needs the Rush profile to assign it
+61. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
+62. `setup_account_deletion.sql` - needs the family account row from step 7
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.

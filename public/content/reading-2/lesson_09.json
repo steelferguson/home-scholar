@@ -51,7 +51,15 @@
         "the chain pulling it around"
       ],
       "answer": 2,
-      "evidence": "p2.s5"
+      "evidence": "p2.s5",
+      "key_facts": [
+        "pulls the back wheel around"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "wrong_part",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -66,7 +74,10 @@
       "skill": "comp.evidence",
       "statement": "The brakes use rubber pads.",
       "answer": "yes",
-      "evidence": "p4.s2"
+      "evidence": "p4.s2",
+      "key_facts": [
+        "press rubber pads"
+      ]
     },
     {
       "id": "q4",
@@ -74,7 +85,10 @@
       "skill": "comp.evidence",
       "statement": "A bike chain is made of plastic.",
       "answer": "no",
-      "evidence": "p2.s3"
+      "evidence": "p2.s3",
+      "key_facts": [
+        "metal links"
+      ]
     },
     {
       "id": "q5",
@@ -88,7 +102,14 @@
         "make it stop all at once"
       ],
       "answer": 1,
-      "evidence": "p3"
+      "evidence": [
+        "p3.s3",
+        "p3.s2"
+      ],
+      "key_facts": [
+        "goes left or right",
+        "helps you steer"
+      ]
     },
     {
       "id": "q6",
@@ -101,7 +122,15 @@
         "to say that tires break more than heads"
       ],
       "answer": 0,
-      "evidence": "p5.s2"
+      "evidence": "p5.s2",
+      "key_facts": [
+        "wear a helmet"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     }
   ]
 }

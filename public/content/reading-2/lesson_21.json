@@ -53,7 +53,15 @@
         "The arms kept falling off."
       ],
       "answer": 2,
-      "evidence": "p3.s3"
+      "evidence": "p3.s3",
+      "key_facts": [
+        "the tubes fell off"
+      ],
+      "why_wrong": [
+        "opposite",
+        "opposite",
+        null
+      ]
     },
     {
       "id": "q2",
@@ -68,7 +76,10 @@
       "skill": "comp.evidence",
       "statement": "Diego's robot had real batteries inside.",
       "answer": "no",
-      "evidence": "p1.s2"
+      "evidence": "p1.s2",
+      "key_facts": [
+        "not be a real robot"
+      ]
     },
     {
       "id": "q4",
@@ -81,7 +92,19 @@
         "He was scared of it."
       ],
       "answer": 0,
-      "evidence": "p2.s4"
+      "evidence": [
+        "p2.s4",
+        "p5.s4"
+      ],
+      "key_facts": [
+        "said proudly",
+        "beeped all the way home"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -95,7 +118,16 @@
         "things that hold pieces together"
       ],
       "answer": 2,
-      "evidence": "p4"
+      "evidence": [
+        "p4.s5",
+        "p4.s3",
+        "p4.s2"
+      ],
+      "key_facts": [
+        "without falling off",
+        "two flat metal legs",
+        "paper fasteners"
+      ]
     },
     {
       "id": "q6",

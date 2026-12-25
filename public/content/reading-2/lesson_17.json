@@ -56,7 +56,15 @@
         "to show how birds see the world"
       ],
       "answer": 0,
-      "evidence": "p1.s2"
+      "evidence": "p1.s2",
+      "key_facts": [
+        "map of your own bedroom"
+      ],
+      "why_wrong": [
+        null,
+        "too_small",
+        "too_small"
+      ]
     },
     {
       "id": "q2",
@@ -76,6 +84,10 @@
         "Draw symbols for small things.",
         "Make a legend.",
         "Add a compass rose."
+      ],
+      "evidence": "p2.s1",
+      "key_facts": [
+        "Write a title at the top"
       ]
     },
     {
@@ -84,7 +96,10 @@
       "skill": "comp.evidence",
       "statement": "You should draw your bed with its legs showing.",
       "answer": "no",
-      "evidence": "p3.s5"
+      "evidence": "p3.s5",
+      "key_facts": [
+        "not like a bed with legs"
+      ]
     },
     {
       "id": "q5",
@@ -97,7 +112,15 @@
         "check the legend"
       ],
       "answer": 2,
-      "evidence": "p5.s2"
+      "evidence": "p5.s2",
+      "key_facts": [
+        "tells what each symbol means"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "wrong_part",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -111,7 +134,10 @@
         "the words at the top of a map"
       ],
       "answer": 1,
-      "evidence": "p4"
+      "evidence": "p4.s2",
+      "key_facts": [
+        "stands for something real"
+      ]
     }
   ]
 }

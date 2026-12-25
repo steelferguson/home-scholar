@@ -4,8 +4,8 @@
  "situation": "I am on my back and want to lift someone off me.",
  "when": "The bridge lifts your hips hard and high. It is how you bump someone off you, like in the trap and roll escape from mount.",
  "view": {
-  "az": -75,
-  "el": 22
+  "az": -110,
+  "el": 45
  },
  "steps": [
   {
@@ -39,34 +39,34 @@
       1
      ],
      "lh": [
-      0.47,
+      0.45,
       -0.07,
-      0.28
+      0.34
      ],
      "le": [
-      0.25,
-      -0.25,
-      0.1
+      0.2,
+      -0.24,
+      0.05
      ],
      "rh": [
-      0.47,
+      0.45,
       0.07,
-      0.28
+      0.34
      ],
      "re": [
-      0.25,
-      0.25,
-      0.1
+      0.2,
+      0.24,
+      0.05
      ],
      "lf": [
-      -0.3,
+      -0.16,
       -0.1,
       0.05
      ],
      "lk": [
-      -0.2,
+      -0.05,
       -0.12,
-      0.8
+      0.9
      ],
      "lt": [
       -1,
@@ -74,14 +74,14 @@
       0
      ],
      "rf": [
-      -0.3,
+      -0.16,
       0.1,
       0.05
      ],
      "rk": [
-      -0.2,
+      -0.05,
       0.12,
-      0.8
+      0.9
      ],
      "rt": [
       -1,
@@ -103,13 +103,13 @@
   },
   {
    "title": "Hips high, over the shoulder",
-   "cue": "Push off the balls of your feet. Drive your hips up and over one shoulder, not straight up. Look that way.",
+   "cue": "Feet planted, push hard through them. Drive your hips up and over your left shoulder, not straight up. Look left.",
    "figures": {
     "blue": {
      "pelvis": [
       0.05,
       -0.06,
-      0.4
+      0.48
      ],
      "chest": [
       0.42,
@@ -132,22 +132,22 @@
       0.15
      ],
      "lh": [
-      0.3,
-      -0.18,
-      0.3
+      0.12,
+      -0.1,
+      0.42
      ],
      "le": [
-      0.15,
-      -0.3,
-      0.1
+      0.1,
+      -0.28,
+      0.25
      ],
      "rh": [
-      0.6,
-      -0.28,
-      0.07
+      0.52,
+      -0.36,
+      0.12
      ],
      "re": [
-      0.55,
+      0.5,
       0.0,
       0.45
      ],
@@ -186,156 +186,144 @@
    "marks": [
     {
      "at": "blue.hips",
-     "label": "Hips high, toward the ceiling"
+     "label": "Hips high"
     },
     {
-     "at": "blue.lsh",
-     "label": "Weight goes onto this shoulder"
+     "at": "blue.head",
+     "label": "Look left, the way you go"
     },
     {
-     "at": "blue.rh",
-     "label": "Other arm reaches across, past your ear, not your throat"
-    },
-    {
-     "at": "blue.lf",
-     "label": "Push off the balls of your feet"
+     "at": "blue.re",
+     "label": "Right arm reaches across, past your ear, not your throat"
     }
    ],
    "arrows": [
     {
-     "from": [
-      -0.02,
-      0.04,
-      0.16
-     ],
+     "from": "blue.hips",
      "to": [
-      0.12,
-      -0.22,
-      0.52
+      0.42,
+      -0.4,
+      0.45
      ],
      "via": [
-      -0.02,
-      -0.02,
-      0.45
+      0.15,
+      -0.25,
+      0.72
      ]
     }
    ]
   },
   {
-   "title": "Down, then other side",
-   "cue": "Lower your hips slowly. Hands back to your chest. Then bridge over the other shoulder.",
+   "title": "Then the other side",
+   "cue": "Lower your hips slowly and bring your arm back to your chest. Then bridge over your right shoulder, left arm reaching across.",
    "figures": {
     "blue": {
      "pelvis": [
-      0,
-      0,
-      0.11
+      0.05,
+      0.06,
+      0.48
      ],
      "chest": [
       0.42,
-      0,
-      0.12
+      0.05,
+      0.14
      ],
      "front": [
-      0,
-      0,
-      1
+      0.5,
+      0.45,
+      0.75
      ],
      "head": [
       0.6,
-      0,
-      0.2
+      0.08,
+      0.18
      ],
      "look": [
       0,
-      0,
-      1
-     ],
-     "lh": [
-      0.47,
-      -0.07,
-      0.28
-     ],
-     "le": [
-      0.25,
-      -0.25,
-      0.1
+      1,
+      0.15
      ],
      "rh": [
-      0.47,
-      0.07,
-      0.28
+      0.12,
+      0.1,
+      0.42
      ],
      "re": [
-      0.25,
-      0.25,
-      0.1
+      0.1,
+      0.28,
+      0.25
      ],
-     "lf": [
-      -0.3,
-      -0.1,
-      0.05
+     "lh": [
+      0.52,
+      0.36,
+      0.12
      ],
-     "lk": [
-      -0.2,
-      -0.12,
-      0.8
-     ],
-     "lt": [
-      -1,
-      0,
-      0
+     "le": [
+      0.5,
+      0.0,
+      0.45
      ],
      "rf": [
       -0.3,
       0.1,
-      0.05
+      0.1
      ],
      "rk": [
-      -0.2,
-      0.12,
+      -0.1,
+      0.14,
       0.8
      ],
      "rt": [
-      -1,
+      -0.8,
       0,
-      0
+      -0.6
+     ],
+     "lf": [
+      -0.3,
+      -0.1,
+      0.1
+     ],
+     "lk": [
+      -0.1,
+      -0.12,
+      0.8
+     ],
+     "lt": [
+      -0.8,
+      0,
+      -0.6
      ]
     }
    },
    "marks": [
     {
-     "at": "blue.rsh",
-     "label": "Next bridge goes over this shoulder"
+     "at": "blue.hips",
+     "label": "Hips high again"
     },
     {
-     "at": "blue.lh",
-     "label": "Hands back on your chest"
+     "at": "blue.head",
+     "label": "Now look right"
+    },
+    {
+     "at": "blue.le",
+     "label": "Left arm reaches across, past your ear"
     }
    ],
    "arrows": [
     {
-     "from": [
-      0.0,
-      0.0,
-      0.3
-     ],
+     "from": "blue.hips",
      "to": [
-      0.12,
-      0.22,
-      0.5
+      0.42,
+      0.4,
+      0.45
      ],
      "via": [
-      0.0,
-      0.05,
-      0.48
+      0.15,
+      0.25,
+      0.72
      ]
     }
-   ],
-   "view": {
-    "az": -70,
-    "el": 62
-   }
+   ]
   }
  ],
  "mistakes": [

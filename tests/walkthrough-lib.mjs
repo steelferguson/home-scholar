@@ -116,6 +116,10 @@ export function createWalker(page, { dir, viewport = LANDSCAPE, sizes = [viewpor
   return w
 }
 
+// Start, or the button that goes on with a lesson he left (WelcomeBack.jsx).
+const begin = page => page.getByRole('button', { name: /^(Start|Keep going|Let.s go.*)$/ })
+// The players of practice lessons take { upTo }: stop after that many answers,
+// with the lesson still open (tests/resume-browser.mjs leaves there).
 const button = (page, name, exact = true) => page.getByRole('button', { name, exact })
 const keys = async (w, value) => {
   for (const ch of String(value)) await w.tap(button(w.page, ch), 0.7)
@@ -129,12 +133,13 @@ async function readFact(page) {
   if (/^\d+$/.test(a) && /^\d+$/.test(b)) return op === '+' ? a - -b : a - b
   throw new Error(`cannot read the fact ${texts.join(' ')} ${d}`)
 }
-async function playMathFacts(w) {
+async function playMathFacts(w, content, { upTo = 80 } = {}) {
   const { page } = w
   await w.snap('intro')
-  await w.tap(button(page, 'Start'))
+  await w.tap(begin(page))
   await w.snap('first question')
   for (let i = 0; i < 80; i++) {
+    if (i >= upTo) return
     if (await page.getByRole('heading', { name: 'Set complete!' }).count()) break
     const right = await readFact(page)
     w.think(4)
@@ -174,11 +179,12 @@ export async function answerProblem(w, item, miss) {
   }
   throw new Error(`no way to answer ${type}`)
 }
-async function playSkill(w) {
+async function playSkill(w, content, { upTo = 60 } = {}) {
   const { page } = w
   await w.snap('intro')
-  await w.tap(button(page, 'Start'))
+  await w.tap(begin(page))
   for (let i = 0; i < 60; i++) {
+    if (i >= upTo) return
     if (await page.getByRole('heading', { name: 'Set complete!' }).count()) break
     const item = await prop(page.getByTestId('prompt'), 'item')
     const returning = await page.getByTestId('again').count()
@@ -229,6 +235,26 @@ export const WIDGET_PLAYERS = {
     let left = step.goal.value - p.start
     for (const jump of [...p.jumps].sort((a, b) => b - a)) for (; left >= jump; left -= jump) await w.tap(button(page, `hop forward ${jump}`), 1.5)
     for (const jump of [...p.jumps].sort((a, b) => b - a)) for (; -left >= jump; left += jump) await w.tap(button(page, `hop back ${jump}`), 1.5)
+  },
+  'place-value-chart': async (w, step) => {
+    const { page } = w, g = step.goal
+    if (!g) return
+    const want = g.type === 'expanded' ? g.parts.reduce((sum, n) => sum + n, 0) : g.value
+    for (const [place, size] of [['hundred', 100], ['ten', 10], ['one', 1]]) {
+      const digit = Math.floor(want / size) % 10
+      const now = async () => Number(await page.locator(`[data-place=${place}s]`).innerText())
+      for (let i = 0; i < 10 && (await now()) !== digit; i++) await w.tap(button(page, `one ${(await now()) < digit ? 'more' : 'less'} ${place}`), 1)
+    }
+  },
+  'compare-numbers': async (w, step) => {
+    const { page } = w, { a, b } = step.props
+    const right = a > b ? '>' : a < b ? '<' : '='
+    await w.tap(page.locator(`button[data-symbol="${right === '>' ? '<' : '>'}"]`), 3); await w.snap('compare miss')
+    await w.tap(page.locator(`button[data-symbol="${right}"]`), 2)
+  },
+  'fact-family': async w => {
+    const cards = w.page.getByRole('group', { name: 'Facts' }).getByRole('button')
+    for (let i = 0; i < 6 && await cards.count(); i++) await w.tap(cards.first(), 2)
   },
   'base-ten-blocks': async (w, step) => {
     const { page } = w, g = step.goal
@@ -440,8 +466,37 @@ async function readPassage(w) {
   await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.innerText.includes('I finished reading') && !b.disabled), null, { timeout: 25000 })
   await w.tap(finished)
 }
+// The proof coach after a first miss (Coach.jsx): he taps the right sentence
+// for the first question, and wrong ones until it is shown for the others.
+async function coach(w, q, i, m) {
+  const { page } = w
+  const hunt = page.getByTestId('coach-hunt')
+  if (!(await hunt.count())) return
+  if (await page.getByTestId('reveal').count()) w.note(`question ${i + 1}: the answer is shown on a first miss`)
+  w.think(15)
+  const proof = [].concat(q.evidence)
+  const all = await hunt.locator('[data-sentence]').evaluateAll(els => els.map(e => e.getAttribute('data-sentence')))
+  const taps = i === 0 ? [proof[0]] : [...all.filter(id => !proof.includes(id)).slice(0, 3)]
+  for (const id of taps) { await w.tap(hunt.locator(`[data-sentence="${id}"]`), 4); await page.waitForTimeout(100) }
+  await w.snap(`question ${i + 1} miss ${m + 1} coach`)
+}
+// A chapter after the first: questions about earlier (one of them missed), then the story so far.
+async function beforeYouRead(w) {
+  const { page } = w
+  await page.getByTestId('before-you-read').or(button(page, 'I finished reading')).first().waitFor()
+  for (let i = 0; await page.getByTestId('before-you-read').count(); i++) {
+    await w.snap(`before you read ${i + 1}`)
+    const q = await prop(page.locator('main').getByRole('button', { name: 'Check' }), 'question') ?? await prop(page.locator('main h1 ~ * button'), 'question')
+    w.think(6)
+    if (i === 1) { await answerReading(w, q, true); await w.snap('the story so far, to check'); await w.tap(button(page, 'Back to the question')) }
+    await answerReading(w, q, false)
+    await w.tap(button(page, 'Next')); await page.waitForTimeout(150)
+  }
+  if (await page.getByTestId('story-so-far').count()) { await w.snap('story so far'); await w.tap(button(page, /^Read Chapter/)) }
+}
 async function playReading(w) {
   const { page } = w
+  await beforeYouRead(w)
   await readPassage(w)
   for (let i = 0; i < 12; i++) {
     if (await page.getByTestId('stars').count()) break
@@ -457,6 +512,7 @@ async function playReading(w) {
     if (i === 1 && await button(page, 'Look back', false).count()) { await w.tap(button(page, 'Look back', false)); await w.snap('look back'); await w.tap(button(page, 'Back to the question')) }
     const style = i === 0 ? 1 : i === 3 ? 2 : 0 // first question: one miss; fourth: two misses
     for (let m = 0; m < style; m++) {
+      if (await button(page, 'Next').count()) break // "It does not say" explains after one miss
       if (m === 1 && q.type !== 'sequence') { // a second, different wrong pick
         const wrong2 = { ...q }
         if (q.choices) { await w.tap(page.locator('main button:not([data-hear-word])').nth((q.answer + 2) % q.choices.length)); await w.tap(button(page, 'Check')) }
@@ -465,6 +521,7 @@ async function playReading(w) {
       } else await answerReading(w, q, true)
       await page.waitForTimeout(200)
       await w.snap(`question ${i + 1} miss ${m + 1}`)
+      await coach(w, q, i, m)
       const back = button(page, 'Back to the question')
       if (await back.count()) { await w.tap(back); await page.waitForTimeout(100); await w.snap(`question ${i + 1} try again`) }
     }
@@ -485,12 +542,13 @@ async function findEvidenceQuestion(w) {
 }
 
 /* ---------- Word work ---------- */
-async function playWords(w) {
+async function playWords(w, content, { upTo = 90 } = {}) {
   const { page } = w
   await w.snap('intro')
-  await w.tap(page.getByTestId('start'))
+  await w.tap(begin(page))
   let seen = ''
   for (let i = 0; i < 90; i++) {
+    if (i >= upTo) return
     if (await page.getByTestId('stars').count()) break
     const main = page.locator('main')
     const activity = await prop(main, 'activity')
@@ -560,18 +618,21 @@ async function playWords(w) {
 }
 
 /* ---------- Quiz games (grammar, science and social practice, Spanish) ---------- */
-async function playQuiz(w, content) {
+// from: the question he comes back to.  gentle: only the misses missThis() asks for.
+async function playQuiz(w, content, { from = 0, upTo = Infinity, gentle = false } = {}) {
   const { page } = w
-  await page.getByRole('button', { name: /Let.s go/ }).or(page.locator('.max-w-xl, .max-w-md')).first().waitFor()
-  const inApp = await page.getByRole('button', { name: /Let.s go/ }).count()
-  if (inApp) { await w.snap('intro'); await w.tap(page.getByRole('button', { name: /Let.s go/ })) }
+  await begin(page).or(page.locator('.max-w-xl, .max-w-md')).first().waitFor()
+  const inApp = await begin(page).count()
+  if (inApp) { await w.snap('intro'); await w.tap(begin(page)) }
   const kinds = new Set()
   for (const [i, q] of content.questions.entries()) {
+    if (i < from) continue
+    if (i - from >= upTo) return
     await page.waitForTimeout(500)
     const first = !kinds.has(q.type); kinds.add(q.type)
     await w.snap(`question ${i + 1} ${q.type}`)
     w.think(5)
-    const miss = first || w.missThis()
+    const miss = gentle ? w.missThis() : first || w.missThis()
     const go = () => page.getByRole('button', { name: 'Next', exact: true })
     const box = page.locator('.max-w-xl, .max-w-md').last()
     if (q.type === 'sentence-or-not' || q.type === 'true-or-not') {
@@ -674,11 +735,12 @@ async function playWriting(w, content, { mode = 'typed' } = {}) {
 }
 
 /* ---------- Mind Quest ---------- */
-async function playCog(w) {
+async function playCog(w, content, { upTo = 40 } = {}) {
   const { page } = w
   await w.snap('intro')
-  await w.tap(button(page, 'Start'))
+  await w.tap(begin(page))
   for (let i = 0; i < 40; i++) {
+    if (i >= upTo) return
     if (await page.getByTestId('cog-score').count()) break
     if (i < 3) await w.snap(`puzzle ${i + 1}`); else await w.read()
     w.think(15)
@@ -700,16 +762,18 @@ async function playCog(w) {
 }
 
 /* ---------- Typing ---------- */
-async function playTyping(w, content) {
+async function playTyping(w, content, { from = 0, upTo = Infinity } = {}) {
   const { page } = w
   await w.snap('intro')
-  await w.tap(button(page, 'Start'))
+  await w.tap(begin(page))
   await page.waitForTimeout(80)
   if (!(await page.evaluate(() => document.activeElement?.tagName === 'INPUT'))) w.note('Start does not open the keyboard (the text box is not focused)')
   await w.snap('first line')
   let n = 0
   for (const line of content.lines) for (const ch of line) {
-    if (++n % 9 === 0) { await page.keyboard.press('q'); if (n === 9) await w.snap('wrong key') }
+    if (++n <= from) continue
+    if (n - from > upTo) return
+    if (n % 9 === 0) { await page.keyboard.press('q'); if (n === 9) await w.snap('wrong key') }
     await page.keyboard.press(ch === ' ' ? 'Space' : ch); w.think(1.5)
     if (n === 20) await w.turn()
   }

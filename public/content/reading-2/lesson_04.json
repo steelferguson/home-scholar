@@ -52,7 +52,15 @@
         "The fort was too small."
       ],
       "answer": 1,
-      "evidence": "p1.s1"
+      "evidence": "p1.s1",
+      "key_facts": [
+        "rained all day"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -60,7 +68,10 @@
       "skill": "comp.evidence",
       "statement": "Nora's wobbly shadow animal was a cat.",
       "answer": "no",
-      "evidence": "p3.s3"
+      "evidence": "p3.s3",
+      "key_facts": [
+        "a wobbly dog"
+      ]
     },
     {
       "id": "q3",
@@ -80,7 +91,19 @@
         "scared of the dark"
       ],
       "answer": 0,
-      "evidence": "p5.s1"
+      "evidence": [
+        "p5.s1",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "two sleepy builders",
+        "great rainy day"
+      ],
+      "why_wrong": [
+        null,
+        "wrong_part",
+        "not_in_text"
+      ]
     },
     {
       "id": "q5",
@@ -94,7 +117,10 @@
         "warm and comfortable"
       ],
       "answer": 2,
-      "evidence": "p3"
+      "evidence": "p3.s1",
+      "key_facts": [
+        "dark and cozy"
+      ]
     },
     {
       "id": "q6",

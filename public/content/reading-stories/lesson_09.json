@@ -1,0 +1,207 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Up the Hill",
+  "series": {
+    "title": "Camp Cattywampus",
+    "chapter": 4,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🏕️",
+  "lexile_estimate": 510,
+  "word_count": 280,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "Three raccoons ate all of the cookies. After that, Uncle Ray locked the food in the truck. Then the campers went fishing in the slow, clear river.",
+      "Uncle Ray put his boots on a low rock. At noon, they heard thunder far away. The river turned brown, and it began to rise. It touched Gus's toes."
+    ],
+    "prediction": "The clues said the water would keep rising, and they would have to move.",
+    "came_true": "p1.s4",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "Who ate the cookies?",
+        "choices": [
+          "Three raccoons",
+          "Bo",
+          "A bear"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "wrong_part",
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "Where did Uncle Ray put his boots?",
+        "choices": [
+          "In the truck",
+          "On a low rock by the river",
+          "Under his pillow in the tent"
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "not_in_text",
+          null,
+          "not_in_text"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Uncle Ray took one look at the brown water. He did not make a joke. \"Off the rocks, boys,\" he said. \"The water is coming up, so we are going up, too.\""
+    },
+    {
+      "id": "p2",
+      "text": "We ran back to camp. Uncle Ray blew his whistle three times, just in case other campers had not seen the river. \"It rained hard in the hills,\" he told us. \"All that rain has to go somewhere.\""
+    },
+    {
+      "id": "p3",
+      "text": "We did not have much time. I rolled up the sleeping bags. Bo untied the rope, and the tent flopped down on his head. We tossed it all in the truck. Then we climbed the steep path to a picnic shelter at the top of the hill. It had a roof and four stone posts."
+    },
+    {
+      "id": "p4",
+      "text": "The rain found us halfway up. By the time we got to the top, we were drenched. My socks went squish, squish, squish."
+    },
+    {
+      "id": "p5",
+      "text": "From up there, we could see the whole river. It was wide and fast now. It rolled right over the flat rock where I had been sitting. I was glad I was not on it."
+    },
+    {
+      "id": "p6",
+      "text": "\"We are safe, and we are together,\" said Uncle Ray. \"And the food is locked up,\" said Bo. We ate soggy sandwiches and played cards under the roof. Bo won with a pair of wet kings."
+    },
+    {
+      "id": "p7",
+      "text": "After an hour, the rain stopped. The river began to slow down. Ms. Vega drove up in her green truck. \"I heard your whistle,\" she said. \"That was smart.\""
+    },
+    {
+      "id": "p8",
+      "text": "Uncle Ray smiled. Then he looked down at his feet. He was wearing only one wet sock. He looked at the river. \"Boys,\" he said slowly, \"where did I put my boots?\""
+    }
+  ],
+  "glossary": {
+    "steep": "going up sharply",
+    "drenched": "very, very wet",
+    "shelter": "a safe place with a roof",
+    "soggy": "wet and soft"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why did Uncle Ray blow his whistle? Tap the sentence that tells you.",
+      "answer": "p2.s2"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "They stayed in the tent while it rained.",
+      "answer": "no",
+      "evidence": "p3.s5",
+      "key_facts": [
+        "climbed the steep path to a picnic shelter"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why was Gus glad he was not on the flat rock?",
+      "choices": [
+        "The fast water had covered it.",
+        "A raccoon was sitting on it.",
+        "It was too hot from the sun."
+      ],
+      "answer": 0,
+      "evidence": [
+        "p5.s3",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "rolled right over the flat rock",
+        "wide and fast now"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Ms. Vega gave them dry towels.",
+      "answer": "not_said",
+      "evidence": "p7"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "They were \"drenched.\" What does drenched mean?",
+      "word": "drenched",
+      "choices": [
+        "very sleepy",
+        "full of food",
+        "very wet"
+      ],
+      "answer": 2,
+      "evidence": [
+        "p4.s1",
+        "p4.s3"
+      ],
+      "key_facts": [
+        "The rain found us halfway up",
+        "My socks went squish"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? Where are Uncle Ray's boots? Pick the one the clues point to.",
+      "choices": [
+        "He locked them in the truck.",
+        "The river carried them away.",
+        "Bo is wearing them."
+      ],
+      "answer": 1,
+      "evidence": [
+        "p8.s4",
+        "p5.s3",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "He looked at the river",
+        "It rolled right over",
+        "wide and fast now"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        null,
+        "not_in_text"
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import Clock from '../../../../skill/displays/Clock'
 import { initClock, add, togglePeriod, dragMinute, dragHour, hourOf, minuteOf, periodOf, digital, periodWord, timeWords, minuteAngle, hourAngle, BUTTON_MINUTES } from './clockSet'
 import { KidButton, WidgetBox } from '../ui'
 import Ask from './Ask'
+import { feel } from '../../../../../lib/feedback'
 
 const BUTTON_LABEL = { hour: '1 hour', five: '5 minutes', minute: '1 minute' }
 const angDist = (a, b) => { const d = Math.abs(((a - b) % 360 + 360) % 360); return Math.min(d, 360 - d) }
@@ -32,6 +33,7 @@ export default function ClockSet({ hour = 12, minute = 0, period = 'am', ampm = 
     // Near both hands: a short reach means the short (hour) hand.
     const hand = toMin < 25 && toHour < 25 ? (dist < 0.55 ? 'hour' : 'minute') : toHour < toMin ? 'hour' : 'minute'
     drag.current = { hand, id: e.pointerId }
+    feel('drag-pick')
     e.currentTarget.setPointerCapture?.(e.pointerId)
     move(e)
   }
@@ -40,7 +42,7 @@ export default function ClockSet({ hour = 12, minute = 0, period = 'am', ampm = 
     const { angle } = pointerAngle(e)
     update(drag.current.hand === 'minute' ? dragMinute(state, angle, snap) : dragHour(state, angle, snap))
   }
-  const up = e => { if (drag.current?.id === e.pointerId) drag.current = null }
+  const up = e => { if (drag.current?.id === e.pointerId) { drag.current = null; feel('drag-drop') } }
 
   const sun = periodOf(state) === 'am'
   return <WidgetBox>

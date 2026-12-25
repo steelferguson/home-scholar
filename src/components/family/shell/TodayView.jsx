@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useWallet } from '../../../hooks/useWallet'
 import { chicagoDate, entryLabel, formatCents } from '../../../lib/wallet'
 import { clockTime, shortDate, WEEKDAYS } from '../../../lib/report'
@@ -6,12 +6,16 @@ import { isoWeekday } from '../../../lib/engagement'
 import { MissingNote } from '../report/Common'
 import { appTime, needsYou, questParts, todayPlan } from './needs'
 import { sectionPath } from './sections'
+import HomeBase from './HomeBase'
+import { HOME_BASE } from './planTransfer'
 import { useToday } from './todayData'
 
 const STATUS = { done: ['✓', 'Done'], skipped: ['–', 'Skipped'], todo: ['', 'To do'] }
 
 export default function TodayView({ client, children, planned, chosen }) {
   const wallet = useWallet()
+  const [params] = useSearchParams()
+  const sharing = params.get('from') === 'home-base'
   const everyone = children.map(child => ({ child, planned: planned.includes(child) }))
   const { data, error, busy, refresh } = useToday(client, everyone, wallet?.retry)
   if (!children.length) return <section className="pd-card pd-empty">
@@ -21,15 +25,18 @@ export default function TodayView({ client, children, planned, chosen }) {
   if (!data) return error ? <section className="pd-card pd-empty" role="alert"><h2>Today could not load</h2><p>Check the connection, then try again.</p><button type="button" className="pd-button" onClick={refresh}>Try again</button></section>
     : <TodaySkeleton cards={planned.length || 1} />
   const items = needsYou({ today: data.today, waiting: data.review.data,
-    children: data.rows.map(r => ({ child: r.child, planned: r.planned, runs: r.runs.data, checks: r.checks.data, week: r.week.data, lastWeek: r.lastWeek.data })) })
+    children: data.rows.map(r => ({ child: r.child, planned: r.planned, runs: r.runs.data, checks: r.checks.data, week: r.week.data, lastWeek: r.lastWeek.data, facts: r.facts.data, template: r.template.data })) })
   const rows = data.rows.filter(r => (chosen ? r.child.id === chosen.id : true))
+  const plannedRows = rows.filter(r => r.planned)
   return <div className="pd-today">
     <p className="pd-asof"><span>{WEEKDAYS[isoWeekday(data.today) - 1]}, {shortDate(data.today)}. Updated {clockTime(data.at)}.</span>
       <button type="button" className="pd-textbutton" disabled={busy} onClick={refresh}>{busy ? 'Updating…' : 'Refresh'}</button></p>
     {error && <p role="alert" className="pd-note">Could not update just now. This is from {clockTime(data.at)}.</p>}
+    {sharing && <HomeBase rows={plannedRows} today={data.today} />}
     <NeedsYou items={items} failed={data.failed} onRetry={refresh} />
-    {rows.filter(r => r.planned).map(r => <PlannedChild key={r.child.id} row={r} today={data.today} wallet={wallet} onRetry={refresh} />)}
+    {plannedRows.map(r => <PlannedChild key={r.child.id} row={r} today={data.today} wallet={wallet} onRetry={refresh} />)}
     {rows.some(r => !r.planned) && <div className="pd-free">{rows.filter(r => !r.planned).map(r => <FreeChild key={r.child.id} child={r.child} wallet={wallet} />)}</div>}
+    {!sharing && <a className="pd-button pd-home-link" href={`${HOME_BASE}/app/school`} rel="noreferrer">Open Home Base</a>}
   </div>
 }
 

@@ -52,7 +52,15 @@
         "how people learned to build houses"
       ],
       "answer": 1,
-      "evidence": "p5.s4"
+      "evidence": "p5.s4",
+      "key_facts": [
+        "live in the sky today"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "too_small"
+      ]
     },
     {
       "id": "q2",
@@ -65,7 +73,7 @@
       "id": "q3",
       "type": "in_text",
       "skill": "comp.evidence",
-      "statement": "The Sun and the Moon were angry at Water for filling their house.",
+      "statement": "Water brought a gift to the Sun and the Moon.",
       "answer": "not_said",
       "evidence": "p5"
     },
@@ -79,6 +87,10 @@
         "The Sun and the Moon built a huge house.",
         "Water filled up the house.",
         "The Sun and the Moon went up into the sky."
+      ],
+      "evidence": "p2.s1",
+      "key_facts": [
+        "ever come to our house"
       ]
     },
     {
@@ -92,7 +104,19 @@
         "The water inside got too high."
       ],
       "answer": 2,
-      "evidence": "p4.s6"
+      "evidence": [
+        "p4.s6",
+        "p4.s2"
+      ],
+      "key_facts": [
+        "rose higher and higher",
+        "up to the Sun's knees"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -106,7 +130,10 @@
         "falling fast asleep"
       ],
       "answer": 0,
-      "evidence": "p4"
+      "evidence": "p4.s1",
+      "key_facts": [
+        "came flowing through the door"
+      ]
     }
   ]
 }

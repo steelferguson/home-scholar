@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useFamily } from '../../../hooks/useFamily'
 import { stop } from '../../../lib/playbackStore'
 import { useAction } from './useAction'
+import SoundSettings from './SoundSettings'
 
 // `adder` replaces the add-child form (a public account's PublicFamily passes
 // its own, or null for none).
@@ -22,6 +23,7 @@ export default function FamilySection({ onSignOut, adder }) {
       <button disabled={busy}>Add child</button>
     </form> : adder}
     {!profiles.some(p => p.role === 'parent') && <button disabled={busy} onClick={() => run(() => store.create('Parent', 'parent'))}>Create parent profile</button>}
+    <SoundSettings />
     <button className="quiet-button" disabled={busy} onClick={() => run(async () => { if (!store.getSnapshot().unlocked) throw new Error('Parent sign-in required.'); await onSignOut() })}>Sign out of family account</button>
   </>
 }

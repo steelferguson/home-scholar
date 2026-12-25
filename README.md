@@ -7,14 +7,40 @@ A web app for self-paced audio learning — language courses, music theory, and 
 _Last updated: 2026-12-23_
 
 **Live** (database migrated + seeded on the production Supabase project):
+- **Sound and vibration** (built, live with the next deploy; no SQL): short
+  synthesized sounds for answers, finished lessons, money and mastery, a speaker
+  button for the child and switches in the parent's Family section
+  (`src/lib/feedback/`, rules in `docs/FEEL.md`). Vibration on iPhones and the
+  shell's own voice for tapped words need shell build 1.1.0. Arcade points now
+  show as 💎; 🪙 is real money only. Offline check:
+  `node tests/profiles-serve.mjs` then `node tests/feel-browser.mjs`.
+- **Proof coach and Chapter Stories** (built, not live: the coach needs only a
+  deploy, the course also needs `scripts/seed_reading_stories.sql`): a first
+  miss on a passage question sends him back to tap the sentence that proves it
+  (`components/reading/Coach.jsx`, rules in `lib/readingCoach.js`). Every
+  passage question names its proof sentences (`evidence`, `key_facts`) and its
+  wrong choices carry a `why_wrong` kind; first misses are saved as `slip:<kind>`
+  in `reading_responses.response` and counted by `lib/readingSlips.js`. Passages
+  resume the same day through `lib/lessonMemory.js`. Course `reading-stories`:
+  six stories of five chapters with `series` and `recap`. What the review of the
+  120 passages changed: `docs/READING_REVIEW.md`. Offline check:
+  `node tests/profiles-serve.mjs` then `node tests/reading-coach-browser.mjs`.
+- **Lessons go on where he left them** (built, live with the next deploy; no
+  SQL): a Math Facts set, practice set, Word Work lesson, quiz round, Mind
+  Quest or typing lesson left partway continues the same school day with the
+  same questions and first tries (`src/lib/lessonMemory.js`, on the device).
+  Check: `node tests/resume-browser.mjs`.
 - **Jiu Jitsu: White Belt** (`jiu-jitsu`, 34 kid-theme visual lessons, assigned
   to Rush; parents see it too): falling, standing up, the shrimp and bridge,
   the map of positions, escapes, guard, passing, staying on top, the arm
   locks and chokes that are legal for kids, takedowns, and flash card reviews
-  ending in one "What do I do when..." cheat sheet. No image files: every
-  picture is two posed figures (blue is you, red is your partner) drawn by
+  ending in one "What do I do when..." cheat sheet. Every move has a
+  drawn picture of two posed figures (blue is you, red is your partner) drawn by
   `src/lib/grapple/`, so a move plays step by step, the view turns by drag and
-  marks sit on the exact hand or knee. Sources are in each move file under
+  marks sit on the exact hand or knee. Most moves also have a "See it for real"
+  step: a credited real photograph and an embedded coach video (YouTube, chosen
+  by title and channel, not watched: `scripts/jiu_jitsu/MEDIA.md`; a parent
+  should watch each once). Sources are in each move file under
   `scripts/jiu_jitsu/moves/`; edit those and run
   `node scripts/jiu_jitsu/build.mjs`. See `docs/GRAPPLE.md`. A coach should
   skim it: it was built from published curricula, not checked by a black belt.
@@ -156,22 +182,30 @@ _Last updated: 2026-12-23_
     checkpoint, wallet, review, reports, engagement, investigation, weekly-summary, word-taps), and the browser suites
     `node tests/profiles-serve.mjs` then `node tests/<name>-browser.mjs`
     (all pass, including `printables-browser`)
+  - Paper work by photo: pictures of handwriting, stories and science drawings
+    (`src/components/kid/PaperPhoto.jsx`, `src/lib/photoOutbox.js`) go to the
+    review queue, the weekly summary and a parent portfolio that prints
+    (`src/components/family/portfolio/`). Needs `scripts/setup_paper_photos.sql`,
+    which makes the private `paper-work` storage bucket. Checks:
+    `node tests/paper-photos-db.mjs`, `node tests/paper-photos-browser.mjs`
   - Printables (weekly plan checklist, practice sheets) are at `/parent/print`.
     Not built: audio stories. A parent should skim lesson text
     before each unit is used
-- Second grade default day: placement check-up once, four paid Math Facts
-  sets, math, reading (Reading Detective Mon, Wed, Fri until done), review,
-  words (Mon, Wed Word Work; Tue, Fri Grammar, Grammar Ideas just before
-  their rounds; Thu Writing), explore (Mon, Tue Science; Wed, Thu Social
-  Studies, a practice round after every second lesson; Fri Mind Quest,
-  Typing or Spanish Quest in turn, a rotation group), book log and
-  handwriting cards; daily app time card on the plan. In an 18 week
-  simulation every core course that fits finishes: Math Ideas, Word Work,
-  Reading Detective, Grammar Ideas, Science and Social Studies lessons.
-  Lessons appended to a course are planned at their week (`lessons.plan_order`,
-  `scripts/setup_plan_order.sql`). SQL is in
-  the repo, not yet run on production: follow `scripts/README.md` (list A),
-  then check who has the new courses with the query there.
+- Second grade default day (new pace, round 4): placement check-up until it is
+  done, at any time of the day; four paid Math Facts sets; Math Ideas four days
+  and Math Practice every day; reading (Reading Detective Mon, Wed, Fri until
+  done, then passages, with chapter stories once `reading-stories` is seeded);
+  review; words (Mon, Wed Word Work; Tue, Fri Grammar); Writing Tue and Thu;
+  explore (Mon, Tue Science; Wed, Thu Social Studies; Fri Mind Quest, Typing or
+  Spanish Quest in turn); book log and handwriting cards. About 40 to 50
+  minutes a day in the app. By the Progress section's own forecast every second
+  grade skill gets its idea lesson and practice by May 7
+  (`tests/plan-pace.test.js`); lesson order is `lessons.plan_order`
+  (`src/lib/planOrder.js`, `scripts/setup_plan_order.sql`). The plan editor
+  shows minutes per weekday, the pace, and a reset to the recommended plan; the
+  parent page suggests Times Tables when he is ready. Production needs the
+  changed functions of `scripts/daily_plan_v2.sql` (listed in
+  `scripts/README.md`) and a re-run of `scripts/setup_plan_order.sql`.
 
 **Next up** (see CLAUDE.md for details):
 - Verify background audio on a physical device; iOS TestFlight build; create a

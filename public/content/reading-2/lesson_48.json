@@ -67,7 +67,19 @@
         "until the sky has no clouds"
       ],
       "answer": 1,
-      "evidence": "p5.s2"
+      "evidence": [
+        "p5.s1",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "how it stays safe",
+        "hides inside its armor"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -82,7 +94,10 @@
       "skill": "comp.evidence",
       "statement": "A roly-poly is an insect.",
       "answer": "no",
-      "evidence": "p6.s1"
+      "evidence": "p6.s1",
+      "key_facts": [
+        "not an insect"
+      ]
     },
     {
       "id": "q4",
@@ -103,7 +118,21 @@
         "It was getting ready to eat."
       ],
       "answer": 0,
-      "evidence": "p4"
+      "evidence": [
+        "p5.s1",
+        "p4.s1",
+        "p5.s2"
+      ],
+      "key_facts": [
+        "comes too near",
+        "touched its shell",
+        "hides inside its armor"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",
@@ -117,7 +146,10 @@
         "a little bit wet"
       ],
       "answer": 2,
-      "evidence": "p7"
+      "evidence": "p7.s1",
+      "key_facts": [
+        "dark and damp"
+      ]
     }
   ]
 }

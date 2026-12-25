@@ -42,6 +42,7 @@ function speakWithSynthesis(text, lang) {
   const voice = window.speechSynthesis.getVoices().find(v => v.lang.startsWith(lang))
   if (voice) utterance.voice = voice
   window.speechSynthesis.cancel()
+  synthAt = Date.now()
   window.speechSynthesis.speak(utterance)
 }
 
@@ -144,13 +145,22 @@ export function prepareWords() {
 }
 
 // ---- The native shell hook ----
-// The TestFlight shell (MOBILE_APP_PLAN.md) has no "speak" message today, so
-// nothing registers here and words use the paths below. When the shell learns
-// to speak (expo-speech), register a function (word, { rate }) => Promise that
-// resolves once the shell reports the sound started and rejects if it could
-// not; it is then tried after recordings and before the web view's voice.
+// lib/feedback/shellVoice.js registers a function (word, { rate }) => Promise
+// here when the TestFlight shell says it can speak (expo-speech). It resolves
+// once the shell reports the sound started and rejects if it could not. It is
+// tried after recordings and before the web view's voice; without it (an older
+// shell, a browser) words use the paths below.
 let nativeSpeaker = null
 export function setNativeSpeaker(fn) { nativeSpeaker = fn }
+
+// Is something being said (or about to be)? Sound effects stay quiet then. A
+// synthesizer can get stuck saying it speaks, so its word is good for a while only.
+const SPEECH_MAX_MS = 30000
+let synthAt = 0
+export function isSpeaking() {
+  if (active || nativeSpeaker?.isSpeaking?.() || (currentAudio && !currentAudio.paused && !currentAudio.ended)) return true
+  return canSpeak() && Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending) && Date.now() - synthAt < SPEECH_MAX_MS
+}
 
 // ---- Speaking one word ----
 
@@ -233,6 +243,7 @@ function say(text, rate) {
       // Safari can drop a word spoken right after a cancel, so cancel only
       // when something is in the way.
       if (synth.speaking || synth.pending) synth.cancel()
+      synthAt = Date.now()
       synth.speak(utterance)
       // A paused synthesizer keeps every new word waiting for ever.
       synth.resume?.()

@@ -1,5 +1,5 @@
 // Spelling, handwriting and reading sheets. Pure: content JSON in, page data out.
-import { sentenceText, sequenceOrder, evidenceAnswers, IN_TEXT_OPTIONS } from '../reading.js'
+import { sentenceText, sequenceOrder, evidenceAnswers, lessonQuestions, IN_TEXT_OPTIONS } from '../reading.js'
 import { chunk } from './pages.js'
 
 export const SPELLING_WEEKS = 18 // word-work-2: week N is lessons 2N-1 (learn) and 2N (check)
@@ -94,7 +94,7 @@ export function paperQuestions(content) {
   const passage = content?.passage || []
   const kind = content?.genre === 'poem' ? 'poem' : ['realistic', 'fable', 'folktale', 'play', 'drama'].includes(content?.genre) ? 'story' : 'text'
   const out = []
-  for (const q of content?.questions || []) {
+  for (const q of lessonQuestions(content)) { // a chapter's "before you read" ones come first
     const n = out.length + 1
     if (q.type === 'choice' || q.type === 'vocab_context') {
       out.push({ n, kind: 'choice', prompt: toPaper(q.prompt), choices: q.choices || [], answer: `${'abcdef'[q.answer]}) ${q.choices?.[q.answer] ?? ''}` })

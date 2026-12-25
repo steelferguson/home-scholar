@@ -60,6 +60,14 @@
         "Plankton make their own food.",
         "Menhaden eat the plankton.",
         "A pelican eats the menhaden."
+      ],
+      "evidence": [
+        "p5.s2",
+        "p2.s4"
+      ],
+      "key_facts": [
+        "The Sun gives energy",
+        "use sunlight to make"
       ]
     },
     {
@@ -75,7 +83,10 @@
       "skill": "comp.evidence",
       "statement": "The whale shark is the smallest fish in the world.",
       "answer": "no",
-      "evidence": "p6.s2"
+      "evidence": "p6.s2",
+      "key_facts": [
+        "biggest fish in the world"
+      ]
     },
     {
       "id": "q4",
@@ -97,7 +108,10 @@
         "a kind of tiny plant in the sea"
       ],
       "answer": 0,
-      "evidence": "p3"
+      "evidence": "p3.s3",
+      "key_facts": [
+        "in a big group called a school"
+      ]
     },
     {
       "id": "q6",
@@ -110,7 +124,15 @@
         "They would grow bigger pouches."
       ],
       "answer": 1,
-      "evidence": "p5.s4"
+      "evidence": "p5.s4",
+      "key_facts": [
+        "menhaden feed the pelican"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q7",
@@ -123,7 +145,19 @@
         "to ask people to keep the Gulf clean"
       ],
       "answer": 2,
-      "evidence": "p7"
+      "evidence": [
+        "p7.s2",
+        "p7.s1"
+      ],
+      "key_facts": [
+        "Keeping beaches and water clean",
+        "Trash in the water can harm"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "not_in_text",
+        null
+      ]
     }
   ]
 }

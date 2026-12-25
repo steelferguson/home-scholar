@@ -8,14 +8,19 @@ import { COURSE, LESSONS } from './plan.mjs'
 const root = new URL('../../', import.meta.url)
 const moveFile = id => new URL(`scripts/jiu_jitsu/moves/${id}.json`, root)
 const load = id => (existsSync(moveFile(id)) ? JSON.parse(readFileSync(moveFile(id), 'utf8')) : null)
-const scene = (move, step) => ({ figures: step.figures, view: step.view || move.view, marks: step.marks, arrows: step.arrows, ghost: step.ghost, zoom: step.zoom })
+const scene = (move, step) => ({ figures: step.figures, view: step.view || move.view, marks: step.marks, arrows: step.arrows, ghost: step.ghost, zoom: step.zoom, verdict: step.verdict })
 const clean = o => JSON.parse(JSON.stringify(o))
+// Real photos and coach videos for a move, by move id: { photos: [{ src, caption, credit }], video: { id, title, by, start } }.
+// Photos are files in public/content/jiu-jitsu/photos/; sources and licenses are in scripts/jiu_jitsu/MEDIA.md.
+const MEDIA = JSON.parse(readFileSync(new URL('scripts/jiu_jitsu/media.json', root), 'utf8'))
 
 function moveSteps(move) {
   const many = move.steps.length > 1
   const out = [{ type: 'text', md: `## ${move.title}\n\n${move.situation ? `**When:** ${move.situation}\n\n` : ''}${move.when || ''}`.trim() }]
   out.push({ type: 'widget', widget: 'grapple-move', props: { steps: move.steps, view: move.view },
     ...(many ? { goal: { type: 'seen-all', hint: 'Tap Next step until you have seen every step.' } } : {}) })
+  const media = MEDIA[move.id]
+  if (media && (media.photos?.length || media.video)) out.push({ type: 'widget', widget: 'real-look', md: '## See it for real', props: { photos: media.photos?.length ? media.photos : undefined, video: media.video } })
   if (move.mistakes?.length) out.push({ type: 'text', md: `## Watch out\n\n${move.mistakes.map(m => `**Not this:** ${m.wrong}\n\n**Do this:** ${m.fix}`).join('\n\n')}` })
   for (const q of move.quiz || []) out.push({ type: 'quiz', question: q.question, choices: q.choices, answer: q.answer, explain: q.explain })
   const coach = [move.cues?.length ? `## Coach says\n\n${move.cues.map(c => `- "${c}"`).join('\n')}` : '', move.practice ? `**Try it on the mat:** ${move.practice}` : ''].filter(Boolean).join('\n\n')
@@ -24,7 +29,8 @@ function moveSteps(move) {
 }
 
 function cardSteps(moves) {
-  const cards = moves.filter(m => m.card).map(m => ({ ...scene(m, m.steps[m.card.step] || m.steps[0]), q: m.card.q, a: m.card.a }))
+  // A card never shows the wrong or right badge: that would answer it.
+  const cards = moves.filter(m => m.card).map(m => ({ ...scene(m, m.steps[m.card.step] || m.steps[0]), verdict: undefined, q: m.card.q, a: m.card.a }))
   const out = []
   for (let i = 0; i < cards.length; i += 6) {
     const pile = cards.slice(i, i + 6)

@@ -16,6 +16,7 @@ import { createRequire } from 'node:module'
 import { readFile, access } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { DEFAULT_PLAN } from '../src/lib/dailyPlan.js'
+import { PLAN_ORDER } from '../src/lib/planOrder.js'
 const require = createRequire(process.argv[2] || import.meta.url)
 const { PGlite } = require('@electric-sql/pglite')
 const scriptUrl = file => new URL(`../scripts/${file}`, import.meta.url)
@@ -51,13 +52,15 @@ for (const list of [runNow, fresh]) {
   assert.ok(at(list, 'daily_plan_v2.sql') < at(list, 'setup_skills.sql') && at(list, 'setup_skills.sql') < at(list, 'setup_checkpoints.sql'))
   assert.ok(at(list, 'seed_math_ideas.sql') < at(list, 'seed_math_ideas_2.sql'))
   assert.deepEqual(list.filter(x => /^seed_reading/.test(x.file)).map(x => x.file), ['seed_reading.sql', 'seed_reading_2.sql', 'seed_reading_3.sql', 'seed_reading_4.sql', 'seed_reading_5.sql',
-    'seed_reading_6.sql', 'seed_reading_skills.sql'])
+    'seed_reading_6.sql', 'seed_reading_skills.sql', 'seed_reading_stories.sql'])
   assert.ok(at(list, 'seed_math_practice.sql') < at(list, 'seed_math_practice_2.sql'))
   assert.ok(at(list, 'seed_grammar_writing.sql') < at(list, 'seed_grammar_writing_2.sql'))
   for (const dep of ['seed_science.sql', 'seed_social.sql']) assert.ok(at(list, dep) < at(list, 'seed_science_social_practice.sql'), dep)
   for (const dep of ['setup_review.sql', 'setup_skills.sql']) assert.ok(at(list, dep) < at(list, 'setup_review_rating.sql'), dep)
   assert.ok(at(list, 'setup_review.sql') < at(list, 'setup_investigation_log.sql'))
-  for (const dep of ['daily_plan_v2.sql', 'setup_checkpoints.sql', 'seed_math_practice_2.sql', 'seed_grammar_writing_2.sql', 'seed_science_social_practice.sql']) assert.ok(at(list, dep) < at(list, 'setup_plan_order.sql'), dep)
+  assert.ok(at(list, 'setup_investigation_log.sql') < at(list, 'setup_paper_photos.sql'))
+  for (const dep of ['daily_plan_v2.sql', 'setup_checkpoints.sql', 'seed_math_practice_2.sql', 'seed_grammar_writing_2.sql', 'seed_science_social_practice.sql',
+    'seed_math_facts_2.sql', 'seed_math_ideas_2.sql', 'seed_enrichment.sql', ...list.map(x => x.file).filter(f => /^seed_reading/.test(f))]) assert.ok(at(list, dep) < at(list, 'setup_plan_order.sql'), dep)
   for (const dep of ['daily_plan_v2.sql', 'setup_skills.sql', 'setup_review.sql', 'setup_reading.sql']) assert.ok(at(list, dep) < at(list, 'setup_engagement.sql'), dep)
   for (const s of list.filter(x => /^seed_/.test(x.file) && x.file !== 'seed_visual_lessons.sql')) assert.ok(at(list, 'setup_public_access.sql') < at(list, s.file), `setup_public_access.sql before ${s.file}`)
 }
@@ -128,7 +131,7 @@ const as = (db, uid) => db.exec(`SELECT set_config('test.uid', '${uid || ''}', f
 const profile = async (db, name) => (await rows(db, `SELECT id FROM profiles WHERE name=$1`, [name]))[0]?.id
 const addChild = (db, name) => db.query(`INSERT INTO profiles(user_id,name,role) SELECT $1,$2,'child' WHERE NOT EXISTS (SELECT FROM profiles WHERE name=$2)`, [family, name])
 
-const GRADE2 = { 'math-facts': 6, 'math-strategies': 7, 'times-tables': 14, 'math-ideas': 52, 'math-practice': 85, 'reading-2': 120, 'reading-skills': 13,
+const GRADE2 = { 'math-facts': 6, 'math-strategies': 7, 'times-tables': 14, 'math-ideas': 52, 'math-practice': 85, 'reading-2': 120, 'reading-skills': 13, 'reading-stories': 30,
   'word-work-2': 36, 'grammar-2': 36, 'grammar-ideas': 17, 'writing-2': 42, 'science-2': 20, 'science-practice': 31, 'social-2': 20, 'social-practice': 33,
   'mind-quest': 12, 'typing-1': 16, 'money-smart': 6, checkups: 4 }
 const NEW_COURSES = Object.keys(GRADE2).filter(s => s !== 'math-facts')
@@ -146,9 +149,11 @@ async function check(db, label) {
   assert.deepEqual((await rows(db, `SELECT slug FROM courses WHERE tier = 'free' ORDER BY slug`)).map(r => r.slug),
     ['easy-math', 'math-facts', 'spanish-easy', 'spanish-kids-1', 'times-tables'], `${label}: the free courses`)
   assert.equal((await rows(db, `SELECT count(*)::int AS n FROM courses WHERE tier <> 'free' AND tier <> 'family'`))[0].n, 0, `${label}: no paid course`)
-  // Plan order: set for the appended lessons only, and the kind check keeps investigation.
-  assert.equal((await rows(db, `SELECT count(*)::int AS n FROM lessons WHERE plan_order IS NOT NULL`))[0].n, 114, `${label}: plan_order values`)
-  assert.match((await rows(db, `SELECT pg_get_constraintdef(oid) AS d FROM pg_constraint WHERE conname='work_items_kind_check'`))[0].d, /investigation/)
+  // Plan order: set for the listed lessons only (a course not seeded is skipped), and the kind check keeps investigation and paper.
+  const seeded = new Set((await rows(db, 'SELECT slug FROM courses')).map(r => r.slug))
+  const ordered = Object.entries(PLAN_ORDER).filter(([slug]) => seeded.has(slug)).reduce((n, [, table]) => n + Object.keys(table).length, 0)
+  assert.equal((await rows(db, `SELECT count(*)::int AS n FROM lessons WHERE plan_order IS NOT NULL`))[0].n, ordered, `${label}: plan_order values`)
+  assert.match((await rows(db, `SELECT pg_get_constraintdef(oid) AS d FROM pg_constraint WHERE conname='work_items_kind_check'`))[0].d, /investigation.*paper/)
   const check = (await rows(db, `SELECT pg_get_constraintdef(oid) AS d FROM pg_constraint WHERE conrelid='public.lessons'::regclass AND contype='c' AND pg_get_constraintdef(oid) ILIKE '%lesson_type%'`))
   assert.equal(check.length, 1, JSON.stringify(check))
   for (const t of ['reading_passage', 'skill_practice', 'word_work', 'writing_prompt', 'cog_practice', 'typing_practice', 'checkpoint']) assert.match(check[0].d, new RegExp(t), `${label}: ${t} allowed`)
@@ -183,32 +188,34 @@ async function week(db, id) {
   }
   return out
 }
-// Mon to Fri: math, reading, words, explore. Grammar days (Tue, Fri) open
+// Mon to Fri: math, practice, reading, words, explore. Practice opens with
+// Math Strategies 1; Tuesday's math slot is practice and its practice slot
+// Writing. Grammar days (Tue, Fri) open
 // with Grammar Ideas lesson 1 (plan order before grammar round 1); science
-// (Mon, Tue) and social studies (Wed, Thu) open with concept lesson 1 (round
-// 1 comes after concept lesson 2); Friday's enrichment group starts with
+// (Mon, Tue) and social studies (Wed, Thu) open with concept lesson 1 (their
+// first round comes after concept lesson 2); Friday's enrichment group starts with
 // Mind Quest (nothing planned from it yet, first in the group).
-const ROTATE = { 1: ['math-ideas', 'reading-skills', 'word-work-2', 'science-2'], 2: ['math-practice', 'reading-2', 'grammar-ideas', 'science-2'],
-  3: ['math-ideas', 'reading-skills', 'word-work-2', 'social-2'], 4: ['math-practice', 'reading-2', 'writing-2', 'social-2'],
-  5: ['math-ideas', 'reading-skills', 'grammar-ideas', 'mind-quest'] }
+const ROTATE = { 1: ['math-ideas', 'math-strategies', 'reading-skills', 'word-work-2', 'science-2'], 2: ['math-strategies', 'writing-2', 'reading-2', 'grammar-ideas', 'science-2'],
+  3: ['math-ideas', 'math-strategies', 'reading-skills', 'word-work-2', 'social-2'], 4: ['math-ideas', 'math-strategies', 'reading-2', 'writing-2', 'social-2'],
+  5: ['math-ideas', 'math-strategies', 'reading-skills', 'grammar-ideas', 'mind-quest'] }
 function checkWeek(days, label) {
   for (const [day, steps] of Object.entries(days)) {
-    const [math, reading, words, explore] = ROTATE[isoDow(day)]
+    const [math, practice, reading, words, explore] = ROTATE[isoDow(day)]
     assert.deepEqual(steps.map(s => [s.kind, s.course_slug, s.paid]), [
       ['course_lesson', 'checkups', false],
       ['course_lesson', 'math-facts', true], ['course_lesson', 'math-facts', true], ['course_lesson', 'math-facts', true], ['course_lesson', 'math-facts', true],
-      ['rotate', math, false], ['rotate', reading, false], ['rotate', words, false], ['rotate', explore, false],
+      ['rotate', math, false], ['rotate', practice, false], ['rotate', reading, false], ['rotate', words, false], ['rotate', explore, false],
       ['offline', null, false], ['offline', null, false],
     ], `${label} ${day}: the default day (review has nothing due)`)
-    // Writing day: sentence building (writing-2 lesson 37) comes first by plan order.
-    if (words === 'writing-2') assert.equal(steps[7].lesson_number, 37, `${label} ${day}: writing starts with Build a Sentence`)
+    // Writing days: sentence building (writing-2 lesson 37) comes first by plan order.
+    for (const s of steps.filter(s => s.course_slug === 'writing-2')) assert.equal(s.lesson_number, 37, `${label} ${day}: writing starts with Build a Sentence`)
     assert.deepEqual(steps.filter(s => s.paid).map(s => s.lesson_number), [1, 2, 3, 3], 'the four paid Math Facts sets')
     assert.deepEqual(steps.filter(s => s.kind === 'offline').map(s => [s.label, s.form]), [['Reading time', 'reading_log'], ['Handwriting', null]])
     assert.deepEqual([steps[0].label, steps[0].lesson_number], ['Getting started', 1])
   }
-  // Nothing was finished this week, so the check-up (unfinished, not skipped)
+  // Nothing was finished this week, so the check-up (unfinished)
   // is offered again each day and reading stays on passage 1.
-  assert.deepEqual(Object.values(days).map(s => s[6].lesson_number), [1, 1, 1, 1, 1], 'nothing finished yet: Detective 1 and passage 1')
+  assert.deepEqual(Object.values(days).map(s => s[7].lesson_number), [1, 1, 1, 1, 1], 'nothing finished yet: Detective 1 and passage 1')
 }
 
 // Today through the real RPCs: only Math Facts pays.
@@ -249,7 +256,7 @@ async function today(db, id) {
     await db.exec('DELETE FROM child_daily_steps')
     const steps = await today(db, rush)
     assert.equal(steps[0].slug, 'checkups')
-    assert.equal(steps.length, 11, 'every default slot but the review (nothing due)')
+    assert.equal(steps.length, 12, 'every default slot but the review (nothing due)')
     // Finished once: the check-up is not offered again.
     await db.exec(`UPDATE child_daily_steps SET school_day = school_day - 1`)
     await as(db, family)

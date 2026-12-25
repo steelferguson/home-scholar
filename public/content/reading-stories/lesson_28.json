@@ -1,0 +1,199 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "The Storm Night",
+  "series": {
+    "title": "The Bone in Dry Creek",
+    "chapter": 3,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🦣",
+  "lexile_estimate": 640,
+  "word_count": 305,
+  "skills": [
+    "comp.retell",
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "recap": {
+    "text": [
+      "Dr. Okoye, a scientist, said the fossil was a tooth from a Columbian mammoth. She asked the kids not to dig. She would come on Saturday with her team.",
+      "On Friday, dark clouds rolled in. The radio said there would be three inches of rain. Ruthie was worried about the tooth and the soft creek bank."
+    ],
+    "prediction": "The clues said Ruthie was afraid the rain would wash the tooth away.",
+    "came_true": "p1.s1",
+    "questions": [
+      {
+        "id": "b1",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What animal did the tooth come from?",
+        "choices": [
+          "A mammoth",
+          "A horse",
+          "A dinosaur"
+        ],
+        "answer": 0,
+        "why_wrong": [
+          null,
+          "not_in_text",
+          "not_in_text"
+        ]
+      },
+      {
+        "id": "b2",
+        "type": "choice",
+        "skill": "comp.retell",
+        "prompt": "What did Dr. Okoye tell them not to do?",
+        "choices": [
+          "Talk about it",
+          "Dig",
+          "Take a photo"
+        ],
+        "answer": 1,
+        "why_wrong": [
+          "not_in_text",
+          null,
+          "not_in_text"
+        ]
+      }
+    ]
+  },
+  "passage": [
+    {
+      "id": "p1",
+      "text": "\"If the water comes up, the tooth could go right down the creek,\" said Ruthie. \"Then let's not stand here,\" said Mimi. \"Get your boots.\""
+    },
+    {
+      "id": "p2",
+      "text": "They filled old feed sacks with sand. Ruthie held the sacks open, and Mimi used the shovel. Cole patted each one and said, \"Good job, sack.\" They stacked the sacks in front of the tooth, two deep and four high. It made a low, lumpy wall. The first fat drops of rain fell as they put the last one on top."
+    },
+    {
+      "id": "p3",
+      "text": "That night, the wind sang in the chimney. The lights blinked twice and went out. Mimi lit a lantern and one candle. She made peanut butter sandwiches, because you can make those in the dark."
+    },
+    {
+      "id": "p4",
+      "text": "\"Were there storms when the mammoths were here?\" asked Cole. \"Oh, yes,\" said Mimi. \"I bet the mothers stood close around their babies to keep them safe.\" Cole thought about that. Then he moved his chair close to Ruthie's."
+    },
+    {
+      "id": "p5",
+      "text": "The thunder was loud, but the kitchen was warm. They played cards. They told jokes. The goose had to come inside, and she sat in the laundry basket with a look on her face. After a while, the thunder moved away, and Cole fell asleep with a card stuck to his cheek."
+    },
+    {
+      "id": "p6",
+      "text": "In the morning, Ruthie ran to the creek in her pajamas and boots. Brown water was still rushing by. But the wall of sacks had held! The tooth was right where it should be."
+    },
+    {
+      "id": "p7",
+      "text": "Then she saw that the bank looked different. A big chunk had fallen away, higher up. Something was sticking out of the fresh dirt. It was not bumpy like the tooth. It was smooth and curved, and it was as thick as her leg. Only the end of it showed. The rest went back and back into the hill."
+    }
+  ],
+  "glossary": {
+    "sacks": "big cloth bags",
+    "lantern": "a light you can carry",
+    "candle": "a stick of wax that burns",
+    "curved": "bent like part of a circle"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What did they use to make the wall? Tap the sentence that tells you.",
+      "answer": "p2.s1"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The tooth was still there after the storm.",
+      "answer": "yes",
+      "evidence": "p6.s4",
+      "key_facts": [
+        "The tooth was right where it should be"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Cole move his chair close to Ruthie's?",
+      "choices": [
+        "He wanted to see her cards.",
+        "He felt safer next to her.",
+        "His chair was broken."
+      ],
+      "answer": 1,
+      "evidence": [
+        "p4.s3",
+        "p4.s4"
+      ],
+      "key_facts": [
+        "to keep them safe",
+        "Cole thought about that"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The storm knocked down a tree by the barn.",
+      "answer": "not_said",
+      "evidence": "p6"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "It was smooth and \"curved.\" What does curved mean?",
+      "word": "curved",
+      "choices": [
+        "bent like part of a circle",
+        "covered in bumps",
+        "as flat as a table"
+      ],
+      "answer": 0,
+      "evidence": "p7.s5",
+      "key_facts": [
+        "It was smooth and curved"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? What did Ruthie find sticking out of the bank? Pick the one the clues point to.",
+      "choices": [
+        "A tree root",
+        "Another tooth",
+        "A mammoth tusk"
+      ],
+      "answer": 2,
+      "evidence": [
+        "p7.s5",
+        "p7.s4",
+        "p7.s7"
+      ],
+      "key_facts": [
+        "smooth and curved",
+        "not bumpy like the tooth",
+        "The rest went back and back"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
+    }
+  ]
+}

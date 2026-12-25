@@ -3,7 +3,7 @@
 // the real rule; keep this in step with it.
 import { courses, lessons } from './supabase'
 import { chicagoDate } from '../../src/lib/wallet'
-import { DEFAULT_PLAN, entryCourses, rotationCourses } from '../../src/lib/dailyPlan'
+import { DEFAULT_PLAN, entryCourses, rotationCourses, canPay as payable } from '../../src/lib/dailyPlan'
 import { planKey } from '../../src/lib/planOrder'
 
 const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback } catch { return fallback } }
@@ -12,7 +12,6 @@ const write = (key, value) => localStorage.setItem(key, JSON.stringify(value))
 // The default day is src/lib/dailyPlan.js DEFAULT_PLAN (the same list as
 // default_plan_template() in the SQL).
 export const DEFAULT_TEMPLATE = DEFAULT_PLAN
-const payable = slot => ['course_lesson', 'next_lesson'].includes(slot.kind) && slot.config?.course === 'math-facts'
 const courseBySlug = slug => courses.find(course => course.slug === slug)
 const lessonsOf = course => lessons.filter(lesson => lesson.course_id === course.id).sort((a, b) => a.lesson_number - b.lesson_number)
 const templateKey = id => `fixture:plan_template:${id}`
@@ -27,14 +26,7 @@ const anyOrder = id => Boolean(read(settingsKey(id), {}).any_order)
 const allSteps = id => Object.keys(localStorage).filter(key => key.startsWith(`fixture:plan:${id}:`))
   .flatMap(key => (read(key, []) || []).filter(step => step && typeof step === 'object' && step.slot).map(step => ({ ...step, day: key.split(':').pop() })))
 
-// Mirrors plan_once_retired(): finished once, or skipped on an earlier day.
-function onceRetired(id, lesson, day) {
-  const progress = read('fixture:user_progress', [])
-  return progress.some(row => row.lesson_id === lesson.id && row.status === 'completed' && (!row.profile_id || row.profile_id === id))
-    || allSteps(id).some(step => step.lesson_id === lesson.id && (step.completed || (step.skipped && step.day < day)))
-}
-
-// Mirrors plan_lesson_done().
+// Mirrors plan_lesson_done(), and plan_once_retired(): finished once.
 function lessonDone(id, lesson) {
   const progress = read('fixture:user_progress', [])
   return progress.some(row => row.lesson_id === lesson.id && row.status === 'completed' && (!row.profile_id || row.profile_id === id))
@@ -116,7 +108,7 @@ function build(id, day, kept) {
           : nextLesson(id, course, day, planned)
       }
       if (!lesson) continue
-      if (slot.config.once === true && onceRetired(id, lesson, day)) continue
+      if (slot.config.once === true && lessonDone(id, lesson)) continue
     } else if (slot.kind !== 'offline' || !slot.config.title?.trim()) continue
     const step = {
       school_day: day, slot: Math.max(0, ...steps.map(s => s.slot)) + 1, kind: slot.kind,
@@ -144,7 +136,13 @@ function today(id) {
   return steps
 }
 const save = (id, steps) => write(dayKey(id, chicagoDate()), steps)
-const rows = id => today(id).map(step => { const copy = { ...step, any_order: anyOrder(id), form: step.form ?? null }; delete copy.template_position; delete copy.completed_at; return copy })
+// Mirrors plan_step_free(): the slot's "free" flag, read from the template by content.
+const isFree = (id, step) => {
+  const same = templateRows(id).filter(slot => sameContent(step, slot))
+  const own = same.find(slot => slot.pos === step.template_position)
+  return own ? own.config?.free === true : same.some(slot => slot.config?.free === true)
+}
+const rows = id => today(id).map(step => { const copy = { ...step, any_order: anyOrder(id), form: step.form ?? null, free: isFree(id, step) }; delete copy.template_position; delete copy.completed_at; return copy })
 
 // Returns { data } or { error } like supabase.rpc, or undefined when not a plan RPC.
 export async function planRpc(name, args, award) {
@@ -152,11 +150,12 @@ export async function planRpc(name, args, award) {
   const fail = message => ({ error: { message } })
   if (name === 'daily_plan') return { data: rows(id) }
   if (name === 'finish_daily_step') {
+    if (localStorage.getItem('fixture:fail-plan-finish')) return fail('offline')
     const steps = today(id)
     const step = steps.find(s => s.school_day === args.p_day && s.slot === args.p_slot && (s.lesson_id ?? null) === (args.p_lesson_id ?? null))
     if (!step) return fail('Open the next step')
     if (step.skipped) return fail('Skipped today')
-    if (!step.completed && !anyOrder(id) && steps.some(s => s.slot < step.slot && !s.completed && !s.skipped)) return fail('Open the next step')
+    if (!step.completed && !anyOrder(id) && !isFree(id, step) && steps.some(s => s.slot < step.slot && !s.completed && !s.skipped && !isFree(id, s))) return fail('Open the next step')
     if (step.completed) return { data: [{ cents: step.cents, earned_today: 0, cap: 50, kind: step.paid ? 'practice' : 'unpaid' }] }
     let receipt
     if (step.paid) receipt = (await award(step.lesson_type === 'math_practice' ? 'practice' : 'lesson')).data[0]

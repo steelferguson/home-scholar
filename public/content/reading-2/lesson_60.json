@@ -65,6 +65,10 @@
         "Have a grown-up do the same thing.",
         "Compare the two numbers.",
         "Measure your foot with a ruler."
+      ],
+      "evidence": "p3.s1",
+      "key_facts": [
+        "heels against one wall"
       ]
     },
     {
@@ -80,7 +84,10 @@
       "skill": "comp.evidence",
       "statement": "A yardstick is two feet long.",
       "answer": "no",
-      "evidence": "p7.s4"
+      "evidence": "p7.s4",
+      "key_facts": [
+        "three feet long"
+      ]
     },
     {
       "id": "q4",
@@ -101,7 +108,15 @@
         "Dad's feet are longer than Ruby's."
       ],
       "answer": 2,
-      "evidence": "p6"
+      "evidence": "p6.s3",
+      "key_facts": [
+        "feet are longer"
+      ],
+      "why_wrong": [
+        "opposite",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -114,7 +129,21 @@
         "so you can skip the hard parts"
       ],
       "answer": 0,
-      "evidence": "p3"
+      "evidence": [
+        "p3.s1",
+        "p4.s1",
+        "p5.s1"
+      ],
+      "key_facts": [
+        "Step 1: Stand",
+        "Step 2: Count",
+        "Step 3: Now"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q7",
@@ -128,7 +157,14 @@
         "write them very neatly"
       ],
       "answer": 1,
-      "evidence": "p6"
+      "evidence": [
+        "p6.s1",
+        "p6.s2"
+      ],
+      "key_facts": [
+        "Compare the two numbers",
+        "Which one is bigger"
+      ]
     }
   ]
 }

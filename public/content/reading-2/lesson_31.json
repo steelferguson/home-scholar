@@ -61,7 +61,10 @@
       "skill": "comp.evidence",
       "statement": "The crow broke the pitcher with her beak.",
       "answer": "no",
-      "evidence": "p3.s2"
+      "evidence": "p3.s2",
+      "key_facts": [
+        "the clay was too hard"
+      ]
     },
     {
       "id": "q3",
@@ -74,6 +77,10 @@
         "She tried to tip the pitcher over.",
         "She dropped pebbles into the pitcher.",
         "She drank until she was full."
+      ],
+      "evidence": "p1.s3",
+      "key_facts": [
+        "looking for something to drink"
       ]
     },
     {
@@ -87,7 +94,15 @@
         "The crow tipped it on its side."
       ],
       "answer": 0,
-      "evidence": "p4.s6"
+      "evidence": "p4.s6",
+      "key_facts": [
+        "the water rose a tiny bit"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "opposite"
+      ]
     },
     {
       "id": "q5",
@@ -101,7 +116,14 @@
         "thin, not wide"
       ],
       "answer": 2,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s4",
+        "p2.s5"
+      ],
+      "key_facts": [
+        "tall and narrow",
+        "as far as it would go"
+      ]
     },
     {
       "id": "q6",
@@ -114,7 +136,21 @@
         "Always fly away when a job is hard."
       ],
       "answer": 1,
-      "evidence": "p6"
+      "evidence": [
+        "p6.s1",
+        "p5.s2",
+        "p5.s1"
+      ],
+      "key_facts": [
+        "Little by little",
+        "she did not stop",
+        "one pebble at a time"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "opposite"
+      ]
     }
   ]
 }

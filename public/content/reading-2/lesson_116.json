@@ -62,7 +62,15 @@
         "On a snowy mountain"
       ],
       "answer": 1,
-      "evidence": "p1.s2"
+      "evidence": "p1.s2",
+      "key_facts": [
+        "thick green forest"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -85,7 +93,15 @@
         "His own reflection in the water"
       ],
       "answer": 2,
-      "evidence": "p6.s5"
+      "evidence": "p6.s5",
+      "key_facts": [
+        "his own reflection"
+      ],
+      "why_wrong": [
+        "opposite",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q4",
@@ -101,7 +117,10 @@
       "skill": "comp.evidence",
       "statement": "The lion was kind to the other animals.",
       "answer": "no",
-      "evidence": "p1.s2"
+      "evidence": "p1.s2",
+      "key_facts": [
+        "greedy and mean"
+      ]
     },
     {
       "id": "q6",
@@ -115,7 +134,10 @@
         "very happy"
       ],
       "answer": 0,
-      "evidence": "p6"
+      "evidence": "p6.s2",
+      "key_facts": [
+        "Furious, the lion"
+      ]
     },
     {
       "id": "q7",
@@ -128,7 +150,15 @@
         "A quick mind can be stronger than big teeth."
       ],
       "answer": 2,
-      "evidence": "p7"
+      "evidence": "p7.s3",
+      "key_facts": [
+        "stronger than big teeth"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     }
   ]
 }

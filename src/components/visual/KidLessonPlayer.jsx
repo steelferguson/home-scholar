@@ -5,19 +5,18 @@ import { isGated, checkGoal } from './widgets/kids/goals'
 import { HearWordsContext } from '../kid/hearWords'
 import { speakEnglish } from '../../lib/speech'
 import { kidLessonSkillResults } from '../../lib/skillResults'
+import { feelAnswer, feel, widgetMoved } from '../../lib/feedback'
+import SoundToggle from '../kid/SoundToggle'
+import { recallLesson, rememberLesson } from '../../lib/lessonMemory'
 
 const DEFAULT_HINT = 'Do the activity first, then tap Next.'
 
 // First answers and finished steps of a lesson he left part way, kept on the
 // device under memoryKey so coming back neither locks a finished step again
-// nor loses what he answered. Cleared at Finish.
-function recall(key) {
-  try { const saved = key && JSON.parse(localStorage.getItem(key)); return saved && typeof saved === 'object' ? saved : {} } catch { return {} }
-}
-function remember(key, value) {
-  if (!key) return
-  try { if (value) localStorage.setItem(key, JSON.stringify(value)); else localStorage.removeItem(key) } catch { /* private mode */ }
-}
+// nor loses what he answered. Cleared at Finish. Kept across days, unlike the
+// other players, because the step itself is kept in the database.
+const recall = key => recallLesson(key) || {}
+const remember = (key, value) => rememberLesson(key, value, { days: 30 })
 
 // Full-screen kid presentation of a visual lesson (content "theme": "kid").
 // One step per screen, a progress bar, a big Next button that waits for
@@ -61,12 +60,13 @@ export default function KidLessonPlayer({ title, steps, current, goTo, isComplet
 
   const keep = metNow => remember(memoryKey, { met: [...metNow], tries: firstTries.current })
   const markMet = i => { setNudge(0); if (!met.has(i)) { const next = new Set(met).add(i); setMet(next); keep(next) } }
-  const onState = state => { setNudge(0); if (step.type === 'widget' && checkGoal(step.widget, step.goal, state)) markMet(current) }
+  const onState = state => { setNudge(0); widgetMoved(state, !met.has(current) && checkGoal(step.widget, step.goal, state)); if (step.type === 'widget' && checkGoal(step.widget, step.goal, state)) markMet(current) }
   const next = () => {
     if (!unlocked) { setNudge(n => n + 1); if (speaks) speakEnglish(hint); return }
     setNudge(0)
     if (isLast) {
       setFinished(true)
+      feel('complete')
       remember(memoryKey, null)
       void save()
       if (!skillsSent.current) { skillsSent.current = true; onSkillResults?.(kidLessonSkillResults(steps, firstTries.current)) }
@@ -79,7 +79,7 @@ export default function KidLessonPlayer({ title, steps, current, goTo, isComplet
     setSaving(true); setSaveFailed(false)
     saveJob.current ??= Promise.resolve(onMarkComplete()).then(ok => ok !== false, () => false).then(ok => {
       setSaving(false)
-      if (!ok) { saveJob.current = null; setSaveFailed(true) }
+      if (!ok) { feel('error'); saveJob.current = null; setSaveFailed(true) }
       return ok
     })
     return saveJob.current
@@ -111,6 +111,7 @@ export default function KidLessonPlayer({ title, steps, current, goTo, isComplet
           <div className="h-full rounded-full bg-gradient-to-r from-amber-300 to-orange-400 transition-all duration-500" style={{ width: `${((current + 1) / steps.length) * 100}%` }} />
         </div>
         <span className="text-lg font-black tabular-nums text-slate-500">{current + 1}/{steps.length}</span>
+        <SoundToggle />
       </header>
 
       <main className="my-3 flex flex-1 flex-col rounded-[2rem] bg-white p-4 shadow-lg sm:p-7 wide:my-2 wide:px-7 wide:py-5">
@@ -118,7 +119,7 @@ export default function KidLessonPlayer({ title, steps, current, goTo, isComplet
         <div className="flex-1" key={current}>
           {say && <div className="flex justify-end wide:float-right wide:mb-1 wide:ml-3"><SayButton text={say} /></div>}
           <KidStep step={step} onState={onState} onSolved={() => markMet(current)} log={log}
-            onAnswer={correct => { if (!(current in firstTries.current)) firstTries.current[current] = correct; keep(met) }} />
+            onAnswer={correct => { feelAnswer(correct); if (!(current in firstTries.current)) firstTries.current[current] = correct; keep(met) }} />
         </div>
       </main>
 

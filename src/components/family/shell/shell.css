@@ -42,6 +42,12 @@
 /* Today */
 .pd-today { display: grid; gap: 16px; }
 .pd-asof { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin: -18px 0 -8px; color: #57595f; font-size: 15px; font-variant-numeric: tabular-nums; }
+.pd-share { display: grid; gap: 10px; background: #f2faf7; border-color: #b8d7ca; overflow-wrap: anywhere; }
+.pd-share p { font-size: 15px; color: #354c45; }
+.pd-share .pd-button { min-height: 48px; white-space: normal; }
+.pd-share .pd-button.is-primary { justify-content: space-between; gap: 10px; text-align: left; background: #175744; border-color: #175744; }
+.pd-share button span { white-space: nowrap; font-weight: 500; color: #d2f3e6; }
+.pd-home-link { justify-self: start; }
 .pd-needs { padding-bottom: 8px; }
 .pd-needs li { border-top: 1px solid #ececee; }
 .pd-needs li:first-child { margin-top: 10px; }
@@ -160,7 +166,7 @@
 
 /* On paper: only the section, no shell around it. */
 @media print {
-  .pd-header, .pd-nav, .pd-scrim, .pd-asof .pd-textbutton { display: none !important; }
+  .pd-header, .pd-nav, .pd-scrim, .pd-share, .pd-home-link, .pd-asof .pd-textbutton { display: none !important; }
   .pd-shell { display: block; min-height: 0; padding: 0; background: #ffffff; }
   .pd-main { padding: 0 !important; overflow: visible !important; }
   .pd-main > *, .pd-main > .family-panel { max-width: none; }

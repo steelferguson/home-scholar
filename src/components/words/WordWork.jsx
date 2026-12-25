@@ -1,9 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import confetti from 'canvas-confetti'
+import { useKeepLesson, useSavedLesson } from '../../hooks/useLessonMemory'
+import { fingerprint } from '../../lib/lessonMemory'
 import EarnedBanner from '../wallet/EarnedBanner'
-import { createTracker, playableActivities } from '../../lib/wordWork'
+import WelcomeBack from '../kid/WelcomeBack'
+import { createTracker, dealLesson, playableActivities, restoreLesson } from '../../lib/wordWork'
 import { wordWorkSkillFor } from '../../lib/skillResults'
 import { SpellActivity, BuildActivity, SortActivity, MatchActivity, AbcOrderActivity, ContextActivity, WordPartsActivity } from './Activities'
+import { feel } from '../../lib/feedback'
+import SoundToggle from '../kid/SoundToggle'
 
 const shell = 'min-h-screen bg-gradient-to-b from-orange-400 to-rose-600 text-white flex flex-col'
 const VIEWS = {
@@ -21,40 +26,64 @@ const NAMES = { spell: 'Spell', build: 'Build', sort: 'Sort', word_parts: 'Word 
 //   stats        per-word spelling stats { word: { correct_count, incorrect_count } }
 //                (missed words are more likely to be picked for spelling)
 //   onExit()     leave the lesson
-//   onFinish(summary) -> Promise<earned | null>  pay and save; throw to offer a retry
+//   onFinish(summary, { again, replay }) -> Promise<earned | null>  pay and save; throw to offer a retry
+//                again: he finished before and only paying was missing, so do not report twice
+//                replay: played again on the same visit
 //                summary = { total, firstTry, stars, results, spelling: { results } }
 //                (results entries carry the skill each answer practises)
 //   waitForSave  block leaving while onFinish runs (daily plan, free choice)
 //   allowReplay  offer "Play again" on the results screen
+//   memoryKey    where to keep an unfinished lesson (lib/lessonMemory.js); none = not kept
 //   rng          random source, for tests
-export default function WordWork({ content, stats = {}, onExit, onFinish, waitForSave = false, allowReplay = true, rng = Math.random }) {
+export default function WordWork({ content, stats = {}, onExit, onFinish, waitForSave = false, allowReplay = true, rng = Math.random, memoryKey = null }) {
+  const saved = useSavedLesson(memoryKey)
+  const [fits] = useState(() => fingerprint(content))
   const activities = useMemo(() => playableActivities(content), [content])
+  const [kept] = useState(() => (saved?.fits === fits ? restoreLesson(activities, saved.lesson) : null))
+  const [orders, setOrders] = useState(() => kept?.orders || dealLesson(activities, stats, rng)) // what each activity asks
   const [round, setRound] = useState(0)
   const [screen, setScreen] = useState('intro') // intro | play | results
-  const [index, setIndex] = useState(0)
-  const [share, setShare] = useState(0) // progress inside the current activity
+  const [index, setIndex] = useState(kept?.index || 0)
+  const [part, setPart] = useState(kept?.part || null) // where he is inside the activity
+  const [replaying, setReplaying] = useState(Boolean(kept && saved.replay))
+  const [share, setShare] = useState(() => (kept?.part ? partShare(kept.part, orders[index].length) : 0)) // progress inside the current activity
   const [summary, setSummary] = useState(null)
   const [save, setSave] = useState({ status: 'idle', earned: null })
-  const [tracker, setTracker] = useState(createTracker)
+  const [tracker, setTracker] = useState(() => createTracker(kept?.results))
 
   useEffect(() => { window.scrollTo(0, 0) }, [screen, index])
 
-  const finish = async result => {
+  const allDone = index >= activities.length // only when he left on the very last answer
+  const back = Boolean(kept) && (kept.index > 0 || Object.keys(kept.results).length > 0)
+  useKeepLesson(memoryKey, () => {
+    if (screen === 'intro') return undefined
+    if (save.status === 'done') return null
+    const moved = screen === 'results' ? activities.length : part?.done ? index + 1 : index
+    return { fits, lesson: { orders, index: moved, part: part?.done ? null : part, results: tracker.results }, sent: screen === 'results', replay: replaying }
+  })
+
+  const finish = async (result, again = false) => {
     setSave({ status: 'saving', earned: null })
-    try { setSave({ status: 'done', earned: await onFinish?.(result) ?? null }) }
+    try { setSave({ status: 'done', earned: await onFinish?.(result, { again, replay: replaying }) ?? null }) }
     catch { setSave({ status: 'error', earned: null }) }
   }
 
   const nextActivity = () => {
-    if (index + 1 < activities.length) { setIndex(index + 1); setShare(0); return }
+    setPart(null)
+    if (index + 1 < activities.length) { feel('step'); setIndex(index + 1); setShare(0); return }
+    toResults()
+  }
+  const toResults = (again = false) => {
     const result = tracker.summary()
     setSummary(result); setScreen('results')
+    if (!again) feel('complete') // he heard it the first time
     confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } })
-    finish(result)
+    finish(result, again)
   }
+  const startOver = () => { setIndex(0); setPart(null); setShare(0); setScreen('play') }
 
   const replay = () => {
-    setTracker(createTracker())
+    setTracker(createTracker()); setOrders(dealLesson(activities, stats, rng)); setPart(null); setReplaying(true)
     setSummary(null); setSave({ status: 'idle', earned: null })
     setIndex(0); setShare(0); setRound(r => r + 1); setScreen('play')
   }
@@ -75,6 +104,7 @@ export default function WordWork({ content, stats = {}, onExit, onFinish, waitFo
       </ul>
       {activities.length === 0
         ? <p className="text-xl">This lesson has nothing to play yet.</p>
+        : back ? <WelcomeBack what="part" at={index + 1} total={activities.length} finished={allDone} onKeep={() => (allDone ? toResults(saved.sent) : setScreen('play'))} onStartOver={startOver} />
         : <button type="button" onClick={() => setScreen('play')} data-testid="start" className="bg-yellow-300 text-orange-950 text-2xl font-extrabold rounded-full px-12 py-4 shadow-lg">Start</button>}
     </div>
   </div>
@@ -108,11 +138,18 @@ export default function WordWork({ content, stats = {}, onExit, onFinish, waitFo
         <div className="h-full bg-yellow-300 transition-all" style={{ width: `${overall * 100}%` }} />
       </div>
       <span className="text-lg font-bold tabular-nums" aria-label={`Part ${index + 1} of ${activities.length}`}>{ICONS[activity.kind]} {index + 1}/{activities.length}</span>
+      <SoundToggle onDark />
     </div>
-    <View key={`${round}-${index}`} activity={activity} stats={stats} rng={rng}
+    <View key={`${round}-${index}`} activity={activity} order={orders[index]} part={part} onKeep={setPart} rng={rng}
       track={(key, word, correct) => tracker.record(`${index}:${activity.kind}:${key}`, { kind: activity.kind, word, correct, skill: wordWorkSkillFor(activity, word) })}
       onProgress={setShare} onDone={nextActivity} />
   </div>
+}
+
+// How much of an activity was done when he left it.
+function partShare({ queue, placed, matched }, total) {
+  const done = Array.isArray(queue) ? total - queue.length : (placed || matched)?.length || 0
+  return Math.min(1, Math.max(0, done / total))
 }
 
 // Spelling words to practice offline: the ones missed today.

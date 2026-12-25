@@ -15,22 +15,26 @@ export const KIND_LABELS = {
 // The default day (default_plan_template() in scripts/daily_plan_v2.sql; the
 // offline fixture builds from this list, and tests/daily-plan.test.js checks
 // it matches the SQL). Only the Math Facts slots pay (Steel, 2026-12-17).
-// Core subjects first so the 18 week semester covers them (Texas asks for
-// reading, spelling, grammar, math and good citizenship). Reading: Reading
-// Detective Mon, Wed, Fri until its 13 lessons are done, then a passage
-// every day (drop_finished). Words: Mon, Wed Word Work; Tue, Fri Grammar, its
-// Grammar Ideas lessons just before their rounds; Thu Writing. Explore: Mon,
-// Tue Science; Wed, Thu Social Studies, each with a practice round after
-// every second concept lesson (pairs, see PRACTICE_PARTNERS, and plan order);
-// Fri one enrichment course in turn (a group entry).
+// Every second grade skill gets its idea lesson and practice in an 18 week
+// semester (tests/plan-pace.test.js), at about 40 to 50 minutes a day.
+// Math: Mon, Wed, Thu, Fri an idea lesson (Money Smart in its place), Math
+// Practice every day (Math Strategies sets in the first weeks); once the idea
+// lessons are done their days are practice too. Writing: Tue and Thu.
+// Reading: Reading Detective Mon, Wed, Fri until its 13 lessons are done,
+// then a passage every day, with a five day chapter story after every fifth
+// passage. Words: Mon, Wed Word Work; Tue, Fri Grammar, its Grammar Ideas
+// lessons just before their rounds. Explore: Mon, Tue Science; Wed, Thu
+// Social Studies, each with its practice rounds in between; Fri one
+// enrichment course in turn (a group entry). Lesson order: planOrder.js.
 export const DEFAULT_PLAN = [
-  { kind: 'course_lesson', config: { course: 'checkups', lesson_number: 1, once: true, note: 'A short check so your lessons start in the right place. You can stop after any part and come back.' }, paid: false, label: 'Getting started' },
+  { kind: 'course_lesson', config: { course: 'checkups', lesson_number: 1, once: true, free: true, note: 'A short check so your lessons start in the right place. You can stop after any part and come back.' }, paid: false, label: 'Getting started' },
   { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 1 }, paid: true, label: 'Math Facts' },
   { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 2 }, paid: true, label: 'Math Facts' },
   { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 3 }, paid: true, label: 'Math Facts' },
   { kind: 'course_lesson', config: { course: 'math-facts', lesson_number: 3 }, paid: true, label: 'Math Facts' },
-  { kind: 'rotate', config: { courses: ['math-ideas', 'math-practice'], mode: 'weekday' }, paid: false, label: null },
-  { kind: 'rotate', config: { courses: ['reading-skills', 'reading-2'], mode: 'weekday', drop_finished: true }, paid: false, label: null },
+  { kind: 'rotate', config: { courses: ['math-ideas', 'math-practice', 'math-ideas', 'math-ideas', 'math-ideas'], mode: 'weekday', drop_finished: true, pairs: { 'math-ideas': 'money-smart', 'math-practice': 'math-strategies' } }, paid: false, label: null },
+  { kind: 'rotate', config: { courses: ['math-practice', 'writing-2', 'math-practice', 'math-practice', 'math-practice'], mode: 'weekday', pairs: { 'math-practice': 'math-strategies' } }, paid: false, label: null },
+  { kind: 'rotate', config: { courses: ['reading-skills', 'reading-2'], mode: 'weekday', drop_finished: true, pairs: { 'reading-2': 'reading-stories' } }, paid: false, label: null },
   { kind: 'review', config: {}, paid: false, label: null },
   { kind: 'rotate', config: { courses: ['word-work-2', 'grammar-2', 'word-work-2', 'writing-2', 'grammar-2'], mode: 'weekday', pairs: { 'grammar-2': 'grammar-ideas' } }, paid: false, label: null },
   { kind: 'rotate', config: { courses: ['science-2', 'science-2', 'social-2', 'social-2', ['mind-quest', 'typing-1', 'spanish-kids-1']], mode: 'weekday', pairs: { 'science-2': 'science-practice', 'social-2': 'social-practice' } }, paid: false, label: null },
@@ -45,6 +49,9 @@ export const PRACTICE_PARTNERS = {
   'science-2': 'science-practice',
   'social-2': 'social-practice',
   'grammar-2': 'grammar-ideas',
+  'math-ideas': 'money-smart',
+  'math-practice': 'math-strategies',
+  'reading-2': 'reading-stories',
 }
 
 export const WEEKDAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
@@ -86,19 +93,23 @@ export function weekdayRotation(slot, courses = []) {
   return days.some(([, slug]) => slug) ? days.map(([d, slug]) => `${WEEKDAY_NAMES[d - 1]} ${name(slug)}`).join(', ') : ''
 }
 
-// Steps that count today: skipped steps are shown but do not count.
+// Steps that count today: skipped steps are shown but do not count. `next` is
+// the step to do now; a free step (config.free on its slot: any time today)
+// is only next when nothing else is left (`onlyFree`).
 export function planState(steps = []) {
   const counted = steps.filter(step => !step.skipped)
   const done = counted.filter(step => step.completed).length
-  const next = counted.find(step => !step.completed) || null
+  const open = counted.filter(step => !step.completed)
+  const next = open.find(step => !step.free) || open[0] || null
   const anyOrder = steps.some(step => step.any_order)
-  return { total: counted.length, done, next, anyOrder, complete: counted.length > 0 && done === counted.length }
+  return { total: counted.length, done, next, anyOrder, onlyFree: open.length > 0 && done > 0 && open.every(step => step.free), complete: counted.length > 0 && done === counted.length }
 }
 
-// Can the child start this step now? In order: only the next one.
+// Can the child start this step now? In order: only the next one, and any
+// free step. Same rule as finish_daily_step().
 export function canStart(step, state) {
   if (!step || step.completed || step.skipped) return false
-  return state.anyOrder || step === state.next || (state.next && step.slot === state.next.slot)
+  return state.anyOrder || step.free === true || step === state.next || Boolean(state.next && step.slot === state.next.slot)
 }
 
 export const stepHref = step => step.slug && step.lesson_number != null ? `/course/${step.slug}/lesson/${step.lesson_number}` : null
@@ -120,8 +131,11 @@ export function practiceCourses(steps, courses = [], assignedIds = []) {
   return list
 }
 
-// Only Math Facts slots pay for now (Steel, 2026-12-17). Mirrors plan_slot_payable().
-export const canPay = slot => ['course_lesson', 'next_lesson'].includes(slot.kind) && slot.config?.course === 'math-facts'
+// Only math fact slots pay (Steel, 2026-12-17): the Math Facts course and a
+// Times Tables slot a parent swapped in. Mirrors plan_slot_payable().
+export const PAID_COURSES = ['math-facts', 'times-tables']
+export const canPay = slot => ['course_lesson', 'next_lesson'].includes(slot.kind) && PAID_COURSES.includes(slot.config?.course)
+export const PAY_RULE = 'Only Math Facts and Times Tables slots can pay.'
 
 export function newSlot(kind, courses = []) {
   const first = courses[0]?.slug || 'math-facts'
@@ -159,12 +173,13 @@ export function slotProblem(slot) {
   if (slot.kind === 'rotate' && !(Array.isArray(c.courses) && c.courses.length >= 1 && c.courses.length <= 10 && c.courses.every(validEntry))) return 'Pick one to ten courses to rotate.'
   if (slot.kind === 'offline' && (!c.title?.trim() || c.title.length > 120)) return 'Give the card a title (120 letters at most).'
   if ('once' in c && (typeof c.once !== 'boolean' || !['course_lesson', 'next_lesson', 'rotate'].includes(slot.kind))) return 'Once is only for lesson slots.'
+  if ('free' in c && typeof c.free !== 'boolean') return 'Any time today is on or off.'
   if ('form' in c && (slot.kind !== 'offline' || c.form !== 'reading_log')) return 'Only an off-screen card can open the reading log.'
   if ('drop_finished' in c && (typeof c.drop_finished !== 'boolean' || slot.kind !== 'rotate')) return 'Dropping finished courses is only for rotations.'
   if ('pairs' in c && (slot.kind !== 'rotate' || !c.pairs || typeof c.pairs !== 'object' || Array.isArray(c.pairs)
     || Object.entries(c.pairs).some(([key, value]) => !(c.courses || []).includes(key) || typeof value !== 'string' || !value.trim() || value === key))) return 'Pair each rotated course with a different practice course.'
   if ((slot.label || '').length > 40) return 'Keep the label to 40 letters.'
-  if (slot.paid && !canPay(slot)) return 'Only Math Facts slots can pay for now.'
+  if (slot.paid && !canPay(slot)) return PAY_RULE
   return null
 }
 

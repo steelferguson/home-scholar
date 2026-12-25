@@ -56,7 +56,21 @@
         "Jackrabbits are the fastest animals in all of Texas."
       ],
       "answer": 0,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s4",
+        "p1.s3",
+        "p6.s1"
+      ],
+      "key_facts": [
+        "help them survive",
+        "many plants and animals live there",
+        "its own way to survive"
+      ],
+      "why_wrong": [
+        null,
+        "opposite",
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -71,7 +85,10 @@
       "skill": "comp.evidence",
       "statement": "A jackrabbit's big ears help it cool down.",
       "answer": "yes",
-      "evidence": "p3.s3"
+      "evidence": "p3.s3",
+      "key_facts": [
+        "helps the jackrabbit cool down"
+      ]
     },
     {
       "id": "q4",
@@ -79,7 +96,14 @@
       "skill": "comp.evidence",
       "statement": "The prickly pear cactus has no water inside it.",
       "answer": "no",
-      "evidence": "p2.s2"
+      "evidence": [
+        "p2.s2",
+        "p2.s3"
+      ],
+      "key_facts": [
+        "store water like a sponge",
+        "keeps the water from drying"
+      ]
     },
     {
       "id": "q5",
@@ -92,7 +116,15 @@
         "The plants only grow at night."
       ],
       "answer": 0,
-      "evidence": "p4.s3"
+      "evidence": "p4.s3",
+      "key_facts": [
+        "when the desert is cooler"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q6",
@@ -106,7 +138,14 @@
         "ways that help living things survive"
       ],
       "answer": 2,
-      "evidence": "p1"
+      "evidence": [
+        "p1.s4",
+        "p1.s5"
+      ],
+      "key_facts": [
+        "special body parts",
+        "are called adaptations"
+      ]
     }
   ]
 }

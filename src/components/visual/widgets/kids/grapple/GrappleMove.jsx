@@ -56,7 +56,7 @@ export default function GrappleMove({ steps: given, view, onState }) {
     const t = ease(glide.t)
     const figures = Object.fromEntries(Object.entries(now.figures).map(([who, pose]) =>
       [who, posed(pose) && posed(before.figures[who]) ? blendPose(before.figures[who], pose, t) : pose]))
-    shown = { figures, ghost: now.ghost, zoom: now.zoom }
+    shown = { figures, ghost: now.ghost, zoom: now.zoom, verdict: now.verdict }
     // The camera glides too when a step has its own view...
     const from = { az: -65, el: 22, ...(before.view || view) }, to = { az: -65, el: 22, ...home }
     const swing = ((to.az - from.az + 540) % 360) - 180

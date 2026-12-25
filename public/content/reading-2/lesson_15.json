@@ -41,7 +41,10 @@
       "skill": "comp.evidence",
       "statement": "Syrup is a liquid.",
       "answer": "yes",
-      "evidence": "p2.s5"
+      "evidence": "p2.s5",
+      "key_facts": [
+        "syrup are all liquids"
+      ]
     },
     {
       "id": "q2",
@@ -62,7 +65,20 @@
         "the shape of the bowl"
       ],
       "answer": 3,
-      "evidence": "p2.s2"
+      "evidence": [
+        "p2.s2",
+        "p2.s3"
+      ],
+      "key_facts": [
+        "shape of whatever holds it",
+        "shaped like a tall glass"
+      ],
+      "why_wrong": [
+        "opposite",
+        "not_in_text",
+        "wrong_part",
+        null
+      ]
     },
     {
       "id": "q4",
@@ -70,7 +86,10 @@
       "skill": "comp.evidence",
       "statement": "You can turn a cake back into batter.",
       "answer": "no",
-      "evidence": "p4.s5"
+      "evidence": "p4.s5",
+      "key_facts": [
+        "never turn that cake back"
+      ]
     },
     {
       "id": "q5",
@@ -84,7 +103,14 @@
         "a runny mix you bake into a cake"
       ],
       "answer": 2,
-      "evidence": "p4"
+      "evidence": [
+        "p4.s5",
+        "p4.s4"
+      ],
+      "key_facts": [
+        "into runny batter",
+        "bake cake batter"
+      ]
     },
     {
       "id": "q6",

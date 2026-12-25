@@ -52,7 +52,19 @@
         "He was scared of the hot stove."
       ],
       "answer": 1,
-      "evidence": "p2.s4"
+      "evidence": [
+        "p2.s4",
+        "p5.s4"
+      ],
+      "key_facts": [
+        "landed on Biscuit",
+        "white dog behind Sam"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -79,6 +91,10 @@
         "Biscuit got covered in flour.",
         "The first pancake burned.",
         "Sam carried the tray upstairs."
+      ],
+      "evidence": "p2.s2",
+      "key_facts": [
+        "poured flour into a bowl"
       ]
     },
     {
@@ -93,7 +109,14 @@
         "walked quietly on their toes"
       ],
       "answer": 2,
-      "evidence": "p2"
+      "evidence": [
+        "p2.s1",
+        "p1.s3"
+      ],
+      "key_facts": [
+        "They tiptoed into the kitchen",
+        "bring them to her in bed"
+      ]
     },
     {
       "id": "q6",

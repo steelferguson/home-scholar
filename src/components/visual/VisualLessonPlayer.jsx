@@ -5,6 +5,7 @@ import KidLessonPlayer from './KidLessonPlayer'
 import { lessonSteps } from './activity'
 import { useFamily } from '../../hooks/useFamily'
 import { useWordTapLog } from '../../hooks/useWordTapLog'
+import { lessonMemoryKey } from '../../lib/lessonMemory'
 
 // Kid lessons report quiz results to the skill map (docs/SKILLS.md). Loaded on
 // demand so /preview.html (no family, no Supabase settings) never loads the client.
@@ -19,7 +20,18 @@ async function saveInvestigation(profileId, lessonId, activity, fields) {
   const [{ supabase }, { saveWorkItem }, { investigationRow }] = await Promise.all([
     import('../../supabaseClient'), import('../../lib/workItems'), import('../../lib/investigation'),
   ])
-  return saveWorkItem(supabase, investigationRow(profileId, lessonId, { activity, ...fields }))
+  const row = { ...investigationRow(profileId, lessonId, { activity, ...fields }), id: crypto.randomUUID() }
+  const saved = await saveWorkItem(supabase, row)
+  if (saved && fields.photos?.length) {
+    const { outbox } = await import('../../lib/photoOutbox')
+    await outbox.add(fields.photos, { profileId, workItemId: row.id })
+    void outbox.flush(supabase, [profileId])
+  }
+  return saved
+}
+async function canPhoto() {
+  const [{ supabase }, { photosState }] = await Promise.all([import('../../supabaseClient'), import('../../lib/paperPhotos')])
+  return await photosState(supabase) === 'ready'
 }
 
 export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onSaveStep, onMarkComplete, onExit }) {
@@ -117,7 +129,7 @@ export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onS
         goTo={goTo}
         isCompleted={isCompleted}
         onMarkComplete={onMarkComplete}
-        memoryKey={profileId ? `kid-lesson:${profileId}:${lesson.id}` : null}
+        memoryKey={lessonMemoryKey({ profileId, lessonId: lesson.id, scope: 'visual' })}
         onExit={onExit}
         glossary={content.glossary}
         onHear={onHear}
@@ -126,6 +138,7 @@ export default function VisualLessonPlayer({ lesson, savedStep, isCompleted, onS
           saved: logSaved,
           onSaved: () => setLogSaved(true),
           onSave: profileId ? fields => saveInvestigation(profileId, lesson.id, content.activity, fields) : undefined,
+          canPhoto: profileId ? canPhoto : undefined,
         }}
       />
     )

@@ -5,6 +5,7 @@ import { useFamily } from '../../hooks/useFamily'
 import { useWallet } from '../../hooks/useWallet'
 import { supabase } from '../../supabaseClient'
 import { applySetResult, normalizeProgress } from '../../lib/cogPractice'
+import { attemptMemoryKey } from '../../lib/lessonMemory'
 import CogPractice from './CogPractice'
 
 const shell = 'min-h-screen bg-gradient-to-b from-sky-500 to-indigo-700 text-white flex flex-col items-center justify-center gap-4'
@@ -49,12 +50,12 @@ export default function CogPracticeLesson({ lesson, onExit, onComplete, finishPl
     return () => { stale = true }
   }, [active?.id])
 
-  const onFinish = async summary => {
+  const onFinish = async (summary, { again } = {}) => {
     attempt.current ??= crypto.randomUUID()
     // Save once per attempt, even if paying needs a retry.
     if (savedFor.current !== attempt.current) {
       savedFor.current = attempt.current
-      await saveCogProgress(active?.id, summary.attempts)
+      if (!again) await saveCogProgress(active?.id, summary.attempts)
     }
     let earned
     if (freeFinish) earned = await freeFinish(lesson.id, attempt.current)
@@ -74,5 +75,6 @@ export default function CogPracticeLesson({ lesson, onExit, onComplete, finishPl
   if (!content || !levelsReady) return <div className={shell}><div className="text-3xl animate-bounce">🧠 Loading...</div></div>
 
   return <CogPractice content={content} levels={stored.levels} onExit={onExit} onFinish={onFinish}
-    waitForSave={Boolean(finishPlan || freeFinish)} allowReplay={!finishPlan || Boolean(extraPractice)} />
+    waitForSave={Boolean(finishPlan || freeFinish)} allowReplay={!finishPlan || Boolean(extraPractice)}
+    memoryKey={attemptMemoryKey(active, lesson.id, { finishPlan, extraPractice })} />
 }

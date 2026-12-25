@@ -19,6 +19,7 @@ import { WalletContext } from './hooks/useWallet'
 import { useFamily } from './hooks/useFamily'
 import { isPlanned } from './lib/courseAccess'
 import { stop } from './lib/playbackStore'
+import { useTapTicks } from './hooks/useFeedback'
 
 // Shell only: audio keeps playing after you leave the lesson page
 const MiniPlayer = lazy(() => import('./components/audio/MiniPlayer'))
@@ -39,6 +40,7 @@ function FamilyWallet({ userId, children }) {
 
 function FamilyApp({ user, signOut }) {
   const { active, isFamily, loading, store } = useFamily()
+  useTapTicks(active?.role === 'child')
   const planned = isPlanned(active, isFamily)
   const handleSignOut = async () => {
     stop()

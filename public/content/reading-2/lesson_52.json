@@ -62,7 +62,10 @@
       "skill": "comp.evidence",
       "statement": "Biscuit loved to go on long walks.",
       "answer": "no",
-      "evidence": "p3.s3"
+      "evidence": "p3.s3",
+      "key_facts": [
+        "did not like to walk"
+      ]
     },
     {
       "id": "q3",
@@ -83,7 +86,19 @@
         "He thought the rod had been sold."
       ],
       "answer": 2,
-      "evidence": "p5.s2"
+      "evidence": [
+        "p5.s2",
+        "p5.s3"
+      ],
+      "key_facts": [
+        "The green rod was gone",
+        "Only an empty hook"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q5",
@@ -97,7 +112,14 @@
         "sat down and would not move"
       ],
       "answer": 0,
-      "evidence": "p3"
+      "evidence": [
+        "p3.s6",
+        "p3.s2"
+      ],
+      "key_facts": [
+        "waddled all the way",
+        "fat brown dog"
+      ]
     },
     {
       "id": "q6",

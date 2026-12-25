@@ -4,351 +4,369 @@
  "situation": "Your partner is behind you with their legs hooked around you.",
  "when": "Back mount is the most dangerous spot for the bottom person. The top person scores 4 points with both hooks in. Protect your neck first.",
  "view": {
-  "az": -50,
-  "el": 38
+  "az": -45,
+  "el": 26
  },
  "steps": [
   {
    "title": "Top: seatbelt and hooks",
-   "cue": "Chest glued to their back. One arm over the shoulder, one under the arm, hands together. Heels hook inside the thighs, feet not crossed.",
+   "cue": "The top person sits behind you, chest glued to your back. One arm goes over your shoulder, one under your arm, hands together. Heels hook inside your thighs, feet not crossed.",
+   "view": {
+    "az": -45,
+    "el": 26
+   },
    "figures": {
     "blue": {
      "pelvis": [
       0,
       0,
-      0.12
+      0.13
      ],
      "chest": [
       -0.1,
+      0.02,
+      0.5
+     ],
+     "bend": [
+      -0.22,
       0,
-      0.53
+      0.3
      ],
      "front": [
       1,
       0,
-      0.15
+      0
      ],
      "head": [
-      0.03,
-      0,
-      0.74
-     ],
-     "look": [
-      1,
-      0,
-      -0.45
-     ],
-     "lf": [
-      0.45,
-      0.45,
-      0.05
-     ],
-     "lk": [
-      0.25,
-      0.55,
-      0.4
-     ],
-     "rf": [
-      0.45,
-      -0.45,
-      0.05
-     ],
-     "rk": [
-      0.25,
-      -0.55,
-      0.4
-     ],
-     "lt": [
-      1,
-      0.2,
-      0
-     ],
-     "rt": [
-      1,
-      -0.2,
-      0
-     ],
-     "lh": [
-      0.04,
-      0.05,
-      0.42
-     ],
-     "le": [
-      0.1,
-      0.2,
-      0.2
-     ],
-     "rh": [
       0.0,
-      -0.04,
-      0.46
-     ],
-     "re": [
-      0.05,
-      -0.24,
-      0.22
-     ]
-    },
-    "red": {
-     "pelvis": [
-      -0.19,
-      0,
-      0.12
-     ],
-     "chest": [
-      -0.25,
-      0,
-      0.55
-     ],
-     "front": [
-      1,
-      0,
-      0.1
-     ],
-     "head": [
-      -0.17,
-      -0.24,
+      0.06,
       0.7
      ],
      "look": [
       1,
-      -0.1,
-      -0.3
+      0.1,
+      -0.1
      ],
      "lf": [
-      0.2,
-      0.16,
-      0.1
+      0.64,
+      0.33,
+      0.05
      ],
      "lk": [
-      0.02,
-      0.42,
-      0.38
+      0.3,
+      0.45,
+      0.3
      ],
      "rf": [
-      0.2,
-      -0.16,
-      0.1
+      0.64,
+      -0.33,
+      0.05
      ],
      "rk": [
-      0.02,
-      -0.42,
-      0.38
+      0.3,
+      -0.45,
+      0.3
      ],
      "lt": [
-      0.3,
-      1,
-      0
+      0.2,
+      0.1,
+      1
      ],
      "rt": [
-      0.3,
-      -1,
-      0
-     ],
-     "rh": [
-      0.05,
-      0.08,
-      0.43
-     ],
-     "re": [
-      -0.08,
-      -0.34,
-      0.78
+      0.2,
+      -0.1,
+      1
      ],
      "lh": [
-      0.05,
-      0.04,
-      0.4
+      0.08,
+      0.08,
+      0.3
      ],
      "le": [
-      -0.08,
-      0.3,
+      -0.1,
+      0.27,
+      0.3
+     ],
+     "rh": [
+      0.08,
+      -0.06,
+      0.3
+     ],
+     "re": [
+      -0.1,
+      -0.27,
+      0.3
+     ]
+    },
+    "red": {
+     "pelvis": [
+      -0.29,
+      0.0,
+      0.13
+     ],
+     "chest": [
+      -0.29,
+      -0.06,
+      0.6
+     ],
+     "front": [
+      1,
+      0,
+      0
+     ],
+     "head": [
+      -0.25,
+      -0.27,
+      0.82
+     ],
+     "look": [
+      0.7,
+      -0.6,
+      -0.2
+     ],
+     "lf": [
+      0.15,
+      0.1,
+      0.27
+     ],
+     "lk": [
+      -0.1,
+      0.5,
+      0.2
+     ],
+     "rf": [
+      0.15,
+      -0.1,
+      0.27
+     ],
+     "rk": [
+      -0.1,
+      -0.5,
+      0.2
+     ],
+     "lt": [
+      0.6,
+      0.15,
+      -0.45
+     ],
+     "rt": [
+      0.6,
+      -0.15,
+      -0.45
+     ],
+     "rh": [
+      0.06,
+      -0.01,
+      0.49
+     ],
+     "re": [
+      -0.04,
+      -0.21,
+      0.6
+     ],
+     "lh": [
+      0.03,
+      0.06,
+      0.45
+     ],
+     "le": [
+      -0.22,
+      0.22,
       0.3
      ]
     }
    },
    "marks": [
     {
-     "at": "red.rh",
-     "label": "Seatbelt: hands clasped on the chest"
-    },
-    {
      "at": "red.re",
-     "label": "This arm goes over the shoulder"
-    },
-    {
-     "at": "red.lf",
-     "label": "Heel hooks inside the thigh"
+     "label": "Seatbelt: their arm over your shoulder"
     },
     {
      "at": "red.head",
-     "label": "Head on the same side as the top arm"
+     "label": "Their head on the same side as the top arm"
+    },
+    {
+     "at": "red.rf",
+     "label": "Their heel hooks inside your thigh"
+    },
+    {
+     "at": "red.lh",
+     "label": "Their hands clasp on your chest"
     }
    ]
   },
   {
    "title": "Bottom: protect the neck",
-   "cue": "Your job: chin down, two hands on the arm across your chest, and pull it down. Then work your back to the mat.",
+   "cue": "You are the one held from behind. Chin down, two hands on their top arm, the one over your shoulder, pull it down. Then slide your back to the mat on that shoulder's side.",
+   "view": {
+    "az": -45,
+    "el": 26
+   },
    "figures": {
     "blue": {
      "pelvis": [
       0,
       0,
-      0.12
+      0.13
      ],
      "chest": [
       -0.1,
+      0.02,
+      0.5
+     ],
+     "bend": [
+      -0.22,
       0,
-      0.53
+      0.3
      ],
      "front": [
       1,
       0,
-      0.15
+      0
      ],
      "head": [
-      0.03,
-      0,
-      0.74
+      0.08,
+      0.05,
+      0.67
      ],
      "look": [
       1,
-      0,
-      -0.45
+      -0.3,
+      -0.85
      ],
      "lf": [
-      0.45,
-      0.45,
+      0.64,
+      0.33,
       0.05
      ],
      "lk": [
-      0.25,
-      0.55,
-      0.4
+      0.3,
+      0.45,
+      0.3
      ],
      "rf": [
-      0.45,
-      -0.45,
+      0.64,
+      -0.33,
       0.05
      ],
      "rk": [
-      0.25,
-      -0.55,
-      0.4
+      0.3,
+      -0.45,
+      0.3
      ],
      "lt": [
-      1,
       0.2,
-      0
+      0.1,
+      1
      ],
      "rt": [
-      1,
-      -0.2,
-      0
+      0.2,
+      -0.1,
+      1
      ],
      "lh": [
-      0.04,
-      0.05,
-      0.42
+      0.07,
+      -0.06,
+      0.51
      ],
      "le": [
-      0.1,
-      0.2,
-      0.2
+      -0.1,
+      0.27,
+      0.3
      ],
      "rh": [
-      0.0,
-      -0.04,
-      0.46
+      0.02,
+      -0.15,
+      0.56
      ],
      "re": [
-      0.05,
-      -0.24,
-      0.22
+      -0.1,
+      -0.26,
+      0.3
      ]
     },
     "red": {
      "pelvis": [
-      -0.19,
-      0,
-      0.12
+      -0.29,
+      0.0,
+      0.13
      ],
      "chest": [
-      -0.25,
-      0,
-      0.55
+      -0.29,
+      -0.06,
+      0.6
      ],
      "front": [
       1,
       0,
-      0.1
+      0
      ],
      "head": [
-      -0.17,
-      -0.24,
-      0.7
+      -0.25,
+      -0.27,
+      0.82
      ],
      "look": [
-      1,
-      -0.1,
-      -0.3
+      0.7,
+      -0.6,
+      -0.2
      ],
      "lf": [
-      0.2,
-      0.16,
-      0.1
+      0.15,
+      0.1,
+      0.27
      ],
      "lk": [
-      0.02,
-      0.42,
-      0.38
+      -0.1,
+      0.5,
+      0.2
      ],
      "rf": [
-      0.2,
-      -0.16,
-      0.1
+      0.15,
+      -0.1,
+      0.27
      ],
      "rk": [
-      0.02,
-      -0.42,
-      0.38
+      -0.1,
+      -0.5,
+      0.2
      ],
      "lt": [
-      0.3,
-      1,
-      0
+      0.6,
+      0.15,
+      -0.45
      ],
      "rt": [
-      0.3,
-      -1,
-      0
+      0.6,
+      -0.15,
+      -0.45
      ],
      "rh": [
-      0.05,
-      0.08,
-      0.43
+      0.06,
+      -0.01,
+      0.46
      ],
      "re": [
-      -0.08,
-      -0.34,
-      0.78
+      -0.04,
+      -0.21,
+      0.58
      ],
      "lh": [
-      0.05,
-      0.04,
-      0.4
+      0.03,
+      0.06,
+      0.42
      ],
      "le": [
-      -0.08,
-      0.3,
+      -0.22,
+      0.22,
       0.3
      ]
     }
    },
    "marks": [
     {
-     "at": "blue.lh",
-     "label": "Two hands on the top arm"
+     "at": "blue.rh",
+     "label": "Two hands on their top arm"
     },
     {
      "at": "blue.head",
@@ -357,6 +375,21 @@
     {
      "at": "blue.re",
      "label": "Elbows tight"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "blue.lh",
+     "to": [
+      0.16,
+      0.02,
+      0.26
+     ],
+     "via": [
+      0.18,
+      0.08,
+      0.38
+     ]
     }
    ]
   }

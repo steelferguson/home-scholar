@@ -51,7 +51,15 @@
         "The people there were all eating cake."
       ],
       "answer": 0,
-      "evidence": "p2.s4"
+      "evidence": "p2.s4",
+      "key_facts": [
+        "free from Mexico"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
     },
     {
       "id": "q2",
@@ -66,7 +74,14 @@
       "skill": "comp.evidence",
       "statement": "Texas has always been a part of the United States.",
       "answer": "no",
-      "evidence": "p3.s5"
+      "evidence": [
+        "p3.s5",
+        "p3.s4"
+      ],
+      "key_facts": [
+        "Then it joined the United States",
+        "Texas was a country"
+      ]
     },
     {
       "id": "q4",
@@ -87,7 +102,15 @@
         "almost ten years"
       ],
       "answer": 2,
-      "evidence": "p3.s4"
+      "evidence": "p3.s4",
+      "key_facts": [
+        "For almost ten years"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        "not_in_text",
+        null
+      ]
     },
     {
       "id": "q6",
@@ -101,7 +124,10 @@
         "being free to make your own rules"
       ],
       "answer": 2,
-      "evidence": "p1"
+      "evidence": "p2.s4",
+      "key_facts": [
+        "make its own rules"
+      ]
     }
   ]
 }

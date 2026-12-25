@@ -1,0 +1,166 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Four Wheels and a Brake",
+  "series": {
+    "title": "The Great Bathtub Derby",
+    "chapter": 1,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🛁",
+  "lexile_estimate": 530,
+  "word_count": 290,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Dez saw the poster on the window of the feed store. He read it twice, just to be sure. MUDDY HILL SOAPBOX DERBY. SATURDAY AT TEN. KIDS ONLY."
+    },
+    {
+      "id": "p2",
+      "text": "\"What is a soapbox derby?\" he asked Grandpa Joe. \"It is a race for cars with no motors,\" said Grandpa. \"You build a car. You sit in it. The hill does the rest.\""
+    },
+    {
+      "id": "p3",
+      "text": "There were three rules on the poster. The car must have four wheels. It must have a brake. A grown-up must check it before the race."
+    },
+    {
+      "id": "p4",
+      "text": "Dez wanted to race so much that his stomach hurt. But he did not have a car. He did not even have a box."
+    },
+    {
+      "id": "p5",
+      "text": "Just then, a girl named Harper walked by with her mom. \"I'm racing, too,\" she said. \"My car came from a store. It is silver, and it has a real seat.\" She looked at Dez. \"What is yours like?\""
+    },
+    {
+      "id": "p6",
+      "text": "\"It is... a surprise,\" said Dez. That was true. It was a surprise to him, too."
+    },
+    {
+      "id": "p7",
+      "text": "Grandpa Joe drove Dez back to the farm. He opened the barn door, and dust floated in the light. Grandpa never threw anything away. There were old doors, a broken piano, and three wheelbarrows. There was a garden cart with four good wheels."
+    },
+    {
+      "id": "p8",
+      "text": "\"We have wheels!\" said Dez. \"Now we need something to sit in.\" Grandpa rubbed his chin. He walked to the back of the barn. Something long was hiding under a dusty tarp. Four little metal feet stuck out from the bottom. They looked like the feet of a lion."
+    },
+    {
+      "id": "p9",
+      "text": "\"I had forgotten about this,\" said Grandpa. \"Your grandma used to sit in it every night with a book and a lot of bubbles.\" He took hold of the tarp and pulled."
+    }
+  ],
+  "glossary": {
+    "derby": "a race",
+    "motors": "machines that make cars go",
+    "barn": "a big farm building",
+    "tarp": "a heavy cloth cover"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "What is a soapbox derby? Tap the sentence that tells you.",
+      "answer": "p2.s2"
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Harper built her car by herself.",
+      "answer": "no",
+      "evidence": "p5.s3",
+      "key_facts": [
+        "My car came from a store"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Dez say his car was a surprise?",
+      "choices": [
+        "He wanted to win a prize for it.",
+        "He did not have a car yet.",
+        "He had painted it in secret."
+      ],
+      "answer": 1,
+      "evidence": [
+        "p4.s2",
+        "p6.s3"
+      ],
+      "key_facts": [
+        "he did not have a car",
+        "It was a surprise to him, too"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "The derby gives a gold cup to the winner.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "Something was under a dusty \"tarp.\" What is a tarp?",
+      "word": "tarp",
+      "choices": [
+        "a big cover made of heavy cloth",
+        "a wooden box full of tools",
+        "a kind of farm animal"
+      ],
+      "answer": 0,
+      "evidence": [
+        "p8.s5",
+        "p9.s3"
+      ],
+      "key_facts": [
+        "hiding under a dusty tarp",
+        "took hold of the tarp"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? What is under the tarp? Pick the one the clues point to.",
+      "choices": [
+        "A piano",
+        "A stuffed lion",
+        "An old bathtub"
+      ],
+      "answer": 2,
+      "evidence": [
+        "p9.s2",
+        "p8.s6",
+        "p8.s5"
+      ],
+      "key_facts": [
+        "a lot of bubbles",
+        "Four little metal feet",
+        "Something long"
+      ],
+      "why_wrong": [
+        "wrong_part",
+        "not_in_text",
+        null
+      ]
+    }
+  ]
+}

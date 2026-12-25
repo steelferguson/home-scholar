@@ -1,0 +1,161 @@
+{
+  "type": "reading_passage",
+  "schema_version": 1,
+  "title": "Not a Rock",
+  "series": {
+    "title": "The Bone in Dry Creek",
+    "chapter": 1,
+    "of": 5
+  },
+  "genre": "realistic",
+  "icon": "🦣",
+  "lexile_estimate": 630,
+  "word_count": 303,
+  "skills": [
+    "comp.evidence",
+    "comp.inference",
+    "vocab.context",
+    "comp.predict"
+  ],
+  "passage": [
+    {
+      "id": "p1",
+      "text": "Ruthie and her little brother, Cole, were staying with their grandma for the summer. They called her Mimi. She had a small ranch near Waco, Texas, with nine cows and one bossy goose."
+    },
+    {
+      "id": "p2",
+      "text": "Behind the barn was a creek. It was called Dry Creek, because most of the time it was only sand. But in June, it rained hard for two days. The water rushed through and washed away part of the bank."
+    },
+    {
+      "id": "p3",
+      "text": "When the sun came back, Ruthie and Cole went to explore. They found a blue bottle. They found an old horseshoe. Then Cole tripped on something and fell flat on his belly."
+    },
+    {
+      "id": "p4",
+      "text": "\"That is a mean rock,\" he said, rubbing his toe."
+    },
+    {
+      "id": "p5",
+      "text": "Ruthie bent down. It was dark brown, and it was stuck in the side of the bank. The part they could see was as big as a loaf of bread. The top was covered with bumpy ridges, one after another, like a washboard. She had never seen a rock like that."
+    },
+    {
+      "id": "p6",
+      "text": "\"Maybe it is a fossil,\" said Ruthie. Last year, a scientist had come to her class. The scientist said that sometimes you can tell a fossil bone from a rock with your tongue. A rock is smooth and hard, so it will not stick. But old bone is full of tiny holes. The holes pull at your tongue, and it sticks a little."
+    },
+    {
+      "id": "p7",
+      "text": "Ruthie looked at the brown thing. A small piece had broken off, and it lay in the sand. \"I am not going to lick it,\" she said. \"It is covered in mud.\""
+    },
+    {
+      "id": "p8",
+      "text": "\"I will!\" said Cole. He was five, and he would lick almost anything. He rinsed the piece with his water bottle. He stuck out his tongue and touched the broken edge. Then his eyes got very big. \"Roofie,\" he said, \"ith thtuck.\""
+    }
+  ],
+  "glossary": {
+    "bank": "the land at the side of a creek",
+    "ridges": "raised lines",
+    "fossil": "what is left of a plant or animal from long ago",
+    "washboard": "a bumpy board once used to scrub clothes"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "find_evidence",
+      "skill": "comp.evidence",
+      "prompt": "Why does old bone stick to your tongue? Tap a sentence that tells you.",
+      "answer": [
+        "p6.s5",
+        "p6.s6"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Dry Creek is full of water all year.",
+      "answer": "no",
+      "evidence": "p2.s2",
+      "key_facts": [
+        "most of the time it was only sand"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "skill": "comp.inference",
+      "prompt": "Why did Cole talk in a funny way at the end?",
+      "choices": [
+        "His tongue was stuck to the piece.",
+        "He had lost two teeth.",
+        "He was eating a sandwich."
+      ],
+      "answer": 0,
+      "evidence": [
+        "p8.s4",
+        "p8.s6"
+      ],
+      "key_facts": [
+        "He stuck out his tongue",
+        "ith thtuck"
+      ],
+      "why_wrong": [
+        null,
+        "not_in_text",
+        "not_in_text"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "in_text",
+      "skill": "comp.evidence",
+      "statement": "Mimi has lived on the ranch all her life.",
+      "answer": "not_said",
+      "evidence": "p1"
+    },
+    {
+      "id": "q5",
+      "type": "vocab_context",
+      "skill": "vocab.context",
+      "prompt": "It was covered with bumpy \"ridges.\" What are ridges?",
+      "word": "ridges",
+      "choices": [
+        "deep, round holes",
+        "soft brown hairs",
+        "raised lines"
+      ],
+      "answer": 2,
+      "evidence": "p5.s4",
+      "key_facts": [
+        "like a washboard"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "skill": "comp.predict",
+      "predict": true,
+      "prompt": "What do you think? What did Cole and Ruthie find? Pick the one the clues point to.",
+      "choices": [
+        "A plain rock",
+        "A fossil",
+        "An old loaf of bread"
+      ],
+      "answer": 1,
+      "evidence": [
+        "p8.s6",
+        "p6.s6",
+        "p5.s4"
+      ],
+      "key_facts": [
+        "ith thtuck",
+        "it sticks a little",
+        "bumpy ridges, one after another"
+      ],
+      "why_wrong": [
+        "not_in_text",
+        null,
+        "not_in_text"
+      ]
+    }
+  ]
+}
