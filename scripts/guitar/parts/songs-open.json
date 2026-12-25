@@ -1,0 +1,1531 @@
+[
+  {
+    "id": "bob-dylan-knockin-on-heavens-door",
+    "title": "Knockin' on Heaven's Door",
+    "artist": "Bob Dylan",
+    "year": 1973,
+    "genre": "Folk",
+    "category": "open",
+    "level": 1,
+    "module": 1,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 68,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "D",
+      "Am",
+      "C"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | D | Am | Am | G | D | C | C | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | D | Am | Am | G | D | C | C | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Slow and relaxed. Let the chords ring."
+      }
+    ],
+    "tips": "Every section uses the same two four-bar lines, so once you have it, you have the whole song. The change from Am to G is the one to drill: keep your ring finger free and move it as a unit. At this slow tempo, count out loud so you do not rush the empty slots.",
+    "theory": "I V ii, then I V IV in G. The two lines differ only in the last chord: ii (Am) feels like a question, IV (C) feels like a softer answer. Both lead back to I."
+  },
+  {
+    "id": "ccr-bad-moon-rising",
+    "title": "Bad Moon Rising",
+    "artist": "Creedence Clearwater Revival",
+    "year": 1969,
+    "genre": "Classic Rock",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "D major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 180,
+    "time": "4/4",
+    "chords": [
+      "D",
+      "A",
+      "G"
+    ],
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| D A | G D | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| D A | G D | D A | G D | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | G | D | D | A | G | D | D |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D U D U D U D U",
+        "time": "4/4",
+        "note": "Bright straight eighths, lighter on the ups. Four strums per chord in the split bars."
+      }
+    ],
+    "tips": "The tempo is fast, so the split bars give you only two beats per chord. Practice D to A to G slowly with one strum each, then add the pattern. Keep your third finger anchored as you move from G back to D if you use the 320033 G shape.",
+    "theory": "I V IV I in D. Only the three primary chords of the key, which is why it sounds so solid. The chorus starts on IV (G), a classic way to make a chorus lift."
+  },
+  {
+    "id": "van-morrison-brown-eyed-girl",
+    "title": "Brown Eyed Girl",
+    "artist": "Van Morrison",
+    "year": 1967,
+    "genre": "Classic Rock",
+    "category": "open",
+    "level": 2,
+    "module": 2,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 150,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "C",
+      "D",
+      "Em",
+      "D7"
+    ],
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| G | C | G | D | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| G | C | G | D | x2"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| C | D | G | Em | C | D | G | D |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D7 | D7 | G | C | G | D | G | D |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Light and lively; accent beat 2 and 4 a little."
+      }
+    ],
+    "tips": "The famous intro is a melodic lick over G and C; strum the chords under it for now. Watch the pre-chorus, where Em arrives for one bar. The chorus is simplified here to its core chords. Move G to C with fingers 2 and 3 shifting together.",
+    "theory": "I IV I V in G, then IV V I vi. Em is the relative minor (vi) of G and shares two of its three notes (G and B) with the G chord, which is why it slots in so smoothly."
+  },
+  {
+    "id": "ben-e-king-stand-by-me",
+    "title": "Stand By Me",
+    "artist": "Ben E. King",
+    "year": 1961,
+    "genre": "Soul",
+    "category": "open",
+    "level": 2,
+    "module": 7,
+    "key": "A major",
+    "capo": 2,
+    "tuning": "standard",
+    "tempo": 118,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "Em",
+      "C",
+      "D"
+    ],
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| G | G | Em | Em | C | D | G | G |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| G | G | Em | Em | C | D | G | G | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | G | Em | Em | C | D | G | G | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D .",
+        "time": "4/4",
+        "note": "Laid back, behind the beat. Leave space for the bass line."
+      },
+      {
+        "name": "Chorus",
+        "pattern": "D . D U . U D U",
+        "time": "4/4"
+      }
+    ],
+    "tips": "The record is in A. Capo 2 with G-family shapes gets you there without the F#m barre. The bass line is the hook; you can pick root notes on beat 1 and strum the rest. Two bars per chord gives you time to change cleanly.",
+    "theory": "The doo-wop progression I vi IV V. With capo 2 the shapes G Em C D sound as A F#m D E. Same Roman numerals, different key: that is exactly what a capo does."
+  },
+  {
+    "id": "ccr-lookin-out-my-back-door",
+    "title": "Lookin' Out My Back Door",
+    "artist": "Creedence Clearwater Revival",
+    "year": 1970,
+    "genre": "Classic Rock",
+    "category": "open",
+    "level": 2,
+    "module": 7,
+    "key": "Bb major",
+    "capo": 3,
+    "tuning": "standard",
+    "tempo": 120,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "Em",
+      "C",
+      "D"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | Em | C | G | G | D | G | G | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C | G | D | G | C | G | D | G |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Bass-strum",
+        "pattern": "B . D U B . D U",
+        "time": "4/4",
+        "note": "Root note on 1 and 3, quick down-up after. Keep the hand loose for the country swing."
+      }
+    ],
+    "tips": "The record sounds in Bb; capo 3 with these G shapes matches it (without a capo you play it in G). Simplified to its main changes. The G to Em move is the easiest in guitar: keep it light and quick. In the chorus, the C to G to D cycle comes fast, so practice it as one gesture.",
+    "theory": "I vi IV I, then V I. The chorus is IV I V I, the sound of country and rock and roll. Em (vi) shares two notes with G, so it feels like a shade of the home chord. With capo 3 the shapes sound as Bb Gm Eb F."
+  },
+  {
+    "id": "johnny-cash-ring-of-fire",
+    "title": "Ring of Fire",
+    "artist": "Johnny Cash",
+    "year": 1963,
+    "genre": "Country",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 105,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "C",
+      "D"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | C G | G | G | G | D G | G | G |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D | C G | G | G | D | C G | G | G |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Boom-chick",
+        "pattern": "B D B D",
+        "time": "4/4",
+        "note": "Bass note on 1 and 3, strum on 2 and 4. The Johnny Cash sound."
+      }
+    ],
+    "tips": "Simplified to the core changes. The quick C to G inside one bar is the challenge, so prepare it early. For the boom-chick, pick the root on beat 1 and the fifth (string 4 for G, D) on beat 3, strumming the high strings on 2 and 4.",
+    "theory": "I IV I, I V I in G, with the chorus starting on V. Three chords, I IV V, carry the whole song."
+  },
+  {
+    "id": "dolly-parton-jolene",
+    "title": "Jolene",
+    "artist": "Dolly Parton",
+    "year": 1973,
+    "genre": "Country",
+    "category": "open",
+    "level": 2,
+    "module": 7,
+    "key": "C# minor",
+    "capo": 4,
+    "tuning": "standard",
+    "tempo": 111,
+    "time": "4/4",
+    "chords": [
+      "Am",
+      "C",
+      "G",
+      "Em"
+    ],
+    "sections": [
+      {
+        "name": "Chorus",
+        "prog": "| Am | C | G | Am | G | Em | Am | Am | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| Am | C | G | Am | G | Em | Am | Am | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U D . D U",
+        "time": "4/4",
+        "note": "Driving and urgent; the record has a fingerpicked part you can imitate later."
+      }
+    ],
+    "tips": "Capo on 4 and Am shapes sound in C# minor, the record's key. Verse and chorus share one progression, so the whole job is a clean Am to C to G. Keep the strumming hand steady: the urgency comes from even eighths.",
+    "theory": "i III VII i, VII v i in A minor shapes. Natural minor uses the flat VII (G) instead of a leading tone, which gives the song its haunting, folky pull."
+  },
+  {
+    "id": "john-denver-take-me-home-country-roads",
+    "title": "Take Me Home, Country Roads",
+    "artist": "John Denver",
+    "year": 1971,
+    "genre": "Country",
+    "category": "open",
+    "level": 2,
+    "module": 7,
+    "key": "A major",
+    "capo": 2,
+    "tuning": "standard",
+    "tempo": 82,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "Em",
+      "D",
+      "C"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | Em | D | C | G | G | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | D | Em | C | G | D | C | G |"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| Em | D | G | G | C | G | D | D |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4"
+      }
+    ],
+    "tips": "The record is in A; capo 2 with G shapes avoids the F#m barre. The chorus moves a chord every bar, so practice G to D to Em to C slowly first. The bridge sits on Em for a darker colour before the chorus returns. Simplified slightly.",
+    "theory": "I vi V IV in the verse, I V vi IV in the chorus: the same four chords reordered. The bridge leans on vi (Em), the relative minor."
+  },
+  {
+    "id": "old-crow-medicine-show-wagon-wheel",
+    "title": "Wagon Wheel",
+    "artist": "Old Crow Medicine Show",
+    "year": 2004,
+    "genre": "Country",
+    "category": "open",
+    "level": 1,
+    "module": 7,
+    "key": "A major",
+    "capo": 2,
+    "tuning": "standard",
+    "tempo": 145,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "D",
+      "Em",
+      "C"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | D | Em | C | G | D | C | C | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | D | Em | C | G | D | C | C | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Bluegrass drive: keep the hand moving and accent beats 2 and 4."
+      }
+    ],
+    "tips": "One progression for the whole song. Capo 2 matches the Old Crow recording in A. Watch the last two bars: C for two bars, not G. At full tempo, light strums and a loose wrist matter more than volume.",
+    "theory": "I V vi IV, then I V IV in G shapes. The most played four chords in pop and country, here sounding as A E F#m D because of the capo."
+  },
+  {
+    "id": "beatles-twist-and-shout",
+    "title": "Twist and Shout",
+    "artist": "The Beatles",
+    "year": 1963,
+    "genre": "Classic Rock",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "D major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 126,
+    "time": "4/4",
+    "chords": [
+      "D",
+      "G",
+      "A"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| D G | A | x4"
+      },
+      {
+        "name": "Build-up",
+        "prog": "| A | A | A | A |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D G | A | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "In the D G bar, two beats each."
+      }
+    ],
+    "tips": "Three chords, one riff of a progression. The D to G change has only two beats, so anchor and keep your wrist moving. The build-up holds A while the vocals climb; strum it with growing volume.",
+    "theory": "I IV V repeated in D. The V chord (A) is left hanging each time, which creates the restless energy. The build-up holds V for a long time and makes the return to I feel huge."
+  },
+  {
+    "id": "cranberries-zombie",
+    "title": "Zombie",
+    "artist": "The Cranberries",
+    "year": 1994,
+    "genre": "Alternative",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "E minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 84,
+    "time": "4/4",
+    "chords": [
+      "Em",
+      "C",
+      "G",
+      "D"
+    ],
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| Em | C | G | D | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| Em | C | G | D | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Em | C | G | D | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Heavy and steady. Dig in on the chorus."
+      }
+    ],
+    "tips": "The record uses Cmaj7 and D/F#; plain C and D work fine and this version uses them. One progression all song, so focus on dynamics: soft verses, loud choruses. The Em to C change is the one to clean up.",
+    "theory": "i VI III VII in E minor, the same four chords as G major's vi IV I V. Starting on Em makes the familiar set sound dark."
+  },
+  {
+    "id": "billy-ray-cyrus-achy-breaky-heart",
+    "title": "Achy Breaky Heart",
+    "artist": "Billy Ray Cyrus",
+    "year": 1992,
+    "genre": "Country",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 122,
+    "time": "4/4",
+    "chords": [
+      "A",
+      "E"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| A | A | A | E | E | E | E | A |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A | A | A | E | E | E | E | A |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Boom-chick",
+        "pattern": "B D B D",
+        "time": "4/4",
+        "note": "Bass note on 1 and 3, strum on 2 and 4."
+      }
+    ],
+    "tips": "Two chords, so put all your attention on rhythm. For boom-chick on A, pick string 5 then string 4; on E, string 6 then string 5. Changing from A to E keeps your fingers in nearly the same area, so make it quick and quiet.",
+    "theory": "Just I and V in A. Tonic and dominant are the two poles of every major key: V creates tension, I resolves it."
+  },
+  {
+    "id": "beatles-love-me-do",
+    "title": "Love Me Do",
+    "artist": "The Beatles",
+    "year": 1962,
+    "genre": "Classic Rock",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 148,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "C",
+      "D"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | C | G | C | G | C | C G | G |"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| D | C | G | G | D | C | G | G |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U D . D U",
+        "time": "4/4",
+        "note": "Bright and steady; the record's harmonica sits on top."
+      }
+    ],
+    "tips": "G to C back and forth is the whole verse. Practice it with the 320033 G and x32010 C, fingers 2 and 3 moving as a pair. The bridge on D gives a lift; land on it cleanly.",
+    "theory": "I IV in the verse, then the bridge goes V IV I. Opening a section on V is a simple way to raise tension before resolving home."
+  },
+  {
+    "id": "bob-marley-three-little-birds",
+    "title": "Three Little Birds",
+    "artist": "Bob Marley and the Wailers",
+    "year": 1977,
+    "genre": "Reggae",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 74,
+    "time": "4/4",
+    "chords": [
+      "A",
+      "D",
+      "E"
+    ],
+    "sections": [
+      {
+        "name": "Chorus",
+        "prog": "| A | A | D | A | A | A | D | A |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| A | E | A | D | A | E | D | A |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Skank",
+        "pattern": ". . D . . . D .",
+        "time": "4/4",
+        "note": "Short, choked strums on beats 2 and 4 only. Release pressure right after to cut the sound."
+      }
+    ],
+    "tips": "Reggae lives on the off-beat chop. Strum on 2 and 4 and mute right away by relaxing your fretting hand. Strum only the top three or four strings for a crisp sound. The chords are easy, so all the work is the feel.",
+    "theory": "I IV V in A. The chorus lives on I and IV only; the verse adds V for movement and resolves V IV I."
+  },
+  {
+    "id": "lady-gaga-bradley-cooper-shallow",
+    "title": "Shallow",
+    "artist": "Lady Gaga and Bradley Cooper",
+    "year": 2018,
+    "genre": "Pop",
+    "category": "open",
+    "level": 2,
+    "module": 2,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 96,
+    "time": "4/4",
+    "chords": [
+      "Em",
+      "D",
+      "G",
+      "C",
+      "Am"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Em D | G | C G | D | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Am | D | G D | Em | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse",
+        "pattern": "D . . . D . . .",
+        "time": "4/4",
+        "note": "Gentle, two strums per bar while she sings."
+      },
+      {
+        "name": "Chorus",
+        "pattern": "D . D U . U D U",
+        "time": "4/4"
+      }
+    ],
+    "tips": "Simplified: the record uses Em7, D/F# and Am/G, and plain Em, D and Am do the job. Start the verses sparse and build: the song is one long crescendo. In the chorus the Am to D change comes every bar, so drill it; the G D bar is two beats each.",
+    "theory": "Verse: vi V I, then IV I V in G. Chorus: ii V I V vi. Starting lines on vi and ii, the minor chords of the key, gives a searching feel to a major-key song and delays the home chord."
+  },
+  {
+    "id": "ed-sheeran-perfect",
+    "title": "Perfect",
+    "artist": "Ed Sheeran",
+    "year": 2017,
+    "genre": "Pop",
+    "category": "open",
+    "level": 2,
+    "module": 7,
+    "key": "Ab major",
+    "capo": 1,
+    "tuning": "standard",
+    "tempo": 63,
+    "time": "6/8",
+    "chords": [
+      "G",
+      "Em",
+      "C",
+      "D"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | Em | C | D | x2"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| Em | C | G | D | Em | C | D | D |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Em | C | G | D | Em | C | G | D |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U D U",
+        "time": "6/8",
+        "note": "Count 1 2 3 4 5 6 with a gentle lilt on 1 and 4."
+      }
+    ],
+    "tips": "A waltz-like 6/8 ballad. Feel two big beats per bar (on 1 and 4), each split in three. Capo 1 puts G shapes in Ab, the record's key. The verse and chorus use the same chords in a new order, so focus on smooth changes.",
+    "theory": "I vi IV V in the verse, vi IV I V in the chorus. Starting the chorus on vi (Em) is a common pop trick: same chords, new emotional colour."
+  },
+  {
+    "id": "jason-mraz-im-yours",
+    "title": "I'm Yours",
+    "artist": "Jason Mraz",
+    "year": 2008,
+    "genre": "Pop",
+    "category": "open",
+    "level": 2,
+    "module": 7,
+    "key": "B major",
+    "capo": 4,
+    "tuning": "standard",
+    "tempo": 150,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "D",
+      "Em",
+      "C"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | G | D | D | Em | Em | C | C | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | G | D | D | Em | Em | C | C |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Reggae-pop",
+        "pattern": "D . x U . U x U",
+        "time": "4/4",
+        "note": "Slap the strings on 2 and 4 for the chuck. Count it in half time."
+      }
+    ],
+    "tips": "Capo 4 with G shapes gives the record's B major. The muted chuck on beats 2 and 4 is the whole sound: lay the side of your strumming hand on the strings as you hit them. Practice the chuck on one chord until it is automatic.",
+    "theory": "I V vi IV in G shapes, sounding B F# G#m E. Two bars per chord give it a slow, relaxed harmonic rhythm over a busy strum."
+  },
+  {
+    "id": "jimmy-buffett-margaritaville",
+    "title": "Margaritaville",
+    "artist": "Jimmy Buffett",
+    "year": 1977,
+    "genre": "Country",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "D major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 128,
+    "time": "4/4",
+    "chords": [
+      "D",
+      "A",
+      "G"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| D | D | D | A | A | A | A | D | D | D | D | G | A | A | D | D |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | A | D | D | G | A | D | A | G | A | D | D |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Easy island bounce. Light on the ups."
+      }
+    ],
+    "tips": "Long stretches on one chord leave lots of time to prepare the next change. The chorus moves faster: G to A is a whole step up and both are easy shapes, so slide your hand rather than lifting it far. Simplified slightly.",
+    "theory": "I and V in the verse, then IV V I in the chorus. IV to V to I is the strongest cadence in a major key."
+  },
+  {
+    "id": "warren-zevon-werewolves-of-london",
+    "title": "Werewolves of London",
+    "artist": "Warren Zevon",
+    "year": 1978,
+    "genre": "Classic Rock",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "D major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 105,
+    "time": "4/4",
+    "chords": [
+      "D",
+      "C",
+      "G"
+    ],
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| D | C | G | G | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| D | C | G | G | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D | C | G | G | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Swaggering mid-tempo; hit beat 1 of each chord hard."
+      }
+    ],
+    "tips": "One progression from start to finish, carried on the record by piano. On guitar, the challenge is staying in the groove for the whole song. D to C is the awkward change: lead with finger 3 to string 5, fret 3.",
+    "theory": "I bVII IV in D. The C chord is not in D major; it is borrowed from D mixolydian, the same flat seven move as in many classic rock songs."
+  },
+  {
+    "id": "semisonic-closing-time",
+    "title": "Closing Time",
+    "artist": "Semisonic",
+    "year": 1998,
+    "genre": "Alternative",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 92,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "D",
+      "Am",
+      "C"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | D | Am | C | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | D | Am | C | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D . D U D U",
+        "time": "4/4",
+        "note": "Steady and driving; the record starts with piano on these chords."
+      }
+    ],
+    "tips": "The same four bars all the way through. Use the 320033 G so your ring finger stays put going to D. Am to C is a one-finger move: only finger 3 shifts from string 3 to string 5.",
+    "theory": "I V ii IV in G. Swapping vi for ii (Am) gives a softer, more open loop than the usual four-chord song."
+  },
+  {
+    "id": "bill-withers-aint-no-sunshine",
+    "title": "Ain't No Sunshine",
+    "artist": "Bill Withers",
+    "year": 1971,
+    "genre": "Soul",
+    "category": "open",
+    "level": 2,
+    "module": 2,
+    "key": "A minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 78,
+    "time": "4/4",
+    "chords": [
+      "Am",
+      "Em",
+      "G",
+      "Dm"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Am | Em G | Am | Am | x2"
+      },
+      {
+        "name": "Verse Ending",
+        "prog": "| Em | Dm | Am | Em G | Am | Am |"
+      },
+      {
+        "name": "Middle",
+        "prog": "| Am | Am | Am | Am |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . . U . U D U",
+        "time": "4/4",
+        "note": "Soft and sparse; leave room for the voice."
+      }
+    ],
+    "tips": "Short song, mostly Am. The split bar Em to G is the move to practice, and the last line of each verse adds Dm, so practice Em to Dm too. The middle section holds Am while the vocal repeats a phrase; keep the strum soft and even. Simplified from the recording, which uses Em7 and Dm7.",
+    "theory": "i v VII i in A minor, with iv (Dm) in the last line. Every chord comes from natural minor, and the minor v (Em) instead of a major V gives a bluesy, unresolved feel."
+  },
+  {
+    "id": "4-non-blondes-whats-up",
+    "title": "What's Up?",
+    "artist": "4 Non Blondes",
+    "year": 1992,
+    "genre": "Alternative",
+    "category": "open",
+    "level": 1,
+    "module": 7,
+    "key": "A major",
+    "capo": 2,
+    "tuning": "standard",
+    "tempo": 135,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "Am",
+      "C"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | G | Am | Am | C | C | G | G | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | G | Am | Am | C | C | G | G | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Strong, open, anthemic strum."
+      }
+    ],
+    "tips": "The record is in A (A Bm D A). Capo 2 with G Am C G gets you there without the Bm barre. Two bars per chord, the same loop all song, so work on dynamics and a big chorus.",
+    "theory": "I ii IV I. Moving from ii to IV and back home is gentle and hopeful. With capo 2 the shapes G Am C sound A Bm D."
+  },
+  {
+    "id": "neil-young-rockin-in-the-free-world",
+    "title": "Rockin' in the Free World",
+    "artist": "Neil Young",
+    "year": 1989,
+    "genre": "Classic Rock",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "E minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 128,
+    "time": "4/4",
+    "chords": [
+      "Em",
+      "D",
+      "C",
+      "G"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Em | D C | Em | D C | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | D C | Em | D C | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D D D U D U D U",
+        "time": "4/4",
+        "note": "Loud and loose. Hit the downbeats hard."
+      }
+    ],
+    "tips": "Full open chords played hard and fast. The D C pair comes in two beats each, so practice the change in rhythm. The chorus starts on G instead of Em: a small change with big impact.",
+    "theory": "i VII VI in E minor. The descending Em D C line is classic rock's minor-key workhorse, and starting on G in the chorus shows how relative major and minor share chords."
+  },
+  {
+    "id": "neil-young-heart-of-gold",
+    "title": "Heart of Gold",
+    "artist": "Neil Young",
+    "year": 1972,
+    "genre": "Folk",
+    "category": "open",
+    "level": 2,
+    "module": 2,
+    "key": "E minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 85,
+    "time": "4/4",
+    "chords": [
+      "Em",
+      "C",
+      "D",
+      "G"
+    ],
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| Em C | D G | x4"
+      },
+      {
+        "name": "Verse",
+        "prog": "| Em C | D G | x4"
+      },
+      {
+        "name": "Outro",
+        "prog": "| Em | Em | D | Em | Em | D | Em | Em |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Gentle folk strum; two beats per chord in the verse."
+      }
+    ],
+    "tips": "The intro melody sits on top of Em; strum the chords for now and work it out by ear later. Simplified form (the recording uses Em7). The verse changes every two beats, so drill Em C D G as one loop. The outro rocks between Em and D.",
+    "theory": "i VI VII III in E minor, which is vi IV V I in G. The song hovers between the two keys that share these notes."
+  },
+  {
+    "id": "snow-patrol-chasing-cars",
+    "title": "Chasing Cars",
+    "artist": "Snow Patrol",
+    "year": 2006,
+    "genre": "Alternative",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 104,
+    "time": "4/4",
+    "chords": [
+      "A",
+      "E",
+      "D"
+    ],
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| A | A | A | A |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| A | A | E | E | D | D | D | D | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A | E | D | D | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Pulse",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "Even down strokes on every eighth, quiet at first, louder each section."
+      }
+    ],
+    "tips": "The record's guitar is a steady eighth-note pulse, so all-down strokes fit. The challenge is control: keep the eighths even while building slowly from whisper to full. Simplified to the main three chords.",
+    "theory": "I V IV in A. Same three chords as countless songs, made fresh by long chords and a slow build."
+  },
+  {
+    "id": "tom-petty-mary-janes-last-dance",
+    "title": "Mary Jane's Last Dance",
+    "artist": "Tom Petty and the Heartbreakers",
+    "year": 1993,
+    "genre": "Classic Rock",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "A minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 86,
+    "time": "4/4",
+    "chords": [
+      "Am",
+      "G",
+      "D"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Am G | D Am | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Am G | D Am | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U D U D U",
+        "time": "4/4",
+        "note": "Driving eighths; let beat 1 ring a little."
+      }
+    ],
+    "tips": "The same loop all the way through, two beats per chord. G to D is the change to drill: fingers 2 and 3 travel together. Use the energy of the loop: steady eighths, and accent the start of each bar.",
+    "theory": "i VII IV i in A. The D major chord (IV) in a minor key comes from A dorian, which gives the song its rootsy, slightly hopeful sound."
+  },
+  {
+    "id": "tom-petty-i-wont-back-down",
+    "title": "I Won't Back Down",
+    "artist": "Tom Petty",
+    "year": 1989,
+    "genre": "Classic Rock",
+    "category": "open",
+    "level": 2,
+    "module": 2,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 115,
+    "time": "4/4",
+    "chords": [
+      "Em",
+      "D",
+      "G",
+      "C"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Em D | G | Em D | G | Em D | C | Em D | G |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C | G | D | D | C | G | D | D |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4"
+      }
+    ],
+    "tips": "Simplified to the main changes. The Em D G cell has quick changes, so practice it in a loop. The chorus slows down to one chord per bar, which is your chance to strum big and steady.",
+    "theory": "vi V I in G for the verse, then IV I V in the chorus. Petty uses only diatonic chords; the strength comes from rhythm and placement."
+  },
+  {
+    "id": "the-troggs-wild-thing",
+    "title": "Wild Thing",
+    "artist": "The Troggs",
+    "year": 1966,
+    "genre": "Classic Rock",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 105,
+    "time": "4/4",
+    "chords": [
+      "A",
+      "D",
+      "E"
+    ],
+    "sections": [
+      {
+        "name": "Chorus",
+        "prog": "| A D | E D | x4"
+      },
+      {
+        "name": "Verse",
+        "prog": "| A D | E D | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U D . D U",
+        "time": "4/4",
+        "note": "Two beats per chord, hit hard."
+      }
+    ],
+    "tips": "Three chords in a constant loop: A D E D. Practice the D to E change; both live near frets 1 and 2, so move as a unit. The verse breaks are simplified here; just keep the loop going.",
+    "theory": "I IV V IV in A. The V chord falls back to IV instead of resolving straight home, which gives the riff its swagger."
+  },
+  {
+    "id": "taylor-swift-shake-it-off",
+    "title": "Shake It Off",
+    "artist": "Taylor Swift",
+    "year": 2014,
+    "genre": "Pop",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 160,
+    "time": "4/4",
+    "chords": [
+      "Am",
+      "C",
+      "G"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Am | C | G | G | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Am | C | G | G | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D U x U D U x U",
+        "time": "4/4",
+        "note": "Funky: the muted chuck on 2 and 4 is the snare drum. Feel it in half time."
+      }
+    ],
+    "tips": "One progression for the whole song. At 160 bpm, feel the strum in big two-beat chunks. Am to C needs only one finger to move, and C to G is the change to master.",
+    "theory": "ii IV I in G. Starting on ii keeps the loop from feeling settled until it reaches I, which keeps it bouncing forward."
+  },
+  {
+    "id": "traditional-amazing-grace",
+    "title": "Amazing Grace",
+    "artist": "Traditional",
+    "year": 1779,
+    "genre": "Traditional",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 80,
+    "time": "3/4",
+    "chords": [
+      "G",
+      "G7",
+      "C",
+      "D"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | G | G7 | C | G | G | D | D | G | G | G7 | C | G | D | G | G |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Waltz",
+        "pattern": "B D D",
+        "time": "3/4",
+        "note": "Bass on 1, strum on 2 and 3."
+      },
+      {
+        "name": "Fuller",
+        "pattern": "D . D U D U",
+        "time": "3/4"
+      }
+    ],
+    "tips": "Your first waltz: count 1 2 3. The G7 is a G with one note added (F on string 1, fret 1) and pulls strongly to C. In this traditional hymn key is flexible; G suits most voices.",
+    "theory": "I I7 IV I V I. Adding the seventh to I turns it into the V of IV, a little push into C. A first taste of secondary dominants."
+  },
+  {
+    "id": "carter-family-will-the-circle-be-unbroken",
+    "title": "Will the Circle Be Unbroken",
+    "artist": "The Carter Family",
+    "year": 1935,
+    "genre": "Traditional",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 110,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "C",
+      "D"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | G | C | G | G | G | D | D | G | G | C | G | G | D | G | G |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | G | C | G | G | G | D | D | G | G | C | G | G | D | G | G |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Boom-chick",
+        "pattern": "B D B D",
+        "time": "4/4",
+        "note": "Alternate bass: root on 1, another chord tone on 3."
+      }
+    ],
+    "tips": "A bluegrass and country jam standard. Verse and chorus use the same chords. Work on alternating bass: for G, string 6 then string 4; for C, string 5 then string 4; for D, string 4 then string 5.",
+    "theory": "I IV I V I in G. The three primary chords of a major key carry the whole song, as in most folk and gospel music."
+  },
+  {
+    "id": "beatles-yellow-submarine",
+    "title": "Yellow Submarine",
+    "artist": "The Beatles",
+    "year": 1966,
+    "genre": "Classic Rock",
+    "category": "open",
+    "level": 2,
+    "module": 2,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 110,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "D",
+      "C",
+      "Em",
+      "Am"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G D | C G | Em Am | C D | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | D | D | G | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D D D D",
+        "time": "4/4",
+        "note": "Marching quarter notes, like the record."
+      },
+      {
+        "name": "Variation",
+        "pattern": "D . D U D . D U",
+        "time": "4/4"
+      }
+    ],
+    "tips": "The verse changes every two beats through five chords, which makes it great practice. Go slowly with quarter-note strums until every change is clean, then speed up. The chorus is just G and D.",
+    "theory": "I V IV I, vi ii IV V in G. Uses five of the six common chords in the key, so it is a tour of the diatonic chords."
+  },
+  {
+    "id": "beatles-get-back",
+    "title": "Get Back",
+    "artist": "The Beatles",
+    "year": 1969,
+    "genre": "Classic Rock",
+    "category": "open",
+    "level": 2,
+    "module": 2,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 123,
+    "time": "4/4",
+    "chords": [
+      "A",
+      "D",
+      "G"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| A | A | D | A | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A | A | D | A | A | A | G D | A |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U D U D U",
+        "time": "4/4",
+        "note": "Driving eighths with a slight shuffle."
+      }
+    ],
+    "tips": "Simplified rhythm part. The quick G D in the chorus is the little flourish: slide from G down to D in two beats. Keep a tight, short strum so the bass and drums can drive.",
+    "theory": "I IV I in A, with a bVII IV I tag (G D A). G is borrowed from A mixolydian, the most common borrowed chord in rock."
+  },
+  {
+    "id": "black-eyed-peas-i-gotta-feeling",
+    "title": "I Gotta Feeling",
+    "artist": "The Black Eyed Peas",
+    "year": 2009,
+    "genre": "Pop",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 128,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "C",
+      "Em"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | C | Em | C | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | C | Em | C | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "Straight dance eighths, like the record's guitar."
+      },
+      {
+        "name": "Variation",
+        "pattern": "D . D U . U D U",
+        "time": "4/4"
+      }
+    ],
+    "tips": "One loop the whole song. The guitar on the record plays steady eighths, so down strokes on every eighth fit the dance groove. Em to C is a two-finger move; keep finger 2 near string 4.",
+    "theory": "I IV vi IV in G. Going to vi instead of V keeps it floating without a strong cadence, perfect for a dance loop."
+  },
+  {
+    "id": "eric-clapton-wonderful-tonight",
+    "title": "Wonderful Tonight",
+    "artist": "Eric Clapton",
+    "year": 1977,
+    "genre": "Classic Rock",
+    "category": "open",
+    "level": 2,
+    "module": 2,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 96,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "D",
+      "C",
+      "D/F#",
+      "Em"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | D | C | D | x2"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| C | D | G D/F# | Em | C | D | G | G |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Ballad",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Soft, one big strum per beat 1 is also fine."
+      }
+    ],
+    "tips": "The intro and fills are a lead melody; strum the chords under them. D/F# is a D with your thumb or finger 1 on string 6 fret 2, making a walking bass G to F# to E. Simplified form.",
+    "theory": "I V IV V in G. In the bridge, G D/F# Em walks the bass down step by step, the main use of slash chords."
+  },
+  {
+    "id": "them-gloria",
+    "title": "Gloria",
+    "artist": "Them",
+    "year": 1964,
+    "genre": "Classic Rock",
+    "category": "open",
+    "level": 1,
+    "module": 2,
+    "key": "E major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 130,
+    "time": "4/4",
+    "chords": [
+      "E",
+      "D",
+      "A"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| E D | A | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| E D | A | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U D U D U",
+        "time": "4/4",
+        "note": "Garage rock: loose, loud, and steady."
+      }
+    ],
+    "tips": "Three chords in one loop: E and D for two beats each, then a full bar of A. E to D is the awkward move because the shapes sit in different places; keep the strumming hand going and accept a quick open strum between them. Loose, raw garage-band feel.",
+    "theory": "I bVII IV in E. D is borrowed from E mixolydian, and the bVII IV I motion became one of the defining sounds of 60s rock."
+  }
+]

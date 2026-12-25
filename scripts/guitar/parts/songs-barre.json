@@ -1,0 +1,884 @@
+[
+  {
+    "id": "radiohead-creep",
+    "title": "Creep",
+    "artist": "Radiohead",
+    "year": 1992,
+    "genre": "Alternative",
+    "category": "barre",
+    "level": 3,
+    "module": 6,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 92,
+    "time": "4/4",
+    "chords": ["G", "B", "C", "Cm"],
+    "sections": [
+      {"name": "Intro", "prog": "| G | B | C | Cm |"},
+      {"name": "Verse", "prog": "| G | B | C | Cm | x2"},
+      {"name": "Chorus", "prog": "| G | B | C | Cm | x2"},
+      {"name": "Outro", "prog": "| G | B | C | Cm | G |"}
+    ],
+    "strum": [
+      {"name": "Verse", "pattern": "D . D U . U D U", "time": "4/4", "note": "Soft and clean, let each chord ring."},
+      {"name": "Chorus", "pattern": ">D . D U >D U D U", "time": "4/4", "note": "Dig in hard on the accents."}
+    ],
+    "tips": "Play B as an A-shape barre at fret 2 and C as an A-shape barre at fret 3: the same grip slides up one fret. For Cm keep the barre and move only the ring-finger row back to the minor shape. Practice the C to Cm switch alone until it is one small finger move.",
+    "theory": "I III IV iv. The B major is a chromatic III (it is V of Em, the vi chord), and Cm is borrowed from G minor. That major-to-minor IV move is the sad sigh the song is famous for."
+  },
+  {
+    "id": "eagles-hotel-california",
+    "title": "Hotel California",
+    "artist": "Eagles",
+    "year": 1976,
+    "genre": "Classic Rock",
+    "category": "barre",
+    "level": 5,
+    "module": 6,
+    "key": "B minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 74,
+    "time": "4/4",
+    "chords": ["Bm", "F#", "A", "E", "G", "D", "Em"],
+    "sections": [
+      {"name": "Intro", "prog": "| Bm | F# | A | E | G | D | Em | F# |"},
+      {"name": "Verse", "prog": "| Bm | F# | A | E | G | D | Em | F# | x2"},
+      {"name": "Chorus", "prog": "| G | D | F# | Bm | G | D | Em | F# |"},
+      {"name": "Solo", "prog": "| Bm | F# | A | E | G | D | Em | F# | x2"}
+    ],
+    "strum": [
+      {"name": "Laid back", "pattern": "D . D U . U D U", "time": "4/4", "note": "Relaxed, slightly behind the beat."}
+    ],
+    "tips": "Bm to F# is the hard jump: Bm is an A-shape barre at fret 2, F# an E-shape barre at fret 2, so keep the barre finger on fret 2 and only rebuild the shape around it. Capo alternative: capo 7 and play Em B7 D A C G Am B7 for the same sound with almost no barres.",
+    "theory": "i V VII IV VI III iv V in B minor. F# major is the harmonic-minor V (raised 7th), and E major is a major IV borrowed from Dorian. The chorus starts on VI (G), the relative major's IV."
+  },
+  {
+    "id": "oasis-dont-look-back-in-anger",
+    "title": "Don't Look Back in Anger",
+    "artist": "Oasis",
+    "year": 1995,
+    "genre": "Rock",
+    "category": "barre",
+    "level": 3,
+    "module": 6,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 82,
+    "time": "4/4",
+    "chords": ["C", "G", "Am", "E", "F", "Fm"],
+    "sections": [
+      {"name": "Verse", "prog": "| C | G | Am | E | F | G | C Am | G |"},
+      {"name": "Pre-Chorus", "prog": "| F | Fm | C | C | x2"},
+      {"name": "Chorus", "prog": "| C | G | Am | E | F | G | C Am | G | x2"}
+    ],
+    "strum": [
+      {"name": "Main", "pattern": "D . D U . U D U", "time": "4/4", "note": "Big open strum, accent beat 1 of each chord."}
+    ],
+    "tips": "F and Fm are the barre chords here. Play F as a full E-shape barre at fret 1, then lift your middle finger off the G string for Fm: one finger is the whole change. The pre-chorus is simplified to its F Fm C core; the tail of that section adds a few passing chords.",
+    "theory": "I V vi III IV V. The E major is III, a secondary dominant that pulls to Am (V of vi). Fm in the pre-chorus is iv borrowed from C minor, the same trick as Creep."
+  },
+  {
+    "id": "bob-marley-no-woman-no-cry",
+    "title": "No Woman, No Cry (Live)",
+    "artist": "Bob Marley and the Wailers",
+    "year": 1975,
+    "genre": "Reggae",
+    "category": "barre",
+    "level": 3,
+    "module": 6,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 78,
+    "time": "4/4",
+    "chords": ["C", "G", "Am", "F"],
+    "sections": [
+      {"name": "Intro", "prog": "| C | G | Am | F | C | F | C | G |"},
+      {"name": "Chorus", "prog": "| C | G | Am | F | C | F | C | G | x2"},
+      {"name": "Verse", "prog": "| C | G | Am | F | C | F | C | G | x2"}
+    ],
+    "strum": [
+      {"name": "Skank on 2 and 4", "pattern": ". . >D . . . >D .", "time": "4/4", "note": "Short, dry chop; release pressure right after so it stops."}
+    ],
+    "tips": "Reggae needs chords you can choke off, and open strings keep ringing. Play every chord as a barre: C as an A-shape at fret 3, G as an E-shape at fret 3, Am as an E-shape at fret 5, F at fret 1. Strike, then relax the fretting hand at once so the chord cuts off.",
+    "theory": "I V vi IV, then I IV I V. The whole song lives on these four chords, which is why the groove and the dynamics carry it. Am is the relative minor of C."
+  },
+  {
+    "id": "bob-marley-stir-it-up",
+    "title": "Stir It Up",
+    "artist": "Bob Marley and the Wailers",
+    "year": 1973,
+    "genre": "Reggae",
+    "category": "barre",
+    "level": 3,
+    "module": 6,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 96,
+    "time": "4/4",
+    "chords": ["A", "D", "E"],
+    "shapes": {"A": "577655", "D": "x57775", "E": "x79997"},
+    "sections": [
+      {"name": "Intro", "prog": "| A | D | E | D |"},
+      {"name": "Chorus", "prog": "| A | D | E | D | x2"},
+      {"name": "Verse", "prog": "| A | D | E | D | x4"}
+    ],
+    "strum": [
+      {"name": "Skank", "pattern": ". D . D", "time": "4/4", "note": "Hit only the top three or four strings on beats 2 and 4, then mute."}
+    ],
+    "tips": "This is the lesson in staying in one place: A (E-shape, fret 5), D (A-shape, fret 5) and E (A-shape, fret 7) all sit around frets 5 to 9. Aim the chop at the thin strings only. If the barres tire you, play just the top three notes of each shape.",
+    "theory": "I IV V IV in A, the most basic three-chord loop. Moving between E-shape and A-shape barres at the same fret is CAGED thinking: A and D are a fourth apart and share fret 5."
+  },
+  {
+    "id": "ben-e-king-stand-by-me",
+    "title": "Stand by Me",
+    "artist": "Ben E. King",
+    "year": 1961,
+    "genre": "Soul",
+    "category": "barre",
+    "level": 3,
+    "module": 6,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 118,
+    "time": "4/4",
+    "chords": ["A", "F#m", "D", "E"],
+    "sections": [
+      {"name": "Intro", "prog": "| A | A | F#m | F#m | D | E | A | A |"},
+      {"name": "Verse", "prog": "| A | A | F#m | F#m | D | E | A | A | x2"},
+      {"name": "Chorus", "prog": "| A | A | F#m | F#m | D | E | A | A |"}
+    ],
+    "strum": [
+      {"name": "Main", "pattern": "D . D U . U D U", "time": "4/4", "note": "Light and bouncy, leave room for the bass line."}
+    ],
+    "tips": "F#m is an E-shape minor barre at fret 2. Coming from open A, put the barre down first, then the ring and pinky. Two bars per chord gives you time: practice A to F#m and back for a minute a day.",
+    "theory": "I vi IV V, the classic doo-wop progression. F#m is the relative minor of A: same notes as A major, different home. It shares two notes with A, which is why the move sounds so smooth."
+  },
+  {
+    "id": "u2-with-or-without-you",
+    "title": "With or Without You",
+    "artist": "U2",
+    "year": 1987,
+    "genre": "Rock",
+    "category": "barre",
+    "level": 3,
+    "module": 6,
+    "key": "D major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 110,
+    "time": "4/4",
+    "chords": ["D", "A", "Bm", "G"],
+    "sections": [
+      {"name": "Intro", "prog": "| D | A | Bm | G | x2"},
+      {"name": "Verse", "prog": "| D | A | Bm | G | x4"},
+      {"name": "Chorus", "prog": "| D | A | Bm | G | x4"}
+    ],
+    "strum": [
+      {"name": "Quiet", "pattern": "D D D D", "time": "4/4", "note": "Verses: soft quarter notes."},
+      {"name": "Build", "pattern": "D U D U D U D U", "time": "4/4", "note": "Final chorus: full eighths, getting louder."}
+    ],
+    "tips": "Bm is the only barre: an A-shape minor at fret 2. The song never changes progression, so all the interest is dynamics. Start almost silent and build over the whole song. That is the real skill this tune teaches.",
+    "theory": "I V vi IV, the most used progression in pop. Bm is the relative minor of D. Notice how the same four chords feel hopeful starting on D and sad if you start on Bm."
+  },
+  {
+    "id": "adele-someone-like-you",
+    "title": "Someone Like You",
+    "artist": "Adele",
+    "year": 2011,
+    "genre": "Pop",
+    "category": "barre",
+    "level": 4,
+    "module": 6,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 67,
+    "time": "4/4",
+    "chords": ["A", "C#m", "F#m", "D", "E"],
+    "sections": [
+      {"name": "Verse", "prog": "| A | C#m | F#m | D | x2"},
+      {"name": "Pre-Chorus", "prog": "| E | F#m | D | D | x2"},
+      {"name": "Chorus", "prog": "| A | E | F#m | D | x2"}
+    ],
+    "strum": [
+      {"name": "Ballad", "pattern": "D . D U . U D U", "time": "4/4", "note": "Gentle, or pick the chords as broken arpeggios like the piano."}
+    ],
+    "tips": "C#m is an A-shape minor at fret 4 and F#m an E-shape minor at fret 2. The verse jumps between them every bar, so practice C#m to F#m alone. The record is piano; arpeggiating the chords from the root up sounds closest. The verse on the record uses a slash-bass C#m; this chart simplifies it.",
+    "theory": "Verse I iii vi IV, chorus I V vi IV. C#m (iii) and F#m (vi) are both minor chords from inside A major. The pre-chorus V vi IV avoids landing on I so the chorus feels like arrival."
+  },
+  {
+    "id": "coldplay-viva-la-vida",
+    "title": "Viva la Vida",
+    "artist": "Coldplay",
+    "year": 2008,
+    "genre": "Alternative",
+    "category": "barre",
+    "level": 5,
+    "module": 7,
+    "key": "Ab major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 138,
+    "time": "4/4",
+    "chords": ["Db", "Eb", "Ab", "Fm"],
+    "sections": [
+      {"name": "Intro", "prog": "| Db | Eb | Ab | Fm | x2"},
+      {"name": "Verse", "prog": "| Db | Eb | Ab | Fm | x4"},
+      {"name": "Chorus", "prog": "| Db | Eb | Ab | Fm | x4"}
+    ],
+    "strum": [
+      {"name": "String stabs", "pattern": "D . D . D U D U", "time": "4/4", "note": "Strong down strums on each beat, like the string section."}
+    ],
+    "tips": "Every chord is a barre: Db and Eb are A-shapes at frets 4 and 6, Ab an E-shape at 4, Fm an E-shape minor at 1. Capo alternative: capo 1 and play C D G Em. This chart follows the main loop, which runs almost the whole record.",
+    "theory": "IV V I vi in Ab. Starting the loop on IV instead of I makes it feel like it is always climbing. With capo 1, C D G Em shows the same numbers in G: you are moving the whole key up one fret."
+  },
+  {
+    "id": "train-hey-soul-sister",
+    "title": "Hey, Soul Sister",
+    "artist": "Train",
+    "year": 2009,
+    "genre": "Pop",
+    "category": "barre",
+    "level": 3,
+    "module": 7,
+    "key": "E major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 97,
+    "time": "4/4",
+    "chords": ["E", "B", "C#m", "A"],
+    "sections": [
+      {"name": "Intro", "prog": "| E | B | C#m | A | E | B | A | B |"},
+      {"name": "Verse", "prog": "| E | B | C#m | A | E | B | A | B | x2"},
+      {"name": "Chorus", "prog": "| E | B | C#m | A | E | B | A | B | x2"}
+    ],
+    "strum": [
+      {"name": "Island", "pattern": "D . D U . U D U", "time": "4/4", "note": "Bright and light, like the ukulele."}
+    ],
+    "tips": "B is an A-shape barre at fret 2 and C#m the A-shape minor at fret 4: the same grip family two frets apart. Capo alternative: capo 4 and play C G Am F, the ukulele shapes. Chart simplified to the main loop.",
+    "theory": "I V vi IV, then I V IV V. Same four-chord loop as With or Without You, just in E. Comparing the two is the clearest proof that the numbers stay the same when the key changes."
+  },
+  {
+    "id": "jason-mraz-im-yours",
+    "title": "I'm Yours",
+    "artist": "Jason Mraz",
+    "year": 2008,
+    "genre": "Pop",
+    "category": "barre",
+    "level": 3,
+    "module": 7,
+    "key": "B major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 151,
+    "time": "4/4",
+    "chords": ["B", "F#", "G#m", "E"],
+    "sections": [
+      {"name": "Verse", "prog": "| B | B | F# | F# | G#m | G#m | E | E | x2"},
+      {"name": "Chorus", "prog": "| B | B | F# | F# | G#m | G#m | E | E | x2"}
+    ],
+    "strum": [
+      {"name": "Island chuck", "pattern": "D . x U . U x U", "time": "4/4", "note": "x is a muted chuck on beats 2 and 4: slap the strings with the strumming hand."}
+    ],
+    "tips": "F# and G#m are E-shape barres at frets 2 and 4; B is an A-shape at 2. The chuck makes barres easier: you lift pressure on the x anyway. Capo alternative: capo 4 and play G D Em C, which is how Mraz plays it.",
+    "theory": "I V vi IV in B. Each chord lasts two bars, giving a lazy, reggae-tinged float. G#m is the relative minor of B major."
+  },
+  {
+    "id": "ed-sheeran-shape-of-you",
+    "title": "Shape of You",
+    "artist": "Ed Sheeran",
+    "year": 2017,
+    "genre": "Pop",
+    "category": "barre",
+    "level": 4,
+    "module": 7,
+    "key": "C# minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 96,
+    "time": "4/4",
+    "chords": ["C#m", "F#m", "A", "B"],
+    "sections": [
+      {"name": "Verse", "prog": "| C#m | F#m | A | B | x4"},
+      {"name": "Pre-Chorus", "prog": "| C#m | F#m | A | B | x2"},
+      {"name": "Chorus", "prog": "| C#m | F#m | A | B | x4"}
+    ],
+    "strum": [
+      {"name": "Sixteenth groove", "pattern": "D . . U . U D . D . . U . U D U", "time": "4/4", "note": "Keep the hand moving in sixteenths; mute lightly between hits."}
+    ],
+    "tips": "Four chords for the whole song, so it is all groove. C#m (A-shape, fret 4), F#m (E-shape, fret 2), A (open or E-shape at 5), B (A-shape, fret 2). Capo alternative: capo 4 and play Am Dm F G.",
+    "theory": "i iv VI VII in C# minor (or vi ii IV V in E major, its relative). The VII to i move, B back to C#m, is the natural-minor sound used all over modern pop."
+  },
+  {
+    "id": "ed-sheeran-perfect",
+    "title": "Perfect",
+    "artist": "Ed Sheeran",
+    "year": 2017,
+    "genre": "Pop",
+    "category": "barre",
+    "level": 4,
+    "module": 7,
+    "key": "Ab major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 63,
+    "time": "12/8",
+    "chords": ["Ab", "Fm", "Db", "Eb"],
+    "sections": [
+      {"name": "Verse", "prog": "| Ab | Fm | Db | Eb | x2"},
+      {"name": "Chorus", "prog": "| Fm | Db | Ab | Eb | x2"},
+      {"name": "Outro", "prog": "| Ab | Fm | Db | Eb | Ab |"}
+    ],
+    "strum": [
+      {"name": "Slow 12/8", "pattern": "D . . D . U D . . D . U", "time": "12/8", "note": "Four slow beats per bar, each split in three: 1-and-a 2-and-a 3-and-a 4-and-a."}
+    ],
+    "tips": "All four chords are barres here, which makes it a good stamina test. Ab and Fm are E-shapes at frets 4 and 1; Db and Eb are A-shapes at frets 4 and 6. Capo alternative: capo 1 and play G Em C D (verse) and Em C G D (chorus). Chart simplified to the two main loops.",
+    "theory": "Verse I vi IV V, chorus vi IV I V. Same four chords, but starting on the minor vi makes the chorus feel more yearning. That reordering trick is worth stealing for your own songs."
+  },
+  {
+    "id": "lewis-capaldi-someone-you-loved",
+    "title": "Someone You Loved",
+    "artist": "Lewis Capaldi",
+    "year": 2019,
+    "genre": "Pop",
+    "category": "barre",
+    "level": 4,
+    "module": 7,
+    "key": "Db major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 110,
+    "time": "4/4",
+    "chords": ["Db", "Ab", "Bbm", "Gb"],
+    "sections": [
+      {"name": "Verse", "prog": "| Db | Ab | Bbm | Gb | x4"},
+      {"name": "Chorus", "prog": "| Db | Ab | Bbm | Gb | x4"}
+    ],
+    "strum": [
+      {"name": "Piano ballad", "pattern": "D . . U . U D U", "time": "4/4", "note": "Soft; let the downbeat ring."}
+    ],
+    "tips": "Db (A-shape, fret 4), Ab (E-shape, fret 4), Bbm (A-shape minor, fret 1), Gb (E-shape, fret 2). The jump from fret 4 down to fret 1 is the hard part. Capo alternative: capo 1 and play C G Am F. Chart simplified to the main loop.",
+    "theory": "I V vi IV in Db, the same four-chord loop as With or Without You. Five flats sounds scary, but on guitar Db is just a C shape moved up one fret."
+  },
+  {
+    "id": "onerepublic-counting-stars",
+    "title": "Counting Stars",
+    "artist": "OneRepublic",
+    "year": 2013,
+    "genre": "Pop",
+    "category": "barre",
+    "level": 4,
+    "module": 7,
+    "key": "C# minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 122,
+    "time": "4/4",
+    "chords": ["C#m", "E", "B", "A"],
+    "sections": [
+      {"name": "Intro", "prog": "| C#m | E | B | A | x2"},
+      {"name": "Verse", "prog": "| C#m | E | B | A | x4"},
+      {"name": "Chorus", "prog": "| C#m | E | B | A | x4"}
+    ],
+    "strum": [
+      {"name": "Folk-pop drive", "pattern": "D . D U . U D U D . D U . U D U", "time": "4/4", "note": "Sixteenth feel; accent the first down of each beat group."}
+    ],
+    "tips": "C#m and B are both A-shape barres, at frets 4 and 2. E and A can stay open. Capo alternative: capo 4 and play Am C G F. Chart simplified to the main loop, which runs through most of the song.",
+    "theory": "i III VII VI in C# minor (or vi I V IV in E major). The same chords as a major-key loop, but starting on the minor chord shifts where home feels."
+  },
+  {
+    "id": "imagine-dragons-demons",
+    "title": "Demons",
+    "artist": "Imagine Dragons",
+    "year": 2012,
+    "genre": "Alternative",
+    "category": "barre",
+    "level": 4,
+    "module": 7,
+    "key": "Eb major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 90,
+    "time": "4/4",
+    "chords": ["Eb", "Bb", "Cm", "Ab"],
+    "sections": [
+      {"name": "Verse", "prog": "| Eb | Bb | Cm | Ab | x4"},
+      {"name": "Chorus", "prog": "| Eb | Bb | Cm | Ab | x4"}
+    ],
+    "strum": [
+      {"name": "Main", "pattern": "D . D U . U D U", "time": "4/4", "note": "Quiet verses, big chorus."}
+    ],
+    "tips": "Eb (A-shape, fret 6), Bb (A-shape, fret 1), Cm (A-shape minor, fret 3), Ab (E-shape, fret 4). Try playing Eb as an E-shape at fret 11 instead to see how the same chord lives in two places. Capo alternative: capo 3 and play C G Am F.",
+    "theory": "I V vi IV in Eb. Cm is the relative minor. Hearing it in Eb, D and E across this library teaches your ear that the progression is the pattern, not the letters."
+  },
+  {
+    "id": "bruno-mars-just-the-way-you-are",
+    "title": "Just the Way You Are",
+    "artist": "Bruno Mars",
+    "year": 2010,
+    "genre": "Pop",
+    "category": "barre",
+    "level": 3,
+    "module": 6,
+    "key": "F major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 109,
+    "time": "4/4",
+    "chords": ["F", "Dm", "Bb"],
+    "sections": [
+      {"name": "Verse", "prog": "| F | Dm | Bb | F | x4"},
+      {"name": "Chorus", "prog": "| F | Dm | Bb | F | x4"}
+    ],
+    "strum": [
+      {"name": "Pop sixteenths", "pattern": "D . D U . U D U", "time": "4/4", "note": "Bouncy; accent the up strums lightly."}
+    ],
+    "tips": "F is an E-shape barre at fret 1 and Bb an A-shape barre at fret 1. Keep the index barre on fret 1 for both and only swap the shape. Dm can be open, or an A-shape minor at fret 5 for a brighter sound.",
+    "theory": "I vi IV I in F. Dm is the relative minor of F. A three-chord loop where each chord shares notes with the next, so it sounds smooth and sweet."
+  },
+  {
+    "id": "otis-redding-dock-of-the-bay",
+    "title": "(Sittin' On) The Dock of the Bay",
+    "artist": "Otis Redding",
+    "year": 1968,
+    "genre": "Soul",
+    "category": "barre",
+    "level": 4,
+    "module": 6,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 104,
+    "time": "4/4",
+    "chords": ["G", "B", "C", "A", "E", "D", "F"],
+    "sections": [
+      {"name": "Verse", "prog": "| G | B | C | A | G | B | C | A |"},
+      {"name": "Chorus", "prog": "| G | E | G | E |"},
+      {"name": "Bridge", "prog": "| G | D | C | G | G | D | C | G | G | D | C | G | F | D |"}
+    ],
+    "strum": [
+      {"name": "Soul", "pattern": "D . . U . U D U", "time": "4/4", "note": "Laid back; short and clean."}
+    ],
+    "tips": "B is an A-shape barre at fret 2, F an E-shape barre at fret 1. G to B is the hard change: try G as an E-shape barre at fret 3 so you only slide shapes around. Steve Cropper's fills are lead lines over these chords; strum first, add flourishes later.",
+    "theory": "I III IV II in G. B and A are major where the key expects minor: they are secondary dominants (V of vi and V of V). The chorus uses E, V of ii. The bridge's F is bVII borrowed from G minor."
+  },
+  {
+    "id": "daft-punk-get-lucky",
+    "title": "Get Lucky",
+    "artist": "Daft Punk feat. Pharrell Williams and Nile Rodgers",
+    "year": 2013,
+    "genre": "Pop",
+    "category": "barre",
+    "level": 5,
+    "module": 9,
+    "key": "F# minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 116,
+    "time": "4/4",
+    "chords": ["Bm7", "D", "F#m7", "E"],
+    "shapes": {"Bm7": "x24232", "D": "x57775", "F#m7": "242222", "E": "x79997"},
+    "sections": [
+      {"name": "Intro", "prog": "| Bm7 | D | F#m7 | E |"},
+      {"name": "Verse", "prog": "| Bm7 | D | F#m7 | E | x4"},
+      {"name": "Chorus", "prog": "| Bm7 | D | F#m7 | E | x4"}
+    ],
+    "strum": [
+      {"name": "Funk scratch", "pattern": "D u x u d U >D u D u x u d U >D u", "time": "4/4", "note": "Hand never stops; lift pressure on x for a percussive scratch."}
+    ],
+    "tips": "Funk lives on barre chords because you can kill them instantly by relaxing the hand. Keep strumming sixteenths and squeeze only on the accents. D and E are A-shape barres at frets 5 and 7, so the whole song sits in frets 2 to 9. Start at 80 bpm.",
+    "theory": "One loop, Bm7 D F#m7 E, all song. Heard in F# minor it is iv VI i VII; heard from Bm it is Dorian. The loop never fully resolves, which is what keeps the groove floating."
+  },
+  {
+    "id": "beatles-hey-jude",
+    "title": "Hey Jude",
+    "artist": "The Beatles",
+    "year": 1968,
+    "genre": "Classic Rock",
+    "category": "barre",
+    "level": 3,
+    "module": 6,
+    "key": "F major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 74,
+    "time": "4/4",
+    "chords": ["F", "C", "C7", "Bb", "F7", "Gm", "Eb"],
+    "sections": [
+      {"name": "Verse", "prog": "| F | C | C7 | F | Bb | F | C | F |"},
+      {"name": "Bridge", "prog": "| F7 | Bb | Gm | C7 | F |"},
+      {"name": "Coda", "prog": "| F | Eb | Bb | F | x4"}
+    ],
+    "strum": [
+      {"name": "Piano feel", "pattern": "D . D U . U D U", "time": "4/4", "note": "Gentle in the verses, full in the coda."}
+    ],
+    "tips": "F, Bb and Gm are all barres (E-shape fret 1, A-shape fret 1, E-shape minor fret 3). F to F7 is one finger: lift the pinky. In the coda, Eb is an A-shape at fret 6. The bridge is simplified; the record walks the bass down under Bb and Gm.",
+    "theory": "I V V7 I IV I V I in F. F7 in the bridge is V7 of Bb, a secondary dominant. The coda's Eb is bVII borrowed from F mixolydian, the rock move that makes the ending lift."
+  },
+  {
+    "id": "journey-dont-stop-believin",
+    "title": "Don't Stop Believin'",
+    "artist": "Journey",
+    "year": 1981,
+    "genre": "Rock",
+    "category": "barre",
+    "level": 4,
+    "module": 6,
+    "key": "E major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 119,
+    "time": "4/4",
+    "chords": ["E", "B", "C#m", "A", "G#m"],
+    "sections": [
+      {"name": "Intro", "prog": "| E | B | C#m | A | E | B | G#m | A |"},
+      {"name": "Verse", "prog": "| E | B | C#m | A | E | B | G#m | A | x2"},
+      {"name": "Pre-Chorus", "prog": "| A | E | A | E | A | E | B | B |"},
+      {"name": "Chorus", "prog": "| E | B | C#m | A | E | B | G#m | A | x2"}
+    ],
+    "strum": [
+      {"name": "Piano eighths", "pattern": "D . D U D U D U", "time": "4/4", "note": "Steady eighths like the piano riff, building through the song."}
+    ],
+    "tips": "B (A-shape, fret 2), C#m (A-shape minor, fret 4), G#m (E-shape minor, fret 4). G#m to A is the trick: play A as an E-shape at fret 5 and just slide up a fret, adding the major third. The pre-chorus here is simplified.",
+    "theory": "I V vi IV, then I V iii IV. Swapping C#m (vi) for G#m (iii) in the second half is a small change that keeps the loop from getting stale. G#m and E share two notes."
+  },
+  {
+    "id": "bryan-adams-summer-of-69",
+    "title": "Summer of '69",
+    "artist": "Bryan Adams",
+    "year": 1985,
+    "genre": "Rock",
+    "category": "barre",
+    "level": 4,
+    "module": 6,
+    "key": "D major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 139,
+    "time": "4/4",
+    "chords": ["D", "A", "Bm", "G", "F", "Bb", "C"],
+    "sections": [
+      {"name": "Verse", "prog": "| D | D | A | A | x2"},
+      {"name": "Pre-Chorus", "prog": "| Bm | A | D | G | x2"},
+      {"name": "Chorus", "prog": "| D | D | A | A | x2"},
+      {"name": "Bridge", "prog": "| F | Bb | C | Bb | F | Bb | C | C |"}
+    ],
+    "strum": [
+      {"name": "Driving", "pattern": "D U D U D U D U", "time": "4/4", "note": "Palm-mute the verse, open up for the chorus."}
+    ],
+    "tips": "The bridge is a barre workout: F (E-shape fret 1), Bb (A-shape fret 1), C (A-shape fret 3). Keep your index finger flat on fret 1 for F and Bb and slide up for C. The verse and chorus are simplified to their main chords.",
+    "theory": "Verse I V, pre-chorus vi V I IV in D. The bridge jumps to F, a whole new key a minor third up (bIII), then back. Borrowing a key like this is called a modulation."
+  },
+  {
+    "id": "chris-isaak-wicked-game",
+    "title": "Wicked Game",
+    "artist": "Chris Isaak",
+    "year": 1989,
+    "genre": "Rock",
+    "category": "barre",
+    "level": 3,
+    "module": 6,
+    "key": "B minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 112,
+    "time": "4/4",
+    "chords": ["Bm", "A", "E"],
+    "sections": [
+      {"name": "Intro", "prog": "| Bm | A | E | E | x2"},
+      {"name": "Verse", "prog": "| Bm | A | E | E | x4"},
+      {"name": "Chorus", "prog": "| Bm | A | E | E | x4"}
+    ],
+    "strum": [
+      {"name": "Dreamy", "pattern": "D . D U . U . U", "time": "4/4", "note": "Soft; let the E ring for two full bars."}
+    ],
+    "tips": "Only Bm needs a barre (A-shape, fret 2). The challenge is the feel: slow, quiet, and steady. Capo alternative: capo 2 and play Am G D for a barre-free version.",
+    "theory": "i VII IV in B. The major IV (E major instead of Em) is the Dorian sound: B Dorian is a minor scale with a raised 6th. That one note gives the song its moody, hopeful colour."
+  },
+  {
+    "id": "jimi-hendrix-all-along-the-watchtower",
+    "title": "All Along the Watchtower",
+    "artist": "The Jimi Hendrix Experience",
+    "year": 1968,
+    "genre": "Classic Rock",
+    "category": "barre",
+    "level": 4,
+    "module": 6,
+    "key": "C minor",
+    "capo": 0,
+    "tuning": "half step down",
+    "tempo": 113,
+    "time": "4/4",
+    "chords": ["C#m", "B", "A"],
+    "sections": [
+      {"name": "Intro", "prog": "| C#m B | A B | x4"},
+      {"name": "Verse", "prog": "| C#m B | A B | x8"},
+      {"name": "Solo", "prog": "| C#m B | A B | x8"}
+    ],
+    "strum": [
+      {"name": "Rock drive", "pattern": "D . D U . U D U", "time": "4/4", "note": "Two beats per chord; hit the change cleanly on beat 3."}
+    ],
+    "tips": "C#m and B are A-shape barres at frets 4 and 2, and A can be an E-shape at fret 5 so all three sit close. Hendrix tuned down a half step; in standard tuning the same shapes sound in C# minor, like Dylan. Capo alternative: capo 4 and play Am G F G (F still needs a small barre or Fmaj7).",
+    "theory": "i bVII bVI bVII in C# minor, the Aeolian (natural minor) rock progression. It walks down and back up by whole steps, never landing on a V chord."
+  },
+  {
+    "id": "coldplay-the-scientist",
+    "title": "The Scientist",
+    "artist": "Coldplay",
+    "year": 2002,
+    "genre": "Alternative",
+    "category": "barre",
+    "level": 3,
+    "module": 6,
+    "key": "F major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 74,
+    "time": "4/4",
+    "chords": ["Dm", "Bb", "F"],
+    "sections": [
+      {"name": "Verse", "prog": "| Dm | Bb | F | F | x4"},
+      {"name": "Chorus", "prog": "| Bb | F | Bb | F | x2"}
+    ],
+    "strum": [
+      {"name": "Piano ballad", "pattern": "D . . . D U . U", "time": "4/4", "note": "Sparse; leave space like the piano."}
+    ],
+    "tips": "Bb (A-shape, fret 1) and F (E-shape, fret 1) share the index barre on fret 1. The record colours these as Dm7 and Fsus4; plain triads work fine to start. Chart simplified to the core chords.",
+    "theory": "vi IV I in F. Starting on Dm, the relative minor, gives the verse its sadness; the chorus drops the minor chord and rocks between IV and I, the plagal sound of church endings."
+  },
+  {
+    "id": "ccr-have-you-ever-seen-the-rain",
+    "title": "Have You Ever Seen the Rain",
+    "artist": "Creedence Clearwater Revival",
+    "year": 1970,
+    "genre": "Classic Rock",
+    "category": "barre",
+    "level": 3,
+    "module": 6,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 116,
+    "time": "4/4",
+    "chords": ["C", "G", "Am", "F"],
+    "sections": [
+      {"name": "Verse", "prog": "| C | C | G | C | x2"},
+      {"name": "Chorus", "prog": "| F | G | C | Am | F | G | C | C | x2"}
+    ],
+    "strum": [
+      {"name": "Country rock", "pattern": "D . D U . U D U", "time": "4/4", "note": "Steady and bright."}
+    ],
+    "tips": "The F in the chorus is your first full barre test in a fast song: practice F to G as E-shape barres at frets 1 and 3, one slide up. The record walks the bass down C, B, A, G into the Am; this chart simplifies that.",
+    "theory": "Verse I V I, chorus IV V I vi. Starting the chorus on IV (F) instead of I is a classic way to make a chorus feel like a lift."
+  },
+  {
+    "id": "the-cure-just-like-heaven",
+    "title": "Just Like Heaven",
+    "artist": "The Cure",
+    "year": 1987,
+    "genre": "Alternative",
+    "category": "barre",
+    "level": 3,
+    "module": 6,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 150,
+    "time": "4/4",
+    "chords": ["A", "E", "Bm", "D"],
+    "sections": [
+      {"name": "Intro", "prog": "| A | E | Bm | D | x4"},
+      {"name": "Verse", "prog": "| A | E | Bm | D | x4"},
+      {"name": "Chorus", "prog": "| A | E | Bm | D | x2"}
+    ],
+    "strum": [
+      {"name": "Jangle", "pattern": "D U D U D U D U", "time": "4/4", "note": "Fast, light eighths; keep the wrist loose."}
+    ],
+    "tips": "Bm (A-shape, fret 2) at 150 bpm is the challenge. Drop the barre for the last up strum before Bm so your hand has time to move. Chart simplified to the main loop; the song ends with a short new section.",
+    "theory": "I V ii IV in A. Bm is ii, a minor chord from inside the key. The loop never stops on V, so it keeps rolling forward."
+  },
+  {
+    "id": "beatles-i-want-to-hold-your-hand",
+    "title": "I Want to Hold Your Hand",
+    "artist": "The Beatles",
+    "year": 1963,
+    "genre": "Classic Rock",
+    "category": "barre",
+    "level": 4,
+    "module": 6,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 131,
+    "time": "4/4",
+    "chords": ["G", "D", "Em", "B", "C", "Dm", "Am"],
+    "sections": [
+      {"name": "Verse", "prog": "| G | D | Em | B | x2"},
+      {"name": "Chorus", "prog": "| C | D | G | Em | C | D | G | G |"},
+      {"name": "Bridge", "prog": "| Dm | G | C | Am | Dm | G | C | D |"}
+    ],
+    "strum": [
+      {"name": "Beat group", "pattern": ">D U D U >D U D U", "time": "4/4", "note": "Bright, accents on 1 and 3."}
+    ],
+    "tips": "B is the barre (A-shape, fret 2) and it comes fast after Em. Em to B: keep the middle finger near the A string and drop the barre in one move. The bridge is quieter; ease off there.",
+    "theory": "I V vi III in G. B major is III, V of Em, pulling hard to the next vi. The bridge borrows Dm (minor v) from G mixolydian, making it sound like you have briefly changed key to C."
+  },
+  {
+    "id": "amy-winehouse-valerie",
+    "title": "Valerie",
+    "artist": "Mark Ronson feat. Amy Winehouse",
+    "year": 2007,
+    "genre": "Soul",
+    "category": "barre",
+    "level": 4,
+    "module": 7,
+    "key": "Eb major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 106,
+    "time": "4/4",
+    "chords": ["Eb", "Fm", "Ab", "Gm", "Bb"],
+    "sections": [
+      {"name": "Verse", "prog": "| Eb | Fm | Eb | Fm | x2"},
+      {"name": "Chorus", "prog": "| Ab | Gm | Ab | Gm | Ab | Gm | Fm | Bb |"}
+    ],
+    "strum": [
+      {"name": "Motown chop", "pattern": "D . x U D U x U", "time": "4/4", "note": "Muted chuck on 2 and 4 with the snare; chords snapped short."}
+    ],
+    "tips": "All barres: Eb (A-shape fret 6), Fm (E-shape minor fret 1), Ab (E-shape fret 4), Gm (E-shape minor fret 3), Bb (A-shape fret 1). Try Fm as an A-shape minor at fret 8 to stay near Eb. Capo alternative: capo 3 and play C Dm F Em G.",
+    "theory": "Verse I ii, chorus IV iii IV iii IV iii ii V. The chorus steps down from IV to iii and back, then ii V pulls hard home to I. That ii V I is the core move of soul and jazz."
+  },
+  {
+    "id": "avicii-wake-me-up",
+    "title": "Wake Me Up",
+    "artist": "Avicii",
+    "year": 2013,
+    "genre": "Pop",
+    "category": "barre",
+    "level": 3,
+    "module": 6,
+    "key": "B minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 124,
+    "time": "4/4",
+    "chords": ["Bm", "G", "D", "A"],
+    "sections": [
+      {"name": "Verse", "prog": "| Bm | G | D | A | x4"},
+      {"name": "Chorus", "prog": "| Bm | G | D | A | x4"}
+    ],
+    "strum": [
+      {"name": "Folk drive", "pattern": "D . D U . U D U", "time": "4/4", "note": "Acoustic and punchy, accent beat 1."}
+    ],
+    "tips": "Bm (A-shape, fret 2) every four bars. Coming from A, keep the index on fret 2 and roll it flat into the barre. The record's acoustic guitar is played hard; dig in for the chorus.",
+    "theory": "i VI III VII in B minor (or vi IV I V in D major). Same four chords as With or Without You, starting on the minor chord. The relative-minor relationship in action."
+  },
+  {
+    "id": "johnny-cash-hurt",
+    "title": "Hurt",
+    "artist": "Johnny Cash",
+    "year": 2002,
+    "genre": "Country",
+    "category": "barre",
+    "level": 3,
+    "module": 6,
+    "key": "A minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 92,
+    "time": "4/4",
+    "chords": ["Am", "C", "D", "G", "F"],
+    "sections": [
+      {"name": "Verse", "prog": "| Am | C | D | D | x4"},
+      {"name": "Chorus", "prog": "| G | Am | F | C | x2"}
+    ],
+    "strum": [
+      {"name": "Verse", "pattern": "D . . . D . . .", "time": "4/4", "note": "Or pick the chords slowly as arpeggios."},
+      {"name": "Chorus", "pattern": "D . D . D . D U", "time": "4/4", "note": "Heavier, still slow."}
+    ],
+    "tips": "F is the barre (E-shape, fret 1) and it lands in the loudest part. The verses are quiet, so save your energy. Trent Reznor's Nine Inch Nails original uses the same chords.",
+    "theory": "Verse i III IV in A minor: the D major is the Dorian major IV. The chorus VII i VI III circles round the relative major (C) without settling."
+  },
+  {
+    "id": "chris-stapleton-tennessee-whiskey",
+    "title": "Tennessee Whiskey",
+    "artist": "Chris Stapleton",
+    "year": 2015,
+    "genre": "Country",
+    "category": "barre",
+    "level": 3,
+    "module": 6,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 48,
+    "time": "12/8",
+    "chords": ["A", "Bm"],
+    "sections": [
+      {"name": "Verse", "prog": "| A | Bm | A | Bm | x2"},
+      {"name": "Chorus", "prog": "| A | Bm | A | Bm | x2"}
+    ],
+    "strum": [
+      {"name": "Slow soul", "pattern": "D . . D . U D . . D . U", "time": "12/8", "note": "Four slow beats per bar, each split in three."}
+    ],
+    "tips": "Two chords, a lifetime of feel. Bm is an A-shape minor at fret 2. Try A as an E-shape at fret 5 and Bm as an E-shape minor at fret 7 for a fuller, soul sound: same shape family, two frets apart.",
+    "theory": "I ii in A. Two chords a whole step apart, both from inside the key. The ii never goes on to V, so the song hovers. That 12/8 slow-soul feel is the same as many 60s ballads."
+  },
+  {
+    "id": "beatles-help",
+    "title": "Help!",
+    "artist": "The Beatles",
+    "year": 1965,
+    "genre": "Classic Rock",
+    "category": "barre",
+    "level": 4,
+    "module": 6,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 95,
+    "time": "4/4",
+    "chords": ["Bm", "G", "E", "A", "C#m", "F#m", "D"],
+    "sections": [
+      {"name": "Intro", "prog": "| Bm | Bm | G | G | E | E | A | A |"},
+      {"name": "Verse", "prog": "| A | A | C#m | C#m | F#m | F#m | D | G A |"},
+      {"name": "Chorus", "prog": "| Bm | Bm | G | G | E | E | A | A |"}
+    ],
+    "strum": [
+      {"name": "Main", "pattern": "D . D U . U D U", "time": "4/4", "note": "Bright and urgent."}
+    ],
+    "tips": "Three barres: Bm (A-shape fret 2), C#m (A-shape fret 4), F#m (E-shape fret 2). The G A at the end of the verse comes fast; play both open or as E-shape barres at frets 3 and 5.",
+    "theory": "Intro and chorus ii bVII V I: the G is bVII borrowed from A mixolydian. Verse I iii vi IV, stacking the minor chords of the key."
+  },
+  {
+    "id": "sam-smith-stay-with-me",
+    "title": "Stay with Me",
+    "artist": "Sam Smith",
+    "year": 2014,
+    "genre": "Pop",
+    "category": "barre",
+    "level": 3,
+    "module": 6,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 84,
+    "time": "4/4",
+    "chords": ["Am", "F", "C"],
+    "sections": [
+      {"name": "Verse", "prog": "| Am | F | C | C | x2"},
+      {"name": "Chorus", "prog": "| Am | F | C | C | x2"}
+    ],
+    "strum": [
+      {"name": "Gospel", "pattern": "D . D U D . D U", "time": "4/4", "note": "Heavy on beats 2 and 4, like the hand claps."}
+    ],
+    "tips": "F as a full E-shape barre at fret 1 every bar group. If it buzzes, roll the index slightly onto its bony edge. Try Am as an E-shape at fret 5 and C as an A-shape at fret 3 for a church-organ sound.",
+    "theory": "vi IV I in C. Starting on Am, the relative minor, gives the gospel ache. IV to I (F to C) is the plagal 'amen' cadence of church music."
+  }
+]

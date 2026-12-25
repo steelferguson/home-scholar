@@ -1,0 +1,457 @@
+<p class="lead">This is the module that answers your question: how do you take a chord shape you know, move it up or down the neck, and get a different chord? And why does it work? By the end you will be able to play every major, minor and seventh chord in twelve keys with two shapes you already know from open position.</p>
+
+<p>Module 5 showed you that a chord is a formula: a root plus notes at fixed distances above it. Keep that in mind. Everything in this module comes from one fact: if you move every note of a chord by the same distance, the distances between the notes do not change.</p>
+
+<h2>The nut is a barre</h2>
+
+<p>Look at an open E chord. Three strings are fretted and three are open. What is an open string, really? It is a string stopped by the nut, the white strip at the top of the neck. The nut is a bar that holds down all six strings at "fret 0". So an open E is a fretted shape plus a barre at fret 0 that you get for free.</p>
+
+<p>Now the trick. Play open E with different fingers: middle finger on string 3 fret 1, ring finger on string 5 fret 2, little finger on string 4 fret 2. Your index finger is now free. Slide that whole shape up one fret, and lay your index finger flat across all six strings at fret 1. Your index finger has become a new nut. You are playing F.</p>
+
+<div class="row">
+<g-chord name="E" frets="022100" label="Open E, fingers 2-3-4"></g-chord>
+<g-chord name="F" label="E shape at fret 1"></g-chord>
+<g-chord name="G" frets="355433" label="E shape at fret 3"></g-chord>
+<g-chord name="A" frets="577655" label="E shape at fret 5"></g-chord>
+</div>
+
+<g-tab>
+e|-0---------------|-1---------------|-3---------------|-5---------------|
+B|-0---------------|-1---------------|-3---------------|-5---------------|
+G|-1---------------|-2---------------|-4---------------|-6---------------|
+D|-2---------------|-3---------------|-5---------------|-7---------------|
+A|-2---------------|-3---------------|-5---------------|-7---------------|
+E|-0---------------|-1---------------|-3---------------|-5---------------|
+   E (nut)           F (fret 1)        G (fret 3)        A (fret 5)
+</g-tab>
+
+<p>Move it up one fret: F. Three frets: G. Five frets: A. The shape never changes. Only the position does, and the position decides the name.</p>
+
+<g-slide shape="E"></g-slide>
+
+<p>Drag the slider and watch the chord name and the notes change. Every time you move one fret, every note goes up one half step.</p>
+
+<h3>Why the chord stays major</h3>
+
+<p>Here is the open E chord and the same shape at fret 3, string by string.</p>
+
+<table>
+<thead><tr><th>String</th><th>Open E</th><th>Degree</th><th>At fret 3</th><th>Degree</th></tr></thead>
+<tbody>
+<tr><td>6</td><td>E (fret 0)</td><td>R</td><td>G (fret 3)</td><td>R</td></tr>
+<tr><td>5</td><td>B (fret 2)</td><td>5</td><td>D (fret 5)</td><td>5</td></tr>
+<tr><td>4</td><td>E (fret 2)</td><td>R</td><td>G (fret 5)</td><td>R</td></tr>
+<tr><td>3</td><td>G# (fret 1)</td><td>3</td><td>B (fret 4)</td><td>3</td></tr>
+<tr><td>2</td><td>B (fret 0)</td><td>5</td><td>D (fret 3)</td><td>5</td></tr>
+<tr><td>1</td><td>E (fret 0)</td><td>R</td><td>G (fret 3)</td><td>R</td></tr>
+</tbody>
+</table>
+
+<div class="row">
+<g-fret from="0" to="4" dots="6/0/*R 5/2/5 4/2/*R 3/1/3 2/0/5 1/0/*R" title="Open E: the nut is the barre"></g-fret>
+<g-fret from="2" to="6" dots="6/3/*R 5/5/5 4/5/*R 3/4/3 2/3/5 1/3/*R" title="E shape at fret 3 = G"></g-fret>
+</div>
+
+<p>Every note rose by three half steps. E became G, B became D, G# became B. The root is still on strings 6, 4 and 1. The third is still on string 3, four half steps above the root. The fifth is still on strings 5 and 2, seven half steps above the root. The formula 1 3 5 is intact, so the chord is still major. Only the root letter changed, and the root is whatever note your index finger is pressing on string 6.</p>
+
+<div class="callout"><strong>Why it works.</strong> A chord's quality (major, minor, seventh) lives in the distances between its notes. A chord's name lives in its root. Sliding a shape moves every note the same number of half steps, so the distances survive and only the root changes. That is the whole secret of moving shapes: same shape, same quality, new root.</div>
+
+<h3>The E-shape family: change one finger</h3>
+
+<p>Now apply Module 5. In the E shape, the third is on string 3, one fret above the barre. Lift the finger playing it and the barre underneath sounds one fret lower: a minor third. You have the E-minor shape.</p>
+
+<p>The octave root on string 4 sits two frets above the barre. Lift that finger and the barre plays string 4 at the barre fret, which is a b7 above the root (string 4 at the same fret is always ten half steps above string 6). That gives you the E7 shape. Lift both and you have Em7.</p>
+
+<div class="row">
+<g-chord name="G" frets="355433" label="G (E shape)"></g-chord>
+<g-chord name="Gm" frets="355333" label="Gm: lift the 3rd"></g-chord>
+<g-chord name="G7" frets="353433" label="G7: lift the octave"></g-chord>
+<g-chord name="Gm7" frets="353333" label="Gm7: lift both"></g-chord>
+</div>
+
+<div class="row">
+<g-fret from="2" to="6" dots="6/3/*R 5/5/5 4/5/*R 3/3/b3 2/3/5 1/3/*R" title="Gm: the barre plays the b3"></g-fret>
+<g-fret from="2" to="6" dots="6/3/*R 5/5/5 4/3/b7 3/4/3 2/3/5 1/3/*R" title="G7: the barre plays the b7"></g-fret>
+</div>
+
+<g-slide shape="Em"></g-slide>
+<g-slide shape="E7"></g-slide>
+<g-slide shape="Em7"></g-slide>
+
+<p>Try each slider and stop at fret 5. You get Am, A7 and Am7, all with the root on string 6 fret 5. At fret 7 they become Bm, B7 and Bm7. Remember from Module 5 that you could not turn open G into G minor because the third was an open string. Now you can: the barre makes every note movable, so you just lift a finger.</p>
+
+<div class="try"><h3>Play it</h3>
+<p>Barre at fret 5. Play the four E-shape chords in order, two bars each, with a slow down-strum on every beat: A, Am, A7, Am7. Then pick string 3 alone in A and Am, and string 4 alone in A and A7, so you hear exactly which note changed.</p>
+<g-prog>| A | A | Am | Am | A7 | A7 | Am7 | Am7 |</g-prog>
+</div>
+
+<h2>The A shape</h2>
+
+<p>The same logic works for every open chord. Take open A: string 5 open, strings 4, 3 and 2 at fret 2, string 1 open. The nut plays strings 5 and 1. Replace the nut with your index finger and slide up. At fret 1 it is Bb. At fret 2, B. At fret 3, C. At fret 5, D.</p>
+
+<div class="row">
+<g-chord name="A" label="Open A"></g-chord>
+<g-chord name="Bb" label="A shape at fret 1"></g-chord>
+<g-chord name="B" label="A shape at fret 2"></g-chord>
+<g-chord name="C" frets="x35553" label="A shape at fret 3"></g-chord>
+<g-chord name="D" frets="x57775" label="A shape at fret 5"></g-chord>
+</div>
+
+<g-tab>
+e|-0---------------|-1---------------|-3---------------|-5---------------|
+B|-2---------------|-3---------------|-5---------------|-7---------------|
+G|-2---------------|-3---------------|-5---------------|-7---------------|
+D|-2---------------|-3---------------|-5---------------|-7---------------|
+A|-0---------------|-1---------------|-3---------------|-5---------------|
+E|-----------------|-----------------|-----------------|-----------------|
+   A (nut)           Bb (fret 1)       C (fret 3)        D (fret 5)
+</g-tab>
+
+<p>Two fingerings exist for the three notes two frets above the barre. Either use fingers 2, 3 and 4 on strings 4, 3 and 2, or flatten your ring finger across all three. The ring-finger version is faster but usually mutes string 1. That is fine: string 1 is only a doubled fifth, so the chord stays a full major chord without it.</p>
+
+<g-fret from="2" to="6" dots="5/3/*R 4/5/5 3/5/*R 2/5/3 1/3/5" title="A shape at fret 3 = C"></g-fret>
+
+<p>The degrees match open A exactly: root on strings 5 and 3, fifth on strings 4 and 1, third on string 2. In open A the third was C# at fret 2. At fret 3 it is E, the third of C. Everything moved three half steps.</p>
+
+<g-slide shape="A"></g-slide>
+
+<h3>The A-shape family</h3>
+
+<p>In the A shape the third is on string 2, two frets above the barre. Drop it one fret and the chord turns minor. The octave root on string 3 is two frets above the barre. Lift it and the barre plays string 3 at the barre fret, which is a b7. Lower it by only one fret instead and you get the major 7th.</p>
+
+<div class="row">
+<g-chord name="C" frets="x35553" label="C"></g-chord>
+<g-chord name="Cm" frets="x35543" label="Cm: 3rd down a fret"></g-chord>
+<g-chord name="C7" frets="x35353" label="C7: octave to b7"></g-chord>
+<g-chord name="Cm7" frets="x35343" label="Cm7"></g-chord>
+<g-chord name="Cmaj7" frets="x35453" label="Cmaj7: octave to 7"></g-chord>
+</div>
+
+<div class="row">
+<g-fret from="2" to="6" dots="5/3/*R 4/5/5 3/5/*R 2/4/b3 1/3/5" title="Cm: the 3rd drops a fret"></g-fret>
+<g-fret from="2" to="6" dots="5/3/*R 4/5/5 3/3/b7 2/5/3 1/3/5" title="C7: the barre plays the b7"></g-fret>
+</div>
+
+<g-slide shape="Am"></g-slide>
+<g-slide shape="A7"></g-slide>
+<g-slide shape="Am7"></g-slide>
+<g-slide shape="Amaj7"></g-slide>
+
+<table>
+<thead><tr><th>Change</th><th>E shape (root on string 6)</th><th>A shape (root on string 5)</th></tr></thead>
+<tbody>
+<tr><td>Where the 3rd lives</td><td>String 3, barre +1</td><td>String 2, barre +2</td></tr>
+<tr><td>Major to minor</td><td>Lift that finger (b3 = barre)</td><td>Move it to barre +1</td></tr>
+<tr><td>Where the b7 goes</td><td>String 4 at the barre</td><td>String 3 at the barre</td></tr>
+<tr><td>Major 7th</td><td>Rarely used as a full barre</td><td>String 3 at barre +1</td></tr>
+</tbody>
+</table>
+
+<div class="try"><h3>Play it</h3>
+<p>Barre at fret 3 with the A shape and walk through the family: C, Cm, C7, Cm7, Cmaj7, one bar each, four down-strums per bar. Say the formula out loud as you change: "one three five", "one flat-three five", and so on. Then move the whole exercise to fret 5 and you are playing the D family.</p>
+</div>
+
+<h2>Root maps: knowing where to put the barre</h2>
+
+<p>The shape tells you the chord's quality. The root tells you its name. For the E shape the root is under your index finger on string 6. For the A shape it is under your index finger on string 5. So the whole skill of barre chords comes down to the note-finding you practiced in Module 3.</p>
+
+<g-fret from="0" to="12" dots="6/0/*E 6/1/F 6/3/G 6/5/A 6/7/B 6/8/C 6/10/D 6/12/*E" title="String 6: E-shape roots"></g-fret>
+<g-fret from="0" to="12" dots="5/0/*A 5/2/B 5/3/C 5/5/D 5/7/E 5/8/F 5/10/G 5/12/*A" title="String 5: A-shape roots"></g-fret>
+
+<p>Sharps and flats sit between the natural notes: F# is fret 2 on string 6, Bb is fret 1 on string 5, and so on.</p>
+
+<p>You have also met these roots before as power chords in Module 4. A barre chord is a power chord with the third added, plus more doubled notes. Strings 6, 5 and 4 of an E-shape barre are exactly your root-6 power chord. Strings 5, 4 and 3 of an A-shape barre are exactly your root-5 power chord.</p>
+
+<div class="row">
+<g-chord name="G5" frets="355xxx" label="G5 power chord"></g-chord>
+<g-chord name="G" frets="355433" label="G: add the 3rd and doubles"></g-chord>
+<g-chord name="C5" frets="x355xx" label="C5 power chord"></g-chord>
+<g-chord name="C" frets="x35553" label="C: add the 3rd and doubles"></g-chord>
+</div>
+
+<p>That is why power chords sound neither major nor minor: they have no third. Add the third and the chord picks a side.</p>
+
+<h3>All twelve major chords</h3>
+
+<table>
+<thead><tr><th>Chord</th><th>E shape fret (root on string 6)</th><th>A shape fret (root on string 5)</th><th>Usual first choice</th></tr></thead>
+<tbody>
+<tr><td>C</td><td>8</td><td>3</td><td>A shape at 3 (or open C)</td></tr>
+<tr><td>C# / Db</td><td>9</td><td>4</td><td>A shape at 4</td></tr>
+<tr><td>D</td><td>10</td><td>5</td><td>A shape at 5 (or open D)</td></tr>
+<tr><td>D# / Eb</td><td>11</td><td>6</td><td>A shape at 6</td></tr>
+<tr><td>E</td><td>0 (open) or 12</td><td>7</td><td>Open E</td></tr>
+<tr><td>F</td><td>1</td><td>8</td><td>E shape at 1</td></tr>
+<tr><td>F# / Gb</td><td>2</td><td>9</td><td>E shape at 2</td></tr>
+<tr><td>G</td><td>3</td><td>10</td><td>E shape at 3 (or open G)</td></tr>
+<tr><td>G# / Ab</td><td>4</td><td>11</td><td>E shape at 4</td></tr>
+<tr><td>A</td><td>5</td><td>0 (open) or 12</td><td>Open A or E shape at 5</td></tr>
+<tr><td>A# / Bb</td><td>6</td><td>1</td><td>A shape at 1</td></tr>
+<tr><td>B</td><td>7</td><td>2</td><td>A shape at 2</td></tr>
+</tbody>
+</table>
+
+<p>Notice the A-shape fret is always five frets below the E-shape fret, wrapping around at 12. That is the five-half-step gap between strings 6 and 5 from Module 5. Every chord has two homes. Choose whichever is closer to the chord you just played, so your hand travels as little as possible. In a song in the key of F, for example, F at fret 1 (E shape) and Bb at fret 1 (A shape) sit right next to each other.</p>
+
+<p>The same table works for minor and seventh chords, because the variations keep the root in the same place. Bm is the A-minor shape at fret 2. F#m is the E-minor shape at fret 2. C#m is the A-minor shape at fret 4.</p>
+
+<div class="row">
+<g-chord name="Bm" label="Am shape at fret 2"></g-chord>
+<g-chord name="F#m" label="Em shape at fret 2"></g-chord>
+<g-chord name="C#m" frets="x46654" label="Am shape at fret 4"></g-chord>
+<g-chord name="Gm" frets="355333" label="Em shape at fret 3"></g-chord>
+</div>
+
+<div class="try"><h3>Play it</h3>
+<p>Root-finding drill. Call out a random chord name (or write twelve on cards). For each one, find the root on string 6 and play the E shape there, then find it on string 5 and play the A shape there. Same chord, two places. Do it for majors one day and minors the next.</p>
+</div>
+
+<h2>Moving shapes lower</h2>
+
+<p>Going down the neck works the same way in reverse. Slide the E shape down one fret and every note drops a half step. G at fret 3 becomes F# at fret 2, then F at fret 1. Slide down once more and the barre lands at fret 0. But there is already a barre at fret 0: the nut. Your index finger is no longer needed. The fretted fingers go back to their open-chord frets, and you are playing open E.</p>
+
+<g-tab>
+e|-3---------------|-2---------------|-1---------------|-0---------------|
+B|-3---------------|-2---------------|-1---------------|-0---------------|
+G|-4---------------|-3---------------|-2---------------|-1---------------|
+D|-5---------------|-4---------------|-3---------------|-2---------------|
+A|-5---------------|-4---------------|-3---------------|-2---------------|
+E|-3---------------|-2---------------|-1---------------|-0---------------|
+   G                 F#                F                 E (barre = nut)
+</g-tab>
+
+<p>That is why open E and open A exist. They are the E shape and A shape at fret 0. And it is why you cannot go any lower with these shapes. There is no fret below the nut. If you want Eb, you do not slide down from E. You find Eb somewhere else: the A shape at fret 6, or the E shape at fret 11. The same is true of the A shape: C at fret 3, B at fret 2, Bb at fret 1, open A at fret 0, and then the road ends.</p>
+
+<div class="callout"><strong>Why it works.</strong> Every open chord is a movable shape sitting at the nut. Open strings are just notes "fretted" by the nut. Slide the shape up and your index finger has to take over the nut's job. Slide it back down to fret 0 and the nut takes the job back. The chord name always follows the root, and the quality always follows the shape.</div>
+
+<p>Your other open chords (C, G, D) are movable shapes too, but they are harder to barre in full. Module 8 (CAGED) uses all five of them to find every chord in five places up the neck. Here is a preview with the D shape. Notice the root is on string 4.</p>
+
+<g-slide shape="D"></g-slide>
+
+<div class="try"><h3>Play it</h3>
+<p>Start with the E shape at fret 5 (A). Move it down one fret at a time to fret 0, naming each chord: A, Ab, G, F#, F, E. When you reach fret 0, release the barre and finish on open E. Then do the same with the A shape from fret 5 (D) down to open A: D, C#, C, B, Bb, A.</p>
+</div>
+
+<h2>Technique: making barres ring</h2>
+
+<p>A clean barre is mostly about leverage and placement. Brute force comes last.</p>
+
+<ul>
+<li><strong>Thumb.</strong> Put the pad of your thumb on the back of the neck, roughly behind your middle finger and a bit below the center line. A thumb hooked over the top pulls your index finger away from the strings.</li>
+<li><strong>Roll the index finger.</strong> Turn your index finger slightly so the harder, bony outer edge (the side toward your thumb) presses the strings. The soft fleshy middle of the finger collapses into the creases.</li>
+<li><strong>Get close to the fret wire.</strong> Lay the barre just behind the fret, not in the middle of the space. Closer needs less pressure.</li>
+<li><strong>Elbow in.</strong> Let your fretting elbow hang close to your body. This rotates the forearm so the arm's weight helps pull the barre into the neck. Many players find this does more than squeezing with the thumb.</li>
+<li><strong>Press only when you strum.</strong> Squeeze just as the pick hits, then relax. Holding full pressure the whole time wears your hand out in a minute.</li>
+</ul>
+
+<h3>Buzz diagnosis, string by string</h3>
+
+<p>Fret a barre chord and pick each string slowly from 6 to 1. Find the string that buzzes or thuds, then check this table.</p>
+
+<table>
+<thead><tr><th>Problem string</th><th>Shape</th><th>Likely cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>6</td><td>E</td><td>Index tip not reaching past the string, or thumb too high</td><td>Slide the index so its tip just overhangs string 6; drop the thumb</td></tr>
+<tr><td>5 or 4</td><td>E</td><td>Ring or little finger flat, or not curved enough</td><td>Arch those fingers and play on the tips</td></tr>
+<tr><td>3</td><td>E</td><td>Middle finger touching string 2, or too far from the fret</td><td>Curl the middle finger more</td></tr>
+<tr><td>2 or 1</td><td>E</td><td>A crease of the index finger lines up with the string</td><td>Roll the index a little or move it slightly up or down the neck</td></tr>
+<tr><td>5</td><td>A</td><td>Index barre not pressing at its tip</td><td>Let the tip of the index do the work on string 5</td></tr>
+<tr><td>1</td><td>A</td><td>Ring-finger mini-barre is muting it</td><td>Fine to leave muted, or use fingers 2-3-4 to let it ring</td></tr>
+<tr><td>Any</td><td>Both</td><td>Barre in the middle of the fret space</td><td>Move the barre right up to the fret wire</td></tr>
+</tbody>
+</table>
+
+<h3>The road to a full F</h3>
+
+<p>F at fret 1 is the hardest barre on the guitar, because the strings are stiffest near the nut. Build up to it in stages. Each version is a real F chord you can use in songs while you get stronger.</p>
+
+<div class="row">
+<g-chord name="Fmaj7" label="1. Fmaj7 (no barre)"></g-chord>
+<g-chord name="F" frets="xx3211" label="2. Small F (two-string barre)"></g-chord>
+<g-chord name="F" label="3. Full F (E shape at 1)"></g-chord>
+</div>
+
+<p>Fmaj7 has no barre at all, and it often works as a stand-in for F. Small F asks your index to hold only strings 1 and 2: a partial barre. Full F adds strings 6 to 3.</p>
+
+<h3>A two-week strength plan</h3>
+
+<table>
+<thead><tr><th>Days</th><th>Work</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td>1 to 3</td><td>Small F and Fmaj7. Swap between them and C. Index flat on strings 1 and 2 only.</td><td>5 minutes, in short bursts</td></tr>
+<tr><td>4 to 6</td><td>E-shape barre at fret 5 (A). Higher frets need less pressure, so start there. Squeeze and release, 20 times.</td><td>5 minutes</td></tr>
+<tr><td>7 to 9</td><td>E-shape minor at fret 5 (Am) and major at 5. Move down to fret 3, then 2.</td><td>8 minutes</td></tr>
+<tr><td>10 to 12</td><td>A shape at fret 3 (C) and 5 (D). A-minor shape at 2 (Bm).</td><td>8 minutes</td></tr>
+<tr><td>13 to 14</td><td>Full F at fret 1. Then the changes below.</td><td>10 minutes</td></tr>
+</tbody>
+</table>
+
+<p>Stop if your hand or wrist aches. A tired hand learns bad habits. Two short sessions a day beat one long one.</p>
+
+<h2>Practice: open chords and barres together</h2>
+
+<p>Real songs mix open chords and barre chords. These progressions train exactly that.</p>
+
+<h3>1. G, Bm, C, D</h3>
+
+<g-prog>| G | Bm | C | D | x2</g-prog>
+
+<g-tab>
+   1   2   3   4     1   2   3   4     1   2   3   4     1   2   3   4
+e|-3---3---3---3---|-2---2---2---2---|-0---0---0---0---|-2---2---2---2---|
+B|-0---0---0---0---|-3---3---3---3---|-1---1---1---1---|-3---3---3---3---|
+G|-0---0---0---0---|-4---4---4---4---|-0---0---0---0---|-2---2---2---2---|
+D|-0---0---0---0---|-4---4---4---4---|-2---2---2---2---|-0---0---0---0---|
+A|-2---2---2---2---|-2---2---2---2---|-3---3---3---3---|-----------------|
+E|-3---3---3---3---|-----------------|-----------------|-----------------|
+   G                 Bm                C                 D
+</g-tab>
+
+<p>Bm is the A-minor shape at fret 2. Its root is on string 5, so skip string 6. Start with four down-strums per bar as written, then use the pattern below.</p>
+
+<g-strum pattern="D . D U . U D U" time="4/4"></g-strum>
+
+<h3>2. F, Bb, C, F</h3>
+
+<p>Both barres at fret 1: F is the E shape, Bb is the A shape. Pick the root on beat 1, then strum the top four strings on beats 2, 3 and 4. The bass note trains your root map.</p>
+
+<g-prog>| F | Bb | C | F | x2</g-prog>
+
+<g-tab>
+   1   2   3   4     1   2   3   4     1   2   3   4     1   2   3   4
+e|-----1---1---1---|-----1---1---1---|-----3---3---3---|-----1---1---1---|
+B|-----1---1---1---|-----3---3---3---|-----5---5---5---|-----1---1---1---|
+G|-----2---2---2---|-----3---3---3---|-----5---5---5---|-----2---2---2---|
+D|-----3---3---3---|-----3---3---3---|-----5---5---5---|-----3---3---3---|
+A|-----------------|-1---------------|-3---------------|-----------------|
+E|-1---------------|-----------------|-----------------|-1---------------|
+   F                 Bb                C                 F
+</g-tab>
+
+<p>The C here is the A shape at fret 3, so your hand moves from fret 1 to fret 3 and back. Once it is smooth, strum full chords with this pattern:</p>
+
+<g-strum pattern="D . D U D U D U" time="4/4"></g-strum>
+
+<h3>3. A ii-V-I</h3>
+
+<p>The ii-V-I is the most common chord move in jazz and very common in pop: the chord built on degree 2, then degree 5, then home on degree 1. In G major that is Am, D, G. With barres it stays in one small area of the neck: Am is the E-minor shape at 5, D is the A shape at 5, G is the E shape at 3.</p>
+
+<g-prog>| Am | D | G | G |</g-prog>
+
+<div class="row">
+<g-chord name="Am" frets="577555" label="Am (Em shape, fret 5)"></g-chord>
+<g-chord name="D" frets="x57775" label="D (A shape, fret 5)"></g-chord>
+<g-chord name="G" frets="355433" label="G (E shape, fret 3)"></g-chord>
+</div>
+
+<p>Add sevenths and it starts to sound like jazz. Here is ii-V-I in C: Dm7, G7, Cmaj7, alternating A shape, E shape, A shape.</p>
+
+<g-tab>
+e|-5-------5-------|-3-------3-------|-3-------3-------|-3---------------|
+B|-6-------6-------|-3-------3-------|-5-------5-------|-5---------------|
+G|-5-------5-------|-4-------4-------|-4-------4-------|-4---------------|
+D|-7-------7-------|-3-------3-------|-5-------5-------|-5---------------|
+A|-5-------5-------|-5-------5-------|-3-------3-------|-3---------------|
+E|-----------------|-3-------3-------|-----------------|-----------------|
+   Dm7               G7                Cmaj7             let ring
+</g-tab>
+
+<div class="row">
+<g-chord name="Dm7" frets="x57565" label="Dm7 (Am7 shape, fret 5)"></g-chord>
+<g-chord name="G7" frets="353433" label="G7 (E7 shape, fret 3)"></g-chord>
+<g-chord name="Cmaj7" frets="x35453" label="Cmaj7 (Amaj7 shape, fret 3)"></g-chord>
+</div>
+
+<h3>4. The same progression in three places</h3>
+
+<p>This exercise shows the whole idea of the module in one go. Play I-IV-V in G three ways.</p>
+
+<p><strong>Open chords:</strong></p>
+<div class="row">
+<g-chord name="G"></g-chord>
+<g-chord name="C"></g-chord>
+<g-chord name="D"></g-chord>
+</div>
+
+<p><strong>Barre chords, key of G:</strong> G is the E shape at 3, C is the A shape at 3, D is the A shape at 5.</p>
+<div class="row">
+<g-chord name="G" frets="355433" label="G (E shape, 3)"></g-chord>
+<g-chord name="C" frets="x35553" label="C (A shape, 3)"></g-chord>
+<g-chord name="D" frets="x57775" label="D (A shape, 5)"></g-chord>
+</div>
+
+<p><strong>The same barres moved up two frets:</strong> every chord rises a whole step. G becomes A, C becomes D, D becomes E. You are now in the key of A without learning anything new.</p>
+<div class="row">
+<g-chord name="A" frets="577655" label="A (E shape, 5)"></g-chord>
+<g-chord name="D" frets="x57775" label="D (A shape, 5)"></g-chord>
+<g-chord name="E" frets="x79997" label="E (A shape, 7)"></g-chord>
+</div>
+
+<p>In all three versions the progression is the same: I, IV, V, IV. Only the root letters change.</p>
+
+<div class="try"><h3>Play it</h3>
+<p>Play this four times with open chords, then four times with barres at frets 3 to 5:</p>
+<g-prog>| G | C | D | C |</g-prog>
+<p>Then four times with the barres shifted up two frets:</p>
+<g-prog>| A | D | E | D |</g-prog>
+<p>Use this pattern throughout:</p>
+<g-strum pattern="D . D U . U D U" time="4/4"></g-strum>
+<p> Then shift the barre version anywhere: start the E shape at fret 8 and you are in C. The fingers stay the same and the key follows the root. Module 7 calls this transposing.</p>
+</div>
+
+<h2>Partial barres and the muting advantage</h2>
+
+<p>You do not always need all six strings. A <strong>partial barre</strong> holds down only some strings. Small F (index on strings 1 and 2) is one. The A shape played with a ring-finger mini-barre is another. Funk and soul players often use just the top three or four strings of a barre shape for a lighter, cutting sound.</p>
+
+<p>Barre chords also have a big advantage over open chords: there are no open strings, so you control the sound of every note. Loosen your grip, keep your fingers touching the strings, and the chord goes dead instantly. That lets you play short, choppy chords (staccato) and percussive muted hits.</p>
+
+<g-tab>
+   1   2   3   4     1   2   3   4
+e|-5---x---5---x---|-5---x---5---x---|
+B|-5---x---5---x---|-7---x---7---x---|
+G|-5---x---5---x---|-7---x---7---x---|
+D|-7---x---7---x---|-7---x---7---x---|
+A|-7---x---7---x---|-5---x---5---x---|
+E|-5---x---5---x---|-----------------|
+   Am                D
+</g-tab>
+
+<p>Strum the chord on beats 1 and 3. On beats 2 and 4 keep your fingers on the strings with the pressure released and strum: you get a dry "chk" sound. That backbeat chop is the heart of a lot of funk and rock rhythm playing.</p>
+
+<g-strum pattern="D U x U D U x U" time="4/4"></g-strum>
+
+<p>For a reggae-style feel, strum only on the "and" of each beat with short upstrokes, and release the pressure right after each one so the chord stops dead:</p>
+
+<g-strum pattern=". U . U . U . U" time="4/4"></g-strum>
+
+<div class="try"><h3>Play it</h3>
+<p>Play the chop tab with a metronome at 80 bpm. Then try the reggae pattern on this progression, using the barres from the tab:</p>
+<g-prog>| Am | D | Am | D |</g-prog>
+<p> The silence between strums is as important as the strums. You cannot do this with open chords, because open strings keep ringing.</p>
+</div>
+
+<h2>Songs that need these chords</h2>
+
+<p>Barre chords open up most of popular music. These are the kinds of songs you can now play:</p>
+
+<ul>
+<li><strong>Songs in the keys of F and Bb</strong>, common in piano-based pop and ballads. "Let It Be" by The Beatles and "House of the Rising Sun" by The Animals both need an F.</li>
+<li><strong>Songs in D or A that use a minor chord on degree 6 or 3</strong>, like Bm or F#m. "Stand by Me" by Ben E. King needs F#m.</li>
+<li><strong>Songs that move a major chord to a minor chord on the same root</strong>, a sound open chords often cannot reach. "Creep" by Radiohead needs B and Cm.</li>
+<li><strong>Minor-key rock</strong>, such as "Hotel California" by the Eagles, which uses Bm and F#.</li>
+<li><strong>Funk, soul and reggae rhythm parts</strong>, which rely on muted chops and short chords.</li>
+<li><strong>Punk and rock songs</strong> that slide full barre chords around the neck for a bigger sound than power chords.</li>
+</ul>
+
+<p>The song list after this lesson gives you chord charts and strumming patterns for many of them.</p>
+
+<h2>Checkpoint</h2>
+<ul class="check">
+<li>Explain in your own words why sliding a shape changes the chord's name but not its quality.</li>
+<li>Play a clean E-shape and A-shape barre chord, with every string ringing, at frets 3 and 5.</li>
+<li>Turn any E-shape or A-shape major into minor, 7 and m7 by changing one or two fingers, and say which note changed.</li>
+<li>Find any major or minor chord in two places using the root on string 6 and string 5.</li>
+<li>Explain why open E and open A are barre chords at fret 0, and why those shapes cannot go lower.</li>
+<li>Change between open and barre chords in G, Bm, C, D and F, Bb, C, F at 70 bpm without stopping.</li>
+<li>Play the I-IV-V exercise in G, then in A by moving the barres up two frets.</li>
+</ul>
