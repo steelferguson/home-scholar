@@ -30,13 +30,13 @@ _Last updated: 2026-12-24_
   Quest or typing lesson left partway continues the same school day with the
   same questions and first tries (`src/lib/lessonMemory.js`, on the device).
   Check: `node tests/resume-browser.mjs`.
-- **Guitar: Chords, Songs and Theory** (`guitar`, 16 adult visual lessons; needs
-  a deploy and `scripts/seed_guitar.sql`): twelve lessons from six months in to
+- **Guitar: Chords, Songs and Theory** (`guitar`, 16 adult visual lessons): twelve lessons from six months in to
   intermediate, a library of 169 songs (chords, progressions and strumming
   patterns; no lyrics and no tabs of copyrighted riffs), 30 original riffs, a
   tab book of 18 public-domain pieces and a chord finder. The course is a
   static site in `public/guitar`; each lesson shows one of its pages through
-  the `guitar-page` widget. Songs are built from `scripts/guitar/parts/` by
+  the `guitar-page` widget, which also saves the songs a person marks as
+  learned to their account (`scripts/setup_guitar_songs.sql`). Songs are built from `scripts/guitar/parts/` by
   `node scripts/guitar/build.mjs`; `scripts/guitar/AUTHORING.md` is the
   content spec and `tests/guitar-content.test.js` checks every chord shape,
   tab and strumming pattern. Song charts are simplified one-guitar

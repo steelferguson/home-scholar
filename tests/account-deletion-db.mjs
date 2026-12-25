@@ -28,6 +28,7 @@ const SEEDS = {
   work_items: (u, c) => [`insert into work_items(profile_id, kind) values ($1, 'writing')`, [c]],
   reading_responses: (u, c, l) => [`insert into reading_responses(profile_id, lesson_id, question_id) values ($1, $2, 'q1')`, [c, l]],
   cog_progress: (u, c) => [`insert into cog_progress(profile_id) values ($1)`, [c]],
+  guitar_songs_learned: (u, c) => [`insert into guitar_songs_learned(profile_id, song_id) values ($1, 'wonderwall')`, [c]],
   skill_progress: (u, c) => [`insert into skill_progress(profile_id, skill_id) values ($1, 'math.add')`, [c]],
   skill_events: (u, c) => [`insert into skill_events(profile_id, skill_id, school_day, correct, attempts) values ($1, 'math.add', current_date, 1, 1)`, [c]],
   child_daily_steps: (u, c) => [`insert into child_daily_steps(profile_id, school_day, slot, kind) values ($1, current_date, 1, 'offline')`, [c]],

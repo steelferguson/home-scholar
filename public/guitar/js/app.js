@@ -28,11 +28,23 @@
   ];
   const CATS = { open: 'Open chords', power: 'Power chords', barre: 'Barre chords', color: 'Color chords', riff: 'Riff songs', fingerstyle: 'Fingerstyle' };
 
-  // ---- saved progress (this browser only) ----
+  // ---- saved progress: this browser, or the Home Scholar account once it is handed over ----
   const KEY = 'fretwork.v1';
   let saved = { mods: {}, songs: {} };
+  let toAccount = null;
   try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.mods && s.songs) saved = s; } catch { /* storage unavailable */ }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* ignore */ } };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(toAccount ? { ...saved, songs: {} } : saved)); } catch { /* ignore */ } };
+  // Home Scholar calls this with the person's learned songs and a function that
+  // saves one tick (song id, learned) and resolves true when it is stored.
+  // Ticks made in this browser before then move to the account.
+  window.Fretwork = {
+    useAccount(ids, saveTick) {
+      const had = new Set(ids);
+      Object.keys(saved.songs).filter(id => !had.has(id)).forEach(id => { saveTick(id, true); had.add(id); });
+      saved.songs = Object.fromEntries([...had].map(id => [id, 1]));
+      toAccount = saveTick; save(); route();
+    }
+  };
 
   let SONGS = [];
   const cache = {};
@@ -140,7 +152,12 @@
     if (EMBED) document.getElementById('back-link').onclick = e => { e.preventDefault(); history.back(); };
     const btn = document.getElementById('learn-btn');
     const lab = () => { btn.textContent = saved.songs[s.id] ? 'Learned. Click to undo' : 'Mark this song as learned'; btn.classList.toggle('primary', !saved.songs[s.id]); };
-    btn.onclick = () => { if (saved.songs[s.id]) delete saved.songs[s.id]; else saved.songs[s.id] = 1; save(); lab(); drawNav('song-' + id); };
+    const set = on => { if (on) saved.songs[s.id] = 1; else delete saved.songs[s.id]; save(); lab(); drawNav('song-' + id); };
+    btn.onclick = async () => {
+      const on = !saved.songs[s.id];
+      set(on);
+      if (toAccount && !await toAccount(s.id, on)) { set(!on); btn.textContent = 'Could not save. Try again'; }
+    };
     lab();
   }
 
