@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Merges parts/songs-*.json into public/guitar/data/songs.json (deduplicated, sorted) and validates everything.
+// Merges parts/songs-*.json into public/guitar/data/songs.json (deduplicated, sorted). Check the result with validate.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
 const root = import.meta.dirname, site = path.join(root, '../../public/guitar');

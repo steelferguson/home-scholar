@@ -190,7 +190,7 @@ svg { display: block; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* Shown as one lesson inside Home Scholar (?embed=1) */
-.embed body { background: transparent; }
+.embed body { background: transparent; display: flow-root; }
 .embed .topbar, .embed .nav { display: none; }
 .embed .shell { display: block; min-height: 0; }
 .embed .main { padding: 0 0 8px; }

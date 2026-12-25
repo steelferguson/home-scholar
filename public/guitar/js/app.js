@@ -100,7 +100,7 @@
   }
 
   function viewSongs() {
-    main.innerHTML = `<h1>Song library</h1><p class="sub">${SONGS.length} popular songs with chords, section-by-section progressions and strumming patterns.</p>
+    main.innerHTML = `${EMBED ? '' : '<h1>Song library</h1>'}<p class="sub">${SONGS.length} popular songs with chords, section-by-section progressions and strumming patterns.</p>
       <form class="filters" id="filters">
         <label>Search<input type="search" id="f-q" placeholder="Title, artist or chord" value="${esc(filt.q)}"></label>
         <label>Type<select id="f-cat"><option value="">All types</option>${Object.keys(CATS).map(k => `<option value="${k}">${CATS[k]}</option>`).join('')}</select></label>
@@ -135,7 +135,9 @@
       <h2>How to practice it</h2><p>${esc(s.tips)}</p>
       <h2>What is going on</h2><p>${esc(s.theory)}</p>
       <p style="margin-top:2rem"><button class="btn primary" id="learn-btn" type="button"></button></p>
-      <div class="pager"><a href="#songs">← Song library</a></div></div>`;
+      <div class="pager">${EMBED ? '<a href="#songs" id="back-link">← Back</a>' : '<a href="#songs">← Song library</a>'}</div></div>`;
+    // In a Home Scholar lesson the song was opened from that lesson's page: go back to it.
+    if (EMBED) document.getElementById('back-link').onclick = e => { e.preventDefault(); history.back(); };
     const btn = document.getElementById('learn-btn');
     const lab = () => { btn.textContent = saved.songs[s.id] ? 'Learned. Click to undo' : 'Mark this song as learned'; btn.classList.toggle('primary', !saved.songs[s.id]); };
     btn.onclick = () => { if (saved.songs[s.id]) delete saved.songs[s.id]; else saved.songs[s.id] = 1; save(); lab(); drawNav('song-' + id); };
@@ -151,7 +153,7 @@
       ['Barre chords you will use most', ['F', 'F#m', 'Gm', 'G#m', 'Bb', 'B', 'Bm', 'Cm', 'C#m', 'Eb', 'Bm7', 'F#m7', 'C#m7', 'Bbmaj7']],
       ['Power chords', ['E5', 'F5', 'G5', 'A5', 'B5', 'C5', 'D5']]
     ];
-    main.innerHTML = `<h1>Chord finder</h1><p class="sub">Type any chord name to see a shape and the notes in it, or slide a shape up the neck and watch its name change.</p>
+    main.innerHTML = `${EMBED ? '' : '<h1>Chord finder</h1>'}<p class="sub">Type any chord name to see a shape and the notes in it, or slide a shape up the neck and watch its name change.</p>
       <form class="filters" id="cf"><label>Chord name<input type="search" id="cf-q" placeholder="Try F#m7, Bbmaj7, C9, D/F#" value="Bm7"></label></form>
       <div id="cf-out" class="slide"></div>
       <h2>Slide a shape</h2><p class="note" style="max-width:44rem">Every note moves up by the same number of frets, so the distances between the notes stay the same. The type of chord is kept and only its letter name changes. Module 6 explains this in full.</p>
