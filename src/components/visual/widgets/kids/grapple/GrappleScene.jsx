@@ -8,7 +8,7 @@ const HOME = { az: -65, el: 22 }
 // The picture: two posable figures on a mat. Drag sideways to walk around
 // them; Top view looks straight down; See through fades one body so the
 // other shows behind it. Up and down swipes still scroll.
-export default function GrappleScene({ step, steps, view, showMarks = true, label, box, stepKey = 0 }) {
+export default function GrappleScene({ step, steps, view, showMarks = true, label, boxAt, stepKey = 0 }) {
   const home = { ...HOME, ...view }
   const [turn, setTurn] = useState(0)
   const [top, setTop] = useState(false)
@@ -21,7 +21,7 @@ export default function GrappleScene({ step, steps, view, showMarks = true, labe
   const seeThrough = ghost === undefined ? step.ghost || null : ghost
   const now = { az: home.az + turn, el: top ? 82 : home.el }
   const svg = sceneSvg(step, { view: now, steps: all, frame: frameFor(all), width: W, height: H, marks: showMarks, ghost: seeThrough,
-    box: wide ? stepBox({ ...step, zoom: null }, all, now) : box && turn === 0 && !top ? box : undefined })
+    box: boxAt ? boxAt(now, wideAt) : wide ? stepBox({ ...step, zoom: null }, now) : undefined })
 
   const down = e => { drag.current = { x: e.clientX, turn }; e.currentTarget.setPointerCapture?.(e.pointerId) }
   const moveTo = e => { if (drag.current) setTurn(drag.current.turn - (e.clientX - drag.current.x) * 0.6) }

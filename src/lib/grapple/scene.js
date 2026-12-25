@@ -4,25 +4,53 @@ import { sceneShapes, shapesToSvg, project, resolvePoint, boundsFor, frameFor, s
 
 const r1 = v => Math.round(v * 10) / 10
 
-// The part of the view a step shows: every joint of every step, or, when the
-// step carries `zoom: { at, r }`, a close-up of radius r meters around a
-// point or body part (a grip, crossed wrists).
-export function stepBox(step, steps, view, body = BODY) {
+// The part of the view a step shows: the step's own figures and arrows, as
+// large as they fit (blind tests: figures drawn small in a frame sized for the
+// whole move were the biggest loss), or, when the step carries
+// `zoom: { at, r }`, a close-up of radius r meters around a point or body
+// part (a grip, crossed wrists).
+export function stepBox(step, view, body = BODY) {
+  const solved = Object.fromEntries(Object.entries(step.figures || {}).filter(([, pose]) => pose?.pelvis && pose?.chest).map(([who, pose]) => [who, solve(pose, body)]))
+  const cam = camera(view)
   const zoom = step.zoom
   if (zoom && Number.isFinite(zoom.r) && zoom.r > 0) {
-    const solved = Object.fromEntries(Object.entries(step.figures || {}).filter(([, pose]) => pose?.pelvis && pose?.chest).map(([who, pose]) => [who, solve(pose, body)]))
     const p = resolvePoint(zoom.at, solved)
-    if (p) { const q = project(p, camera(view)); return { x0: q.x - zoom.r, y0: q.y - zoom.r, x1: q.x + zoom.r, y1: q.y + zoom.r } }
+    if (p) { const q = project(p, cam); return { x0: q.x - zoom.r, y0: q.y - zoom.r, x1: q.x + zoom.r, y1: q.y + zoom.r } }
   }
-  return boundsFor(steps || [step], view, body)
+  const box = boundsFor([step], view, body)
+  const pad = 0.08
+  for (const arrow of step.arrows || []) for (const ref of [arrow.from, arrow.to, arrow.via]) {
+    const p = resolvePoint(ref, solved)
+    if (!p) continue
+    const q = project(p, cam)
+    box.x0 = Math.min(box.x0, q.x - pad); box.x1 = Math.max(box.x1, q.x + pad); box.y0 = Math.min(box.y0, q.y - pad); box.y1 = Math.max(box.y1, q.y + pad)
+  }
+  return box
+}
+
+// How far a picture may close in: the meters its short side shows at least.
+const closest = step => step.zoom ? 0.5 : 1.1
+
+// The box while the figures glide from one step to the next (t from 0 to 1):
+// it starts as the old step's box and ends as the new one's, in whatever view
+// is drawn, and is widened to hold the moving figures. wideBefore and wideNow
+// say that step's close-up is zoomed out. `cap` carries the blended limit on
+// closing in, so leaving a close-up does not jump.
+export function glideBox(before, now, figures, t, view, wideBefore = false, wideNow = false, body = BODY) {
+  const from = wideBefore ? { ...before, zoom: null } : before, to = wideNow ? { ...now, zoom: null } : now
+  const a = stepBox(from, view, body), b = stepBox(to, view, body), mix = k => a[k] + (b[k] - a[k]) * t
+  const box = { x0: mix('x0'), y0: mix('y0'), x1: mix('x1'), y1: mix('y1'), cap: closest(before) + (closest(now) - closest(before)) * t }
+  if (from.zoom || to.zoom) return box
+  const f = stepBox({ figures }, view, body)
+  return { ...box, x0: Math.min(box.x0, f.x0), y0: Math.min(box.y0, f.y0), x1: Math.max(box.x1, f.x1), y1: Math.max(box.y1, f.y1) }
 }
 
 // step: { figures: { blue, red }, marks: [{ at, label }], arrows: [{ from, to, via }], ghost: 'red', verdict: 'wrong' }
-// steps: every step of the move (they set the zoom); view: { az, el }.
-export function sceneSvg(step, { view, steps, frame = frameFor(steps || [step]), width = 600, height = 400, body = BODY, marks = true, ghost = step.ghost, box = stepBox(step, steps, view, body) }) {
+// steps: every step of the move (they place the mat); view: { az, el }.
+export function sceneSvg(step, { view, steps, frame = frameFor(steps || [step]), width = 600, height = 400, body = BODY, marks = true, ghost = step.ghost, box = stepBox(step, view, body) }) {
   const { shapes, solved, cam } = sceneShapes(step.figures || {}, view, body)
   // A lone small figure is not blown up past 1.1 m across; a close-up may go closer.
-  const scale = Math.min(width / (box.x1 - box.x0), height / (box.y1 - box.y0), Math.min(width, height) / (step.zoom ? 0.5 : 1.1))
+  const scale = Math.min(width / (box.x1 - box.x0), height / (box.y1 - box.y0), Math.min(width, height) / (box.cap ?? closest(step)))
   const cx = width / 2 - (box.x0 + box.x1) / 2 * scale, cy = height / 2 - (box.y0 + box.y1) / 2 * scale
   const at = p => { const q = project(p, cam); return { x: r1(cx + q.x * scale), y: r1(cy + q.y * scale) } }
   const outline = Math.max(1.5, scale * 0.012)
