@@ -89,6 +89,14 @@ shows a close-up of radius `r` meters around that point or body part instead
 of both whole bodies. Use it for small details (a grip, a figure four,
 crossed wrists). The camera glides in and out, and the child can tap Zoom out.
 
+Every other step is framed on its own figures and arrows, as large as they
+fit, and the framing glides from step to step. Blind tests in round seven
+scored this 3.4 of 5 against 2.5 for one frame sized for the whole move,
+where figures were often small. The same tests kept jacket lapels (front and
+back look different) and mitten hands, and threw out two ideas: dashed
+outlines for covered limbs (clutter on the very spot the marks point at) and
+a paler partner (it blends with skin).
+
 A step may carry `"verdict": "wrong"` or `"right"`: a red cross or a green
 tick in the corner, for a mistake picture and its fix.
 

@@ -1,0 +1,1792 @@
+[
+  {
+    "id": "oasis-wonderwall",
+    "title": "Wonderwall",
+    "artist": "Oasis",
+    "year": 1995,
+    "genre": "Rock",
+    "category": "color",
+    "level": 3,
+    "module": 9,
+    "key": "F# minor",
+    "capo": 2,
+    "tuning": "standard",
+    "tempo": 87,
+    "time": "4/4",
+    "chords": [
+      "Em7",
+      "G",
+      "Dsus4",
+      "A7sus4",
+      "Cadd9"
+    ],
+    "shapes": {
+      "Em7": "022033",
+      "G": "320033",
+      "Dsus4": "xx0233",
+      "A7sus4": "x02033",
+      "Cadd9": "x32033"
+    },
+    "sections": [
+      {
+        "name": "Intro / Verse",
+        "prog": "| Em7 G | Dsus4 A7sus4 | x4"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| Cadd9 Dsus4 | Em7 | Cadd9 Dsus4 | Em7 | Cadd9 Dsus4 | Em7 | Cadd9 | A7sus4 |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Cadd9 Em7 | G Em7 | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D . D . D U . U D U D U D U",
+        "time": "4/4",
+        "note": "Keep the hand swinging in sixteenths; the ups after beat 2 give the push."
+      }
+    ],
+    "tips": "Fingers 3 and 4 stay planted on the 3rd fret of the B and high e strings for every chord. Only the bass fingers move, so practise the changes by lifting nothing but those. If a chord buzzes, check that finger 3 is not touching the open G string.",
+    "theory": "In the capo key the chords are i7 - III - VII - IV, with sus chords in place of plain triads. The two top notes ring through every shape as a pedal tone, which is why four different chords blur into one shimmering sound."
+  },
+  {
+    "id": "beatles-while-my-guitar-gently-weeps",
+    "title": "While My Guitar Gently Weeps",
+    "artist": "The Beatles",
+    "year": 1968,
+    "genre": "Classic Rock",
+    "category": "color",
+    "level": 4,
+    "module": 11,
+    "key": "A minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 116,
+    "time": "4/4",
+    "chords": [
+      "Am",
+      "Am/G",
+      "Am/F#",
+      "Fmaj7",
+      "G",
+      "D",
+      "E",
+      "A",
+      "C#m",
+      "F#m",
+      "Bm"
+    ],
+    "shapes": {
+      "Am/G": "302210",
+      "Am/F#": "202210",
+      "Fmaj7": "xx3210"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Am Am/G | Am/F# Fmaj7 | Am G | D E | x2"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| A | C#m | F#m | C#m | Bm | % | E | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Hit the bass note of each slash chord clearly on beat 1 and 3."
+      }
+    ],
+    "tips": "Keep the Am shape held and walk your thumb or ring finger down the low E string: 3rd fret G, 2nd fret F#, then reshape to Fmaj7. The bridge needs two barres (C#m and F#m); practise A to C#m on its own first.",
+    "theory": "The bass falls A G F# F under a held Am, a descending bass line. The bridge switches to A major (parallel major, modal mixture) with I iii vi iii ii V before falling back to the minor verse."
+  },
+  {
+    "id": "beatles-something",
+    "title": "Something",
+    "artist": "The Beatles",
+    "year": 1969,
+    "genre": "Classic Rock",
+    "category": "color",
+    "level": 5,
+    "module": 9,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 66,
+    "time": "4/4",
+    "chords": [
+      "F",
+      "Eb",
+      "G",
+      "C",
+      "Cmaj7",
+      "C7",
+      "D7",
+      "Am",
+      "Am/G#",
+      "Am7/G",
+      "D/F#",
+      "A",
+      "C#m/G#",
+      "F#m",
+      "A/E",
+      "D"
+    ],
+    "shapes": {
+      "Eb": "x68886",
+      "Cmaj7": "x32000",
+      "Am/G#": "4x2210",
+      "Am7/G": "302010",
+      "D/F#": "200232",
+      "C#m/G#": "4x6654",
+      "A/E": "002220"
+    },
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| F Eb G |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| C | Cmaj7 | C7 | F | D7 | G | Am Am/G# | Am7/G D/F# | F Eb G | x2"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| A | C#m/G# | F#m | A/E | D | G | A | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Ballad",
+        "pattern": "D . . U . U D U",
+        "time": "4/4",
+        "note": "Slow and even; let the descending inner lines be heard."
+      }
+    ],
+    "tips": "Two moving lines do the work. In C Cmaj7 C7 only one note changes (C, B, Bb on the top strings). In Am to D/F# the bass drops a half step each time. Isolate those moves before playing the whole verse. The Eb in the turnaround is a barre at fret 6.",
+    "theory": "C Cmaj7 C7 is a line cliche leading to IV; D7 is V of V. The Am line is a chromatic descending bass. The bridge modulates up to A major, and F Eb G (Eb is bIII, borrowed from C minor) turns back home."
+  },
+  {
+    "id": "van-morrison-moondance",
+    "title": "Moondance",
+    "artist": "Van Morrison",
+    "year": 1970,
+    "genre": "Classic Rock",
+    "category": "color",
+    "level": 4,
+    "module": 11,
+    "key": "A minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 130,
+    "time": "4/4",
+    "chords": [
+      "Am7",
+      "Bm7",
+      "Dm7",
+      "F",
+      "E7"
+    ],
+    "shapes": {
+      "Am7": "5x555x",
+      "Bm7": "7x777x",
+      "Dm7": "x5756x",
+      "F": "x8756x",
+      "E7": "x7675x"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Am7 Bm7 | Am7 Bm7 | x4"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| Dm7 | Am7 | Dm7 | Am7 | Dm7 | Am7 | F | E7 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Swing comp",
+        "pattern": "D . >D . D . >D U",
+        "time": "4/4",
+        "note": "Swing the eighths and keep chords short; mute by relaxing the fretting hand."
+      }
+    ],
+    "tips": "Am7 and Bm7 are the same shape, root on string 6, moved up two frets: exactly the slide-a-shape idea. Keep it light and choppy. The F and E7 voicings sit near fret 7 so the turnaround stays in one area. Chorus left out; verse and pre-chorus carry the song.",
+    "theory": "Am7 to Bm7 is i7 to ii7. A natural-minor ii would be diminished; the F# in Bm7 comes from A Dorian, which is why the verse floats. Dm7 Am7 is iv-i, and E7 is the major V7 that pulls home."
+  },
+  {
+    "id": "getz-gilberto-the-girl-from-ipanema",
+    "title": "The Girl from Ipanema",
+    "artist": "Stan Getz and Joao Gilberto",
+    "year": 1964,
+    "genre": "Jazz",
+    "category": "color",
+    "level": 5,
+    "module": 9,
+    "key": "F major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 128,
+    "time": "4/4",
+    "chords": [
+      "Fmaj7",
+      "G7",
+      "Gm7",
+      "Gb7",
+      "Gbmaj7",
+      "B7",
+      "F#m7",
+      "D7",
+      "Eb7",
+      "Am7",
+      "C7"
+    ],
+    "shapes": {
+      "Fmaj7": "1x221x",
+      "G7": "3x343x",
+      "Gm7": "3x333x",
+      "Gb7": "2x232x",
+      "Gbmaj7": "2x332x",
+      "B7": "x2120x",
+      "F#m7": "2x222x",
+      "D7": "x5453x",
+      "Eb7": "x6564x",
+      "Am7": "5x555x",
+      "C7": "x3231x"
+    },
+    "sections": [
+      {
+        "name": "A section",
+        "prog": "| Fmaj7 | % | G7 | % | Gm7 | Gb7 | Fmaj7 | Gb7 | x2"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| Gbmaj7 | % | B7 | % | F#m7 | % | D7 | % | Gm7 | % | Eb7 | % | Am7 | D7 | Gm7 | C7 |"
+      },
+      {
+        "name": "Last A",
+        "prog": "| Fmaj7 | % | G7 | % | Gm7 | Gb7 | Fmaj7 | Gb7 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Bossa",
+        "pattern": "B U . U B U . U",
+        "time": "4/4",
+        "note": "B = thumb on the root; U = fingers pluck the top strings together."
+      }
+    ],
+    "tips": "These are four-note shell voicings: root on string 6 or 5, middle strings for the colour, top string muted. Fmaj7, G7, Gm7 and Gb7 are all one family of shapes a fret or two apart. Learn the A section until it runs alone, then tackle the bridge.",
+    "theory": "A section: Imaj7 - II7 (V of V) - ii7 - bII7. Gb7 replaces C7 a tritone away (tritone substitution). The bridge jumps up a half step to Gbmaj7, then dominants (B7, D7, Eb7) lead to a ii-V (Gm7 C7) home."
+  },
+  {
+    "id": "fleetwood-mac-dreams",
+    "title": "Dreams",
+    "artist": "Fleetwood Mac",
+    "year": 1977,
+    "genre": "Classic Rock",
+    "category": "color",
+    "level": 3,
+    "module": 11,
+    "key": "A minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 120,
+    "time": "4/4",
+    "chords": [
+      "Fmaj7",
+      "G6",
+      "Am",
+      "G"
+    ],
+    "shapes": {
+      "Fmaj7": "xx3210",
+      "G6": "320000"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Fmaj7 | G6 | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Am | G | Fmaj7 | G6 | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Soft and steady; the drums carry the groove, the guitar just floats."
+      }
+    ],
+    "tips": "Fmaj7 and G6 both leave the top two strings open, so the change is just the low fingers. Let the open B and high e ring through both. The chorus is where Am finally appears; play it a little stronger.",
+    "theory": "The verse rocks between bVI and bVII (Fmaj7 and G6) of A minor and never lands, a hovering Aeolian sound. The chorus finally reaches Am, the i, which is why it feels like an arrival."
+  },
+  {
+    "id": "grover-washington-just-the-two-of-us",
+    "title": "Just the Two of Us",
+    "artist": "Grover Washington Jr. and Bill Withers",
+    "year": 1980,
+    "genre": "Soul",
+    "category": "color",
+    "level": 4,
+    "module": 9,
+    "key": "F minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 96,
+    "time": "4/4",
+    "chords": [
+      "Dbmaj7",
+      "C7",
+      "Fm7",
+      "Ebm7",
+      "Ab7"
+    ],
+    "shapes": {
+      "Dbmaj7": "x4311x",
+      "C7": "x3231x",
+      "Fm7": "1x111x",
+      "Ebm7": "x6464x",
+      "Ab7": "4x454x"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Dbmaj7 | C7 | Fm7 | Ebm7 Ab7 | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Dbmaj7 | C7 | Fm7 | Ebm7 Ab7 | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Soul sixteenths",
+        "pattern": "D . . U . U . U D . . U . U D U",
+        "time": "4/4",
+        "note": "Light top-string strums; leave space for the bass."
+      }
+    ],
+    "tips": "Every voicing is four strings with the others muted, so your fretting hand must damp the unused strings. Dbmaj7 to C7 is a half step down; Fm7 is a one-finger barre at fret 1. Loop the four bars slowly until the shapes fall into place.",
+    "theory": "In F minor it is VImaj7 - V7 - i7, then Ebm7 Ab7, a ii-V aimed at Db. C7 is the major dominant of Fm, and the ii-V leads straight back to the first chord, so the loop never ends."
+  },
+  {
+    "id": "rolling-stones-angie",
+    "title": "Angie",
+    "artist": "The Rolling Stones",
+    "year": 1973,
+    "genre": "Classic Rock",
+    "category": "color",
+    "level": 3,
+    "module": 9,
+    "key": "A minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 68,
+    "time": "4/4",
+    "chords": [
+      "Am",
+      "E7",
+      "Gsus4",
+      "G",
+      "Fsus2",
+      "F",
+      "C",
+      "Csus4",
+      "Dm"
+    ],
+    "shapes": {
+      "Gsus4": "330013",
+      "Fsus2": "xx3011",
+      "Csus4": "x33011"
+    },
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| Am | E7 | Gsus4 G | Fsus2 F | C Csus4 | C |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| Am | E7 | G | F | C | % | x2"
+      },
+      {
+        "name": "Middle",
+        "prog": "| G | Dm | Am | C | F | G | % | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Ballad",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Gentle; let each sus chord resolve on the second half of the bar."
+      }
+    ],
+    "tips": "The sus decorations are single-finger moves: add your pinky for Gsus4 and Csus4, lift a finger for Fsus2. Learn the plain chords first, then add the decorations once the changes are smooth.",
+    "theory": "Am E7 is i - V7 in A minor; the G# in E7 comes from harmonic minor. G and F are VII and VI. Each sus chord suspends the 3rd and then lets it fall back, a small melody inside the harmony."
+  },
+  {
+    "id": "beatles-in-my-life",
+    "title": "In My Life",
+    "artist": "The Beatles",
+    "year": 1965,
+    "genre": "Classic Rock",
+    "category": "color",
+    "level": 4,
+    "module": 11,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 103,
+    "time": "4/4",
+    "chords": [
+      "A",
+      "E",
+      "F#m",
+      "A7",
+      "D",
+      "Dm",
+      "G",
+      "B"
+    ],
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| A E | A E |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| A E | F#m A7 | D Dm | A | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| F#m | D | G | A | F#m | B | Dm | A |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Light and lilting; accent beats 2 and 4 with the snare."
+      }
+    ],
+    "tips": "D to Dm is one finger: move the F# on the high e string down to F. Feel that half step drop. The B chord in the chorus is a barre; if it is not ready, B7 (x21202) works while you build up to it.",
+    "theory": "A7 is V7 of D. Dm is the iv borrowed from A minor (modal mixture), its F sinking to E. In the chorus G is bVII borrowed from A Mixolydian, and B is V of V."
+  },
+  {
+    "id": "green-day-wake-me-up-when-september-ends",
+    "title": "Wake Me Up When September Ends",
+    "artist": "Green Day",
+    "year": 2004,
+    "genre": "Rock",
+    "category": "color",
+    "level": 3,
+    "module": 11,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 105,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "G/F#",
+      "Em",
+      "Em/D",
+      "C",
+      "Cm",
+      "Bm",
+      "D"
+    ],
+    "shapes": {
+      "G/F#": "220003",
+      "Em/D": "xx0000"
+    },
+    "sections": [
+      {
+        "name": "Verse / Chorus",
+        "prog": "| G | G/F# | Em | Em/D | C | Cm | G | % | x2"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| Em | Bm | C | G | Em | Bm | C | D |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Start fingerpicked, then strum this from the second verse on."
+      }
+    ],
+    "tips": "Hear the bass walking down: G, F#, E, D, C. Keep your eyes on the low strings and let the top of each chord stay simple. Cm is a barre at fret 3; going from C to Cm, slide the whole hand up and squeeze.",
+    "theory": "G G/F# Em Em/D C is a descending bass line, one scale step per bar. Then C to Cm: Cm is iv borrowed from G minor (modal mixture), and its Eb falling to D in the G chord is the song's ache."
+  },
+  {
+    "id": "prince-purple-rain",
+    "title": "Purple Rain",
+    "artist": "Prince",
+    "year": 1984,
+    "genre": "Rock",
+    "category": "color",
+    "level": 3,
+    "module": 9,
+    "key": "Bb major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 57,
+    "time": "4/4",
+    "chords": [
+      "Bbsus2",
+      "Gm7",
+      "F",
+      "Eb"
+    ],
+    "shapes": {
+      "Bbsus2": "x13311",
+      "Gm7": "353333",
+      "Eb": "x65343"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Bbsus2 | Gm7 | F | Eb | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Bbsus2 | Gm7 | F | Eb | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Slow ballad",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Very slow; let every chord ring and swell."
+      }
+    ],
+    "tips": "Bbsus2 is an A-shape barre at fret 1 with the B string left on the barre at fret 1 instead of fret 3. At this slow tempo every buzz is audible, so press evenly and let each chord ring its full length. Voicings simplified from the record.",
+    "theory": "I - vi - V - IV in Bb. Bbsus2 swaps the 3rd (D) for the 2nd (C), so the home chord sounds open rather than settled. Gm7 shares three notes with Bb, which is why vi sounds like a darker shade of I."
+  },
+  {
+    "id": "marvin-gaye-whats-going-on",
+    "title": "What's Going On",
+    "artist": "Marvin Gaye",
+    "year": 1971,
+    "genre": "Soul",
+    "category": "color",
+    "level": 4,
+    "module": 9,
+    "key": "E major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 102,
+    "time": "4/4",
+    "chords": [
+      "Emaj7",
+      "C#m7",
+      "F#m7",
+      "A/B"
+    ],
+    "shapes": {
+      "Emaj7": "x79897",
+      "C#m7": "x46454",
+      "F#m7": "242222",
+      "A/B": "x2x220"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Emaj7 | % | C#m7 | % | x2"
+      },
+      {
+        "name": "Turnaround",
+        "prog": "| F#m7 | % | A/B | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Soft soul",
+        "pattern": "D . . U . U D U",
+        "time": "4/4",
+        "note": "Play quietly, mostly top strings, and keep it loose."
+      }
+    ],
+    "tips": "Emaj7 and C#m7 are A-shape barres a few frets apart; keep the hand relaxed and slide rather than lift. A/B is an A chord over a B bass, a soft way to play a B11. Arrangement simplified to the main loop.",
+    "theory": "Imaj7 - vi7 - ii7 - V11, the I vi ii V circle with sevenths on everything. A/B puts the IV triad over the V bass, so the dominant sounds gentle and never pulls hard."
+  },
+  {
+    "id": "mamas-and-papas-california-dreamin",
+    "title": "California Dreamin'",
+    "artist": "The Mamas and the Papas",
+    "year": 1965,
+    "genre": "Pop",
+    "category": "color",
+    "level": 3,
+    "module": 11,
+    "key": "C# minor",
+    "capo": 4,
+    "tuning": "standard",
+    "tempo": 112,
+    "time": "4/4",
+    "chords": [
+      "Am",
+      "G",
+      "F",
+      "Esus4",
+      "E",
+      "C",
+      "E7"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Am G | F G | Esus4 | E | F C | E7 Am | F | Esus4 E |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Am G | F G | Esus4 | E | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Push the Esus4 to E change so you hear the resolution."
+      }
+    ],
+    "tips": "With the capo at 4 these are easy open shapes. Esus4 to E is one finger: put your pinky on the 2nd fret of the G string, then lift it. Practise F C E7 Am, the trickiest run, slowly.",
+    "theory": "Am G F G is i - VII - VI - VII. Esus4 delays, then E (the major V, its G# from harmonic minor) pulls back to Am. C E7 Am is III - V7 - i, a classic minor-key cadence."
+  },
+  {
+    "id": "frank-sinatra-fly-me-to-the-moon",
+    "title": "Fly Me to the Moon",
+    "artist": "Frank Sinatra",
+    "year": 1964,
+    "genre": "Jazz",
+    "category": "color",
+    "level": 5,
+    "module": 9,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 118,
+    "time": "4/4",
+    "chords": [
+      "Am7",
+      "Dm7",
+      "G7",
+      "Cmaj7",
+      "C7",
+      "Fmaj7",
+      "Bm7b5",
+      "E7",
+      "A7",
+      "Em7"
+    ],
+    "shapes": {
+      "Am7": "5x555x",
+      "Dm7": "x5756x",
+      "G7": "3x343x",
+      "Cmaj7": "x3545x",
+      "C7": "x3535x",
+      "Fmaj7": "1x221x",
+      "Bm7b5": "x2323x",
+      "E7": "020100",
+      "A7": "5x565x",
+      "Em7": "x7978x"
+    },
+    "sections": [
+      {
+        "name": "A1",
+        "prog": "| Am7 | Dm7 | G7 | Cmaj7 C7 | Fmaj7 | Bm7b5 | E7 | Am7 A7 |"
+      },
+      {
+        "name": "A2",
+        "prog": "| Dm7 | G7 | Cmaj7 | Am7 | Dm7 | G7 | Cmaj7 | Bm7b5 E7 |"
+      },
+      {
+        "name": "Final A",
+        "prog": "| Dm7 | G7 | Em7 A7 | Dm7 G7 | Cmaj7 | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Swing quarters",
+        "pattern": "D >D D >D",
+        "time": "4/4",
+        "note": "Four short down strums per bar, accent 2 and 4, like a big-band rhythm guitarist."
+      }
+    ],
+    "tips": "Learn the shell voicings first: root on the low string, 3rd and 7th on the middle strings. Then notice the root moves by fifths, so your hand moves between string 6 and string 5 roots in a pattern. Form shown is the first half, then the closing bars.",
+    "theory": "Am7 Dm7 G7 Cmaj7 Fmaj7 Bm7b5 E7 Am7 is a chain of falling fifths through C major. Bm7b5 E7 Am7 is the minor ii-V-i; A7 is V7 of Dm and E7 is V7 of Am, secondary dominants."
+  },
+  {
+    "id": "stevie-wonder-isnt-she-lovely",
+    "title": "Isn't She Lovely",
+    "artist": "Stevie Wonder",
+    "year": 1976,
+    "genre": "Soul",
+    "category": "color",
+    "level": 4,
+    "module": 9,
+    "key": "C# minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 119,
+    "time": "4/4",
+    "chords": [
+      "C#m7",
+      "F#7",
+      "B",
+      "E"
+    ],
+    "shapes": {
+      "C#m7": "x46454",
+      "F#7": "242322",
+      "B": "x24442",
+      "E": "x79997"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| C#m7 | F#7 | B | E | x4"
+      },
+      {
+        "name": "Chorus / Solo",
+        "prog": "| C#m7 | F#7 | B | E | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Shuffle sixteenths",
+        "pattern": "D . D U . U D U D U D U . U D U",
+        "time": "4/4",
+        "note": "Swing the sixteenths slightly and keep the volume down."
+      }
+    ],
+    "tips": "The whole song is one loop, so the test is clean, relaxed barres. C#m7 and B are A-shape barres at fret 4 and 2; F#7 is an E-shape at 2. Keep your thumb low behind the neck and move as one unit. Arrangement simplified to the loop.",
+    "theory": "In C# minor the loop is i7 - IV7 - VII - III; the major IV7 (F#7) is the Dorian touch. Heard from E major it is vi7 - II7 - V - I, with F#7 as V of B: roots fall in fifths C# F# B E, and the loop starts again."
+  },
+  {
+    "id": "eagles-desperado",
+    "title": "Desperado",
+    "artist": "Eagles",
+    "year": 1973,
+    "genre": "Classic Rock",
+    "category": "color",
+    "level": 4,
+    "module": 11,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 60,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "G7",
+      "C",
+      "Cm",
+      "Em",
+      "A7",
+      "D7",
+      "Bm",
+      "D"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G G7 | C Cm | G Em | A7 D7 | x2"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| Em | Bm | C | G | Em | A7 | D | D7 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Ballad",
+        "pattern": "D . . U . U D U",
+        "time": "4/4",
+        "note": "Very slow; play softly and let the chord changes sing."
+      }
+    ],
+    "tips": "This is a piano ballad, so play it slowly with full chords. C to Cm is the moment to nail: use the A-shape Cm at fret 3 and land it in time. Bridge and endings simplified to the main changes.",
+    "theory": "G7 is V7 of C, a secondary dominant. Cm is iv borrowed from G minor (modal mixture): E falls to Eb then D. A7 is V of V, and D7 brings it home. Classic heartbreak harmony."
+  },
+  {
+    "id": "tom-petty-free-fallin",
+    "title": "Free Fallin'",
+    "artist": "Tom Petty",
+    "year": 1989,
+    "genre": "Rock",
+    "category": "color",
+    "level": 3,
+    "module": 9,
+    "key": "F major",
+    "capo": 3,
+    "tuning": "standard",
+    "tempo": 84,
+    "time": "4/4",
+    "chords": [
+      "D",
+      "Dsus4",
+      "Asus4"
+    ],
+    "shapes": {
+      "Dsus4": "xx0233",
+      "Asus4": "x02230"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| D Dsus4 | D Asus4 | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D Dsus4 | D Asus4 | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Play the sus chords a little early, anticipating the beat."
+      }
+    ],
+    "tips": "D to Dsus4 is your pinky on the 3rd fret of the high e. The skill is timing: the sus chords land just before the beat. Count it slowly, then play along with the record. Keep the strum light so the jangle comes through.",
+    "theory": "I - Isus4 - I - Vsus4. The sus4 swaps the 3rd (F#) for the 4th (G), which wants to fall back. Asus4 never resolves to A, so the V never fully lands and the loop keeps rolling forward."
+  },
+  {
+    "id": "maroon-5-sunday-morning",
+    "title": "Sunday Morning",
+    "artist": "Maroon 5",
+    "year": 2002,
+    "genre": "Pop",
+    "category": "color",
+    "level": 3,
+    "module": 9,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 88,
+    "time": "4/4",
+    "chords": [
+      "Dm7",
+      "G7",
+      "Cmaj7"
+    ],
+    "shapes": {
+      "Dm7": "x5756x",
+      "G7": "3x343x",
+      "Cmaj7": "x3545x"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Dm7 | G7 | Cmaj7 | % | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Dm7 | G7 | Cmaj7 | % | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Laid-back sixteenths",
+        "pattern": "D . . U . U D U . U D U D U D U",
+        "time": "4/4",
+        "note": "Keep it light and behind the beat."
+      }
+    ],
+    "tips": "Three four-string voicings within frets 3 to 7. Dm7 and Cmaj7 are both root-on-string-5 shapes, and G7 has its root on string 6. Mute the unused strings with the fretting hand. Arrangement simplified to the main loop.",
+    "theory": "ii7 - V7 - Imaj7 in C, the most important progression in jazz. Each chord keeps two notes from the one before and moves the others by a step, so the harmony slides rather than jumps."
+  },
+  {
+    "id": "beatles-nowhere-man",
+    "title": "Nowhere Man",
+    "artist": "The Beatles",
+    "year": 1965,
+    "genre": "Classic Rock",
+    "category": "color",
+    "level": 3,
+    "module": 11,
+    "key": "E major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 124,
+    "time": "4/4",
+    "chords": [
+      "E",
+      "B",
+      "A",
+      "F#m",
+      "Am",
+      "G#m",
+      "B7"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| E | B | A | E | F#m | Am | E | % | x2"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| G#m | % | A | % | G#m | % | F#m | B7 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Bright and driving; accent 2 and 4."
+      }
+    ],
+    "tips": "F#m to Am is the special move: try F#m as a barre at fret 2, then Am as a barre at fret 5. Hear how the A minor darkens the line. B and G#m are barres too; practise them as one-shape moves.",
+    "theory": "I V IV I, then ii (F#m) to iv (Am). Am is borrowed from E minor (modal mixture): its C sinks to B in the E chord. The bridge uses iii and IV and ends on V7."
+  },
+  {
+    "id": "beatles-youve-got-to-hide-your-love-away",
+    "title": "You've Got to Hide Your Love Away",
+    "artist": "The Beatles",
+    "year": 1965,
+    "genre": "Folk",
+    "category": "color",
+    "level": 3,
+    "module": 11,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 120,
+    "time": "3/4",
+    "chords": [
+      "G",
+      "D",
+      "F",
+      "C",
+      "Dsus4",
+      "Dsus2"
+    ],
+    "shapes": {
+      "Dsus4": "xx0233",
+      "Dsus2": "xx0230"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | D | F | G | C | F | C | % | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | C | Dsus4 | D Dsus2 D | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Waltz",
+        "pattern": "D . D U D U",
+        "time": "3/4",
+        "note": "Big strum on beat 1, lighter down-ups after."
+      }
+    ],
+    "tips": "F is the challenge in open position: use the small F (xx3211) if the barre is not ready. In the chorus keep the D shape held and only move your pinky and middle finger for the sus4 and sus2.",
+    "theory": "F is bVII, borrowed from G Mixolydian, which gives the folk, modal sound. Dsus4 D Dsus2 D is one moving note over a D chord (G, F#, E, F#), a melody played inside the chord."
+  },
+  {
+    "id": "beatles-yesterday",
+    "title": "Yesterday",
+    "artist": "The Beatles",
+    "year": 1965,
+    "genre": "Classic Rock",
+    "category": "color",
+    "level": 4,
+    "module": 9,
+    "key": "F major",
+    "capo": 0,
+    "tuning": "whole step down",
+    "tempo": 97,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "F#m7",
+      "B7",
+      "Em",
+      "Em/D",
+      "C",
+      "D7",
+      "A7",
+      "D",
+      "Am"
+    ],
+    "shapes": {
+      "F#m7": "2x222x",
+      "Em/D": "xx0000"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | F#m7 B7 | Em Em/D | C D7 | G | Em A7 | C G |"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| F#m7 B7 | Em D C | Am D7 | G | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Gentle",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Soft; play only the top four or five strings."
+      }
+    ],
+    "tips": "Played in G with every string tuned down a whole step, which sounds in F. In standard tuning it plays in G and still works. F#m7 to B7 comes fast; practise that pair alone. The verse is seven bars long, so count it.",
+    "theory": "F#m7 B7 Em is a ii-V into vi, a minor cadence inside G major. Em Em/D C walks the bass down E D C. A7 is V7 of D, a secondary dominant. The phrase is famous for its seven-bar length."
+  },
+  {
+    "id": "kenny-dorham-blue-bossa",
+    "title": "Blue Bossa",
+    "artist": "Joe Henderson (written by Kenny Dorham)",
+    "year": 1963,
+    "genre": "Jazz",
+    "category": "color",
+    "level": 5,
+    "module": 9,
+    "key": "C minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 140,
+    "time": "4/4",
+    "chords": [
+      "Cm7",
+      "Fm7",
+      "Dm7b5",
+      "G7",
+      "Ebm7",
+      "Ab7",
+      "Dbmaj7"
+    ],
+    "shapes": {
+      "Cm7": "x3534x",
+      "Fm7": "1x111x",
+      "Dm7b5": "x5656x",
+      "G7": "3x343x",
+      "Ebm7": "x6464x",
+      "Ab7": "4x454x",
+      "Dbmaj7": "x4656x"
+    },
+    "sections": [
+      {
+        "name": "A (C minor)",
+        "prog": "| Cm7 | % | Fm7 | % | Dm7b5 | G7 | Cm7 | % |"
+      },
+      {
+        "name": "B (to Db major and back)",
+        "prog": "| Ebm7 | Ab7 | Dbmaj7 | % | Dm7b5 | G7 | Cm7 | Dm7b5 G7 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Bossa",
+        "pattern": "B U . U B U . U",
+        "time": "4/4",
+        "note": "Thumb on the root, fingers pluck the upper notes."
+      }
+    ],
+    "tips": "A classic jam tune: 16 bars, two key areas. Learn the A section until Cm7 to Fm7 to Dm7b5 G7 is automatic, then the B section as its own ii-V-I. All voicings stay between frets 1 and 6.",
+    "theory": "i7 - iv7 - iim7b5 - V7 - i in C minor. Bars 9 to 12 slip up a half step into Db major with its own ii-V-I (Ebm7 Ab7 Dbmaj7), a short modulation; a minor ii-V (Dm7b5 G7) brings it home."
+  },
+  {
+    "id": "billy-joel-piano-man",
+    "title": "Piano Man",
+    "artist": "Billy Joel",
+    "year": 1973,
+    "genre": "Singer-Songwriter",
+    "category": "color",
+    "level": 4,
+    "module": 9,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 180,
+    "time": "3/4",
+    "chords": [
+      "C",
+      "G/B",
+      "Am",
+      "C/G",
+      "F",
+      "C/E",
+      "D7",
+      "G"
+    ],
+    "shapes": {
+      "G/B": "x20003",
+      "C/G": "332010",
+      "C/E": "032010"
+    },
+    "sections": [
+      {
+        "name": "Verse (first half)",
+        "prog": "| C | G/B | Am | C/G | F | C/E | D7 | G |"
+      },
+      {
+        "name": "Verse (second half)",
+        "prog": "| C | G/B | Am | C/G | F | G | C | % |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C | G/B | Am | C/G | F | C/E | D7 | G | C | G/B | Am | C/G | F | G | C | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Waltz",
+        "pattern": "B . D U D U",
+        "time": "3/4",
+        "note": "Pick the bass note on beat 1, then strum; the bass line is the song."
+      }
+    ],
+    "tips": "The bass note matters more than the chord. Pick the lowest note of each shape on beat 1 and hear it step down the scale. G/B and C/E keep most fingers from G and C, so the hand barely moves.",
+    "theory": "The bass walks down the C major scale: C B A G F E D, then G. Each slash chord is an ordinary chord with another scale note in the bass, a descending bass line. D7 is V of V."
+  },
+  {
+    "id": "joe-cocker-feelin-alright",
+    "title": "Feelin' Alright",
+    "artist": "Joe Cocker",
+    "year": 1969,
+    "genre": "Soul",
+    "category": "color",
+    "level": 3,
+    "module": 9,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 104,
+    "time": "4/4",
+    "chords": [
+      "C7",
+      "F7"
+    ],
+    "shapes": {
+      "C7": "x3231x",
+      "F7": "1x121x"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| C7 | F7 | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C7 | F7 | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Funky sixteenths",
+        "pattern": "D . D U x U D U D U D U x U D U",
+        "time": "4/4",
+        "note": "x = muted chuck on beats 2 and 4."
+      }
+    ],
+    "tips": "Two chords for the whole song, so it is all groove. Mute the unused strings with your fretting hand, and release pressure for the chucks on 2 and 4. Play along with the record and lock in with the drums.",
+    "theory": "I7 - IV7: both chords are dominant sevenths, used for colour rather than to resolve, the blues way. C7's Bb gives the vamp a C Mixolydian sound."
+  },
+  {
+    "id": "pink-floyd-breathe",
+    "title": "Breathe",
+    "artist": "Pink Floyd",
+    "year": 1973,
+    "genre": "Classic Rock",
+    "category": "color",
+    "level": 4,
+    "module": 11,
+    "key": "E minor (Dorian)",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 63,
+    "time": "4/4",
+    "chords": [
+      "Emadd9",
+      "A",
+      "Cmaj7",
+      "Bm7",
+      "Fmaj7",
+      "G",
+      "D7#9"
+    ],
+    "shapes": {
+      "Emadd9": "022002",
+      "Cmaj7": "x32000",
+      "Bm7": "x24232",
+      "Fmaj7": "xx3210",
+      "D7#9": "x5456x"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Emadd9 | % | A | % | x2"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| Cmaj7 | % | Bm7 | % | Fmaj7 | % | G | D7#9 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Slow",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Very relaxed; let the chords bloom."
+      }
+    ],
+    "tips": "Emadd9 is Em with your pinky on the 2nd fret of the high e. The D7#9 at fret 5 is the Hendrix chord; it is meant to clash. Bridge simplified (a passing diminished chord is left out).",
+    "theory": "Em to A is i to IV major: A's C# comes from E Dorian, the floating sound. The bridge uses bVI (Cmaj7), v (Bm7) and Fmaj7, the bII from E Phrygian, before D7#9 leads back."
+  },
+  {
+    "id": "bob-dylan-lay-lady-lay",
+    "title": "Lay Lady Lay",
+    "artist": "Bob Dylan",
+    "year": 1969,
+    "genre": "Folk",
+    "category": "color",
+    "level": 3,
+    "module": 11,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 76,
+    "time": "4/4",
+    "chords": [
+      "A",
+      "C#m",
+      "G",
+      "Bm",
+      "E",
+      "F#m",
+      "Asus4",
+      "D"
+    ],
+    "shapes": {
+      "Asus4": "x02230"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| A C#m | G Bm | x4"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| C#m | E | F#m | A Asus4 | A Bm | C#m D | A | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Lazy country feel; let the changes sway."
+      }
+    ],
+    "tips": "A to C#m and G to Bm come two to a bar. Use the A-shape barre for C#m at fret 4 and the A-shape Bm at fret 2: the same shape slid down two frets, so the hand knows it. Bridge simplified.",
+    "theory": "A C#m G Bm: G is bVII, borrowed from A Mixolydian. The roots climb a major third (A to C#), then fall to G and climb a major third again (G to B), giving the verse its swaying, unexpected motion."
+  },
+  {
+    "id": "ed-sheeran-thinking-out-loud",
+    "title": "Thinking Out Loud",
+    "artist": "Ed Sheeran",
+    "year": 2014,
+    "genre": "Pop",
+    "category": "color",
+    "level": 3,
+    "module": 9,
+    "key": "D major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 79,
+    "time": "4/4",
+    "chords": [
+      "D",
+      "D/F#",
+      "G",
+      "A",
+      "Em",
+      "Bm"
+    ],
+    "shapes": {
+      "D/F#": "200232"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| D D/F# | G A | x4"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| Em A | D | Em A | Em A | Bm | Em A |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D D/F# | G A | x4"
+      },
+      {
+        "name": "Chorus ending",
+        "prog": "| Bm A | G D/F# | Em A | D |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Swung ballad",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Swing the eighths into a lazy triplet feel."
+      }
+    ],
+    "tips": "D to D/F# is the key move: keep the D shape and wrap your thumb (or use the middle finger) on the 2nd fret of the low E. The bass then climbs D F# G A. Practise just that climb until it is smooth.",
+    "theory": "I - I/3 - IV - V in D. The slash chord puts the 3rd (F#) in the bass, so the bass walks up the scale D F# G A. The pre-chorus is ii - V - I (Em A D), and the ending runs vi V IV I/3 ii V I."
+  },
+  {
+    "id": "procol-harum-a-whiter-shade-of-pale",
+    "title": "A Whiter Shade of Pale",
+    "artist": "Procol Harum",
+    "year": 1967,
+    "genre": "Classic Rock",
+    "category": "color",
+    "level": 4,
+    "module": 9,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 74,
+    "time": "4/4",
+    "chords": [
+      "C",
+      "C/B",
+      "Am",
+      "Am/G",
+      "F",
+      "F/E",
+      "Dm",
+      "Dm/C",
+      "G",
+      "G/F",
+      "Em",
+      "Em/D",
+      "C/E"
+    ],
+    "shapes": {
+      "C/B": "x22010",
+      "Am/G": "302210",
+      "F/E": "0x3211",
+      "Dm/C": "x30231",
+      "G/F": "1x0003",
+      "Em/D": "xx0000",
+      "C/E": "032010"
+    },
+    "sections": [
+      {
+        "name": "Intro / Verse",
+        "prog": "| C C/B | Am Am/G | F F/E | Dm Dm/C | G G/F | Em Em/D | C C/E | F G |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C C/B | Am Am/G | F F/E | Dm Dm/C | G G/F | Em Em/D | C C/E | F G |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Organ feel",
+        "pattern": "B . D . B . D U",
+        "time": "4/4",
+        "note": "Pick the bass note clearly on beats 1 and 3; strum lightly in between."
+      }
+    ],
+    "tips": "Every second chord is the same chord with the bass one step lower. Pick the bass note on its own first and hear the line walk down the C scale twice. Simplified: the record adds two passing half-diminished chords.",
+    "theory": "A descending bass line under I vi IV ii V iii: each chord is followed by its own inversion with the next scale note in the bass, so the bass falls C B A G F E D C, one step per half bar."
+  },
+  {
+    "id": "neil-young-harvest-moon",
+    "title": "Harvest Moon",
+    "artist": "Neil Young",
+    "year": 1992,
+    "genre": "Folk",
+    "category": "color",
+    "level": 3,
+    "module": 9,
+    "key": "D major",
+    "capo": 0,
+    "tuning": "drop D",
+    "tempo": 113,
+    "time": "4/4",
+    "chords": [
+      "Em7",
+      "D",
+      "D6",
+      "Dmaj7",
+      "G",
+      "Bm/D",
+      "A7sus4",
+      "A7"
+    ],
+    "shapes": {
+      "Em7": "xx2033",
+      "D": "xx0232",
+      "D6": "xx0202",
+      "Dmaj7": "xx0222",
+      "G": "xx5433",
+      "Bm/D": "xx0432",
+      "A7sus4": "x02030",
+      "A7": "x02020"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Em7 | % | D D6 Dmaj7 | D D6 Dmaj7 | x2"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| G | D Bm/D Dmaj7 | D Bm/D Dmaj7 | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A7sus4 A7 | A7sus4 A7 | D D6 Dmaj7 | D D6 Dmaj7 | D D6 Dmaj7 | D D6 Dmaj7 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Gentle",
+        "pattern": "B . D U . U D U",
+        "time": "4/4",
+        "note": "Thumb the open low D on beat 1, then brush the top strings."
+      }
+    ],
+    "tips": "Tune the low E down to D and let it ring under every D chord. The D D6 Dmaj7 figure is the high e held at fret 2 while the B string moves 3, 0, 2 (D, B, C#). Shapes shown use the top four strings, so they work in any tuning.",
+    "theory": "The D chord changes colour without changing harmony: D6 adds B, Dmaj7 adds C#, a line moving inside one chord. Em7 is ii7, G is IV, and A7sus4 to A7 is V7 delayed by a suspended 4th before returning home."
+  },
+  {
+    "id": "the-who-behind-blue-eyes",
+    "title": "Behind Blue Eyes",
+    "artist": "The Who",
+    "year": 1971,
+    "genre": "Classic Rock",
+    "category": "color",
+    "level": 4,
+    "module": 11,
+    "key": "E minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 122,
+    "time": "4/4",
+    "chords": [
+      "Em",
+      "G",
+      "Dsus4",
+      "Cadd9",
+      "Asus2",
+      "D",
+      "Gsus4",
+      "E",
+      "A/E",
+      "Bm",
+      "C",
+      "Am7",
+      "C/G"
+    ],
+    "shapes": {
+      "Dsus4": "xx0233",
+      "Cadd9": "x32033",
+      "Asus2": "x02200",
+      "Gsus4": "330013",
+      "A/E": "002220",
+      "Am7": "x02010",
+      "C/G": "332010"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Em | G | Dsus4 | Cadd9 | Asus2 | % | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Cadd9 | D | G Gsus4 | G | Cadd9 | D | E A/E | E | Bm | C | Am7 | C/G | C | D Dsus4 | D | Asus2 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse picking feel",
+        "pattern": "B . . U B U D U",
+        "time": "4/4",
+        "note": "Bass note on 1 and 3, light upper strings between; the record fingerpicks the verse."
+      },
+      {
+        "name": "Chorus",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Open up to full strums."
+      }
+    ],
+    "tips": "The sus and add9 shapes keep a ring finger anchored on the 3rd fret of the B string through Dsus4 and Cadd9, so change only the lower fingers. The loud rock middle section (E Bm A) is left out here.",
+    "theory": "i - III - VII - VI - IV in E minor. The A chord is major: its C# comes from E Dorian. The chorus turns to G major (the relative major), with E major as V of A, a secondary dominant."
+  },
+  {
+    "id": "tears-for-fears-everybody-wants-to-rule-the-world",
+    "title": "Everybody Wants to Rule the World",
+    "artist": "Tears for Fears",
+    "year": 1985,
+    "genre": "Pop",
+    "category": "color",
+    "level": 3,
+    "module": 9,
+    "key": "D major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 112,
+    "time": "4/4",
+    "chords": [
+      "Dmaj7",
+      "G/D",
+      "Em7",
+      "F#m",
+      "G",
+      "A",
+      "D"
+    ],
+    "shapes": {
+      "Dmaj7": "xx0222",
+      "G/D": "xx0003",
+      "Em7": "022030"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Dmaj7 | G/D | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Em7 | F#m | G | F#m | Em7 | F#m | G | A | Dmaj7 | G/D |"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| G | D | A | x3"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Shuffle",
+        "pattern": "D . D U . U D U D . D U . U D U",
+        "time": "4/4",
+        "note": "The record has a lilting shuffle; swing the sixteenths."
+      }
+    ],
+    "tips": "Dmaj7 to G/D keeps the open D string droning underneath; only the top three strings change. Keep it light. In the chorus, F#m is a barre at fret 2; climb Em7 F#m G as one hand sliding up.",
+    "theory": "The verse rocks Imaj7 to IV over a D pedal, so the bass never moves. The chorus climbs ii7 - iii - IV - V (Em7 F#m G A) step by step, then lands on Dmaj7. The bridge is IV - I - V."
+  },
+  {
+    "id": "norah-jones-dont-know-why",
+    "title": "Don't Know Why",
+    "artist": "Norah Jones",
+    "year": 2002,
+    "genre": "Pop",
+    "category": "color",
+    "level": 5,
+    "module": 9,
+    "key": "Bb major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 88,
+    "time": "4/4",
+    "chords": [
+      "Bbmaj7",
+      "Bb7",
+      "Ebmaj7",
+      "Daug",
+      "Gm7",
+      "C7",
+      "F7sus4",
+      "Bb",
+      "F",
+      "F7"
+    ],
+    "shapes": {
+      "Bbmaj7": "x1323x",
+      "Bb7": "x1313x",
+      "Ebmaj7": "x6878x",
+      "Daug": "x5433x",
+      "Gm7": "3x333x",
+      "C7": "x3231x",
+      "F7sus4": "1x131x",
+      "Bb": "x13331",
+      "F": "133211",
+      "F7": "131211"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Bbmaj7 Bb7 | Ebmaj7 Daug | Gm7 C7 | F7sus4 Bb | x2"
+      },
+      {
+        "name": "Verse end",
+        "prog": "| Gm7 C7 | Ebmaj7 Bb |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Gm7 | C7 | F | F7 | Gm7 | C7 | F | F7 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Soft comp",
+        "pattern": "B . . U B U D U",
+        "time": "4/4",
+        "note": "Thumb the root, brush the upper strings; play quietly."
+      }
+    ],
+    "tips": "Two chords per bar in the verse, so learn the shapes as pairs: Bbmaj7 to Bb7 moves one finger down a fret; Ebmaj7 to Daug drops the whole hand. Chorus slightly simplified from the record's inversions.",
+    "theory": "Bb7 is V7 of Eb (secondary dominant); Daug is V of Gm whose raised 5th (A#) is held over as the Bb of Gm7. C7 is V of V, and F7sus4 to Bb delays the cadence. A chain of secondary dominants."
+  },
+  {
+    "id": "extreme-more-than-words",
+    "title": "More Than Words",
+    "artist": "Extreme",
+    "year": 1990,
+    "genre": "Rock",
+    "category": "color",
+    "level": 5,
+    "module": 11,
+    "key": "F# major",
+    "capo": 0,
+    "tuning": "half step down",
+    "tempo": 92,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "G/B",
+      "Cadd9",
+      "Am7",
+      "D",
+      "Em",
+      "Em/B",
+      "G/F#",
+      "D/F#",
+      "G7",
+      "C",
+      "Cm",
+      "G/D",
+      "Bm7",
+      "D7"
+    ],
+    "shapes": {
+      "G": "320033",
+      "G/B": "x20033",
+      "Cadd9": "x32033",
+      "Am7": "x02010",
+      "Em/B": "x22000",
+      "G/F#": "220033",
+      "D/F#": "200232",
+      "G/D": "xx0433",
+      "Bm7": "x24232",
+      "Cm": "x35543"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G G/B Cadd9 | Am7 Cadd9 D | x2"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| Em Em/B | Am7 D | G G/F# | D/F# Em | Am7 D | G7 G/B | C Cm | G | Em Em/B | Em Em/B | C D |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G G/B | G/D G/B | D/F# Em | Em/B Bm7 | C Am7 | D D7 | G G/B | Cadd9 D |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Percussive",
+        "pattern": "D . x U . U x U",
+        "time": "4/4",
+        "note": "x = slap the strings with the strumming hand on beats 2 and 4."
+      }
+    ],
+    "tips": "Tune down a half step to play with the record. Fingers 3 and 4 stay on the 3rd fret of the B and high e for G, G/B, Cadd9 and G/F#. The slap on 2 and 4 is the whole feel: heel of the hand onto the strings. Chorus shortened.",
+    "theory": "I - I/3 - IV - ii7 - V, with slash chords keeping the bass moving. The pre-chorus walks the bass down G F# E, G7 is V7 of C, and C to Cm is IV to borrowed iv (modal mixture) before home to G."
+  },
+  {
+    "id": "david-bowie-space-oddity",
+    "title": "Space Oddity",
+    "artist": "David Bowie",
+    "year": 1969,
+    "genre": "Classic Rock",
+    "category": "color",
+    "level": 4,
+    "module": 11,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 134,
+    "time": "4/4",
+    "chords": [
+      "C",
+      "Em",
+      "Am",
+      "Am/G",
+      "D7/F#",
+      "D7",
+      "C7/E",
+      "E7",
+      "F",
+      "Fm",
+      "Fmaj7",
+      "Em7",
+      "Bbmaj7",
+      "G"
+    ],
+    "shapes": {
+      "Am/G": "302210",
+      "D7/F#": "2x0212",
+      "C7/E": "032310",
+      "Fmaj7": "xx3210",
+      "Em7": "022030",
+      "Bbmaj7": "x1323x"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| C | Em | C | Em | Am | Am/G | D7/F# | D7 | C | Em | C | Em | Am | Am/G | D7/F# | C7/E |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C | E7 | F | Fm | C | F | Fm | C | F | x2"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| Fmaj7 | Em7 | Fmaj7 | Em7 | Bbmaj7 | Am | G | F |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Bright acoustic strumming; let the chorus lift."
+      }
+    ],
+    "tips": "The slash chords make a falling bass: Am, Am/G, D7/F#. Use your thumb for the F#. F to Fm is the emotional moment: one finger lifts so the A drops to Ab. Practise F Fm C on its own.",
+    "theory": "D7 (II7) gives the verse a Lydian lift, its F# a note foreign to C. E7 is V of Am but goes to F. Fm is iv borrowed from C minor, and Bbmaj7 is bVII, both modal mixture."
+  }
+]

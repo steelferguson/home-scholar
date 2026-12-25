@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import GrappleScene, { Marks } from './GrappleScene'
 import { blendPose } from '../../../../../lib/grapple/rig.js'
-import { stepBox } from '../../../../../lib/grapple/scene.js'
+import { glideBox } from '../../../../../lib/grapple/scene.js'
 import { WidgetBox, KidButton } from '../ui'
 
 const MOVE_MS = 800, HOLD_MS = 1300
@@ -31,7 +31,8 @@ export default function GrappleMove({ steps: given, view, onState }) {
     setIndex(to)
     onState?.({ seen: seen.current.size, total: steps.length })
     const next = () => { timer.current.wait = setTimeout(() => go(to + 1, to, true), HOLD_MS) }
-    if (from === to) { setGlide(null); if (thenPlay) next(); return }
+    // No glide for a child whose device asks for less motion.
+    if (from === to || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setGlide(null); if (thenPlay && to + 1 < steps.length) next(); else setPlaying(false); return }
     let start = null
     const tick = now => {
       start ??= now
@@ -50,7 +51,7 @@ export default function GrappleMove({ steps: given, view, onState }) {
   const now = steps[index]
   if (!now) return <p className="rounded-2xl border-2 border-dashed border-slate-300 p-6 text-center text-lg text-slate-500">This picture needs a newer version of the app. Tap Next to keep going.</p>
   const home = now.view || view || {}
-  let shown = now, shownView = home, box
+  let shown = now, shownView = home, boxAt
   const before = glide && steps[glide.from]
   if (before) {
     const t = ease(glide.t)
@@ -61,15 +62,13 @@ export default function GrappleMove({ steps: given, view, onState }) {
     const from = { az: -65, el: 22, ...(before.view || view) }, to = { az: -65, el: 22, ...home }
     const swing = ((to.az - from.az + 540) % 360) - 180
     shownView = { az: from.az + swing * t, el: from.el + (to.el - from.el) * t }
-    // ...and so does the zoom, between a wide step and a close-up.
-    if (before.zoom || now.zoom) {
-      const a = stepBox(before, steps, shownView), b = stepBox(now, steps, shownView)
-      box = Object.fromEntries(Object.keys(a).map(k => [k, a[k] + (b[k] - a[k]) * t]))
-    }
+    // ...and so does the framing: each step fills the picture on its own.
+    // It is worked out for the view really drawn (turned, top, zoomed out).
+    boxAt = (v, wideAt) => glideBox(before, now, figures, t, v, wideAt === glide.from, wideAt === index)
   }
   const many = steps.length > 1
   return <WidgetBox>
-    <GrappleScene step={shown} steps={steps} view={shownView} label={now.title} box={box} stepKey={index} />
+    <GrappleScene step={shown} steps={steps} view={shownView} label={now.title} boxAt={boxAt} stepKey={index} />
     {many && <p className="w-full text-base font-black uppercase tracking-wide text-sky-700" data-testid="grapple-step">Step {index + 1} of {steps.length}</p>}
     {now.title && <h3 className="w-full text-2xl font-black leading-tight text-slate-900 sm:text-3xl">{now.title}</h3>}
     {now.cue && <p className="w-full text-xl font-semibold leading-snug text-slate-700">{now.cue}</p>}
