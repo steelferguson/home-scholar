@@ -26,7 +26,7 @@ async function openSong(id, stored) {
   const page = vm.createContext(window)
   for (const f of ['theory', 'chords', 'render', 'app']) vm.runInContext(readFileSync(new URL(`js/${f}.js`, site), 'utf8'), page)
   await new Promise(done => setTimeout(done))
-  return { button: els['learn-btn'], account: window.Fretwork.useAccount, inBrowser: () => JSON.parse(store['fretwork.v1']).songs }
+  return { button: els['learn-btn'], account: window.Fretwork.useAccount, reload: () => openSong(id, JSON.parse(store['fretwork.v1']).songs), inBrowser: () => JSON.parse(store['fretwork.v1']).songs }
 }
 
 test('on its own the page keeps a learned song in the browser', async () => {
@@ -55,7 +55,24 @@ test('songs ticked in the browser before move to the account once', async () => 
   page.account([second], async (id, learned) => { ticks.push([id, learned]); return true })
   assert.deepEqual(ticks, [[first, true]])
   assert.equal(page.button.textContent, 'Learned. Click to undo')
+  await new Promise(done => setTimeout(done))
   assert.deepEqual(page.inBrowser(), {})
+  // A later hand-over (the account now holds both) moves nothing again.
+  page.account([first, second], async (id, learned) => { ticks.push([id, learned]); return true })
+  assert.equal(ticks.length, 1)
+})
+
+test('a browser tick the account could not take stays in the browser for next time', async () => {
+  const page = await openSong(second, { [first]: 1 })
+  page.account([], async () => false)
+  await new Promise(done => setTimeout(done))
+  assert.deepEqual(page.inBrowser(), { [first]: 1 })
+  const again = await page.reload()
+  const ticks = []
+  again.account([], async id => { ticks.push(id); return true })
+  await new Promise(done => setTimeout(done))
+  assert.deepEqual(ticks, [first])
+  assert.deepEqual(again.inBrowser(), {})
 })
 
 test('a tick the account could not save is taken back', async () => {
@@ -63,6 +80,7 @@ test('a tick the account could not save is taken back', async () => {
   page.account([], async () => false)
   await page.button.onclick()
   assert.equal(page.button.textContent, 'Could not save. Try again')
+  assert.equal(page.button.disabled, false)
   page.account([], async () => true)
   await page.button.onclick()
   assert.equal(page.button.textContent, 'Learned. Click to undo')

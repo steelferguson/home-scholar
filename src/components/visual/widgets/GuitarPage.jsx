@@ -14,6 +14,7 @@ export default function GuitarPage({ page }) {
     const win = doc.defaultView
     const watch = new win.ResizeObserver(() => setHeight(doc.body.offsetHeight))
     watch.observe(doc.body)
+    // A link inside the page (a song) changes its length: start it at its top.
     const toTop = () => frame.current?.scrollIntoView({ block: 'start' })
     win.addEventListener('hashchange', toTop)
     return () => { watch.disconnect(); win.removeEventListener('hashchange', toTop) }
@@ -28,12 +29,12 @@ export default function GuitarPage({ page }) {
       const songs = () => supabase.from('guitar_songs_learned')
       const { data } = await songs().select('song_id').eq('profile_id', profileId)
       if (stale || !data) return
-      doc.defaultView.Fretwork.useAccount(data.map(row => row.song_id), async (songId, learned) => {
+      doc.defaultView?.Fretwork?.useAccount(data.map(row => row.song_id), async (songId, learned) => {
         const row = { profile_id: profileId, song_id: songId }
         const { error } = learned ? await songs().upsert(row) : await songs().delete().match(row)
         return !error
       })
-    })
+    }).catch(() => {})
     return () => { stale = true }
   }, [doc, profileId])
 
