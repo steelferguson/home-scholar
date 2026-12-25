@@ -172,6 +172,7 @@ content first, so every `content_url` the seeds add already loads.
 37. `setup_plan_order.sql` - where appended lessons come in the plan
 38. `seed_communication_course.sql` - adult course (README: in progress)
 39. `seed_jiu_jitsu.sql` - Jiu Jitsu: White Belt, assigned to Rush (written by `scripts/jiu_jitsu/build.mjs`)
+40. `seed_guitar.sql` - Guitar: Chords, Songs and Theory, adult course (pages in `public/guitar`)
 
 ## B. A fresh database
 
@@ -234,6 +235,7 @@ content first, so every `content_url` the seeds add already loads.
 57. `seed_pytorch_speedrun.sql`
 58. `seed_reddit_coding.sql`
 59. `seed_jiu_jitsu.sql` - needs the Rush profile to assign it
+60. `seed_guitar.sql`
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.

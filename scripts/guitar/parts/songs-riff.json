@@ -1,0 +1,1658 @@
+[
+  {
+    "id": "deep-purple-smoke-on-the-water",
+    "title": "Smoke on the Water",
+    "artist": "Deep Purple",
+    "year": 1972,
+    "genre": "Classic Rock",
+    "category": "riff",
+    "level": 2,
+    "module": 4,
+    "key": "G minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 112,
+    "time": "4/4",
+    "chords": [
+      "G5",
+      "F5",
+      "C5",
+      "Ab5"
+    ],
+    "sections": [
+      {
+        "name": "Intro riff",
+        "prog": "| G5 | % | % | % | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| G5 | % | % | G5 F5 | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C5 Ab5 | G5 | C5 Ab5 | G5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse chug",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "Palm-muted eighth notes on the G5, all down strokes."
+      },
+      {
+        "name": "Chorus",
+        "pattern": "D . D . D . D U",
+        "time": "4/4",
+        "note": "Let the power chords ring open."
+      }
+    ],
+    "riff": "Two-note shapes in parallel fourths on strings 4 and 3, from the open strings up to fret 6. Every note comes from the G minor blues scale: G, Bb, C and the blue note Db, which gives the riff its sour little twist. Pluck both strings together, keep each pair short and punchy, and count the rests out loud. The gaps are half of the riff.",
+    "tips": "Learn the riff by ear first: it moves in three short phrases, and the second phrase adds the blue note. Then lock in the verse chug with a palm mute. The verse is simplified to a G5 vamp with an F5 push; the organ and bass fill in the rest.",
+    "theory": "Verse: i and bVII in G minor. Chorus: iv, bVI, i (C5, Ab5, G5). Power chords have no third, so they sit happily under a blues-scale riff that mixes minor and blue notes."
+  },
+  {
+    "id": "white-stripes-seven-nation-army",
+    "title": "Seven Nation Army",
+    "artist": "The White Stripes",
+    "year": 2003,
+    "genre": "Alternative",
+    "category": "riff",
+    "level": 2,
+    "module": 4,
+    "key": "E minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 124,
+    "time": "4/4",
+    "chords": [
+      "E5",
+      "C5",
+      "B5"
+    ],
+    "sections": [
+      {
+        "name": "Verse (riff on one string)",
+        "prog": "| E5 | C5 B5 | x4"
+      },
+      {
+        "name": "Chorus (riff as power chords)",
+        "prog": "| E5 | C5 B5 | x4"
+      },
+      {
+        "name": "Slide solo",
+        "prog": "| E5 | C5 B5 | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Chorus hits",
+        "pattern": "D . . D . . D .",
+        "time": "4/4",
+        "note": "Follow the rhythm of the riff with full power chords, heavy and even."
+      }
+    ],
+    "riff": "A single-note line played entirely on string 5, roughly frets 2 to 10, so you slide your whole hand along one string. Notes come from E natural minor: it starts on E, jumps up to G, falls back through E and D, then steps down to C and B. Use one finger and slide between notes, or keep it simple with fingers 1 and 3. Even, heavy picking, no palm mute.",
+    "tips": "Keep it on one string; that is the whole sound. In the chorus, play the same line as power chords with roots on strings 5 and 6. The song builds by layering, so practise switching from single notes to power chords without losing time. Count the long notes; the riff is mostly about where the gaps fall.",
+    "theory": "The riff outlines i, bVI and V in E minor (E, C, B). B is the fifth note of E minor, the dominant, which is why the last note pulls so hard back to E."
+  },
+  {
+    "id": "jimi-hendrix-purple-haze",
+    "title": "Purple Haze",
+    "artist": "The Jimi Hendrix Experience",
+    "year": 1967,
+    "genre": "Classic Rock",
+    "category": "riff",
+    "level": 4,
+    "module": 10,
+    "key": "Eb blues (E shapes)",
+    "capo": 0,
+    "tuning": "half step down",
+    "tempo": 108,
+    "time": "4/4",
+    "chords": [
+      "E7#9",
+      "G5",
+      "A5"
+    ],
+    "shapes": {
+      "E7#9": "07678x"
+    },
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| N.C. | % | E7#9 | % |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| E7#9 | % | G5 A5 | E7#9 | x2"
+      },
+      {
+        "name": "Tag",
+        "prog": "| G5 A5 | E7#9 | G5 A5 | E7#9 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse",
+        "pattern": "D . D U . U D .",
+        "time": "4/4",
+        "note": "Short, stabbing chords. Let the left hand release pressure to choke each hit."
+      }
+    ],
+    "riff": "The intro is a tense octave figure that clashes a tritone against the bass. Then the main riff stabs the E7#9 chord (the Hendrix chord, root on string 5 at fret 7 with the open low E underneath) and slides power chords G5 to A5 up on strings 6 and 5. The fills come from E minor pentatonic, in open position or the same box at fret 12, with bends and vibrato.",
+    "tips": "Master the E7#9 grip alone first: fingers on strings 5, 4, 3 and 2 around fret 7, string 1 muted. Then practice the slide from G5 to A5 in time. The arrangement is simplified; the solo sits over E7#9.",
+    "theory": "I, bIII, IV in E (E, G, A). The #9 in E7#9 is the minor third sitting on top of a major chord: major and minor at once, which is the blues in a single grip."
+  },
+  {
+    "id": "jimi-hendrix-hey-joe",
+    "title": "Hey Joe",
+    "artist": "The Jimi Hendrix Experience",
+    "year": 1966,
+    "genre": "Classic Rock",
+    "category": "riff",
+    "level": 3,
+    "module": 10,
+    "key": "Eb major (E shapes)",
+    "capo": 0,
+    "tuning": "half step down",
+    "tempo": 82,
+    "time": "4/4",
+    "chords": [
+      "C",
+      "G",
+      "D",
+      "A",
+      "E"
+    ],
+    "sections": [
+      {
+        "name": "Intro lick",
+        "prog": "| E | % |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| C G | D A | E | % | x4"
+      },
+      {
+        "name": "Solo",
+        "prog": "| C G | D A | E | % | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Laid back. Hendrix adds bass-note walk-ups between chords."
+      }
+    ],
+    "riff": "The intro lick is a descending single-note line in E minor pentatonic, open position, on strings 6 to 4, with hammer-ons and pull-offs, landing on the open low E. Between the chords Hendrix adds little bass walk-ups and thumb-fretted bass notes. Listen for the line, then hunt for it inside the open E minor pentatonic box.",
+    "tips": "Each chord gets two beats, so the changes come fast. Practice C to G to D to A as one smooth chain, then add the E bar. Once it flows, try walking the bass note up into each new chord.",
+    "theory": "C G D A E is a chain of fifths: each chord sits a fifth above the one before. In E that is bVI, bIII, bVII, IV, I, a rock favourite that borrows chords from E minor to land on E major."
+  },
+  {
+    "id": "pink-floyd-wish-you-were-here",
+    "title": "Wish You Were Here",
+    "artist": "Pink Floyd",
+    "year": 1975,
+    "genre": "Classic Rock",
+    "category": "riff",
+    "level": 3,
+    "module": 10,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 61,
+    "time": "4/4",
+    "chords": [
+      "Em7",
+      "G",
+      "A7sus4",
+      "C",
+      "D/F#",
+      "Am/E",
+      "Am"
+    ],
+    "shapes": {
+      "Em7": "022033",
+      "G": "320033",
+      "Am/E": "002210"
+    },
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| Em7 G | Em7 G | Em7 A7sus4 | Em7 A7sus4 | G |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| C | D/F# | Am/E | G | D/F# | C | Am | G |"
+      },
+      {
+        "name": "Interlude",
+        "prog": "| Em7 G | Em7 G | Em7 A7sus4 | Em7 A7sus4 | G |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Light pick, let the open strings ring."
+      }
+    ],
+    "riff": "The intro lick lives in open position, E minor pentatonic (the same notes as G major pentatonic). It is built from hammer-ons off open strings and small bends on strings 3 and 2, slotted between strummed Em7 and G chords. Strum, play a short lick, strum again. Use the open-position box and your ear to find each phrase.",
+    "tips": "Keep fingers 3 and 4 planted on strings 2 and 1 at fret 3 for Em7, G and A7sus4; only the bass fingers move. That anchor is the secret to the smooth sound. D/F# uses the thumb or finger 1 on the low string.",
+    "theory": "Verse: IV, V, ii, I in G (C, D/F#, Am/E, G). Slash chords keep the bass line stepping smoothly. A7sus4 is II7 with a suspension, a borrowed colour that leans toward D."
+  },
+  {
+    "id": "guns-n-roses-sweet-child-o-mine",
+    "title": "Sweet Child O' Mine",
+    "artist": "Guns N' Roses",
+    "year": 1987,
+    "genre": "Rock",
+    "category": "riff",
+    "level": 5,
+    "module": 10,
+    "key": "Db major (D shapes)",
+    "capo": 0,
+    "tuning": "half step down",
+    "tempo": 125,
+    "time": "4/4",
+    "chords": [
+      "D",
+      "C",
+      "G",
+      "A"
+    ],
+    "sections": [
+      {
+        "name": "Intro and verse",
+        "prog": "| D | C | G | D | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A | % | C | D | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse rhythm",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Rhythm guitar part for when you are not playing the riff."
+      }
+    ],
+    "riff": "An eight-note picked pattern on strings 4 to 1, high up around frets 12 to 15. The top notes stay much the same while the first note moves to follow the chords D, C and G. Strict alternate picking, string skipping, every note ringing. It sounds like an arpeggio, so think of it as broken chord tones rather than a scale run.",
+    "tips": "This is a picking exercise disguised as a hit. Play the pattern at half speed with a metronome until the string skips feel automatic, then add 5 bpm a day. Keep the picking hand small and close to the strings.",
+    "theory": "D Mixolydian: I, bVII, IV (D, C, G). The C chord is the flattened seventh borrowed from D minor. Chorus: V, bVII, I."
+  },
+  {
+    "id": "chuck-berry-johnny-b-goode",
+    "title": "Johnny B. Goode",
+    "artist": "Chuck Berry",
+    "year": 1958,
+    "genre": "Rock",
+    "category": "riff",
+    "level": 4,
+    "module": 10,
+    "key": "Bb major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 168,
+    "time": "4/4",
+    "chords": [
+      "Bb5",
+      "Eb5",
+      "F5"
+    ],
+    "sections": [
+      {
+        "name": "Intro (guitar, then band)",
+        "prog": "| Bb5 | % | % | % |"
+      },
+      {
+        "name": "Verse (12-bar)",
+        "prog": "| Bb5 | % | % | % | Eb5 | % | Bb5 | % | F5 | Eb5 | Bb5 | F5 |"
+      },
+      {
+        "name": "Chorus (12-bar)",
+        "prog": "| Bb5 | % | % | % | Eb5 | % | Bb5 | % | F5 | Eb5 | Bb5 | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Boogie",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "Straight eighths, all downs. Rock the pinky between fifth and sixth for the Chuck Berry boogie."
+      }
+    ],
+    "riff": "The intro is built from double stops: two notes on strings 2 and 3 (and 1 and 2) played together, bent and repeated, in the Bb minor pentatonic box at fret 6 and the shape just above it. It is fast, sliding and bluesy. Start with one double stop on strings 2 and 3, bend the lower note, and copy the rhythm of the record.",
+    "tips": "The rhythm part is the classic boogie: power chord with the pinky reaching two frets up on the higher string, back and forth on every beat. Build stamina at 120 bpm before the record tempo. The 12-bar is shown in its standard form; Chuck varies bars 9 and 10.",
+    "theory": "A 12-bar blues in Bb: four bars of I, two of IV, two of I, then V, IV, I, and V to turn around. The minor pentatonic double stops work over major chords because the flat third rubbing against the major third is the core blues sound."
+  },
+  {
+    "id": "chuck-berry-roll-over-beethoven",
+    "title": "Roll Over Beethoven",
+    "artist": "Chuck Berry",
+    "year": 1956,
+    "genre": "Rock",
+    "category": "riff",
+    "level": 4,
+    "module": 10,
+    "key": "D major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 172,
+    "time": "4/4",
+    "chords": [
+      "D5",
+      "G5",
+      "A5"
+    ],
+    "sections": [
+      {
+        "name": "Intro (guitar alone)",
+        "prog": "| D5 | % | % | % |"
+      },
+      {
+        "name": "Verse (12-bar)",
+        "prog": "| D5 | % | % | % | G5 | % | D5 | % | A5 | G5 | D5 | A5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Boogie",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "Straight-eighth boogie on the low strings; the D5 uses the open D string."
+      }
+    ],
+    "riff": "The unaccompanied intro is Chuck Berry double stops on strings 1 and 2 and on 2 and 3, in the D minor pentatonic box at fret 10, with slides and quick bends. Same vocabulary as Johnny B. Goode, a different key. Find the root D on string 2 at fret 15 and string 4 at fret 12, and build the box around them.",
+    "tips": "Learn this after Johnny B. Goode and notice how the same licks move to a new key: the box shifts up four frets, from fret 6 for Bb to fret 10 for D. That is the whole point of moveable shapes. Keep the boogie light and fast.",
+    "theory": "Standard 12-bar blues in D: I (D), IV (G), V (A). Moving the Johnny B. Goode licks from fret 6 to fret 10 transposes them from Bb to D, because four frets is four half steps."
+  },
+  {
+    "id": "stevie-ray-vaughan-pride-and-joy",
+    "title": "Pride and Joy",
+    "artist": "Stevie Ray Vaughan and Double Trouble",
+    "year": 1983,
+    "genre": "Blues",
+    "category": "riff",
+    "level": 5,
+    "module": 10,
+    "key": "Eb major (E shapes)",
+    "capo": 0,
+    "tuning": "half step down",
+    "tempo": 120,
+    "time": "12/8",
+    "chords": [
+      "E",
+      "A",
+      "B"
+    ],
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| E | % | % | % |"
+      },
+      {
+        "name": "Verse (12-bar shuffle)",
+        "prog": "| E | % | % | % | A | % | E | % | B | A | E | B |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Shuffle",
+        "pattern": "D . U D . U D . U D . U",
+        "time": "12/8",
+        "note": "Long-short shuffle. Rake muted strings on the off-beats for SRV's percussive sound."
+      }
+    ],
+    "riff": "A Texas shuffle built around the open low E. The bass notes on strings 6 and 5 walk through E minor pentatonic in open position, while the top strings get short chord stabs and muted percussive hits. Lots of string raking and hammer-ons from the flat third to the major third. Heavy attack, loose wrist.",
+    "tips": "Split it in two: first play only the low-string shuffle with your thumb or pick, then add the chord stabs on beats 2 and 4. Over A and B the same idea moves to strings 5 and 4. Heavy strings and a heavy hand are part of the sound; take breaks.",
+    "theory": "A 12-bar blues in E: I, IV, V (E, A, B). The E minor pentatonic riff works over major chords because the blue flat third rubbing against the major third is the core sound of blues."
+  },
+  {
+    "id": "bb-king-the-thrill-is-gone",
+    "title": "The Thrill Is Gone",
+    "artist": "B.B. King",
+    "year": 1969,
+    "genre": "Blues",
+    "category": "riff",
+    "level": 4,
+    "module": 10,
+    "key": "B minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 92,
+    "time": "4/4",
+    "chords": [
+      "Bm",
+      "Em",
+      "G",
+      "F#7"
+    ],
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| Bm | % | % | % |"
+      },
+      {
+        "name": "Verse (12-bar minor blues)",
+        "prog": "| Bm | % | % | % | Em | % | Bm | % | G | F#7 | Bm | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Groove",
+        "pattern": "D . x U . U x U",
+        "time": "4/4",
+        "note": "Soft and steady, mute hits on 2 and 4. Leave space for the lead."
+      }
+    ],
+    "riff": "B.B.'s fills come from B minor pentatonic, box 1 at fret 7, mostly on strings 1 to 3. Few notes, each one bent up to pitch and held with his wide, fast vibrato. Target the root B on string 1 at fret 7 and the bend on string 2 at fret 10. Play one phrase, then leave a bar of silence like he does.",
+    "tips": "Learn the chords as barre shapes: Bm A-shape at fret 2, Em open, G open or E-shape at 3, F#7 E-shape at fret 2. Then work on vibrato over a looped Bm; it matters more than speed here.",
+    "theory": "A minor 12-bar blues: i (Bm), iv (Em), bVI (G), V7 (F#7). The F#7 comes from B harmonic minor and pulls hard back to Bm. Over F#7, B minor pentatonic's A clashes with the chord's A#, so lean on F# and C# there."
+  },
+  {
+    "id": "cream-crossroads",
+    "title": "Crossroads",
+    "artist": "Cream",
+    "year": 1968,
+    "genre": "Blues",
+    "category": "riff",
+    "level": 4,
+    "module": 10,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 126,
+    "time": "4/4",
+    "chords": [
+      "A5",
+      "D5",
+      "E5"
+    ],
+    "sections": [
+      {
+        "name": "Intro riff",
+        "prog": "| A5 | % | % | % |"
+      },
+      {
+        "name": "Verse (12-bar)",
+        "prog": "| A5 | % | % | % | D5 | % | A5 | % | E5 | D5 | A5 | E5 |"
+      },
+      {
+        "name": "Solo (12-bar)",
+        "prog": "| A5 | % | % | % | D5 | % | A5 | % | E5 | D5 | A5 | E5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Driving",
+        "pattern": "D U D U D U D U",
+        "time": "4/4",
+        "note": "Straight and driving, palm mute the low strings between riff phrases."
+      }
+    ],
+    "riff": "A rolling low-string riff built on the open A string, using the A blues scale in open position on strings 5 and 4. It leans on the flat third to major third move (a hammer-on) that blues guitarists love. The solos are in A minor pentatonic, box 1 at fret 5. Find the riff by ear around the open A, then move the same idea to D and E.",
+    "tips": "Practise the riff alone until it swings, then shift it: over D the same shape starts on the open D string, over E on the open low E. Clapton's solos are fast; learn a few box 1 phrases at fret 5 slowly first.",
+    "theory": "12-bar blues in A: I (A), IV (D), V (E). Open-string keys like A, D and E let the riff hang off an open bass string, which is why so many blues riffs live in those keys."
+  },
+  {
+    "id": "santana-black-magic-woman",
+    "title": "Black Magic Woman",
+    "artist": "Santana",
+    "year": 1970,
+    "genre": "Classic Rock",
+    "category": "riff",
+    "level": 3,
+    "module": 10,
+    "key": "D minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 124,
+    "time": "4/4",
+    "chords": [
+      "Dm",
+      "Am",
+      "Gm",
+      "A7"
+    ],
+    "sections": [
+      {
+        "name": "Intro vamp",
+        "prog": "| Dm | % | % | % |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| Dm | % | Am | % | Dm | % | Gm | % | Dm | A7 | Dm | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Latin groove",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Keep it light and syncopated over the percussion."
+      }
+    ],
+    "riff": "Santana's lines sit in D minor around frets 10 to 13: D minor pentatonic box 1 at fret 10, with notes from D natural minor added for a singing, melodic sound. Long sustained notes, slow bends, heavy vibrato, and a few quick runs. Hum each phrase, then find it inside the box.",
+    "tips": "Use the Am at fret 5 (E shape) and Gm at fret 3 (E shape) or open Dm and Am if barres are still new. The lead is about tone and patience: fewer notes, each bent and held.",
+    "theory": "i, v, iv, V7 in D minor. The minor v (Am) comes from natural minor; the A7 at the end comes from harmonic minor and its C# pulls back to D."
+  },
+  {
+    "id": "beatles-day-tripper",
+    "title": "Day Tripper",
+    "artist": "The Beatles",
+    "year": 1965,
+    "genre": "Classic Rock",
+    "category": "riff",
+    "level": 4,
+    "module": 10,
+    "key": "E major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 138,
+    "time": "4/4",
+    "chords": [
+      "E7",
+      "A7",
+      "F#7",
+      "G#7",
+      "C#7",
+      "B7"
+    ],
+    "sections": [
+      {
+        "name": "Intro riff",
+        "prog": "| E7 | % | % | % |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| E7 | % | % | % | A7 | % | E7 | % |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| F#7 | % | % | % | A7 | G#7 | C#7 | B7 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Chorus",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Bright and driving under the vocals; the riff carries the verse."
+      }
+    ],
+    "riff": "A busy single-note riff in open position on strings 6 to 4. It mixes E minor pentatonic with the notes of the E7 chord: the flat third hammered up to the major third, then a climb to the octave and back down. The same riff moves up to A for the second part of the verse, starting on the open A string.",
+    "tips": "F#7, G#7 and C#7 are barre chords: E7 shape at frets 2 and 4, A7 shape at fret 4. The A7 G#7 move is one fret down, same shape. Practise the chorus changes as a block, then add the riff.",
+    "theory": "The verse is a 12-bar style I7 to IV7 in E. The chorus walks round secondary dominants: F#7 (II7, V of V), then A7 slips down a fret to G#7, the V of C#7, and B7 is the V7 that drops back to E."
+  },
+  {
+    "id": "roy-orbison-oh-pretty-woman",
+    "title": "Oh, Pretty Woman",
+    "artist": "Roy Orbison",
+    "year": 1964,
+    "genre": "Rock",
+    "category": "riff",
+    "level": 3,
+    "module": 10,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 128,
+    "time": "4/4",
+    "chords": [
+      "E",
+      "A",
+      "F#m",
+      "D",
+      "Dm",
+      "G7",
+      "C",
+      "Am"
+    ],
+    "sections": [
+      {
+        "name": "Intro riff",
+        "prog": "| E | % | % | % |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| A | F#m | A | F#m | D | E | % | % |"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| Dm | G7 | C | Am | Dm | G7 | C | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Steady and bright behind the vocal."
+      }
+    ],
+    "riff": "A single-note riff on the low strings, 6 to 4, in open position, built around the open low E. It climbs with a mix of open strings and notes at frets 2 to 4 from the E major pentatonic sound, and repeats with the drums. Picked with firm down strokes; double it an octave higher on strings 4 to 2 later for the full sound.",
+    "tips": "The verse needs F#m, so use the Em-shape barre at fret 2 or a three-string version on strings 4 to 2. The bridge moves to C major for a moment; play it as open chords. The arrangement is simplified to its three main parts.",
+    "theory": "Verse: I, vi, IV, V in A. The riff sits on E, the V chord, so it builds tension before the verse lands on A. The bridge shifts to C: ii, V7, I, vi in a new key, then back."
+  },
+  {
+    "id": "santana-oye-como-va",
+    "title": "Oye Como Va",
+    "artist": "Santana",
+    "year": 1970,
+    "genre": "Classic Rock",
+    "category": "riff",
+    "level": 4,
+    "module": 10,
+    "key": "A Dorian",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 120,
+    "time": "4/4",
+    "chords": [
+      "Am7",
+      "D9"
+    ],
+    "shapes": {
+      "Am7": "x02010"
+    },
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| Am7 D9 | x4"
+      },
+      {
+        "name": "Verse",
+        "prog": "| Am7 D9 | x8"
+      },
+      {
+        "name": "Solo",
+        "prog": "| Am7 D9 | x8"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Cha-cha",
+        "pattern": "D . x U . U x U",
+        "time": "4/4",
+        "note": "Short, muted chords. The groove comes from where you mute, not how hard you hit."
+      }
+    ],
+    "riff": "The groove riff (organ and bass on the record) is a syncopated two-chord figure that you can play as Am7 and D9 stabs. Santana's lead is in A Dorian: A minor pentatonic box 1 at fret 5 plus the F#, which is the note that makes it sound sunny instead of sad. Long notes, bends, and short repeated phrases.",
+    "tips": "Play Am7 as an E-shape barre at fret 5 and D9 as x5455x so your hand barely moves; mute between hits. Open Am7 (x02010) works for practice. For the lead, loop the two chords and improvise in box 1 with the F# added.",
+    "theory": "i7 to IV9 in A Dorian. A major IV chord (D) inside a minor key is the fingerprint of the Dorian mode; its F# is the raised sixth of A minor."
+  },
+  {
+    "id": "pink-floyd-comfortably-numb",
+    "title": "Comfortably Numb",
+    "artist": "Pink Floyd",
+    "year": 1979,
+    "genre": "Classic Rock",
+    "category": "riff",
+    "level": 5,
+    "module": 10,
+    "key": "B minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 63,
+    "time": "4/4",
+    "chords": [
+      "Bm",
+      "A",
+      "G",
+      "Em",
+      "D",
+      "C"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Bm | % | A | % | G | Em | Bm | % |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D | A | D | A | C | G | C | G |"
+      },
+      {
+        "name": "Solo",
+        "prog": "| Bm | % | A | % | G | Em | Bm | % | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse",
+        "pattern": "D . . U . U D U",
+        "time": "4/4",
+        "note": "Slow and spacious."
+      },
+      {
+        "name": "Chorus",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Fuller, ringing chords."
+      }
+    ],
+    "riff": "The famous solos are in B minor pentatonic, built mostly from box 1 at fret 7 and the same box an octave up at fret 19, with Gilmour's slow, wide bends that rise a whole step or more and hang there. Melody first: sing a phrase, find it in the box, bend into the target note slowly. Speed is not the point.",
+    "tips": "Verse and chorus are in different keys, so practise the switch from Bm to D. Use Bm barre at fret 2. For the solos, pick three or four phrases and copy the bends exactly by ear, checking pitch against the fretted target note.",
+    "theory": "Verse in B minor: i, bVII, bVI, iv. Chorus in D major: I, V, then bVII and IV (C, G) borrowed from D Mixolydian. D major is the relative major of B minor, so the two keys share most notes."
+  },
+  {
+    "id": "lynyrd-skynyrd-free-bird",
+    "title": "Free Bird",
+    "artist": "Lynyrd Skynyrd",
+    "year": 1973,
+    "genre": "Classic Rock",
+    "category": "riff",
+    "level": 4,
+    "module": 10,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 60,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "D/F#",
+      "Em",
+      "F",
+      "C",
+      "D",
+      "Bb"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G | D/F# | Em | % | F | C | D | % | x2"
+      },
+      {
+        "name": "Outro solo (fast)",
+        "prog": "| G | Bb | C | % | x8"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Ballad",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Gentle and spacious in the verses."
+      },
+      {
+        "name": "Outro",
+        "pattern": "D U D U D U D U",
+        "time": "4/4",
+        "note": "The jam doubles in speed. Drive it with eighth notes."
+      }
+    ],
+    "riff": "The long outro jam is in G minor pentatonic (G blues), box 1 at fret 3 and the same box an octave up at fret 15, played over major chords G, Bb and C. Fast repeated licks, string bends on strings 2 and 3, and lots of pull-offs. The ballad section opens with slide guitar in the same key.",
+    "tips": "The verse needs D/F# (thumb on the low F#) and a full F barre. In the outro, the band roughly doubles in speed; loop G Bb C and build up from short, repeated box 1 licks before attempting long runs.",
+    "theory": "Verse: I, V/3, vi, then bVII and IV (F, C) borrowed from G Mixolydian, landing on V. Outro: I, bIII, IV (G, Bb, C). Bb and the minor pentatonic over major chords give the outro its rock-and-blues edge."
+  },
+  {
+    "id": "lynyrd-skynyrd-sweet-home-alabama",
+    "title": "Sweet Home Alabama",
+    "artist": "Lynyrd Skynyrd",
+    "year": 1974,
+    "genre": "Classic Rock",
+    "category": "riff",
+    "level": 3,
+    "module": 10,
+    "key": "D Mixolydian",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 98,
+    "time": "4/4",
+    "chords": [
+      "D",
+      "Cadd9",
+      "G"
+    ],
+    "sections": [
+      {
+        "name": "Intro and verse",
+        "prog": "| D | Cadd9 | G | % | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D | Cadd9 | G | % | x4"
+      },
+      {
+        "name": "Solo",
+        "prog": "| D | Cadd9 | G | % | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Swing it a little. Strum when you are not picking the riff."
+      }
+    ],
+    "riff": "The riff picks through the open D, Cadd9 and G chord shapes one or two strings at a time, so it is chord tones with a few added notes. At the end of the G bar there is a quick fill from D major pentatonic on the top strings, with a hammer-on. Hold each chord shape and let your picking hand pick out the strings you hear.",
+    "tips": "The real trick is the G: play it as 320033 so fingers 3 and 4 stay put from Cadd9. Learn the strummed version first, then pick the notes inside each shape. The solos use D major pentatonic.",
+    "theory": "I, bVII, IV in D (D, C, G). The C chord comes from D Mixolydian, which is the major scale with a flattened seventh. Some hear it as V, IV, I in G; either way, three chords, one loop."
+  },
+  {
+    "id": "jimi-hendrix-little-wing",
+    "title": "Little Wing",
+    "artist": "The Jimi Hendrix Experience",
+    "year": 1967,
+    "genre": "Classic Rock",
+    "category": "riff",
+    "level": 5,
+    "module": 10,
+    "key": "Eb minor (E shapes)",
+    "capo": 0,
+    "tuning": "half step down",
+    "tempo": 70,
+    "time": "4/4",
+    "chords": [
+      "Em",
+      "G",
+      "Am",
+      "Bm",
+      "Bb",
+      "C",
+      "F",
+      "D"
+    ],
+    "sections": [
+      {
+        "name": "Intro and verse",
+        "prog": "| Em | G | Am | Em | Bm Bb | Am | C G | F C | D | % |"
+      },
+      {
+        "name": "Solo",
+        "prog": "| Em | G | Am | Em | Bm Bb | Am | C G | F C | D | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Simple fallback",
+        "pattern": "D . . U . U D U",
+        "time": "4/4",
+        "note": "Slow and soft, if you are not ready for the chord embellishments."
+      }
+    ],
+    "riff": "Hendrix plays chord-melody: he holds each chord shape, often with the thumb on the bass note, and hammers and pulls notes inside and around the shape. The added notes come from E minor pentatonic and the major pentatonic of each chord. Mostly open position and frets 5 to 10. Learn the plain chords first, then add one hammer-on per chord.",
+    "tips": "Bb and Bm are barre chords that change fast; the C G and F C bars split two beats each. The whole piece is slow and free in feel. Once the chords flow, try hammering finger 4 onto the string above the root in each shape.",
+    "theory": "Em G Am Em: i, III, iv, i. Then Bm (v) slides through Bb down to Am, and C G F C D wanders through VI, III, bII, VI, VII. Bb and F sit outside E minor, chromatic colours that make it float."
+  },
+  {
+    "id": "ccr-proud-mary",
+    "title": "Proud Mary",
+    "artist": "Creedence Clearwater Revival",
+    "year": 1969,
+    "genre": "Classic Rock",
+    "category": "riff",
+    "level": 3,
+    "module": 10,
+    "key": "D major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 122,
+    "time": "4/4",
+    "chords": [
+      "C",
+      "A",
+      "G",
+      "F",
+      "D",
+      "Bm"
+    ],
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| C A | C A | C A | G F | D |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| D | % | % | % | % | % | % | % |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A | % | Bm | % | D | % | % | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Bouncy, with a little swing."
+      }
+    ],
+    "riff": "The intro is a syncopated chord riff: short C to A moves three times, then G and F stepping down to land on D. Play it with small three-string chord grips on the middle strings so the hand barely moves. In the verse, a palm-muted bass-string pattern on D drives the song, with root and fifth on strings 5 and 4.",
+    "tips": "The intro chords land off the beat; count it slowly and clap the rhythm before playing. Bm is a barre at fret 2 (A-minor shape). The intro is shown with approximate bar placement.",
+    "theory": "Intro: bVII and V in D (C, A), then IV and bIII (G, F) landing on I. The borrowed C and F give it a swampy, bluesy colour. Chorus: V, vi, I."
+  },
+  {
+    "id": "ritchie-valens-la-bamba",
+    "title": "La Bamba",
+    "artist": "Ritchie Valens",
+    "year": 1958,
+    "genre": "Rock",
+    "category": "riff",
+    "level": 2,
+    "module": 4,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 152,
+    "time": "4/4",
+    "chords": [
+      "C",
+      "F",
+      "G"
+    ],
+    "sections": [
+      {
+        "name": "Intro riff",
+        "prog": "| C F | G | x4"
+      },
+      {
+        "name": "Verse",
+        "prog": "| C F | G | x8"
+      },
+      {
+        "name": "Solo",
+        "prog": "| C F | G | x8"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Fast and bright. Keep the arm moving."
+      }
+    ],
+    "riff": "An ascending single-note riff that walks up the chord tones of C, F and G (root, third, fifth) on strings 5, 4 and 3 in open position, then repeats. Every note is a chord tone, so if you know the open C, F and G shapes you already know where the notes are. Down-up alternate picking, even and fast.",
+    "tips": "The whole song is one loop. Start the riff at 90 bpm and pick only chord tones from each shape. Use the small F (xx3211) if the full barre slows you down.",
+    "theory": "I, IV, V in C: the three primary chords. The riff is an arpeggio line, which shows how a melody built from chord tones always fits the harmony."
+  },
+  {
+    "id": "santana-smooth",
+    "title": "Smooth",
+    "artist": "Santana featuring Rob Thomas",
+    "year": 1999,
+    "genre": "Rock",
+    "category": "riff",
+    "level": 4,
+    "module": 10,
+    "key": "A minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 116,
+    "time": "4/4",
+    "chords": [
+      "Am",
+      "F",
+      "E7"
+    ],
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| Am | % | F | E7 | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| Am | % | F | E7 | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Am | % | F | E7 | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Latin",
+        "pattern": "D . x U . U x U",
+        "time": "4/4",
+        "note": "Muted hits on the backbeats give the Latin push."
+      }
+    ],
+    "riff": "The guitar hook and the fills sit in A minor pentatonic, box 1 at fret 5, on strings 1 to 3. Over the E7 Santana adds G#, from A harmonic minor, which gives that Spanish flavour. Short repeated phrases, sustained bends and quick runs. Loop the chords and work out the hook by ear inside box 1.",
+    "tips": "Play Am and E7 as barres at fret 5 and 7 if you want the record's high sound, or open chords for practice. The hard part is the syncopated feel; mute the hits marked x and keep the hand moving.",
+    "theory": "i, bVI, V7 in A minor. The E7 is borrowed from harmonic minor; its G# is the leading tone that resolves up to A. That G# against the pentatonic is the song's colour."
+  },
+  {
+    "id": "animals-house-of-the-rising-sun",
+    "title": "The House of the Rising Sun",
+    "artist": "The Animals",
+    "year": 1964,
+    "genre": "Classic Rock",
+    "category": "fingerstyle",
+    "level": 3,
+    "module": 12,
+    "key": "A minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 117,
+    "time": "6/8",
+    "chords": [
+      "Am",
+      "C",
+      "D",
+      "F",
+      "E"
+    ],
+    "sections": [
+      {
+        "name": "Intro and verse",
+        "prog": "| Am | C | D | F | Am | C | E | % | Am | C | D | F | Am | E | Am | E |"
+      },
+      {
+        "name": "Organ solo",
+        "prog": "| Am | C | D | F | Am | C | E | % | Am | C | D | F | Am | E | Am | E |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Strummed fallback",
+        "pattern": "D . U D . U",
+        "time": "6/8",
+        "note": "Two pulses per bar; accent beats 1 and 4."
+      }
+    ],
+    "shapes": {
+      "D": "xx0232"
+    },
+    "tips": "Picked arpeggio, six notes per bar: bass note of the chord, then strings 3, 2, 1, 2, 3 (or similar). Use a pick or thumb and fingers. Keep every note even and let them ring. F is a full barre; drop to xx3211 while learning.",
+    "theory": "i, III, IV, VI, i, III, V in A minor. D major (IV) is borrowed from A Dorian, and E major (V) from harmonic minor. Two borrowed chords give the song its drama."
+  },
+  {
+    "id": "kansas-dust-in-the-wind",
+    "title": "Dust in the Wind",
+    "artist": "Kansas",
+    "year": 1977,
+    "genre": "Classic Rock",
+    "category": "fingerstyle",
+    "level": 4,
+    "module": 12,
+    "key": "C major (A minor feel)",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 96,
+    "time": "4/4",
+    "chords": [
+      "C",
+      "Cmaj7",
+      "Cadd9",
+      "Asus2",
+      "Asus4",
+      "Am",
+      "G/B",
+      "G",
+      "Dm",
+      "D/F#"
+    ],
+    "shapes": {
+      "Cadd9": "x32030"
+    },
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| C | Cmaj7 | Cadd9 | C | Asus2 | Asus4 | Am | Asus2 | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| C G/B | Am | G | Dm Am | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D/F# G | Am | D/F# G | Am | G | Dm Am |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Strummed fallback",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Soft, for the chorus or while the picking is not ready."
+      }
+    ],
+    "tips": "Travis picking: the thumb alternates bass notes (strings 5 and 4 on the C shapes, 5 and 4 on the A shapes) while index and middle pick strings 3 and 2, with the ring finger reaching string 1. Change only one finger for C, Cmaj7, Cadd9. Sections are simplified.",
+    "theory": "C major and A minor share every note. The intro colours one chord at a time (C, Cmaj7, Cadd9) by moving a single finger. Verse: I, V/3, vi, V, ii, vi. D/F# is a borrowed II chord leaning to G."
+  },
+  {
+    "id": "leonard-cohen-hallelujah",
+    "title": "Hallelujah",
+    "artist": "Leonard Cohen",
+    "year": 1984,
+    "genre": "Singer-Songwriter",
+    "category": "fingerstyle",
+    "level": 3,
+    "module": 12,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 60,
+    "time": "6/8",
+    "chords": [
+      "C",
+      "Am",
+      "F",
+      "G",
+      "E"
+    ],
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| C | Am | C | Am |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| C | Am | C | Am | F | G | C | G | C | F | G | Am | F | G | E | Am |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| F | Am | F | C G | F | Am | F | C |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Strummed fallback",
+        "pattern": "D . D U D U",
+        "time": "6/8",
+        "note": "Gentle, accent beat 1."
+      }
+    ],
+    "tips": "Arpeggio in 6/8: thumb on the bass note of each chord on beat 1, then index, middle, ring up strings 3, 2, 1 and back down. Keep the bass on the root: string 5 for C and Am, string 4 or 6 for F, string 6 for G and E. Think two slow pulses per bar.",
+    "theory": "I, vi, IV, V in C. The E major chord is III, the V of Am (a secondary dominant), which is why it pulls so strongly to Am. Cohen's lyric even names the IV and V moves."
+  },
+  {
+    "id": "metallica-nothing-else-matters",
+    "title": "Nothing Else Matters",
+    "artist": "Metallica",
+    "year": 1991,
+    "genre": "Metal",
+    "category": "fingerstyle",
+    "level": 4,
+    "module": 12,
+    "key": "E minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 46,
+    "time": "6/8",
+    "chords": [
+      "Em",
+      "D",
+      "C",
+      "A"
+    ],
+    "shapes": {
+      "D": "xx0232"
+    },
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| Em | % | % | % |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| Em | D C | Em | D C | Em | D C | Em | % |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C A | D | C A | D | C A | D | Em | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Strummed fallback",
+        "pattern": "D . D U D U",
+        "time": "6/8",
+        "note": "For the heavier chorus sections."
+      }
+    ],
+    "tips": "The intro picks the open low E, then open strings 3, 2 and 1, so you can play it with no fretting at all. Then the picking climbs into fretted notes. Use thumb for strings 6 to 4, fingers for 3 to 1. In the verse, keep the arpeggio steady through the chord changes.",
+    "theory": "i, bVII, bVI in E minor (Em, D, C). The chorus brings A major, the Dorian IV, which brightens the mood before falling back to Em."
+  },
+  {
+    "id": "plain-white-ts-hey-there-delilah",
+    "title": "Hey There Delilah",
+    "artist": "Plain White T's",
+    "year": 2006,
+    "genre": "Pop",
+    "category": "fingerstyle",
+    "level": 3,
+    "module": 12,
+    "key": "D major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 104,
+    "time": "4/4",
+    "chords": [
+      "D",
+      "F#m",
+      "Bm",
+      "A",
+      "G"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| D | F#m | D | F#m | Bm | A | G | A | x2"
+      },
+      {
+        "name": "Pre-chorus",
+        "prog": "| G | A | Bm | % | G | A | D | % |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D | Bm | D | Bm | D | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Strummed fallback",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Light, with a gentle swing."
+      }
+    ],
+    "tips": "Picked pattern: thumb plays the root on the beat, index and middle pick strings 3 and 2 in a rolling, slightly swung pattern. F#m and Bm are barres at fret 2; small three-string versions on strings 4 to 2 work while you learn. Sections simplified.",
+    "theory": "I, iii, vi, V, IV in D. The F#m (iii) shares two notes with D, so the switch is subtle. Chorus: I and vi, the relative minor."
+  },
+  {
+    "id": "simon-garfunkel-the-sound-of-silence",
+    "title": "The Sound of Silence",
+    "artist": "Simon and Garfunkel",
+    "year": 1965,
+    "genre": "Folk",
+    "category": "fingerstyle",
+    "level": 3,
+    "module": 12,
+    "key": "Eb minor",
+    "capo": 6,
+    "tuning": "standard",
+    "tempo": 106,
+    "time": "4/4",
+    "chords": [
+      "Am",
+      "G",
+      "C",
+      "F"
+    ],
+    "sections": [
+      {
+        "name": "Verse, first half",
+        "prog": "| Am | G | G | Am |"
+      },
+      {
+        "name": "Verse, second half",
+        "prog": "| C | F C | C | F C | C Am | C G | Am |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Strummed fallback",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Soft, picking up energy in later verses."
+      }
+    ],
+    "tips": "Arpeggio pattern: thumb on the bass note of each chord, then index and middle on strings 3 and 2, rolling evenly. With capo 6 the frets are tight, so keep fingertips close to the frets. Shapes are simplified to open chords.",
+    "theory": "In the Am shape key: i, bVII, then III, VI (C, F) from the relative major, and back to i. The C and F lift the mood; the return to Am closes each verse."
+  },
+  {
+    "id": "traditional-greensleeves",
+    "title": "Greensleeves",
+    "artist": "Traditional",
+    "year": 1580,
+    "genre": "Traditional",
+    "category": "fingerstyle",
+    "level": 3,
+    "module": 12,
+    "key": "A minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 100,
+    "time": "3/4",
+    "chords": [
+      "Am",
+      "G",
+      "E",
+      "C"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| Am | G | Am | E | Am | G | Am E | Am |"
+      },
+      {
+        "name": "Refrain",
+        "prog": "| C | G | Am | E | C | G | Am E | Am |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Strummed fallback",
+        "pattern": "D . D U D U",
+        "time": "3/4",
+        "note": "Waltz feel: strong 1, lighter 2 and 3."
+      }
+    ],
+    "tips": "Thumb plays the bass note on beat 1, then fingers pluck strings 3, 2, 1 on beats 2 and 3. Because this is a public-domain melody, you can also pick out the tune on the top strings over the chords: try finding it by ear in open position.",
+    "theory": "i, bVII, i, V in A minor. The E major chord (V) comes from harmonic minor; its G# is the leading tone. The refrain starts on III (C), the relative major."
+  },
+  {
+    "id": "lynyrd-skynyrd-simple-man",
+    "title": "Simple Man",
+    "artist": "Lynyrd Skynyrd",
+    "year": 1973,
+    "genre": "Classic Rock",
+    "category": "fingerstyle",
+    "level": 3,
+    "module": 12,
+    "key": "A minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 62,
+    "time": "4/4",
+    "chords": [
+      "C",
+      "G",
+      "Am"
+    ],
+    "sections": [
+      {
+        "name": "Intro and verse",
+        "prog": "| C | G | Am | % | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C | G | Am | % | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Heavy chorus",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "The band comes in loud for the chorus; strum hard."
+      }
+    ],
+    "tips": "The verse is a picked arpeggio: bass note, then strings 3, 2, 1 and back, one chord per bar with Am held for two. Many players walk the bass down C, B, A by playing G as G/B (x20003). Switch to big strums in the chorus.",
+    "theory": "III, bVII, i in A minor (C, G, Am). The descending bass C, B, A (with G played as G/B) is a classic way to slide into the minor tonic."
+  },
+  {
+    "id": "bob-dylan-dont-think-twice-its-all-right",
+    "title": "Don't Think Twice, It's All Right",
+    "artist": "Bob Dylan",
+    "year": 1963,
+    "genre": "Folk",
+    "category": "fingerstyle",
+    "level": 4,
+    "module": 12,
+    "key": "E major",
+    "capo": 4,
+    "tuning": "standard",
+    "tempo": 120,
+    "time": "4/4",
+    "chords": [
+      "C",
+      "G",
+      "Am",
+      "F",
+      "D7",
+      "G7",
+      "C7"
+    ],
+    "sections": [
+      {
+        "name": "Verse A",
+        "prog": "| C | G | Am | % | F | % | C | G |"
+      },
+      {
+        "name": "Verse B",
+        "prog": "| C | G | Am | D7 | G | G7 |"
+      },
+      {
+        "name": "Verse C",
+        "prog": "| C | C7 | F | D7 | C | G | Am F | C G | C |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Strummed fallback",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Brisk and light."
+      }
+    ],
+    "tips": "Travis pattern: thumb alternates strings 5 and 4 on C and Am (6 and 4 on G, 4 and 3 on F), while index and middle pinch or alternate on strings 2 and 3. Get the thumb on autopilot first. Sections simplified from the record.",
+    "theory": "I, V, vi, IV in C shapes, with D7 (II7) as a secondary dominant leading to G, and C7 leading to F. Seventh chords that point to the next chord are the engine of folk and blues."
+  },
+  {
+    "id": "elizabeth-cotten-freight-train",
+    "title": "Freight Train",
+    "artist": "Elizabeth Cotten",
+    "year": 1958,
+    "genre": "Folk",
+    "category": "fingerstyle",
+    "level": 3,
+    "module": 12,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 100,
+    "time": "4/4",
+    "chords": [
+      "C",
+      "G7",
+      "E7",
+      "F"
+    ],
+    "sections": [
+      {
+        "name": "Part A",
+        "prog": "| C | % | G7 | % | % | % | C | % |"
+      },
+      {
+        "name": "Part B",
+        "prog": "| E7 | % | F | % | C | G7 | C | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Strummed fallback",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Bouncy and light."
+      }
+    ],
+    "tips": "The classic Travis-style pattern: thumb alternates two bass strings on every beat (5 and 4 on C, 6 and 4 on G7 and E7, 4 and 3 on F) while fingers pick the melody on strings 1 and 2. Get the thumb steady on C before adding the fingers.",
+    "theory": "I, V7, then III7 (E7), the V of vi, which surprises the ear and leads to IV (F). Then I, V7, I. A secondary dominant inside a simple folk tune."
+  },
+  {
+    "id": "elvis-presley-cant-help-falling-in-love",
+    "title": "Can't Help Falling in Love",
+    "artist": "Elvis Presley",
+    "year": 1961,
+    "genre": "Pop",
+    "category": "fingerstyle",
+    "level": 3,
+    "module": 12,
+    "key": "D major",
+    "capo": 2,
+    "tuning": "standard",
+    "tempo": 100,
+    "time": "3/4",
+    "chords": [
+      "C",
+      "Em",
+      "Am",
+      "F",
+      "G",
+      "B7",
+      "A7",
+      "Dm"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| C Em | Am | F C | G | F G | Am F | C G | C | x2"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| Em | B7 | Em | B7 | Em | B7 | Em A7 | Dm G |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Strummed fallback",
+        "pattern": "D . D U D U",
+        "time": "3/4",
+        "note": "Waltz feel, soft."
+      }
+    ],
+    "tips": "Picked waltz: thumb on the bass note on beat 1, then index, middle, ring on strings 3, 2, 1 for beats 2 and 3. In the bridge, B7 to Em is the hard change; practise it as a pair. Capo 2 matches the record.",
+    "theory": "Verse: I, iii, vi, IV, I, V in C shapes. Bridge: iii and its own V7 (B7), then A7 (V of ii) to Dm, then G (V) back home. Chains of dominants push the music forward."
+  },
+  {
+    "id": "green-day-good-riddance",
+    "title": "Good Riddance (Time of Your Life)",
+    "artist": "Green Day",
+    "year": 1997,
+    "genre": "Alternative",
+    "category": "fingerstyle",
+    "level": 3,
+    "module": 12,
+    "key": "G major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 95,
+    "time": "4/4",
+    "chords": [
+      "G",
+      "Cadd9",
+      "D",
+      "Em"
+    ],
+    "sections": [
+      {
+        "name": "Intro and verse",
+        "prog": "| G | % | Cadd9 | D | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Em | D | Cadd9 | G | Em | D | G | % |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Strummed fallback",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Strum this if picking is not ready yet."
+      }
+    ],
+    "shapes": {
+      "G": "320033"
+    },
+    "tips": "Picked with a flat pick: bass note on beat 1, a quick down-up through the top strings, and alternating bass notes. Use G (320033) and Cadd9 (x32033) so fingers 3 and 4 never move. The famous intro slip is fine; Billie Joe flubs it on the record too.",
+    "theory": "I, IV, V in G with Cadd9 colouring the IV. Chorus: vi, V, IV, I. The anchored fingers show how chord shapes can share notes for smooth changes."
+  },
+  {
+    "id": "john-lennon-imagine",
+    "title": "Imagine",
+    "artist": "John Lennon",
+    "year": 1971,
+    "genre": "Rock",
+    "category": "fingerstyle",
+    "level": 3,
+    "module": 12,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 76,
+    "time": "4/4",
+    "chords": [
+      "C",
+      "Cmaj7",
+      "F",
+      "Am",
+      "Dm",
+      "G",
+      "G7",
+      "E7"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| C Cmaj7 | F | C Cmaj7 | F | x2"
+      },
+      {
+        "name": "Pre-chorus",
+        "prog": "| F Am | Dm F | G | G7 |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| F G | C E7 | F G | C E7 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Strummed fallback",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Even and gentle, like the piano."
+      }
+    ],
+    "tips": "Arrange the piano part: thumb on the bass note, fingers pluck strings 3, 2, 1 together or as a roll on beats 2 and 4. C to Cmaj7 is a single finger lifted. Use small F (xx3211) to keep the sound light.",
+    "theory": "I, Imaj7, IV in C. Chorus: IV, V, I, then E7 (III7), the secondary dominant of Am that leads back to F. Lifting one finger to make Cmaj7 shows how one note changes a chord's colour."
+  },
+  {
+    "id": "rem-everybody-hurts",
+    "title": "Everybody Hurts",
+    "artist": "R.E.M.",
+    "year": 1992,
+    "genre": "Alternative",
+    "category": "fingerstyle",
+    "level": 3,
+    "module": 12,
+    "key": "D major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 98,
+    "time": "6/8",
+    "chords": [
+      "D",
+      "G",
+      "Em",
+      "A"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| D | % | G | % | x4"
+      },
+      {
+        "name": "Pre-chorus",
+        "prog": "| Em | A | Em | A |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D | % | G | % | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Strummed fallback",
+        "pattern": "D . D U D U",
+        "time": "6/8",
+        "note": "Slow, two pulses per bar."
+      }
+    ],
+    "tips": "Picked arpeggio in 6/8: root on string 4 for D and string 6 for G, then fingers or pick roll through strings 3, 2, 1 and back. Keep a slow, even 1-2-3 4-5-6 count. Sections simplified; the bridge is left out.",
+    "theory": "I and IV in D, rocking back and forth. The pre-chorus moves to ii and V (Em, A), which builds tension that resolves when the chorus lands back on I."
+  }
+]

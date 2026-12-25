@@ -4,7 +4,7 @@ A web app for self-paced audio learning — language courses, music theory, and 
 
 ## Status
 
-_Last updated: 2026-12-23_
+_Last updated: 2026-12-24_
 
 **Live** (database migrated + seeded on the production Supabase project):
 - **Sound and vibration** (built, live with the next deploy; no SQL): short
@@ -30,6 +30,17 @@ _Last updated: 2026-12-23_
   Quest or typing lesson left partway continues the same school day with the
   same questions and first tries (`src/lib/lessonMemory.js`, on the device).
   Check: `node tests/resume-browser.mjs`.
+- **Guitar: Chords, Songs and Theory** (`guitar`, 16 adult visual lessons; needs
+  a deploy and `scripts/seed_guitar.sql`): twelve lessons from six months in to
+  intermediate, a library of 169 songs (chords, progressions and strumming
+  patterns; no lyrics and no tabs of copyrighted riffs), 30 original riffs, a
+  tab book of 18 public-domain pieces and a chord finder. The course is a
+  static site in `public/guitar`; each lesson shows one of its pages through
+  the `guitar-page` widget. Songs are built from `scripts/guitar/parts/` by
+  `node scripts/guitar/build.mjs`; `scripts/guitar/AUTHORING.md` is the
+  content spec and `tests/guitar-content.test.js` checks every chord shape,
+  tab and strumming pattern. Song charts are simplified one-guitar
+  arrangements written from memory, not checked against sources.
 - **Jiu Jitsu: White Belt** (`jiu-jitsu`, 34 kid-theme visual lessons, assigned
   to Rush; parents see it too): falling, standing up, the shrimp and bridge,
   the map of positions, escapes, guard, passing, staying on top, the arm

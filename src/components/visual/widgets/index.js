@@ -7,6 +7,7 @@ import AttentionHeatmap from './AttentionHeatmap'
 import BeforeAfter from './BeforeAfter'
 import WordHunt from './WordHunt'
 import PracticeTimer from './PracticeTimer'
+import GuitarPage from './GuitarPage'
 import TenFrame from './kids/TenFrame'
 import NumberLine from './kids/NumberLine'
 import BaseTenBlocks from './kids/BaseTenBlocks'
@@ -36,6 +37,7 @@ export const WIDGETS = {
   'before-after': BeforeAfter,
   'word-hunt': WordHunt,
   'practice-timer': PracticeTimer,
+  'guitar-page': GuitarPage,
   // Kid math widgets (docs/KID_WIDGETS.md). Each takes an optional onState
   // callback so the kid player can check a step's goal (kids/goals.js).
   'ten-frame': TenFrame,

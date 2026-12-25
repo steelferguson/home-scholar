@@ -1,0 +1,1612 @@
+[
+  {
+    "id": "nirvana-smells-like-teen-spirit",
+    "title": "Smells Like Teen Spirit",
+    "artist": "Nirvana",
+    "year": 1991,
+    "genre": "Grunge",
+    "category": "power",
+    "level": 3,
+    "module": 4,
+    "key": "F minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 117,
+    "time": "4/4",
+    "chords": [
+      "F5",
+      "Bb5",
+      "Ab5",
+      "Db5",
+      "E5",
+      "Gb5",
+      "A5"
+    ],
+    "sections": [
+      {
+        "name": "Intro and Chorus",
+        "prog": "| F5 Bb5 | Ab5 Db5 | x4"
+      },
+      {
+        "name": "Verse",
+        "prog": "| F5 Bb5 | Ab5 Db5 | x4"
+      },
+      {
+        "name": "Post-Chorus",
+        "prog": "| F5 E5 | F5 Gb5 | F5 Bb5 | A5 Ab5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Intro and Chorus",
+        "pattern": "D . D U x U D U",
+        "time": "4/4",
+        "note": "x is a scratch with the fretting hand relaxed; slide to the second chord of each bar during those muted strums."
+      },
+      {
+        "name": "Verse",
+        "pattern": ">D . . . >D . . .",
+        "time": "4/4",
+        "note": "The record's verse is quiet; hit each chord once, or play just two notes of it, and let the bass carry the rest."
+      }
+    ],
+    "tips": "Four root-6 and root-5 power chords that move by one or two frets, so keep your hand shape locked and slide. The ghost scratches between chords are what make it sound right: loosen the fretting hand without lifting it off the strings. Play the verse quiet and clean, then hit the chorus hard.",
+    "theory": "In F minor the loop is i iv bIII bVI. Power chords leave out the 3rd, so Bb5 could be Bb minor or Bb major; the vocal melody decides. That missing 3rd is why the progression feels open and ambiguous."
+  },
+  {
+    "id": "green-day-basket-case",
+    "title": "Basket Case",
+    "artist": "Green Day",
+    "year": 1994,
+    "genre": "Punk",
+    "category": "power",
+    "level": 3,
+    "module": 4,
+    "key": "Eb major",
+    "capo": 0,
+    "tuning": "half step down",
+    "tempo": 170,
+    "time": "4/4",
+    "chords": [
+      "E5",
+      "B5",
+      "C#5",
+      "G#5",
+      "A5",
+      "D5"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| E5 | B5 | C#5 | G#5 | A5 | E5 | B5 | B5 |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A5 B5 | E5 | A5 B5 | E5 | A5 B5 | E5 | D5 C#5 | A5 |"
+      },
+      {
+        "name": "Chorus Ending",
+        "prog": "| B5 E5 | B5 C#5 | B5 E5 | B5 C#5 | B5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "Palm-muted eighth notes; switch to down-up if your arm tires at this tempo."
+      },
+      {
+        "name": "Chorus",
+        "pattern": ">D U D U >D U D U",
+        "time": "4/4",
+        "note": "Lift the palm mute and let the chords ring."
+      }
+    ],
+    "tips": "Recorded tuned a half step down. Chords are written as the shapes you play; in standard tuning the same shapes still work but sound a half step higher. Keep your picking hand near the bridge in the verse for a tight palm mute. The tempo is fast: practice at 120 with a metronome first.",
+    "theory": "Sounding key Eb major (played as E). The verse is I V vi iii IV I V, the same family as Pachelbel's Canon. D5 in the chorus is bVII, borrowed from the parallel minor. Power chords turn the minor vi and iii into plain 5 chords."
+  },
+  {
+    "id": "green-day-when-i-come-around",
+    "title": "When I Come Around",
+    "artist": "Green Day",
+    "year": 1994,
+    "genre": "Punk",
+    "category": "power",
+    "level": 2,
+    "module": 4,
+    "key": "Gb major",
+    "capo": 0,
+    "tuning": "half step down",
+    "tempo": 100,
+    "time": "4/4",
+    "chords": [
+      "G5",
+      "D5",
+      "E5",
+      "C5",
+      "A5"
+    ],
+    "shapes": {
+      "D5": "x577xx",
+      "E5": "x799xx",
+      "C5": "x355xx"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| G5 D5 | E5 C5 | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A5 | C5 | A5 | C5 | G5 D5 | E5 C5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "The second chord in each bar lands early, on the 'and' of 2."
+      }
+    ],
+    "tips": "Recorded tuned a half step down; chords are written as played shapes. Play G5 at fret 3 on string 6, then the rest on string 5 at frets 5, 7 and 3 so your hand barely moves. Let the chords ring on the verse; a light palm mute works for the first pass.",
+    "theory": "Sounding key Gb major (played as G): I V vi IV, the most common pop progression. As power chords, the minor vi (Em) becomes E5. The chorus starts on A5, the II chord, a borrowed major sound that lifts it."
+  },
+  {
+    "id": "green-day-brain-stew",
+    "title": "Brain Stew",
+    "artist": "Green Day",
+    "year": 1995,
+    "genre": "Punk",
+    "category": "power",
+    "level": 2,
+    "module": 4,
+    "key": "Ab major (Mixolydian)",
+    "capo": 0,
+    "tuning": "half step down",
+    "tempo": 76,
+    "time": "4/4",
+    "chords": [
+      "A5",
+      "G5",
+      "F#5",
+      "F5",
+      "E5"
+    ],
+    "shapes": {
+      "A5": "577xxx",
+      "G5": "355xxx",
+      "F#5": "244xxx",
+      "F5": "133xxx",
+      "E5": "022xxx"
+    },
+    "sections": [
+      {
+        "name": "Intro and Verse",
+        "prog": "| A5 G5 | F#5 F5 E5 | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A5 G5 | F#5 F5 E5 | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": ">D . . . >D . . .",
+        "time": "4/4",
+        "note": "One heavy down-stroke per chord, let it ring. Rhythm here is simplified; follow the record."
+      }
+    ],
+    "tips": "Recorded tuned a half step down; chords are written as played shapes. The whole song is one shape sliding down string 6 a fret or two at a time. Hit each chord once and let it ring out, then mute with the fretting hand right before the next. Slow and heavy beats fast and sloppy.",
+    "theory": "Sounding key Ab (played as A): I bVII vi bVI v, a chromatic slide from A down to E. Moving one power-chord shape down fret by fret is the clearest picture of why a shape keeps its sound while the root changes the name."
+  },
+  {
+    "id": "green-day-longview",
+    "title": "Longview",
+    "artist": "Green Day",
+    "year": 1994,
+    "genre": "Punk",
+    "category": "power",
+    "level": 3,
+    "module": 4,
+    "key": "Eb major (Mixolydian)",
+    "capo": 0,
+    "tuning": "half step down",
+    "tempo": 143,
+    "time": "4/4",
+    "chords": [
+      "E5",
+      "D5",
+      "B5",
+      "A5"
+    ],
+    "shapes": {
+      "D5": "x577xx"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| E5 | D5 | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| B5 | A5 | E5 | E5 | x3"
+      },
+      {
+        "name": "Chorus Ending",
+        "prog": "| B5 | A5 | E5 | D5 |"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| A5 | E5 | D5 | D5 | x3"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Chorus",
+        "pattern": "D U D U D U D U",
+        "time": "4/4",
+        "note": "Full, open eighths after the quiet verses."
+      }
+    ],
+    "tips": "Recorded tuned a half step down; chords are written as played shapes. On the record the verses are mostly bass and drums, so play light muted hits there and save the full strum for the chorus. The jump from quiet to loud is the whole point of the song.",
+    "theory": "Sounding key Eb (played as E). The verse rocks between I and bVII, the Mixolydian sound. The chorus moves to B and plays B A E, which is I bVII IV in the key of B: the same move, five frets higher."
+  },
+  {
+    "id": "green-day-boulevard-of-broken-dreams",
+    "title": "Boulevard of Broken Dreams",
+    "artist": "Green Day",
+    "year": 2004,
+    "genre": "Alternative",
+    "category": "power",
+    "level": 3,
+    "module": 4,
+    "key": "F minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 84,
+    "time": "4/4",
+    "chords": [
+      "F5",
+      "Ab5",
+      "Eb5",
+      "Bb5",
+      "Db5",
+      "C5"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| F5 | Ab5 | Eb5 | Bb5 | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Db5 | Ab5 | Eb5 | F5 | x3"
+      },
+      {
+        "name": "Chorus Ending",
+        "prog": "| Db5 | Ab5 | C5 | C5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U D . D U . U D U",
+        "time": "4/4",
+        "note": "Sixteenth-note feel: keep the hand moving in sixteenths and accent the down-strokes."
+      }
+    ],
+    "tips": "The record uses suspended and full chords in the verse; this version simplifies them to power chords, which is how most bands cover it. Palm mute the verse lightly and open up on the chorus. Practice the jump from Bb5 to Db5 between sections: both are root-5 shapes three frets apart.",
+    "theory": "In F minor: verse i bIII bVII IV, chorus bVI bIII bVII i. The Bb is major on the record (the Dorian IV). The chorus ends on C, the V, borrowed from harmonic minor to pull back to F."
+  },
+  {
+    "id": "green-day-holiday",
+    "title": "Holiday",
+    "artist": "Green Day",
+    "year": 2004,
+    "genre": "Punk",
+    "category": "power",
+    "level": 3,
+    "module": 4,
+    "key": "F minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 147,
+    "time": "4/4",
+    "chords": [
+      "F5",
+      "Db5",
+      "Ab5",
+      "Eb5",
+      "C5"
+    ],
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| F5 | Db5 | Ab5 | Eb5 | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| F5 | Db5 | Ab5 | Eb5 | F5 | Db5 | Ab5 | C5 |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| F5 | Db5 | Ab5 | Eb5 | F5 | Db5 | Ab5 | C5 |"
+      },
+      {
+        "name": "Chorus Tag",
+        "prog": "| F5 | Db5 | Ab5 | Eb5 | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "Palm-muted down-stroke eighths."
+      },
+      {
+        "name": "Chorus",
+        "pattern": ">D U D U >D U D U",
+        "time": "4/4"
+      }
+    ],
+    "tips": "F5 and Ab5 sit on string 6 at frets 1 and 4; Db5 and Eb5 sit on string 5 at frets 4 and 6. Learn it as two string-pairs and you never jump far. Palm mute the verse with steady down-strokes, then release for the chorus. Rhythm and bar lengths are simplified.",
+    "theory": "In F minor: i bVI bIII bVII, the four chords of the natural minor scale that rock loves. The C at the end of each eight bars is V, a major chord borrowed from harmonic minor that pulls hard back to F."
+  },
+  {
+    "id": "green-day-american-idiot",
+    "title": "American Idiot",
+    "artist": "Green Day",
+    "year": 2004,
+    "genre": "Punk",
+    "category": "power",
+    "level": 3,
+    "module": 4,
+    "key": "Ab major (Mixolydian)",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 186,
+    "time": "4/4",
+    "chords": [
+      "Ab5",
+      "Db5",
+      "Gb5",
+      "Eb5"
+    ],
+    "shapes": {
+      "Gb5": "x-9-11-x-x-x"
+    },
+    "sections": [
+      {
+        "name": "Intro and Verse",
+        "prog": "| Ab5 | Db5 | Gb5 | Db5 | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Db5 | Db5 | Ab5 | Ab5 | Eb5 | Eb5 | Ab5 | Ab5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "Fast palm-muted down-strokes in the verse, open in the chorus. Use down-up if you cannot keep up yet."
+      }
+    ],
+    "tips": "Ab5 is at fret 4 on string 6, Db5 at fret 4 on string 5, Gb5 at fret 9 on string 5. Some players use Gb5 at fret 2 on string 6 instead; pick whichever is closer. The tempo is very fast: start at 120 and build up. Rhythm is simplified.",
+    "theory": "In Ab: I IV bVII IV in the verse. Gb is bVII, borrowed from the minor key, the classic rock move. The chorus is IV I V I, two bars per chord; as a power chord Eb5 hides whether V is major or minor."
+  },
+  {
+    "id": "blink-182-all-the-small-things",
+    "title": "All the Small Things",
+    "artist": "Blink-182",
+    "year": 1999,
+    "genre": "Punk",
+    "category": "power",
+    "level": 2,
+    "module": 4,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 150,
+    "time": "4/4",
+    "chords": [
+      "C5",
+      "G5",
+      "F5"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| C5 | G5 | F5 | G5 | x4"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| C5 | G5 | F5 | C5 | G5 | F5 |"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| C5 | F5 | G5 | G5 | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "Steady down-stroke eighths; palm mute the verse, open up later."
+      }
+    ],
+    "tips": "C5 on string 5 at fret 3, G5 on string 6 at fret 3, F5 on string 6 at fret 1. Notice C5 and G5 use the same fret, just a string apart. Keep the down-strokes even and let the drums push you.",
+    "theory": "I V IV V in C major. The record plays Gsus4 in places; a power chord has no 3rd, so G5 fits under both G and Gsus4. That is why power chords are so flexible."
+  },
+  {
+    "id": "blink-182-dammit",
+    "title": "Dammit",
+    "artist": "Blink-182",
+    "year": 1997,
+    "genre": "Punk",
+    "category": "power",
+    "level": 2,
+    "module": 4,
+    "key": "C major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 218,
+    "time": "4/4",
+    "chords": [
+      "C5",
+      "G5",
+      "A5",
+      "F5"
+    ],
+    "shapes": {
+      "A5": "577xxx"
+    },
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| C5 | G5 | A5 | F5 | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| C5 | G5 | A5 | F5 | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C5 | G5 | A5 | F5 | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D U D U D U D U",
+        "time": "4/4",
+        "note": "Very fast; palm mute the verse and open the chorus."
+      }
+    ],
+    "tips": "One progression all the way through, so the challenge is endurance and clean changes at speed. Play A5 at fret 5 on string 6 so C5, G5, A5 and F5 stay in one small area. The record adds a few passing chords; this version keeps the main four.",
+    "theory": "I V vi IV in C major. The vi chord is A minor on the record; as A5 the 3rd is gone, but the progression still sounds the same because the bass note carries the harmony."
+  },
+  {
+    "id": "jimmy-eat-world-the-middle",
+    "title": "The Middle",
+    "artist": "Jimmy Eat World",
+    "year": 2001,
+    "genre": "Alternative",
+    "category": "power",
+    "level": 2,
+    "module": 4,
+    "key": "D major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 162,
+    "time": "4/4",
+    "chords": [
+      "D5",
+      "A5",
+      "G5"
+    ],
+    "shapes": {
+      "D5": "x577xx",
+      "A5": "577xxx"
+    },
+    "sections": [
+      {
+        "name": "Intro and Verse",
+        "prog": "| D5 | A5 | G5 | G5 | x3"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D5 | A5 | G5 | D5 | x2"
+      },
+      {
+        "name": "Solo",
+        "prog": "| A5 | D5 | A5 | D5 | G5 | D5 | A5 | A5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": ">D U D U >D U D U",
+        "time": "4/4",
+        "note": "Driving eighths with accents on 1 and 3."
+      }
+    ],
+    "tips": "Play D5 at fret 5 on string 5, A5 at fret 5 on string 6 and G5 at fret 3 on string 6. The first two share a fret, so the change is just one string. Keep the strumming hand moving through the whole song. Bar lengths are simplified.",
+    "theory": "I V IV in D major, the three primary chords. The solo flips them to V I, which shows how the V chord always wants to go home to I."
+  },
+  {
+    "id": "the-offspring-self-esteem",
+    "title": "Self Esteem",
+    "artist": "The Offspring",
+    "year": 1994,
+    "genre": "Punk",
+    "category": "power",
+    "level": 2,
+    "module": 4,
+    "key": "A minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 105,
+    "time": "4/4",
+    "chords": [
+      "A5",
+      "F5",
+      "C5",
+      "G5",
+      "D5",
+      "Bb5"
+    ],
+    "shapes": {
+      "A5": "577xxx",
+      "D5": "x577xx"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| A5 | F5 | C5 | G5 | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A5 | F5 | C5 | G5 | x4"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| D5 | Bb5 | F5 | C5 | x3"
+      },
+      {
+        "name": "Bridge Ending",
+        "prog": "| D5 | Bb5 | C5 | G5 | F5 | G5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse",
+        "pattern": ">D . . . >D . . .",
+        "time": "4/4",
+        "note": "Single hits let ring while the bass carries the verse."
+      },
+      {
+        "name": "Chorus",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "Heavy palm-muted down-strokes, released on the big hits."
+      }
+    ],
+    "tips": "Use A5 at fret 5 on string 6 so all four verse chords sit between frets 1 and 5. The verse is sparse and the chorus is a wall of down-strokes: practice both feels. The bridge is the same pattern moved to D.",
+    "theory": "In A minor: i bVI bIII bVII. The bridge plays the same pattern starting on D: moving every chord up a fourth keeps the relationships, which is transposing in action."
+  },
+  {
+    "id": "the-offspring-the-kids-arent-alright",
+    "title": "The Kids Aren't Alright",
+    "artist": "The Offspring",
+    "year": 1998,
+    "genre": "Punk",
+    "category": "power",
+    "level": 3,
+    "module": 4,
+    "key": "Bb minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 99,
+    "time": "4/4",
+    "chords": [
+      "Bb5",
+      "Gb5",
+      "Db5",
+      "Ab5"
+    ],
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| Bb5 | Gb5 | Db5 | Ab5 | x3"
+      },
+      {
+        "name": "Verse",
+        "prog": "| Bb5 | Gb5 | Db5 | Ab5 | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Bb5 | Gb5 | Db5 | Ab5 | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D U D U D U D U D U D U D U D U",
+        "time": "4/4",
+        "note": "Palm-muted sixteenth-note chug; release the mute for accents."
+      }
+    ],
+    "tips": "Bb5 at fret 1 on string 5, Gb5 at fret 2 on string 6, Db5 at fret 4 on string 5, Ab5 at fret 4 on string 6. The sixteenth-note chug is the challenge: keep the picking hand loose and the palm right at the bridge. Practice at 70 bpm first.",
+    "theory": "In Bb minor: i bVI bIII bVII, the same four chords as Self Esteem, just in a different key. Learn the pattern as Roman numerals and you know both songs."
+  },
+  {
+    "id": "nirvana-lithium",
+    "title": "Lithium",
+    "artist": "Nirvana",
+    "year": 1991,
+    "genre": "Grunge",
+    "category": "power",
+    "level": 4,
+    "module": 4,
+    "key": "D major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 123,
+    "time": "4/4",
+    "chords": [
+      "D5",
+      "F#5",
+      "B5",
+      "G5",
+      "Bb5",
+      "C5",
+      "A5"
+    ],
+    "shapes": {
+      "D5": "x577xx"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| D5 F#5 | B5 G5 | Bb5 C5 | A5 C5 | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D5 F#5 | B5 G5 | Bb5 C5 | A5 C5 | x2"
+      },
+      {
+        "name": "Post-Chorus",
+        "prog": "| G5 | Bb5 | G5 | Bb5 | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse",
+        "pattern": "D . D . D . D U",
+        "time": "4/4",
+        "note": "Lighter and cleaner; the record's verse is quiet."
+      },
+      {
+        "name": "Chorus",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "Loud, distorted down-strokes."
+      }
+    ],
+    "tips": "Eight chords, two per bar, all over the neck: the challenge is the changes. Map them out first: D5 fret 5 string 5, F#5 fret 2 string 6, B5 fret 2 string 5, G5 fret 3 string 6, Bb5 fret 1 string 5, C5 fret 3 string 5, A5 open string 5. Practice one bar at a time.",
+    "theory": "In D: I V/vi vi IV bVI bVII V bVII. Bb and C are bVI and bVII, borrowed from D minor. F# major leads into B minor as its V. Power chords make all these chromatic roots easy to play."
+  },
+  {
+    "id": "nirvana-in-bloom",
+    "title": "In Bloom",
+    "artist": "Nirvana",
+    "year": 1991,
+    "genre": "Grunge",
+    "category": "power",
+    "level": 4,
+    "module": 4,
+    "key": "Bb major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 78,
+    "time": "4/4",
+    "chords": [
+      "Bb5",
+      "G5",
+      "F5",
+      "Ab5",
+      "A5",
+      "Gb5",
+      "Eb5",
+      "B5",
+      "C5"
+    ],
+    "shapes": {
+      "Bb5": "6-8-8-x-x-x",
+      "Eb5": "x688xx",
+      "B5": "7-9-9-x-x-x",
+      "A5": "577xxx",
+      "C5": "8-10-10-x-x-x"
+    },
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| Bb5 | G5 | F5 | Ab5 A5 | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| Bb5 | Gb5 | Eb5 | B5 A5 | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Bb5 | G5 | Bb5 | G5 | C5 | Eb5 | C5 | Eb5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Lighter in the verse, palm muted."
+      },
+      {
+        "name": "Chorus",
+        "pattern": "D U D U D U D U",
+        "time": "4/4",
+        "note": "Big, open and loud."
+      }
+    ],
+    "tips": "The verse roots move in odd jumps, so learn them as positions on string 6: Bb at 6, Gb at 2, B at 7, A at 5, with Eb at fret 6 on string 5. The record's verse is quieter and the chorus is huge. Some chords are simplified to 5 chords.",
+    "theory": "In Bb: the chorus is I vi. The verse uses bVI (Gb) and bII (Cb, played as B), roots outside the key. Because a power chord has no 3rd, it fits on any root, so grunge songs can move by any distance."
+  },
+  {
+    "id": "weezer-buddy-holly",
+    "title": "Buddy Holly",
+    "artist": "Weezer",
+    "year": 1994,
+    "genre": "Alternative",
+    "category": "power",
+    "level": 3,
+    "module": 4,
+    "key": "Ab major",
+    "capo": 0,
+    "tuning": "half step down",
+    "tempo": 122,
+    "time": "4/4",
+    "chords": [
+      "F#5",
+      "E5",
+      "A5",
+      "D5",
+      "C#5"
+    ],
+    "shapes": {
+      "D5": "x577xx",
+      "E5": "x799xx"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| F#5 E5 | A5 | x2"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| D5 | C#5 | F#5 | F#5 | D5 | C#5 | F#5 | D5 |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A5 D5 | E5 | A5 D5 | E5 | F#5 | D5 E5 | A5 | D5 E5 | A5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D . D U D U D U",
+        "time": "4/4",
+        "note": "Bouncy eighths; palm mute the verse lightly."
+      }
+    ],
+    "tips": "Recorded tuned a half step down; chords are written as played shapes. A5 is open on string 5, F#5 at fret 2 on string 6, and D5, C#5 and E5 sit on string 5 near frets 4 to 7. In the pre-chorus the record changes D major to D minor; a power chord cannot show that, so try a full Dm there. Bar lengths are simplified.",
+    "theory": "Sounding key Ab (played as A). Chorus I IV V with vi. The pre-chorus ends IV to iv, a minor iv borrowed from the minor key; it is the one spot where a power chord hides an important change."
+  },
+  {
+    "id": "the-clash-should-i-stay-or-should-i-go",
+    "title": "Should I Stay or Should I Go",
+    "artist": "The Clash",
+    "year": 1982,
+    "genre": "Punk",
+    "category": "power",
+    "level": 3,
+    "module": 4,
+    "key": "D major (Mixolydian)",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 114,
+    "time": "4/4",
+    "chords": [
+      "D5",
+      "G5",
+      "F5",
+      "A5"
+    ],
+    "shapes": {
+      "D5": "x577xx",
+      "G5": "x-10-12-x-x-x",
+      "F5": "x-8-10-x-x-x",
+      "A5": "577xxx"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| D5 G5 | D5 | D5 G5 | D5 | D5 G5 | D5 |"
+      },
+      {
+        "name": "Verse Ending",
+        "prog": "| F5 | G5 D5 | G5 D5 | A5 | D5 G5 | D5 |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D5 G5 | D5 | D5 G5 | D5 | D5 G5 | F5 G5 | D5 A5 | D5 G5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": ">D . D . >D . D U",
+        "time": "4/4",
+        "note": "Chunky, accented hits; the chords are short and punchy."
+      }
+    ],
+    "tips": "The famous figure is a D chord with a quick G in the middle of the bar. Keep D5 at fret 5 and play G5 and F5 on string 5 higher up so the whole song sits in one area. The record uses fuller chords and some color notes; power chords catch the feel. Chorus is simplified.",
+    "theory": "D Mixolydian: I IV with bIII (F) and V (A). F is borrowed from D minor. Moving between D and G on neighboring string sets shows how a 4th up (D to G) is one string higher at the same fret."
+  },
+  {
+    "id": "kingsmen-louie-louie",
+    "title": "Louie Louie",
+    "artist": "The Kingsmen",
+    "year": 1963,
+    "genre": "Classic Rock",
+    "category": "power",
+    "level": 1,
+    "module": 4,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 127,
+    "time": "4/4",
+    "chords": [
+      "A5",
+      "D5",
+      "E5"
+    ],
+    "shapes": {
+      "A5": "x022xx",
+      "D5": "xx023x",
+      "E5": "022xxx"
+    },
+    "sections": [
+      {
+        "name": "Intro and Verse",
+        "prog": "| A5 D5 | E5 D5 | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A5 D5 | E5 D5 | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": ">D . D . >D U D U",
+        "time": "4/4",
+        "note": "Feel the grouping 1-2-3, 1-2: three hits on A5, two on D5, three on E5, two on D5."
+      }
+    ],
+    "tips": "One loop for the whole song, so it is the perfect first power-chord jam. Use open A5, D5 and E5 so nothing moves far. The loop is uneven: A5 gets a little longer than D5, then E5 longer than D5 again; count it with the record until the lopsided swing feels natural. Simplified from the record, which uses a minor E chord.",
+    "theory": "I IV v IV in A. The record plays Em, the minor v, which comes from A Mixolydian. A power chord has no 3rd, so E5 stands in for Em without clashing."
+  },
+  {
+    "id": "survivor-eye-of-the-tiger",
+    "title": "Eye of the Tiger",
+    "artist": "Survivor",
+    "year": 1982,
+    "genre": "Rock",
+    "category": "power",
+    "level": 3,
+    "module": 4,
+    "key": "C minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 109,
+    "time": "4/4",
+    "chords": [
+      "C5",
+      "Bb5",
+      "Ab5",
+      "F5",
+      "Eb5"
+    ],
+    "sections": [
+      {
+        "name": "Intro",
+        "prog": "| C5 | Bb5 C5 | C5 | Bb5 C5 | C5 | Bb5 Ab5 | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| C5 | % | % | % | Ab5 Bb5 | C5 | Ab5 Bb5 | C5 | Bb5 | Eb5 |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| F5 Eb5 | Bb5 Eb5 | F5 C5 | Bb5 C5 | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Intro hits",
+        "pattern": ">D . . . >D . D .",
+        "time": "4/4",
+        "note": "Short, staccato hits: mute with the fretting hand right after each one. Follow the record for the exact rhythm."
+      },
+      {
+        "name": "Verse",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "Palm-muted eighth-note chug on C5."
+      }
+    ],
+    "tips": "The intro is all about silence between the hits: strike, then release finger pressure to choke the chord. C5 and Bb5 are on string 5 at frets 3 and 1, Ab5 on string 6 at fret 4. The record's chords are fuller; this is the standard power-chord version.",
+    "theory": "In C minor: i bVII bVI, the Aeolian descent. The chorus starts on F (iv) and uses Eb (bIII), all from the natural minor scale."
+  },
+  {
+    "id": "ramones-blitzkrieg-bop",
+    "title": "Blitzkrieg Bop",
+    "artist": "Ramones",
+    "year": 1976,
+    "genre": "Punk",
+    "category": "power",
+    "level": 2,
+    "module": 4,
+    "key": "A major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 178,
+    "time": "4/4",
+    "chords": [
+      "A5",
+      "D5",
+      "E5",
+      "B5"
+    ],
+    "shapes": {
+      "A5": "577xxx",
+      "D5": "x577xx",
+      "E5": "x799xx"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| A5 A5 D5 E5 | A5 A5 D5 E5 | A5 A5 D5 E5 | A5 A5 D5 D5 |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D5 | A5 | D5 | A5 | D5 | B5 | D5 | E5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "All down-strokes, the Johnny Ramone way. Light palm mute."
+      }
+    ],
+    "tips": "Use A5 at fret 5 on string 6 and D5, E5 on string 5 at frets 5 and 7: one hand position for the whole verse. All down-strokes at this tempo builds stamina: start at 120, relax the wrist, and let the forearm do the work.",
+    "theory": "I IV V in A major, the three-chord trick. The chorus adds B5 for the ii chord (B minor on the record); as a power chord it sounds the same. The I IV V shape lives in one spot on the neck."
+  },
+  {
+    "id": "ramones-i-wanna-be-sedated",
+    "title": "I Wanna Be Sedated",
+    "artist": "Ramones",
+    "year": 1978,
+    "genre": "Punk",
+    "category": "power",
+    "level": 2,
+    "module": 4,
+    "key": "E major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 167,
+    "time": "4/4",
+    "chords": [
+      "E5",
+      "A5",
+      "B5"
+    ],
+    "shapes": {
+      "E5": "x799xx",
+      "A5": "577xxx",
+      "B5": "799xxx"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| E5 | A5 | E5 | A5 | E5 | E5 |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| B5 | E5 | B5 | E5 | B5 | E5 | A5 | B5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "Steady down-strokes, light palm mute."
+      }
+    ],
+    "tips": "Three chords, one hand position: A5 at fret 5 and B5 at fret 7 on string 6, E5 at fret 7 on string 5. The only challenge is keeping eighth-note down-strokes even for the whole song. Bar lengths are simplified. Late in the song the record moves everything up a whole step: same shapes, two frets higher.",
+    "theory": "I IV V in E major. The chorus starts on V (B) and resolves to I (E) again and again, which is the strongest pull in music."
+  },
+  {
+    "id": "joan-jett-i-love-rock-n-roll",
+    "title": "I Love Rock 'n' Roll",
+    "artist": "Joan Jett and the Blackhearts",
+    "year": 1981,
+    "genre": "Rock",
+    "category": "power",
+    "level": 2,
+    "module": 4,
+    "key": "E major (Mixolydian)",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 94,
+    "time": "4/4",
+    "chords": [
+      "E5",
+      "A5",
+      "B5"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| E5 | E5 | E5 | B5 | E5 | E5 | A5 B5 | E5 |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| E5 | A5 B5 | E5 | A5 B5 | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": ">D . D . >D . D .",
+        "time": "4/4",
+        "note": "Heavy, accented hits with space between; this song is about the groove."
+      }
+    ],
+    "tips": "E5 open, A5 open on string 5, B5 at fret 2 on string 5. Keep the hits big and leave space. In the chorus the record adds a quick single-note walk up from G to A; you can add it once the chords are solid. The verse is simplified.",
+    "theory": "I IV V in E. The walk-up passes through G, a note from the E minor scale: the blues-rock habit of mixing major and minor."
+  },
+  {
+    "id": "joan-jett-bad-reputation",
+    "title": "Bad Reputation",
+    "artist": "Joan Jett",
+    "year": 1980,
+    "genre": "Punk",
+    "category": "power",
+    "level": 2,
+    "module": 4,
+    "key": "B major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 202,
+    "time": "4/4",
+    "chords": [
+      "B5",
+      "E5",
+      "F#5"
+    ],
+    "shapes": {
+      "B5": "799xxx",
+      "E5": "x799xx",
+      "F#5": "x-9-11-x-x-x"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| B5 | E5 | F#5 | E5 | B5 | F#5 |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| B5 | E5 | F#5 | x3"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "Fast down-strokes; switch to down-up if needed."
+      }
+    ],
+    "tips": "All three chords fit near fret 7: B5 on string 6, E5 and F#5 on string 5 at frets 7 and 9. That keeps the changes tiny at this fast tempo. Practice at 140 first, then push up. Bar lengths are simplified.",
+    "theory": "I IV V in B major, the three-chord trick again. Compare with Blitzkrieg Bop: the same Roman numerals and the same hand pattern, just moved to a different fret."
+  },
+  {
+    "id": "3-doors-down-kryptonite",
+    "title": "Kryptonite",
+    "artist": "3 Doors Down",
+    "year": 2000,
+    "genre": "Alternative",
+    "category": "power",
+    "level": 3,
+    "module": 4,
+    "key": "B minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 99,
+    "time": "4/4",
+    "chords": [
+      "B5",
+      "G5",
+      "A5",
+      "E5",
+      "F#5"
+    ],
+    "shapes": {
+      "B5": "x244xx",
+      "A5": "x022xx",
+      "E5": "x799xx",
+      "F#5": "x-9-11-x-x-x"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| B5 | G5 | A5 | A5 | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| B5 | G5 | A5 | B5 | E5 | F#5 | x2"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| B5 | F#5 | G5 | G5 | x4"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Chorus",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Full, open strumming."
+      }
+    ],
+    "tips": "On the record the verse guitar picks single notes over these chords; strumming them muted gives the same harmony. The chorus opens up into full power chords. Practice the move from B5 to E5 to F#5: same shape, sliding along string 5. Bar lengths are simplified.",
+    "theory": "In B minor: i bVI bVII in the verse, adding iv and v in the chorus. Every chord comes straight from the B natural minor scale."
+  },
+  {
+    "id": "kiss-rock-and-roll-all-nite",
+    "title": "Rock and Roll All Nite",
+    "artist": "KISS",
+    "year": 1975,
+    "genre": "Classic Rock",
+    "category": "power",
+    "level": 3,
+    "module": 4,
+    "key": "Ab major",
+    "capo": 0,
+    "tuning": "half step down",
+    "tempo": 145,
+    "time": "4/4",
+    "chords": [
+      "A5",
+      "E5",
+      "D5",
+      "G5",
+      "F5"
+    ],
+    "shapes": {
+      "A5": "577xxx",
+      "D5": "x577xx",
+      "E5": "x799xx"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| A5 | E5 | A5 | E5 | D5 | E5 | G5 D5 | G5 D5 |"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| F5 | G5 | F5 | G5 |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A5 | D5 E5 | A5 | D5 E5 | A5 | G5 D5 | G5 D5 | A5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": ">D U D U >D U D U",
+        "time": "4/4",
+        "note": "Bouncy eighths, accent the backbeat."
+      }
+    ],
+    "tips": "Recorded tuned a half step down; chords are written as played shapes. Keep the verse and chorus around fret 5, then the pre-chorus jumps to F5 and G5 at frets 1 and 3 on string 6. Bar lengths are simplified.",
+    "theory": "Sounding key Ab (played as A): I IV V, plus bVII (G) and bVI (F) borrowed from the minor key. The bVI to bVII climb into I is one of classic rock's favorite moves."
+  },
+  {
+    "id": "twisted-sister-were-not-gonna-take-it",
+    "title": "We're Not Gonna Take It",
+    "artist": "Twisted Sister",
+    "year": 1984,
+    "genre": "Metal",
+    "category": "power",
+    "level": 3,
+    "module": 4,
+    "key": "E major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 148,
+    "time": "4/4",
+    "chords": [
+      "E5",
+      "B5",
+      "A5",
+      "D#5",
+      "C#5",
+      "D5",
+      "F5",
+      "F#5"
+    ],
+    "shapes": {
+      "B5": "x244xx",
+      "D5": "x577xx"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| E5 B5 | E5 A5 | E5 B5 | E5 B5 | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| E5 | B5 | B5 | E5 | A5 | A5 | E5 | E5 | B5 | B5 | E5 | D#5 C#5 B5 |"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| D5 C#5 | B5 | D5 C#5 | B5 | E5 F5 | F#5 B5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": "D x D x D x D x",
+        "time": "4/4",
+        "note": "Palm-muted down-strokes with muted scratches on the off-beats; big open hits on the chorus."
+      }
+    ],
+    "tips": "Heavy palm muting near the bridge gives the metal chug. The chorus ends with a three-chord walk down (D#5 C#5 B5): one shape sliding down string 5 by two frets each. The bridge creeps up chromatically from E5 to F#5. Simplified from the record.",
+    "theory": "E major I IV V. The walk-down vii vi V and the bridge's bVII (D) borrowed from E Mixolydian. The chromatic E F F# climb only works because power chords fit on any fret."
+  },
+  {
+    "id": "pat-benatar-hit-me-with-your-best-shot",
+    "title": "Hit Me with Your Best Shot",
+    "artist": "Pat Benatar",
+    "year": 1980,
+    "genre": "Rock",
+    "category": "power",
+    "level": 2,
+    "module": 4,
+    "key": "E major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 128,
+    "time": "4/4",
+    "chords": [
+      "E5",
+      "A5",
+      "C#5",
+      "B5"
+    ],
+    "shapes": {
+      "B5": "x244xx"
+    },
+    "sections": [
+      {
+        "name": "Intro and Chorus",
+        "prog": "| E5 A5 | C#5 B5 | E5 A5 | C#5 B5 | A5 | B5 | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| E5 | B5 | C#5 | A5 B5 | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": ">D . D U . U D U",
+        "time": "4/4",
+        "note": "Syncopated: the chord change lands on the 'and' of 2."
+      }
+    ],
+    "tips": "Chords on string 5 at frets 0, 2 and 4 plus open E: tiny movements. The record's verse has a D# in the bass under B; play B5 and let the bass do it. Lock in with the drums on the accents. Bar lengths are simplified.",
+    "theory": "I IV vi V in E major. The vi chord is C# minor on the record; as C#5 the 3rd is gone and it still works because the root carries the harmony."
+  },
+  {
+    "id": "bon-jovi-its-my-life",
+    "title": "It's My Life",
+    "artist": "Bon Jovi",
+    "year": 2000,
+    "genre": "Rock",
+    "category": "power",
+    "level": 3,
+    "module": 4,
+    "key": "C minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 120,
+    "time": "4/4",
+    "chords": [
+      "C5",
+      "F5",
+      "Ab5",
+      "Eb5",
+      "Bb5"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| C5 | F5 | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C5 | Ab5 | Eb5 | Bb5 | C5 | Ab5 | Bb5 | Bb5 | x2"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| Ab5 | Bb5 | Ab5 | F5 | C5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "Palm-muted eighth-note chug."
+      },
+      {
+        "name": "Chorus",
+        "pattern": ">D U D U >D U D U",
+        "time": "4/4"
+      }
+    ],
+    "tips": "C5 and Eb5 sit on string 5 at frets 3 and 6; F5 and Ab5 on string 6 at frets 1 and 4; Bb5 on string 5 at fret 1. Keep the verse tight with palm muting and open up on the chorus. The record adds a quick passing chord at the end of the chorus; this version leaves it out.",
+    "theory": "In C minor. The verse uses F major, the Dorian IV. The chorus is i bVI bIII bVII, the natural minor progression. Power chords make Dorian and Aeolian sound alike, since only the 3rds differ."
+  },
+  {
+    "id": "bon-jovi-you-give-love-a-bad-name",
+    "title": "You Give Love a Bad Name",
+    "artist": "Bon Jovi",
+    "year": 1986,
+    "genre": "Rock",
+    "category": "power",
+    "level": 3,
+    "module": 4,
+    "key": "C minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 123,
+    "time": "4/4",
+    "chords": [
+      "C5",
+      "F5",
+      "Eb5",
+      "Bb5",
+      "G5",
+      "Ab5"
+    ],
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| C5 | % | % | % | x2"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| F5 | Eb5 | Bb5 | Bb5 | F5 | G5 |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C5 | Ab5 Bb5 | C5 | Ab5 Bb5 | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse",
+        "pattern": "D x D x D x D x",
+        "time": "4/4",
+        "note": "Palm-muted chug on C5 with muted scratches."
+      },
+      {
+        "name": "Chorus",
+        "pattern": ">D . D U >D . D U",
+        "time": "4/4",
+        "note": "Big, accented hits."
+      }
+    ],
+    "tips": "The verse is all about a tight palm-muted C5 chug. The chorus moves C5 to Ab5 and Bb5: from string 5 fret 3 to string 6 fret 4 to string 5 fret 1. Practice that triangle until it is automatic. Bar lengths are simplified.",
+    "theory": "In C minor: i bVI bVII, the classic rock cadence. The pre-chorus ends on G, the V; the record makes it major, borrowed from harmonic minor, but as G5 you only hear root and 5th."
+  },
+  {
+    "id": "bto-takin-care-of-business",
+    "title": "Takin' Care of Business",
+    "artist": "Bachman-Turner Overdrive",
+    "year": 1973,
+    "genre": "Classic Rock",
+    "category": "power",
+    "level": 2,
+    "module": 4,
+    "key": "C major (Mixolydian)",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 130,
+    "time": "4/4",
+    "chords": [
+      "C5",
+      "Bb5",
+      "F5"
+    ],
+    "sections": [
+      {
+        "name": "Intro and Verse",
+        "prog": "| C5 | Bb5 | F5 | C5 | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C5 | Bb5 | F5 | C5 | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Main",
+        "pattern": ">D . D U >D . D U",
+        "time": "4/4",
+        "note": "Chunky and steady with accents on 1 and 3."
+      }
+    ],
+    "tips": "C5 at fret 3 and Bb5 at fret 1 on string 5, F5 at fret 1 on string 6. The whole song is that loop, so focus on locking into the groove and muting the strings you are not playing. Sections are simplified.",
+    "theory": "I bVII IV I in C. Bb is the bVII, borrowed from C minor. The bVII to IV to I move is the backbone of classic rock: each step goes down a fourth (or up a fifth)."
+  },
+  {
+    "id": "blur-song-2",
+    "title": "Song 2",
+    "artist": "Blur",
+    "year": 1997,
+    "genre": "Alternative",
+    "category": "power",
+    "level": 2,
+    "module": 4,
+    "key": "F minor",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 130,
+    "time": "4/4",
+    "chords": [
+      "F5",
+      "Eb5",
+      "Ab5",
+      "Bb5",
+      "C5",
+      "Db5"
+    ],
+    "sections": [
+      {
+        "name": "Intro and Chorus",
+        "prog": "| F5 | Eb5 | Ab5 Bb5 | C5 | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| F5 | Eb5 | Ab5 Bb5 | C5 | x2"
+      },
+      {
+        "name": "Chorus Ending",
+        "prog": "| F5 | Ab5 | Db5 | Db5 |"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Chorus",
+        "pattern": "D D D D D D D D",
+        "time": "4/4",
+        "note": "Loud, heavily distorted down-strokes."
+      },
+      {
+        "name": "Verse",
+        "pattern": ">D . . . >D . . .",
+        "time": "4/4",
+        "note": "The verse is quiet; light single hits or just let the bass carry it."
+      }
+    ],
+    "tips": "The fun of this one is the jump from quiet verse to the explosive chorus. Ab5, Bb5 and C5 are one shape on string 6 at frets 4, 6 and 8, climbing two frets at a time. Eb5 sits on string 5 at fret 6. Dig in hard on the chorus. Rhythm is simplified.",
+    "theory": "In F minor: i bVII bIII iv v. All five chords come from the F natural minor scale. The ending lands on Db, the bVI.",
+    "shapes": {
+      "Bb5": "6-8-8-x-x-x",
+      "C5": "8-10-10-x-x-x"
+    }
+  },
+  {
+    "id": "sum-41-in-too-deep",
+    "title": "In Too Deep",
+    "artist": "Sum 41",
+    "year": 2001,
+    "genre": "Punk",
+    "category": "power",
+    "level": 3,
+    "module": 4,
+    "key": "E major",
+    "capo": 0,
+    "tuning": "standard",
+    "tempo": 116,
+    "time": "4/4",
+    "chords": [
+      "E5",
+      "G#5",
+      "A5",
+      "D5",
+      "F#5",
+      "B5"
+    ],
+    "shapes": {
+      "E5": "x799xx",
+      "A5": "577xxx",
+      "D5": "x577xx",
+      "G#5": "466xxx",
+      "B5": "799xxx"
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "prog": "| E5 | G#5 A5 | E5 | G#5 A5 | x2"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| E5 | A5 | E5 | A5 |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| E5 | A5 | x3"
+      },
+      {
+        "name": "Chorus Ending",
+        "prog": "| E5 D5 | A5 | E5 D5 | A5 |"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| E5 | F#5 | A5 | B5 | x2"
+      }
+    ],
+    "strum": [
+      {
+        "name": "Verse",
+        "pattern": "D x D x D x D x",
+        "time": "4/4",
+        "note": "Palm-muted chug with off-beat scratches."
+      },
+      {
+        "name": "Chorus",
+        "pattern": "D U D U D U D U",
+        "time": "4/4",
+        "note": "Open, driving eighths."
+      }
+    ],
+    "tips": "Keep it all around frets 4 to 9: E5 and D5 on string 5, A5, G#5 and B5 on string 6. The verse is palm muted and bouncy; the chorus opens wide. Bar lengths are simplified.",
+    "theory": "In E major: I iii IV in the verse. The chorus ending adds D, the bVII, borrowed from E Mixolydian. The bridge climbs I ii IV V."
+  }
+]
