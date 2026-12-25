@@ -346,19 +346,19 @@
       "marks": [
         {
           "at": [
-            0.27,
-            -0.14,
-            0.5
-          ],
-          "label": "One hand on their arm"
-        },
-        {
-          "at": [
             0.32,
             -0.13,
             0.4
           ],
-          "label": "Other hand on their wrist"
+          "label": "One hand on their wrist"
+        },
+        {
+          "at": [
+            0.27,
+            -0.14,
+            0.5
+          ],
+          "label": "Other hand just above it"
         },
         {
           "at": [
