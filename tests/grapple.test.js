@@ -1,12 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { solve, blendPose, poseProblems, sceneShapes, boundsFor, resolvePoint, BODY } from '../src/lib/grapple/rig.js'
-import { sceneSvg } from '../src/lib/grapple/scene.js'
+import { readFileSync, readdirSync } from 'node:fs'
+import { sceneSvg, stepBox } from '../src/lib/grapple/scene.js'
 import { GRAPPLE_LOGIC, initCards, showAnswer, gradeCard, sceneErrors } from '../src/components/visual/widgets/kids/grapple/logic.js'
 import { isGated, checkGoal, validateWidget } from '../src/components/visual/widgets/kids/goals.js'
 
 // The figure rig behind the Jiu Jitsu course (docs/GRAPPLE.md).
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 const near = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${a} is not ${b}`)
 const standing = { pelvis: [0, 0, 0.77], chest: [0, 0, 1.2], front: [1, 0, 0], lf: [0, 0.1, 0.05], rf: [0, -0.1, 0.05], lh: [0.3, 0.15, 1.0], rh: [0.3, -0.15, 1.0] }
 const lying = { pelvis: [0, 0, 0.11], chest: [0.42, 0, 0.12], front: [0, 0, 1], lf: [-0.42, -0.14, 0.05], lk: [-0.3, -0.14, 1], rf: [-0.42, 0.14, 0.05], rk: [-0.3, 0.14, 1] }
@@ -83,6 +85,40 @@ test('the picture holds every step of a move at one zoom', () => {
   assert.match(svg, />1<\/text>/)
   assert.doesNotMatch(svg, /NaN|undefined/)
   assert.doesNotMatch(sceneSvg(steps[0], { view: { az: 0, el: 90 }, steps }), /NaN/)
+})
+
+test('each step is framed on its own figures and arrows', () => {
+  const view = { az: -90, el: 0 }
+  const low = stepBox({ figures: { blue: lying } }, view), tall = stepBox({ figures: { blue: standing } }, view)
+  assert.ok(low.y1 - low.y0 < (tall.y1 - tall.y0) * 0.6, 'a lying step is not framed for a standing one')
+  const arrow = stepBox({ figures: { blue: lying }, arrows: [{ from: 'blue.hips', to: [3, 0, 0.1] }] }, view)
+  assert.ok(arrow.x1 > low.x1 + 1 || arrow.x0 < low.x0 - 1, 'an arrow that leaves the body stays in the picture')
+  // Every joint and arrow point of every lesson picture lands inside the 600 by 400 picture.
+  const W = 600, H = 400
+  for (const file of readdirSync('scripts/jiu_jitsu/moves')) {
+    const move = JSON.parse(readFileSync(`scripts/jiu_jitsu/moves/${file}`, 'utf8'))
+    move.steps.forEach((step, i) => {
+      if (step.zoom) return
+      const v = step.view || move.view || { az: -65, el: 22 }
+      const { solved, cam } = sceneShapes(step.figures, v)
+      const box = stepBox(step, v), scale = Math.min(W / (box.x1 - box.x0), H / (box.y1 - box.y0), H / 1.1)
+      const points = [...Object.values(solved).flatMap(f => Object.values(f.joints)), ...(step.arrows || []).flatMap(a => [a.from, a.to, a.via].map(r => resolvePoint(r, solved)).filter(Boolean))]
+      for (const p of points) {
+        const x = dot3(p, cam.right), y = -dot3(p, cam.up)
+        const px = W / 2 + (x - (box.x0 + box.x1) / 2) * scale, py = H / 2 + (y - (box.y0 + box.y1) / 2) * scale
+        assert.ok(px >= 0 && px <= W && py >= 0 && py <= H, `${file} step ${i + 1}: a point is outside the picture`)
+      }
+    })
+  }
+})
+
+test('lapels show on the front of a jacket only, and hands are mittens', () => {
+  const lines = view => sceneShapes({ blue: standing }, view).shapes.filter(s => s.kind === 'cap' && s.w === 0.016).length
+  assert.equal(lines({ az: 0, el: 10 }), 2, 'seen from the front: a V')
+  assert.equal(lines({ az: 180, el: 10 }), 0, 'seen from the back: none')
+  const hands = sceneShapes({ blue: standing }, { az: -90, el: 10 }).shapes.filter(s => s.kind === 'cap' && s.w === 0.088)
+  assert.equal(hands.length, 2)
+  for (const h of hands) near(Math.hypot(h.b.x - h.a.x, h.b.y - h.a.y), 0.06, 0.03)
 })
 
 test('real photos and videos are checked before they are shown', () => {

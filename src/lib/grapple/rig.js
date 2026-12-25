@@ -207,6 +207,15 @@ export function figureShapes(solved, colors, cam, body = BODY) {
   // Seen down the spine a belt is only a pale patch that reads as a hole, so it is left out there.
   if (!endOn) shapes.push({ kind: 'poly', pts: hull([...ring(add(waist, mul(along, 0.013)), mean, body.hip + 0.074, body.depth + 0.022), ...ring(add(waist, mul(along, -0.013)), mean, body.hip + 0.074, body.depth + 0.022)]),
     grow: 0.012, fill: '#F7F3E6', line: colors.line, d: Math.max(chestD, hipsD) + 0.001 })
+  // Jacket lapels: a V on the front of the chest, so a figure seen from the
+  // front does not look the same as one seen from the back.
+  if (dot(up.f, cam.toward) > 0.15) {
+    const meet = P(add(lerp(waist, top, 0.12), mul(mean.f, body.depth + 0.03)))
+    for (const s of [1, -1]) {
+      const collar = P(add(top, add(mul(up.l, s * 0.06), mul(up.f, body.depth + 0.035))))
+      shapes.push({ kind: 'cap', a: collar, b: meet, w: 0.016, fill: colors.line, d: chestD + 0.002 })
+    }
+  }
   // Neck: a short skin bar from the collar to the head.
   const collar = P(add(j.chest, mul(upper, 0.03))), chin = P(add(j.chest, mul(sub(j.head, j.chest), 0.6)))
   shapes.push({ kind: 'cap', a: collar, b: chin, w: 0.062, fill: colors.skin, line: SKIN_LINE, d: mid(collar, chin) + 0.004 })
@@ -224,11 +233,14 @@ export function figureShapes(solved, colors, cam, body = BODY) {
     const seam = Math.max(d1, d2) + 0.0005
     shapes.push({ kind: 'cap', a: pb, b: toward(pb, pa, w * 0.95), w: w * 0.92, fill, d: seam })
     shapes.push({ kind: 'cap', a: pb, b: toward(pb, pc, w * 0.95), w: w * 0.92, fill, d: seam })
-    end(pc, d2)
+    end(pc, d2, pb)
   }
   for (const s of ['l', 'r']) {
-    limb(j[`${s}Sh`], j[`${s}El`], j[`${s}Ha`], body.arm, colors.gi, colors.giFar, (hand, d) =>
-      shapes.push({ kind: 'dot', c: hand, r: body.hand, fill: colors.skin, line: colors.cuff, thick: 1.7, d: d + 0.001 }))
+    limb(j[`${s}Sh`], j[`${s}El`], j[`${s}Ha`], body.arm, colors.gi, colors.giFar, (hand, d, elbow) => {
+      // A hand is a short mitten that carries on past the wrist, so it reads as a hand and shows which way it reaches.
+      const l = Math.hypot(hand.x - elbow.x, hand.y - elbow.y) || 1, k = Math.min(0.06 / l, 1)
+      shapes.push({ kind: 'cap', a: hand, b: { x: hand.x + (hand.x - elbow.x) * k, y: hand.y + (hand.y - elbow.y) * k }, w: 0.088, fill: colors.skin, line: colors.cuff, thick: 1.7, d: d + 0.001 })
+    })
     limb(j[`${s}Hip`], j[`${s}Kn`], j[`${s}Fo`], body.limb, colors.pants, colors.pantsFar, (foot, d) => {
       const toe = P(j[`${s}To`])
       shapes.push({ kind: 'cap', a: foot, b: toe, w: 0.07, fill: colors.skin, line: colors.cuff, thick: 1.5, d: mid(foot, toe) + (toe.d > foot.d ? 0.001 : -0.001) + (d - mid(foot, toe)) * 0.5 })

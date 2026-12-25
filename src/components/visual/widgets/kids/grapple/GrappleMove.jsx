@@ -61,11 +61,9 @@ export default function GrappleMove({ steps: given, view, onState }) {
     const from = { az: -65, el: 22, ...(before.view || view) }, to = { az: -65, el: 22, ...home }
     const swing = ((to.az - from.az + 540) % 360) - 180
     shownView = { az: from.az + swing * t, el: from.el + (to.el - from.el) * t }
-    // ...and so does the zoom, between a wide step and a close-up.
-    if (before.zoom || now.zoom) {
-      const a = stepBox(before, steps, shownView), b = stepBox(now, steps, shownView)
-      box = Object.fromEntries(Object.keys(a).map(k => [k, a[k] + (b[k] - a[k]) * t]))
-    }
+    // ...and so does the framing: each step fills the picture on its own.
+    const a = stepBox(before, shownView), b = stepBox(now, shownView)
+    box = Object.fromEntries(Object.keys(a).map(k => [k, a[k] + (b[k] - a[k]) * t]))
   }
   const many = steps.length > 1
   return <WidgetBox>
