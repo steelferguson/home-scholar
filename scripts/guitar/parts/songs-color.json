@@ -49,6 +49,57 @@
         "note": "Keep the hand swinging in sixteenths; the ups after beat 2 give the push."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro / Verse",
+        "note": "Acoustic guitar alone"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Intro / Verse",
+        "note": "Voice joins the guitar; keep the same strum"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Intro / Verse",
+        "note": "The band starts to fill in"
+      },
+      {
+        "part": "Pre-Chorus",
+        "play": "Pre-Chorus",
+        "note": "Hold back a little on the last A7sus4"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Full band"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Intro / Verse",
+        "note": "Bring the volume back down"
+      },
+      {
+        "part": "Pre-Chorus",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "note": "Go straight round again"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Instrumental; same chords repeat to the end"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Fingers 3 and 4 stay planted on the 3rd fret of the B and high e strings for every chord. Only the bass fingers move, so practise the changes by lifting nothing but those. If a chord buzzes, check that finger 3 is not touching the open G string.",
     "theory": "In the capo key the chords are i7 - III - VII - IV, with sus chords in place of plain triads. The two top notes ring through every shape as a pedal tone, which is why four different chords blur into one shimmering sound."
   },
@@ -102,6 +153,45 @@
         "note": "Hit the bass note of each slash chord clearly on beat 1 and 3."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Piano leads over the verse chords; play the eight bars once, not twice"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Bridge 1",
+        "play": "Bridge",
+        "note": "Shift to A major; let it open up"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Lead guitar solo; keep the falling bass steady underneath"
+      },
+      {
+        "part": "Bridge 2",
+        "play": "Bridge"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Lead guitar over the verse chords, repeating to a fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Keep the Am shape held and walk your thumb or ring finger down the low E string: 3rd fret G, 2nd fret F#, then reshape to Fmaj7. The bridge needs two barres (C#m and F#m); practise A to C#m on its own first.",
     "theory": "The bass falls A G F# F under a held Am, a descending bass line. The bridge switches to A major (parallel major, modal mixture) with I iii vi iii ii V before falling back to the minor verse."
   },
@@ -168,6 +258,39 @@
         "note": "Slow and even; let the descending inner lines be heard."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Short drum fill, then the lead guitar line over these chords"
+      },
+      {
+        "part": "Verses 1 and 2",
+        "play": "Verse",
+        "note": "One verse per pass; the second turnaround leads to A"
+      },
+      {
+        "part": "Bridge",
+        "play": "Bridge",
+        "note": "Louder, with busy drums; the last bars fall back to C"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Guitar solo over one pass of the verse"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "One pass only"
+      },
+      {
+        "part": "Outro",
+        "play": "Intro",
+        "note": "The opening line comes back twice; the last time ends on C"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Two moving lines do the work. In C Cmaj7 C7 only one note changes (C, B, Bb on the top strings). In Am to D/F# the bass drops a half step each time. Isolate those moves before playing the whole verse. The Eb in the turnaround is a barre at fret 6.",
     "theory": "C Cmaj7 C7 is a line cliche leading to IV; D7 is V of V. The Am line is a chromatic descending bass. The bridge modulates up to A major, and F Eb G (Eb is bIII, borrowed from C minor) turns back home."
   },
@@ -217,6 +340,66 @@
         "note": "Swing the eighths and keep chords short; mute by relaxing the fretting hand."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Piano, bass and drums set up the swing; shorter than a full verse"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Repeat until the voice reaches the pre-chorus"
+      },
+      {
+        "part": "Pre-Chorus",
+        "play": "Pre-Chorus",
+        "note": "Stop on the E7"
+      },
+      {
+        "part": "Chorus",
+        "play": "",
+        "note": "Uncharted: a short hook that rocks between Am7 and Dm7"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus",
+        "play": "",
+        "note": "Uncharted: Am7 and Dm7 again"
+      },
+      {
+        "part": "Piano and sax solos",
+        "play": "Verse",
+        "note": "Comp quietly behind the soloists"
+      },
+      {
+        "part": "Last verse",
+        "play": "Verse",
+        "note": "The first verse returns"
+      },
+      {
+        "part": "Pre-Chorus",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Last chorus",
+        "play": "",
+        "note": "Uncharted: Am7 and Dm7"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Vamp with flute, then the band slows to a held last chord"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Am7 and Bm7 are the same shape, root on string 6, moved up two frets: exactly the slide-a-shape idea. Keep it light and choppy. The F and E7 voicings sit near fret 7 so the turnaround stays in one area. Chorus left out; verse and pre-chorus carry the song.",
     "theory": "Am7 to Bm7 is i7 to ii7. A natural-minor ii would be diminished; the F# in Bm7 comes from A Dorian, which is why the verse floats. Dm7 Am7 is iv-i, and E7 is the major V7 that pulls home."
   },
@@ -282,6 +465,72 @@
         "note": "B = thumb on the root; U = fingers pluck the top strings together."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Guitar and a wordless hummed voice set up the bossa groove"
+      },
+      {
+        "part": "First vocal: A",
+        "play": "A section",
+        "note": "Portuguese vocal with guitar"
+      },
+      {
+        "part": "First vocal: Bridge",
+        "play": "Bridge"
+      },
+      {
+        "part": "First vocal: Last A",
+        "play": "Last A"
+      },
+      {
+        "part": "Second vocal: A",
+        "play": "A section",
+        "note": "English vocal takes over"
+      },
+      {
+        "part": "Second vocal: Bridge",
+        "play": "Bridge"
+      },
+      {
+        "part": "Second vocal: Last A",
+        "play": "Last A"
+      },
+      {
+        "part": "Sax solo: A",
+        "play": "A section",
+        "note": "Tenor sax stays close to the tune"
+      },
+      {
+        "part": "Sax solo: Bridge",
+        "play": "Bridge"
+      },
+      {
+        "part": "Sax solo: Last A",
+        "play": "Last A"
+      },
+      {
+        "part": "Piano solo",
+        "play": "A section",
+        "note": "Piano plays the two A sections"
+      },
+      {
+        "part": "Vocal returns: Bridge",
+        "play": "Bridge",
+        "note": "English vocal comes back at the bridge"
+      },
+      {
+        "part": "Vocal returns: Last A",
+        "play": "Last A"
+      },
+      {
+        "part": "Outro",
+        "play": "Last A",
+        "note": "The closing bars repeat and fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "These are four-note shell voicings: root on string 6 or 5, middle strings for the colour, top string muted. Fmaj7, G7, Gm7 and Gb7 are all one family of shapes a fret or two apart. Learn the A section until it runs alone, then tackle the bridge.",
     "theory": "A section: Imaj7 - II7 (V of V) - ii7 - bII7. Gb7 replaces C7 a tritone away (tritone substitution). The bridge jumps up a half step to Gbmaj7, then dominants (B7, D7, Eb7) lead to a ii-V (Gm7 C7) home."
   },
@@ -327,6 +576,48 @@
         "note": "Soft and steady; the drums carry the groove, the guitar just floats."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Drums and bass settle on the two chords"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Keep looping the two chords until the chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Harmonies enter; play the Am a little stronger"
+      },
+      {
+        "part": "Interlude",
+        "play": "Verse",
+        "note": "Short instrumental vamp"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Repeat as needed"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "note": "Straight round again"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Back to the two chords; the band winds down on the vamp"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Fmaj7 and G6 both leave the top two strings open, so the change is just the low fingers. Let the open B and high e ring through both. The chorus is where Am finally appears; play it a little stronger.",
     "theory": "The verse rocks between bVI and bVII (Fmaj7 and G6) of A minor and never lands, a hovering Aeolian sound. The chorus finally reaches Am, the i, which is why it feels like an arrival."
   },
@@ -376,6 +667,48 @@
         "note": "Light top-string strums; leave space for the bass."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Keyboards set up the four-bar loop"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Instrumental",
+        "play": "Verse",
+        "note": "Solo section on the album version; keep the loop light"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Saxophone solos over the loop to a fade"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Every voicing is four strings with the others muted, so your fretting hand must damp the unused strings. Dbmaj7 to C7 is a half step down; Fm7 is a one-finger barre at fret 1. Loop the four bars slowly until the shapes fall into place.",
     "theory": "In F minor it is VImaj7 - V7 - i7, then Ebm7 Ab7, a ii-V aimed at Db. C7 is the major dominant of Fm, and the ii-V leads straight back to the first chord, so the loop never ends."
   },
@@ -431,6 +764,49 @@
         "note": "Gentle; let each sus chord resolve on the second half of the bar."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Acoustic guitar leads, with piano"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Middle 1",
+        "play": "Middle",
+        "note": "Builds, then stops back for the next verse"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Middle 2",
+        "play": "Middle"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Piano and strings take the verse chords"
+      },
+      {
+        "part": "Middle 3",
+        "play": "Middle"
+      },
+      {
+        "part": "Last verse",
+        "play": "Verse"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Shortened verse, ending gently on a held C"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "The sus decorations are single-finger moves: add your pinky for Gsus4 and Csus4, lift a finger for Fsus2. Learn the plain chords first, then add the decorations once the changes are smooth.",
     "theory": "Am E7 is i - V7 in A minor; the G# in E7 comes from harmonic minor. G and F are VII and VI. Each sus chord suspends the 3rd and then lets it fall back, a small melody inside the harmony."
   },
@@ -480,6 +856,50 @@
         "note": "Light and lilting; accent beats 2 and 4 with the snare."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Electric guitar line over the chords"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Second half of the verse melody; watch the D minor"
+      },
+      {
+        "part": "Link",
+        "play": "Intro",
+        "note": "The opening guitar line returns"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Keyboard solo in a Baroque style; keep the chords light"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Intro",
+        "note": "Opening line, a short slowed vocal tag, then end on A"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "D to Dm is one finger: move the F# on the high e string down to F. Feel that half step drop. The B chord in the chorus is a barre; if it is not ready, B7 (x21202) works while you build up to it.",
     "theory": "A7 is V7 of D. Dm is the iv borrowed from A minor (modal mixture), its F sinking to E. In the chorus G is bVII borrowed from A Mixolydian, and B is V of V."
   },
@@ -529,6 +949,48 @@
         "note": "Start fingerpicked, then strum this from the second verse on."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Verse 1",
+        "play": "Verse / Chorus",
+        "note": "Acoustic guitar and voice"
+      },
+      {
+        "part": "Bridge 1",
+        "play": "Bridge",
+        "note": "Still quiet"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse / Chorus",
+        "note": "The full band comes in around here"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse / Chorus",
+        "note": "Loud, full strums"
+      },
+      {
+        "part": "Bridge 2",
+        "play": "Bridge"
+      },
+      {
+        "part": "Solo",
+        "play": "Bridge",
+        "note": "Lead guitar melody over the band"
+      },
+      {
+        "part": "Last verse",
+        "play": "Verse / Chorus",
+        "note": "The opening verse returns"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse / Chorus",
+        "note": "Last lines repeat, then a held G"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Hear the bass walking down: G, F#, E, D, C. Keep your eyes on the low strings and let the top of each chord stay simple. Cm is a barre at fret 3; going from C to Cm, slide the whole hand up and squeeze.",
     "theory": "G G/F# Em Em/D C is a descending bass line, one scale step per bar. Then C to Cm: Cm is iv borrowed from G minor (modal mixture), and its Eb falling to D in the G chord is the song's ache."
   },
@@ -575,6 +1037,50 @@
         "note": "Very slow; let every chord ring and swell."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Clean guitar alone, then the drums join"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Leave plenty of space"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "The band is bigger now"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Long lead guitar solo; repeat the four chords"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Wordless singing over the loop, then piano and strings fade away"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Bbsus2 is an A-shape barre at fret 1 with the B string left on the barre at fret 1 instead of fret 3. At this slow tempo every buzz is audible, so press evenly and let each chord ring its full length. Voicings simplified from the record.",
     "theory": "I - vi - V - IV in Bb. Bbsus2 swaps the 3rd (D) for the 2nd (C), so the home chord sounds open rather than settled. Gm7 shares three notes with Bb, which is why vi sounds like a darker shade of I."
   },
@@ -622,6 +1128,58 @@
         "note": "Play quietly, mostly top strings, and keep it loose."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Party voices and saxophone over the groove"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Turnaround",
+        "play": "Turnaround",
+        "note": "Hold the A/B and lean into the next verse"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Turnaround",
+        "play": "Turnaround"
+      },
+      {
+        "part": "Chorus",
+        "play": "Verse",
+        "note": "The hook sits on the main two chords"
+      },
+      {
+        "part": "Break",
+        "play": "",
+        "note": "Wordless singing over a minor vamp that is not charted"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Turnaround",
+        "play": "Turnaround"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Verse"
+      },
+      {
+        "part": "Outro",
+        "play": "",
+        "note": "The uncharted minor vamp returns and fades"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Emaj7 and C#m7 are A-shape barres a few frets apart; keep the hand relaxed and slide rather than lift. A/B is an A chord over a B bass, a soft way to play a B11. Arrangement simplified to the main loop.",
     "theory": "Imaj7 - vi7 - ii7 - V11, the I vi ii V circle with sevenths on everything. A/B puts the IV triad over the V bass, so the dominant sounds gentle and never pulls hard."
   },
@@ -666,6 +1224,51 @@
         "note": "Push the Esus4 to E change so you hear the resolution."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Fingerpicked acoustic guitar; ends hanging on the E chord"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "The group answers each line of the lead voice"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Flute solo",
+        "play": "Verse",
+        "note": "Alto flute over chords close to the verse"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "The first verse returns"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "note": "The last line repeats several times"
+      },
+      {
+        "part": "Ending",
+        "play": "",
+        "note": "Lands on Fmaj7, then a held Am"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "With the capo at 4 these are easy open shapes. Esus4 to E is one finger: put your pinky on the 2nd fret of the G string, then lift it. Practise F C E7 Am, the trickiest run, slowly.",
     "theory": "Am G F G is i - VII - VI - VII. Esus4 delays, then E (the major V, its G# from harmonic minor) pulls back to Am. C E7 Am is III - V7 - i, a classic minor-key cadence."
   },
@@ -729,6 +1332,51 @@
         "note": "Four short down strums per bar, accent 2 and 4, like a big-band rhythm guitarist."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Short rhythm section setup; come in light"
+      },
+      {
+        "part": "Vocal: first half",
+        "play": "A1"
+      },
+      {
+        "part": "Vocal: first half ends",
+        "play": "A2"
+      },
+      {
+        "part": "Vocal: second half",
+        "play": "A1",
+        "note": "Same chords, more band behind the voice"
+      },
+      {
+        "part": "Vocal: second half ends",
+        "play": "A2",
+        "note": "Finish on the C chord to set up the band"
+      },
+      {
+        "part": "Instrumental",
+        "play": "A1",
+        "note": "The band takes the tune"
+      },
+      {
+        "part": "Instrumental ends",
+        "play": "A2"
+      },
+      {
+        "part": "Vocal returns",
+        "play": "A1",
+        "note": "Second half of the lyric, full swing"
+      },
+      {
+        "part": "Ending",
+        "play": "Final A",
+        "note": "The last line is stretched out; big band finish"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Learn the shell voicings first: root on the low string, 3rd and 7th on the middle strings. Then notice the root moves by fifths, so your hand moves between string 6 and string 5 roots in a pattern. Form shown is the first half, then the closing bars.",
     "theory": "Am7 Dm7 G7 Cmaj7 Fmaj7 Bm7b5 E7 Am7 is a chain of falling fifths through C major. Bm7b5 E7 Am7 is the minor ii-V-i; A7 is V7 of Dm and E7 is V7 of Am, secondary dominants."
   },
@@ -776,6 +1424,37 @@
         "note": "Swing the sixteenths slightly and keep the volume down."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "A baby's cry, then a drum fill"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "One full loop, hook included"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Harmonica solo",
+        "play": "Chorus / Solo",
+        "note": "Keep the loop relaxed"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Outro solo",
+        "play": "Chorus / Solo",
+        "note": "Long harmonica solo with family sounds, repeating to a fade"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "The whole song is one loop, so the test is clean, relaxed barres. C#m7 and B are A-shape barres at fret 4 and 2; F#7 is an E-shape at 2. Keep your thumb low behind the neck and move as one unit. Arrangement simplified to the loop.",
     "theory": "In C# minor the loop is i7 - IV7 - VII - III; the major IV7 (F#7) is the Dorian touch. Heard from E major it is vi7 - II7 - V - I, with F#7 as V of B: roots fall in fifths C# F# B E, and the loop starts again."
   },
@@ -822,6 +1501,43 @@
         "note": "Very slow; play softly and let the chord changes sing."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Piano alone; shorter than a full verse"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Piano and voice"
+      },
+      {
+        "part": "Bridge 1",
+        "play": "Bridge"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Shorter this time, then straight to the bridge"
+      },
+      {
+        "part": "Bridge 2",
+        "play": "Bridge",
+        "note": "Strings and drums build the sound"
+      },
+      {
+        "part": "Last verse",
+        "play": "Verse",
+        "note": "The biggest moment, then it drops back"
+      },
+      {
+        "part": "Ending",
+        "play": "",
+        "note": "Slow down with the voice; piano closes on a held G"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "This is a piano ballad, so play it slowly with full chords. C to Cm is the moment to nail: use the A-shape Cm at fret 3 and land it in time. Bridge and endings simplified to the main changes.",
     "theory": "G7 is V7 of C, a secondary dominant. Cm is iv borrowed from G minor (modal mixture): E falls to Eb then D. A7 is V of V, and D7 brings it home. Classic heartbreak harmony."
   },
@@ -866,6 +1582,54 @@
         "note": "Play the sus chords a little early, anticipating the beat."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Acoustic guitars alone; may be shorter than charted"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Bass and light drums fill in"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Same chords, bigger voice"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Break",
+        "play": "Verse",
+        "note": "Drums push harder under the same loop"
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Repeat the loop with layered voices and fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "D to Dsus4 is your pinky on the 3rd fret of the high e. The skill is timing: the sus chords land just before the beat. Count it slowly, then play along with the record. Keep the strum light so the jangle comes through.",
     "theory": "I - Isus4 - I - Vsus4. The sus4 swaps the 3rd (F#) for the 4th (G), which wants to fall back. Asus4 never resolves to A, so the V never fully lands and the loop keeps rolling forward."
   },
@@ -911,6 +1675,44 @@
         "note": "Keep it light and behind the beat."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Piano and drums start the loop"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Break",
+        "play": "Verse",
+        "note": "Instrumental stretch over the loop"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Vocal ad libs over the loop until it ends"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Three four-string voicings within frets 3 to 7. Dm7 and Cmaj7 are both root-on-string-5 shapes, and G7 has its root on string 6. Mute the unused strings with the fretting hand. Arrangement simplified to the main loop.",
     "theory": "ii7 - V7 - Imaj7 in C, the most important progression in jazz. Each chord keeps two notes from the one before and moves the others by a step, so the harmony slides rather than jumps."
   },
@@ -955,6 +1757,46 @@
         "note": "Bright and driving; accent 2 and 4."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Verses 1 and 2",
+        "play": "Verse",
+        "note": "One verse per pass; voices alone at first, then the band enters"
+      },
+      {
+        "part": "Bridge 1",
+        "play": "Bridge"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Bright electric guitar; one pass only"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "One pass only"
+      },
+      {
+        "part": "Bridge 2",
+        "play": "Bridge"
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse",
+        "note": "One pass only"
+      },
+      {
+        "part": "Bridge 3",
+        "play": "Bridge"
+      },
+      {
+        "part": "Last verse",
+        "play": "Verse",
+        "note": "One pass; the final line is sung three times, ending on E"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "F#m to Am is the special move: try F#m as a barre at fret 2, then Am as a barre at fret 5. Hear how the A minor darkens the line. B and G#m are barres too; practise them as one-shape moves.",
     "theory": "I V IV I, then ii (F#m) to iv (Am). Am is borrowed from E minor (modal mixture): its C sinks to B in the E chord. The bridge uses iii and IV and ends on V7."
   },
@@ -1002,6 +1844,32 @@
         "note": "Big strum on beat 1, lighter down-ups after."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "A quick guitar strum, then the voice is in"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Loud and open; tambourine joins"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Flutes play the tune over the verse chords; ends on a held G"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "F is the challenge in open position: use the small F (xx3211) if the barre is not ready. In the chorus keep the D shape held and only move your pinky and middle finger for the sus4 and sus2.",
     "theory": "F is bVII, borrowed from G Mixolydian, which gives the folk, modal sound. Dsus4 D Dsus2 D is one moving note over a D chord (G, F#, E, F#), a melody played inside the chord."
   },
@@ -1053,6 +1921,46 @@
         "note": "Soft; play only the top four or five strings."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Guitar alone on a plain G chord for two bars"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Voice and guitar only"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Bridge 1",
+        "play": "Bridge",
+        "note": "String quartet has joined"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Bridge 2",
+        "play": "Bridge"
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse",
+        "note": "Same words as verse 3"
+      },
+      {
+        "part": "Outro",
+        "play": "",
+        "note": "Hummed ending over Em, A7, C and a last G"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Played in G with every string tuned down a whole step, which sounds in F. In standard tuning it plays in G and still works. F#m7 to B7 comes fast; practise that pair alone. The verse is seven bars long, so count it.",
     "theory": "F#m7 B7 Em is a ii-V into vi, a minor cadence inside G major. Em Em/D C walks the bass down E D C. A7 is V7 of D, a secondary dominant. The phrase is famous for its seven-bar length."
   },
@@ -1106,6 +2014,44 @@
         "note": "Thumb on the root, fingers pluck the upper notes."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Head: A",
+        "play": "A (C minor)",
+        "note": "Trumpet and tenor sax play the tune"
+      },
+      {
+        "part": "Head: B",
+        "play": "B (to Db major and back)",
+        "note": "Go back to A and play the tune again"
+      },
+      {
+        "part": "Solos: A",
+        "play": "A (C minor)",
+        "note": "Horns solo first, then the rhythm section"
+      },
+      {
+        "part": "Solos: B",
+        "play": "B (to Db major and back)",
+        "note": "Keep cycling the 16 bars for each soloist"
+      },
+      {
+        "part": "Head out: A",
+        "play": "A (C minor)",
+        "note": "The tune returns"
+      },
+      {
+        "part": "Head out: B",
+        "play": "B (to Db major and back)",
+        "note": "Play the tune twice"
+      },
+      {
+        "part": "Ending",
+        "play": "",
+        "note": "Short tag, then a held C minor chord"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "A classic jam tune: 16 bars, two key areas. Learn the A section until Cm7 to Fm7 to Dm7b5 G7 is automatic, then the B section as its own ii-V-I. All voicings stay between frets 1 and 6.",
     "theory": "i7 - iv7 - iim7b5 - V7 - i in C minor. Bars 9 to 12 slip up a half step into Db major with its own ii-V-I (Ebm7 Ab7 Dbmaj7), a short modulation; a minor ii-V (Dm7b5 G7) brings it home."
   },
@@ -1160,6 +2106,74 @@
         "note": "Pick the bass note on beat 1, then strum; the bass line is the song."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse (second half)",
+        "note": "Free piano flourish, then harmonica over the waltz"
+      },
+      {
+        "part": "Verses 1 and 2: start",
+        "play": "Verse (first half)",
+        "note": "Play both halves, then both again for verse 2"
+      },
+      {
+        "part": "Verses 1 and 2: end",
+        "play": "Verse (second half)"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "A short wordless link leads in"
+      },
+      {
+        "part": "Verses 3 and 4: start",
+        "play": "Verse (first half)",
+        "note": "Play both halves for each verse"
+      },
+      {
+        "part": "Verses 3 and 4: end",
+        "play": "Verse (second half)"
+      },
+      {
+        "part": "Verses 5 and 6: start",
+        "play": "Verse (first half)",
+        "note": "Another pair after a short link"
+      },
+      {
+        "part": "Verses 5 and 6: end",
+        "play": "Verse (second half)"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Piano solo",
+        "play": "",
+        "note": "Busy piano break; strum lightly or lay out"
+      },
+      {
+        "part": "Verses 7 and 8: start",
+        "play": "Verse (first half)",
+        "note": "The last pair of verses"
+      },
+      {
+        "part": "Verses 7 and 8: end",
+        "play": "Verse (second half)"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "note": "Biggest chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse (second half)",
+        "note": "Harmonica and piano, slowing to a last C"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The bass note matters more than the chord. Pick the lowest note of each shape on beat 1 and hear it step down the scale. G/B and C/E keep most fingers from G and C, so the hand barely moves.",
     "theory": "The bass walks down the C major scale: C B A G F E D, then G. Each slash chord is an ordinary chord with another scale note in the bass, a descending bass line. D7 is V of V."
   },
@@ -1203,6 +2217,49 @@
         "note": "x = muted chuck on beats 2 and 4."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Percussion and piano lock into the two chords"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Backing singers answer"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Piano solo",
+        "play": "Verse",
+        "note": "Stay on the two-chord groove"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Keep the groove going with vocal ad libs to a fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Two chords for the whole song, so it is all groove. Mute the unused strings with your fretting hand, and release pressure for the chucks on 2 and 4. Play along with the record and lock in with the drums.",
     "theory": "I7 - IV7: both chords are dominant sevenths, used for colour rather than to resolve, the blues way. C7's Bb gives the vamp a C Mixolydian sound."
   },
@@ -1254,6 +2311,36 @@
         "note": "Very relaxed; let the chords bloom."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Slide guitar floats over the two chords; repeat until the voice enters"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Bridge 1",
+        "play": "Bridge",
+        "note": "Let the last chord hang before E minor returns"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Bridge 2",
+        "play": "Bridge"
+      },
+      {
+        "part": "Ending",
+        "play": "",
+        "note": "Resolves to E minor and runs straight into the next track"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Emadd9 is Em with your pinky on the 2nd fret of the high e. The D7#9 at fret 5 is the Hendrix chord; it is meant to clash. Bridge simplified (a passing diminished chord is left out).",
     "theory": "Em to A is i to IV major: A's C# comes from E Dorian, the floating sound. The bridge uses bVI (Cmaj7), v (Bm7) and Fmaj7, the bII from E Phrygian, before D7#9 leads back."
   },
@@ -1302,6 +2389,39 @@
         "note": "Lazy country feel; let the changes sway."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Pedal steel and percussion; only a few bars"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Bridge 1",
+        "play": "Bridge"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Bridge 2",
+        "play": "Bridge"
+      },
+      {
+        "part": "Last verse",
+        "play": "Verse"
+      },
+      {
+        "part": "Ending",
+        "play": "",
+        "note": "A short climb up to a held A"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "A to C#m and G to Bm come two to a bar. Use the A-shape barre for C#m at fret 4 and the A-shape Bm at fret 2: the same shape slid down two frets, so the hand knows it. Bridge simplified.",
     "theory": "A C#m G Bm: G is bVII, borrowed from A Mixolydian. The roots climb a major third (A to C#), then fall to G and climb a major third again (G to B), giving the verse its swaying, unexpected motion."
   },
@@ -1356,6 +2476,58 @@
         "note": "Swing the eighths into a lazy triplet feel."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "A very short guitar pickup, then the voice"
+      },
+      {
+        "part": "Pre-Chorus",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Full band"
+      },
+      {
+        "part": "Chorus 1 ending",
+        "play": "Chorus ending"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Chorus 2 ending",
+        "play": "Chorus ending"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Melodic electric guitar solo"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Starts softer, then builds"
+      },
+      {
+        "part": "Ending",
+        "play": "Chorus ending",
+        "note": "Repeat the closing line and hold the last D"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "D to D/F# is the key move: keep the D shape and wrap your thumb (or use the middle finger) on the 2nd fret of the low E. The bass then climbs D F# G A. Practise just that climb until it is smooth.",
     "theory": "I - I/3 - IV - V in D. The slash chord puts the 3rd (F#) in the bass, so the bass walks up the scale D F# G A. The pre-chorus is ii - V - I (Em A D), and the ending runs vi V IV I/3 ii V I."
   },
@@ -1415,6 +2587,51 @@
         "note": "Pick the bass note clearly on beats 1 and 3; strum lightly in between."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro / Verse",
+        "times": 1,
+        "note": "Organ plays the famous melody"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Intro / Verse",
+        "times": 2
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Organ break",
+        "play": "Intro / Verse",
+        "times": 1,
+        "note": "The opening melody returns"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Intro / Verse",
+        "times": 2
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Organ break",
+        "play": "Intro / Verse",
+        "times": 1
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "The chorus returns and fades out"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Every second chord is the same chord with the bass one step lower. Pick the bass note on its own first and hear the line walk down the C scale twice. Simplified: the record adds two passing half-diminished chords.",
     "theory": "A descending bass line under I vi IV ii V iii: each chord is followed by its own inversion with the next scale note in the bass, so the bass falls C B A G F E D C, one step per half bar."
   },
@@ -1474,6 +2691,53 @@
         "note": "Thumb the open low D on beat 1, then brush the top strings."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Just the D, D6, Dmaj7 bars, repeated, with brushes on the drums"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Backing voices join"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Harmonica solo",
+        "play": "Verse",
+        "note": "Keep the strum soft"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "The D riff bars repeat and gently wind down"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Tune the low E down to D and let it ring under every D chord. The D D6 Dmaj7 figure is the high e held at fret 2 while the B string moves 3, 0, 2 (D, B, C#). Shapes shown use the top four strings, so they work in any tuning.",
     "theory": "The D chord changes colour without changing harmony: D6 adds B, Dmaj7 adds C#, a line moving inside one chord. Em7 is ii7, G is IV, and A7sus4 to A7 is V7 delayed by a suspended 4th before returning home."
   },
@@ -1539,6 +2803,43 @@
         "note": "Open up to full strums."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Picked acoustic guitar; much shorter than a full verse"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Voice and picked guitar"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Harmony voices enter"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "note": "Bass is in, still no drums"
+      },
+      {
+        "part": "Rock section",
+        "play": "",
+        "note": "Uncharted: the full band crashes in on E, Bm and A"
+      },
+      {
+        "part": "Ending",
+        "play": "Verse",
+        "note": "Quiet again; the opening lines return and close on a soft chord"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The sus and add9 shapes keep a ring finger anchored on the 3rd fret of the B string through Dsus4 and Cadd9, so change only the lower fingers. The loud rock middle section (E Bm A) is left out here.",
     "theory": "i - III - VII - VI - IV in E minor. The A chord is major: its C# comes from E Dorian. The chorus turns to G major (the relative major), with E major as V of A, a secondary dominant."
   },
@@ -1592,6 +2893,56 @@
         "note": "The record has a lilting shuffle; swing the sixteenths."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Synth and guitar pattern over the drone"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "Bridge"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Instrumental",
+        "play": "Verse",
+        "note": "Breakdown and guitar solo; the order here is approximate"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Guitar over the two-chord groove to a fade"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Dmaj7 to G/D keeps the open D string droning underneath; only the top three strings change. Keep it light. In the chorus, F#m is a barre at fret 2; climb Em7 F#m G as one hand sliding up.",
     "theory": "The verse rocks Imaj7 to IV over a D pedal, so the bass never moves. The chorus climbs ii7 - iii - IV - V (Em7 F#m G A) step by step, then lands on Dmaj7. The bridge is IV - I - V."
   },
@@ -1655,6 +3006,53 @@
         "note": "Thumb the root, brush the upper strings; play quietly."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Guitar and piano; only a few bars"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Verse 1 ending",
+        "play": "Verse end",
+        "note": "The closing line repeats"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Short piano solo"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Last verse",
+        "play": "Verse"
+      },
+      {
+        "part": "Ending",
+        "play": "Verse end",
+        "note": "Repeat the closing line and slow to a soft Bb"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Two chords per bar in the verse, so learn the shapes as pairs: Bbmaj7 to Bb7 moves one finger down a fret; Ebmaj7 to Daug drops the whole hand. Chorus slightly simplified from the record's inversions.",
     "theory": "Bb7 is V7 of Eb (secondary dominant); Daug is V of Gm whose raised 5th (A#) is held over as the Bb of Gm7. C7 is V of V, and F7sus4 to Bb delays the cadence. A chain of secondary dominants."
   },
@@ -1723,6 +3121,54 @@
         "note": "x = slap the strings with the strumming hand on beats 2 and 4."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Acoustic guitar alone with the percussive slap"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Two voices in harmony"
+      },
+      {
+        "part": "Pre-Chorus",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Link",
+        "play": "Verse",
+        "note": "Wordless singing over the verse chords"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Vocal hook repeats over the verse chords"
+      },
+      {
+        "part": "Ending",
+        "play": "",
+        "note": "Guitar slows down alone and closes on a G chord"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Tune down a half step to play with the record. Fingers 3 and 4 stay on the 3rd fret of the B and high e for G, G/B, Cadd9 and G/F#. The slap on 2 and 4 is the whole feel: heel of the hand onto the strings. Chorus shortened.",
     "theory": "I - I/3 - IV - ii7 - V, with slash chords keeping the bass moving. The pre-chorus walks the bass down G F# E, G7 is V7 of C, and C to Cm is IV to borrowed iv (modal mixture) before home to G."
   },
@@ -1786,6 +3232,52 @@
         "note": "Bright acoustic strumming; let the chorus lift."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Quiet strum between Fmaj7 and Em, fading in"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Low, calm voice; a spoken countdown runs underneath"
+      },
+      {
+        "part": "Choruses 1 and 2",
+        "play": "Chorus",
+        "note": "One chorus per pass; full band arrives"
+      },
+      {
+        "part": "Bridge 1",
+        "play": "Bridge"
+      },
+      {
+        "part": "Break",
+        "play": "",
+        "note": "Uncharted: strummed acoustic hits, then a guitar solo"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "note": "One pass; an uncharted passage follows"
+      },
+      {
+        "part": "Bridge 2",
+        "play": "Bridge"
+      },
+      {
+        "part": "Break",
+        "play": "",
+        "note": "The uncharted acoustic hits return"
+      },
+      {
+        "part": "Outro",
+        "play": "",
+        "note": "Band drifts into noise and effects, then fades"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The slash chords make a falling bass: Am, Am/G, D7/F#. Use your thumb for the F#. F to Fm is the emotional moment: one finger lifts so the A drops to Ab. Practise F Fm C on its own.",
     "theory": "D7 (II7) gives the verse a Lydian lift, its F# a note foreign to C. E7 is V of Am but goes to F. Fm is iv borrowed from C minor, and Bbmaj7 is bVII, both modal mixture."
   }

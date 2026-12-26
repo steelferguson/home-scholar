@@ -38,7 +38,9 @@ _Last updated: 2026-12-24_
   the `guitar-page` widget, which also saves the songs a person marks as
   learned to their account (`scripts/setup_guitar_songs.sql`). Each song page also
   draws every section bar by bar as tab, with the count and strum under it,
-  generated from the song's chord shapes and strumming pattern. Songs are built from `scripts/guitar/parts/` by
+  generated from the song's chord shapes and strumming pattern. A roadmap gives
+  the order of the whole song (`roadmap` in the song files, written from
+  memory; `roadmapSure` false marks the ones to check). Songs are built from `scripts/guitar/parts/` by
   `node scripts/guitar/build.mjs`; `scripts/guitar/AUTHORING.md` is the
   content spec and `tests/guitar-content.test.js` checks every chord shape,
   tab and strumming pattern. Song charts are simplified one-guitar

@@ -12,7 +12,7 @@ for (const f of parts) {
     if (seen.has(k) || out.some(o => o.id === s.id)) { console.log(`duplicate dropped: ${s.title} (${f}, first in ${seen.get(k)})`); continue; }
     seen.set(k, f);
     const keep = {};
-    for (const key of ['id', 'title', 'artist', 'year', 'genre', 'category', 'level', 'module', 'key', 'capo', 'tuning', 'tempo', 'time', 'chords', 'shapes', 'sections', 'strum', 'riff', 'tips', 'theory']) if (s[key] !== undefined && s[key] !== '') keep[key] = s[key];
+    for (const key of ['id', 'title', 'artist', 'year', 'genre', 'category', 'level', 'module', 'key', 'capo', 'tuning', 'tempo', 'time', 'chords', 'shapes', 'sections', 'strum', 'riff', 'roadmap', 'roadmapSure', 'tips', 'theory']) if (s[key] !== undefined && s[key] !== '') keep[key] = s[key];
     const us = t => t.replace(/([Cc])olour/g, '$1olor').replace(/([Pp])ractis(e|ed|ing)/g, '$1ractic$2').replace(/([Nn])eighbour/g, '$1eighbor').replace(/([Ff])avourite/g, '$1avorite').replace(/([Rr])ecognis/g, '$1ecogniz').replace(/([Hh])armonis/g, '$1armoniz').replace(/([Ee])mphasis(e|ed|es|ing)\b/g, '$1mphasiz$2').replace(/([Ff])lavour/g, '$1lavor');
     for (const key of ['tips', 'theory', 'riff']) if (keep[key]) keep[key] = us(keep[key]);
     keep.strum = keep.strum.map(p => (p.note ? Object.assign({}, p, { note: us(p.note) }) : p));

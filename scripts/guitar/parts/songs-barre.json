@@ -13,17 +13,98 @@
     "tuning": "standard",
     "tempo": 92,
     "time": "4/4",
-    "chords": ["G", "B", "C", "Cm"],
+    "chords": [
+      "G",
+      "B",
+      "C",
+      "Cm"
+    ],
     "sections": [
-      {"name": "Intro", "prog": "| G | B | C | Cm |"},
-      {"name": "Verse", "prog": "| G | B | C | Cm | x2"},
-      {"name": "Chorus", "prog": "| G | B | C | Cm | x2"},
-      {"name": "Outro", "prog": "| G | B | C | Cm | G |"}
+      {
+        "name": "Intro",
+        "prog": "| G | B | C | Cm |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| G | B | C | Cm | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | B | C | Cm | x2"
+      },
+      {
+        "name": "Outro",
+        "prog": "| G | B | C | Cm | G |"
+      }
     ],
     "strum": [
-      {"name": "Verse", "pattern": "D . D U . U D U", "time": "4/4", "note": "Soft and clean, let each chord ring."},
-      {"name": "Chorus", "pattern": ">D . D U >D U D U", "time": "4/4", "note": "Dig in hard on the accents."}
+      {
+        "name": "Verse",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Soft and clean, let each chord ring."
+      },
+      {
+        "name": "Chorus",
+        "pattern": ">D . D U >D U D U",
+        "time": "4/4",
+        "note": "Dig in hard on the accents."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "times": 2,
+        "note": "Clean picked guitar over bass and drums"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 2,
+        "note": "Keep it quiet"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "times": 1,
+        "note": "Muted guitar stabs just before it, then full distortion"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 2,
+        "note": "Drop straight back to clean"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "times": 1,
+        "note": "Loud again"
+      },
+      {
+        "part": "Bridge",
+        "play": "Chorus",
+        "note": "Same four chords at full volume, the vocal peaks here"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "Very quiet, almost nothing behind the voice"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Stays soft this time, no distortion"
+      },
+      {
+        "part": "Outro",
+        "play": "Outro",
+        "times": 1,
+        "note": "Slow down and let the last G ring"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Play B as an A-shape barre at fret 2 and C as an A-shape barre at fret 3: the same grip slides up one fret. For Cm keep the barre and move only the ring-finger row back to the minor shape. Practice the C to Cm switch alone until it is one small finger move.",
     "theory": "I III IV iv. The B major is a chromatic III (it is V of Em, the vi chord), and Cm is borrowed from G minor. That major-to-minor IV move is the sad sigh the song is famous for."
   },
@@ -41,16 +122,87 @@
     "tuning": "standard",
     "tempo": 74,
     "time": "4/4",
-    "chords": ["Bm", "F#", "A", "E", "G", "D", "Em"],
+    "chords": [
+      "Bm",
+      "F#",
+      "A",
+      "E",
+      "G",
+      "D",
+      "Em"
+    ],
     "sections": [
-      {"name": "Intro", "prog": "| Bm | F# | A | E | G | D | Em | F# |"},
-      {"name": "Verse", "prog": "| Bm | F# | A | E | G | D | Em | F# | x2"},
-      {"name": "Chorus", "prog": "| G | D | F# | Bm | G | D | Em | F# |"},
-      {"name": "Solo", "prog": "| Bm | F# | A | E | G | D | Em | F# | x2"}
+      {
+        "name": "Intro",
+        "prog": "| Bm | F# | A | E | G | D | Em | F# |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| Bm | F# | A | E | G | D | Em | F# | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | D | F# | Bm | G | D | Em | F# |"
+      },
+      {
+        "name": "Solo",
+        "prog": "| Bm | F# | A | E | G | D | Em | F# | x2"
+      }
     ],
     "strum": [
-      {"name": "Laid back", "pattern": "D . D U . U D U", "time": "4/4", "note": "Relaxed, slightly behind the beat."}
+      {
+        "name": "Laid back",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Relaxed, slightly behind the beat."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "times": 2,
+        "note": "Picked acoustic first, more guitars join on the second pass"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1,
+        "note": "Drums lead into the vocal"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 1,
+        "note": "Band thins out early on, then a stop leads into the solo"
+      },
+      {
+        "part": "Solo",
+        "play": "Solo",
+        "note": "Two lead guitars trade phrases while you keep the chords steady"
+      },
+      {
+        "part": "Outro",
+        "play": "Solo",
+        "note": "Both leads play harmonized arpeggios to the fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Bm to F# is the hard jump: Bm is an A-shape barre at fret 2, F# an E-shape barre at fret 2, so keep the barre finger on fret 2 and only rebuild the shape around it. Capo alternative: capo 7 and play Em B7 D A C G Am B7 for the same sound with almost no barres.",
     "theory": "i V VII IV VI III iv V in B minor. F# major is the harmonic-minor V (raised 7th), and E major is a major IV borrowed from Dorian. The chorus starts on VI (G), the relative major's IV."
   },
@@ -68,15 +220,87 @@
     "tuning": "standard",
     "tempo": 82,
     "time": "4/4",
-    "chords": ["C", "G", "Am", "E", "F", "Fm"],
+    "chords": [
+      "C",
+      "G",
+      "Am",
+      "E",
+      "F",
+      "Fm"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| C | G | Am | E | F | G | C Am | G |"},
-      {"name": "Pre-Chorus", "prog": "| F | Fm | C | C | x2"},
-      {"name": "Chorus", "prog": "| C | G | Am | E | F | G | C Am | G | x2"}
+      {
+        "name": "Verse",
+        "prog": "| C | G | Am | E | F | G | C Am | G |"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| F | Fm | C | C | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C | G | Am | E | F | G | C Am | G | x2"
+      }
     ],
     "strum": [
-      {"name": "Main", "pattern": "D . D U . U D U", "time": "4/4", "note": "Big open strum, accent beat 1 of each chord."}
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Big open strum, accent beat 1 of each chord."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Piano alone, rocking between C and F"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 2
+      },
+      {
+        "part": "Pre-Chorus 1",
+        "play": "Pre-Chorus",
+        "note": "Builds toward a held G"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "After a short link",
+        "times": 2
+      },
+      {
+        "part": "Pre-Chorus 2",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Pre-Chorus",
+        "note": "Lead guitar takes over, the build returns at the end"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "note": "Biggest one"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Band drops back, then slows to a held C"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "F and Fm are the barre chords here. Play F as a full E-shape barre at fret 1, then lift your middle finger off the G string for Fm: one finger is the whole change. The pre-chorus is simplified to its F Fm C core; the tail of that section adds a few passing chords.",
     "theory": "I V vi III IV V. The E major is III, a secondary dominant that pulls to Am (V of vi). Fm in the pre-chorus is iv borrowed from C minor, the same trick as Creep."
   },
@@ -94,15 +318,78 @@
     "tuning": "standard",
     "tempo": 78,
     "time": "4/4",
-    "chords": ["C", "G", "Am", "F"],
+    "chords": [
+      "C",
+      "G",
+      "Am",
+      "F"
+    ],
     "sections": [
-      {"name": "Intro", "prog": "| C | G | Am | F | C | F | C | G |"},
-      {"name": "Chorus", "prog": "| C | G | Am | F | C | F | C | G | x2"},
-      {"name": "Verse", "prog": "| C | G | Am | F | C | F | C | G | x2"}
+      {
+        "name": "Intro",
+        "prog": "| C | G | Am | F | C | F | C | G |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C | G | Am | F | C | F | C | G | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| C | G | Am | F | C | F | C | G | x2"
+      }
     ],
     "strum": [
-      {"name": "Skank on 2 and 4", "pattern": ". . >D . . . >D .", "time": "4/4", "note": "Short, dry chop; release pressure right after so it stops."}
+      {
+        "name": "Skank on 2 and 4",
+        "pattern": ". . >D . . . >D .",
+        "time": "4/4",
+        "note": "Short, dry chop; release pressure right after so it stops."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Organ leads, crowd noise behind"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "The song opens with the chorus"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Bridge",
+        "play": "Verse",
+        "note": "Same chords, one repeated vocal line that builds"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Lead guitar over the same chords"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Slow down together on the last line and hold C"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Reggae needs chords you can choke off, and open strings keep ringing. Play every chord as a barre: C as an A-shape at fret 3, G as an E-shape at fret 3, Am as an E-shape at fret 5, F at fret 1. Strike, then relax the fretting hand at once so the chord cuts off.",
     "theory": "I V vi IV, then I IV I V. The whole song lives on these four chords, which is why the groove and the dynamics carry it. Am is the relative minor of C."
   },
@@ -120,16 +407,80 @@
     "tuning": "standard",
     "tempo": 96,
     "time": "4/4",
-    "chords": ["A", "D", "E"],
-    "shapes": {"A": "577655", "D": "x57775", "E": "x79997"},
+    "chords": [
+      "A",
+      "D",
+      "E"
+    ],
+    "shapes": {
+      "A": "577655",
+      "D": "x57775",
+      "E": "x79997"
+    },
     "sections": [
-      {"name": "Intro", "prog": "| A | D | E | D |"},
-      {"name": "Chorus", "prog": "| A | D | E | D | x2"},
-      {"name": "Verse", "prog": "| A | D | E | D | x4"}
+      {
+        "name": "Intro",
+        "prog": "| A | D | E | D |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A | D | E | D | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| A | D | E | D | x4"
+      }
     ],
     "strum": [
-      {"name": "Skank", "pattern": ". D . D", "time": "4/4", "note": "Hit only the top three or four strings on beats 2 and 4, then mute."}
+      {
+        "name": "Skank",
+        "pattern": ". D . D",
+        "time": "4/4",
+        "note": "Hit only the top three or four strings on beats 2 and 4, then mute."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Offbeat guitar chops settle in as the band builds, repeat as needed"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Lead guitar over the same loop"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Repeat the chorus and fade"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "This is the lesson in staying in one place: A (E-shape, fret 5), D (A-shape, fret 5) and E (A-shape, fret 7) all sit around frets 5 to 9. Aim the chop at the thin strings only. If the barres tire you, play just the top three notes of each shape.",
     "theory": "I IV V IV in A, the most basic three-chord loop. Moving between E-shape and A-shape barres at the same fret is CAGED thinking: A and D are a fourth apart and share fret 5."
   },
@@ -147,15 +498,75 @@
     "tuning": "standard",
     "tempo": 118,
     "time": "4/4",
-    "chords": ["A", "F#m", "D", "E"],
+    "chords": [
+      "A",
+      "F#m",
+      "D",
+      "E"
+    ],
     "sections": [
-      {"name": "Intro", "prog": "| A | A | F#m | F#m | D | E | A | A |"},
-      {"name": "Verse", "prog": "| A | A | F#m | F#m | D | E | A | A | x2"},
-      {"name": "Chorus", "prog": "| A | A | F#m | F#m | D | E | A | A |"}
+      {
+        "name": "Intro",
+        "prog": "| A | A | F#m | F#m | D | E | A | A |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| A | A | F#m | F#m | D | E | A | A | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A | A | F#m | F#m | D | E | A | A |"
+      }
     ],
     "strum": [
-      {"name": "Main", "pattern": "D . D U . U D U", "time": "4/4", "note": "Light and bouncy, leave room for the bass line."}
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Light and bouncy, leave room for the bass line."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "times": 1,
+        "note": "Bass line and light percussion alone"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1,
+        "note": "Strings begin to creep in"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Instrumental",
+        "play": "Verse",
+        "times": 1,
+        "note": "Strings carry the melody"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Repeat the chorus and fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "F#m is an E-shape minor barre at fret 2. Coming from open A, put the barre down first, then the ring and pinky. Two bars per chord gives you time: practice A to F#m and back for a minute a day.",
     "theory": "I vi IV V, the classic doo-wop progression. F#m is the relative minor of A: same notes as A major, different home. It shares two notes with A, which is why the move sounds so smooth."
   },
@@ -173,16 +584,92 @@
     "tuning": "standard",
     "tempo": 110,
     "time": "4/4",
-    "chords": ["D", "A", "Bm", "G"],
+    "chords": [
+      "D",
+      "A",
+      "Bm",
+      "G"
+    ],
     "sections": [
-      {"name": "Intro", "prog": "| D | A | Bm | G | x2"},
-      {"name": "Verse", "prog": "| D | A | Bm | G | x4"},
-      {"name": "Chorus", "prog": "| D | A | Bm | G | x4"}
+      {
+        "name": "Intro",
+        "prog": "| D | A | Bm | G | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| D | A | Bm | G | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D | A | Bm | G | x4"
+      }
     ],
     "strum": [
-      {"name": "Quiet", "pattern": "D D D D", "time": "4/4", "note": "Verses: soft quarter notes."},
-      {"name": "Build", "pattern": "D U D U D U D U", "time": "4/4", "note": "Final chorus: full eighths, getting louder."}
+      {
+        "name": "Quiet",
+        "pattern": "D D D D",
+        "time": "4/4",
+        "note": "Verses: soft quarter notes."
+      },
+      {
+        "name": "Build",
+        "pattern": "D U D U D U D U",
+        "time": "4/4",
+        "note": "Final chorus: full eighths, getting louder."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Bass and drums with long sustained guitar notes"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Very sparse"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Still quiet, no chorus yet"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Short and restrained"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "The chiming guitar part and fuller drums arrive"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "Verse",
+        "note": "Same chords, repeated vocal line, building steadily"
+      },
+      {
+        "part": "Climax",
+        "play": "Chorus",
+        "note": "Loudest point, wordless vocal, full strumming"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Drops back down"
+      },
+      {
+        "part": "Outro",
+        "play": "Intro",
+        "note": "Builds a little on guitar, then fades"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Bm is the only barre: an A-shape minor at fret 2. The song never changes progression, so all the interest is dynamics. Start almost silent and build over the whole song. That is the real skill this tune teaches.",
     "theory": "I V vi IV, the most used progression in pop. Bm is the relative minor of D. Notice how the same four chords feel hopeful starting on D and sad if you start on Bm."
   },
@@ -200,15 +687,84 @@
     "tuning": "standard",
     "tempo": 67,
     "time": "4/4",
-    "chords": ["A", "C#m", "F#m", "D", "E"],
+    "chords": [
+      "A",
+      "C#m",
+      "F#m",
+      "D",
+      "E"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| A | C#m | F#m | D | x2"},
-      {"name": "Pre-Chorus", "prog": "| E | F#m | D | D | x2"},
-      {"name": "Chorus", "prog": "| A | E | F#m | D | x2"}
+      {
+        "name": "Verse",
+        "prog": "| A | C#m | F#m | D | x2"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| E | F#m | D | D | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A | E | F#m | D | x2"
+      }
     ],
     "strum": [
-      {"name": "Ballad", "pattern": "D . D U . U D U", "time": "4/4", "note": "Gentle, or pick the chords as broken arpeggios like the piano."}
+      {
+        "name": "Ballad",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Gentle, or pick the chords as broken arpeggios like the piano."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Piano arpeggios alone"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Voice and piano only"
+      },
+      {
+        "part": "Pre-Chorus 1",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Shorter than the first verse"
+      },
+      {
+        "part": "Pre-Chorus 2",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "",
+        "note": "Short build over chords not charted here, listen and rejoin at the chorus"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "note": "Start softly"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Fuller, then slow down and let the last chord ring"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "C#m is an A-shape minor at fret 4 and F#m an E-shape minor at fret 2. The verse jumps between them every bar, so practice C#m to F#m alone. The record is piano; arpeggiating the chords from the root up sounds closest. The verse on the record uses a slash-bass C#m; this chart simplifies it.",
     "theory": "Verse I iii vi IV, chorus I V vi IV. C#m (iii) and F#m (vi) are both minor chords from inside A major. The pre-chorus V vi IV avoids landing on I so the chorus feels like arrival."
   },
@@ -226,15 +782,88 @@
     "tuning": "standard",
     "tempo": 138,
     "time": "4/4",
-    "chords": ["Db", "Eb", "Ab", "Fm"],
+    "chords": [
+      "Db",
+      "Eb",
+      "Ab",
+      "Fm"
+    ],
     "sections": [
-      {"name": "Intro", "prog": "| Db | Eb | Ab | Fm | x2"},
-      {"name": "Verse", "prog": "| Db | Eb | Ab | Fm | x4"},
-      {"name": "Chorus", "prog": "| Db | Eb | Ab | Fm | x4"}
+      {
+        "name": "Intro",
+        "prog": "| Db | Eb | Ab | Fm | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| Db | Eb | Ab | Fm | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Db | Eb | Ab | Fm | x4"
+      }
     ],
     "strum": [
-      {"name": "String stabs", "pattern": "D . D . D U D U", "time": "4/4", "note": "Strong down strums on each beat, like the string section."}
+      {
+        "name": "String stabs",
+        "pattern": "D . D . D U D U",
+        "time": "4/4",
+        "note": "Strong down strums on each beat, like the string section."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "String riff alone, chop short chords with it"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Kick drum pulses underneath"
+      },
+      {
+        "part": "Interlude 1",
+        "play": "Intro",
+        "note": "Strings up front"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Bells and full drums"
+      },
+      {
+        "part": "Interlude 2",
+        "play": "Intro"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Break",
+        "play": "Intro",
+        "note": "Quieter instrumental, then wordless group vocals build it back"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "note": "Full band"
+      },
+      {
+        "part": "Outro",
+        "play": "Intro",
+        "note": "Wordless vocals over the riff, thinning out to the end"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Every chord is a barre: Db and Eb are A-shapes at frets 4 and 6, Ab an E-shape at 4, Fm an E-shape minor at 1. Capo alternative: capo 1 and play C D G Em. This chart follows the main loop, which runs almost the whole record.",
     "theory": "IV V I vi in Ab. Starting the loop on IV instead of I makes it feel like it is always climbing. With capo 1, C D G Em shows the same numbers in G: you are moving the whole key up one fret."
   },
@@ -252,15 +881,73 @@
     "tuning": "standard",
     "tempo": 97,
     "time": "4/4",
-    "chords": ["E", "B", "C#m", "A"],
+    "chords": [
+      "E",
+      "B",
+      "C#m",
+      "A"
+    ],
     "sections": [
-      {"name": "Intro", "prog": "| E | B | C#m | A | E | B | A | B |"},
-      {"name": "Verse", "prog": "| E | B | C#m | A | E | B | A | B | x2"},
-      {"name": "Chorus", "prog": "| E | B | C#m | A | E | B | A | B | x2"}
+      {
+        "name": "Intro",
+        "prog": "| E | B | C#m | A | E | B | A | B |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| E | B | C#m | A | E | B | A | B | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| E | B | C#m | A | E | B | A | B | x2"
+      }
     ],
     "strum": [
-      {"name": "Island", "pattern": "D . D U . U D U", "time": "4/4", "note": "Bright and light, like the ukulele."}
+      {
+        "name": "Island",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Bright and light, like the ukulele."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Ukulele with a wordless vocal hook"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "Verse",
+        "note": "Reads as a third verse, a little lighter"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "note": "Full band"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Wordless hook returns, then a clean stop"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "B is an A-shape barre at fret 2 and C#m the A-shape minor at fret 4: the same grip family two frets apart. Capo alternative: capo 4 and play C G Am F, the ukulele shapes. Chart simplified to the main loop.",
     "theory": "I V vi IV, then I V IV V. Same four-chord loop as With or Without You, just in E. Comparing the two is the clearest proof that the numbers stay the same when the key changes."
   },
@@ -278,14 +965,72 @@
     "tuning": "standard",
     "tempo": 151,
     "time": "4/4",
-    "chords": ["B", "F#", "G#m", "E"],
+    "chords": [
+      "B",
+      "F#",
+      "G#m",
+      "E"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| B | B | F# | F# | G#m | G#m | E | E | x2"},
-      {"name": "Chorus", "prog": "| B | B | F# | F# | G#m | G#m | E | E | x2"}
+      {
+        "name": "Verse",
+        "prog": "| B | B | F# | F# | G#m | G#m | E | E | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| B | B | F# | F# | G#m | G#m | E | E | x2"
+      }
     ],
     "strum": [
-      {"name": "Island chuck", "pattern": "D . x U . U x U", "time": "4/4", "note": "x is a muted chuck on beats 2 and 4: slap the strings with the strumming hand."}
+      {
+        "name": "Island chuck",
+        "pattern": "D . x U . U x U",
+        "time": "4/4",
+        "note": "x is a muted chuck on beats 2 and 4: slap the strings with the strumming hand."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Muted reggae style strum, guitar nearly alone"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Interlude",
+        "play": "Verse",
+        "note": "Scat singing over the same chords"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Layered vocals overlap and wind down"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "F# and G#m are E-shape barres at frets 2 and 4; B is an A-shape at 2. The chuck makes barres easier: you lift pressure on the x anyway. Capo alternative: capo 4 and play G D Em C, which is how Mraz plays it.",
     "theory": "I V vi IV in B. Each chord lasts two bars, giving a lazy, reggae-tinged float. G#m is the relative minor of B major."
   },
@@ -303,15 +1048,77 @@
     "tuning": "standard",
     "tempo": 96,
     "time": "4/4",
-    "chords": ["C#m", "F#m", "A", "B"],
+    "chords": [
+      "C#m",
+      "F#m",
+      "A",
+      "B"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| C#m | F#m | A | B | x4"},
-      {"name": "Pre-Chorus", "prog": "| C#m | F#m | A | B | x2"},
-      {"name": "Chorus", "prog": "| C#m | F#m | A | B | x4"}
+      {
+        "name": "Verse",
+        "prog": "| C#m | F#m | A | B | x4"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| C#m | F#m | A | B | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C#m | F#m | A | B | x4"
+      }
     ],
     "strum": [
-      {"name": "Sixteenth groove", "pattern": "D . . U . U D . D . . U . U D U", "time": "4/4", "note": "Keep the hand moving in sixteenths; mute lightly between hits."}
+      {
+        "name": "Sixteenth groove",
+        "pattern": "D . . U . U D . D . . U . U D U",
+        "time": "4/4",
+        "note": "Keep the hand moving in sixteenths; mute lightly between hits."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Pre-Chorus",
+        "note": "Marimba style riff alone"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Light percussion, keep the strum muted"
+      },
+      {
+        "part": "Pre-Chorus 1",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus 2",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "Pre-Chorus",
+        "note": "Stripped to chanted vocals and percussion"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Vocals stack up, then a sudden stop"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Four chords for the whole song, so it is all groove. C#m (A-shape, fret 4), F#m (E-shape, fret 2), A (open or E-shape at 5), B (A-shape, fret 2). Capo alternative: capo 4 and play Am Dm F G.",
     "theory": "i iv VI VII in C# minor (or vi ii IV V in E major, its relative). The VII to i move, B back to C#m, is the natural-minor sound used all over modern pop."
   },
@@ -329,15 +1136,76 @@
     "tuning": "standard",
     "tempo": 63,
     "time": "12/8",
-    "chords": ["Ab", "Fm", "Db", "Eb"],
+    "chords": [
+      "Ab",
+      "Fm",
+      "Db",
+      "Eb"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| Ab | Fm | Db | Eb | x2"},
-      {"name": "Chorus", "prog": "| Fm | Db | Ab | Eb | x2"},
-      {"name": "Outro", "prog": "| Ab | Fm | Db | Eb | Ab |"}
+      {
+        "name": "Verse",
+        "prog": "| Ab | Fm | Db | Eb | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Fm | Db | Ab | Eb | x2"
+      },
+      {
+        "name": "Outro",
+        "prog": "| Ab | Fm | Db | Eb | Ab |"
+      }
     ],
     "strum": [
-      {"name": "Slow 12/8", "pattern": "D . . D . U D . . D . U", "time": "12/8", "note": "Four slow beats per bar, each split in three: 1-and-a 2-and-a 3-and-a 4-and-a."}
+      {
+        "name": "Slow 12/8",
+        "pattern": "D . . D . U D . . D . U",
+        "time": "12/8",
+        "note": "Four slow beats per bar, each split in three: 1-and-a 2-and-a 3-and-a 4-and-a."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Only a brief lead-in before the voice"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Gentle, lean on the 12/8 lilt"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Drums and strings fill in"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Instrumental",
+        "play": "Chorus",
+        "note": "Guitar and strings carry the melody"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Fullest one"
+      },
+      {
+        "part": "Outro",
+        "play": "Outro",
+        "times": 1,
+        "note": "Slow down into the last chord"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "All four chords are barres here, which makes it a good stamina test. Ab and Fm are E-shapes at frets 4 and 1; Db and Eb are A-shapes at frets 4 and 6. Capo alternative: capo 1 and play G Em C D (verse) and Em C G D (chorus). Chart simplified to the two main loops.",
     "theory": "Verse I vi IV V, chorus vi IV I V. Same four chords, but starting on the minor vi makes the chorus feel more yearning. That reordering trick is worth stealing for your own songs."
   },
@@ -355,14 +1223,65 @@
     "tuning": "standard",
     "tempo": 110,
     "time": "4/4",
-    "chords": ["Db", "Ab", "Bbm", "Gb"],
+    "chords": [
+      "Db",
+      "Ab",
+      "Bbm",
+      "Gb"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| Db | Ab | Bbm | Gb | x4"},
-      {"name": "Chorus", "prog": "| Db | Ab | Bbm | Gb | x4"}
+      {
+        "name": "Verse",
+        "prog": "| Db | Ab | Bbm | Gb | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Db | Ab | Bbm | Gb | x4"
+      }
     ],
     "strum": [
-      {"name": "Piano ballad", "pattern": "D . . U . U D U", "time": "4/4", "note": "Soft; let the downbeat ring."}
+      {
+        "name": "Piano ballad",
+        "pattern": "D . . U . U D U",
+        "time": "4/4",
+        "note": "Soft; let the downbeat ring."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Piano alone"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Voice and piano"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "",
+        "note": "Short section over chords not charted here, wait for the chorus"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Drops low, builds, then ends quietly on piano"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Db (A-shape, fret 4), Ab (E-shape, fret 4), Bbm (A-shape minor, fret 1), Gb (E-shape, fret 2). The jump from fret 4 down to fret 1 is the hard part. Capo alternative: capo 1 and play C G Am F. Chart simplified to the main loop.",
     "theory": "I V vi IV in Db, the same four-chord loop as With or Without You. Five flats sounds scary, but on guitar Db is just a C shape moved up one fret."
   },
@@ -380,15 +1299,74 @@
     "tuning": "standard",
     "tempo": 122,
     "time": "4/4",
-    "chords": ["C#m", "E", "B", "A"],
+    "chords": [
+      "C#m",
+      "E",
+      "B",
+      "A"
+    ],
     "sections": [
-      {"name": "Intro", "prog": "| C#m | E | B | A | x2"},
-      {"name": "Verse", "prog": "| C#m | E | B | A | x4"},
-      {"name": "Chorus", "prog": "| C#m | E | B | A | x4"}
+      {
+        "name": "Intro",
+        "prog": "| C#m | E | B | A | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| C#m | E | B | A | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C#m | E | B | A | x4"
+      }
     ],
     "strum": [
-      {"name": "Folk-pop drive", "pattern": "D . D U . U D U D . D U . U D U", "time": "4/4", "note": "Sixteenth feel; accent the first down of each beat group."}
+      {
+        "name": "Folk-pop drive",
+        "pattern": "D . D U . U D U D . D U . U D U",
+        "time": "4/4",
+        "note": "Sixteenth feel; accent the first down of each beat group."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Picked guitar with the chorus tune sung quietly"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Beat comes in, builds into the chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "Verse",
+        "note": "Chanted group vocal, starts sparse and builds"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Starts quietly, then full band"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Bridge chant returns, then a clean stop"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "C#m and B are both A-shape barres, at frets 4 and 2. E and A can stay open. Capo alternative: capo 4 and play Am C G F. Chart simplified to the main loop, which runs through most of the song.",
     "theory": "i III VII VI in C# minor (or vi I V IV in E major). The same chords as a major-key loop, but starting on the minor chord shifts where home feels."
   },
@@ -406,14 +1384,62 @@
     "tuning": "standard",
     "tempo": 90,
     "time": "4/4",
-    "chords": ["Eb", "Bb", "Cm", "Ab"],
+    "chords": [
+      "Eb",
+      "Bb",
+      "Cm",
+      "Ab"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| Eb | Bb | Cm | Ab | x4"},
-      {"name": "Chorus", "prog": "| Eb | Bb | Cm | Ab | x4"}
+      {
+        "name": "Verse",
+        "prog": "| Eb | Bb | Cm | Ab | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Eb | Bb | Cm | Ab | x4"
+      }
     ],
     "strum": [
-      {"name": "Main", "pattern": "D . D U . U D U", "time": "4/4", "note": "Quiet verses, big chorus."}
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Quiet verses, big chorus."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Almost no intro, picked guitar and voice"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Big drums enter"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Drops back"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "Verse",
+        "note": "Same chords, building"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Full power, then a quick quiet ending"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Eb (A-shape, fret 6), Bb (A-shape, fret 1), Cm (A-shape minor, fret 3), Ab (E-shape, fret 4). Try playing Eb as an E-shape at fret 11 instead to see how the same chord lives in two places. Capo alternative: capo 3 and play C G Am F.",
     "theory": "I V vi IV in Eb. Cm is the relative minor. Hearing it in Eb, D and E across this library teaches your ear that the progression is the pattern, not the letters."
   },
@@ -431,14 +1457,58 @@
     "tuning": "standard",
     "tempo": 109,
     "time": "4/4",
-    "chords": ["F", "Dm", "Bb"],
+    "chords": [
+      "F",
+      "Dm",
+      "Bb"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| F | Dm | Bb | F | x4"},
-      {"name": "Chorus", "prog": "| F | Dm | Bb | F | x4"}
+      {
+        "name": "Verse",
+        "prog": "| F | Dm | Bb | F | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| F | Dm | Bb | F | x4"
+      }
     ],
     "strum": [
-      {"name": "Pop sixteenths", "pattern": "D . D U . U D U", "time": "4/4", "note": "Bouncy; accent the up strums lightly."}
+      {
+        "name": "Pop sixteenths",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Bouncy; accent the up strums lightly."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Bright piano figure with a drum beat"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Starts with a stripped-back moment, then full, short ending"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "F is an E-shape barre at fret 1 and Bb an A-shape barre at fret 1. Keep the index barre on fret 1 for both and only swap the shape. Dm can be open, or an A-shape minor at fret 5 for a brighter sound.",
     "theory": "I vi IV I in F. Dm is the relative minor of F. A three-chord loop where each chord shares notes with the next, so it sounds smooth and sweet."
   },
@@ -456,15 +1526,83 @@
     "tuning": "standard",
     "tempo": 104,
     "time": "4/4",
-    "chords": ["G", "B", "C", "A", "E", "D", "F"],
+    "chords": [
+      "G",
+      "B",
+      "C",
+      "A",
+      "E",
+      "D",
+      "F"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| G | B | C | A | G | B | C | A |"},
-      {"name": "Chorus", "prog": "| G | E | G | E |"},
-      {"name": "Bridge", "prog": "| G | D | C | G | G | D | C | G | G | D | C | G | F | D |"}
+      {
+        "name": "Verse",
+        "prog": "| G | B | C | A | G | B | C | A |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | E | G | E |"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| G | D | C | G | G | D | C | G | G | D | C | G | F | D |"
+      }
     ],
     "strum": [
-      {"name": "Soul", "pattern": "D . . U . U D U", "time": "4/4", "note": "Laid back; short and clean."}
+      {
+        "name": "Soul",
+        "pattern": "D . . U . U D U",
+        "time": "4/4",
+        "note": "Laid back; short and clean."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Wave sounds, bass and light guitar sitting on G"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "Bridge",
+        "times": 1,
+        "note": "Horns push, the F to D turn leads back to the verse"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Whistled melody over G and E, fade with the waves"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "B is an A-shape barre at fret 2, F an E-shape barre at fret 1. G to B is the hard change: try G as an E-shape barre at fret 3 so you only slide shapes around. Steve Cropper's fills are lead lines over these chords; strum first, add flourishes later.",
     "theory": "I III IV II in G. B and A are major where the key expects minor: they are secondary dominants (V of vi and V of V). The chorus uses E, V of ii. The bridge's F is bVII borrowed from G minor."
   },
@@ -482,16 +1620,88 @@
     "tuning": "standard",
     "tempo": 116,
     "time": "4/4",
-    "chords": ["Bm7", "D", "F#m7", "E"],
-    "shapes": {"Bm7": "x24232", "D": "x57775", "F#m7": "242222", "E": "x79997"},
+    "chords": [
+      "Bm7",
+      "D",
+      "F#m7",
+      "E"
+    ],
+    "shapes": {
+      "Bm7": "x24232",
+      "D": "x57775",
+      "F#m7": "242222",
+      "E": "x79997"
+    },
     "sections": [
-      {"name": "Intro", "prog": "| Bm7 | D | F#m7 | E |"},
-      {"name": "Verse", "prog": "| Bm7 | D | F#m7 | E | x4"},
-      {"name": "Chorus", "prog": "| Bm7 | D | F#m7 | E | x4"}
+      {
+        "name": "Intro",
+        "prog": "| Bm7 | D | F#m7 | E |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| Bm7 | D | F#m7 | E | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Bm7 | D | F#m7 | E | x4"
+      }
     ],
     "strum": [
-      {"name": "Funk scratch", "pattern": "D u x u d U >D u D u x u d U >D u", "time": "4/4", "note": "Hand never stops; lift pressure on x for a percussive scratch."}
+      {
+        "name": "Funk scratch",
+        "pattern": "D u x u d U >D u D u x u d U >D u",
+        "time": "4/4",
+        "note": "Hand never stops; lift pressure on x for a percussive scratch."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Repeat the loop, clean funk guitar up front"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Album version, the same loop never stops"
+      },
+      {
+        "part": "Pre-Chorus 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Breakdown",
+        "play": "Verse",
+        "note": "Robot vocals take over, band thins and rebuilds"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Human and robot vocals together"
+      },
+      {
+        "part": "Outro",
+        "play": "Intro",
+        "note": "Loop repeats and fades"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Funk lives on barre chords because you can kill them instantly by relaxing the hand. Keep strumming sixteenths and squeeze only on the accents. D and E are A-shape barres at frets 5 and 7, so the whole song sits in frets 2 to 9. Start at 80 bpm.",
     "theory": "One loop, Bm7 D F#m7 E, all song. Heard in F# minor it is iv VI i VII; heard from Bm it is Dorian. The loop never fully resolves, which is what keeps the groove floating."
   },
@@ -509,15 +1719,77 @@
     "tuning": "standard",
     "tempo": 74,
     "time": "4/4",
-    "chords": ["F", "C", "C7", "Bb", "F7", "Gm", "Eb"],
+    "chords": [
+      "F",
+      "C",
+      "C7",
+      "Bb",
+      "F7",
+      "Gm",
+      "Eb"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| F | C | C7 | F | Bb | F | C | F |"},
-      {"name": "Bridge", "prog": "| F7 | Bb | Gm | C7 | F |"},
-      {"name": "Coda", "prog": "| F | Eb | Bb | F | x4"}
+      {
+        "name": "Verse",
+        "prog": "| F | C | C7 | F | Bb | F | C | F |"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| F7 | Bb | Gm | C7 | F |"
+      },
+      {
+        "name": "Coda",
+        "prog": "| F | Eb | Bb | F | x4"
+      }
     ],
     "strum": [
-      {"name": "Piano feel", "pattern": "D . D U . U D U", "time": "4/4", "note": "Gentle in the verses, full in the coda."}
+      {
+        "name": "Piano feel",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Gentle in the verses, full in the coda."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1,
+        "note": "No intro, voice and piano start together"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1,
+        "note": "Acoustic guitar and tambourine join"
+      },
+      {
+        "part": "Bridge 1",
+        "play": "Bridge",
+        "note": "Drums enter just before it"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Bridge 2",
+        "play": "Bridge"
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse",
+        "times": 1,
+        "note": "Ends on a rising vocal climb over F"
+      },
+      {
+        "part": "Coda",
+        "play": "Coda",
+        "note": "Repeat for about four minutes, orchestra and crowd join, slow fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "F, Bb and Gm are all barres (E-shape fret 1, A-shape fret 1, E-shape minor fret 3). F to F7 is one finger: lift the pinky. In the coda, Eb is an A-shape at fret 6. The bridge is simplified; the record walks the bass down under Bb and Gm.",
     "theory": "I V V7 I IV I V I in F. F7 in the bridge is V7 of Bb, a secondary dominant. The coda's Eb is bVII borrowed from F mixolydian, the rock move that makes the ending lift."
   },
@@ -535,16 +1807,87 @@
     "tuning": "standard",
     "tempo": 119,
     "time": "4/4",
-    "chords": ["E", "B", "C#m", "A", "G#m"],
+    "chords": [
+      "E",
+      "B",
+      "C#m",
+      "A",
+      "G#m"
+    ],
     "sections": [
-      {"name": "Intro", "prog": "| E | B | C#m | A | E | B | G#m | A |"},
-      {"name": "Verse", "prog": "| E | B | C#m | A | E | B | G#m | A | x2"},
-      {"name": "Pre-Chorus", "prog": "| A | E | A | E | A | E | B | B |"},
-      {"name": "Chorus", "prog": "| E | B | C#m | A | E | B | G#m | A | x2"}
+      {
+        "name": "Intro",
+        "prog": "| E | B | C#m | A | E | B | G#m | A |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| E | B | C#m | A | E | B | G#m | A | x2"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| A | E | A | E | A | E | B | B |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| E | B | C#m | A | E | B | G#m | A | x2"
+      }
     ],
     "strum": [
-      {"name": "Piano eighths", "pattern": "D . D U D U D U", "time": "4/4", "note": "Steady eighths like the piano riff, building through the song."}
+      {
+        "name": "Piano eighths",
+        "pattern": "D . D U D U D U",
+        "time": "4/4",
+        "note": "Steady eighths like the piano riff, building through the song."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "times": 1,
+        "note": "Piano riff alone"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "One pass of the eight bars, not two"
+      },
+      {
+        "part": "Interlude",
+        "play": "Intro",
+        "times": 1,
+        "note": "Fast muted guitar line fades up"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "One pass of the eight bars, not two"
+      },
+      {
+        "part": "Pre-Chorus 1",
+        "play": "Pre-Chorus",
+        "note": "Drums open up"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus 2",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Intro",
+        "note": "Guitar plays the chorus melody before anyone sings it"
+      },
+      {
+        "part": "Chorus",
+        "play": "Chorus",
+        "note": "The only sung chorus, repeat and fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "B (A-shape, fret 2), C#m (A-shape minor, fret 4), G#m (E-shape minor, fret 4). G#m to A is the trick: play A as an E-shape at fret 5 and just slide up a fret, adding the major third. The pre-chorus here is simplified.",
     "theory": "I V vi IV, then I V iii IV. Swapping C#m (vi) for G#m (iii) in the second half is a small change that keeps the loop from getting stale. G#m and E share two notes."
   },
@@ -562,16 +1905,105 @@
     "tuning": "standard",
     "tempo": 139,
     "time": "4/4",
-    "chords": ["D", "A", "Bm", "G", "F", "Bb", "C"],
+    "chords": [
+      "D",
+      "A",
+      "Bm",
+      "G",
+      "F",
+      "Bb",
+      "C"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| D | D | A | A | x2"},
-      {"name": "Pre-Chorus", "prog": "| Bm | A | D | G | x2"},
-      {"name": "Chorus", "prog": "| D | D | A | A | x2"},
-      {"name": "Bridge", "prog": "| F | Bb | C | Bb | F | Bb | C | C |"}
+      {
+        "name": "Verse",
+        "prog": "| D | D | A | A | x2"
+      },
+      {
+        "name": "Pre-Chorus",
+        "prog": "| Bm | A | D | G | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| D | D | A | A | x2"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| F | Bb | C | Bb | F | Bb | C | C |"
+      }
     ],
     "strum": [
-      {"name": "Driving", "pattern": "D U D U D U D U", "time": "4/4", "note": "Palm-mute the verse, open up for the chorus."}
+      {
+        "name": "Driving",
+        "pattern": "D U D U D U D U",
+        "time": "4/4",
+        "note": "Palm-mute the verse, open up for the chorus."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Just palm-muted D, a bar or two before the voice"
+      },
+      {
+        "part": "Verses 1 and 2",
+        "play": "Verse",
+        "note": "Muted eighths, drums kick in",
+        "times": 2
+      },
+      {
+        "part": "Pre-Chorus 1",
+        "play": "Pre-Chorus",
+        "note": "Open up the strum"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Picked riff over D and A"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus 2",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "Bridge",
+        "times": 1,
+        "note": "New key area, half the energy at first"
+      },
+      {
+        "part": "Interlude",
+        "play": "Chorus",
+        "note": "Picked riff returns"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus 3",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Ad-libbed vocals over the riff, fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The bridge is a barre workout: F (E-shape fret 1), Bb (A-shape fret 1), C (A-shape fret 3). Keep your index finger flat on fret 1 for F and Bb and slide up for C. The verse and chorus are simplified to their main chords.",
     "theory": "Verse I V, pre-chorus vi V I IV in D. The bridge jumps to F, a whole new key a minor third up (bIII), then back. Borrowing a key like this is called a modulation."
   },
@@ -589,15 +2021,77 @@
     "tuning": "standard",
     "tempo": 112,
     "time": "4/4",
-    "chords": ["Bm", "A", "E"],
+    "chords": [
+      "Bm",
+      "A",
+      "E"
+    ],
     "sections": [
-      {"name": "Intro", "prog": "| Bm | A | E | E | x2"},
-      {"name": "Verse", "prog": "| Bm | A | E | E | x4"},
-      {"name": "Chorus", "prog": "| Bm | A | E | E | x4"}
+      {
+        "name": "Intro",
+        "prog": "| Bm | A | E | E | x2"
+      },
+      {
+        "name": "Verse",
+        "prog": "| Bm | A | E | E | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Bm | A | E | E | x4"
+      }
     ],
     "strum": [
-      {"name": "Dreamy", "pattern": "D . D U . U . U", "time": "4/4", "note": "Soft; let the E ring for two full bars."}
+      {
+        "name": "Dreamy",
+        "pattern": "D . D U . U . U",
+        "time": "4/4",
+        "note": "Soft; let the E ring for two full bars."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Sliding lead guitar with heavy reverb over soft strums"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Backing vocals answer the lead"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "The intro lead guitar idea returns"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "Repeats the first verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Intro",
+        "note": "Winds down over the same three chords"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Only Bm needs a barre (A-shape, fret 2). The challenge is the feel: slow, quiet, and steady. Capo alternative: capo 2 and play Am G D for a barre-free version.",
     "theory": "i VII IV in B. The major IV (E major instead of Em) is the Dorian sound: B Dorian is a minor scale with a raised 6th. That one note gives the song its moody, hopeful colour."
   },
@@ -615,15 +2109,71 @@
     "tuning": "half step down",
     "tempo": 113,
     "time": "4/4",
-    "chords": ["C#m", "B", "A"],
+    "chords": [
+      "C#m",
+      "B",
+      "A"
+    ],
     "sections": [
-      {"name": "Intro", "prog": "| C#m B | A B | x4"},
-      {"name": "Verse", "prog": "| C#m B | A B | x8"},
-      {"name": "Solo", "prog": "| C#m B | A B | x8"}
+      {
+        "name": "Intro",
+        "prog": "| C#m B | A B | x4"
+      },
+      {
+        "name": "Verse",
+        "prog": "| C#m B | A B | x8"
+      },
+      {
+        "name": "Solo",
+        "prog": "| C#m B | A B | x8"
+      }
     ],
     "strum": [
-      {"name": "Rock drive", "pattern": "D . D U . U D U", "time": "4/4", "note": "Two beats per chord; hit the change cleanly on beat 3."}
+      {
+        "name": "Rock drive",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Two beats per chord; hit the change cleanly on beat 3."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Acoustic stabs and percussion, then the first lead lines"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Solo 1",
+        "play": "Solo",
+        "note": "Short lead break"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Solo 2",
+        "play": "Solo",
+        "note": "Long solo in stages: lead, slide, wah, then chord work"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Outro",
+        "play": "Solo",
+        "note": "High repeated lead notes to the fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "C#m and B are A-shape barres at frets 4 and 2, and A can be an E-shape at fret 5 so all three sit close. Hendrix tuned down a half step; in standard tuning the same shapes sound in C# minor, like Dylan. Capo alternative: capo 4 and play Am G F G (F still needs a small barre or Fmaj7).",
     "theory": "i bVII bVI bVII in C# minor, the Aeolian (natural minor) rock progression. It walks down and back up by whole steps, never landing on a V chord."
   },
@@ -641,14 +2191,65 @@
     "tuning": "standard",
     "tempo": 74,
     "time": "4/4",
-    "chords": ["Dm", "Bb", "F"],
+    "chords": [
+      "Dm",
+      "Bb",
+      "F"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| Dm | Bb | F | F | x4"},
-      {"name": "Chorus", "prog": "| Bb | F | Bb | F | x2"}
+      {
+        "name": "Verse",
+        "prog": "| Dm | Bb | F | F | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Bb | F | Bb | F | x2"
+      }
     ],
     "strum": [
-      {"name": "Piano ballad", "pattern": "D . . . D U . U", "time": "4/4", "note": "Sparse; leave space like the piano."}
+      {
+        "name": "Piano ballad",
+        "pattern": "D . . . D U . U",
+        "time": "4/4",
+        "note": "Sparse; leave space like the piano."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Piano alone"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Voice and piano"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Interlude",
+        "play": "Verse",
+        "note": "Piano figure returns, drums enter"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Band underneath"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Electric guitar and falsetto vocal over the verse chords, ends softly"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Bb (A-shape, fret 1) and F (E-shape, fret 1) share the index barre on fret 1. The record colours these as Dm7 and Fsus4; plain triads work fine to start. Chart simplified to the core chords.",
     "theory": "vi IV I in F. Starting on Dm, the relative minor, gives the verse its sadness; the chorus drops the minor chord and rocks between IV and I, the plagal sound of church endings."
   },
@@ -666,14 +2267,64 @@
     "tuning": "standard",
     "tempo": 116,
     "time": "4/4",
-    "chords": ["C", "G", "Am", "F"],
+    "chords": [
+      "C",
+      "G",
+      "Am",
+      "F"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| C | C | G | C | x2"},
-      {"name": "Chorus", "prog": "| F | G | C | Am | F | G | C | C | x2"}
+      {
+        "name": "Verse",
+        "prog": "| C | C | G | C | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| F | G | C | Am | F | G | C | C | x2"
+      }
     ],
     "strum": [
-      {"name": "Country rock", "pattern": "D . D U . U D U", "time": "4/4", "note": "Steady and bright."}
+      {
+        "name": "Country rock",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Steady and bright."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Short band intro not charted: Am F C G C"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "times": 1,
+        "note": "Straight repeat, then finish on a held C"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The F in the chorus is your first full barre test in a fast song: practice F to G as E-shape barres at frets 1 and 3, one slide up. The record walks the bass down C, B, A, G into the Am; this chart simplifies that.",
     "theory": "Verse I V I, chorus IV V I vi. Starting the chorus on IV (F) instead of I is a classic way to make a chorus feel like a lift."
   },
@@ -691,15 +2342,74 @@
     "tuning": "standard",
     "tempo": 150,
     "time": "4/4",
-    "chords": ["A", "E", "Bm", "D"],
+    "chords": [
+      "A",
+      "E",
+      "Bm",
+      "D"
+    ],
     "sections": [
-      {"name": "Intro", "prog": "| A | E | Bm | D | x4"},
-      {"name": "Verse", "prog": "| A | E | Bm | D | x4"},
-      {"name": "Chorus", "prog": "| A | E | Bm | D | x2"}
+      {
+        "name": "Intro",
+        "prog": "| A | E | Bm | D | x4"
+      },
+      {
+        "name": "Verse",
+        "prog": "| A | E | Bm | D | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A | E | Bm | D | x2"
+      }
     ],
     "strum": [
-      {"name": "Jangle", "pattern": "D U D U D U D U", "time": "4/4", "note": "Fast, light eighths; keep the wrist loose."}
+      {
+        "name": "Jangle",
+        "pattern": "D U D U D U D U",
+        "time": "4/4",
+        "note": "Fast, light eighths; keep the wrist loose."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Bass and drums first, then guitars and synth stack up"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Interlude",
+        "play": "Intro",
+        "note": "Descending guitar riff on top"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus",
+        "play": "Chorus",
+        "note": "The record shifts to other chords here, chart is simplified"
+      },
+      {
+        "part": "Solo",
+        "play": "Intro",
+        "note": "Piano and guitar melodies"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Outro",
+        "play": "Intro",
+        "note": "Riff once more, then a sudden stop"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Bm (A-shape, fret 2) at 150 bpm is the challenge. Drop the barre for the last up strum before Bm so your hand has time to move. Chart simplified to the main loop; the song ends with a short new section.",
     "theory": "I V ii IV in A. Bm is ii, a minor chord from inside the key. The loop never stops on V, so it keeps rolling forward."
   },
@@ -717,15 +2427,87 @@
     "tuning": "standard",
     "tempo": 131,
     "time": "4/4",
-    "chords": ["G", "D", "Em", "B", "C", "Dm", "Am"],
+    "chords": [
+      "G",
+      "D",
+      "Em",
+      "B",
+      "C",
+      "Dm",
+      "Am"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| G | D | Em | B | x2"},
-      {"name": "Chorus", "prog": "| C | D | G | Em | C | D | G | G |"},
-      {"name": "Bridge", "prog": "| Dm | G | C | Am | Dm | G | C | D |"}
+      {
+        "name": "Verse",
+        "prog": "| G | D | Em | B | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| C | D | G | Em | C | D | G | G |"
+      },
+      {
+        "name": "Bridge",
+        "prog": "| Dm | G | C | Am | Dm | G | C | D |"
+      }
     ],
     "strum": [
-      {"name": "Beat group", "pattern": ">D U D U >D U D U", "time": "4/4", "note": "Bright, accents on 1 and 3."}
+      {
+        "name": "Beat group",
+        "pattern": ">D U D U >D U D U",
+        "time": "4/4",
+        "note": "Bright, accents on 1 and 3."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Pushed offbeat stabs from C to D, not charted, then a held D"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge 1",
+        "play": "Bridge",
+        "note": "Drops to a softer feel, then builds on the intro stabs"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge 2",
+        "play": "Bridge"
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Title line repeats, slows in triplets, ends on C to G"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "B is the barre (A-shape, fret 2) and it comes fast after Em. Em to B: keep the middle finger near the A string and drop the barre in one move. The bridge is quieter; ease off there.",
     "theory": "I V vi III in G. B major is III, V of Em, pulling hard to the next vi. The bridge borrows Dm (minor v) from G mixolydian, making it sound like you have briefly changed key to C."
   },
@@ -743,14 +2525,80 @@
     "tuning": "standard",
     "tempo": 106,
     "time": "4/4",
-    "chords": ["Eb", "Fm", "Ab", "Gm", "Bb"],
+    "chords": [
+      "Eb",
+      "Fm",
+      "Ab",
+      "Gm",
+      "Bb"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| Eb | Fm | Eb | Fm | x2"},
-      {"name": "Chorus", "prog": "| Ab | Gm | Ab | Gm | Ab | Gm | Fm | Bb |"}
+      {
+        "name": "Verse",
+        "prog": "| Eb | Fm | Eb | Fm | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Ab | Gm | Ab | Gm | Ab | Gm | Fm | Bb |"
+      }
     ],
     "strum": [
-      {"name": "Motown chop", "pattern": "D . x U D U x U", "time": "4/4", "note": "Muted chuck on 2 and 4 with the snare; chords snapped short."}
+      {
+        "name": "Motown chop",
+        "pattern": "D . x U D U x U",
+        "time": "4/4",
+        "note": "Muted chuck on 2 and 4 with the snare; chords snapped short."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Drums and bass set up the bounce"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Build 1",
+        "play": "Chorus",
+        "note": "The charted Chorus chords climb toward the hook"
+      },
+      {
+        "part": "Hook 1",
+        "play": "Verse",
+        "note": "The title hook sits on the Eb and Fm verse chords"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Build 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Hook 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "Breakdown, mostly drums and voice, repeats the first verse"
+      },
+      {
+        "part": "Build 3",
+        "play": "Chorus",
+        "note": "Band comes back"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Hook repeats, then a tight stop"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "All barres: Eb (A-shape fret 6), Fm (E-shape minor fret 1), Ab (E-shape fret 4), Gm (E-shape minor fret 3), Bb (A-shape fret 1). Try Fm as an A-shape minor at fret 8 to stay near Eb. Capo alternative: capo 3 and play C Dm F Em G.",
     "theory": "Verse I ii, chorus IV iii IV iii IV iii ii V. The chorus steps down from IV to iii and back, then ii V pulls hard home to I. That ii V I is the core move of soul and jazz."
   },
@@ -768,14 +2616,71 @@
     "tuning": "standard",
     "tempo": 124,
     "time": "4/4",
-    "chords": ["Bm", "G", "D", "A"],
+    "chords": [
+      "Bm",
+      "G",
+      "D",
+      "A"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| Bm | G | D | A | x4"},
-      {"name": "Chorus", "prog": "| Bm | G | D | A | x4"}
+      {
+        "name": "Verse",
+        "prog": "| Bm | G | D | A | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Bm | G | D | A | x4"
+      }
     ],
     "strum": [
-      {"name": "Folk drive", "pattern": "D . D U . U D U", "time": "4/4", "note": "Acoustic and punchy, accent beat 1."}
+      {
+        "name": "Folk drive",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Acoustic and punchy, accent beat 1."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Acoustic guitar alone, fast strum"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Voice and guitar"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Claps and kick build underneath"
+      },
+      {
+        "part": "Drop 1",
+        "play": "Chorus",
+        "note": "Synth lead plays the melody, full dance beat"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Vocal break",
+        "play": "Verse",
+        "note": "A repeated vocal line over the same chords"
+      },
+      {
+        "part": "Drop 2",
+        "play": "Chorus",
+        "note": "Synth lead again, then a quick ending"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Bm (A-shape, fret 2) every four bars. Coming from A, keep the index on fret 2 and roll it flat into the barre. The record's acoustic guitar is played hard; dig in for the chorus.",
     "theory": "i VI III VII in B minor (or vi IV I V in D major). Same four chords as With or Without You, starting on the minor chord. The relative-minor relationship in action."
   },
@@ -793,15 +2698,65 @@
     "tuning": "standard",
     "tempo": 92,
     "time": "4/4",
-    "chords": ["Am", "C", "D", "G", "F"],
+    "chords": [
+      "Am",
+      "C",
+      "D",
+      "G",
+      "F"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| Am | C | D | D | x4"},
-      {"name": "Chorus", "prog": "| G | Am | F | C | x2"}
+      {
+        "name": "Verse",
+        "prog": "| Am | C | D | D | x4"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| G | Am | F | C | x2"
+      }
     ],
     "strum": [
-      {"name": "Verse", "pattern": "D . . . D . . .", "time": "4/4", "note": "Or pick the chords slowly as arpeggios."},
-      {"name": "Chorus", "pattern": "D . D . D . D U", "time": "4/4", "note": "Heavier, still slow."}
+      {
+        "name": "Verse",
+        "pattern": "D . . . D . . .",
+        "time": "4/4",
+        "note": "Or pick the chords slowly as arpeggios."
+      },
+      {
+        "name": "Chorus",
+        "pattern": "D . D . D . D U",
+        "time": "4/4",
+        "note": "Heavier, still slow."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Picked acoustic, only a short lead-in"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Bare and slow"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Strum opens up, piano starts hammering one note"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Drops right back"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "note": "Longer and louder, then everything stops with the last line"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "F is the barre (E-shape, fret 1) and it lands in the loudest part. The verses are quiet, so save your energy. Trent Reznor's Nine Inch Nails original uses the same chords.",
     "theory": "Verse i III IV in A minor: the D major is the Dorian major IV. The chorus VII i VI III circles round the relative major (C) without settling."
   },
@@ -819,14 +2774,66 @@
     "tuning": "standard",
     "tempo": 48,
     "time": "12/8",
-    "chords": ["A", "Bm"],
+    "chords": [
+      "A",
+      "Bm"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| A | Bm | A | Bm | x2"},
-      {"name": "Chorus", "prog": "| A | Bm | A | Bm | x2"}
+      {
+        "name": "Verse",
+        "prog": "| A | Bm | A | Bm | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| A | Bm | A | Bm | x2"
+      }
     ],
     "strum": [
-      {"name": "Slow soul", "pattern": "D . . D . U D . . D . U", "time": "12/8", "note": "Four slow beats per bar, each split in three."}
+      {
+        "name": "Slow soul",
+        "pattern": "D . . D . U D . . D . U",
+        "time": "12/8",
+        "note": "Four slow beats per bar, each split in three."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Lead guitar over a slow 12/8 sway"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Bluesy lead guitar, lots of space"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Vocal ad-libs over A and Bm, end on A"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Two chords, a lifetime of feel. Bm is an A-shape minor at fret 2. Try A as an E-shape at fret 5 and Bm as an E-shape minor at fret 7 for a fuller, soul sound: same shape family, two frets apart.",
     "theory": "I ii in A. Two chords a whole step apart, both from inside the key. The ii never goes on to V, so the song hovers. That 12/8 slow-soul feel is the same as many 60s ballads."
   },
@@ -844,15 +2851,83 @@
     "tuning": "standard",
     "tempo": 95,
     "time": "4/4",
-    "chords": ["Bm", "G", "E", "A", "C#m", "F#m", "D"],
+    "chords": [
+      "Bm",
+      "G",
+      "E",
+      "A",
+      "C#m",
+      "F#m",
+      "D"
+    ],
     "sections": [
-      {"name": "Intro", "prog": "| Bm | Bm | G | G | E | E | A | A |"},
-      {"name": "Verse", "prog": "| A | A | C#m | C#m | F#m | F#m | D | G A |"},
-      {"name": "Chorus", "prog": "| Bm | Bm | G | G | E | E | A | A |"}
+      {
+        "name": "Intro",
+        "prog": "| Bm | Bm | G | G | E | E | A | A |"
+      },
+      {
+        "name": "Verse",
+        "prog": "| A | A | C#m | C#m | F#m | F#m | D | G A |"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Bm | Bm | G | G | E | E | A | A |"
+      }
     ],
     "strum": [
-      {"name": "Main", "pattern": "D . D U . U D U", "time": "4/4", "note": "Bright and urgent."}
+      {
+        "name": "Main",
+        "pattern": "D . D U . U D U",
+        "time": "4/4",
+        "note": "Bright and urgent."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "times": 1,
+        "note": "Loud from the first beat, ends with a descending guitar run"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 2
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "times": 1,
+        "note": "Descending guitar run at the end again"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 2
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 2,
+        "note": "First half drops to acoustic guitar and voice"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Outro",
+        "play": "",
+        "note": "Short tag on F#m and A, ends on a held vocal A6"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Three barres: Bm (A-shape fret 2), C#m (A-shape fret 4), F#m (E-shape fret 2). The G A at the end of the verse comes fast; play both open or as E-shape barres at frets 3 and 5.",
     "theory": "Intro and chorus ii bVII V I: the G is bVII borrowed from A mixolydian. Verse I iii vi IV, stacking the minor chords of the key."
   },
@@ -870,14 +2945,64 @@
     "tuning": "standard",
     "tempo": 84,
     "time": "4/4",
-    "chords": ["Am", "F", "C"],
+    "chords": [
+      "Am",
+      "F",
+      "C"
+    ],
     "sections": [
-      {"name": "Verse", "prog": "| Am | F | C | C | x2"},
-      {"name": "Chorus", "prog": "| Am | F | C | C | x2"}
+      {
+        "name": "Verse",
+        "prog": "| Am | F | C | C | x2"
+      },
+      {
+        "name": "Chorus",
+        "prog": "| Am | F | C | C | x2"
+      }
     ],
     "strum": [
-      {"name": "Gospel", "pattern": "D . D U D . D U", "time": "4/4", "note": "Heavy on beats 2 and 4, like the hand claps."}
+      {
+        "name": "Gospel",
+        "pattern": "D . D U D . D U",
+        "time": "4/4",
+        "note": "Heavy on beats 2 and 4, like the hand claps."
+      }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Piano and drums, brief"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Choir joins"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Interlude",
+        "play": "Chorus",
+        "note": "Wordless vocals over the same chords"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Starts sparse, choir swells, then ends softly"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "F as a full E-shape barre at fret 1 every bar group. If it buzzes, roll the index slightly onto its bony edge. Try Am as an E-shape at fret 5 and C as an A-shape at fret 3 for a church-organ sound.",
     "theory": "vi IV I in C. Starting on Am, the relative minor, gives the gospel ache. IV to I (F to C) is the plagal 'amen' cadence of church music."
   }

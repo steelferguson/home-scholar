@@ -50,6 +50,76 @@
         "note": "The record's verse is quiet; hit each chord once, or play just two notes of it, and let the bass carry the rest."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro and Chorus",
+        "note": "Clean guitar alone first, then the full band crashes in loud"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1,
+        "note": "Drop to quiet; bass and drums carry it"
+      },
+      {
+        "part": "Pre-Chorus",
+        "play": "Verse",
+        "times": 1,
+        "note": "Same chords, still quiet, building toward the chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Intro and Chorus",
+        "note": "Distortion on, full volume"
+      },
+      {
+        "part": "Post-Chorus",
+        "play": "Post-Chorus",
+        "note": "Heavy accented riff that closes the chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1,
+        "note": "Back to quiet"
+      },
+      {
+        "part": "Pre-Chorus 2",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Intro and Chorus"
+      },
+      {
+        "part": "Post-Chorus 2",
+        "play": "Post-Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Intro and Chorus",
+        "note": "Lead guitar follows the vocal melody of the verse and pre-chorus"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 1,
+        "note": "Quiet again"
+      },
+      {
+        "part": "Pre-Chorus 3",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Intro and Chorus",
+        "note": "Runs longer than the others and ends on a held, ringing chord"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Four root-6 and root-5 power chords that move by one or two frets, so keep your hand shape locked and slide. The ghost scratches between chords are what make it sound right: loosen the fretting hand without lifting it off the strings. Play the verse quiet and clean, then hit the chorus hard.",
     "theory": "In F minor the loop is i iv bIII bVI. Power chords leave out the 3rd, so Bb5 could be Bb minor or Bb major; the vocal melody decides. That missing 3rd is why the progression feels open and ambiguous."
   },
@@ -103,6 +173,52 @@
         "note": "Lift the palm mute and let the chords ring."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 2,
+        "note": "Guitar and voice only, palm muted, no intro"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Drums and bass join in; lift the palm mute"
+      },
+      {
+        "part": "Break",
+        "play": "Chorus Ending"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 2,
+        "note": "Full band now"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Break",
+        "play": "Chorus Ending"
+      },
+      {
+        "part": "Bridge",
+        "play": "Verse",
+        "note": "Verse chords again"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus Ending",
+        "note": "Instrumental finish with the full band"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Recorded tuned a half step down. Chords are written as the shapes you play; in standard tuning the same shapes still work but sound a half step higher. Keep your picking hand near the bridge in the verse for a tight palm mute. The tempo is fast: practice at 120 with a metronome first.",
     "theory": "Sounding key Eb major (played as E). The verse is I V vi iii IV I V, the same family as Pachelbel's Canon. D5 in the chorus is bVII, borrowed from the parallel minor. Power chords turn the minor vi and iii into plain 5 chords."
   },
@@ -150,6 +266,45 @@
         "note": "The second chord in each bar lands early, on the 'and' of 2."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "The main riff; this groove returns between sections"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Let A5 and C5 ring, then drop back into the main riff"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Short, simple lead over the main riff"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Main riff carries the song to its end"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Recorded tuned a half step down; chords are written as played shapes. Play G5 at fret 3 on string 6, then the rest on string 5 at frets 5, 7 and 3 so your hand barely moves. Let the chords ring on the verse; a light palm mute works for the first pass.",
     "theory": "Sounding key Gb major (played as G): I V vi IV, the most common pop progression. As power chords, the minor vi (Em) becomes E5. The chorus starts on A5, the II chord, a borrowed major sound that lifts it."
   },
@@ -199,6 +354,46 @@
         "note": "One heavy down-stroke per chord, let it ring. Rhythm here is simplified; follow the record."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro and Verse",
+        "note": "Guitar alone, big gaps between hits"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Intro and Verse",
+        "note": "Voice over the sparse guitar"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Intro and Verse"
+      },
+      {
+        "part": "Chorus",
+        "play": "Chorus",
+        "note": "Same descending riff, full band"
+      },
+      {
+        "part": "Instrumental",
+        "play": "Intro and Verse",
+        "note": "Riff only"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Intro and Verse"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Intro and Verse",
+        "note": "Keep the riff going to the end; the album runs straight into Jaded"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Recorded tuned a half step down; chords are written as played shapes. The whole song is one shape sliding down string 6 a fret or two at a time. Hit each chord once and let it ring out, then mute with the fretting hand right before the next. Slow and heavy beats fast and sloppy.",
     "theory": "Sounding key Ab (played as A): I bVII vi bVI v, a chromatic slide from A down to E. Moving one power-chord shape down fret by fret is the clearest picture of why a shape keeps its sound while the root changes the name."
   },
@@ -251,6 +446,59 @@
         "note": "Full, open eighths after the quiet verses."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Drums, then the bass line; guitar waits"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Bass and drums lead; keep the guitar very light or silent"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Guitar comes in loud"
+      },
+      {
+        "part": "Chorus 1 Ending",
+        "play": "Chorus Ending"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Back to bass and drums"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Chorus 2 Ending",
+        "play": "Chorus Ending"
+      },
+      {
+        "part": "Bridge",
+        "play": "Bridge",
+        "note": "Guitar stays in"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus Ending",
+        "note": "Winds down from the chorus feel to the end"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Recorded tuned a half step down; chords are written as played shapes. On the record the verses are mostly bass and drums, so play light muted hits there and save the full strum for the chorus. The jump from quiet to loud is the whole point of the song.",
     "theory": "Sounding key Eb (played as E). The verse rocks between I and bVII, the Mixolydian sound. The chorus moves to B and plays B A E, which is I bVII IV in the key of B: the same move, five frets higher."
   },
@@ -298,6 +546,73 @@
         "note": "Sixteenth-note feel: keep the hand moving in sixteenths and accent the down-strokes."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Tremolo guitar and acoustic"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Mostly acoustic guitar and voice at first; the drums join later"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Full band, open strums"
+      },
+      {
+        "part": "Chorus 1 Ending",
+        "play": "Chorus Ending"
+      },
+      {
+        "part": "Interlude",
+        "play": "Verse",
+        "note": "Wordless vocals over the verse chords"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Chorus 2 Ending",
+        "play": "Chorus Ending"
+      },
+      {
+        "part": "Interlude",
+        "play": "Verse",
+        "note": "Wordless vocals again"
+      },
+      {
+        "part": "Solo",
+        "play": "Chorus",
+        "note": "Lead guitar over the chorus chords"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "Shorter and pulled back before the last chorus"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus"
+      },
+      {
+        "part": "Last Chorus Ending",
+        "play": "Chorus Ending"
+      },
+      {
+        "part": "Outro",
+        "play": "",
+        "note": "Heavy instrumental riff on chords not charted here, repeated to the end"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The record uses suspended and full chords in the verse; this version simplifies them to power chords, which is how most bands cover it. Palm mute the verse lightly and open up on the chorus. Practice the jump from Bb5 to Db5 between sections: both are root-5 shapes three frets apart.",
     "theory": "In F minor: verse i bIII bVII IV, chorus bVI bIII bVII i. The Bb is major on the record (the Dorian IV). The chorus ends on C, the V, borrowed from harmonic minor to pull back to F."
   },
@@ -353,6 +668,58 @@
         "time": "4/4"
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Guitar first, then the full band"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Chorus 1 Tag",
+        "play": "Chorus Tag"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Chorus 2 Tag",
+        "play": "Chorus Tag"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Lead guitar over the main chords"
+      },
+      {
+        "part": "Bridge",
+        "play": "",
+        "note": "Breakdown: bass and drums under a shouted, half-spoken vocal; guitar stabs only"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus",
+        "note": "Full band slams back in"
+      },
+      {
+        "part": "Last Chorus Tag",
+        "play": "Chorus Tag",
+        "note": "Ends hard; the album runs straight into Boulevard of Broken Dreams"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "F5 and Ab5 sit on string 6 at frets 1 and 4; Db5 and Eb5 sit on string 5 at frets 4 and 6. Learn it as two string-pairs and you never jump far. Palm mute the verse with steady down-strokes, then release for the chorus. Rhythm and bar lengths are simplified.",
     "theory": "In F minor: i bVI bIII bVII, the four chords of the natural minor scale that rock loves. The C at the end of each eight bars is V, a major chord borrowed from harmonic minor that pulls hard back to F."
   },
@@ -397,6 +764,54 @@
         "note": "Fast palm-muted down-strokes in the verse, open in the chorus. Use down-up if you cannot keep up yet."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro and Verse",
+        "note": "Guitar alone, then the band joins"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Intro and Verse",
+        "note": "Guitar riff answers the voice; leave space while the vocal is alone"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Open, ringing chords"
+      },
+      {
+        "part": "Riff",
+        "play": "Intro and Verse"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Intro and Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Intro and Verse",
+        "note": "Break, then lead guitar over the riff chords"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Intro and Verse"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Intro and Verse",
+        "note": "Main riff, then a sudden stop"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Ab5 is at fret 4 on string 6, Db5 at fret 4 on string 5, Gb5 at fret 9 on string 5. Some players use Gb5 at fret 2 on string 6 instead; pick whichever is closer. The tempo is very fast: start at 120 and build up. Rhythm is simplified.",
     "theory": "In Ab: I IV bVII IV in the verse. Gb is bVII, borrowed from the minor key, the classic rock move. The chorus is IV I V I, two bars per chord; as a power chord Eb5 hides whether V is major or minor."
   },
@@ -429,7 +844,7 @@
         "prog": "| C5 | G5 | F5 | C5 | G5 | F5 |"
       },
       {
-        "name": "Bridge",
+        "name": "Chorus",
         "prog": "| C5 | F5 | G5 | G5 | x4"
       }
     ],
@@ -441,6 +856,50 @@
         "note": "Steady down-stroke eighths; palm mute the verse, open up later."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Riff with the full band"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Palm muted"
+      },
+      {
+        "part": "Pre-Chorus 1",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Open up"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus 2",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Instrumental",
+        "play": "Verse",
+        "note": "Pull back, then build"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus",
+        "note": "Repeats with extra vocal lines, then ends on a last chord"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "C5 on string 5 at fret 3, G5 on string 6 at fret 3, F5 on string 6 at fret 1. Notice C5 and G5 use the same fret, just a string apart. Keep the down-strokes even and let the drums push you.",
     "theory": "I V IV V in C major. The record plays Gsus4 in places; a power chord has no 3rd, so G5 fits under both G and Gsus4. That is why power chords are so flexible."
   },
@@ -489,6 +948,46 @@
         "note": "Very fast; palm mute the verse and open the chorus."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Single-note riff on guitar alone, then the band joins"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Palm muted"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Open chords"
+      },
+      {
+        "part": "Riff",
+        "play": "Intro"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Break",
+        "play": "Intro",
+        "note": "Drops down to the riff, then builds back up"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus",
+        "note": "Longest chorus; the closing line repeats up to the final hit"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "One progression all the way through, so the challenge is endurance and clean changes at speed. Play A5 at fret 5 on string 6 so C5, G5, A5 and F5 stay in one small area. The record adds a few passing chords; this version keeps the main four.",
     "theory": "I V vi IV in C major. The vi chord is A minor on the record; as A5 the 3rd is gone, but the progression still sounds the same because the bass note carries the harmony."
   },
@@ -537,6 +1036,47 @@
         "note": "Driving eighths with accents on 1 and 3."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro and Verse",
+        "note": "Muted guitar chug, then the band"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Intro and Verse",
+        "note": "Keep the chug tight"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Open up"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Intro and Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Solo",
+        "note": "Lead guitar; rhythm keeps the full chords going"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Intro and Verse",
+        "note": "Pulled back and quieter at first"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus",
+        "note": "Played longer than before; ends cleanly on the last chord"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Play D5 at fret 5 on string 5, A5 at fret 5 on string 6 and G5 at fret 3 on string 6. The first two share a fret, so the change is just one string. Keep the strumming hand moving through the whole song. Bar lengths are simplified.",
     "theory": "I V IV in D major, the three primary chords. The solo flips them to V I, which shows how the V chord always wants to go home to I."
   },
@@ -598,6 +1138,57 @@
         "note": "Heavy palm-muted down-strokes, released on the big hits."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Unaccompanied group vocals, no guitar"
+      },
+      {
+        "part": "Riff",
+        "play": "Chorus",
+        "note": "Full band, loud"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Bass and drums lead; guitar stays sparse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "Bridge"
+      },
+      {
+        "part": "Bridge Ending",
+        "play": "Bridge Ending"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Heavy riff to the final chord"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Use A5 at fret 5 on string 6 so all four verse chords sit between frets 1 and 5. The verse is sparse and the chorus is a wall of down-strokes: practice both feels. The bridge is the same pattern moved to D.",
     "theory": "In A minor: i bVI bIII bVII. The bridge plays the same pattern starting on D: moving every chord up a fourth keeps the relationships, which is transposing in action."
   },
@@ -643,6 +1234,47 @@
         "note": "Palm-muted sixteenth-note chug; release the mute for accents."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Lead guitar riff over the chords, then the full band"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Tight palm-muted chug"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Release the mute"
+      },
+      {
+        "part": "Riff",
+        "play": "Intro",
+        "note": "Intro riff returns with wordless vocals"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Lead guitar break over the same chords"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus",
+        "note": "Final chorus, then the song stops hard"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Bb5 at fret 1 on string 5, Gb5 at fret 2 on string 6, Db5 at fret 4 on string 5, Ab5 at fret 4 on string 6. The sixteenth-note chug is the challenge: keep the picking hand loose and the palm right at the bridge. Practice at 70 bpm first.",
     "theory": "In Bb minor: i bVI bIII bVII, the same four chords as Self Esteem, just in a different key. Learn the pattern as Roman numerals and you know both songs."
   },
@@ -700,6 +1332,52 @@
         "note": "Loud, distorted down-strokes."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Clean guitar states the verse chords"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Quiet and clean"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Distortion on, same chords, much louder"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Straight back to quiet"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "Post-Chorus",
+        "note": "Stays loud; two chords back and forth"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "Drops to almost nothing, mostly bass and voice at first"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Post-Chorus",
+        "note": "Bridge returns, then ends on one ringing chord"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Eight chords, two per bar, all over the neck: the challenge is the changes. Map them out first: D5 fret 5 string 5, F#5 fret 2 string 6, B5 fret 2 string 5, G5 fret 3 string 6, Bb5 fret 1 string 5, C5 fret 3 string 5, A5 open string 5. Practice one bar at a time.",
     "theory": "In D: I V/vi vi IV bVI bVII V bVII. Bb and C are bVI and bVII, borrowed from D minor. F# major leads into B minor as its V. Power chords make all these chromatic roots easy to play."
   },
@@ -763,6 +1441,47 @@
         "note": "Big, open and loud."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Full band, loud"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Bass and drums lead; guitar pulls back"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Big, open distortion"
+      },
+      {
+        "part": "Riff",
+        "play": "Intro",
+        "note": "Intro riff returns"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Noisy lead guitar over the verse chords"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus",
+        "note": "Longest chorus; finishes loud with the full band"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The verse roots move in odd jumps, so learn them as positions on string 6: Bb at 6, Gb at 2, B at 7, A at 5, with Eb at fret 6 on string 5. The record's verse is quieter and the chorus is huge. Some chords are simplified to 5 chords.",
     "theory": "In Bb: the chorus is I vi. The verse uses bVI (Gb) and bII (Cb, played as B), roots outside the key. Because a power chord has no 3rd, it fits on any root, so grunge songs can move by any distance."
   },
@@ -813,6 +1532,50 @@
         "note": "Bouncy eighths; palm mute the verse lightly."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Almost no intro: voice and band start together"
+      },
+      {
+        "part": "Pre-Chorus 1",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Open up"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus 2",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "",
+        "note": "Heavy stop-and-start riff on chords not charted here"
+      },
+      {
+        "part": "Solo",
+        "play": "",
+        "note": "Short guitar solo; its chords are not charted here"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus",
+        "note": "Extended with a repeated tag, then a final chord"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Recorded tuned a half step down; chords are written as played shapes. A5 is open on string 5, F#5 at fret 2 on string 6, and D5, C#5 and E5 sit on string 5 near frets 4 to 7. In the pre-chorus the record changes D major to D minor; a power chord cannot show that, so try a full Dm there. Bar lengths are simplified.",
     "theory": "Sounding key Ab (played as A). Chorus I IV V with vi. The pre-chorus ends IV to iv, a minor iv borrowed from the minor key; it is the one spot where a power chord hides an important change."
   },
@@ -864,6 +1627,50 @@
         "note": "Chunky, accented hits; the chords are short and punchy."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Guitar riff alone, then the drums join"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Leave space between the hits"
+      },
+      {
+        "part": "Verse 1 Ending",
+        "play": "Verse Ending"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Verse 2 Ending",
+        "play": "Verse Ending"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Drums switch to a double-time feel"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "Back to the original groove"
+      },
+      {
+        "part": "Verse 3 Ending",
+        "play": "Verse Ending"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus",
+        "note": "Double-time feel again, driving to a hard stop"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "The famous figure is a D chord with a quick G in the middle of the bar. Keep D5 at fret 5 and play G5 and F5 on string 5 higher up so the whole song sits in one area. The record uses fuller chords and some color notes; power chords catch the feel. Chorus is simplified.",
     "theory": "D Mixolydian: I IV with bIII (F) and V (A). F is borrowed from D minor. Moving between D and G on neighboring string sets shows how a 4th up (D to G) is one string higher at the same fret."
   },
@@ -909,6 +1716,49 @@
         "note": "Feel the grouping 1-2-3, 1-2: three hits on A5, two on D5, three on E5, two on D5."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro and Verse",
+        "note": "Electric piano plays the riff, then the band joins"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Intro and Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Intro and Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Intro and Verse",
+        "note": "Lead guitar while the band keeps the loop"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Intro and Verse",
+        "note": "Singer famously comes in early, stops, then starts again"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus",
+        "note": "Loop runs to a final hit"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "One loop for the whole song, so it is the perfect first power-chord jam. Use open A5, D5 and E5 so nothing moves far. The loop is uneven: A5 gets a little longer than D5, then E5 longer than D5 again; count it with the record until the lopsided swing feels natural. Simplified from the record, which uses a minor E chord.",
     "theory": "I IV v IV in A. The record plays Em, the minor v, which comes from A Mixolydian. A power chord has no 3rd, so E5 stands in for Em without clashing."
   },
@@ -961,6 +1811,49 @@
         "note": "Palm-muted eighth-note chug on C5."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Muted sixteenth-note chug first, then the famous hits over it"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Steady chug on C5"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Open, ringing chords"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Intro",
+        "note": "Intro hits return and repeat until the fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The intro is all about silence between the hits: strike, then release finger pressure to choke the chord. C5 and Bb5 are on string 5 at frets 3 and 1, Ab5 on string 6 at fret 4. The record's chords are fuller; this is the standard power-chord version.",
     "theory": "In C minor: i bVII bVI, the Aeolian descent. The chorus starts on F (iv) and uses Eb (bIII), all from the natural minor scale."
   },
@@ -1007,6 +1900,52 @@
         "note": "All down-strokes, the Johnny Ramone way. Light palm mute."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Full band plays the verse chords"
+      },
+      {
+        "part": "Chant",
+        "play": "",
+        "note": "Drums and shouted chant; guitar rests"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Last Verse",
+        "play": "Verse"
+      },
+      {
+        "part": "Outro",
+        "play": "",
+        "note": "Drums and chant return, then the band ends on one hit"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Use A5 at fret 5 on string 6 and D5, E5 on string 5 at frets 5 and 7: one hand position for the whole verse. All down-strokes at this tempo builds stamina: start at 120, relax the wrist, and let the forearm do the work.",
     "theory": "I IV V in A major, the three-chord trick. The chorus adds B5 for the ii chord (B minor on the record); as a power chord it sounds the same. The I IV V shape lives in one spot on the neck."
   },
@@ -1052,6 +1991,46 @@
         "note": "Steady down-strokes, light palm mute."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Barely any intro; straight down-strokes from the start"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "One repeated note on lead guitar over the chords"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "After the key change: same shapes, two frets higher"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus",
+        "note": "Also two frets higher"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Stay two frets higher; wordless chant up to the last hit"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Three chords, one hand position: A5 at fret 5 and B5 at fret 7 on string 6, E5 at fret 7 on string 5. The only challenge is keeping eighth-note down-strokes even for the whole song. Bar lengths are simplified. Late in the song the record moves everything up a whole step: same shapes, two frets higher.",
     "theory": "I IV V in E major. The chorus starts on V (B) and resolves to I (E) again and again, which is the strongest pull in music."
   },
@@ -1092,6 +2071,51 @@
         "note": "Heavy, accented hits with space between; this song is about the groove."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Chorus",
+        "note": "Main riff with the full band"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Leave space between the hits"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Chorus",
+        "note": "Lead guitar over the main riff"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "Shorter verse that leads into the breakdown"
+      },
+      {
+        "part": "Breakdown",
+        "play": "",
+        "note": "Voices and drums carry a chorus; guitar rests"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus",
+        "note": "Guitars return; repeat the chorus to a final hit"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "E5 open, A5 open on string 5, B5 at fret 2 on string 5. Keep the hits big and leave space. In the chorus the record adds a quick single-note walk up from G to A; you can add it once the chords are solid. The verse is simplified.",
     "theory": "I IV V in E. The walk-up passes through G, a note from the E minor scale: the blues-rock habit of mixing major and minor."
   },
@@ -1137,6 +2161,44 @@
         "note": "Fast down-strokes; switch to down-up if needed."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Full band at full speed"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Break",
+        "play": "",
+        "note": "Middle break before the last verse; follow the record"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus",
+        "note": "Drives to a hard stop"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "All three chords fit near fret 7: B5 on string 6, E5 and F#5 on string 5 at frets 7 and 9. That keeps the changes tiny at this fast tempo. Practice at 140 first, then push up. Bar lengths are simplified.",
     "theory": "I IV V in B major, the three-chord trick again. Compare with Blitzkrieg Bop: the same Roman numerals and the same hand pattern, just moved to a different fret."
   },
@@ -1189,6 +2251,48 @@
         "note": "Full, open strumming."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Picked guitar with drums"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Picked single notes, not strums"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Full power chords"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Back to picking"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "Bridge",
+        "note": "Heavy instrumental section"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus",
+        "note": "Repeated, full volume"
+      },
+      {
+        "part": "Outro",
+        "play": "Bridge",
+        "note": "Instrumental, winding down to the end"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "On the record the verse guitar picks single notes over these chords; strumming them muted gives the same harmony. The chorus opens up into full power chords. Practice the move from B5 to E5 to F#5: same shape, sliding along string 5. Bar lengths are simplified.",
     "theory": "In B minor: i bVI bVII in the verse, adding iv and v in the chorus. Every chord comes straight from the B natural minor scale."
   },
@@ -1240,6 +2344,46 @@
         "note": "Bouncy eighths, accent the backbeat."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Drum fill and a short guitar lead-in on A5"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus 1",
+        "play": "Pre-Chorus",
+        "note": "Builds into the chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Group vocals"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus 2",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "note": "No guitar solo on the studio version"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Chorus repeats many times and fades"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Recorded tuned a half step down; chords are written as played shapes. Keep the verse and chorus around fret 5, then the pre-chorus jumps to F5 and G5 at frets 1 and 3 on string 6. Bar lengths are simplified.",
     "theory": "Sounding key Ab (played as A): I IV V, plus bVII (G) and bVI (F) borrowed from the minor key. The bVI to bVII climb into I is one of classic rock's favorite moves."
   },
@@ -1273,11 +2417,11 @@
     },
     "sections": [
       {
-        "name": "Verse",
+        "name": "Chorus",
         "prog": "| E5 B5 | E5 A5 | E5 B5 | E5 B5 | x2"
       },
       {
-        "name": "Chorus",
+        "name": "Verse",
         "prog": "| E5 | B5 | B5 | E5 | A5 | A5 | E5 | E5 | B5 | B5 | E5 | D#5 C#5 B5 |"
       },
       {
@@ -1293,6 +2437,55 @@
         "note": "Palm-muted down-strokes with muted scratches on the off-beats; big open hits on the chorus."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Drums alone"
+      },
+      {
+        "part": "Opening Chorus",
+        "play": "Chorus",
+        "note": "Title hook"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Ends with the walk-down"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Bridge",
+        "play": "Bridge",
+        "note": "Climbs from E5 up to F#5"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Chorus",
+        "note": "Lead guitar follows the title melody"
+      },
+      {
+        "part": "Bridge 2",
+        "play": "Bridge"
+      },
+      {
+        "part": "Outro Chorus",
+        "play": "Chorus",
+        "note": "Title hook repeats to the fade"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Heavy palm muting near the bridge gives the metal chug. The chorus ends with a three-chord walk down (D#5 C#5 B5): one shape sliding down string 5 by two frets each. The bridge creeps up chromatically from E5 to F#5. Simplified from the record.",
     "theory": "E major I IV V. The walk-down vii vi V and the bridge's bVII (D) borrowed from E Mixolydian. The chromatic E F F# climb only works because power chords fit on any fret."
   },
@@ -1337,6 +2530,44 @@
         "note": "Syncopated: the chord change lands on the 'and' of 2."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro and Chorus",
+        "note": "Guitar riff, then the band"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Intro and Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Intro and Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Lead guitar; keep the rhythm part steady"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Intro and Chorus",
+        "note": "Final chorus, then the closing chord"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Chords on string 5 at frets 0, 2 and 4 plus open E: tiny movements. The record's verse has a D# in the bass under B; play B5 and let the bass do it. Lock in with the drums on the accents. Bar lengths are simplified.",
     "theory": "I IV vi V in E major. The vi chord is C# minor on the record; as C#5 the 3rd is gone and it still works because the root carries the harmony."
   },
@@ -1388,6 +2619,46 @@
         "time": "4/4"
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Talk box hook over the C5 groove"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Palm-muted chug"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Open up"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "Bridge"
+      },
+      {
+        "part": "Solo",
+        "play": "Chorus",
+        "note": "Short lead guitar break"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus",
+        "note": "Repeated with extra vocals, then a hard stop"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "C5 and Eb5 sit on string 5 at frets 3 and 6; F5 and Ab5 on string 6 at frets 1 and 4; Bb5 on string 5 at fret 1. Keep the verse tight with palm muting and open up on the chorus. The record adds a quick passing chord at the end of the chorus; this version leaves it out.",
     "theory": "In C minor. The verse uses F major, the Dorian IV. The chorus is i bVI bIII bVII, the natural minor progression. Power chords make Dorian and Aeolian sound alike, since only the 3rds differ."
   },
@@ -1441,6 +2712,55 @@
         "note": "Big, accented hits."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Opening",
+        "play": "",
+        "note": "Group vocals sing the hook with no guitar"
+      },
+      {
+        "part": "Intro",
+        "play": "Chorus",
+        "note": "Band enters with lead guitar over the chorus chords"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Tight muted chug under the voice"
+      },
+      {
+        "part": "Pre-Chorus 1",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Big, accented hits"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus 2",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Chorus",
+        "note": "Lead guitar"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus",
+        "note": "Starts stripped down, then the full band; repeats to the fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The verse is all about a tight palm-muted C5 chug. The chorus moves C5 to Ab5 and Bb5: from string 5 fret 3 to string 6 fret 4 to string 5 fret 1. Practice that triangle until it is automatic. Bar lengths are simplified.",
     "theory": "In C minor: i bVI bVII, the classic rock cadence. The pre-chorus ends on G, the V; the record makes it major, borrowed from harmonic minor, but as G5 you only hear root and 5th."
   },
@@ -1481,6 +2801,53 @@
         "note": "Chunky and steady with accents on 1 and 3."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro and Verse",
+        "note": "Guitar groove, then piano joins"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Intro and Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Intro and Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Intro and Verse",
+        "note": "Lead guitar over the same loop"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Intro and Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Breakdown",
+        "play": "",
+        "note": "Voices and percussion; guitars mostly drop out"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Full band returns and jams on the loop to the end"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "C5 at fret 3 and Bb5 at fret 1 on string 5, F5 at fret 1 on string 6. The whole song is that loop, so focus on locking into the groove and muting the strings you are not playing. Sections are simplified.",
     "theory": "I bVII IV I in C. Bb is the bVII, borrowed from C minor. The bVII to IV to I move is the backbone of classic rock: each step goes down a fourth (or up a fifth)."
   },
@@ -1534,6 +2901,51 @@
         "note": "The verse is quiet; light single hits or just let the bass carry it."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Drums alone"
+      },
+      {
+        "part": "Riff",
+        "play": "Verse",
+        "note": "Clean, quiet guitar"
+      },
+      {
+        "part": "Hook 1",
+        "play": "Intro and Chorus",
+        "note": "Fuzz bass and distorted guitar explode with the shouted hook"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Quiet; bass and drums lead"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Intro and Chorus",
+        "note": "Loud again"
+      },
+      {
+        "part": "Chorus 1 Ending",
+        "play": "Chorus Ending"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Intro and Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus Ending",
+        "note": "Loud right up to an abrupt end"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "The fun of this one is the jump from quiet verse to the explosive chorus. Ab5, Bb5 and C5 are one shape on string 6 at frets 4, 6 and 8, climbing two frets at a time. Eb5 sits on string 5 at fret 6. Dig in hard on the chorus. Rhythm is simplified.",
     "theory": "In F minor: i bVII bIII iv v. All five chords come from the F natural minor scale. The ending lands on Db, the bVI.",
     "shapes": {
@@ -1606,6 +3018,66 @@
         "note": "Open, driving eighths."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Guitar riff, then the band"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Bouncy palm mute"
+      },
+      {
+        "part": "Pre-Chorus 1",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Open, driving chords"
+      },
+      {
+        "part": "Chorus 1 Ending",
+        "play": "Chorus Ending"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus 2",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Chorus 2 Ending",
+        "play": "Chorus Ending"
+      },
+      {
+        "part": "Bridge",
+        "play": "Bridge"
+      },
+      {
+        "part": "Solo",
+        "play": "Chorus",
+        "note": "Lead guitar"
+      },
+      {
+        "part": "Last Chorus",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus Ending",
+        "note": "Runs to a final chord"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Keep it all around frets 4 to 9: E5 and D5 on string 5, A5, G#5 and B5 on string 6. The verse is palm muted and bouncy; the chorus opens wide. Bar lengths are simplified.",
     "theory": "In E major: I iii IV in the verse. The chorus ending adds D, the bVII, borrowed from E Mixolydian. The bridge climbs I ii IV V."
   }

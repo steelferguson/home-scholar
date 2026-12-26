@@ -37,6 +37,39 @@
         "note": "Slow and relaxed. Let the chords ring."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Gentle strumming under wordless voices; shorter than a full verse"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Wordless voices return; keep the pattern steady and fade out"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Every section uses the same two four-bar lines, so once you have it, you have the whole song. The change from Am to G is the one to drill: keep your ring finger free and move it as a unit. At this slow tempo, count out loud so you do not rush the empty slots.",
     "theory": "I V ii, then I V IV in G. The two lines differ only in the last chord: ii (Am) feels like a question, IV (C) feels like a softer answer. Both lead back to I."
   },
@@ -81,6 +114,48 @@
         "note": "Bright straight eighths, lighter on the ups. Four strums per chord in the split bars."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Guitar sets the bright, driving strum"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Guitar solo; keep the rhythm part going underneath"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Repeat the chorus, then finish cleanly on D"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The tempo is fast, so the split bars give you only two beats per chord. Practice D to A to G slowly with one strum each, then add the pattern. Keep your third finger anchored as you move from G back to D if you use the 320033 G shape.",
     "theory": "I V IV I in D. Only the three primary chords of the key, which is why it sounds so solid. The chorus starts on IV (G), a classic way to make a chorus lift."
   },
@@ -131,6 +206,57 @@
         "note": "Light and lively; accent beat 2 and 4 a little."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Lead guitar plays the famous lick over these chords"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 2
+      },
+      {
+        "part": "Verse 1 ending",
+        "play": "Pre-Chorus",
+        "note": "Goes straight on into Verse 2"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 2
+      },
+      {
+        "part": "Verse 2 ending",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Hold the D7 bars, then settle into the sing-along part"
+      },
+      {
+        "part": "Break",
+        "play": "",
+        "note": "Strumming drops out while the bass takes a short solo"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 2
+      },
+      {
+        "part": "Verse 3 ending",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Repeat the sing-along part and fade out"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The famous intro is a melodic lick over G and C; strum the chords under it for now. Watch the pre-chorus, where Em arrives for one bar. The chorus is simplified here to its core chords. Move G to C with fingers 2 and 3 shifting together.",
     "theory": "I IV I V in G, then IV V I vi. Em is the relative minor (vi) of G and shares two of its three notes (G and B) with the G chord, which is why it slots in so smoothly."
   },
@@ -181,6 +307,48 @@
         "time": "4/4"
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "times": 2,
+        "note": "Bass line and light percussion alone; go around twice"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1,
+        "note": "Stay soft; the bass leads"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1,
+        "note": "Strings join and the sound grows"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Instrumental",
+        "play": "Verse",
+        "times": 1,
+        "note": "Strings carry the melody"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Same chords again; repeat and fade out"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The record is in A. Capo 2 with G-family shapes gets you there without the F#m barre. The bass line is the hook; you can pick root notes on beat 1 and strum the rest. Two bars per chord gives you time to change cleanly.",
     "theory": "The doo-wop progression I vi IV V. With capo 2 the shapes G Em C D sound as A F#m D E. Same Roman numerals, different key: that is exactly what a capo does."
   },
@@ -222,6 +390,49 @@
         "note": "Root note on 1 and 3, quick down-up after. Keep the hand loose for the country swing."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Guitar opens over the verse feel; shorter than a full verse"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Guitar solo; keep the bouncy strum going"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse",
+        "note": "Listen for the band changing key on the record; stay in G here"
+      },
+      {
+        "part": "Last verse",
+        "play": "Verse",
+        "note": "Starts slow, then snaps back to full speed; end on G"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "The record sounds in Bb; capo 3 with these G shapes matches it (without a capo you play it in G). Simplified to its main changes. The G to Em move is the easiest in guitar: keep it light and quick. In the chorus, the C to G to D cycle comes fast, so practice it as one gesture.",
     "theory": "I vi IV I, then V I. The chorus is IV I V I, the sound of country and rock and roll. Em (vi) shares two notes with G, so it feels like a shade of the home chord. With capo 3 the shapes sound as Bb Gm Eb F."
   },
@@ -262,6 +473,49 @@
         "note": "Bass note on 1 and 3, strum on 2 and 4. The Johnny Cash sound."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Trumpets play the signature line while the guitar holds G"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Trumpet fills answer the voice"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Trumpet break",
+        "play": "",
+        "note": "The intro trumpet line returns over G"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Chorus 4",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "",
+        "note": "Stay on G with the trumpets and voice; repeat and fade"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Simplified to the core changes. The quick C to G inside one bar is the challenge, so prepare it early. For the boom-chick, pick the root on beat 1 and the fifth (string 4 for G, D) on beat 3, strumming the high strings on 2 and 4.",
     "theory": "I IV I, I V I in G, with the chorus starting on V. Three chords, I IV V, carry the whole song."
   },
@@ -303,6 +557,50 @@
         "note": "Driving and urgent; the record has a fingerpicked part you can imitate later."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Fast fingerpicked guitar riff on Am"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "times": 1,
+        "note": "The song opens with the chorus"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Outro",
+        "play": "",
+        "note": "Stay on Am with the picking riff and fade out"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Capo on 4 and Am shapes sound in C# minor, the record's key. Verse and chorus share one progression, so the whole job is a clean Am to C to G. Keep the strumming hand steady: the urgency comes from even eighths.",
     "theory": "i III VII i, VII v i in A minor shapes. Natural minor uses the flat VII (G) instead of a leading tone, which gives the song its haunting, folky pull."
   },
@@ -347,6 +645,54 @@
         "time": "4/4"
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Fingerpicked guitar on G"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1,
+        "note": "Mostly guitar and voice"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Harmony voices enter"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1,
+        "note": "Fuller band"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "Bridge",
+        "times": 1,
+        "note": "Build through the last D bars into the chorus"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "",
+        "note": "Repeat the closing line over D and G, then end on G"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The record is in A; capo 2 with G shapes avoids the F#m barre. The chorus moves a chord every bar, so practice G to D to Em to C slowly first. The bridge sits on Em for a darker colour before the chorus returns. Simplified slightly.",
     "theory": "I vi V IV in the verse, I V vi IV in the chorus: the same four chords reordered. The bridge leans on vi (Em), the relative minor."
   },
@@ -388,6 +734,56 @@
         "note": "Bluegrass drive: keep the hand moving and accent beats 2 and 4."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Fiddle leads over the verse chords; half the charted length is fine"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "times": 1,
+        "note": "Group harmonies join"
+      },
+      {
+        "part": "Fiddle break 1",
+        "play": "Verse",
+        "note": "Instrumental; keep strumming"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Fiddle break 2",
+        "play": "Verse",
+        "note": "Instrumental; keep strumming"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 1,
+        "note": "Start quieter and build"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Everyone in; finish by letting a G chord ring"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "One progression for the whole song. Capo 2 matches the Old Crow recording in A. Watch the last two bars: C for two bars, not G. At full tempo, light strums and a loose wrist matter more than volume.",
     "theory": "I V vi IV, then I V IV in G shapes. The most played four chords in pop and country, here sounding as A E F#m D because of the capo."
   },
@@ -432,6 +828,52 @@
         "note": "In the D G bar, two beats each."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Guitar riff alone with the band; shorter than a full verse"
+      },
+      {
+        "part": "Opening chorus",
+        "play": "Chorus",
+        "note": "Lead voice with answering backing voices"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Instrumental",
+        "play": "Verse",
+        "note": "Guitars play a simple melody in place of the voice"
+      },
+      {
+        "part": "Build-up 1",
+        "play": "Build-up",
+        "note": "Voices stack one at a time; start soft and get louder"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "note": "Comes in hard after the build"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Repeat the closing calls at full volume"
+      },
+      {
+        "part": "Build-up 2",
+        "play": "Build-up",
+        "note": "Climb once more, then stop on one last D chord"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Three chords, one riff of a progression. The D to G change has only two beats, so anchor and keep your wrist moving. The build-up holds A while the vocals climb; strum it with growing volume.",
     "theory": "I IV V repeated in D. The V chord (A) is left hanging each time, which creates the restless energy. The build-up holds V for a long time and makes the return to I feel huge."
   },
@@ -477,6 +919,44 @@
         "note": "Heavy and steady. Dig in on the chorus."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Clean guitar first, then heavy distortion joins"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Drop back to a quiet, clean sound"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Loud and distorted; heavy downstrokes"
+      },
+      {
+        "part": "Interlude",
+        "play": "Intro",
+        "note": "Lead guitar line over the same chords"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Quiet again"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "note": "Loud again, longer than the first"
+      },
+      {
+        "part": "Solo and outro",
+        "play": "Intro",
+        "note": "Guitar solo over the same chords; repeat, then wind down to a stop"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The record uses Cmaj7 and D/F#; plain C and D work fine and this version uses them. One progression all song, so focus on dynamics: soft verses, loud choruses. The Em to C change is the one to clean up.",
     "theory": "i VI III VII in E minor, the same four chords as G major's vi IV I V. Starting on Em makes the familiar set sound dark."
   },
@@ -516,6 +996,48 @@
         "note": "Bass note on 1 and 3, strum on 2 and 4."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Band sets the groove on A and E; shorter than a full verse"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 2,
+        "note": "Go around twice"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "times": 2,
+        "note": "Go around twice"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 2,
+        "note": "Go around twice"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "times": 2,
+        "note": "Go around twice"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Guitar solo; keep the two-chord groove steady"
+      },
+      {
+        "part": "Last choruses",
+        "play": "Chorus",
+        "note": "Band thins out and then returns; repeat to the end and finish on A"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Two chords, so put all your attention on rhythm. For boom-chick on A, pick string 5 then string 4; on E, string 6 then string 5. Changing from A to E keeps your fingers in nearly the same area, so make it quick and quiet.",
     "theory": "Just I and V in A. Tonic and dominant are the two poles of every major key: V creates tension, I resolves it."
   },
@@ -556,6 +1078,51 @@
         "note": "Bright and steady; the record's harmonica sits on top."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Harmonica melody over G and C; shorter than a full verse"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1,
+        "note": "Band stops briefly near the end for the solo voice"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Bridge",
+        "play": "Bridge",
+        "times": 1
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Solo",
+        "play": "Bridge",
+        "note": "Harmonica solo over the bridge chords"
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse",
+        "times": 1,
+        "note": "Same stop near the end"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Harmonica over G and C; repeat and fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "G to C back and forth is the whole verse. Practice it with the 320033 G and x32010 C, fingers 2 and 3 moving as a pair. The bridge on D gives a lift; land on it cleanly.",
     "theory": "I IV in the verse, then the bridge goes V IV I. Opening a section on V is a simple way to raise tension before resolving home."
   },
@@ -596,6 +1163,40 @@
         "note": "Short, choked strums on beats 2 and 4 only. Release pressure right after to cut the sound."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Chorus",
+        "note": "Organ and guitar over A; short offbeat chops"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Same as Verse 1"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Keep repeating the chorus and fade out"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Reggae lives on the off-beat chop. Strum on 2 and 4 and mute right away by relaxing your fretting hand. Strum only the top three or four strings for a crisp sound. The chords are easy, so all the work is the feel.",
     "theory": "I IV V in A. The chorus lives on I and IV only; the verse adds V for movement and resolves V IV I."
   },
@@ -643,6 +1244,44 @@
         "time": "4/4"
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Fingerpicked acoustic guitar alone"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "The first singer, with guitar only"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "The second singer takes over; stay quiet"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Light drums and bass enter"
+      },
+      {
+        "part": "Interlude",
+        "play": "Chorus",
+        "note": "Both voices, winding down from the chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "",
+        "note": "Wordless vocal climb over chords not charted here; build to full volume"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Full band and both voices; slow down and let the last chord ring"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Simplified: the record uses Em7, D/F# and Am/G, and plain Em, D and Am do the job. Start the verses sparse and build: the song is one long crescendo. In the chorus the Am to D change comes every bar, so drill it; the G D bar is two beats each.",
     "theory": "Verse: vi V I, then IV I V in G. Chorus: ii V I V vi. Starting lines on vi and ii, the minor chords of the key, gives a searching feel to a major-key song and delays the home chord."
   },
@@ -688,6 +1327,50 @@
         "note": "Count 1 2 3 4 5 6 with a gentle lilt on 1 and 4."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "A brief G chord before the voice"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Soft arpeggios or light strums"
+      },
+      {
+        "part": "Pre-Chorus 1",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Drums and strings fill out the sound"
+      },
+      {
+        "part": "Pre-Chorus 2",
+        "play": "Pre-Chorus"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Chorus",
+        "note": "Guitar solo over the chorus chords"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Biggest point of the song, then slow down and end softly on G"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "A waltz-like 6/8 ballad. Feel two big beats per bar (on 1 and 4), each split in three. Capo 1 puts G shapes in Ab, the record's key. The verse and chorus use the same chords in a new order, so focus on smooth changes.",
     "theory": "I vi IV V in the verse, vi IV I V in the chorus. Starting the chorus on vi (Em) is a common pop trick: same chords, new emotional colour."
   },
@@ -729,6 +1412,45 @@
         "note": "Slap the strings on 2 and 4 for the chuck. Count it in half time."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Light offbeat strumming with muted hits"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "note": "Playful scat singing over the same four chords"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "Pull back a little"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Loose singing over the same loop; slow down and end on G"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Capo 4 with G shapes gives the record's B major. The muted chuck on beats 2 and 4 is the whole sound: lay the side of your strumming hand on the strings as you hit them. Practice the chuck on one chord until it is automatic.",
     "theory": "I V vi IV in G shapes, sounding B F# G#m E. Two bars per chord give it a slow, relaxed harmonic rhythm over a busy strum."
   },
@@ -769,6 +1491,54 @@
         "note": "Easy island bounce. Light on the ups."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Short instrumental lick in D before the voice"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Instrumental",
+        "play": "Verse",
+        "note": "Lead melody over part of the verse chords"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Repeat only the last line of the chorus, then the opening lick; end on D"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Long stretches on one chord leave lots of time to prepare the next change. The chorus moves faster: G to A is a whole step up and both are easy shapes, so slide your hand rather than lifting it far. Simplified slightly.",
     "theory": "I and V in the verse, then IV V I in the chorus. IV to V to I is the strongest cadence in a major key."
   },
@@ -813,6 +1583,54 @@
         "note": "Swaggering mid-tempo; hit beat 1 of each chord hard."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Piano riff with bass and drums"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "The howling part"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Guitar solo over the same loop"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse",
+        "note": "The groove stays level while the vocal gets looser"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Howls return over the loop; repeat and fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "One progression from start to finish, carried on the record by piano. On guitar, the challenge is staying in the groove for the whole song. D to C is the awkward change: lead with finger 3 to string 5, fret 3.",
     "theory": "I bVII IV in D. The C chord is not in D major; it is borrowed from D mixolydian, the same flat seven move as in many classic rock songs."
   },
@@ -854,6 +1672,51 @@
         "note": "Steady and driving; the record starts with piano on these chords."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Piano and guitar state the four chords; shorter than a full verse"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Hold back; light band"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Distorted guitars come in"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "Drop the volume again"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Instrumental",
+        "play": "Verse",
+        "note": "Break for piano and strings; simplified here to the main loop"
+      },
+      {
+        "part": "Last verse",
+        "play": "Verse"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Full volume, then finish on a held G"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "The same four bars all the way through. Use the 320033 G so your ring finger stays put going to D. Am to C is a one-finger move: only finger 3 shifts from string 3 to string 5.",
     "theory": "I V ii IV in G. Swapping vi for ii (Am) gives a softer, more open loop than the usual four-chord song."
   },
@@ -899,6 +1762,46 @@
         "note": "Soft and sparse; leave room for the voice."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "No real intro: the voice starts almost at once over soft guitar"
+      },
+      {
+        "part": "Verse 1 ending",
+        "play": "Verse Ending"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Drums and strings enter"
+      },
+      {
+        "part": "Verse 2 ending",
+        "play": "Verse Ending"
+      },
+      {
+        "part": "Middle",
+        "play": "Middle",
+        "note": "Voice repeats two words over drums; the band drops out, so play little or rest"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "Full band returns"
+      },
+      {
+        "part": "Verse 3 ending",
+        "play": "Verse Ending"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Repeat the Am, Em, G turnaround a few times and stop on Am"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Short song, mostly Am. The split bar Em to G is the move to practice, and the last line of each verse adds Dm, so practice Em to Dm too. The middle section holds Am while the vocal repeats a phrase; keep the strum soft and even. Simplified from the recording, which uses Em7 and Dm7.",
     "theory": "i v VII i in A minor, with iv (Dm) in the last line. Every chord comes from natural minor, and the minor v (Em) instead of a major V gives a bluesy, unresolved feel."
   },
@@ -939,6 +1842,52 @@
         "note": "Strong, open, anthemic strum."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Acoustic guitar with a light lead line; shorter than a full verse"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Relaxed and quiet"
+      },
+      {
+        "part": "Build 1",
+        "play": "Verse",
+        "note": "Same chords, growing louder toward the chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Full, open strumming"
+      },
+      {
+        "part": "Interlude",
+        "play": "Verse",
+        "note": "Wordless singing or lead guitar over the loop"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Build 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "note": "Repeat with looser singing"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Drops to a quiet return of the opening verse and ends on G"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The record is in A (A Bm D A). Capo 2 with G Am C G gets you there without the Bm barre. Two bars per chord, the same loop all song, so work on dynamics and a big chorus.",
     "theory": "I ii IV I. Moving from ii to IV and back home is gentle and hopeful. With capo 2 the shapes G Am C sound A Bm D."
   },
@@ -980,6 +1929,49 @@
         "note": "Loud and loose. Hit the downbeats hard."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Electric guitar riff; shorter than a full verse"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Open up the strumming"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo 1",
+        "play": "Verse",
+        "note": "Noisy lead guitar over the riff"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "More lead guitar over the main chords; end with a loud, ringing finish"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Full open chords played hard and fast. The D C pair comes in two beats each, so practice the change in rhythm. The chorus starts on G instead of Em: a small change with big impact.",
     "theory": "i VII VI in E minor. The descending Em D C line is classic rock's minor-key workhorse, and starting on G in the chorus shows how relative major and minor share chords."
   },
@@ -1025,6 +2017,37 @@
         "note": "Gentle folk strum; two beats per chord in the verse."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Heavy downstrokes, then harmonica takes the melody"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Harmonica break 1",
+        "play": "Intro",
+        "note": "Harmonica over the same chords"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Harmonica break 2",
+        "play": "Intro",
+        "note": "Harmonica over the same chords"
+      },
+      {
+        "part": "Outro",
+        "play": "Outro",
+        "note": "Harmony voices join; let the last chord ring"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The intro melody sits on top of Em; strum the chords for now and work it out by ear later. Simplified form (the recording uses Em7). The verse changes every two beats, so drill Em C D G as one loop. The outro rocks between Em and D.",
     "theory": "i VI VII III in E minor, which is vi IV V I in G. The song hovers between the two keys that share these notes."
   },
@@ -1069,6 +2092,48 @@
         "note": "Even down strokes on every eighth, quiet at first, louder each section."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Single picked notes, very quiet"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Keep it sparse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Still quiet the first time"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Drums and more guitars join"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "Keeps building"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "note": "Loudest point, with full strumming"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Everything drops away to quiet guitar and voice; end on A"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "The record's guitar is a steady eighth-note pulse, so all-down strokes fit. The challenge is control: keep the eighths even while building slowly from whisper to full. Simplified to the main three chords.",
     "theory": "I V IV in A. Same three chords as countless songs, made fresh by long chords and a slow build."
   },
@@ -1109,6 +2174,58 @@
         "note": "Driving eighths; let beat 1 ring a little."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Guitar riff with harmonica"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Lift the volume"
+      },
+      {
+        "part": "Solo 1",
+        "play": "Verse",
+        "note": "Lead guitar over the main riff"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo 2",
+        "play": "Verse",
+        "note": "Lead guitar again"
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Long guitar solo over the riff; fade out"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "The same loop all the way through, two beats per chord. G to D is the change to drill: fingers 2 and 3 travel together. Use the energy of the loop: steady eighths, and accent the start of each bar.",
     "theory": "i VII IV i in A. The D major chord (IV) in a minor key comes from A dorian, which gives the song its rootsy, slightly hopeful sound."
   },
@@ -1149,6 +2266,49 @@
         "time": "4/4"
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Strummed guitar over the opening chords; shorter than a full verse"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Harmony voices join"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Verse",
+        "note": "Slide guitar melody over the verse chords"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Last verse",
+        "play": "Verse",
+        "note": "Repeat the closing line and end on G"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Simplified to the main changes. The Em D G cell has quick changes, so practice it in a loop. The chorus slows down to one chord per bar, which is your chance to strum big and steady.",
     "theory": "vi V I in G for the verse, then IV I V in the chorus. Petty uses only diatonic chords; the strength comes from rhythm and placement."
   },
@@ -1189,6 +2349,42 @@
         "note": "Two beats per chord, hit hard."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Chorus",
+        "note": "One loose opening chord, then the riff"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Stop-and-start chords with gaps for the speaking voice"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Solo",
+        "play": "Chorus",
+        "note": "Ocarina solo over the riff"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Stops again, same as Verse 1"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Repeat the riff and fade out"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Three chords in a constant loop: A D E D. Practice the D to E change; both live near frets 1 and 2, so move as a unit. The verse breaks are simplified here; just keep the loop going.",
     "theory": "I IV V IV in A. The V chord falls back to IV instead of resolving straight home, which gives the riff its swagger."
   },
@@ -1229,6 +2425,51 @@
         "note": "Funky: the muted chuck on 2 and 4 is the snare drum. Feel it in half time."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Drums alone; tap the beat on muted strings"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Baritone sax and drums; keep strums short"
+      },
+      {
+        "part": "Pre-Chorus 1",
+        "play": "Verse",
+        "note": "Same chords, building"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-Chorus 2",
+        "play": "Verse",
+        "note": "Same chords, building"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "",
+        "note": "Spoken and chanted break over drums and claps; no chords"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Everyone in; finish with a clean stop"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "One progression for the whole song. At 160 bpm, feel the strum in big two-beat chunks. Am to C needs only one finger to move, and C to G is the change to master.",
     "theory": "ii IV I in G. Starting on ii keeps the loop from feeling settled until it reaches I, which keeps it bouncing forward."
   },
@@ -1271,6 +2512,37 @@
         "time": "3/4"
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Play only the last four bars to set the key and tempo"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1,
+        "note": "Soft and slow"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 1,
+        "note": "A little fuller"
+      },
+      {
+        "part": "Last verse",
+        "play": "Verse",
+        "times": 1,
+        "note": "Slow down over the final line and let the last G ring"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Your first waltz: count 1 2 3. The G7 is a G with one note added (F on string 1, fret 1) and pulls strongly to C. In this traditional hymn key is flexible; G suits most voices.",
     "theory": "I I7 IV I V I. Adding the seventh to I turns it into the V of IV, a little push into C. A first taste of secondary dominants."
   },
@@ -1311,6 +2583,45 @@
         "note": "Alternate bass: root on 1, another chord tone on 3."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Guitar plays the melody"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Harmony voices join"
+      },
+      {
+        "part": "Guitar break",
+        "play": "Verse",
+        "note": "Melody on the bass strings with light strums"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Slow slightly at the end and finish on G"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "A bluegrass and country jam standard. Verse and chorus use the same chords. Work on alternating bass: for G, string 6 then string 4; for C, string 5 then string 4; for D, string 4 then string 5.",
     "theory": "I IV I V I in G. The three primary chords of a major key carry the whole song, as in most folk and gospel music."
   },
@@ -1358,6 +2669,53 @@
         "time": "4/4"
       }
     ],
+    "roadmap": [
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1,
+        "note": "No intro: voice and acoustic guitar start together"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1,
+        "note": "Sea sound effects join"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "times": 1,
+        "note": "Group singing"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "Half length, with a brass band answering at the end"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Sound effects break",
+        "play": "Verse",
+        "note": "Ship noises and shouted voices over the verse chords"
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse",
+        "times": 1,
+        "note": "Backing voice echoes the lead"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Repeat with everyone and fade out"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The verse changes every two beats through five chords, which makes it great practice. Go slowly with quarter-note strums until every change is clean, then speed up. The chorus is just G and D.",
     "theory": "I V IV I, vi ii IV V in G. Uses five of the six common chords in the key, so it is a tour of the diatonic chords."
   },
@@ -1398,6 +2756,49 @@
         "note": "Driving eighths with a slight shuffle."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Galloping rhythm on A, driven by the snare drum"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Guitar solo",
+        "play": "Verse",
+        "note": "Lead guitar over the same kind of changes"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Piano solo",
+        "play": "Verse",
+        "note": "Electric piano takes the lead"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Band stops, restarts with spoken lines, then fades on the single version"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Simplified rhythm part. The quick G D in the chorus is the little flourish: slide from G down to D in two beats. Keep a tight, short strum so the bass and drums can drive.",
     "theory": "I IV I in A, with a bVII IV I tag (G D A). G is borrowed from A mixolydian, the most common borrowed chord in rock."
   },
@@ -1443,6 +2844,42 @@
         "time": "4/4"
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Synth strings and guitar pulse; no drums yet"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Voice enters over the quiet pulse"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "The dance beat kicks in"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Build",
+        "play": "Verse",
+        "note": "Chanted vocals over the same loop"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Full energy, then the beat drops away to finish"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "One loop the whole song. The guitar on the record plays steady eighths, so down strokes on every eighth fit the dance groove. Em to C is a two-finger move; keep finger 2 near string 4.",
     "theory": "I IV vi IV in G. Going to vi instead of V keeps it floating without a strong cadence, perfect for a dance loop."
   },
@@ -1485,6 +2922,43 @@
         "note": "Soft, one big strum per beat 1 is also fine."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Lead guitar plays the famous bent-note melody"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "The lead guitar melody may fill the gap before this verse"
+      },
+      {
+        "part": "Bridge",
+        "play": "Bridge",
+        "times": 1
+      },
+      {
+        "part": "Instrumental",
+        "play": "Verse",
+        "note": "The intro guitar melody returns"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "Repeat the closing line gently"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse",
+        "note": "Intro melody once more; slow down and end on G"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The intro and fills are a lead melody; strum the chords under them. D/F# is a D with your thumb or finger 1 on string 6 fret 2, making a walking bass G to F# to E. Simplified form.",
     "theory": "I V IV V in G. In the bridge, G D/F# Em walks the bass down step by step, the main use of slash chords."
   },
@@ -1525,6 +2999,43 @@
         "note": "Garage rock: loose, loud, and steady."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Guitar riff alone, then the band"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Keep it low while the voice half speaks"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Get louder as the group voices answer"
+      },
+      {
+        "part": "Instrumental",
+        "play": "Verse",
+        "note": "Lead guitar and organ over the riff"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Drop the volume again"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Keep the riff going at full energy to the end"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Three chords in one loop: E and D for two beats each, then a full bar of A. E to D is the awkward move because the shapes sit in different places; keep the strumming hand going and accept a quick open strum between them. Loose, raw garage-band feel.",
     "theory": "I bVII IV in E. D is borrowed from E mixolydian, and the bVII IV I motion became one of the defining sounds of 60s rock."
   }
