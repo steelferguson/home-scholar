@@ -133,13 +133,12 @@ function checkSongs(file, seen) {
     if ((s.tips || '').length > 420) E('tips too long'); if ((s.theory || '').length > 320) E('theory too long');
     if (s.category === 'riff' && !(s.riff || '').trim()) E('riff songs need a riff description');
     if (s.riff && s.riff.length > 420) E('riff too long');
-    if (s.roadmap === undefined) return;
-    if (!Array.isArray(s.roadmap) || s.roadmap.length < 3 || s.roadmap.length > 16) return E('roadmap needs 3 to 16 steps');
+    if (!Array.isArray(s.roadmap) || s.roadmap.length < 3 || s.roadmap.length > 16 || s.roadmap.some(st => !st || typeof st !== 'object')) return E('roadmap is required: 3 to 16 steps');
     if (typeof s.roadmapSure !== 'boolean') E('roadmapSure must be true or false');
     const names = s.sections.map(sec => sec.name), played = new Set();
     s.roadmap.forEach((st, i) => {
       const at = `roadmap step ${i + 1}`;
-      if (typeof st.part !== 'string' || !st.part.trim() || st.part.length > 30) E(`${at}: part is a label of at most 30 characters`);
+      if (typeof st.part !== 'string' || !st.part.trim() || st.part.length > 30 || /["“”‘’]/.test(st.part)) E(`${at}: part is a label of at most 30 characters`);
       if (typeof st.play !== 'string' || (st.play && !names.includes(st.play))) E(`${at}: play must be a section name of this song, or ""`);
       if (st.play) played.add(st.play); else if (!st.note) E(`${at}: a step with no section to play needs a note`);
       if (st.times !== undefined && !(Number.isInteger(st.times) && st.times >= 1 && st.times <= 16)) E(`${at}: times 1-16`);

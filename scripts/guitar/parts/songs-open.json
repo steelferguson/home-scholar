@@ -2384,7 +2384,7 @@
         "note": "Repeat the riff and fade out"
       }
     ],
-    "roadmapSure": true,
+    "roadmapSure": false,
     "tips": "Three chords in a constant loop: A D E D. Practice the D to E change; both live near frets 1 and 2, so move as a unit. The verse breaks are simplified here; just keep the loop going.",
     "theory": "I IV V IV in A. The V chord falls back to IV instead of resolving straight home, which gives the riff its swagger."
   },

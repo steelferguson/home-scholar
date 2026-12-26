@@ -151,7 +151,7 @@ Rules:
 - `roadmap`: 3 to 16 steps. `part` is what the listener would call it (Intro, Verse 1, Solo, Outro), at most
   30 characters. `play` is the exact `name` of the section whose bars are played there (an intro over the verse
   chords has `play: "Verse"`), or `""` when nothing charted is played (a drum break), and then `note` says what
-  happens. `times` (optional) is how many times through that section as charted, counting its own `x2`. `note`
+  happens. `times` (optional) is how many times the whole section is played as charted: a section charted `x2` with `times` 2 is four passes of its bars. `note`
   (optional, at most 90 characters) is a cue for the player: who plays, what changes, how it ends. Never quote
   or paraphrase lyrics, and use no quotation marks. Every section must be played at least once. Set
   `roadmapSure` to false rather than guess when you do not remember the order or the counts well.
