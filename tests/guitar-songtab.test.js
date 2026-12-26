@@ -32,6 +32,8 @@ test('a bar shows the chord shape on each strum, over the count and the strum di
 test('two chords share a bar half and half, and a chord that starts on a rest still gets a strum', () => {
   const lines = tab(song('D . . . D . . .', '| A5 G5 | F#5 F5 E5 |')).text.split('\n')
   assert.equal(lines[0], '  A5      G5       F#5     F5  E5')
+  // A second chord the pattern already strums keeps the pattern as written.
+  assert.equal(tab(song('D . D U . U D U', '| G C |')).text.split('\n')[8], '   ↓   ↓ ↑   ↑ ↓ ↑')
   assert.equal(lines[6], 'E|---------3------|-2-------1---0--|')
   assert.equal(lines[8], '   ↓       ↓        ↓       ↓   ↓')
   assert.equal(tab(song('D . . . D . . .', '| A5 G5 | F#5 F5 E5 |')).guessed, true)
@@ -58,13 +60,28 @@ test('frets above 9 widen the columns, and a section uses the pattern named afte
   assert.equal(lines[4], 'D|-9-----9----|')
 })
 
+test('chord names never run together, and a waltz bar changes on beat 3', () => {
+  const t = tab(song('D . D U . U D U', '| D D6 Dmaj7 | D D6 Dmaj7 |'))
+  assert.deepEqual(t.text.split('\n')[0].trim().split(/\s+/), ['D', 'D6', 'Dmaj7', 'D', 'D6', 'Dmaj7'])
+  const waltz = tab(song('D . D U D U', '| C Em |', { time: '3/4' }))
+  assert.equal(waltz.text.split('\n')[0], '  C       Em')
+  assert.equal(waltz.text.split('\n')[6], 'E|---------0--|')
+  assert.equal(waltz.guessed, true)
+  assert.equal(tab(song('D . D .', '| % | G % |')).text.split('\n')[0].trim(), 'N.C.     G')
+})
+
 test('every section of every song draws, with a shape for every chord and even staves', () => {
   for (const s of songs) for (const sec of s.sections) {
     const t = songTab(s, sec)
+    const all = []
+    sec.prog.replace(/\s+x\d+\s*$/, '').split('|').map(b => b.trim()).filter(Boolean).forEach(b => all.push(b === '%' ? all[all.length - 1] : b.split(/\s+/)))
     assert.deepEqual([...t.missing], [], `${s.id} ${sec.name}`)
     for (const row of t.text.split('\n\n')) {
       const staff = row.split('\n').filter(l => /^[eBGDAE]\|/.test(l))
       assert.equal(staff.length, 6, `${s.id} ${sec.name}`)
+      const inRow = staff[0].split('|').length - 2, times = +(/Play this line (\d+) times/.exec(row) || [0, 1])[1]
+      assert.deepEqual(row.split('\n').find(l => !/Play this line/.test(l)).trim().split(/\s+/), all.slice(0, inRow).flat(), `${s.id} ${sec.name} chord names`)
+      all.splice(0, inRow * times)
       assert.equal(new Set(staff.map(l => l.length)).size, 1, `${s.id} ${sec.name}`)
       assert.ok(/\d/.test(row.replace(/^.*\n/, '')) || /N\.C\./.test(row), `${s.id} ${sec.name} has notes`)
     }
