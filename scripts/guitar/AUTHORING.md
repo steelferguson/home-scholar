@@ -129,6 +129,13 @@ standard, widely played arrangement. Popular, well-known songs only.
   "strum": [
     {"name": "Main", "pattern": "D . D U . U D U", "time": "4/4", "note": "Optional one-line tip"}
   ],
+  "roadmap": [                             // the whole song, start to finish, in order
+    {"part": "Intro", "play": "Verse", "times": 1, "note": "Guitar alone"},
+    {"part": "Verse 1", "play": "Verse", "times": 2},
+    {"part": "Chorus", "play": "Chorus"},
+    {"part": "Outro", "play": "Chorus", "note": "Repeat and fade"}
+  ],
+  "roadmapSure": true,                     // false when you are not sure of the order or the repeat counts
   "riff": "Riff songs only: describe in words how the riff is built (strings, position, scale, technique). No tab.",
   "tips": "Two or three sentences on what makes it tricky and how to practice it.",
   "theory": "One or two sentences: the progression in Roman numerals and what concept it shows."
@@ -141,6 +148,13 @@ Rules:
   Every chord token must appear in `chords`, and every chord in `chords` must be used.
 - Give the real song form in 2-5 sections (Intro, Verse, Pre-Chorus, Chorus, Bridge...). Simplify sensibly;
   say so in tips when you have simplified.
+- `roadmap`: 3 to 16 steps. `part` is what the listener would call it (Intro, Verse 1, Solo, Outro), at most
+  30 characters. `play` is the exact `name` of the section whose bars are played there (an intro over the verse
+  chords has `play: "Verse"`), or `""` when nothing charted is played (a drum break), and then `note` says what
+  happens. `times` (optional) is how many times through that section as charted, counting its own `x2`. `note`
+  (optional, at most 90 characters) is a cue for the player: who plays, what changes, how it ends. Never quote
+  or paraphrase lyrics, and use no quotation marks. Every section must be played at least once. Set
+  `roadmapSure` to false rather than guess when you do not remember the order or the counts well.
 - `strum`: 1 or 2 patterns that fit the feel of the record, using the token rules above.
 - `tips` max 400 characters, `theory` max 300, `riff` max 400.
 - No lyrics, no melody tab, no riff tab.

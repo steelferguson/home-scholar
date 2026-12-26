@@ -48,6 +48,61 @@
       }
     ],
     "riff": "Two-note shapes in parallel fourths on strings 4 and 3, from the open strings up to fret 6. Every note comes from the G minor blues scale: G, Bb, C and the blue note Db, which gives the riff its sour little twist. Pluck both strings together, keep each pair short and punchy, and count the rests out loud. The gaps are half of the riff.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro riff",
+        "note": "Guitar alone, then drums, organ and bass join one layer at a time"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Riff",
+        "play": "Intro riff",
+        "note": "Back to the main riff"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Riff",
+        "play": "Intro riff"
+      },
+      {
+        "part": "Guitar solo",
+        "play": "Verse",
+        "note": "Stay on the G groove; the chords move more near the end than charted"
+      },
+      {
+        "part": "Riff",
+        "play": "Intro riff"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Intro riff",
+        "note": "Riff again, then the organ takes over as the band fades out"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Learn the riff by ear first: it moves in three short phrases, and the second phrase adds the blue note. Then lock in the verse chug with a palm mute. The verse is simplified to a G5 vamp with an F5 push; the organ and bass fill in the rest.",
     "theory": "Verse: i and bVII in G minor. Chorus: iv, bVI, i (C5, Ab5, G5). Power chords have no third, so they sit happily under a blues-scale riff that mixes minor and blue notes."
   },
@@ -93,6 +148,48 @@
       }
     ],
     "riff": "A single-note line played entirely on string 5, roughly frets 2 to 10, so you slide your whole hand along one string. Notes come from E natural minor: it starts on E, jumps up to G, falls back through E and D, then steps down to C and B. Use one finger and slide between notes, or keep it simple with fingers 1 and 3. Even, heavy picking, no palm mute.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse (riff on one string)",
+        "note": "Riff alone, low and quiet, then the drums"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse (riff on one string)",
+        "note": "Keep the riff low; a short rising build on two other chords ends it"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus (riff as power chords)",
+        "note": "No singing: loud, distorted power chords"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse (riff on one string)",
+        "note": "Drop straight back to the quiet riff; same build at the end"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus (riff as power chords)"
+      },
+      {
+        "part": "Slide solo",
+        "play": "Slide solo",
+        "note": "Slide guitar over the same riff"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse (riff on one string)",
+        "note": "Quiet again, then the last build"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus (riff as power chords)",
+        "note": "Loud riff one last time, then a hard stop"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Keep it on one string; that is the whole sound. In the chorus, play the same line as power chords with roots on strings 5 and 6. The song builds by layering, so practise switching from single notes to power chords without losing time. Count the long notes; the riff is mostly about where the gaps fall.",
     "theory": "The riff outlines i, bVI and V in E minor (E, C, B). B is the fifth note of E minor, the dominant, which is why the last note pulls so hard back to E."
   },
@@ -141,6 +238,50 @@
       }
     ],
     "riff": "The intro is a tense octave figure that clashes a tritone against the bass. Then the main riff stabs the E7#9 chord (the Hendrix chord, root on string 5 at fret 7 with the open low E underneath) and slides power chords G5 to A5 up on strings 6 and 5. The fills come from E minor pentatonic, in open position or the same box at fret 12, with bends and vibrato.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Clashing two-note opening, then the lead riff, then the main chords"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Tag",
+        "play": "Tag",
+        "note": "Short chord break with stops"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Solo",
+        "play": "",
+        "note": "Guitar solo with an octave effect; not charted here"
+      },
+      {
+        "part": "Intro riff returns",
+        "play": "Intro",
+        "note": "The lead riff comes back before the last verse"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Tag",
+        "play": "Tag"
+      },
+      {
+        "part": "Outro",
+        "play": "",
+        "note": "Wild high lead guitar over the band until the fade"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Master the E7#9 grip alone first: fingers on strings 5, 4, 3 and 2 around fret 7, string 1 muted. Then practice the slide from G5 to A5 in time. The arrangement is simplified; the solo sits over E7#9.",
     "theory": "I, bIII, IV in E (E, G, A). The #9 in E7#9 is the minor third sitting on top of a major chord: major and minor at once, which is the blues in a single grip."
   },
@@ -188,6 +329,37 @@
       }
     ],
     "riff": "The intro lick is a descending single-note line in E minor pentatonic, open position, on strings 6 to 4, with hammer-ons and pull-offs, landing on the open low E. Between the chords Hendrix adds little bass walk-ups and thumb-fretted bass notes. Listen for the line, then hunt for it inside the open E minor pentatonic box.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro lick",
+        "note": "Guitar alone, then the band joins"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Backing voices behind the chords"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Solo",
+        "play": "Solo"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "The bass and guitar walk up together between lines"
+      },
+      {
+        "part": "Verse 4 and outro",
+        "play": "Verse",
+        "note": "Same chord cycle, with lead fills until the fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Each chord gets two beats, so the changes come fast. Practice C to G to D to A as one smooth chain, then add the E bar. Once it flows, try walking the bass note up into each new chord.",
     "theory": "C G D A E is a chain of fifths: each chord sits a fifth above the one before. In E that is bVI, bIII, bVII, IV, I, a rock favourite that borrows chords from E minor to land on E major."
   },
@@ -242,6 +414,44 @@
       }
     ],
     "riff": "The intro lick lives in open position, E minor pentatonic (the same notes as G major pentatonic). It is built from hammer-ons off open strings and small bends on strings 3 and 2, slotted between strummed Em7 and G chords. Strum, play a short lick, strum again. Use the open-position box and your ear to find each phrase.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Thin, radio-like 12-string guitar alone"
+      },
+      {
+        "part": "Intro solo",
+        "play": "Intro",
+        "note": "A second acoustic guitar plays lead over the same chords"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Voice enters, with light backing"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Full band joins"
+      },
+      {
+        "part": "Interlude",
+        "play": "Interlude",
+        "note": "Acoustic lead over the intro chords"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "The fullest verse"
+      },
+      {
+        "part": "Outro",
+        "play": "Interlude",
+        "note": "Lead guitar and wordless voice, fading into wind noise"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Keep fingers 3 and 4 planted on strings 2 and 1 at fret 3 for Em7, G and A7sus4; only the bass fingers move. That anchor is the secret to the smooth sound. D/F# uses the thumb or finger 1 on the low string.",
     "theory": "Verse: IV, V, ii, I in G (C, D/F#, Am/E, G). Slash chords keep the bass line stepping smoothly. A7sus4 is II7 with a suspension, a borrowed colour that leans toward D."
   },
@@ -284,6 +494,54 @@
       }
     ],
     "riff": "An eight-note picked pattern on strings 4 to 1, high up around frets 12 to 15. The top notes stay much the same while the first note moves to follow the chords D, C and G. Strict alternate picking, string skipping, every note ringing. It sounds like an arpeggio, so think of it as broken chord tones rather than a scale run.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro and verse",
+        "note": "Lead guitar alone, then the band joins"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Intro and verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Riff",
+        "play": "Intro and verse",
+        "note": "The intro figure returns"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Intro and verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "First solo",
+        "play": "Intro and verse",
+        "note": "Short melodic solo over the verse chords"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Main solo",
+        "play": "",
+        "note": "Long solo in E minor over new chords, not charted here"
+      },
+      {
+        "part": "Outro",
+        "play": "",
+        "note": "Breakdown on new chords that builds up, then a slow final chord"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "This is a picking exercise disguised as a hit. Play the pattern at half speed with a metronome until the string skips feel automatic, then add 5 bpm a day. Keep the picking hand small and close to the strings.",
     "theory": "D Mixolydian: I, bVII, IV (D, C, G). The C chord is the flattened seventh borrowed from D minor. Chorus: V, bVII, I."
   },
@@ -329,6 +587,52 @@
       }
     ],
     "riff": "The intro is built from double stops: two notes on strings 2 and 3 (and 1 and 2) played together, bent and repeated, in the Bb minor pentatonic box at fret 6 and the shape just above it. It is fast, sliding and bluesy. Start with one double stop on strings 2 and 3, bend the lower note, and copy the rhythm of the record.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro (guitar, then band)",
+        "note": "Guitar alone for four bars, then the band fills out a full 12 bars"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse (12-bar)",
+        "times": 1
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus (12-bar)",
+        "times": 1,
+        "note": "Lead fills answer each sung line"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse (12-bar)",
+        "times": 1
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus (12-bar)",
+        "times": 1
+      },
+      {
+        "part": "Guitar solo",
+        "play": "Verse (12-bar)",
+        "times": 2,
+        "note": "Two 12-bar rounds, with stops at the start"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse (12-bar)",
+        "times": 1
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus (12-bar)",
+        "times": 1,
+        "note": "Ends on the home chord with a quick finish"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The rhythm part is the classic boogie: power chord with the pinky reaching two frets up on the higher string, back and forth on every beat. Build stamina at 120 bpm before the record tempo. The 12-bar is shown in its standard form; Chuck varies bars 9 and 10.",
     "theory": "A 12-bar blues in Bb: four bars of I, two of IV, two of I, then V, IV, I, and V to turn around. The minor pentatonic double stops work over major chords because the flat third rubbing against the major third is the core blues sound."
   },
@@ -370,6 +674,49 @@
       }
     ],
     "riff": "The unaccompanied intro is Chuck Berry double stops on strings 1 and 2 and on 2 and 3, in the D minor pentatonic box at fret 10, with slides and quick bends. Same vocabulary as Johnny B. Goode, a different key. Find the root D on string 2 at fret 15 and string 4 at fret 12, and build the box around them.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro (guitar alone)",
+        "note": "Guitar alone, then the band joins"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse (12-bar)",
+        "times": 1
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse (12-bar)",
+        "times": 1
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse (12-bar)",
+        "times": 1
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse (12-bar)",
+        "times": 1
+      },
+      {
+        "part": "Guitar solo",
+        "play": "Verse (12-bar)",
+        "note": "Double-stop lead over the 12-bar form"
+      },
+      {
+        "part": "Verse 5",
+        "play": "Verse (12-bar)",
+        "times": 1
+      },
+      {
+        "part": "Last verse",
+        "play": "Verse (12-bar)",
+        "note": "Title line repeats, then a quick ending on the home chord"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Learn this after Johnny B. Goode and notice how the same licks move to a new key: the box shifts up four frets, from fret 6 for Bb to fret 10 for D. That is the whole point of moveable shapes. Keep the boogie light and fast.",
     "theory": "Standard 12-bar blues in D: I (D), IV (G), V (A). Moving the Johnny B. Goode licks from fret 6 to fret 10 transposes them from Bb to D, because four frets is four half steps."
   },
@@ -411,6 +758,46 @@
       }
     ],
     "riff": "A Texas shuffle built around the open low E. The bass notes on strings 6 and 5 walk through E minor pentatonic in open position, while the top strings get short chord stabs and muted percussive hits. Lots of string raking and hammer-ons from the flat third to the major third. Heavy attack, loose wrist.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Guitar leads in, then the full band shuffle"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse (12-bar shuffle)",
+        "times": 1
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse (12-bar shuffle)",
+        "times": 1
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse (12-bar shuffle)",
+        "times": 1,
+        "note": "The band plays stops under the first bars"
+      },
+      {
+        "part": "Guitar solo",
+        "play": "Verse (12-bar shuffle)",
+        "note": "Keep the shuffle going under the lead"
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse (12-bar shuffle)",
+        "times": 1,
+        "note": "Stops again under the first bars"
+      },
+      {
+        "part": "Outro",
+        "play": "Verse (12-bar shuffle)",
+        "note": "Last 12-bar round with a classic blues ending"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Split it in two: first play only the low-string shuffle with your thumb or pick, then add the chord stabs on beats 2 and 4. Over A and B the same idea moves to strings 5 and 4. Heavy strings and a heavy hand are part of the sound; take breaks.",
     "theory": "A 12-bar blues in E: I, IV, V (E, A, B). The E minor pentatonic riff works over major chords because the blue flat third rubbing against the major third is the core sound of blues."
   },
@@ -453,6 +840,45 @@
       }
     ],
     "riff": "B.B.'s fills come from B minor pentatonic, box 1 at fret 7, mostly on strings 1 to 3. Few notes, each one bent up to pitch and held with his wide, fast vibrato. Target the root B on string 1 at fret 7 and the bend on string 2 at fret 10. Play one phrase, then leave a bar of silence like he does.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Lead guitar over the groove; the record may run longer here"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse (12-bar minor blues)",
+        "times": 1
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse (12-bar minor blues)",
+        "times": 1,
+        "note": "Strings begin to fill in"
+      },
+      {
+        "part": "Guitar solo",
+        "play": "Verse (12-bar minor blues)",
+        "note": "Lead guitar over the same 12 bars"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse (12-bar minor blues)",
+        "times": 1
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse (12-bar minor blues)",
+        "times": 1
+      },
+      {
+        "part": "Outro",
+        "play": "Intro",
+        "note": "Stay on the home chord while lead guitar and strings fade out"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Learn the chords as barre shapes: Bm A-shape at fret 2, Em open, G open or E-shape at 3, F#7 E-shape at fret 2. Then work on vibrato over a looped Bm; it matters more than speed here.",
     "theory": "A minor 12-bar blues: i (Bm), iv (Em), bVI (G), V7 (F#7). The F#7 comes from B harmonic minor and pulls hard back to Bm. Over F#7, B minor pentatonic's A clashes with the chord's A#, so lean on F# and C# there."
   },
@@ -498,6 +924,55 @@
       }
     ],
     "riff": "A rolling low-string riff built on the open A string, using the A blues scale in open position on strings 5 and 4. It leans on the flat third to major third move (a hammer-on) that blues guitarists love. The solos are in A minor pentatonic, box 1 at fret 5. Find the riff by ear around the open A, then move the same idea to D and E.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro riff",
+        "note": "Riff with the full band"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse (12-bar)",
+        "times": 1
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse (12-bar)",
+        "times": 1
+      },
+      {
+        "part": "Riff break",
+        "play": "Verse (12-bar)",
+        "note": "One round of the riff with no singing"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse (12-bar)",
+        "times": 1
+      },
+      {
+        "part": "First solo",
+        "play": "Solo (12-bar)",
+        "note": "Several rounds of the 12-bar form"
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse (12-bar)",
+        "times": 1
+      },
+      {
+        "part": "Second solo",
+        "play": "Solo (12-bar)",
+        "note": "Longer and higher than the first"
+      },
+      {
+        "part": "Last verse",
+        "play": "Verse (12-bar)",
+        "times": 1,
+        "note": "Slows into a big final chord"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Practise the riff alone until it swings, then shift it: over D the same shape starts on the open D string, over E on the open low E. Clapton's solos are fast; learn a few box 1 phrases at fret 5 slowly first.",
     "theory": "12-bar blues in A: I (A), IV (D), V (E). Open-string keys like A, D and E let the riff hang off an open bass string, which is why so many blues riffs live in those keys."
   },
@@ -540,6 +1015,39 @@
       }
     ],
     "riff": "Santana's lines sit in D minor around frets 10 to 13: D minor pentatonic box 1 at fret 10, with notes from D natural minor added for a singing, melodic sound. Long sustained notes, slow bends, heavy vibrato, and a few quick runs. Hum each phrase, then find it inside the box.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro vamp",
+        "note": "Organ and percussion, then lead guitar over the vamp"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Guitar solo",
+        "play": "Verse",
+        "note": "Solo over the verse chords"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Outro",
+        "play": "",
+        "note": "The album cut speeds up into Gypsy Queen, a separate jam"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Use the Am at fret 5 (E shape) and Gm at fret 3 (E shape) or open Dm and Am if barres are still new. The lead is about tone and patience: fewer notes, each bent and held.",
     "theory": "i, v, iv, V7 in D minor. The minor v (Am) comes from natural minor; the A7 at the end comes from harmonic minor and its C# pulls back to D."
   },
@@ -588,6 +1096,63 @@
       }
     ],
     "riff": "A busy single-note riff in open position on strings 6 to 4. It mixes E minor pentatonic with the notes of the E7 chord: the flat third hammered up to the major third, then a climb to the octave and back down. The same riff moves up to A for the second part of the verse, starting on the open A string.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro riff",
+        "note": "Guitar riff alone, then bass, second guitar and drums"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Riff",
+        "play": "Intro riff"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Break",
+        "play": "",
+        "note": "Long climb over a held B chord with guitar solo and rising voices"
+      },
+      {
+        "part": "Riff",
+        "play": "Intro riff",
+        "note": "Main riff returns"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Outro",
+        "play": "Intro riff",
+        "note": "Riff with vocals over it, repeat and fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "F#7, G#7 and C#7 are barre chords: E7 shape at frets 2 and 4, A7 shape at fret 4. The A7 G#7 move is one fret down, same shape. Practise the chorus changes as a block, then add the riff.",
     "theory": "The verse is a 12-bar style I7 to IV7 in E. The chorus walks round secondary dominants: F#7 (II7, V of V), then A7 slips down a fret to G#7, the V of C#7, and B7 is the V7 that drops back to E."
   },
@@ -638,6 +1203,52 @@
       }
     ],
     "riff": "A single-note riff on the low strings, 6 to 4, in open position, built around the open low E. It climbs with a mix of open strings and notes at frets 2 to 4 from the E major pentatonic sound, and repeats with the drums. Picked with firm down strokes; double it an octave higher on strings 4 to 2 later for the full sound.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro riff",
+        "note": "Drums, then the riff builds as instruments join"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Riff",
+        "play": "Intro riff"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Riff",
+        "play": "Intro riff"
+      },
+      {
+        "part": "Bridge",
+        "play": "Bridge",
+        "note": "The bridge continues into a second part, simplified out of this chart"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Breakdown",
+        "play": "Intro riff",
+        "note": "The band pulls back, then the riff builds again"
+      },
+      {
+        "part": "Outro",
+        "play": "Intro riff",
+        "note": "Ends together on a big A chord"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The verse needs F#m, so use the Em-shape barre at fret 2 or a three-string version on strings 4 to 2. The bridge moves to C major for a moment; play it as open chords. The arrangement is simplified to its three main parts.",
     "theory": "Verse: I, vi, IV, V in A. The riff sits on E, the V chord, so it builds tension before the verse lands on A. The bridge shifts to C: ii, V7, I, vi in a new key, then back."
   },
@@ -685,6 +1296,43 @@
       }
     ],
     "riff": "The groove riff (organ and bass on the record) is a syncopated two-chord figure that you can play as Am7 and D9 stabs. Santana's lead is in A Dorian: A minor pentatonic box 1 at fret 5 plus the F#, which is the note that makes it sound sunny instead of sad. Long notes, bends, and short repeated phrases.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Organ and bass set the groove, with percussion"
+      },
+      {
+        "part": "Guitar melody",
+        "play": "Intro",
+        "note": "Lead guitar states the theme"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "Group vocals"
+      },
+      {
+        "part": "Guitar solo",
+        "play": "Solo"
+      },
+      {
+        "part": "Organ solo",
+        "play": "Solo",
+        "note": "Keep the same two-chord groove steady"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Vocals return"
+      },
+      {
+        "part": "Outro",
+        "play": "Solo",
+        "note": "Lead guitar again, then a unison ending"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Play Am7 as an E-shape barre at fret 5 and D9 as x5455x so your hand barely moves; mute between hits. Open Am7 (x02010) works for practice. For the lead, loop the two chords and improvise in box 1 with the F# added.",
     "theory": "i7 to IV9 in A Dorian. A major IV chord (D) inside a minor key is the fingerprint of the Dorian mode; its F# is the raised sixth of A minor."
   },
@@ -739,6 +1387,41 @@
       }
     ],
     "riff": "The famous solos are in B minor pentatonic, built mostly from box 1 at fret 7 and the same box an octave up at fret 19, with Gilmour's slow, wide bends that rise a whole step or more and hang there. Melody first: sing a phrase, find it in the box, bend into the target note slowly. Speed is not the point.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "A few bars on the home chord before the voice"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Opens up with strings and a brighter feel"
+      },
+      {
+        "part": "First solo",
+        "play": "Chorus",
+        "note": "Solo over the chorus chords, then a short return of the vocal"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Final solo",
+        "play": "Solo",
+        "note": "Long solo; repeat the chords until the fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Verse and chorus are in different keys, so practise the switch from Bm to D. Use Bm barre at fret 2. For the solos, pick three or four phrases and copy the bends exactly by ear, checking pitch against the fretted target note.",
     "theory": "Verse in B minor: i, bVII, bVI, iv. Chorus in D major: I, V, then bVII and IV (C, G) borrowed from D Mixolydian. D major is the relative major of B minor, so the two keys share most notes."
   },
@@ -790,6 +1473,40 @@
       }
     ],
     "riff": "The long outro jam is in G minor pentatonic (G blues), box 1 at fret 3 and the same box an octave up at fret 15, played over major chords G, Bb and C. Fast repeated licks, string bends on strings 2 and 3, and lots of pull-offs. The ballad section opens with slide guitar in the same key.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Organ, then slide guitar carries the melody"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Slide interlude",
+        "play": "Verse"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Slide interlude",
+        "play": "Verse"
+      },
+      {
+        "part": "Build",
+        "play": "",
+        "note": "Voice repeats over a loop of G, Bb and C chords as the tempo picks up"
+      },
+      {
+        "part": "Outro solo",
+        "play": "Outro solo (fast)",
+        "note": "Double time; keep repeating under the lead guitars until the fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The verse needs D/F# (thumb on the low F#) and a full F barre. In the outro, the band roughly doubles in speed; loop G Bb C and build up from short, repeated box 1 licks before attempting long runs.",
     "theory": "Verse: I, V/3, vi, then bVII and IV (F, C) borrowed from G Mixolydian, landing on V. Outro: I, bIII, IV (G, Bb, C). Bb and the minor pentatonic over major chords give the outro its rock-and-blues edge."
   },
@@ -835,6 +1552,60 @@
       }
     ],
     "riff": "The riff picks through the open D, Cadd9 and G chord shapes one or two strings at a time, so it is chord tones with a few added notes. At the end of the G bar there is a quick fill from D major pentatonic on the top strings, with a hammer-on. Hold each chord shape and let your picking hand pick out the strings you hear.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro and verse",
+        "note": "Count-in, guitar alone, then the band"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Intro and verse"
+      },
+      {
+        "part": "Interlude",
+        "play": "Intro and verse",
+        "note": "Short instrumental break"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Intro and verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Short solo",
+        "play": "Solo"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Intro and verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Main solo",
+        "play": "Solo"
+      },
+      {
+        "part": "Verse 4",
+        "play": "Intro and verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "More vocals, then a piano solo as the band fades"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The real trick is the G: play it as 320033 so fingers 3 and 4 stay put from Cadd9. Learn the strummed version first, then pick the notes inside each shape. The solos use D major pentatonic.",
     "theory": "I, bVII, IV in D (D, C, G). The C chord comes from D Mixolydian, which is the major scale with a flattened seventh. Some hear it as V, IV, I in G; either way, three chords, one loop."
   },
@@ -881,6 +1652,31 @@
       }
     ],
     "riff": "Hendrix plays chord-melody: he holds each chord shape, often with the thumb on the bass note, and hammers and pulls notes inside and around the shape. The added notes come from E minor pentatonic and the major pentatonic of each chord. Mostly open position and frets 5 to 10. Learn the plain chords first, then add one hammer-on per chord.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro and verse",
+        "times": 1,
+        "note": "Guitar alone, chords and fills together; band joins at the end"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Intro and verse",
+        "times": 1,
+        "note": "Glockenspiel doubles parts of the guitar"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Intro and verse",
+        "times": 1
+      },
+      {
+        "part": "Solo",
+        "play": "Solo",
+        "note": "Lead guitar over the same form, fading out early"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Bb and Bm are barre chords that change fast; the C G and F C bars split two beats each. The whole piece is slow and free in feel. Once the chords flow, try hammering finger 4 onto the string above the root in each shape.",
     "theory": "Em G Am Em: i, III, iv, i. Then Bm (v) slides through Bb down to Am, and C G F C D wanders through VI, III, bII, VI, VII. Bb and F sit outside E minor, chromatic colours that make it float."
   },
@@ -929,6 +1725,58 @@
       }
     ],
     "riff": "The intro is a syncopated chord riff: short C to A moves three times, then G and F stepping down to land on D. Play it with small three-string chord grips on the middle strings so the hand barely moves. In the verse, a palm-muted bass-string pattern on D drives the song, with root and fifth on strings 5 and 4.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "times": 1,
+        "note": "Strong chord stabs, then settle into the groove"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Intro figure",
+        "play": "Intro",
+        "times": 1
+      },
+      {
+        "part": "Guitar solo",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Intro figure",
+        "play": "Intro",
+        "times": 1
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Outro chorus",
+        "play": "Chorus",
+        "note": "Repeat the end of the chorus and fade"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The intro chords land off the beat; count it slowly and clap the rhythm before playing. Bm is a barre at fret 2 (A-minor shape). The intro is shown with approximate bar placement.",
     "theory": "Intro: bVII and V in D (C, A), then IV and bIII (G, F) landing on I. The borrowed C and F give it a swampy, bluesy colour. Chorus: V, vi, I."
   },
@@ -974,6 +1822,36 @@
       }
     ],
     "riff": "An ascending single-note riff that walks up the chord tones of C, F and G (root, third, fifth) on strings 5, 4 and 3 in open position, then repeats. Every note is a chord tone, so if you know the open C, F and G shapes you already know where the notes are. Down-up alternate picking, even and fast.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro riff",
+        "note": "Guitar riff alone, then bass and drums"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Guitar solo",
+        "play": "Solo"
+      },
+      {
+        "part": "Last verse",
+        "play": "Verse",
+        "note": "Vocals return with the opening verse"
+      },
+      {
+        "part": "Outro",
+        "play": "Intro riff",
+        "note": "Group vocals over the riff as it fades"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The whole song is one loop. Start the riff at 90 bpm and pick only chord tones from each shape. Use the small F (xx3211) if the full barre slows you down.",
     "theory": "I, IV, V in C: the three primary chords. The riff is an arpeggio line, which shows how a melody built from chord tones always fits the harmony."
   },
@@ -1019,6 +1897,46 @@
       }
     ],
     "riff": "The guitar hook and the fills sit in A minor pentatonic, box 1 at fret 5, on strings 1 to 3. Over the E7 Santana adds G#, from A harmonic minor, which gives that Spanish flavour. Short repeated phrases, sustained bends and quick runs. Loop the chords and work out the hook by ear inside box 1.",
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Drum pickup, then lead guitar over the groove"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "A build with different chords leads to the chorus; not charted"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Same build at the end"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Guitar solo",
+        "play": "Verse",
+        "note": "Lead guitar over the main groove"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Intro",
+        "note": "Lead guitar and vocal ad-libs until the end"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Play Am and E7 as barres at fret 5 and 7 if you want the record's high sound, or open chords for practice. The hard part is the syncopated feel; mute the hits marked x and keep the hand moving.",
     "theory": "i, bVI, V7 in A minor. The E7 is borrowed from harmonic minor; its G# is the leading tone that resolves up to A. That G# against the pentatonic is the song's colour."
   },
@@ -1061,6 +1979,57 @@
         "note": "Two pulses per bar; accent beats 1 and 4."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro and verse",
+        "note": "Guitar arpeggio alone; only the last eight bars of the form"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Intro and verse",
+        "times": 1
+      },
+      {
+        "part": "Verse 2",
+        "play": "Intro and verse",
+        "times": 1,
+        "note": "Organ fills in more each verse"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Intro and verse",
+        "times": 1
+      },
+      {
+        "part": "Organ solo",
+        "play": "Organ solo",
+        "times": 1
+      },
+      {
+        "part": "Verse 4",
+        "play": "Intro and verse",
+        "times": 1,
+        "note": "Drops down, then builds"
+      },
+      {
+        "part": "Verse 5",
+        "play": "Intro and verse",
+        "times": 1
+      },
+      {
+        "part": "Verse 6",
+        "play": "Intro and verse",
+        "times": 1,
+        "note": "The loudest verse"
+      },
+      {
+        "part": "Outro",
+        "play": "",
+        "note": "Organ over a minor vamp, slowing to a held final chord"
+      }
+    ],
+    "roadmapSure": true,
     "shapes": {
       "D": "xx0232"
     },
@@ -1118,6 +2087,55 @@
         "note": "Soft, for the chorus or while the picking is not ready."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "times": 1,
+        "note": "Two guitars fingerpicking"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "String interlude",
+        "play": "",
+        "note": "Violin and viola melody over new chords, not charted here"
+      },
+      {
+        "part": "Intro figure",
+        "play": "Intro",
+        "note": "Fingerpicking pattern returns"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "note": "The chorus lines repeat with extra voices"
+      },
+      {
+        "part": "Outro",
+        "play": "",
+        "note": "Keep picking around A minor with strings over it, fading out"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Travis picking: the thumb alternates bass notes (strings 5 and 4 on the C shapes, 5 and 4 on the A shapes) while index and middle pick strings 3 and 2, with the ring finger reaching string 1. Change only one finger for C, Cmaj7, Cadd9. Sections are simplified.",
     "theory": "C major and A minor share every note. The intro colours one chord at a time (C, Cmaj7, Cadd9) by moving a single finger. Verse: I, V/3, vi, V, ii, vi. D/F# is a borrowed II chord leaning to G."
   },
@@ -1164,6 +2182,55 @@
         "note": "Gentle, accent beat 1."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "times": 1
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "times": 1,
+        "note": "Choir joins"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus",
+        "times": 1
+      },
+      {
+        "part": "Verse 4",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Repeats with the choir and fades"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Arpeggio in 6/8: thumb on the bass note of each chord on beat 1, then index, middle, ring up strings 3, 2, 1 and back down. Keep the bass on the root: string 5 for C and Am, string 4 or 6 for F, string 6 for G and E. Think two slow pulses per bar.",
     "theory": "I, vi, IV, V in C. The E major chord is III, the V of Am (a secondary dominant), which is why it pulls so strongly to Am. Cohen's lyric even names the IV and V moves."
   },
@@ -1212,6 +2279,59 @@
         "note": "For the heavier chorus sections."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro",
+        "note": "Fingerpicked guitar alone, longer on the record than charted"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "note": "Band enters"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Interlude",
+        "play": "Intro",
+        "note": "Picking pattern returns"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Later verses",
+        "play": "Verse",
+        "note": "Fuller band with orchestra"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Guitar solo",
+        "play": "Verse",
+        "note": "Heavy guitars; keep the pulse in three"
+      },
+      {
+        "part": "Outro",
+        "play": "Intro",
+        "note": "Back to quiet picking, then fade"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "The intro picks the open low E, then open strings 3, 2 and 1, so you can play it with no fretting at all. Then the picking climbs into fretted notes. Use thumb for strings 6 to 4, fingers for 3 to 1. In the verse, keep the arpeggio steady through the chord changes.",
     "theory": "i, bVII, bVI in E minor (Em, D, C). The chorus brings A major, the Dorian IV, which brightens the mood before falling back to Em."
   },
@@ -1258,6 +2378,57 @@
         "note": "Light, with a gentle swing."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Guitar alone, just the first bars of the verse"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Lead to chorus",
+        "play": "Pre-chorus"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Lead to chorus",
+        "play": "Pre-chorus"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "",
+        "note": "New chord sequence that builds; not charted here"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "Drops back down"
+      },
+      {
+        "part": "Lead to chorus",
+        "play": "Pre-chorus"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Repeats with wordless singing, then ends quietly on D"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Picked pattern: thumb plays the root on the beat, index and middle pick strings 3 and 2 in a rolling, slightly swung pattern. F#m and Bm are barres at fret 2; small three-string versions on strings 4 to 2 work while you learn. Sections simplified.",
     "theory": "I, iii, vi, V, IV in D. The F#m (iii) shares two notes with D, so the switch is subtle. Chorus: I and vi, the relative minor."
   },
@@ -1299,6 +2470,58 @@
         "note": "Soft, picking up energy in later verses."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Short fingerpicked figure around A minor, guitar alone"
+      },
+      {
+        "part": "Verse 1, start",
+        "play": "Verse, first half",
+        "note": "Two voices and acoustic guitar"
+      },
+      {
+        "part": "Verse 1, end",
+        "play": "Verse, second half"
+      },
+      {
+        "part": "Verse 2, start",
+        "play": "Verse, first half",
+        "note": "Electric guitar, bass and drums join on the hit version"
+      },
+      {
+        "part": "Verse 2, end",
+        "play": "Verse, second half"
+      },
+      {
+        "part": "Verse 3, start",
+        "play": "Verse, first half"
+      },
+      {
+        "part": "Verse 3, end",
+        "play": "Verse, second half"
+      },
+      {
+        "part": "Verse 4, start",
+        "play": "Verse, first half"
+      },
+      {
+        "part": "Verse 4, end",
+        "play": "Verse, second half"
+      },
+      {
+        "part": "Verse 5, start",
+        "play": "Verse, first half",
+        "note": "The strongest verse"
+      },
+      {
+        "part": "Verse 5, end",
+        "play": "Verse, second half",
+        "note": "Pulls back at the end and settles on A minor"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Arpeggio pattern: thumb on the bass note of each chord, then index and middle on strings 3 and 2, rolling evenly. With capo 6 the frets are tight, so keep fingertips close to the frets. Shapes are simplified to open chords.",
     "theory": "In the Am shape key: i, bVII, then III, VI (C, F) from the relative major, and back to i. The C and F lift the mood; the return to Am closes each verse."
   },
@@ -1340,6 +2563,35 @@
         "note": "Waltz feel: strong 1, lighter 2 and 3."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "note": "No single recording to follow; this is the usual song form"
+      },
+      {
+        "part": "Refrain 1",
+        "play": "Refrain"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Refrain 2",
+        "play": "Refrain"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Last refrain",
+        "play": "Refrain",
+        "note": "Slow down and let the final A minor ring"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Thumb plays the bass note on beat 1, then fingers pluck strings 3, 2, 1 on beats 2 and 3. Because this is a public-domain melody, you can also pick out the tune on the top strings over the chords: try finding it by ear in open position.",
     "theory": "i, bVII, i, V in A minor. The E major chord (V) comes from harmonic minor; its G# is the leading tone. The refrain starts on III (C), the relative major."
   },
@@ -1380,6 +2632,55 @@
         "note": "The band comes in loud for the chorus; strum hard."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro and verse",
+        "note": "Picked guitar first, then the band"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Intro and verse",
+        "note": "Keep it quiet and picked"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Intro and verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus",
+        "note": "Switch to loud, full strums"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Intro and verse",
+        "note": "Drop back to picking"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "Guitar solo",
+        "play": "Chorus",
+        "note": "Lead guitar over the same chords at full volume"
+      },
+      {
+        "part": "Verse 4",
+        "play": "Intro and verse"
+      },
+      {
+        "part": "Chorus 3",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Lead fills over the same loop to the end"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "The verse is a picked arpeggio: bass note, then strings 3, 2, 1 and back, one chord per bar with Am held for two. Many players walk the bass down C, B, A by playing G as G/B (x20003). Switch to big strums in the chorus.",
     "theory": "III, bVII, i in A minor (C, G, Am). The descending bass C, B, A (with G played as G/B) is a classic way to slide into the minor tonic."
   },
@@ -1428,6 +2729,84 @@
         "note": "Brisk and light."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "Short fingerpicked lead-in before the first verse"
+      },
+      {
+        "part": "Verse 1, part A",
+        "play": "Verse A",
+        "times": 1
+      },
+      {
+        "part": "Verse 1, part B",
+        "play": "Verse B",
+        "times": 1
+      },
+      {
+        "part": "Verse 1, part C",
+        "play": "Verse C",
+        "times": 1
+      },
+      {
+        "part": "Verse 2, part A",
+        "play": "Verse A",
+        "times": 1
+      },
+      {
+        "part": "Verse 2, part B",
+        "play": "Verse B",
+        "times": 1
+      },
+      {
+        "part": "Verse 2, part C",
+        "play": "Verse C",
+        "times": 1
+      },
+      {
+        "part": "Harmonica break",
+        "play": "Verse A",
+        "note": "Keep picking under the harmonica; placement may differ"
+      },
+      {
+        "part": "Verse 3, part A",
+        "play": "Verse A",
+        "times": 1
+      },
+      {
+        "part": "Verse 3, part B",
+        "play": "Verse B",
+        "times": 1
+      },
+      {
+        "part": "Verse 3, part C",
+        "play": "Verse C",
+        "times": 1
+      },
+      {
+        "part": "Verse 4, part A",
+        "play": "Verse A",
+        "times": 1
+      },
+      {
+        "part": "Verse 4, part B",
+        "play": "Verse B",
+        "times": 1
+      },
+      {
+        "part": "Verse 4, part C",
+        "play": "Verse C",
+        "times": 1
+      },
+      {
+        "part": "Outro",
+        "play": "Verse A",
+        "note": "Harmonica over the picking until the end"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Travis pattern: thumb alternates strings 5 and 4 on C and Am (6 and 4 on G, 4 and 3 on F), while index and middle pinch or alternate on strings 2 and 3. Get the thumb on autopilot first. Sections simplified from the record.",
     "theory": "I, V, vi, IV in C shapes, with D7 (II7) as a secondary dominant leading to G, and C7 leading to F. Seventh chords that point to the next chord are the engine of folk and blues."
   },
@@ -1469,6 +2848,63 @@
         "note": "Bouncy and light."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro, part A",
+        "play": "Part A",
+        "times": 1,
+        "note": "Guitar alone plays the tune"
+      },
+      {
+        "part": "Intro, part B",
+        "play": "Part B",
+        "times": 1
+      },
+      {
+        "part": "Verse 1, part A",
+        "play": "Part A",
+        "times": 1,
+        "note": "Voice joins the guitar"
+      },
+      {
+        "part": "Verse 1, part B",
+        "play": "Part B",
+        "times": 1
+      },
+      {
+        "part": "Verse 2, part A",
+        "play": "Part A",
+        "times": 1
+      },
+      {
+        "part": "Verse 2, part B",
+        "play": "Part B",
+        "times": 1
+      },
+      {
+        "part": "Guitar break, part A",
+        "play": "Part A",
+        "times": 1,
+        "note": "Guitar takes the tune again"
+      },
+      {
+        "part": "Guitar break, part B",
+        "play": "Part B",
+        "times": 1
+      },
+      {
+        "part": "Last verse, part A",
+        "play": "Part A",
+        "times": 1
+      },
+      {
+        "part": "Last verse, part B",
+        "play": "Part B",
+        "times": 1,
+        "note": "Finish on a ringing C chord"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "The classic Travis-style pattern: thumb alternates two bass strings on every beat (5 and 4 on C, 6 and 4 on G7 and E7, 4 and 3 on F) while fingers pick the melody on strings 1 and 2. Get the thumb steady on C before adding the fingers.",
     "theory": "I, V7, then III7 (E7), the V of vi, which surprises the ear and leads to IV (F). Then I, V7, I. A secondary dominant inside a simple folk tune."
   },
@@ -1514,6 +2950,40 @@
         "note": "Waltz feel, soft."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "",
+        "note": "A few bars of gentle broken chords before the voice"
+      },
+      {
+        "part": "Verses 1 and 2",
+        "play": "Verse",
+        "times": 1,
+        "note": "The charted repeat covers both verses"
+      },
+      {
+        "part": "Bridge 1",
+        "play": "Bridge",
+        "times": 1
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "note": "Only one pass of the eight bars, not two"
+      },
+      {
+        "part": "Bridge 2",
+        "play": "Bridge",
+        "times": 1
+      },
+      {
+        "part": "Last verse",
+        "play": "Verse",
+        "note": "One pass, then the closing line repeats and slows to a held C"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Picked waltz: thumb on the bass note on beat 1, then index, middle, ring on strings 3, 2, 1 for beats 2 and 3. In the bridge, B7 to Em is the hard change; practise it as a pair. Capo 2 matches the record.",
     "theory": "Verse: I, iii, vi, IV, I, V in C shapes. Bridge: iii and its own V7 (B7), then A7 (V of ii) to Dm, then G (V) back home. Chains of dominants push the music forward."
   },
@@ -1555,6 +3025,50 @@
         "note": "Strum this if picking is not ready yet."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Intro and verse",
+        "note": "Guitar alone, after a couple of false starts"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Intro and verse"
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Interlude",
+        "play": "Intro and verse",
+        "note": "Guitar picking between vocals"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Intro and verse",
+        "note": "Strings join"
+      },
+      {
+        "part": "Chorus 2",
+        "play": "Chorus"
+      },
+      {
+        "part": "String break",
+        "play": "Intro and verse",
+        "note": "Strings carry the tune over the picking"
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Intro and verse",
+        "note": "Picking and strings wind down to a final G chord"
+      }
+    ],
+    "roadmapSure": true,
     "shapes": {
       "G": "320033"
     },
@@ -1607,6 +3121,54 @@
         "note": "Even and gentle, like the piano."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Piano alone; only half of the charted verse"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Pre-chorus 1",
+        "play": "Pre-chorus",
+        "times": 1
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse",
+        "times": 1,
+        "note": "Bass and drums join"
+      },
+      {
+        "part": "Pre-chorus 2",
+        "play": "Pre-chorus",
+        "times": 1
+      },
+      {
+        "part": "Chorus 1",
+        "play": "Chorus"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse",
+        "times": 1
+      },
+      {
+        "part": "Pre-chorus 3",
+        "play": "Pre-chorus",
+        "times": 1
+      },
+      {
+        "part": "Last chorus",
+        "play": "Chorus",
+        "note": "Ends on a held C chord instead of leading on"
+      }
+    ],
+    "roadmapSure": true,
     "tips": "Arrange the piano part: thumb on the bass note, fingers pluck strings 3, 2, 1 together or as a roll on beats 2 and 4. C to Cmaj7 is a single finger lifted. Use small F (xx3211) to keep the sound light.",
     "theory": "I, Imaj7, IV in C. Chorus: IV, V, I, then E7 (III7), the secondary dominant of Am that leads back to F. Lifting one finger to make Cmaj7 shows how one note changes a chord's colour."
   },
@@ -1652,6 +3214,48 @@
         "note": "Slow, two pulses per bar."
       }
     ],
+    "roadmap": [
+      {
+        "part": "Intro",
+        "play": "Verse",
+        "note": "Arpeggiated guitar over a simple drum pulse"
+      },
+      {
+        "part": "Verse 1",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-chorus 1",
+        "play": "Pre-chorus"
+      },
+      {
+        "part": "Verse 2",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-chorus 2",
+        "play": "Pre-chorus"
+      },
+      {
+        "part": "Bridge",
+        "play": "",
+        "note": "New minor-key chords as the band and strings grow; not charted here"
+      },
+      {
+        "part": "Verse 3",
+        "play": "Verse"
+      },
+      {
+        "part": "Pre-chorus 3",
+        "play": "Pre-chorus"
+      },
+      {
+        "part": "Outro",
+        "play": "Chorus",
+        "note": "Full band and strings; repeat many times and fade"
+      }
+    ],
+    "roadmapSure": false,
     "tips": "Picked arpeggio in 6/8: root on string 4 for D and string 6 for G, then fingers or pick roll through strings 3, 2, 1 and back. Keep a slow, even 1-2-3 4-5-6 count. Sections simplified; the bridge is left out.",
     "theory": "I and IV in D, rocking back and forth. The pre-chorus moves to ii and V (Em, A), which builds tension that resolves when the chorus lands back on I."
   }
