@@ -149,6 +149,8 @@
       <h2>Chords</h2><p class="note">${s.chords.length} ${s.chords.length === 1 ? 'chord' : 'chords'}${sounding}.</p><div class="chordgrid">${s.chords.map(c => R.chordHTML(c, s.shapes && s.shapes[c])).join('')}</div>
       <h2>Progression</h2><p class="note">One box is one bar of ${esc(s.time)}. Two chords in a box share the bar.</p>${s.sections.map(sec => `<p class="section-name">${esc(sec.name)}</p>${R.progHTML(sec.prog)}`).join('')}
       <h2>Strumming</h2>${s.strum.map(p => `<p class="strum-name">${esc(p.name)}</p>${R.strumSVG(p.pattern, p.time || s.time)}${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}`).join('')}
+      <h2>Bar by bar</h2><p class="note">Each section as tab. The six lines are the strings, thin e on top, and the numbers are frets${s.capo ? ', counted from the capo' : ''}. Each column is one strum, with the count and the strum direction under it. A chord name sits where that chord starts, so you can see the beat each change lands on. Down strums are written on every string of the chord and up strums on the top three. A gap means let it ring, x is a muted hit and B is a single bass note. This is the rhythm part built from the chords and strumming above, not a transcription of the recording.</p>
+      ${s.sections.map(sec => `<p class="section-name">${esc(sec.name)}</p>${R.songTabHTML(s, sec)}`).join('')}
       ${s.riff ? `<h2>The riff</h2><p>${esc(s.riff)}</p>` : ''}
       <h2>How to practice it</h2><p>${esc(s.tips)}</p>
       <h2>What is going on</h2><p>${esc(s.theory)}</p>

@@ -196,6 +196,65 @@
     return '<div class="prog">' + bars.map(b => `<span class="bar">${b.split(/\s+/).map(c => `<b>${esc(c)}</b>`).join('')}</span>`).join('') + (m[2] ? `<span class="rep">${m[2].replace('x', '× ')}</span>` : '') + '</div>';
   }
 
+  // ---- A song section as tab: the chord shapes on each strum, with the count ----
+  // Which strings one strum sounds. frets run low string to high.
+  function strumNotes(frets, tok) {
+    const played = frets.map((f, i) => (f === null ? -1 : i)).filter(i => i >= 0);
+    const t = tok.replace('>', '');
+    if (t === '.' || !played.length) return {};
+    const hit = t === 'B' ? played.slice(0, 1) : t === 'U' || t === 'u' ? played.slice(-3) : played;
+    return Object.fromEntries(hit.map(i => [i, t === 'x' ? 'x' : String(frets[i])]));
+  }
+  const STRUM_MARK = { D: '↓', d: '↓', U: '↑', u: '↑', x: 'x', B: 'B', '.': '' };
+  // The pattern for a section: the one named after it, or the song's first.
+  function patternFor(song, name) {
+    const key = name.toLowerCase().split(/\s+/)[0];
+    return song.strum.find(p => p.name.toLowerCase().split(/\s+/)[0] === key) || song.strum[0];
+  }
+  // Returns { text, missing }: tab text for tabSVG, four bars to a row (two for
+  // long bars), and the chords that have no shape to show.
+  function songTab(song, section) {
+    const pat = patternFor(song, section.name), tok = pat.pattern.trim().split(/\s+/), n = tok.length;
+    const counts = strumCounts(n, pat.time || song.time) || tok.map((_, i) => ({ t: String(i + 1) }));
+    const bars = [], missing = [];
+    section.prog.replace(/\s+x\d+\s*$/, '').split('|').map(b => b.trim()).filter(Boolean)
+      .forEach(b => bars.push(b === '%' && bars.length ? bars[bars.length - 1] : b.split(/\s+/)));
+    const shape = name => {
+      if (name === 'N.C.' || name === '%') return [null, null, null, null, null, null];
+      const c = C.getChord(name, song.shapes && song.shapes[name]);
+      if (!c && !missing.includes(name)) missing.push(name);
+      return c ? c.frets : [null, null, null, null, null, null];
+    };
+    // Where each chord of a bar starts. Three chords are a guess: half a bar, then a quarter each.
+    const starts = chords => chords.map((_, i) => (chords.length === 3 && n % 4 === 0 ? [0, n / 2, 3 * n / 4][i] : Math.floor(i * n / chords.length)));
+    // A chord that starts where the pattern rests still gets a strum, or it would never sound.
+    const strums = bars.map(chords => { const at = starts(chords); return tok.map((t, i) => (chords[at.filter(x => x <= i).length - 1] === 'N.C.' ? '.' : t === '.' && i > 0 && at.includes(i) ? 'D' : t)); });
+    const slots = bars.map((chords, b) => { const at = starts(chords); return strums[b].map((t, i) => strumNotes(shape(chords[at.filter(x => x <= i).length - 1]), t)); });
+    const wide = slots.some(bar => bar.some(sl => Object.values(sl).some(v => v.length > 1)));
+    const w = wide ? 3 : 2, perRow = n * w <= 18 ? 4 : 2;
+    const low = song.tuning === 'drop D' ? 'D' : 'E', labels = ['e', 'B', 'G', 'D', 'A', low];
+    const cell = (v, fill) => (v || '').padEnd(w, fill);
+    const rows = [];
+    for (let r = 0; r < bars.length; r += perRow) {
+      const part = bars.slice(r, r + perRow).map((chords, k) => ({ chords, at: starts(chords), slots: slots[r + k], strums: strums[r + k] }));
+      // Chord names sit over the slot where each one starts.
+      const names = part.map(b => { let line = ''; b.chords.forEach((c, i) => { line = line.padEnd(b.at[i] * w) + c + ' '; }); return line.padEnd(n * w + 1).slice(0, n * w + 1); });
+      rows.push(['  ' + names.join('').trimEnd()]
+        .concat(labels.map((lab, li) => lab + '|' + part.map(b => '-' + b.slots.map(sl => cell(sl[5 - li], '-')).join('').slice(0, -1) + '|').join('')))
+        .concat(['  ' + part.map(() => ' ' + counts.map(c => cell(c.t, ' ')).join('').slice(0, -1) + ' ').join('').trimEnd(),
+          '  ' + part.map(b => ' ' + b.strums.map(t => cell(STRUM_MARK[t.replace('>', '')], ' ')).join('').slice(0, -1) + ' ').join('').trimEnd()]).join('\n'));
+    }
+    // A line that comes several times in a row is drawn once, with how often to play it.
+    const lines = [];
+    rows.forEach(row => { const last = lines[lines.length - 1]; if (last && last.row === row) last.times++; else lines.push({ row, times: 1 }); });
+    const repeat = +(/\s+x(\d+)\s*$/.exec(section.prog) || [0, 1])[1];
+    return { text: lines.map(l => (l.times > 1 ? `  Play this line ${l.times} times\n` : '') + l.row).join('\n\n'), missing, repeat, guessed: bars.some(c => c.length === 3) };
+  }
+  function songTabHTML(song, section) {
+    const tab = songTab(song, section);
+    return tabSVG(tab.text) + (tab.guessed ? '<p class="note">A bar here holds three chords. Where the second and third fall is a best guess: check it against the recording.</p>' : '') + (tab.repeat > 1 ? `<p class="note">Play the whole section ${tab.repeat} times.</p>` : '') + (tab.missing.length ? `<p class="note">No shape on file for ${tab.missing.map(esc).join(', ')}: those bars show the count and strum only.</p>` : '');
+  }
+
   function hydrate(rootEl) {
     rootEl.querySelectorAll('g-chord').forEach(el => { el.innerHTML = chordHTML(el.getAttribute('name') || '', el.getAttribute('frets'), el.getAttribute('label')); });
     rootEl.querySelectorAll('g-tab').forEach(el => { el.innerHTML = tabSVG(el.textContent); });
@@ -205,5 +264,5 @@
     rootEl.querySelectorAll('g-prog').forEach(el => { el.innerHTML = progHTML(el.textContent); });
   }
 
-  window.Render = { chordHTML, tabSVG, strumSVG, fretSVG, progHTML, hydrate, esc, strumCounts, SLIDES };
+  window.Render = { chordHTML, tabSVG, strumSVG, fretSVG, progHTML, songTab, songTabHTML, hydrate, esc, strumCounts, SLIDES };
 })();
