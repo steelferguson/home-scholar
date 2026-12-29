@@ -43,7 +43,7 @@ capabilities already exist. Preserve the existing learning and wallet rules.
 
 ## Status
 
-_Last updated: 2026-12-24_
+_Last updated: 2026-12-29_
 
 **Live** (database migrated + seeded on the production Supabase project):
 - **Sound and vibration** (built, live with the next deploy; no SQL): short
@@ -193,6 +193,14 @@ _Last updated: 2026-12-24_
   The companion native shell branch also prepares matching icon/splash assets.
 
 **In progress:**
+- **Learn with blocks** (ready for web deployment, no SQL). Math Facts,
+  Math Strategies and Easy Math open with three worked examples. Use **All facts**
+  to explore every fact in the lesson, or **Start** to go straight to the keypad.
+  For 8 + 7, two blocks move from 7 to fill the first ten. For 15 − 7, take
+  away five to reach ten, then two more. **Show with blocks** explains a missed
+  answer. Studying blocks is unscored and never finishes a lesson.
+  Preview at `/preview.html?lesson=math-facts/lesson_01` or `lesson_02`.
+  Offline check with `tests/profiles-serve.mjs` and `tests/fact-blocks-browser.mjs`.
 - Business Communication course: 11 visual lessons (pyramid principle, MECE,
   impromptu speaking, vocal delivery, SCQA presentations, business writing,
   meetings/feedback, Q&A, persuasion, data storytelling, remote presence)
