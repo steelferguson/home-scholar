@@ -2,6 +2,45 @@
 
 A web app for self-paced audio learning — language courses, music theory, and more.
 
+## Product vision: agent-friendly learning and family integration
+
+Home Scholar remains one all-ages learning product, with autonomous learner
+profiles (including adult learners) and authenticated parent management of
+children's assigned curriculum, progress and rewards. Learner identity and
+progress are independent of the device. Academic difficulty is separate from
+age-appropriateness; keep material suitable for all ages and aim for an
+appropriate low App Store age rating based on the actual features.
+
+Home Scholar is the authoritative source for a learner's assigned lessons,
+daily plan, learning progress, completion, and approved learning context.
+Home Base coordinates the day; Home Sidney is the conversational companion.
+Make Scholar's authorized capabilities discoverable through an accessible UI
+and a stable, documented, typed API, with future agent/MCP integration:
+
+- Return the child's current daily plan, completed and remaining items, next
+  assigned lesson and relevant lesson/skill context, using stable IDs and
+  timestamps. Reads must not generate, complete, or change the plan as a side
+  effect. Distinguish a missing plan from a completed plan.
+- Let an authorized tutoring agent give age-appropriate, curriculum-grounded
+  explanations and hints for the learner's current work (for example,
+  fractions), without exposing parent-only answer keys or giving away graded
+  answers. Never treat model output as verified assessment evidence.
+- Allow Home Base to reflect completed schoolwork without duplicate entry, and
+  Home Sidney to answer "What should I do next?" using the approved learning
+  plan together with the day's schedule, including breaks. Keep Scholar
+  authoritative for completion and reward eligibility; do not let integrations
+  mint money, double-award lessons, or independently mark learning complete.
+- Enforce narrow, revocable, per-child and per-household permissions server-side.
+  A child/paired device may access only that child's authorized context; a
+  parent must authenticate to change curriculum, money, or access. Agents
+  receive the minimum needed data and never a blanket database credential.
+  Cross-child access, revoked access, duplicate updates and stale state must
+  be handled explicitly. Use parent-controlled sharing, age-appropriate
+  safeguards and synthetic integration tests before enabling real child data.
+
+This is a future product goal, not a statement that these APIs or cross-app
+capabilities already exist. Preserve the existing learning and wallet rules.
+
 ## Status
 
 _Last updated: 2026-12-24_
