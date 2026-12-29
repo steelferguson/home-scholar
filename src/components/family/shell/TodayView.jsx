@@ -7,6 +7,7 @@ import { MissingNote } from '../report/Common'
 import { appTime, needsYou, questParts, todayPlan } from './needs'
 import { sectionPath } from './sections'
 import HomeBase from './HomeBase'
+import ConnectHomeBase from './ConnectHomeBase'
 import { HOME_BASE } from './planTransfer'
 import { useToday } from './todayData'
 
@@ -16,6 +17,7 @@ export default function TodayView({ client, children, planned, chosen }) {
   const wallet = useWallet()
   const [params] = useSearchParams()
   const sharing = params.get('from') === 'home-base'
+  const connecting = sharing && params.get('connect') === '1'
   const everyone = children.map(child => ({ child, planned: planned.includes(child) }))
   const { data, error, busy, refresh } = useToday(client, everyone, wallet?.retry)
   if (!children.length) return <section className="pd-card pd-empty">
@@ -32,7 +34,7 @@ export default function TodayView({ client, children, planned, chosen }) {
     <p className="pd-asof"><span>{WEEKDAYS[isoWeekday(data.today) - 1]}, {shortDate(data.today)}. Updated {clockTime(data.at)}.</span>
       <button type="button" className="pd-textbutton" disabled={busy} onClick={refresh}>{busy ? 'Updating…' : 'Refresh'}</button></p>
     {error && <p role="alert" className="pd-note">Could not update just now. This is from {clockTime(data.at)}.</p>}
-    {sharing && <HomeBase rows={plannedRows} today={data.today} />}
+    {connecting ? <ConnectHomeBase children={children} /> : sharing && <HomeBase rows={plannedRows} today={data.today} />}
     <NeedsYou items={items} failed={data.failed} onRetry={refresh} />
     {plannedRows.map(r => <PlannedChild key={r.child.id} row={r} today={data.today} wallet={wallet} onRetry={refresh} />)}
     {rows.some(r => !r.planned) && <div className="pd-free">{rows.filter(r => !r.planned).map(r => <FreeChild key={r.child.id} child={r.child} wallet={wallet} />)}</div>}

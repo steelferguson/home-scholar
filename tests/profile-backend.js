@@ -33,6 +33,7 @@ const touch = name => {
   if (!all.includes(name)) localStorage.setItem('fixture:touched', JSON.stringify([...all, name]))
 }
 const listeners = new Set()
+let passwordConfirmed = false
 export const supabase = {
   storage: photoStorage, // scripts/setup_paper_photos.sql
   auth: {
@@ -40,6 +41,7 @@ export const supabase = {
     onAuthStateChange: fn => { listeners.add(fn); return { data: { subscription: { unsubscribe: () => listeners.delete(fn) } } } },
     signInWithPassword: async ({ password }) => {
       if (password !== 'test-parent-password') return { error: true }
+      passwordConfirmed = true
       listeners.forEach(fn => fn('SIGNED_IN', { user: { ...user } }))
       return { data: { user, session: { user } } }
     },
@@ -54,6 +56,15 @@ export const supabase = {
   // Mirrors award_wallet() and wallet_summary() from scripts/setup_wallet.sql.
   rpc: async (name, args = {}) => {
     touch(`rpc:${name}`)
+    if (name === 'create_home_base_grant') {
+      if (!passwordConfirmed || stranger || !initial.some(p => p.id === args.p_profile_id && p.role === 'child')) return { error: { code: '42501' } }
+      return { data: 'a'.repeat(64) }
+    }
+    if (name === 'revoke_home_base_profile') {
+      if (!passwordConfirmed || stranger || !initial.some(p => p.id === args.p_profile_id && p.role === 'child')) return { error: { code: '42501' } }
+      localStorage.setItem('fixture:revoked-home-base', args.p_profile_id)
+      return { data: null }
+    }
     if (name === 'is_family_account') return { data: !stranger }
     // Mirrors delete_my_account() in scripts/setup_account_deletion.sql.
     if (name === 'delete_my_account') return stranger ? { data: null } : { error: { message: 'Family accounts are removed by hand' } }
