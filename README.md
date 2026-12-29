@@ -38,12 +38,12 @@ and a stable, documented, typed API, with future agent/MCP integration:
   be handled explicitly. Use parent-controlled sharing, age-appropriate
   safeguards and synthetic integration tests before enabling real child data.
 
-This is a future product goal, not a statement that these APIs or cross-app
-capabilities already exist. Preserve the existing learning and wallet rules.
+The [lesson API](docs/LESSON_API.md) implements the first read-only slice.
+Tutoring and broader cross-app capabilities remain future work.
 
 ## Status
 
-_Last updated: 2026-12-24_
+_Last updated: 2026-12-29_
 
 **Live** (database migrated + seeded on the production Supabase project):
 - **Sound and vibration** (built, live with the next deploy; no SQL): short
@@ -193,6 +193,10 @@ _Last updated: 2026-12-24_
   The companion native shell branch also prepares matching icon/splash assets.
 
 **In progress:**
+- **Lesson API v1** ([guide](docs/LESSON_API.md) · [OpenAPI](public/lesson-api.openapi.json)).
+  A parent can issue a revocable key under Family for one child's saved plans,
+  next step and completed lessons. Requires `scripts/setup_lesson_agent.sql`
+  after `setup_home_base.sql` and a Vercel deployment. No keys are issued by default.
 - Business Communication course: 11 visual lessons (pyramid principle, MECE,
   impromptu speaking, vocal delivery, SCQA presentations, business writing,
   meetings/feedback, Q&A, persuasion, data storytelling, remote presence)

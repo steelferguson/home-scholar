@@ -15,6 +15,7 @@
 import { createRequire } from 'node:module'
 import { readFile, access } from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import { checkLessonAgent } from './lesson-agent-db.mjs'
 import { DEFAULT_PLAN } from '../src/lib/dailyPlan.js'
 import { PLAN_ORDER } from '../src/lib/planOrder.js'
 const require = createRequire(process.argv[2] || import.meta.url)
@@ -73,6 +74,7 @@ async function start() {
   const db = new PGlite()
   await db.exec(`CREATE SCHEMA auth; CREATE TABLE auth.users(id uuid PRIMARY KEY);
     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('test.uid', true), '')::uuid $$;
+    CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql STABLE AS $$ SELECT coalesce(nullif(current_setting('test.jwt', true), '')::jsonb, '{}'::jsonb) $$;
     CREATE ROLE authenticated; CREATE ROLE anon;
     INSERT INTO auth.users VALUES ('${family}'),('${stranger}');`)
   return db
@@ -264,6 +266,7 @@ async function today(db, id) {
     await as(db, null)
     assert.ok(!next.some(s => s.slug === 'checkups'), 'the placement check does not come back')
     assert.equal(next.find(s => ['reading-2', 'reading-skills'].includes(s.slug)).lesson_number, 2, 'reading moves on (Detective or passage, by weekday)')
+    await checkLessonAgent(db, family, stranger, rush, await profile(db, 'Zinc'))
     console.log(`PASS: fresh database, ${fresh.length} scripts from scripts/README.md applied twice (${fresh.filter(x => x.once).length} run once): every second grade course seeded and assigned only to the child on a plan; default week rotates by weekday; only the four Math Facts sets pay`)
   } finally { await db.close() }
 }

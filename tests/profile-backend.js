@@ -56,6 +56,16 @@ export const supabase = {
   // Mirrors award_wallet() and wallet_summary() from scripts/setup_wallet.sql.
   rpc: async (name, args = {}) => {
     touch(`rpc:${name}`)
+    if (name === 'lesson_agent_access') {
+      const { p_profile_id: id, p_action: action } = args
+      if (stranger || !initial.some(p => p.id === id && p.role === 'child') || (action !== 'status' && !passwordConfirmed)) {
+        return { error: { code: '42501' } }
+      }
+      const key = 'fixture:lesson-expiry:' + id
+      if (action === 'rotate') localStorage.setItem(key, '2030-01-01T00:00:00Z')
+      if (action === 'revoke') localStorage.removeItem(key)
+      return { data: { expiresAt: localStorage.getItem(key), token: action === 'rotate' ? 'hs_lessons_' + 'a'.repeat(64) : null } }
+    }
     if (name === 'create_home_base_grant') {
       if (!passwordConfirmed || stranger || !initial.some(p => p.id === args.p_profile_id && p.role === 'child')) return { error: { code: '42501' } }
       return { data: 'a'.repeat(64) }

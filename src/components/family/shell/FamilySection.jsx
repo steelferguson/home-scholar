@@ -4,11 +4,12 @@ import { useFamily } from '../../../hooks/useFamily'
 import { stop } from '../../../lib/playbackStore'
 import { useAction } from './useAction'
 import SoundSettings from './SoundSettings'
+import LessonAccess from './LessonAccess'
 
 // `adder` replaces the add-child form (a public account's PublicFamily passes
 // its own, or null for none).
 export default function FamilySection({ onSignOut, adder }) {
-  const { profiles, store } = useFamily()
+  const { profiles, store, isFamily } = useFamily()
   const { busy, error, run } = useAction()
   const [name, setName] = useState('')
   const navigate = useNavigate()
@@ -24,6 +25,7 @@ export default function FamilySection({ onSignOut, adder }) {
     </form> : adder}
     {!profiles.some(p => p.role === 'parent') && <button disabled={busy} onClick={() => run(() => store.create('Parent', 'parent'))}>Create parent profile</button>}
     <SoundSettings />
+    {isFamily && <LessonAccess />}
     <button className="quiet-button" disabled={busy} onClick={() => run(async () => { if (!store.getSnapshot().unlocked) throw new Error('Parent sign-in required.'); await onSignOut() })}>Sign out of family account</button>
   </>
 }
