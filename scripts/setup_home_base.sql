@@ -11,19 +11,25 @@ ALTER TABLE public.home_base_grants ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.home_base_grants FROM public, anon, authenticated;
 
 -- Profile switching in the Scholar client shares one auth identity. Require a
--- fresh verified password sign-in for the new data grant, even in Parent mode.
+-- fresh verified password sign-in to create or revoke another app's access.
+CREATE OR REPLACE FUNCTION public.home_base_parent_reauthenticated()
+RETURNS boolean LANGUAGE sql STABLE SET search_path = '' AS $$
+  SELECT public.is_family_account() AND EXISTS (
+    SELECT 1 FROM jsonb_array_elements(coalesce(auth.jwt()->'amr', '[]'::jsonb)) AS m(entry)
+    WHERE entry->>'method' = 'password'
+      AND (entry->>'timestamp')::bigint BETWEEN extract(epoch from now()) - 60 AND extract(epoch from now()) + 5
+  )
+$$;
+REVOKE ALL ON FUNCTION public.home_base_parent_reauthenticated() FROM public, anon, authenticated;
+
 CREATE OR REPLACE FUNCTION public.create_home_base_grant(p_profile_id uuid)
 RETURNS text LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 DECLARE
   token text;
 BEGIN
-  IF NOT public.is_family_account() OR NOT EXISTS (
+  IF NOT public.home_base_parent_reauthenticated() OR NOT EXISTS (
     SELECT 1 FROM public.profiles p
     WHERE p.id = p_profile_id AND p.user_id = auth.uid() AND p.role = 'child'
-  ) OR NOT EXISTS (
-    SELECT 1 FROM jsonb_array_elements(coalesce(auth.jwt()->'amr', '[]'::jsonb)) AS m(entry)
-    WHERE entry->>'method' = 'password'
-      AND (entry->>'timestamp')::bigint BETWEEN extract(epoch from now()) - 60 AND extract(epoch from now()) + 5
   ) THEN
     RAISE EXCEPTION 'Fresh parent password required' USING ERRCODE = '42501';
   END IF;
@@ -69,8 +75,8 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
   ) FROM linked
 $$;
 
--- A grant can revoke itself. A signed-in Scholar owner can revoke all grants
--- for a child. Revocation grants neither access to the tokens nor new rights.
+-- A grant can revoke itself. A freshly authenticated parent can revoke all
+-- grants for one of their children.
 CREATE OR REPLACE FUNCTION public.revoke_home_base_grant(p_token text)
 RETURNS void LANGUAGE sql SECURITY DEFINER SET search_path = '' AS $$
   DELETE FROM public.home_base_grants
@@ -78,10 +84,16 @@ RETURNS void LANGUAGE sql SECURITY DEFINER SET search_path = '' AS $$
 $$;
 
 CREATE OR REPLACE FUNCTION public.revoke_home_base_profile(p_profile_id uuid)
-RETURNS void LANGUAGE sql SECURITY DEFINER SET search_path = '' AS $$
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+BEGIN
+  IF NOT public.home_base_parent_reauthenticated() THEN
+    RAISE EXCEPTION 'Fresh parent password required' USING ERRCODE = '42501';
+  END IF;
+
   DELETE FROM public.home_base_grants g
   USING public.profiles p
-  WHERE g.profile_id = p_profile_id AND p.id = g.profile_id AND p.user_id = auth.uid() AND p.role = 'child'
+  WHERE g.profile_id = p_profile_id AND p.id = g.profile_id AND p.user_id = auth.uid() AND p.role = 'child';
+END;
 $$;
 
 REVOKE ALL ON FUNCTION public.create_home_base_grant(uuid) FROM public, anon, authenticated;

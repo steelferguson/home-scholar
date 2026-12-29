@@ -76,6 +76,13 @@ try {
   assert.equal(await read(token), null)
   await db.exec('set role authenticated')
   const again = await grant(child)
+  await db.exec("set fixture.jwt = '{}'")
+  await assert.rejects(db.query('select revoke_home_base_profile($1)', [child]), /Fresh parent password required/)
+  await db.exec('set role anon')
+  assert.equal((await read(again)).childName, 'Ada')
+  await db.exec('set role authenticated')
+  await db.exec(`select set_config('fixture.jwt', jsonb_build_object('amr', jsonb_build_array(jsonb_build_object(
+    'method', 'password', 'timestamp', extract(epoch from now())::bigint)))::text, false)`)
   await db.query('select revoke_home_base_profile($1)', [child])
   await db.exec('set role anon')
   assert.equal(await read(again), null)

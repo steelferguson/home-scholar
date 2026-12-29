@@ -60,6 +60,11 @@ export const supabase = {
       if (!passwordConfirmed || stranger || !initial.some(p => p.id === args.p_profile_id && p.role === 'child')) return { error: { code: '42501' } }
       return { data: 'a'.repeat(64) }
     }
+    if (name === 'revoke_home_base_profile') {
+      if (!passwordConfirmed || stranger || !initial.some(p => p.id === args.p_profile_id && p.role === 'child')) return { error: { code: '42501' } }
+      localStorage.setItem('fixture:revoked-home-base', args.p_profile_id)
+      return { data: null }
+    }
     if (name === 'is_family_account') return { data: !stranger }
     // Mirrors delete_my_account() in scripts/setup_account_deletion.sql.
     if (name === 'delete_my_account') return stranger ? { data: null } : { error: { message: 'Family accounts are removed by hand' } }

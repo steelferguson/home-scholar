@@ -41,6 +41,21 @@ try {
     { type: 'home-scholar:linked', nonce, token: 'a'.repeat(64), name: 'Rush' },
   ])
   console.log('PASS: mobile popup runs exact-opener handshake, fresh password confirmation and one-child consent')
+
+  const money = await context.newPage()
+  await money.goto(scholar + '/parent/money')
+  await money.getByRole('button', { name: 'Disconnect Home Base for Rush' }).tap()
+  const password = money.getByLabel('Confirm your parent password')
+  const remove = money.getByRole('button', { name: 'Remove Rush’s connection' })
+  await password.fill('wrong-password')
+  await remove.tap()
+  await money.getByText(/Parent sign-in failed/).waitFor()
+  assert.equal(await money.evaluate(() => localStorage.getItem('fixture:revoked-home-base')), null)
+  await password.fill('test-parent-password')
+  await remove.tap()
+  await money.getByText('Home Base access removed.').waitFor()
+  assert.equal(await money.evaluate(() => localStorage.getItem('fixture:revoked-home-base')), 'rush')
+  console.log('PASS: mobile Money confirms the parent password before removing one child’s connection')
 } finally {
   await browser.close()
 }

@@ -1,15 +1,33 @@
 import { useState } from 'react'
 import { supabase } from '../../../supabaseClient'
+import { useFamily } from '../../../hooks/useFamily'
 import { useWallet } from '../../../hooks/useWallet'
 import { formatCents, entryLabel } from '../../../lib/wallet'
 import { useAction } from './useAction'
 
 export default function MoneySection({ profiles }) {
+  const { store } = useFamily()
   const wallet = useWallet()
   const { busy, error, run } = useAction()
+  const [disconnecting, setDisconnecting] = useState(null)
   const [disconnected, setDisconnected] = useState(null)
   const [adjusting, setAdjusting] = useState({}) // profileId -> { cents, reason }
   if (!wallet) return null
+
+  function disconnect(event, childId) {
+    event.preventDefault()
+    if (busy) return
+    const form = event.currentTarget
+    const password = new FormData(form).get('password')
+    form.reset()
+    run(async () => {
+      await store.unlock(password)
+      const { error } = await supabase.rpc('revoke_home_base_profile', { p_profile_id: childId })
+      if (error) throw new Error('Could not disconnect Home Base. Try again.')
+      setDisconnected(childId)
+      setDisconnecting(null)
+    })
+  }
   return <div className="family-money">
     <p>In a daily plan, each Math Facts set earns 10¢; the other plan steps are unpaid, and so is extra practice. Zinc can choose any course and earn 10¢ per math set or new lesson and 5¢ per repeated lesson, up to 50¢ a day. Change a balance here with a reason.</p>
     {wallet.error && <p role="alert">{wallet.error} <button onClick={wallet.retry}>Try again</button></p>}
@@ -27,11 +45,15 @@ export default function MoneySection({ profiles }) {
           <input id={`reason-${child.id}`} maxLength={120} required value={draft.reason} onChange={event => setDraft({ reason: event.target.value })} placeholder="Why" />
           <button disabled={busy}>Adjust {child.name}’s balance</button>
         </form>
-        <button type="button" className="pd-button" disabled={busy} onClick={() => run(async () => {
-          const { error } = await supabase.rpc('revoke_home_base_profile', { p_profile_id: child.id })
-          if (error) throw new Error('Could not disconnect Home Base. Try again.')
-          setDisconnected(child.id)
-        })}>Disconnect Home Base for {child.name}</button>
+        {disconnecting === child.id ? <form className="money-adjust" onSubmit={event => disconnect(event, child.id)}>
+          <label htmlFor={`disconnect-password-${child.id}`}>Confirm your parent password</label>
+          <input id={`disconnect-password-${child.id}`} type="password" name="password" autoComplete="current-password" required disabled={busy} />
+          <button className="pd-button" type="submit" disabled={busy}>Remove {child.name}’s connection</button>
+          <button className="pd-button" type="button" disabled={busy} onClick={() => setDisconnecting(null)}>Cancel</button>
+        </form> : <button type="button" className="pd-button" disabled={busy} onClick={() => {
+          setDisconnecting(child.id)
+          setDisconnected(null)
+        }}>Disconnect Home Base for {child.name}</button>}
         {disconnected === child.id && <p role="status">Home Base access removed.</p>}
         {(wallet.entries[child.id] || []).slice(0, 5).map(entry => <div className="money-row money-entry" key={entry.id}><span>{entryLabel(entry)}</span><span>{entry.cents > 0 ? '+' : ''}{entry.cents}¢</span></div>)}
       </fieldset> })}
