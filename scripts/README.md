@@ -203,6 +203,7 @@ content first, so every `content_url` the seeds add already loads.
 44. `setup_guitar_songs.sql` - songs each person marked as learned in the guitar course
 45. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
 46. `setup_account_deletion.sql` - delete account; follow the four steps in its header first (it refuses to install while `family_accounts` is empty)
+47. `setup_home_base.sql` - parent-approved Home Base connections for one child’s plan and wallet
 
 ## B. A fresh database
 
@@ -270,6 +271,7 @@ content first, so every `content_url` the seeds add already loads.
 62. `setup_guitar_songs.sql`
 63. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
 64. `setup_account_deletion.sql` - needs the family account row from step 7
+65. `setup_home_base.sql`
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.

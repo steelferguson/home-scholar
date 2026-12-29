@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { supabase } from '../../../supabaseClient'
 import { useWallet } from '../../../hooks/useWallet'
 import { formatCents, entryLabel } from '../../../lib/wallet'
 import { useAction } from './useAction'
@@ -6,6 +7,7 @@ import { useAction } from './useAction'
 export default function MoneySection({ profiles }) {
   const wallet = useWallet()
   const { busy, error, run } = useAction()
+  const [disconnected, setDisconnected] = useState(null)
   const [adjusting, setAdjusting] = useState({}) // profileId -> { cents, reason }
   if (!wallet) return null
   return <div className="family-money">
@@ -25,6 +27,12 @@ export default function MoneySection({ profiles }) {
           <input id={`reason-${child.id}`} maxLength={120} required value={draft.reason} onChange={event => setDraft({ reason: event.target.value })} placeholder="Why" />
           <button disabled={busy}>Adjust {child.name}’s balance</button>
         </form>
+        <button type="button" className="pd-button" disabled={busy} onClick={() => run(async () => {
+          const { error } = await supabase.rpc('revoke_home_base_profile', { p_profile_id: child.id })
+          if (error) throw new Error('Could not disconnect Home Base. Try again.')
+          setDisconnected(child.id)
+        })}>Disconnect Home Base for {child.name}</button>
+        {disconnected === child.id && <p role="status">Home Base access removed.</p>}
         {(wallet.entries[child.id] || []).slice(0, 5).map(entry => <div className="money-row money-entry" key={entry.id}><span>{entryLabel(entry)}</span><span>{entry.cents > 0 ? '+' : ''}{entry.cents}¢</span></div>)}
       </fieldset> })}
   </div>

@@ -23,3 +23,21 @@ export function sendPlan(page, child, day, steps) {
     return null
   }
 }
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+export function acceptLinkRequest(event, opener) {
+  const { source, origin, data } = event
+  if (!opener || source !== opener || origin !== HOME_BASE || data?.type !== 'home-base:link') return null
+  return typeof data.nonce === 'string' && UUID.test(data.nonce) ? data.nonce : null
+}
+
+export function sendLink(page, nonce, token, child) {
+  if (!page.opener || page.opener.closed) return false
+  try {
+    page.opener.postMessage({ type: 'home-scholar:linked', nonce, token, name: child.name }, HOME_BASE)
+    return true
+  } catch {
+    return false
+  }
+}
