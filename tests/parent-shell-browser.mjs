@@ -54,6 +54,9 @@ try {
     await title(heading).waitFor()
     assert.equal(new URL(page.url()).pathname, path)
   }
+  // Sign out sits in the top bar of every section, and nowhere else.
+  assert.equal(await page.getByRole('banner').getByRole('button', { name: 'Sign out', exact: true }).count(), 1)
+  assert.equal(await page.getByRole('button', { name: /^Sign out/ }).count(), 1)
   // Locking from a section returns to the gate; leaving for the child locks too.
   await page.getByRole('button', { name: 'Lock parent controls' }).click()
   await page.getByRole('heading', { name: 'Parent access' }).waitFor()

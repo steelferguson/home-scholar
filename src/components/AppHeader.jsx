@@ -12,7 +12,7 @@ export default function AppHeader({ user, backTo, backLabel }) {
         <Link to="/" aria-label="Home Scholar courses"><Brand /></Link>
         <div className="header-account">
           <span className="account-email">{family?.active?.name || user.email}</span>
-          {family?.active?.role === 'child' && <label>Switch kid <select aria-label="Switch kid" value={family.active.id} onChange={e => {
+          {family?.active?.role === 'child' && <label>Switch profile <select aria-label="Switch profile" value={family.active.id} onChange={e => {
             stop()
             family.store.select(e.target.value)
             navigate('/', { replace: true })

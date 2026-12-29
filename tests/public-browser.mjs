@@ -194,7 +194,7 @@ try {
   const card = page.getByRole('form', { name: 'Who is learning?' })
   const cardIsFirst = () => page.evaluate(() => {
     const card = document.querySelector('[aria-labelledby="who-is-learning-heading"]')
-    const intro = [...document.querySelectorAll('p')].find(p => p.textContent.startsWith('Choose who will use this iPad'))
+    const intro = [...document.querySelectorAll('p')].find(p => p.textContent.startsWith('Choose who will use this device'))
     return Boolean(card.compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING)
   })
   const expectFreshCard = async () => {
@@ -264,7 +264,7 @@ try {
   await leoAfterReload.getByLabel('Spanish Quest').waitFor()
   assert.deepEqual(await Promise.all(FREE_TITLES.map(title => leoAfterReload.getByLabel(title).isChecked())), [true, false, true, true, false], "Leo's ticks persist after a reload")
   // Sign-up shows the privacy line; sign-in does not.
-  await page.getByRole('button', { name: 'Sign out of family account' }).click()
+  await page.getByRole('banner').getByRole('button', { name: 'Sign out', exact: true }).click()
   await page.getByRole('heading', { name: 'Sign in' }).waitFor()
   assert.equal(await page.getByText('By creating an account').count(), 0)
   // Forgot password? on the sign-in view: the same setup link as the parent page, one neutral reply.
@@ -353,7 +353,7 @@ try {
   assert.deepEqual(await helpLinks(), [0, 0], 'a family child screen has no Privacy or Help link')
   await page.getByRole('heading', { name: 'My money' }).waitFor()
   await page.goto(`${base}/`)
-  await page.getByLabel('Switch kid').selectOption('zinc')
+  await page.getByLabel('Switch profile').selectOption('zinc')
   await page.getByRole('heading', { name: 'Your courses' }).waitFor()
   await page.getByRole('heading', { name: 'My money' }).waitFor()
   assert.equal(await page.getByTestId('coin-count').count(), 0)

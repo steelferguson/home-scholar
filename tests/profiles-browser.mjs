@@ -41,7 +41,7 @@ try {
   await page.screenshot({ path: '/private/tmp/home-scholar-child-profile.png', fullPage: true })
   await page.goto(`${base}/parent`)
   await page.getByLabel('Parent password').waitFor()
-  assert.equal(await page.getByRole('button', { name: 'Sign out of family account' }).count(), 0)
+  assert.equal(await page.getByRole('button', { name: /^Sign out/ }).count(), 0)
   await unlock()
   await page.getByRole('button', { name: /^Rush/ }).click()
   await page.getByRole('heading', { name: 'Today’s learning plan' }).waitFor()
