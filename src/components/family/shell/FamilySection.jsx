@@ -7,13 +7,13 @@ import SoundSettings from './SoundSettings'
 
 // `adder` replaces the add-child form (a public account's PublicFamily passes
 // its own, or null for none).
-export default function FamilySection({ onSignOut, adder }) {
+export default function FamilySection({ adder }) {
   const { profiles, store } = useFamily()
   const { busy, error, run } = useAction()
   const [name, setName] = useState('')
   const navigate = useNavigate()
   return <>
-    <p>Choose who will use this iPad. Kids can switch between child profiles themselves.</p>
+    <p>Choose who will use this device. Children can switch between child profiles themselves.</p>
     {error && <p role="alert">{error}</p>}
     <div className="family-profiles">{profiles.map(profile => <button key={profile.id} disabled={busy} onClick={() => run(() => {
       stop(); store.select(profile.id); navigate('/', { replace: true })
@@ -24,6 +24,5 @@ export default function FamilySection({ onSignOut, adder }) {
     </form> : adder}
     {!profiles.some(p => p.role === 'parent') && <button disabled={busy} onClick={() => run(() => store.create('Parent', 'parent'))}>Create parent profile</button>}
     <SoundSettings />
-    <button className="quiet-button" disabled={busy} onClick={() => run(async () => { if (!store.getSnapshot().unlocked) throw new Error('Parent sign-in required.'); await onSignOut() })}>Sign out of family account</button>
   </>
 }

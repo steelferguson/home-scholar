@@ -33,7 +33,7 @@ try {
     await page.goto(base + path)
     await page.waitForURL(`${base}/`)
   }
-  await page.getByLabel('Switch kid').selectOption('zinc')
+  await page.getByLabel('Switch profile').selectOption('zinc')
   assert.equal(await page.locator('.account-email').innerText(),'Zinc')
   await page.getByRole('link', {name:/Spanish Quest/}).waitFor()
   assert.deepEqual(await page.locator('.course-button h2').allTextContents(), ['Spanish Quest','Math Facts'])

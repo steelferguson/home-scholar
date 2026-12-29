@@ -8,7 +8,7 @@ import { useAction } from './useAction'
 // learning?" in place of its add-child form (first when there are no children)
 // and each child's courses below. The courses are all that row security
 // returns, which for a public account is the free ones.
-export default function PublicFamily({ onSignOut }) {
+export default function PublicFamily() {
   const { profiles, assignments, store } = useFamily()
   const { busy, error, run } = useAction()
   const [courses, setCourses] = useState(null)
@@ -24,7 +24,7 @@ export default function PublicFamily({ onSignOut }) {
   const card = <WhoIsLearning courses={courses} failed={coursesFailed} onRetry={() => setCoursesFailed(false)} busy={busy} run={run} />
   return <>
     {!children.length && card}
-    <FamilySection onSignOut={onSignOut} adder={children.length ? <>
+    <FamilySection adder={children.length ? <>
       {card}
       {courses && <section className="family-courses" aria-labelledby="family-courses-heading">
         <h2 id="family-courses-heading">Courses</h2>
