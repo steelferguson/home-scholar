@@ -5,6 +5,7 @@ import Brand from '../components/Brand'
 export default function Login({ onEmailSignIn, onEmailSignUp, onGoogleSignIn, onForgotPassword }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [confirmation, setConfirmation] = useState('')
   const [isSignUp, setIsSignUp] = useState(false)
   const [error, setError] = useState(null)
   const [notice, setNotice] = useState(null)
@@ -14,6 +15,7 @@ export default function Login({ onEmailSignIn, onEmailSignUp, onGoogleSignIn, on
     e.preventDefault()
     setError(null)
     setNotice(null)
+    if (isSignUp && password !== confirmation) return setError('The two passwords don’t match.')
     setLoading(true)
     try {
       const { error, data } = isSignUp
@@ -72,6 +74,19 @@ export default function Login({ onEmailSignIn, onEmailSignUp, onGoogleSignIn, on
             />
             {!isSignUp && <button type="button" onClick={handleForgotPassword} disabled={loading} className="mt-2 text-sm text-blue-600 hover:underline">Forgot password?</button>}
           </div>
+          {isSignUp && <div>
+            <label htmlFor="confirm-password" className="block text-sm font-medium text-gray-700 mb-1">Confirm password</label>
+            <input
+              id="confirm-password"
+              autoComplete="new-password"
+              type="password"
+              value={confirmation}
+              onChange={e => setConfirmation(e.target.value)}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              required
+              minLength={6}
+            />
+          </div>}
 
           {error && <p role="alert" className="text-red-600 text-sm">{error}</p>}
           {notice && <p role="status" className="text-emerald-700 text-sm">{notice}</p>}
@@ -116,7 +131,7 @@ export default function Login({ onEmailSignIn, onEmailSignUp, onGoogleSignIn, on
             {isSignUp ? 'Already have an account?' : "Don't have an account?"}{' '}
             <button
               type="button"
-              onClick={() => { setIsSignUp(!isSignUp); setError(null); setNotice(null) }}
+              onClick={() => { setIsSignUp(!isSignUp); setConfirmation(''); setError(null); setNotice(null) }}
               className="text-blue-600 hover:underline"
             >
               {isSignUp ? 'Sign in' : 'Sign up'}
