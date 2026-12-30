@@ -44,7 +44,7 @@ try {
       ('${freeCourse}','free-course','Free','en','en'),('${paidCourse}','paid-course','Paid','en','en'),('${familyCourse}','family-course','Family','en','en'),
       (gen_random_uuid(),'math-facts','Math Facts','en','en');
     INSERT INTO lessons(course_id,lesson_number,title) VALUES ('${freeCourse}',1,'One'),('${paidCourse}',1,'One'),('${familyCourse}',1,'One');
-    INSERT INTO flashcard_decks(slug,title) VALUES ('math-facts','Math Facts');`)
+    INSERT INTO flashcard_decks(slug,title) VALUES ('math-facts','Math Facts'),('spelling-2','Spelling (grade 2)');`)
   const person = async (user, name, role) => (await db.query(`INSERT INTO profiles(user_id,name,role) VALUES ($1,$2,$3) RETURNING id`, [user, name, role])).rows[0].id
   await person(family, 'Parent', 'parent'); const familyChild = await person(family, 'Rush', 'child')
   await person(stranger, 'Parent', 'parent'); const strangerChild = await person(stranger, 'Kid', 'child')
@@ -61,6 +61,14 @@ try {
   assert.deepEqual((await db.query(`SELECT slug, tier FROM courses WHERE slug IN ('easy-math','new-course') ORDER BY slug`)).rows,
     [{ slug: 'easy-math', tier: 'free' }, { slug: 'new-course', tier: 'family' }], 'a free slug seeded later starts free; a new course is family')
 
+  // Decks have their own tier: only math-facts is free. The deck is seeded after the script on a fresh database.
+  const deckTiers = async () => Object.fromEntries((await db.query(`SELECT slug, tier FROM flashcard_decks`)).rows.map(d => [d.slug, d.tier]))
+  assert.deepEqual(await deckTiers(), { 'math-facts': 'free', 'spelling-2': 'family' }, 'existing decks: only math-facts is free')
+  await db.exec(`DELETE FROM flashcard_decks WHERE slug = 'math-facts';
+    INSERT INTO flashcard_decks(slug,title) VALUES ('math-facts','Math Facts'),('new-deck','New')`)
+  assert.deepEqual(await deckTiers(), { 'math-facts': 'free', 'spelling-2': 'family', 'new-deck': 'family' }, 'math-facts seeded later starts free; a new deck is family')
+  await assert.rejects(db.query(`UPDATE flashcard_decks SET tier = 'other' WHERE slug = 'new-deck'`), /check constraint/, 'deck tiers are checked')
+
   const as = uid => db.exec(`SELECT set_config('test.uid', '${uid}', false)`)
   const q = async (sql, args, role = 'authenticated') => {
     await db.exec(`SET ROLE ${role}`)
@@ -75,6 +83,12 @@ try {
   assert.equal(count(await q(`select 1 from profiles`)), 2, 'own parent and child only')
   assert.equal(count(await q(`select 1 from course_assignments`)), 0, "the family's rows are invisible")
   assert.equal(count(await q(`select 1 from flashcard_decks`)), 1, 'a signed-in stranger reads the deck (free Math Facts steering)')
+  assert.deepEqual(slugs(await q(`select slug from flashcard_decks`)), ['math-facts'], 'a stranger reads no family deck')
+  // No write policy on decks: a stranger cannot open one up or add one.
+  for (const sql of [`update flashcard_decks set tier = 'free' returning slug`, `delete from flashcard_decks returning slug`])
+    assert.equal(count(await q(sql)), 0, `${sql}: touches no deck`)
+  await assert.rejects(q(`insert into flashcard_decks(slug,title,tier) values ('mine','Mine','free')`), /row-level security/, 'a stranger cannot add a deck')
+  assert.deepEqual(await deckTiers(), { 'math-facts': 'free', 'spelling-2': 'family', 'new-deck': 'family' }, 'deck tiers are unchanged')
   await assert.rejects(q(`insert into course_assignments values ($1,$2)`, [strangerChild, familyCourse]), /row-level security/, 'cannot assign a family course')
   await assert.rejects(q(`insert into course_assignments values ($1,$2)`, [strangerChild, paidCourse]), /row-level security/, 'cannot assign a paid course')
   await assert.rejects(q(`insert into course_assignments values ($1,$2)`, [familyChild, freeCourse]), /row-level security/, "cannot assign to another family's child")
@@ -89,7 +103,7 @@ try {
   await as(family)
   assert.equal(count(await q(`select 1 from courses`)), 6, 'the family sees every course')
   assert.equal(count(await q(`select 1 from lessons`)), 3)
-  assert.equal(count(await q(`select 1 from flashcard_decks`)), 1)
+  assert.deepEqual(slugs(await q(`select slug from flashcard_decks order by slug`)), ['math-facts', 'new-deck', 'spelling-2'], 'the family reads every deck')
   await q(`insert into course_assignments values ($1,$2)`, [familyChild, familyCourse])
   assert.equal((await q(`select is_family_account()`)).rows[0].is_family_account, true)
   await as('')
@@ -270,5 +284,5 @@ try {
   assert.deepEqual((await q(`select child_word_taps($1) as v`, [familyChild])).rows[0].v.map(w => w.word), ['cat'], "the family reads its child's word taps")
   assert.equal((await q(`select child_settings_get($1) as v`, [familyChild])).rows[0].v.semester_start, '2027-01-04', "the family sets its child's semester")
   await as('')
-  console.log('PASS: setup_public_access.sql applies twice; strangers see free courses only and assign only free courses to their own children; decks signed-in only, family_accounts closed, is_family_account answers only for the caller; the family sees everything; is_planned_child is family only; public children finish free lessons with no wallet and no daily plan; reports, check-up results, short-response review and word taps read back are not available to a public account even for its own child; strangers cannot reach the family child through any profile function (word taps and semester settings included; word_taps has no table access), while the family reads every one and Rush is still paid')
+  console.log('PASS: setup_public_access.sql applies twice; strangers see free courses only and assign only free courses to their own children; strangers read the math-facts deck only and cannot write decks, signed-out visitors read none; family_accounts closed, is_family_account answers only for the caller; the family sees everything; is_planned_child is family only; public children finish free lessons with no wallet and no daily plan; reports, check-up results, short-response review and word taps read back are not available to a public account even for its own child; strangers cannot reach the family child through any profile function (word taps and semester settings included; word_taps has no table access), while the family reads every one and Rush is still paid')
 } finally { await db.close() }
