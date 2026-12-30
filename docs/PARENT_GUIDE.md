@@ -39,7 +39,7 @@ The other sections:
   reading **Fluency check**.
 - **Money**: balances, and changes with a reason.
 - **Printables**: worksheets and other paper pages.
-- **Family**: choose who uses this iPad, add a child, sign out.
+- **Family**: choose who uses this device, add a child. Sign out is in the top bar of the parent page.
 - **Guide**: this guide.
 
 On a phone the first four are along the bottom and the rest are under **More**.

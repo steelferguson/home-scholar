@@ -7,6 +7,7 @@ import { supabase } from '../../../supabaseClient'
 import Brand from '../../Brand'
 import SectionBoundary from './SectionBoundary'
 import { chosenChild, sectionFor, sectionPath, sectionsFor } from './sections'
+import { useAction } from './useAction'
 import './shell.css'
 
 const TodayView = lazy(() => import('./TodayView'))
@@ -33,6 +34,7 @@ export default function ParentShell({ onSignOut }) {
   const { pathname, hash } = useLocation()
   const [params, setParams] = useSearchParams()
   const [moreOpen, setMoreOpen] = useState(false)
+  const { busy, error, run } = useAction()
   const main = useRef(null)
   const more = useRef(null)
   const shown = useRef(null)
@@ -73,6 +75,7 @@ export default function ParentShell({ onSignOut }) {
       <div className="pd-headactions">
         {active && <Link className="pd-button" to="/" onClick={() => { if (active.role === 'child') store.lock() }}>{active.role === 'child' ? `Back to ${active.name}` : 'My courses'}</Link>}
         <button type="button" className="pd-button" aria-label="Lock parent controls" onClick={() => { stop(); store.lock() }}>Lock</button>
+        <button type="button" className="pd-button" disabled={busy} onClick={() => run(onSignOut)}>Sign out</button>
       </div>
     </header>
     <nav className={`pd-nav ${moreOpen ? 'is-open' : ''}`} aria-label="Parent sections">
@@ -84,9 +87,10 @@ export default function ParentShell({ onSignOut }) {
     </nav>
     {moreOpen && <div className="pd-scrim" onClick={() => setMoreOpen(false)} />}
     <main className="pd-main" ref={main} tabIndex={-1}>
+      {error && <p role="alert">{error}</p>}
       {id !== 'print' && <div className="pd-title"><h1>{section.title}</h1>{section.lead && <p>{section.lead}</p>}</div>}
       <SectionBoundary key={id}><Suspense fallback={<p role="status" className="pd-loading">Loading {section.nav}…</p>}>
-        <SectionBody id={id} isFamily={isFamily} children={children} planned={planned} shownPlanned={shownPlanned} chosen={chosen} first={params.get('child')} onSignOut={onSignOut} />
+        <SectionBody id={id} isFamily={isFamily} children={children} planned={planned} shownPlanned={shownPlanned} chosen={chosen} first={params.get('child')} />
       </Suspense></SectionBoundary>
     </main>
   </div>
@@ -94,7 +98,7 @@ export default function ParentShell({ onSignOut }) {
 
 // .family-panel is the look the housed components were built in (buttons,
 // inputs, spacing); report.css also prints by it.
-function SectionBody({ id, isFamily, children, planned, shownPlanned, chosen, first, onSignOut }) {
+function SectionBody({ id, isFamily, children, planned, shownPlanned, chosen, first }) {
   const needs = { week: planned, progress: planned, plan: planned, reports: planned, review: children, checkups: children, money: children }[id]
   if (needs && !needs.length) return <section className="pd-card pd-empty">
     <h2>{children.length ? 'No child is on a daily plan' : 'No children yet'}</h2>
@@ -114,7 +118,7 @@ function SectionBody({ id, isFamily, children, planned, shownPlanned, chosen, fi
     {id === 'reports' && <ParentReport client={supabase} profiles={shownPlanned} />}
     {id === 'checkups' && <CheckupsSection client={supabase} profiles={children} planned={planned} first={first} />}
     {id === 'money' && <MoneySection profiles={children} />}
-    {id === 'family' && (isFamily ? <FamilySection onSignOut={onSignOut} /> : <PublicFamily onSignOut={onSignOut} />)}
+    {id === 'family' && (isFamily ? <FamilySection /> : <PublicFamily />)}
     {id === 'account' && <AccountSection />}
   </div>
 }

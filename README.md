@@ -46,6 +46,18 @@ Tutoring and broader cross-app capabilities remain future work.
 _Last updated: 2026-12-29_
 
 **Live** (database migrated + seeded on the production Supabase project):
+- **Lesson API v1** ([guide](docs/LESSON_API.md) · [OpenAPI](public/lesson-api.openapi.json)).
+  A parent can issue a revocable key under Family for one child's saved plans,
+  next step and completed lessons. Requires `scripts/setup_lesson_agent.sql`
+  after `setup_home_base.sql` and a Vercel deployment. No keys are issued by default.
+- **Learn with blocks** (no SQL). Math Facts,
+  Math Strategies and Easy Math open with three worked examples. Use **All facts**
+  to explore every fact in the lesson, or **Start** to go straight to the keypad.
+  For 8 + 7, two blocks move from 7 to fill the first ten. For 15 − 7, take
+  away five to reach ten, then two more. **Show with blocks** explains a missed
+  answer. Studying blocks is unscored and never finishes a lesson.
+  Preview at `/preview.html?lesson=math-facts/lesson_01` or `lesson_02`.
+  Offline check with `tests/profiles-serve.mjs` and `tests/fact-blocks-browser.mjs`.
 - **Sound and vibration** (built, live with the next deploy; no SQL): short
   synthesized sounds for answers, finished lessons, money and mastery, a speaker
   button for the child and switches in the parent's Family section
@@ -193,10 +205,6 @@ _Last updated: 2026-12-29_
   The companion native shell branch also prepares matching icon/splash assets.
 
 **In progress:**
-- **Lesson API v1** ([guide](docs/LESSON_API.md) · [OpenAPI](public/lesson-api.openapi.json)).
-  A parent can issue a revocable key under Family for one child's saved plans,
-  next step and completed lessons. Requires `scripts/setup_lesson_agent.sql`
-  after `setup_home_base.sql` and a Vercel deployment. No keys are issued by default.
 - Business Communication course: 11 visual lessons (pyramid principle, MECE,
   impromptu speaking, vocal delivery, SCQA presentations, business writing,
   meetings/feedback, Q&A, persuasion, data storytelling, remote presence)
