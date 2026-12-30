@@ -11,7 +11,7 @@ const loadCourses = () => queryData(supabase.from('courses').select('id,title').
 export default function WalletRewardEditor({ child }) {
   const [open, setOpen] = useState(false)
   return <section aria-label={`Assign rewards for ${child.name}`}>
-    <button type="button" className="pd-button" aria-expanded={open} onClick={() => setOpen(!open)}>
+    <button type="button" className="pd-button" data-money-tour="award" aria-expanded={open} onClick={() => setOpen(!open)}>
       Assign money or stars
     </button>
     {open && <Editor child={child} />}
