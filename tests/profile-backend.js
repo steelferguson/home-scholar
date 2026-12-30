@@ -97,6 +97,7 @@ export const supabase = {
     if (stranger && name === 'wallet_summary') return { data: [] }
     const key = 'fixture:wallet_entries'
     const rows = JSON.parse(localStorage.getItem(key) || '[]')
+    if (name === 'wallet_recent_entries') return { data: stranger ? [] : rows.slice(0, 60) }
     if (name === 'wallet_reward_settings' || name === 'set_wallet_step_reward' || name === 'set_wallet_lesson_reward' || name === 'adjust_wallet') {
       if (stranger || !initial.some(p => p.id === args.p_profile_id && p.role === 'child')) return { error: { code: '42501' } }
       const rewardKey = `fixture:wallet-rewards:${args.p_profile_id}`

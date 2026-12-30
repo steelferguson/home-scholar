@@ -8,6 +8,14 @@ export async function checkFamilyLedger(db, family, stranger, child, sibling) {
   const auth = (age = 0) => query(`SELECT set_config('test.jwt', jsonb_build_object('amr', jsonb_build_array(
     jsonb_build_object('method','password','timestamp',extract(epoch FROM now())::bigint - $1::int)))::text, false)`, [age])
   const lesson = (await one("SELECT l.id FROM lessons l JOIN courses c ON l.course_id=c.id WHERE c.slug='math-facts' ORDER BY l.lesson_number LIMIT 1")).id
+  assert.match((await one(`SELECT pg_get_constraintdef(oid) AS rule FROM pg_constraint
+    WHERE conrelid = 'public.wallet_entries'::regclass AND conname = 'wallet_entries_cents_check'`))?.rule ?? '',
+    /cents <> 0/, 'legacy wallet nonzero check stays intact')
+  assert.match((await one(`SELECT pg_get_constraintdef(oid) AS rule FROM pg_constraint
+    WHERE conrelid = 'public.free_choice_completions'::regclass AND conname = 'free_choice_completions_cents_check'`))?.rule ?? '',
+    /cents <= 10/, 'legacy caps on free-choice receipts stay intact')
+  assert.ok(await one("SELECT 1 FROM pg_policies WHERE tablename='wallet_entries' AND policyname='wallet_insert_adjustment'"))
+  const otherLesson = (await one("SELECT id FROM lessons WHERE id <> $1 ORDER BY id LIMIT 1", [lesson])).id
   const outside = (await one("SELECT id FROM profiles WHERE user_id=$1 AND role='child'", [stranger])).id
   const grant = async id => (await one('SELECT create_home_base_wallet_grant($1) AS token', [id])).token
   const wallet = async (token, cursor) => (await one('SELECT read_home_base_wallet($1, $2, $3) AS data', [token, cursor?.at ?? null, cursor?.id ?? null])).data
@@ -26,19 +34,34 @@ export async function checkFamilyLedger(db, family, stranger, child, sibling) {
   await assert.rejects(assign(sibling, lesson, 650, 51), /between/)
   await assert.rejects(grant(outside), /Fresh parent password/)
   await assert.rejects(query('SELECT * FROM wallet_lesson_rewards'), /permission denied/)
+  await assert.rejects(query('SELECT * FROM scholar_wallet_private.wallet_custom_entries'), /permission denied/)
   await assert.rejects(query('TRUNCATE wallet_entries'), /permission denied/)
   await assert.rejects(query(`INSERT INTO wallet_entries(user_id,profile_id,cents,kind,reason) VALUES ($1,$2,5,'adjustment','Unapproved')`, [family, child]), /permission denied|row-level security/)
   const summaryToken = (await one('SELECT create_home_base_grant($1) AS token', [child])).token
   const walletToken = await grant(child)
   const siblingToken = await grant(sibling)
+  const siblingSummaryToken = (await one('SELECT create_home_base_grant($1) AS token', [sibling])).token
   const made = await adjustment(-250, 'Pencils')
   assert.deepEqual(await adjustment(-250, 'Pencils'), made)
   await assert.rejects(adjustment(-251, 'Pencils'), /different/)
+  const thisWeek = async profile => (await one(
+    "SELECT child_week_report($1, (now() AT TIME ZONE 'America/Chicago')::date) AS report", [profile],
+  )).report.totals.cents
+  const before = await thisWeek(sibling)
   await assign(sibling, lesson, 650, 2)
   const attempt = crypto.randomUUID()
   assert.equal(await finishFree(lesson, attempt), 650)
   assert.equal(await finishFree(lesson, attempt), 650)
   assert.equal(await finishFree(lesson), 0, 'a second finish does not repeat the assigned bonus')
+  assert.equal(await thisWeek(sibling), before + 650, 'weekly earnings include custom cash once')
+  await assign(sibling, otherLesson, 0, null)
+  const unpaidAttempt = crypto.randomUUID()
+  assert.equal(await finishFree(otherLesson, unpaidAttempt), 0, 'a literal zero overrides the default')
+  await assign(sibling, otherLesson, 100, null)
+  assert.equal(await finishFree(otherLesson, unpaidAttempt), 0, 'a retry keeps its original zero receipt')
+  const legacyBase = (await one('SELECT balance FROM wallet_summary() WHERE profile_id=$1', [sibling])).balance
+  const { entries: recent } = await one('SELECT wallet_recent_entries() AS entries')
+  assert.ok(recent.some(row => row.profile_id === sibling && row.cents === 650 && row.stars === 2))
 
   // Finish today's exact activity, including an offline card. Pay no cash for a
   // stars-only activity and keep the receipt count and identity intact on retry.
@@ -65,8 +88,14 @@ export async function checkFamilyLedger(db, family, stranger, child, sibling) {
   await as(stranger)
   await auth()
   await assert.rejects(adjustment(30, 'Not this family'), /Fresh parent password|Child profile unavailable/)
+  assert.deepEqual((await one('SELECT wallet_recent_entries() AS entries')).entries, [])
+  assert.deepEqual((await query('SELECT * FROM wallet_summary()')).rows, [])
   await as('', 'anon')
   assert.equal(await wallet(summaryToken), null)
+  assert.equal(await wallet(siblingSummaryToken), null)
+  await assert.rejects(query('SELECT wallet_recent_entries()'), /permission denied/)
+  const baseSummary = (await one('SELECT read_home_base_grant($1) AS data', [siblingSummaryToken])).data
+  assert.equal(baseSummary.wallet.balance, legacyBase)
   assert.equal(await wallet('0'.repeat(64)), null)
   const history = await wallet(walletToken)
   const siblingHistory = await wallet(siblingToken)
@@ -82,6 +111,8 @@ export async function checkFamilyLedger(db, family, stranger, child, sibling) {
 
   // Inclusive equality would duplicate a receipt when rows share a timestamp.
   await db.exec('RESET ROLE')
+  assert.equal((await one('SELECT cents, assigned_cents FROM free_choice_completions WHERE attempt_id = $1', [attempt])).cents, 0)
+  assert.equal((await one('SELECT cents, assigned_cents FROM free_choice_completions WHERE attempt_id = $1', [attempt])).assigned_cents, 650)
   await query(`INSERT INTO wallet_entries(user_id,profile_id,cents,kind,reason) SELECT $1,$2,1,'adjustment','Fixture' FROM generate_series(1, 51)`, [family, sibling])
   await as('', 'anon')
   const page = await wallet(siblingToken)

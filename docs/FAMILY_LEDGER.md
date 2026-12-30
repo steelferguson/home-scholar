@@ -29,8 +29,16 @@ Scholar records. Children can see their own balances.
 
 Apply `scripts/setup_family_ledger.sql` after `setup_home_base.sql` and the
 plan and wallet setup scripts, then deploy Scholar. The original connection
-and completion RPCs keep their existing signatures. The new history RPC
+and completion RPCs keep their existing signatures. Standard awards and
+adjustments keep their existing table checks and receipt IDs. Custom money
+and stars are stored beside those records. Balances and history combine
+both kinds of entries. The new history RPC
 `read_home_base_wallet` uses a separately approved token and paginates from
 the last timestamp and record ID. It returns a balance and entry count for
 each page, with a stable Scholar profile ID and immutable record IDs for
 reconciliation in Home Base.
+
+On an existing database, replace `child_week_report(uuid, date)` with its
+current definition from `scripts/setup_reports.sql` after applying the
+ledger schema. Its Earned total uses the combined wallet when available and
+still reads standard earnings on older database setups.

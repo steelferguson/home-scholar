@@ -2,27 +2,41 @@
 -- This file adds optional per-activity awards and leaves existing entries intact.
 BEGIN;
 
-ALTER TABLE public.wallet_entries
-  ADD COLUMN IF NOT EXISTS stars integer NOT NULL DEFAULT 0 CHECK (stars BETWEEN 0 AND 50),
-  ADD COLUMN IF NOT EXISTS assigned_lesson boolean NOT NULL DEFAULT false;
-ALTER TABLE public.wallet_entries
-  DROP CONSTRAINT IF EXISTS wallet_entries_kind_check,
-  DROP CONSTRAINT IF EXISTS wallet_entries_cents_check,
-  DROP CONSTRAINT IF EXISTS wallet_entry_award;
-ALTER TABLE public.wallet_entries
-  ADD CONSTRAINT wallet_entries_kind_check CHECK (kind IN ('lesson', 'replay', 'practice', 'adjustment', 'custom')),
-  ADD CONSTRAINT wallet_entry_award CHECK (
-    (kind = 'custom' AND cents >= 0 AND (cents > 0 OR stars > 0))
-    OR (kind <> 'custom' AND cents <> 0 AND stars = 0 AND NOT assigned_lesson)
-  );
-CREATE UNIQUE INDEX IF NOT EXISTS wallet_entries_assigned_lesson
-  ON public.wallet_entries(profile_id, lesson_id) WHERE assigned_lesson;
+CREATE SCHEMA IF NOT EXISTS scholar_wallet_private;
+REVOKE ALL ON SCHEMA scholar_wallet_private FROM public, anon, authenticated;
+
+-- Keep the existing award and receipt constraints. Custom amounts and
+-- stars-only awards live in their own table alongside the ordinary wallet.
+CREATE TABLE IF NOT EXISTS scholar_wallet_private.wallet_custom_entries (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  profile_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+  cents integer NOT NULL CHECK (cents BETWEEN 0 AND 1000000),
+  stars integer NOT NULL CHECK (stars BETWEEN 0 AND 50),
+  lesson_id uuid REFERENCES public.lessons(id) ON DELETE SET NULL,
+  reason text,
+  assigned_lesson boolean NOT NULL DEFAULT false,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (cents > 0 OR stars > 0)
+);
+ALTER TABLE scholar_wallet_private.wallet_custom_entries ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON scholar_wallet_private.wallet_custom_entries FROM public, anon, authenticated, service_role;
+CREATE UNIQUE INDEX IF NOT EXISTS wallet_custom_entries_assigned_lesson
+  ON scholar_wallet_private.wallet_custom_entries(profile_id, lesson_id) WHERE assigned_lesson;
+CREATE INDEX IF NOT EXISTS wallet_custom_entries_history
+  ON scholar_wallet_private.wallet_custom_entries(profile_id, created_at DESC, id DESC);
 CREATE INDEX IF NOT EXISTS wallet_entries_history
   ON public.wallet_entries(profile_id, created_at DESC, id DESC);
 
--- All manual writes go through the recently authenticated parent operation.
-DROP POLICY IF EXISTS wallet_insert_adjustment ON public.wallet_entries;
-REVOKE ALL ON public.wallet_entries FROM public, anon, authenticated;
+CREATE OR REPLACE VIEW scholar_wallet_private.wallet_all_entries WITH (security_invoker = true) AS
+  SELECT id, profile_id, cents, 0 AS stars, kind, lesson_id, reason, created_at FROM public.wallet_entries
+  UNION ALL
+  SELECT id, profile_id, cents, stars, 'custom'::text AS kind, lesson_id, reason, created_at
+    FROM scholar_wallet_private.wallet_custom_entries;
+REVOKE ALL ON scholar_wallet_private.wallet_all_entries FROM public, anon, authenticated, service_role;
+
+-- Retain the existing RLS policy and routes for reads. Manual writes use the
+-- password-confirmed operation below.
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public.wallet_entries FROM public, anon, authenticated;
 GRANT SELECT ON public.wallet_entries TO authenticated;
 
 CREATE TABLE IF NOT EXISTS public.wallet_lesson_rewards (
@@ -43,17 +57,10 @@ ALTER TABLE public.child_daily_steps
   ADD COLUMN IF NOT EXISTS earned_kind text;
 CREATE UNIQUE INDEX IF NOT EXISTS child_daily_steps_reward_step ON public.child_daily_steps(reward_step_id);
 
-ALTER TABLE public.free_choice_completions DROP CONSTRAINT IF EXISTS free_choice_completions_cents_check;
-ALTER TABLE public.free_choice_completions ADD CONSTRAINT free_choice_completions_cents_check CHECK (cents BETWEEN 0 AND 1000000);
-
--- The daily cap still applies to the standard rates. A parent-specified award
--- does not affect the normal math practice allowance.
-CREATE OR REPLACE FUNCTION public.wallet_today(p_profile_id uuid)
-RETURNS int LANGUAGE sql STABLE SET search_path = '' AS $$
-  SELECT coalesce(sum(cents), 0)::int FROM public.wallet_entries
-  WHERE profile_id = p_profile_id AND kind IN ('lesson', 'practice', 'replay')
-    AND created_at >= ((now() AT TIME ZONE 'America/Chicago')::date::timestamp AT TIME ZONE 'America/Chicago')
-$$;
+-- Snapshot the optional assigned amount so a retry returns the same result
+-- even if the parent later removes the assignment. Standard cents stay 0–10.
+ALTER TABLE public.free_choice_completions
+  ADD COLUMN IF NOT EXISTS assigned_cents integer CHECK (assigned_cents BETWEEN 0 AND 1000000);
 
 CREATE OR REPLACE FUNCTION public.wallet_reward_check(p_cents integer, p_stars integer)
 RETURNS void LANGUAGE plpgsql IMMUTABLE SET search_path = '' AS $$
@@ -118,7 +125,7 @@ BEGIN
     ), '[]'::jsonb),
     'lessons', coalesce((
       SELECT jsonb_agg(jsonb_build_object('id', r.lesson_id, 'title', l.title, 'cents', r.cents, 'stars', r.stars,
-        'awarded', EXISTS (SELECT FROM public.wallet_entries w WHERE w.profile_id = r.profile_id AND w.lesson_id = r.lesson_id AND w.assigned_lesson)
+        'awarded', EXISTS (SELECT FROM scholar_wallet_private.wallet_custom_entries w WHERE w.profile_id = r.profile_id AND w.lesson_id = r.lesson_id AND w.assigned_lesson)
       ) ORDER BY l.title, r.lesson_id)
       FROM public.wallet_lesson_rewards r JOIN public.lessons l ON l.id = r.lesson_id
       WHERE r.profile_id = p_profile_id
@@ -141,6 +148,9 @@ BEGIN
     OR coalesce(length(btrim(p_reason)), 0) NOT BETWEEN 1 AND 120 THEN
     RAISE EXCEPTION 'Enter a valid amount and a reason' USING ERRCODE = '22023';
   END IF;
+  IF EXISTS (SELECT FROM scholar_wallet_private.wallet_custom_entries WHERE id = p_request_id) THEN
+    RAISE EXCEPTION 'That request already records a different change' USING ERRCODE = '22023';
+  END IF;
   INSERT INTO public.wallet_entries(id, user_id, profile_id, cents, kind, reason)
     VALUES (p_request_id, owner_id, p_profile_id, p_cents, 'adjustment', btrim(p_reason))
     ON CONFLICT (id) DO NOTHING;
@@ -150,22 +160,20 @@ BEGIN
     RAISE EXCEPTION 'That request already records a different change' USING ERRCODE = '22023';
   END IF;
   RETURN jsonb_build_object('id', entry.id, 'profile_id', entry.profile_id, 'cents', entry.cents,
-    'kind', entry.kind, 'reason', entry.reason, 'created_at', entry.created_at, 'stars', entry.stars);
+    'kind', entry.kind, 'reason', entry.reason, 'created_at', entry.created_at, 'stars', 0);
 END $$;
 
 -- A lesson-wide assignment is redeemed once. A today's-step assignment belongs
 -- to a concrete plan row and is handled by the daily-plan completion receipt.
-CREATE OR REPLACE FUNCTION public.wallet_complete_assigned_lesson(
-  p_owner_id uuid, p_profile_id uuid, p_lesson_id uuid
-) RETURNS integer LANGUAGE plpgsql SET search_path = '' AS $$
+CREATE OR REPLACE FUNCTION public.wallet_complete_assigned_lesson(p_profile_id uuid, p_lesson_id uuid) RETURNS integer LANGUAGE plpgsql SET search_path = '' AS $$
 DECLARE
   assigned public.wallet_lesson_rewards;
 BEGIN
   SELECT * INTO assigned FROM public.wallet_lesson_rewards WHERE profile_id = p_profile_id AND lesson_id = p_lesson_id;
   IF NOT FOUND THEN RETURN NULL; END IF;
   IF coalesce(assigned.cents, 0) > 0 OR coalesce(assigned.stars, 0) > 0 THEN
-    INSERT INTO public.wallet_entries(user_id, profile_id, lesson_id, cents, stars, kind, reason, assigned_lesson)
-      SELECT p_owner_id, p_profile_id, l.id, coalesce(assigned.cents, 0), coalesce(assigned.stars, 0), 'custom', l.title, true
+    INSERT INTO scholar_wallet_private.wallet_custom_entries(profile_id, lesson_id, cents, stars, reason, assigned_lesson)
+      SELECT p_profile_id, l.id, coalesce(assigned.cents, 0), coalesce(assigned.stars, 0), l.title, true
       FROM public.lessons l WHERE l.id = p_lesson_id
       ON CONFLICT (profile_id, lesson_id) WHERE assigned_lesson DO NOTHING;
     IF NOT FOUND AND assigned.cents IS NOT NULL THEN RETURN 0; END IF;
@@ -205,12 +213,12 @@ BEGIN
     IF step.reward_cents IS NOT NULL OR step.reward_stars IS NOT NULL THEN
       amount := step.reward_cents;
       IF amount > 0 OR step.reward_stars > 0 THEN
-        INSERT INTO public.wallet_entries(user_id, profile_id, cents, stars, kind, lesson_id, reason)
-        VALUES (child_user, p_profile_id, coalesce(amount, 0), coalesce(step.reward_stars, 0), 'custom', p_lesson_id,
+        INSERT INTO scholar_wallet_private.wallet_custom_entries(profile_id, cents, stars, lesson_id, reason)
+        VALUES (p_profile_id, coalesce(amount, 0), coalesce(step.reward_stars, 0), p_lesson_id,
           coalesce((SELECT l.title FROM public.lessons l WHERE l.id = p_lesson_id), step.title, step.label));
       END IF;
     ELSE
-      amount := public.wallet_complete_assigned_lesson(child_user, p_profile_id, p_lesson_id);
+      amount := public.wallet_complete_assigned_lesson(p_profile_id, p_lesson_id);
     END IF;
     IF amount IS NOT NULL THEN
       UPDATE public.child_daily_steps s SET completed = true, cents = amount, completed_at = now(), earned_kind = 'custom'
@@ -268,7 +276,7 @@ BEGIN
   SELECT * INTO receipt FROM public.free_choice_completions r WHERE r.profile_id=p_profile_id AND r.attempt_id=p_attempt_id;
   IF FOUND THEN
     IF receipt.lesson_id IS DISTINCT FROM p_lesson_id THEN RAISE EXCEPTION 'Different lesson'; END IF;
-    RETURN CASE WHEN family THEN receipt.cents WHEN receipt.is_repeat THEN -1 ELSE 0 END;
+    RETURN CASE WHEN family THEN coalesce(receipt.assigned_cents, receipt.cents) WHEN receipt.is_repeat THEN -1 ELSE 0 END;
   END IF;
   IF NOT family THEN
     repeat_finish := EXISTS (SELECT FROM public.user_progress u WHERE u.profile_id=p_profile_id AND u.lesson_id=p_lesson_id AND u.status='completed')
@@ -281,10 +289,10 @@ BEGIN
     RETURN CASE WHEN repeat_finish THEN -1 ELSE 0 END;
   END IF;
   SELECT l.lesson_type INTO STRICT lesson_type FROM public.lessons l WHERE l.id=p_lesson_id;
-  amount := public.wallet_complete_assigned_lesson(owner_id, p_profile_id, p_lesson_id);
+  amount := public.wallet_complete_assigned_lesson(p_profile_id, p_lesson_id);
   IF amount IS NOT NULL THEN
-    INSERT INTO public.free_choice_completions(profile_id, attempt_id, lesson_id, cents)
-      VALUES (p_profile_id, p_attempt_id, p_lesson_id, amount);
+    INSERT INTO public.free_choice_completions(profile_id, attempt_id, lesson_id, cents, assigned_cents)
+      VALUES (p_profile_id, p_attempt_id, p_lesson_id, 0, amount);
     INSERT INTO public.user_progress(user_id,profile_id,lesson_id,status,completed_at)
       VALUES (owner_id,p_profile_id,p_lesson_id,'completed',now())
       ON CONFLICT (profile_id,lesson_id) DO UPDATE SET status='completed',completed_at=now(),updated_at=now();
@@ -307,6 +315,67 @@ BEGIN
   END IF;
   RETURN amount;
 END $$;
+
+-- The existing balance uses both sources. The standard daily allowance still
+-- reads just the original wallet, because assigned amounts have their own rates.
+CREATE OR REPLACE FUNCTION public.wallet_summary()
+RETURNS TABLE (profile_id uuid, balance int, earned_today int, cap int)
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+  SELECT p.id, coalesce(sum(w.cents), 0)::int, public.wallet_today(p.id), 50
+  FROM public.profiles p LEFT JOIN scholar_wallet_private.wallet_all_entries w ON w.profile_id = p.id
+  WHERE p.user_id = auth.uid() AND p.role = 'child' AND public.is_family_account()
+  GROUP BY p.id
+$$;
+
+CREATE OR REPLACE FUNCTION public.wallet_recent_entries()
+RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+  SELECT coalesce(jsonb_agg(to_jsonb(recent) ORDER BY recent.created_at DESC, recent.id DESC), '[]'::jsonb)
+  FROM (
+    SELECT w.id, w.profile_id, w.cents, w.stars, w.kind, w.reason, w.created_at,
+      CASE WHEN l.id IS NOT NULL THEN jsonb_build_object('title', l.title) END AS lesson
+    FROM scholar_wallet_private.wallet_all_entries w
+    JOIN public.profiles p ON p.id = w.profile_id AND p.role = 'child' AND p.user_id = auth.uid()
+    LEFT JOIN public.lessons l ON l.id = w.lesson_id
+    WHERE public.is_family_account()
+    ORDER BY w.created_at DESC, w.id DESC LIMIT 60
+  ) recent
+$$;
+
+-- Summary-only grants see the previous response shape with the combined totals.
+CREATE OR REPLACE FUNCTION public.read_home_base_grant(p_token text)
+RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+  WITH linked AS (
+    SELECT g.profile_id, p.name, (now() AT TIME ZONE 'America/Chicago')::date AS day
+    FROM public.home_base_grants g
+    JOIN public.profiles p ON p.id = g.profile_id AND p.role = 'child'
+    JOIN public.family_accounts a ON a.user_id = p.user_id
+    WHERE p_token ~ '^[0-9a-f]{64}$' AND g.token_hash = sha256(convert_to(p_token, 'UTF8'))
+  )
+  SELECT jsonb_build_object(
+    'day', linked.day,
+    'childName', linked.name,
+    'steps', coalesce((
+      SELECT jsonb_agg(jsonb_build_object(
+        'label', left(coalesce(nullif(btrim(s.label), ''), 'Lesson'), 150),
+        'title', left(coalesce(nullif(btrim(l.title), ''), nullif(btrim(s.title), ''), 'Lesson'), 500),
+        'status', CASE WHEN s.completed THEN 'done' WHEN s.skipped THEN 'skipped' ELSE 'todo' END
+      ) ORDER BY s.slot)
+      FROM (
+        SELECT * FROM public.child_daily_steps s
+        WHERE s.profile_id = linked.profile_id AND s.school_day = linked.day
+        ORDER BY s.slot LIMIT 100
+      ) s
+      LEFT JOIN public.lessons l ON l.id = s.lesson_id
+    ), '[]'::jsonb),
+    'wallet', (
+      SELECT jsonb_build_object(
+        'balance', coalesce(sum(w.cents), 0),
+        'earnedToday', coalesce(sum(w.cents) FILTER (WHERE w.kind <> 'adjustment' AND w.created_at >= (linked.day::timestamp AT TIME ZONE 'America/Chicago')), 0),
+        'deductionsToday', coalesce(sum(-w.cents::bigint) FILTER (WHERE w.kind = 'adjustment' AND w.cents < 0 AND w.created_at >= (linked.day::timestamp AT TIME ZONE 'America/Chicago')), 0)
+      ) FROM scholar_wallet_private.wallet_all_entries w WHERE w.profile_id = linked.profile_id
+    )
+  ) FROM linked
+$$;
 
 -- Existing connections keep their original plan and wallet summary access.
 -- Only an explicit new approval includes the itemized history.
@@ -338,7 +407,7 @@ CREATE OR REPLACE FUNCTION public.read_home_base_wallet(
         WHEN 'lesson' THEN 'Lesson' WHEN 'replay' THEN 'Repeated lesson' WHEN 'practice' THEN 'Practice'
         WHEN 'adjustment' THEN 'Balance adjustment' ELSE 'Assigned reward' END), 500) AS label,
       CASE WHEN w.kind = 'adjustment' THEN 'Scholar parent' ELSE 'Home Scholar' END AS actor
-    FROM linked JOIN public.wallet_entries w ON w.profile_id = linked.id LEFT JOIN public.lessons l ON l.id = w.lesson_id
+    FROM linked JOIN scholar_wallet_private.wallet_all_entries w ON w.profile_id = linked.id LEFT JOIN public.lessons l ON l.id = w.lesson_id
     WHERE p_before_at IS NULL OR (w.created_at, w.id) < (p_before_at, p_before_id)
     ORDER BY w.created_at DESC, w.id DESC LIMIT 51
   )
@@ -359,20 +428,22 @@ CREATE OR REPLACE FUNCTION public.read_home_base_wallet(
   )
   FROM linked CROSS JOIN LATERAL (
     SELECT coalesce(sum(w.cents), 0) AS balance, count(*) AS count
-    FROM public.wallet_entries w WHERE w.profile_id = linked.id
+    FROM scholar_wallet_private.wallet_all_entries w WHERE w.profile_id = linked.id
   ) totals
 $$;
 
 REVOKE ALL ON FUNCTION public.wallet_reward_check(integer, integer),
-  public.wallet_complete_assigned_lesson(uuid, uuid, uuid),
+  public.wallet_complete_assigned_lesson(uuid, uuid),
   public.set_wallet_lesson_reward(uuid, uuid, integer, integer),
   public.set_wallet_step_reward(uuid, uuid, integer, integer),
   public.wallet_reward_settings(uuid), public.adjust_wallet(uuid, uuid, integer, text),
-  public.create_home_base_wallet_grant(uuid), public.read_home_base_wallet(text, timestamptz, uuid)
+  public.wallet_summary(), public.wallet_recent_entries(), public.create_home_base_wallet_grant(uuid),
+  public.read_home_base_wallet(text, timestamptz, uuid), public.read_home_base_grant(text)
   FROM public, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.set_wallet_lesson_reward(uuid, uuid, integer, integer),
   public.set_wallet_step_reward(uuid, uuid, integer, integer),
   public.wallet_reward_settings(uuid), public.adjust_wallet(uuid, uuid, integer, text),
-  public.create_home_base_wallet_grant(uuid) TO authenticated;
-GRANT EXECUTE ON FUNCTION public.read_home_base_wallet(text, timestamptz, uuid) TO anon;
+  public.wallet_summary(), public.wallet_recent_entries(), public.create_home_base_wallet_grant(uuid) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.read_home_base_wallet(text, timestamptz, uuid),
+  public.read_home_base_grant(text) TO anon;
 COMMIT;

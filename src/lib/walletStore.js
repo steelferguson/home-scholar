@@ -14,7 +14,7 @@ export function createWalletStore(client) {
       publish({ loading: true, error: null })
       const [summary, recent] = await Promise.all([
         client.rpc('wallet_summary'),
-        client.from('wallet_entries').select('id,profile_id,cents,stars,kind,reason,created_at,lesson:lessons(title)').order('created_at', { ascending: false }).limit(60),
+        client.rpc('wallet_recent_entries'),
       ])
       if (summary.error || recent.error) { publish({ loading: false, error: 'Could not load the wallet.' }); return }
       const summaries = Object.fromEntries((summary.data || []).map(row => [row.profile_id, shape(row)]))

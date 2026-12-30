@@ -17,13 +17,9 @@ function fixture() {
         }
         return { data: entry }
       }
+      if (name === 'wallet_recent_entries') return { data: rows }
       if (name === 'wallet_summary') return { data: [{ profile_id: 'zinc', balance: 10, earned_today: 10, cap: 50 }] }
       return { data: [{ cents: args.p_kind === 'practice' ? 10 : 5, earned_today: 20, cap: 50, kind: args.p_kind === 'practice' ? 'practice' : 'replay' }] }
-    },
-    from: () => {
-      const query = { select: () => query, order: () => query, limit: () => query,
-        then: resolve => Promise.resolve({ data: rows }).then(resolve) }
-      return query
     },
   }
   return { store: createWalletStore(client, 'family'), calls, rows }

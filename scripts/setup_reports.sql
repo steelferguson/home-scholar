@@ -155,7 +155,15 @@ BEGIN
     WHERE (s->>'day')::date = x.d AND (s->>'lesson_id')::uuid IS NOT DISTINCT FROM x.lesson_id);
 
   -- Cents earned per day (wallet awards; adjustments by a parent are not earnings).
-  IF has_wallet THEN
+  IF to_regclass('scholar_wallet_private.wallet_all_entries') IS NOT NULL THEN
+    SELECT coalesce(jsonb_agg(jsonb_build_object('day', x.d, 'cents', x.c)), '[]'::jsonb) INTO v_cents FROM (
+      SELECT (w.created_at AT TIME ZONE 'America/Chicago')::date AS d, sum(w.cents)::integer AS c
+      FROM scholar_wallet_private.wallet_all_entries w
+      WHERE w.profile_id = p_profile_id AND w.kind <> 'adjustment'
+        AND (w.created_at AT TIME ZONE 'America/Chicago')::date BETWEEN v_start AND v_end
+      GROUP BY 1
+    ) x;
+  ELSIF has_wallet THEN
     SELECT coalesce(jsonb_agg(jsonb_build_object('day', x.d, 'cents', x.c)), '[]'::jsonb) INTO v_cents FROM (
       SELECT (w.created_at AT TIME ZONE 'America/Chicago')::date AS d, sum(w.cents)::integer AS c
       FROM public.wallet_entries w
