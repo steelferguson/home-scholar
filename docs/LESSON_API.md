@@ -56,3 +56,13 @@ and changing a key does not change the owner's own access.
 
 Reapply `scripts/setup_lesson_agent.sql` to install this view on a project
 that already has the lesson API.
+
+## My Day and guided practice
+
+For a connected Home Base child, the Home Base server calls
+`home_base_study_today_v1` with the sealed connection's decrypted grant and
+the independently configured expected Scholar profile. Both must match.
+The response includes only today's saved steps, curriculum references, timing,
+free choice and additional completed lesson titles. No plan is created.
+Revoke the Home Base connection to stop reads. External agent keys cannot
+be used here. Reapply `scripts/setup_lesson_agent.sql` to install the RPC.
