@@ -75,7 +75,7 @@ async function start() {
   await db.exec(`CREATE SCHEMA auth; CREATE TABLE auth.users(id uuid PRIMARY KEY);
     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('test.uid', true), '')::uuid $$;
     CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql STABLE AS $$ SELECT coalesce(nullif(current_setting('test.jwt', true), '')::jsonb, '{}'::jsonb) $$;
-    CREATE ROLE authenticated; CREATE ROLE anon;
+    CREATE ROLE authenticated; CREATE ROLE anon; CREATE ROLE service_role;
     INSERT INTO auth.users VALUES ('${family}'),('${stranger}');`)
   return db
 }

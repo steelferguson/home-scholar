@@ -43,3 +43,16 @@ node tests/profiles-serve.mjs
 # In another terminal
 node tests/lesson-agent-browser.mjs "$TEST_PACKAGE"
 ```
+
+## Home Sidney parent view
+
+On a shared Supabase project, Sidney's private parent area calls
+`family_lessons_today_v1()` with the signed-in owner's access token. This
+authenticated RPC returns today's raw lesson snapshots for child profiles
+owned by that family account. It takes no parameters and never builds a day.
+The child and device paths in Sidney have no access to this feature.
+Sign out of Sidney to end access there. This creates no external agent keys
+and changing a key does not change the owner's own access.
+
+Reapply `scripts/setup_lesson_agent.sql` to install this view on a project
+that already has the lesson API.

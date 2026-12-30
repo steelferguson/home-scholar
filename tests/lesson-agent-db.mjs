@@ -7,11 +7,18 @@ export async function checkLessonAgent(db, family, stranger, child, sibling) {
     (await first('SELECT lesson_agent_access($1,$2) AS grant_info', [id, action])).grant_info
   const read = async (token, day = null) =>
     (await first('SELECT lesson_snapshot_v1($1,$2) AS snapshot', [token, day])).snapshot
+  const today = async () => (await first('SELECT family_lessons_today_v1() AS plans')).plans
   const password = (age = 0) => db.exec(`SELECT set_config('test.jwt', jsonb_build_object('amr',
     jsonb_build_array(jsonb_build_object('method','password','timestamp', extract(epoch FROM now())::bigint - ${age})))::text, false)`)
   const adult = (await first("SELECT id FROM profiles WHERE user_id=$1 AND role='parent'", [family])).id
   const other = (await first("SELECT id FROM profiles WHERE user_id=$1 AND role='child'", [stranger])).id
+  const expected = await db.query("SELECT id FROM profiles WHERE user_id=$1 AND role='child'", [family])
   await db.exec(`SET test.uid = '${family}'; SET ROLE authenticated`)
+  const owned = await today()
+  assert.deepEqual(owned.map(row => row.child.id).sort(), expected.rows.map(p => p.id).sort())
+  assert.ok(owned.some(row => row.child.id === sibling))
+  assert.ok(!owned.some(row => row.child.id === other || row.child.id === adult))
+  await assert.rejects(db.query('SELECT scholar_private.project_lessons($1,$2,NULL)', [stranger, other]), /permission denied/)
   await assert.rejects(manage(child), /Fresh parent password/)
   await password(120)
   await assert.rejects(manage(child), /Fresh parent password/)
@@ -27,8 +34,11 @@ export async function checkLessonAgent(db, family, stranger, child, sibling) {
   await assert.rejects(db.query('SELECT * FROM scholar_private.lesson_grants'), /permission denied/)
   await db.exec(`SET test.uid = '${stranger}'`)
   await assert.rejects(manage(other), /Child unavailable/)
+  assert.deepEqual(await today(), [])
   await assert.rejects(manage(child, 'revoke'), /Child unavailable/)
   await db.exec("SET test.uid = ''; SET ROLE anon")
+  await assert.rejects(today(), /permission denied/)
+  await assert.rejects(db.query('SELECT scholar_private.project_lessons($1,$2,NULL)', [family, child]), /permission denied/)
   await assert.rejects(manage(child), /permission denied/)
   await assert.rejects(db.query('SELECT * FROM scholar_private.lesson_grants'), /permission denied/)
   assert.equal(await read(homeBase), null)
@@ -37,6 +47,8 @@ export async function checkLessonAgent(db, family, stranger, child, sibling) {
 
   // The setup test finished yesterday's plan and opened today's.
   const before = await read(token)
+  const { asOf, ...keyView } = before
+  assert.deepEqual({ ...owned.find(row => row.child.id === child), asOf }, { ...keyView, asOf })
   assert.equal(before.child.id, child)
   assert.equal(before.isToday, true)
   assert.equal(before.steps[0].lesson.courseSlug, 'math-facts')
