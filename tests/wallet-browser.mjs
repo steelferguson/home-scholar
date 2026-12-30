@@ -8,7 +8,7 @@ const require = createRequire(process.argv[2] || import.meta.url)
 const { chromium } = require('playwright')
 const base = process.env.BASE_URL || 'http://127.0.0.1:5191'
 const shots = process.env.SCREENSHOT_DIR || '/private/tmp'
-const browser = await chromium.launch({ headless: true, channel: 'chrome' })
+const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL })
 const errors = []
 try {
   const context = await browser.newContext({ viewport: { width: 810, height: 1080 }, hasTouch: true })
@@ -79,6 +79,7 @@ try {
   const before = await page.getByTestId('balance-Rush').innerText()
   const money = page.locator('.family-money fieldset', { has: page.locator('legend', { hasText: 'Rush' }) })
   await money.getByLabel(/^Change/).fill('-20'); await money.getByLabel('Reason').fill('bought a toy')
+  await money.getByLabel('Parent password for adjustment').fill('test-parent-password')
   await money.getByRole('button', { name: /Adjust Rush/ }).click()
   await money.getByText('bought a toy').waitFor()
   const after = await page.getByTestId('balance-Rush').innerText()

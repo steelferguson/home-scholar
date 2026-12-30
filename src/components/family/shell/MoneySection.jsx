@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { supabase } from '../../../supabaseClient'
 import { useFamily } from '../../../hooks/useFamily'
 import { useWallet } from '../../../hooks/useWallet'
 import { formatCents, entryLabel } from '../../../lib/wallet'
 import { useAction } from './useAction'
+import WalletRewardEditor from './WalletRewardEditor'
 
 export default function MoneySection({ profiles }) {
   const { store } = useFamily()
@@ -12,6 +13,7 @@ export default function MoneySection({ profiles }) {
   const [disconnecting, setDisconnecting] = useState(null)
   const [disconnected, setDisconnected] = useState(null)
   const [adjusting, setAdjusting] = useState({}) // profileId -> { cents, reason }
+  const pendingAdjustments = useRef(new Map())
   if (!wallet) return null
 
   function disconnect(event, childId) {
@@ -28,21 +30,43 @@ export default function MoneySection({ profiles }) {
       setDisconnecting(null)
     })
   }
+  function adjust(event, childId, draft, clear) {
+    event.preventDefault()
+    if (busy) return
+    const form = event.currentTarget
+    const password = form.elements.password.value
+    form.elements.password.value = ''
+    const cents = Number(draft.cents)
+    const reason = draft.reason.trim()
+    const previous = pendingAdjustments.current.get(childId)
+    const id = previous?.cents === cents && previous?.reason === reason ? previous.id : crypto.randomUUID()
+    pendingAdjustments.current.set(childId, { id, cents, reason })
+    run(async () => {
+      await store.unlock(password)
+      await wallet.adjust(childId, cents, reason, id)
+      pendingAdjustments.current.delete(childId)
+      clear()
+    })
+  }
+
   return <div className="family-money">
-    <p>In a daily plan, each Math Facts set earns 10¢; the other plan steps are unpaid, and so is extra practice. Zinc can choose any course and earn 10¢ per math set or new lesson and 5¢ per repeated lesson, up to 50¢ a day. Change a balance here with a reason.</p>
+    <p>The Scholar balance includes school earnings and adjustments. Record purchases and cash payouts in <a className="pd-textbutton" href="https://home-base-seven-beta.vercel.app/app/money">Home Base</a>, where the full family balance is tracked.</p>
     {wallet.error && <p role="alert">{wallet.error} <button onClick={wallet.retry}>Try again</button></p>}
     {error && <p role="alert">{error}</p>}
     {profiles.map(child => { const sum = wallet.summaryOf(child.id); const draft = adjusting[child.id] || { cents: '', reason: '' }
       const setDraft = changes => setAdjusting({ ...adjusting, [child.id]: { ...draft, ...changes } })
       return <fieldset key={child.id}>
         <legend>{child.name}</legend>
-        <div className="money-row"><span>Balance</span><strong data-testid={`balance-${child.name}`}>{wallet.loading ? '…' : formatCents(sum.balance)}</strong></div>
-        <div className="money-row"><span>Earned today</span><span>{sum.earnedToday}¢ of {sum.cap}¢</span></div>
-        <form className="money-adjust" onSubmit={event => { event.preventDefault(); run(async () => { await wallet.adjust(child.id, Number(draft.cents), draft.reason); setDraft({ cents: '', reason: '' }) }) }}>
+        <div className="money-row"><span>Scholar balance</span><strong data-testid={`balance-${child.name}`}>{wallet.loading ? '…' : formatCents(sum.balance)}</strong></div>
+        <div className="money-row"><span>Standard earnings today</span><span>{sum.earnedToday}¢ of {sum.cap}¢</span></div>
+        <WalletRewardEditor child={child} />
+        <form className="money-adjust" onSubmit={event => adjust(event, child.id, draft, () => setDraft({ cents: '', reason: '' }))}>
           <label htmlFor={`cents-${child.id}`}>Change (cents, minus to take away)</label>
           <input id={`cents-${child.id}`} type="number" step="1" required value={draft.cents} onChange={event => setDraft({ cents: event.target.value })} placeholder="25 or -10" />
           <label htmlFor={`reason-${child.id}`}>Reason</label>
           <input id={`reason-${child.id}`} maxLength={120} required value={draft.reason} onChange={event => setDraft({ reason: event.target.value })} placeholder="Why" />
+          <label htmlFor={`adjust-password-${child.id}`}>Parent password for adjustment</label>
+          <input id={`adjust-password-${child.id}`} name="password" type="password" autoComplete="current-password" required disabled={busy} />
           <button disabled={busy}>Adjust {child.name}’s balance</button>
         </form>
         {disconnecting === child.id ? <form className="money-adjust" onSubmit={event => disconnect(event, child.id)}>
@@ -55,7 +79,7 @@ export default function MoneySection({ profiles }) {
           setDisconnected(null)
         }}>Disconnect Home Base for {child.name}</button>}
         {disconnected === child.id && <p role="status">Home Base access removed.</p>}
-        {(wallet.entries[child.id] || []).slice(0, 5).map(entry => <div className="money-row money-entry" key={entry.id}><span>{entryLabel(entry)}</span><span>{entry.cents > 0 ? '+' : ''}{entry.cents}¢</span></div>)}
+        {(wallet.entries[child.id] || []).slice(0, 5).map(entry => <div className="money-row money-entry" key={entry.id}><span>{entryLabel(entry)}</span><span>{entry.cents !== 0 && `${entry.cents > 0 ? '+' : ''}${formatCents(entry.cents)}`}{entry.stars > 0 && `${entry.cents !== 0 ? ' · ' : ''}${entry.stars} ${entry.stars === 1 ? 'star' : 'stars'}`}</span></div>)}
       </fieldset> })}
   </div>
 }

@@ -66,8 +66,9 @@ export const supabase = {
       if (action === 'revoke') localStorage.removeItem(key)
       return { data: { expiresAt: localStorage.getItem(key), token: action === 'rotate' ? 'hs_lessons_' + 'a'.repeat(64) : null } }
     }
-    if (name === 'create_home_base_grant') {
+    if (name === 'create_home_base_grant' || name === 'create_home_base_wallet_grant') {
       if (!passwordConfirmed || stranger || !initial.some(p => p.id === args.p_profile_id && p.role === 'child')) return { error: { code: '42501' } }
+      localStorage.setItem('fixture:home-base-scope', name === 'create_home_base_grant' ? 'summary' : 'history')
       return { data: 'a'.repeat(64) }
     }
     if (name === 'revoke_home_base_profile') {
@@ -96,6 +97,35 @@ export const supabase = {
     if (stranger && name === 'wallet_summary') return { data: [] }
     const key = 'fixture:wallet_entries'
     const rows = JSON.parse(localStorage.getItem(key) || '[]')
+    if (name === 'wallet_reward_settings' || name === 'set_wallet_step_reward' || name === 'set_wallet_lesson_reward' || name === 'adjust_wallet') {
+      if (stranger || !initial.some(p => p.id === args.p_profile_id && p.role === 'child')) return { error: { code: '42501' } }
+      const rewardKey = `fixture:wallet-rewards:${args.p_profile_id}`
+      const settings = JSON.parse(localStorage.getItem(rewardKey) || 'null') || {
+        steps: [{ id: 'math-step', slot: 1, title: 'Math Facts', cents: null, stars: null }], lessons: [],
+      }
+      if (name === 'wallet_reward_settings') return { data: settings }
+      if (!passwordConfirmed) return { error: { code: '42501' } }
+      if (name === 'adjust_wallet') {
+        const existing = rows.find(row => row.id === args.p_request_id)
+        if (existing) return { data: existing }
+        const entry = { id: args.p_request_id, profile_id: args.p_profile_id, kind: 'adjustment',
+          cents: args.p_cents, reason: args.p_reason, created_at: new Date().toISOString() }
+        localStorage.setItem(key, JSON.stringify([entry, ...rows]))
+        return { data: entry }
+      }
+      if (name === 'set_wallet_step_reward') {
+        const selected = settings.steps.find(step => step.id === args.p_step_id)
+        if (!selected) return { error: { message: 'No such step' } }
+        Object.assign(selected, { cents: args.p_cents, stars: args.p_stars })
+      } else {
+        settings.lessons = settings.lessons.filter(lesson => lesson.id !== args.p_lesson_id)
+        if (args.p_cents !== null || args.p_stars !== null) {
+          settings.lessons.push({ id: args.p_lesson_id, title: args.p_lesson_id, cents: args.p_cents, stars: args.p_stars })
+        }
+      }
+      localStorage.setItem(rewardKey, JSON.stringify(settings))
+      return { data: null }
+    }
     const today = profileId => rows.filter(r => r.profile_id === profileId && r.kind !== 'adjustment' && chicagoDate(new Date(r.created_at)) === chicagoDate()).reduce((sum, r) => sum + r.cents, 0)
     if (name === 'finish_free_choice') {
       if (localStorage.getItem('fixture:fail-free-finish')) return {error:true}

@@ -15,6 +15,7 @@
 import { createRequire } from 'node:module'
 import { readFile, access } from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import { checkFamilyLedger } from './family-ledger-db.mjs'
 import { checkLessonAgent } from './lesson-agent-db.mjs'
 import { DEFAULT_PLAN } from '../src/lib/dailyPlan.js'
 import { PLAN_ORDER } from '../src/lib/planOrder.js'
@@ -267,6 +268,10 @@ async function today(db, id) {
     assert.ok(!next.some(s => s.slug === 'checkups'), 'the placement check does not come back')
     assert.equal(next.find(s => ['reading-2', 'reading-skills'].includes(s.slug)).lesson_number, 2, 'reading moves on (Detective or passage, by weekday)')
     await checkLessonAgent(db, family, stranger, rush, await profile(db, 'Zinc'))
+    await addChild(db, 'Wallet fixture')
+    const walletChild = await profile(db, 'Wallet fixture')
+    await db.query('INSERT INTO course_assignments(profile_id,course_id) SELECT $1,course_id FROM course_assignments WHERE profile_id=$2', [walletChild, rush])
+    await checkFamilyLedger(db, family, stranger, walletChild, await profile(db, 'Zinc'))
     console.log(`PASS: fresh database, ${fresh.length} scripts from scripts/README.md applied twice (${fresh.filter(x => x.once).length} run once): every second grade course seeded and assigned only to the child on a plan; default week rotates by weekday; only the four Math Facts sets pay`)
   } finally { await db.close() }
 }

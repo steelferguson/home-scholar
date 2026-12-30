@@ -11,6 +11,7 @@ export default function ConnectHomeBase({ children }) {
   const [selected, choose] = useState('')
   const [password, setPassword] = useState('')
   const [needsPassword, requirePassword] = useState(false)
+  const [history, shareHistory] = useState(false)
   const [sent, setSent] = useState(false)
   const { busy, error, run } = useAction()
   const child = children.find(profile => profile.id === selected)
@@ -34,7 +35,7 @@ export default function ConnectHomeBase({ children }) {
     setPassword('')
     run(async () => {
       if (needsPassword) await store.unlock(entered)
-      const { data, error } = await supabase.rpc('create_home_base_grant', { p_profile_id: child.id })
+      const { data, error } = await supabase.rpc(history ? 'create_home_base_wallet_grant' : 'create_home_base_grant', { p_profile_id: child.id })
       if (error?.code === '42501' && !needsPassword) {
         requirePassword(true)
         return
@@ -47,7 +48,7 @@ export default function ConnectHomeBase({ children }) {
 
   return <section className="pd-card pd-share">
     <h2>Connect Home Base</h2>
-    <p>Share one child’s lesson titles, progress and wallet totals. Home Base receives no schoolwork, scores or spending reasons.</p>
+    <p>Share one child’s lesson titles, progress and wallet totals.</p>
     {!nonce ? <p role="status">Waiting for the Home Base tab. If it closed, start the connection again from School day.</p>
       : sent ? <p role="status">Return to Home Base to confirm the student.</p>
         : <form onSubmit={approve}>
@@ -57,6 +58,11 @@ export default function ConnectHomeBase({ children }) {
               {children.map(child => <option key={child.id} value={child.id}>{child.name}</option>)}
             </select>
           </label>
+          <label className="pd-wallet-consent">
+            <input type="checkbox" checked={history} disabled={busy} onChange={event => shareHistory(event.target.checked)} />
+            <span>Also share money and stars history with Home Base parents</span>
+          </label>
+          {history && <p>Home Base can import activity titles, adjustment reasons and amounts. Imported entries stay in its ledger after you disconnect.</p>}
           {needsPassword && <>
             <label htmlFor={passwordId}>Confirm your parent password</label>
             <input id={passwordId} type="password" autoComplete="current-password" required value={password}

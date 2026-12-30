@@ -1,6 +1,6 @@
 // Balances for every child in the family, plus the two writes: an award
-// (decided by the database function award_wallet) and a parent adjustment.
-export function createWalletStore(client, userId) {
+// (decided by the database) and a parent adjustment.
+export function createWalletStore(client) {
   let state = { summaries: {}, entries: {}, loading: true, error: null }
   const listeners = new Set()
   const publish = changes => { state = { ...state, ...changes }; listeners.forEach(fn => fn()) }
@@ -14,7 +14,7 @@ export function createWalletStore(client, userId) {
       publish({ loading: true, error: null })
       const [summary, recent] = await Promise.all([
         client.rpc('wallet_summary'),
-        client.from('wallet_entries').select('id,profile_id,cents,kind,reason,created_at,lesson:lessons(title)').order('created_at', { ascending: false }).limit(60),
+        client.from('wallet_entries').select('id,profile_id,cents,stars,kind,reason,created_at,lesson:lessons(title)').order('created_at', { ascending: false }).limit(60),
       ])
       if (summary.error || recent.error) { publish({ loading: false, error: 'Could not load the wallet.' }); return }
       const summaries = Object.fromEntries((summary.data || []).map(row => [row.profile_id, shape(row)]))
@@ -37,11 +37,15 @@ export function createWalletStore(client, userId) {
       })
       return result
     },
-    async adjust(profileId, cents, reason) {
+    async adjust(profileId, cents, reason, request) {
       if (!Number.isInteger(cents) || cents === 0) throw new Error('Enter an amount in cents, like 25 or -10.')
       if (!reason?.trim()) throw new Error('Give a reason for the change.')
-      const { data, error } = await client.from('wallet_entries').insert({ user_id: userId, profile_id: profileId, cents, kind: 'adjustment', reason: reason.trim() }).select().single()
+      const { data, error } = await client.rpc('adjust_wallet', {
+        p_profile_id: profileId, p_request_id: request, p_cents: cents, p_reason: reason.trim(),
+      })
       if (error || !data) throw new Error('Could not save the adjustment. Please try again.')
+      const current = state.entries[profileId] || []
+      if (current.some(entry => entry.id === data.id)) return
       const previous = summaryOf(profileId)
       publish({
         summaries: { ...state.summaries, [profileId]: { ...previous, balance: previous.balance + cents } },
