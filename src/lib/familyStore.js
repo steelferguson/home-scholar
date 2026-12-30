@@ -23,8 +23,9 @@ export function createFamilyStore(client, user, storage) {
     lock,
     background() {
       generation++
-      // Screen lock and app switching must not stop a parent's listening session.
-      if (state.active?.role !== 'parent') publish({ unlocked: false })
+      // Only a child's screen re-locks. Screen lock and app switching must not stop a
+      // parent's listening session, or lock out a parent who has no profile chosen yet.
+      if (state.active?.role === 'child') publish({ unlocked: false })
     },
     async load() {
       publish({ loading: true, error: null })

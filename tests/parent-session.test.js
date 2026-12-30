@@ -1,8 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createFamilyStore } from '../src/lib/familyStore.js'
-function fixture() {
-  const rows = [{ id: 'parent', role: 'parent' }, { id: 'zinc', role: 'child' }]
+function fixture(rows = [{ id: 'parent', role: 'parent' }, { id: 'zinc', role: 'child' }]) {
   const memory = new Map()
   const storage = { getItem: key => memory.get(key) ?? null, setItem: (key, value) => memory.set(key, value) }
   const client = { auth: { signInWithPassword: async ({ password }) => password === 'test-password' ? { data: { user: { id: 'family' } } } : { error: true } }, from: () => ({ select: () => ({ eq: () => ({ order: async () => ({ data: rows }) }) }) }), rpc: async () => ({ data: true }) }
@@ -41,4 +40,12 @@ test('explicit lock persists across reload even without a previous child', async
   await store.unlock('test-password'); store.select('parent'); store.lock()
   const reopened = create(); await reopened.load()
   assert.equal(reopened.getSnapshot().active, null); assert.equal(reopened.getSnapshot().unlocked, false)
+})
+test('a new account with no profile chosen stays unlocked when the tab is left', async () => {
+  for (const rows of [[], [{ id: 'sam', role: 'child' }]]) {
+    const { create } = fixture(rows); const store = create(); await store.load()
+    assert.equal(store.getSnapshot().active, null); assert.equal(store.getSnapshot().unlocked, true)
+    store.background()
+    assert.equal(store.getSnapshot().unlocked, true)
+  }
 })
