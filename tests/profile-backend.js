@@ -264,7 +264,8 @@ export const supabase = {
           for (let item of Array.isArray(payload) ? payload : [payload]) {
             // Like the database, an upsert of the streak keeps the coins.
             if (table === 'player_state') item = { ...rows.find(row => row.profile_id === item.profile_id), ...item }
-            rows = rows.filter(row => !(table !== 'profiles' && row.profile_id === item.profile_id
+            // quiz_results only ever inserts, so a repeated insert shows up as a second row.
+            rows = rows.filter(row => !(table !== 'profiles' && table !== 'quiz_results' && row.profile_id === item.profile_id
               && (table === 'course_assignments' ? row.course_id === item.course_id : item.card_key ? row.card_key === item.card_key : row.lesson_id === item.lesson_id)))
             rows.push(item)
           }

@@ -49,8 +49,15 @@ export function usePlayerState(userId) {
 
   const fetchFresh = useCallback(() => readPlayerState(userId, profileId), [userId, profileId])
 
-  // roundKey names this finished round: its coins are added once however often it is sent.
-  const recordQuizResult = useCallback(async (lessonId, correctCount, totalCount, coinsEarned, roundKey) => {
+  // The round's coins, apart from its result so a failed save can be retried
+  // alone. roundKey names the round: its coins are added once however often it is sent.
+  const bankCoins = useCallback(async (coinsEarned, roundKey) => {
+    const coins = await awardCoins(supabase, profileId, coinsEarned, roundKey)
+    setState(current => ({ ...current, coins }))
+  }, [profileId])
+
+  // The round's history row and the daily streak. Its coins go through bankCoins.
+  const recordQuizResult = useCallback(async (lessonId, correctCount, totalCount, coinsEarned) => {
     const resultInsert = supabase.from('quiz_results').insert({
       user_id: userId, profile_id: profileId,
       lesson_id: lessonId,
@@ -69,12 +76,11 @@ export function usePlayerState(userId) {
     else if (last === yesterdayString()) streak += 1
     else streak = 1
 
-    const [result, coins, saved] = await Promise.all([
+    const [result, saved] = await Promise.all([
       resultInsert,
-      coinsEarned > 0 ? awardCoins(supabase, profileId, coinsEarned, roundKey) : fresh.coins,
       writePlayerState(userId, profileId, { streak_days: streak, last_played_at: new Date().toISOString() }),
     ])
-    setState({ ...saved, coins })
+    setState(current => ({ ...saved, coins: current.coins }))
     if (result.error) throw new Error('Could not save your quiz result.')
   }, [userId, profileId, fetchFresh])
 
@@ -88,5 +94,5 @@ export function usePlayerState(userId) {
     return true
   }, [profileId, fetchFresh])
 
-  return { playerState: state, recordQuizResult, spendCoins }
+  return { playerState: state, bankCoins, recordQuizResult, spendCoins }
 }
