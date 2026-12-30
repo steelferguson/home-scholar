@@ -118,6 +118,10 @@ Apply `setup_active_days.sql` last, including after any replay of `setup_buddy_s
   `setup_checkpoints.sql`) and short-response review
   (`review_short_response` in `setup_review.sql`): not available to a public
   account. Their positions above are unchanged.
+- **`setup_coin_awards.sql` before the app release that calls it.** The
+  release adds and spends game coins only through `award_coins()` and
+  `spend_coins()`; without them no coins are saved. The older app keeps
+  working after the script has run.
 
 ## Production already runs `daily_plan_v2.sql`: the round 4 change
 
@@ -242,6 +246,7 @@ content first, so every `content_url` the seeds add already loads.
 53. `setup_buddy_reports.sql` - opt-in Buddy reports for parent review
 54. `setup_buddy_sharing.sql`
 55. `setup_active_days.sql`
+56. `setup_coin_awards.sql` - game coins added once per finished lesson, spent in one step; run it **before** the app release that uses it
 
 ## B. A fresh database
 
@@ -318,6 +323,7 @@ content first, so every `content_url` the seeds add already loads.
 71. `setup_buddy_reports.sql`
 72. `setup_buddy_sharing.sql`
 73. `setup_active_days.sql`
+74. `setup_coin_awards.sql`
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.

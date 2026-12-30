@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useFamily } from './useFamily'
 import { supabase } from '../supabaseClient'
+import { awardCoins, spendCoins as spendSavedCoins } from '../lib/coins'
 
 const DEFAULT_STATE = { coins: 0, streak_days: 0, last_played_at: null }
 
@@ -27,18 +28,12 @@ async function writePlayerState(userId, profileId, updates) {
   return data[0]
 }
 
-// Coins for a finished lesson outside the quiz game (public children).
-export async function addCoins(userId, profileId, coins) {
-  const fresh = await readPlayerState(userId, profileId)
-  return writePlayerState(userId, profileId, { coins: fresh.coins + coins })
-}
-
 // Coins + daily streak for the kids' game loop (player_state table),
 // plus quiz round history (quiz_results table).
 //
-// Every write re-reads the stored row first: local state is a display cache
-// only, so a slow/failed initial load or a second open tab can't clobber the
-// real balance. (True atomicity would need a DB-side increment RPC.)
+// Local state is a display cache only. Coins change in the database
+// (lib/coins.js), and the streak re-reads the stored row first, so a
+// slow/failed initial load or a second open tab can't clobber the balance.
 export function usePlayerState(userId) {
   const { active } = useFamily()
   const profileId = active.id
@@ -54,11 +49,8 @@ export function usePlayerState(userId) {
 
   const fetchFresh = useCallback(() => readPlayerState(userId, profileId), [userId, profileId])
 
-  const save = useCallback(async (updates) => {
-    setState(await writePlayerState(userId, profileId, updates))
-  }, [userId, profileId])
-
-  const recordQuizResult = useCallback(async (lessonId, correctCount, totalCount, coinsEarned) => {
+  // roundKey names this finished round: its coins are added once however often it is sent.
+  const recordQuizResult = useCallback(async (lessonId, correctCount, totalCount, coinsEarned, roundKey) => {
     const resultInsert = supabase.from('quiz_results').insert({
       user_id: userId, profile_id: profileId,
       lesson_id: lessonId,
@@ -77,26 +69,24 @@ export function usePlayerState(userId) {
     else if (last === yesterdayString()) streak += 1
     else streak = 1
 
-    const [result] = await Promise.all([
+    const [result, coins, saved] = await Promise.all([
       resultInsert,
-      save({
-        coins: fresh.coins + coinsEarned,
-        streak_days: streak,
-        last_played_at: new Date().toISOString(),
-      }),
+      coinsEarned > 0 ? awardCoins(supabase, profileId, coinsEarned, roundKey) : fresh.coins,
+      writePlayerState(userId, profileId, { streak_days: streak, last_played_at: new Date().toISOString() }),
     ])
+    setState({ ...saved, coins })
     if (result.error) throw new Error('Could not save your quiz result.')
-  }, [userId, profileId, fetchFresh, save])
+  }, [userId, profileId, fetchFresh])
 
   const spendCoins = useCallback(async (amount) => {
-    const fresh = await fetchFresh()
-    if (fresh.coins < amount) {
-      setState(fresh)
+    const coins = await spendSavedCoins(supabase, profileId, amount)
+    if (coins === null) {
+      setState(await fetchFresh())
       return false
     }
-    await save({ coins: fresh.coins - amount })
+    setState(current => ({ ...current, coins }))
     return true
-  }, [fetchFresh, save])
+  }, [profileId, fetchFresh])
 
   return { playerState: state, recordQuizResult, spendCoins }
 }

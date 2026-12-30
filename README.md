@@ -422,7 +422,6 @@ _Last updated: 2027-01-01_
   Play Console app record so Android can move from sideloaded APK to internal testing
 - Offline lesson downloads and Google sign-in in the shell (`expo-auth-session`)
 - Pre-generated Spanish TTS audio for kids' questions (replacing browser TTS)
-- Atomic coin-increment RPC for arcade coins (the wallet already has one)
 - More ML lessons/widgets (backprop, eval metrics, transformer end-to-end)
 - Vercel auto-deploy on push to `main` (currently manual `vercel --prod`)
 

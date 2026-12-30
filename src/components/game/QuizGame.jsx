@@ -83,7 +83,7 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
     if (banked) {
       setCoinsBanked(true)
       try {
-        await recordQuizResult(lesson.id, correct, total, coinsEarned)
+        await recordQuizResult(lesson.id, correct, total, coinsEarned, attempt.current)
         if (!freeFinish) onComplete()
       } catch { setSaveError('Your result could not be fully saved. Please ask a parent to check your connection.') }
     }

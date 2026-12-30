@@ -143,7 +143,10 @@ try {
   await noFamilyWords('public Math Facts results')
   await page.screenshot({ path: `${shots}/home-scholar-public-math-earned.png` })
   await page.getByRole('button', { name: 'Play again' }).click()
+  // The repeat's coins are saved but the response is lost: the retry must not add them again (15 below, not 20).
+  await page.evaluate(() => localStorage.setItem('fixture:lose-award', '1'))
   await finishMathFactsSet({ fromIntro: false })
+  await page.getByRole('button', { name: 'Retry save' }).click()
   await page.getByTestId('earned').waitFor()
   assert.equal(await page.getByTestId('earned').innerText(), '+5 gems 💎')
   await page.getByRole('button', { name: 'Done' }).click()
