@@ -30,7 +30,7 @@ export default function ParentPage({ user, onSignOut }) {
       <button disabled={busy || emailSent} onClick={() => run(async () => {
         await sendParentPasswordLink(supabase, user.email, window.location.origin)
         setEmailSent(true)
-      })}>{emailSent ? 'Email requested' : 'Email me a password setup link'}</button>
+      })}>{emailSent ? 'Email requested' : 'Forgot password? Email me a reset link'}</button>
       {emailSent && <p role="status">Check your account’s email and open the link to set your password. Then return here and enter it to unlock parent controls. If the link has expired, reopen this page to request another.</p>}
     </>}
     {error && <p role="alert">{error}</p>}

@@ -281,7 +281,13 @@ try {
   await page.getByRole('button', { name: 'Forgot password?' }).click()
   await page.getByRole('alert').filter({ hasText: 'We couldn’t send the link. Please try again.' }).waitFor()
   await page.evaluate(() => localStorage.removeItem('fixture:fail-reset'))
+  assert.equal(await page.getByLabel('Confirm password').count(), 0, 'sign-in asks for the password once')
   await page.getByRole('button', { name: 'Sign up', exact: true }).click()
+  // Sign-up asks for the password twice; a mismatch creates nothing.
+  await page.getByLabel('Password', { exact: true }).fill('first-password')
+  await page.getByLabel('Confirm password').fill('first-pasword')
+  await page.getByRole('button', { name: 'Sign Up', exact: true }).click()
+  await page.getByRole('alert').filter({ hasText: 'The two passwords don’t match.' }).waitFor()
   assert.equal(await page.getByRole('button', { name: 'Forgot password?' }).count(), 0, 'not on the sign-up view')
   await page.getByRole('heading', { name: 'Create an account' }).waitFor()
   assert.equal(await page.getByText('By creating an account you agree to our Privacy Policy.').innerText(), 'By creating an account you agree to our Privacy Policy.')

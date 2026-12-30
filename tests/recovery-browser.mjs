@@ -16,7 +16,7 @@ try {
   await page.getByRole('link', { name: 'Parent', exact: true }).click()
   await page.getByLabel('Parent password', { exact: true }).waitFor()
   assert.equal(await page.getByLabel('New parent password').count(), 0)
-  await page.getByRole('button', { name: 'Email me a password setup link' }).click()
+  await page.getByRole('button', { name: 'Forgot password? Email me a reset link' }).click()
   await page.getByRole('status').filter({ hasText: 'Check your account' }).waitFor()
   assert.equal(await page.getByRole('heading', { name: 'Family profiles' }).count(), 0)
   assert.equal(await page.getByRole('navigation', { name: 'Parent sections' }).count(), 0, 'still locked: no parent sections')
