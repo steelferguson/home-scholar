@@ -142,7 +142,7 @@ function fakeNavigator({ can = true, fail = null } = {}) {
 }
 const exportCsv = async (nav, touch = true) => {
   const downloads = []
-  const outcome = await shareOrDownload({ text: 'Date\r\n', name: 'Rush-records.csv', title: 'Rush records', nav, touch, download: file => downloads.push(file) })
+  const outcome = await shareOrDownload({ text: 'Date\r\n', name: 'Rush-records.csv', nav, touch, download: file => downloads.push(file) })
   return { outcome, downloads }
 }
 
@@ -152,7 +152,7 @@ test('CSV export: shares a CSV File when the device can share files', async () =
   assert.equal(outcome, 'shared')
   assert.equal(downloads.length, 0)
   assert.equal(nav.shared.length, 1)
-  assert.equal(nav.shared[0].title, 'Rush records')
+  assert.deepEqual(Object.keys(nav.shared[0]), ['files'])
   const [file] = nav.shared[0].files
   assert.ok(file instanceof File)
   assert.equal(file.name, 'Rush-records.csv')

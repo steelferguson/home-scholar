@@ -22,7 +22,7 @@ export default function RecordsTab({ client, child }) {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
   const exportCsv = rows => run(() => shareOrDownload({
-    text: buildCsv(rows), name: recordsFileName(child.name, range.from, range.to), title: `${child.name} records`,
+    text: buildCsv(rows), name: recordsFileName(child.name, range.from, range.to),
     nav: navigator, touch: isNativeShell || window.matchMedia('(pointer: coarse)').matches, download,
   }))
   return <div data-testid="report-records">

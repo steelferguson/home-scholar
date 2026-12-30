@@ -225,11 +225,12 @@ export const recordsFileName = (name, from, to) => `${String(name || 'child').re
 // Hands the CSV over. The iOS app's web view ignores blob downloads, so a touch
 // device that can share files gets the share sheet. A desktop always downloads,
 // even where its browser could share. share() must run in the same tap, so
-// nothing is awaited before it. Closing the sheet is not an error.
-export async function shareOrDownload({ text, name, title, nav, touch, download }) {
+// nothing is awaited before it. No title: iOS would save it as a second file.
+// Closing the sheet is not an error.
+export async function shareOrDownload({ text, name, nav, touch, download }) {
   const file = new File([text], name, { type: 'text/csv;charset=utf-8' })
   if (!touch || !nav?.canShare?.({ files: [file] })) { download(file); return 'downloaded' }
-  try { await nav.share({ files: [file], title }) } catch (err) {
+  try { await nav.share({ files: [file] }) } catch (err) {
     if (err?.name === 'AbortError') return 'cancelled'
     throw err
   }
