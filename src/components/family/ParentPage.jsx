@@ -21,6 +21,7 @@ export default function ParentPage({ user, onSignOut }) {
     <h1>Parent access</h1>
     {loading ? <p role="status">Loading your family…</p> : loadError ? <><p role="alert">{loadError}</p><button onClick={() => store.load()}>Try again</button></> : <>
       <p>Enter your family account password to open parent controls.</p>
+      <p>Signed in as {user.email}</p>
       <form className="login-form" onSubmit={event => { event.preventDefault(); const entered = password; setPassword(''); run(() => store.unlock(entered)) }}>
         <label htmlFor="parent-password">Parent password</label>
         <input id="parent-password" type="password" autoComplete="off" required value={password} onChange={event => setPassword(event.target.value)} />
