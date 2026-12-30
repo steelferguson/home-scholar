@@ -8,6 +8,8 @@ import WelcomeBack from '../kid/WelcomeBack'
 import { answerDigits, buildFamilySet, buildSet, createSession, factsFor, gridKindFor, questionParts, restoreSession, strategyHint, toQuestion } from '../../lib/mathFacts'
 import Keypad from './Keypad'
 import FactGrid from './FactGrid'
+import FactBlocks, { BlockSteps } from './FactBlocks'
+import { canShowBlocks } from '../../lib/factExamples'
 import { feelAnswer, feel } from '../../lib/feedback'
 import SoundToggle from '../kid/SoundToggle'
 
@@ -39,6 +41,7 @@ export default function MathSet({ memoryKey = null, lesson, stats, finishRound, 
   const [, setTick] = useState(0) // the session object mutates; bump to re-render
   const [summary, setSummary] = useState(null)
   const facts = useMemo(() => (content ? factsFor(content) : null), [content])
+  const blocks = useMemo(() => canShowBlocks(facts), [facts])
   const saved = useSavedLesson(memoryKey)
   const [settled, setSettled] = useState(false) // this set is saved and paid
   const session = useMemo(() => {
@@ -100,23 +103,26 @@ export default function MathSet({ memoryKey = null, lesson, stats, finishRound, 
   </div>
   if (!session) return <div className={`${shell} items-center justify-center`}><div className="text-3xl animate-bounce">🔢 Loading...</div></div>
 
+  // Studying a fact never starts the clock or touches an unfinished attempt.
+  const study = screen === 'intro' && blocks && !session.started
   const header = <div className="flex items-center justify-between px-4 py-3">
     <button disabled={pending} onClick={onExit} aria-label="Exit" className="bg-white/20 hover:bg-white/30 rounded-full w-12 h-12 text-xl font-bold">✕</button>
     {screen === 'practice' && <div className="flex-1 mx-4 h-4 bg-white/20 rounded-full overflow-hidden" role="progressbar" aria-label="Questions answered" aria-valuenow={session.answered} aria-valuemin={0} aria-valuemax={session.total}>
       <div className="h-full bg-yellow-300 transition-all" style={{ width: `${session.answered / session.total * 100}%` }} />
     </div>}
     {screen === 'practice' && <span className="text-lg font-bold tabular-nums">{session.answered} / {session.total}</span>}
-    {screen === 'practice' && <SoundToggle onDark className="ml-3" />}
+    {(study || screen === 'practice') && <SoundToggle onDark className="ml-3" />}
   </div>
 
-  if (screen === 'intro') return <div className={shell}>{header}
-    <div className="flex-1 flex flex-col items-center justify-center gap-6 px-6 text-center">
-      <p className="text-6xl">🔢</p>
+  if (screen === 'intro') return <div className={study ? 'fb-intro' : shell}>{header}
+    <div className={study ? 'fb-main' : 'flex-1 flex flex-col items-center justify-center gap-6 px-6 text-center'}>
+      {!study && <p className="text-6xl">🔢</p>}
       <h1 className="text-4xl font-extrabold">{lesson.title}</h1>
       {session.started
         ? <WelcomeBack at={session.answered + 1} total={session.total} finished={session.done} onKeep={session.done ? () => finish(saved.sent) : start} onStartOver={startOver} />
         : <>
-          <p className="text-xl opacity-90">{session.total} questions. {content.form === 'missing' ? 'Find the missing number' : 'Type each answer'}, then press ✓.</p>
+          {study && <FactBlocks facts={facts} />}
+          <p className={study ? 'fb-instructions' : 'text-xl opacity-90'}>{session.total} questions. {content.form === 'missing' ? 'Find the missing number' : 'Type each answer'}, then press ✓.</p>
           <button onClick={start} className="bg-yellow-300 text-teal-900 text-2xl font-extrabold rounded-full px-12 py-4 shadow-lg">Start</button>
         </>}
     </div>
@@ -165,6 +171,10 @@ export default function MathSet({ memoryKey = null, lesson, stats, finishRound, 
       {content.dots && <Dots a={display.a} b={display.b} />}
       <p className={`text-2xl font-bold min-h-8 text-center ${wrong ? 'text-red-300' : ''}`}>{wrong ? `Not quite. It’s ${feedback.fact.answer}. You’ll see this one again.` : flash ? 'Yes!' : '\u00a0'}</p>
       {hint && <p className="text-xl sm:text-2xl font-bold text-center text-balance bg-white/15 rounded-2xl px-5 py-3 max-w-md" data-testid="hint">💡 {hint}</p>}
+      {wrong && blocks && <details className="w-full max-w-lg text-center">
+        <summary className="cursor-pointer text-xl font-bold py-3">Show with blocks</summary>
+        <div className="fb-card"><BlockSteps fact={display.fact || display} /></div>
+      </details>}
       {wrong
         ? <button onClick={next} className="bg-yellow-300 text-teal-900 text-2xl font-extrabold rounded-full px-12 py-4 shadow-lg">Got it</button>
         : <Keypad value={typed} onChange={setTyped} onSubmit={submit} maxLength={digits} />}
