@@ -22,6 +22,7 @@ export const formatCents = cents => `${cents < 0 ? '-' : ''}$${(Math.abs(cents) 
 const kindLabel = { lesson: 'Lesson', replay: 'Lesson again', practice: 'Practice set' }
 export function entryLabel(entry) {
   if (entry.kind === 'adjustment') return entry.reason
+  if (entry.kind === 'custom') return entry.reason || entry.lesson?.title || 'Assigned reward'
   const title = entry.lesson?.title
   return title ? `${title}${entry.kind === 'replay' ? ' again' : ''}` : kindLabel[entry.kind] || entry.kind
 }

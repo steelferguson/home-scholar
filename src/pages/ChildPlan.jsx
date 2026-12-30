@@ -86,7 +86,7 @@ export default function ChildPlan({ user }) {
       const [receipt] = await queryData(supabase.rpc('finish_daily_step', {
         p_profile_id: active.id, p_day: step.school_day, p_slot: step.slot, p_lesson_id: lessonId,
       }))
-      if (receipt?.cents > 0) void wallet?.retry().catch(() => {})
+      if (receipt?.cents > 0 || receipt?.kind === 'custom') void wallet?.retry().catch(() => {})
       return receipt
     }
     return <Lesson key={`${step.school_day}/${step.slot}/${slug}/${number}`} user={user} finishPlan={finish} />
@@ -95,7 +95,8 @@ export default function ChildPlan({ user }) {
   const tick = async step => {
     setTicking(step.slot); setTickError(null)
     try {
-      await queryData(supabase.rpc('finish_daily_step', { p_profile_id: active.id, p_day: step.school_day, p_slot: step.slot, p_lesson_id: null }))
+      const [receipt] = await queryData(supabase.rpc('finish_daily_step', { p_profile_id: active.id, p_day: step.school_day, p_slot: step.slot, p_lesson_id: null }))
+      if (receipt?.cents > 0 || receipt?.kind === 'custom') void wallet?.retry().catch(() => {})
       feel('step')
       setReload(value => value + 1)
     } catch { feel('error'); setTickError('Couldn’t save that. Try again.') }

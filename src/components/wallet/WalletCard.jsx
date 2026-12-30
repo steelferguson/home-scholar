@@ -23,13 +23,14 @@ function FamilyWallet({ profile }) {
   const wallet = useWallet()
   if (!wallet) return null
   const { balance, earnedToday, cap } = wallet.summaryOf(profile.id)
-  const recent = (wallet.entries[profile.id] || []).slice(0, 5)
+  const recent = (wallet.entries[profile.id] || []).filter(entry => entry.cents !== 0).slice(0, 5)
   const full = earnedToday >= cap
   return <section id="wallet" className="wallet-card" aria-labelledby="wallet-heading">
     <div className="wallet-balance">
       <h2 id="wallet-heading">My money</h2>
       <strong data-testid="wallet-balance">{wallet.loading ? '…' : formatCents(balance)}</strong>
     </div>
+    <p>Scholar balance. Check Home Base for purchases and cash payouts.</p>
     {wallet.error ? <p role="alert">{wallet.error} <button onClick={wallet.retry}>Try again</button></p> : <>
       <div className="wallet-goal">
         <span>{full ? 'Daily goal reached! Come back tomorrow.' : `Today: ${earnedToday}¢ of ${cap}¢`}</span>

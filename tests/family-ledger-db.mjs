@@ -1,0 +1,125 @@
+// Runs against the disposable database in full-setup-db.mjs.
+import assert from 'node:assert/strict'
+
+export async function checkFamilyLedger(db, family, stranger, child, sibling) {
+  const query = (sql, args) => db.query(sql, args)
+  const one = async (sql, args) => (await query(sql, args)).rows[0]
+  const as = (uid, role = 'authenticated') => db.exec(`RESET ROLE; SET test.uid = '${uid}'; SET ROLE ${role}`)
+  const auth = (age = 0) => query(`SELECT set_config('test.jwt', jsonb_build_object('amr', jsonb_build_array(
+    jsonb_build_object('method','password','timestamp',extract(epoch FROM now())::bigint - $1::int)))::text, false)`, [age])
+  const lesson = (await one("SELECT l.id FROM lessons l JOIN courses c ON l.course_id=c.id WHERE c.slug='math-facts' ORDER BY l.lesson_number LIMIT 1")).id
+  assert.match((await one(`SELECT pg_get_constraintdef(oid) AS rule FROM pg_constraint
+    WHERE conrelid = 'public.wallet_entries'::regclass AND conname = 'wallet_entries_cents_check'`))?.rule ?? '',
+    /cents <> 0/, 'legacy wallet nonzero check stays intact')
+  assert.match((await one(`SELECT pg_get_constraintdef(oid) AS rule FROM pg_constraint
+    WHERE conrelid = 'public.free_choice_completions'::regclass AND conname = 'free_choice_completions_cents_check'`))?.rule ?? '',
+    /cents <= 10/, 'legacy caps on free-choice receipts stay intact')
+  assert.ok(await one("SELECT 1 FROM pg_policies WHERE tablename='wallet_entries' AND policyname='wallet_insert_adjustment'"))
+  const otherLesson = (await one("SELECT id FROM lessons WHERE id <> $1 ORDER BY id LIMIT 1", [lesson])).id
+  const outside = (await one("SELECT id FROM profiles WHERE user_id=$1 AND role='child'", [stranger])).id
+  const grant = async id => (await one('SELECT create_home_base_wallet_grant($1) AS token', [id])).token
+  const wallet = async (token, cursor) => (await one('SELECT read_home_base_wallet($1, $2, $3) AS data', [token, cursor?.at ?? null, cursor?.id ?? null])).data
+  const assign = (profile, id, cents, stars) => query('SELECT set_wallet_lesson_reward($1,$2,$3,$4)', [profile, id, cents, stars])
+  const request = crypto.randomUUID()
+  const adjustment = (cents, reason) => one('SELECT adjust_wallet($1,$2,$3,$4) AS data', [child, request, cents, reason])
+  const finishFree = async (id, attempt = crypto.randomUUID()) => (await one('SELECT finish_free_choice($1,$2,$3) AS cents', [sibling, id, attempt])).cents
+
+  await as(family)
+  await auth(120)
+  await assert.rejects(assign(sibling, lesson, 650, 2), /Fresh parent password/)
+  await assert.rejects(adjustment(-250, 'Pencils'), /Fresh parent password/)
+  await assert.rejects(grant(child), /Fresh parent password/)
+  await auth()
+  await assert.rejects(assign(outside, lesson, 650, 2), /Child profile unavailable/)
+  await assert.rejects(assign(sibling, lesson, 650, 51), /between/)
+  await assert.rejects(grant(outside), /Fresh parent password/)
+  await assert.rejects(query('SELECT * FROM wallet_lesson_rewards'), /permission denied/)
+  await assert.rejects(query('SELECT * FROM scholar_wallet_private.wallet_custom_entries'), /permission denied/)
+  await assert.rejects(query('TRUNCATE wallet_entries'), /permission denied/)
+  await assert.rejects(query(`INSERT INTO wallet_entries(user_id,profile_id,cents,kind,reason) VALUES ($1,$2,5,'adjustment','Unapproved')`, [family, child]), /permission denied|row-level security/)
+  const summaryToken = (await one('SELECT create_home_base_grant($1) AS token', [child])).token
+  const walletToken = await grant(child)
+  const siblingToken = await grant(sibling)
+  const siblingSummaryToken = (await one('SELECT create_home_base_grant($1) AS token', [sibling])).token
+  const made = await adjustment(-250, 'Pencils')
+  assert.deepEqual(await adjustment(-250, 'Pencils'), made)
+  await assert.rejects(adjustment(-251, 'Pencils'), /different/)
+  const thisWeek = async profile => (await one(
+    "SELECT child_week_report($1, (now() AT TIME ZONE 'America/Chicago')::date) AS report", [profile],
+  )).report.totals.cents
+  const before = await thisWeek(sibling)
+  await assign(sibling, lesson, 650, 2)
+  const attempt = crypto.randomUUID()
+  assert.equal(await finishFree(lesson, attempt), 650)
+  assert.equal(await finishFree(lesson, attempt), 650)
+  assert.equal(await finishFree(lesson), 0, 'a second finish does not repeat the assigned bonus')
+  assert.equal(await thisWeek(sibling), before + 650, 'weekly earnings include custom cash once')
+  await assign(sibling, otherLesson, 0, null)
+  const unpaidAttempt = crypto.randomUUID()
+  assert.equal(await finishFree(otherLesson, unpaidAttempt), 0, 'a literal zero overrides the default')
+  await assign(sibling, otherLesson, 100, null)
+  assert.equal(await finishFree(otherLesson, unpaidAttempt), 0, 'a retry keeps its original zero receipt')
+  const legacyBase = (await one('SELECT balance FROM wallet_summary() WHERE profile_id=$1', [sibling])).balance
+  const { entries: recent } = await one('SELECT wallet_recent_entries() AS entries')
+  assert.ok(recent.some(row => row.profile_id === sibling && row.cents === 650 && row.stars === 2))
+
+  // Finish today's exact activity, including an offline card. Pay no cash for a
+  // stars-only activity and keep the receipt count and identity intact on retry.
+  const sorted = (await query('SELECT * FROM daily_plan($1)', [child])).rows
+  const offline = sorted.find(s => !s.lesson_id && !s.completed && !s.skipped)
+  const practice = sorted.find(s => s.paid && !s.completed && !s.skipped)
+  assert.ok(offline && practice, 'fixture has a paid practice and an offline step')
+  {
+    const { config } = await one('SELECT wallet_reward_settings($1) AS config', [child])
+    const step = config.steps.find(s => s.slot === offline.slot)
+    const paidStep = config.steps.find(s => s.slot === practice.slot)
+    await query('SELECT set_wallet_step_reward($1,$2,0,4)', [child, step.id])
+    await query('SELECT set_wallet_step_reward($1,$2,NULL,3)', [child, paidStep.id])
+    const finish = s => one('SELECT * FROM finish_daily_step($1,$2,$3,$4)', [child, s.school_day, s.slot, s.lesson_id])
+    for (const s of sorted.filter(s => s.slot < offline.slot && !s.completed && !s.skipped)) {
+      const receipt = await finish(s)
+      if (s.slot === practice.slot) assert.equal(receipt.cents, 10, 'a stars-only rule preserves standard money')
+    }
+    assert.equal((await finish(offline)).cents, 0)
+    assert.equal((await finish(offline)).cents, 0)
+    await assert.rejects(query('SELECT set_wallet_step_reward($1,$2,100,4)', [child, step.id]), /unfinished/)
+  }
+
+  await as(stranger)
+  await auth()
+  await assert.rejects(adjustment(30, 'Not this family'), /Fresh parent password|Child profile unavailable/)
+  assert.deepEqual((await one('SELECT wallet_recent_entries() AS entries')).entries, [])
+  assert.deepEqual((await query('SELECT * FROM wallet_summary()')).rows, [])
+  await as('', 'anon')
+  assert.equal(await wallet(summaryToken), null)
+  assert.equal(await wallet(siblingSummaryToken), null)
+  await assert.rejects(query('SELECT wallet_recent_entries()'), /permission denied/)
+  const baseSummary = (await one('SELECT read_home_base_grant($1) AS data', [siblingSummaryToken])).data
+  assert.equal(baseSummary.wallet.balance, legacyBase)
+  assert.equal(await wallet('0'.repeat(64)), null)
+  const history = await wallet(walletToken)
+  const siblingHistory = await wallet(siblingToken)
+  assert.equal(history.profileId, child)
+  assert.equal(siblingHistory.profileId, sibling)
+  assert.ok(history.entries.some(entry => entry.cents === -250 && entry.label === 'Pencils' && entry.actor === 'Scholar parent'))
+  assert.ok(!history.entries.some(entry => entry.cents === 650))
+  assert.equal(siblingHistory.entries.filter(entry => entry.cents === 650 && entry.stars === 2).length, 1)
+  assert.equal(history.entries.filter(entry => entry.cents === 0 && entry.stars === 4).length, 1)
+  assert.equal(history.entries.filter(entry => entry.cents === 0 && entry.stars === 3).length, 1)
+  await query('SELECT revoke_home_base_grant($1)', [walletToken])
+  assert.equal(await wallet(walletToken), null)
+
+  // Inclusive equality would duplicate a receipt when rows share a timestamp.
+  await db.exec('RESET ROLE')
+  assert.equal((await one('SELECT cents, assigned_cents FROM free_choice_completions WHERE attempt_id = $1', [attempt])).cents, 0)
+  assert.equal((await one('SELECT cents, assigned_cents FROM free_choice_completions WHERE attempt_id = $1', [attempt])).assigned_cents, 650)
+  await query(`INSERT INTO wallet_entries(user_id,profile_id,cents,kind,reason) SELECT $1,$2,1,'adjustment','Fixture' FROM generate_series(1, 51)`, [family, sibling])
+  await as('', 'anon')
+  const page = await wallet(siblingToken)
+  assert.equal(page.entries.length, 50)
+  const rest = await wallet(siblingToken, page.next)
+  assert.equal(new Set([...page.entries, ...rest.entries].map(entry => entry.id)).size, page.count)
+  assert.equal(page.balance, [...page.entries, ...rest.entries].reduce((sum, row) => sum + row.cents, 0))
+  await db.exec("RESET ROLE; RESET test.jwt; RESET test.uid")
+  console.log('PASS: per-activity money and stars, idempotent completions and adjustments, parent checks, grant scope and wallet pagination')
+}

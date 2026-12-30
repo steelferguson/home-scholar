@@ -175,3 +175,38 @@
 
 /* The section title above already says Progress. */
 .pd-shell .parent-progress .pg-head { display: none; }
+
+.pd-wallet-consent {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 48px;
+}
+
+.money-award {
+  display: grid;
+  justify-items: start;
+  gap: .75rem;
+  margin-top: .75rem;
+}
+
+.money-award label,
+.money-adjust label:has(input[name]) {
+  display: grid;
+  gap: .25rem;
+}
+
+.money-award select {
+  max-width: 100%;
+  min-height: 48px;
+  padding: .5rem;
+  border: 1px solid var(--pd-border, #bab8ac);
+  border-radius: .5rem;
+}
+
+.money-field {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: .25rem;
+}
