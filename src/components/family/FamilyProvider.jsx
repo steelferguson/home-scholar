@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useSyncExternalStore } from 'react'
 import { supabase } from '../../supabaseClient'
-import { createFamilyStore } from '../../lib/familyStore'
+import { createFamilyStore, noPassword } from '../../lib/familyStore'
 import { FamilyContext } from '../../hooks/useFamily'
 
 export default function FamilyProvider({ user, children }) {
   const { id, email } = user
-  const store = useMemo(() => createFamilyStore(supabase, { id, email }, localStorage), [id, email])
+  const passwordless = noPassword(user)
+  const store = useMemo(() => createFamilyStore(supabase, { id, email, noPassword: passwordless }, localStorage), [id, email, passwordless])
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot)
   useEffect(() => { store.load() }, [store])
   useEffect(() => {
