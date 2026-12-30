@@ -49,22 +49,20 @@ BEGIN
   RETURN jsonb_build_object('token', token, 'expiresAt', expiry);
 END $$;
 
--- This read has no caller-supplied profile selector. Never call daily_plan()
--- here, even for today: it materializes a missing plan on first access.
-CREATE OR REPLACE FUNCTION scholar_private.lesson_snapshot(p_token text, p_day date)
-RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+-- Only the checked entry points below may invoke this shared projection.
+-- Never call daily_plan() here: it materializes missing plans on first access.
+CREATE OR REPLACE FUNCTION scholar_private.project_lessons(p_owner uuid, p_child uuid, p_day date)
+RETURNS jsonb LANGUAGE sql STABLE SECURITY INVOKER SET search_path = '' AS $$
   WITH child AS (
     SELECT p.id, p.user_id, p.name, f.profile_id IS NOT NULL AS free_choice,
       coalesce(cs.any_order, false) AS any_order,
       (now() AT TIME ZONE 'America/Chicago')::date AS today,
       coalesce(p_day, (now() AT TIME ZONE 'America/Chicago')::date) AS day
-    FROM scholar_private.lesson_grants g
-    JOIN public.profiles p ON p.id = g.profile_id AND p.user_id = g.user_id AND p.role = 'child'
+    FROM public.profiles p
     JOIN public.family_accounts a ON a.user_id = p.user_id
     LEFT JOIN public.free_choice_profiles f ON f.profile_id = p.id
     LEFT JOIN public.child_settings cs ON cs.profile_id = p.id
-    WHERE p_token ~ '^hs_lessons_[0-9a-f]{64}$'
-      AND g.token_hash = sha256(convert_to(p_token, 'UTF8')) AND g.expires_at > now()
+    WHERE p.id = p_child AND p.user_id = p_owner AND p.role = 'child'
   ), steps AS (
     SELECT s.step_id, s.slot, s.kind, s.label, s.title, s.lesson_id, s.completed, s.skipped, s.completed_at,
       ch.day = ch.today AND NOT ch.free_choice AND public.plan_step_free(ch.id, ch.day, s.slot) AS free
@@ -101,6 +99,34 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     ), '[]'::jsonb)
   ) FROM child ch
 $$;
+
+REVOKE ALL ON FUNCTION scholar_private.project_lessons(uuid,uuid,date) FROM PUBLIC, anon, authenticated, service_role;
+
+-- External agents still have exactly one child per key and no profile selector.
+CREATE OR REPLACE FUNCTION scholar_private.lesson_snapshot(p_token text, p_day date)
+RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+  SELECT scholar_private.project_lessons(g.user_id, g.profile_id, p_day)
+  FROM scholar_private.lesson_grants g
+  WHERE p_token ~ '^hs_lessons_[0-9a-f]{64}$'
+    AND g.token_hash = sha256(convert_to(p_token, 'UTF8')) AND g.expires_at > now()
+$$;
+
+-- First-party family view for a signed-in owner. No persistent grant, profile
+-- selector or date override. Sidney checks its own parent session before use.
+CREATE OR REPLACE FUNCTION scholar_private.family_lessons_today()
+RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+  SELECT coalesce(jsonb_agg(scholar_private.project_lessons(p.user_id, p.id, NULL)
+    ORDER BY p.name, p.id), '[]'::jsonb)
+  FROM public.profiles p JOIN public.family_accounts f ON f.user_id = p.user_id
+  WHERE p.user_id = auth.uid() AND p.role = 'child'
+$$;
+CREATE OR REPLACE FUNCTION public.family_lessons_today_v1()
+RETURNS jsonb LANGUAGE sql STABLE SECURITY INVOKER SET search_path = '' AS $$
+  SELECT scholar_private.family_lessons_today()
+$$;
+REVOKE ALL ON FUNCTION scholar_private.family_lessons_today(), public.family_lessons_today_v1()
+  FROM PUBLIC, anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION scholar_private.family_lessons_today(), public.family_lessons_today_v1() TO authenticated;
 
 -- Keep privileged implementations outside the Data API. The default VOLATILE
 -- wrappers require POST in PostgREST, keeping tokens out of query strings.
