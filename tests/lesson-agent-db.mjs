@@ -7,6 +7,8 @@ export async function checkLessonAgent(db, family, stranger, child, sibling) {
     (await first('SELECT lesson_agent_access($1,$2) AS grant_info', [id, action])).grant_info
   const read = async (token, day = null) =>
     (await first('SELECT lesson_snapshot_v1($1,$2) AS snapshot', [token, day])).snapshot
+  const study = async (token, id) => (await first(
+    'SELECT home_base_study_today_v1($1,$2) AS snapshot', [token, id])).snapshot
   const today = async () => (await first('SELECT family_lessons_today_v1() AS plans')).plans
   const password = (age = 0) => db.exec(`SELECT set_config('test.jwt', jsonb_build_object('amr',
     jsonb_build_array(jsonb_build_object('method','password','timestamp', extract(epoch FROM now())::bigint - ${age})))::text, false)`)
@@ -30,6 +32,8 @@ export async function checkLessonAgent(db, family, stranger, child, sibling) {
   assert.deepEqual(await manage(child, 'status'), { expiresAt, token: null })
   const second = (await manage(sibling)).token
   const homeBase = (await first('SELECT create_home_base_grant($1) AS token', [child])).token
+  const siblingGrant = (await first('SELECT create_home_base_grant($1) AS token', [sibling])).token
+  await assert.rejects(study(homeBase, child), /permission denied/)
   await assert.rejects(read(token), /permission denied/)
   await assert.rejects(db.query('SELECT * FROM scholar_private.lesson_grants'), /permission denied/)
   await db.exec(`SET test.uid = '${stranger}'`)
@@ -41,6 +45,10 @@ export async function checkLessonAgent(db, family, stranger, child, sibling) {
   await assert.rejects(db.query('SELECT scholar_private.project_lessons($1,$2,NULL)', [family, child]), /permission denied/)
   await assert.rejects(manage(child), /permission denied/)
   await assert.rejects(db.query('SELECT * FROM scholar_private.lesson_grants'), /permission denied/)
+  assert.equal(await study(homeBase, sibling), null)
+  assert.equal(await study(siblingGrant, child), null)
+  assert.equal(await study(token, child), null)
+  assert.equal(await study(null, child), null)
   assert.equal(await read(homeBase), null)
   assert.equal(await read('hs_lessons_' + '0'.repeat(64)), null)
   assert.equal((await first('SELECT read_home_base_grant($1) AS snapshot', [token])).snapshot, null)
@@ -49,6 +57,16 @@ export async function checkLessonAgent(db, family, stranger, child, sibling) {
   const before = await read(token)
   const { asOf, ...keyView } = before
   assert.deepEqual({ ...owned.find(row => row.child.id === child), asOf }, { ...keyView, asOf })
+  const practice = await study(homeBase, child)
+  assert.equal(practice.day, before.day)
+  assert.ok(practice.asOf)
+  assert.equal(practice.freeChoice, false)
+  assert.deepEqual(practice.steps.map(s => s.id), before.steps.map(s => s.id))
+  assert.equal(practice.steps[0].course, 'math-facts')
+  assert.equal(practice.steps[0].number, 1)
+  assert.equal(practice.steps.at(-1).course, null)
+  assert.doesNotMatch(JSON.stringify(practice), /"name"|"wallet"|"user_id"|"answers"|"note"|"profileId"|"paid"/)
+  assert.equal((await study(siblingGrant, sibling)).freeChoice, true)
   assert.equal(before.child.id, child)
   assert.equal(before.isToday, true)
   assert.equal(before.steps[0].lesson.courseSlug, 'math-facts')
@@ -76,6 +94,8 @@ export async function checkLessonAgent(db, family, stranger, child, sibling) {
   const initial = await counts()
   await db.exec("SET test.uid = ''; SET ROLE anon")
   const after = await read(token)
+  assert.equal((await study(homeBase, child)).steps[0].status, 'done')
+  assert.deepEqual((await study(siblingGrant, sibling)).extra, [before.steps[1].lesson.title])
   assert.equal(after.steps[0].id, before.steps[0].id)
   assert.equal(after.steps[0].completed, true)
   assert.equal(after.additionalCompletions.length, 1)
@@ -88,6 +108,10 @@ export async function checkLessonAgent(db, family, stranger, child, sibling) {
   const withoutPlan = await counts()
   await db.exec('SET ROLE anon')
   assert.deepEqual((await read(token)).steps, [])
+  assert.deepEqual((await study(homeBase, child)).steps, [])
+  await db.query('SELECT revoke_home_base_grant($1)', [homeBase])
+  assert.equal(await study(homeBase, child), null)
+  assert.ok(await study(siblingGrant, sibling))
   await db.exec('RESET ROLE')
   assert.deepEqual(await counts(), withoutPlan)
 

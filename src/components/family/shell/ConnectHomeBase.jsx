@@ -48,7 +48,7 @@ export default function ConnectHomeBase({ children }) {
 
   return <section className="pd-card pd-share">
     <h2>Connect Home Base</h2>
-    <p>Share one child’s lesson titles, progress and wallet totals.</p>
+    <p>Share one child’s lesson titles, progress and wallet totals. My Day shows today’s plan and extra completions. Sidney can use the current lesson to offer hints and practice.</p>
     {!nonce ? <p role="status">Waiting for the Home Base tab. If it closed, start the connection again from School day.</p>
       : sent ? <p role="status">Return to Home Base to confirm the student.</p>
         : <form onSubmit={approve}>

@@ -1,4 +1,4 @@
--- After setup_home_base.sql. Independent of Home Base grants and wallet access.
+-- After setup_home_base.sql. External agent keys remain independent of Home Base grants.
 BEGIN;
 -- Rebuilding a day can renumber retained steps. A lesson can appear twice.
 ALTER TABLE public.child_daily_steps
@@ -142,4 +142,42 @@ REVOKE ALL ON FUNCTION scholar_private.lesson_access(uuid,text), public.lesson_a
   scholar_private.lesson_snapshot(text,date), public.lesson_snapshot_v1(text,date) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION scholar_private.lesson_access(uuid,text), public.lesson_agent_access(uuid,text) TO authenticated;
 GRANT EXECUTE ON FUNCTION scholar_private.lesson_snapshot(text,date), public.lesson_snapshot_v1(text,date) TO anon;
+-- A parent-approved Home Base grant plus the expected profile, never a profile
+-- selector on its own. Read today's saved work without wallet data or writes.
+CREATE OR REPLACE FUNCTION scholar_private.home_base_study_today(p_token text, p_expected_profile uuid)
+RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+  WITH saved AS MATERIALIZED (
+    SELECT scholar_private.project_lessons(p.user_id, p.id, NULL) AS snapshot
+    FROM public.home_base_grants g
+    JOIN public.profiles p ON p.id = g.profile_id AND p.role = 'child'
+    JOIN public.family_accounts a ON a.user_id = p.user_id
+    WHERE g.profile_id = p_expected_profile AND p_token ~ '^[0-9a-f]{64}$'
+      AND g.token_hash = sha256(convert_to(p_token, 'UTF8'))
+  )
+  SELECT jsonb_build_object(
+    'day', snapshot->'day', 'asOf', snapshot->'asOf',
+    'freeChoice', snapshot#>'{child,freeChoice}',
+    'steps', coalesce((
+      SELECT jsonb_agg(jsonb_build_object(
+        'id', step->'id', 'title', left(step->>'title', 500), 'free', step->'free',
+        'status', CASE WHEN (step->>'skipped')::boolean THEN 'skipped'
+          WHEN (step->>'completed')::boolean THEN 'done' ELSE 'todo' END,
+        'course', step#>'{lesson,courseSlug}', 'number', step#>'{lesson,number}'
+      ) ORDER BY slot)
+      FROM jsonb_array_elements(snapshot->'steps') WITH ORDINALITY AS steps(step, slot)
+    ), '[]'::jsonb),
+    'extra', coalesce((
+      SELECT jsonb_agg(left(item#>>'{lesson,title}', 500) ORDER BY pos)
+      FROM jsonb_array_elements(snapshot->'additionalCompletions') WITH ORDINALITY AS extras(item, pos)
+    ), '[]'::jsonb)
+  ) FROM saved WHERE snapshot IS NOT NULL
+$$;
+CREATE OR REPLACE FUNCTION public.home_base_study_today_v1(p_token text, p_expected_profile uuid)
+RETURNS jsonb LANGUAGE sql SECURITY INVOKER SET search_path = '' AS $$
+  SELECT scholar_private.home_base_study_today(p_token, p_expected_profile)
+$$;
+REVOKE ALL ON FUNCTION scholar_private.home_base_study_today(text,uuid),
+  public.home_base_study_today_v1(text,uuid) FROM PUBLIC, anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION scholar_private.home_base_study_today(text,uuid),
+  public.home_base_study_today_v1(text,uuid) TO anon;
 COMMIT;
