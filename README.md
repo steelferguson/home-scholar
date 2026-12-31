@@ -47,8 +47,10 @@ offline assignments from digital lessons. Expose authorized assignment
 identity, modality, estimated time, completion/evidence and remaining work
 so Home Base can organize them into worksheet and Home Scholar time blocks.
 Printing or merely opening an assignment is not proof of completion; offline
-work follows a configurable child/parent confirmation workflow, while digital
-work uses actual Scholar progress. No duplicate completion or reward when a
+work requires parent sign-off. A child may report work done in Buddy, which
+creates a pending parent review and notification, not a verified completion.
+A parent may approve or record the activity directly, or return it for
+correction. Digital work uses actual Scholar progress. No duplicate completion or reward when a
 child returns from Home Base. Home Base owns scheduling around real family
 events, activities, specials and breaks, not the curriculum; Sidney may help
 with the child's current approved assignment.
