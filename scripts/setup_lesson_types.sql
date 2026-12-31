@@ -14,7 +14,7 @@ END $$;
 ALTER TABLE public.lessons ADD CONSTRAINT lessons_lesson_type_check
   CHECK (lesson_type IN ('audio', 'visual', 'quiz_game', 'math_practice',
     'reading_passage', 'skill_practice', 'word_work', 'writing_prompt',
-    'cog_practice', 'typing_practice', 'checkpoint'));
+    'cog_practice', 'typing_practice', 'handwriting', 'checkpoint'));
 
 -- Who the second grade seed scripts assign their courses to: child profiles
 -- that follow a daily plan, that is, not on free choice

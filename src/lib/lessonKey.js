@@ -24,6 +24,8 @@ import { makeRng, hashString } from './cog/rng.js'
 import { pictureWords } from './printables/math.js'
 import { checkpointParts, estimateMinutes } from './checkpoint.js'
 import { phraseFor } from './checkpointPhrases.js'
+import { glyphs } from './handwriting/glyphs.js'
+import { practiceSet } from './handwriting/course.js'
 import { fingerFor, FINGERS, DEFAULT_GOAL } from './typing.js'
 import { plannerFor, checklistFor, examplesFor, draftFor, revisesOwn, GENRE_LABELS } from './writing.js'
 import { DIAGRAMS } from '../components/visual/widgets/kids/science/diagrams.js'
@@ -422,6 +424,19 @@ function cogKey(content, { seed }) {
   }
 }
 
+function handwritingKey(content) {
+  const set = practiceSet(content)
+  const items = [...new Set(set)].map(term => ({ term, text: glyphs[term].map(s => s.cue).join(' ') }))
+  return {
+    minutes: typicalMinutes('handwriting'),
+    about: set ? 'Trace each shape in order. Lift after each stroke. Tap Show me to see the path.' : 'This tracing set is unavailable.',
+    blocks: [
+      block('defs', 'Stroke directions', { items }),
+      block('text', 'Try on paper', { text: ['After tracing, ask your child to write one of these shapes from memory. Check where the pencil starts and which way it moves.'] }),
+    ],
+  }
+}
+
 const STAGE_NAMES = { home_row: 'Home row', top_row: 'Top row', bottom_row: 'Bottom row', words: 'Words', sentences: 'Sentences' }
 function typingKey(content) {
   const keys = list(content.new_keys)
@@ -462,7 +477,7 @@ function checkpointKey(content) {
 // ---------- One entry point ----------
 const EXTRACT = {
   reading_passage: readingKey, quiz_game: quizKey, word_work: wordKey, writing_prompt: writingKey, visual: visualKey, skill_practice: skillPracticeKey,
-  math_practice: factsKey, cog_practice: cogKey, typing_practice: typingKey, checkpoint: checkpointKey,
+  math_practice: factsKey, cog_practice: cogKey, typing_practice: typingKey, handwriting: handwritingKey, checkpoint: checkpointKey,
 }
 export function lessonKey(content, { seed = 1 } = {}) {
   const type = content?.type

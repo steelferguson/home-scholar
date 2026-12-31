@@ -1,0 +1,96 @@
+.hw-player {
+  width: min(100%, 460px, max(270px, (100svh - 320px) * .88));
+  margin: auto;
+  display: grid;
+  gap: 12px;
+  color: #153456;
+  font-family: ui-rounded, 'Avenir Next', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.hw-progress, .hw-tools, .hw-player button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hw-progress span, .hw-instruction > span {
+  font-size: 15px;
+  font-weight: 700;
+  color: #20558a;
+}
+
+.hw-progress progress {
+  flex: 1;
+  min-width: 0;
+  height: 10px;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #dce6f1;
+  accent-color: #04796b;
+}
+
+.hw-progress progress::-webkit-progress-bar { background: #dce6f1; }
+.hw-progress progress::-webkit-progress-value { background: #04796b; }
+
+.hw-instruction { text-align: center; }
+/* Keep the pad still when a short hint replaces a two-line cue. */
+.hw-instruction strong span { grid-area: 1 / 1; }
+.hw-instruction strong {
+  display: grid;
+  place-items: center;
+  min-height: 2.5em;
+  font-size: clamp(18px, 3vw, 22px);
+  text-wrap: balance;
+}
+
+.hw-pad {
+  width: 100%;
+  background: #fffef9;
+  border: 2px solid #c0d3e7;
+  border-radius: 22px;
+  box-shadow: 0 4px 0 #cee0ef;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.hw-player button {
+  flex: 1;
+  justify-content: center;
+  gap: 6px;
+  min-height: 54px;
+  border-radius: 16px;
+  border: 2px solid #b4cbe3;
+  background: white;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+
+.hw-tools svg {
+  width: 22px;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.hw-tools button:last-child { background: #1956ce; border-color: #1956ce; color: white; }
+.hw-tools button.hw-next { background: #04796b; border-color: #04796b; }
+.hw-demo { stroke-dasharray: 1 1; animation: hw-draw 1.8s ease-in-out; }
+.hw-tap { animation: hw-tap 1s ease; }
+@keyframes hw-draw { from { stroke-dashoffset: 1; } 85%, to { stroke-dashoffset: 0; } }
+@keyframes hw-tap { 50% { stroke-width: 40px; } }
+
+@media (max-width: 350px), (max-height: 650px) {
+  .hw-player { gap: 8px; font-size: 15px; }
+  .hw-player button { min-height: 48px; }
+}
+
+/* The pad stays the touch target even as ink replaces the current stroke. */
+.hw-pad > * { pointer-events: none; }

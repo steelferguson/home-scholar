@@ -210,6 +210,7 @@ content first, so every `content_url` the seeds add already loads.
 47. `setup_home_base.sql` - parent-approved Home Base connections for one child’s plan and wallet
 48. `setup_lesson_agent.sql` - optional per-child read access for the lesson API, disabled until a parent issues a key
 49. `setup_family_ledger.sql` - parent-assigned money and stars, and explicitly approved Home Base wallet history
+50. `seed_handwriting.sql` - optional Handwriting course. Update `setup_lesson_types.sql` first.
 
 ## B. A fresh database
 
@@ -280,6 +281,7 @@ content first, so every `content_url` the seeds add already loads.
 65. `setup_home_base.sql`
 66. `setup_lesson_agent.sql`
 67. `setup_family_ledger.sql`
+68. `seed_handwriting.sql` - optional Handwriting course. Update `setup_lesson_types.sql` first.
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.

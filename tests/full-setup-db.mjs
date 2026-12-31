@@ -148,6 +148,14 @@ async function check(db, label) {
   assert.equal((await rows(db, `SELECT lesson_count FROM courses WHERE slug='math-ideas'`))[0].lesson_count, 52, `${label}: math-ideas lesson_count`)
   for (const [slug, n] of Object.entries(GRADE2).filter(([slug]) => slug !== 'math-facts'))
     assert.equal((await rows(db, `SELECT lesson_count FROM courses WHERE slug=$1`, [slug]))[0].lesson_count, n, `${label}: ${slug} lesson_count`)
+  const tracing = await rows(db, `SELECT l.lesson_number, l.content_url, l.lesson_type FROM courses c
+    JOIN lessons l ON l.course_id=c.id WHERE c.slug='writing-print' AND c.audience='kids' AND c.tier='family' ORDER BY l.lesson_number`)
+  assert.equal(tracing.length, 28)
+  for (const [i, lesson] of tracing.entries()) {
+    assert.equal(lesson.lesson_type, 'handwriting')
+    assert.equal(lesson.content_url, `/content/writing-print/lesson_${String(i + 1).padStart(2, '0')}.json`)
+  }
+  assert.equal((await rows(db, "SELECT FROM course_assignments a JOIN courses c ON c.id=a.course_id WHERE c.slug='writing-print'")).length, 0)
   // Tiers: the five free courses, everything else family (some are seeded after setup_public_access.sql).
   assert.deepEqual((await rows(db, `SELECT slug FROM courses WHERE tier = 'free' ORDER BY slug`)).map(r => r.slug),
     ['easy-math', 'math-facts', 'spanish-easy', 'spanish-kids-1', 'times-tables'], `${label}: the free courses`)

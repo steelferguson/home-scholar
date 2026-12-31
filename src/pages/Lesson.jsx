@@ -2,6 +2,7 @@ import { useRef, useState, useEffect, useCallback, lazy, Suspense } from 'react'
 import { useParams, Link, Navigate, useNavigate } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
 import { useProgress } from '../hooks/useProgress'
+import { attemptMemoryKey } from '../lib/lessonMemory'
 import { useFamily } from '../hooks/useFamily'
 import { isAssigned } from '../lib/courseAccess'
 import { isNativeShell } from '../lib/nativeBridge'
@@ -23,6 +24,7 @@ const ReadingLesson = lazy(() => import('../components/reading/ReadingLesson'))
 const WritingPromptLesson = lazy(() => import('../components/writing/WritingPromptLesson'))
 const SkillPracticeLesson = lazy(() => import('../components/skill/SkillPracticeLesson'))
 const CogPracticeLesson = lazy(() => import('../components/cog/CogPracticeLesson'))
+const HandwritingLesson = lazy(() => import('../components/handwriting/HandwritingLesson'))
 const TypingPracticeLesson = lazy(() => import('../components/typing/TypingPracticeLesson'))
 const WordWorkLesson = lazy(() => import('../components/words/WordWorkLesson'))
 const CheckpointLesson = lazy(() => import('../components/checkpoint/CheckpointLesson'))
@@ -173,6 +175,14 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice, exi
         <CogPracticeLesson key={lesson.id} lesson={lesson} finishPlan={finishPlan} extraPractice={extraPractice} onExit={() => navigate(finishPlan ? '/' : `/course/${slug}`)} onComplete={handleMarkComplete} />
       </Suspense>
     )
+  }
+
+  if (lesson.lesson_type === 'handwriting') {
+    return <Suspense fallback={loadingCard}>
+      <HandwritingLesson key={`${active?.id}/${lesson.id}`} lesson={lesson} onExit={() => navigate(exitHref)}
+        memoryKey={attemptMemoryKey(active, lesson.id, { finishPlan, extraPractice })}
+        earned={receipt?.lessonId === lesson.id ? receipt : null} onComplete={handleMarkComplete} />
+    </Suspense>
   }
 
   if (lesson.lesson_type === 'typing_practice') {
