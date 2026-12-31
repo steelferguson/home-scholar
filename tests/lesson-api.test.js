@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import process from 'node:process'
 import lessons from '../api/v1/lessons.js'
+import spec from '../public/lesson-api.openapi.json' with { type: 'json' }
 
 const token = 'hs_lessons_' + 'a'.repeat(64)
 const lesson = { id: 'l1', title: 'Add', type: 'math_practice', number: 1, courseSlug: 'math-facts', courseTitle: 'Facts' }
@@ -81,6 +82,42 @@ test('no fabricated plan or next action for missing, finished, skipped or histor
     assert.ok(plan.steps.every(s => !s.canStart))
     rpc.mock.restore()
   }
+})
+
+const paper = (slot, review, fields = {}) => step(slot, { kind: 'offline', title: 'Worksheet', lesson: null, review, ...fields })
+
+test('waiting for approval releases the next lesson but never counts as completion', async t => {
+  backend(t, { ...data, steps: [paper(1, 'pending'), step(2)] })
+  const { body: { plan } } = await call()
+  assert.equal(plan.nextStepId, 'step2')
+  assert.deepEqual(plan.steps.map(s => s.canStart), [false, true])
+  assert.equal(plan.steps[0].review, 'pending')
+  assert.equal(plan.steps[0].status, 'remaining')
+  assert.deepEqual([plan.completed, plan.remaining], [0, 2])
+})
+
+test('when all unfinished work awaits a parent, there is no next step even for flexible work', async t => {
+  backend(t, { ...data, anyOrder: true, steps: [step(1, { completed: true }), paper(2, 'pending', { free: true })] })
+  const { body: { plan } } = await call()
+  assert.deepEqual([plan.status, plan.completed, plan.remaining, plan.nextStepId], ['open', 1, 1, null])
+  assert.ok(plan.steps.every(s => !s.canStart))
+})
+
+test('corrections return to normal ordering and only safe review states leave the API', async t => {
+  backend(t, { ...data, steps: [
+    paper(1, 'correction', { note: 'private', checked_by: 'private' }),
+    paper(2, 'pending', { completed: true }), paper(3, 'correction', { skipped: true }),
+    step(4, { review: 'pending' }), paper(5, 'private'),
+  ] })
+  const { body: { plan } } = await call()
+  assert.equal(plan.nextStepId, 'step1')
+  assert.deepEqual(plan.steps.map(s => s.canStart), [true, false, false, false, false])
+  assert.equal(plan.steps[0].review, 'correction')
+  assert.ok(plan.steps.slice(1).every(s => !Object.hasOwn(s, 'review')))
+  assert.doesNotMatch(JSON.stringify(plan), /private/)
+  const { Step } = spec.components.schemas
+  assert.ok(!Step.required.includes('review'))
+  assert.deepEqual(Step.properties.review.enum, ['pending', 'correction'])
 })
 
 test('database failure never looks like an empty day or discloses diagnostics', async t => {

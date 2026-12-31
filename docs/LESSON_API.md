@@ -24,6 +24,7 @@ The default date is today in **America/Chicago**. Append `?day=2026-12-29` to re
 
 - **What's planned?** Read `plan.steps` in slot order. Each step has a stable `id`, title, status, completion timestamp when recorded and optional lesson details. An offline step has `lesson: null`. Two assignments can share a lesson ID. Track assignments by step ID because a rebuild can renumber slots.
 - **What's done?** Count `completed` steps and report `additionalCompletions` separately. Plan counts include offline work and exclude skipped steps. Additional completions come from the latest saved course progress per lesson, excluding lessons already completed in the day's plan. Replays can overwrite earlier course progress. This is not a complete attempt history.
+- **What needs review?** An offline step with `review: "pending"` is waiting for a parent. It still counts as `remaining`. Do not ask the child to repeat it. If all remaining work is pending, the plan stays `open` with `nextStepId: null`. A step with `review: "correction"` follows the normal ordering rules. Other steps omit `review`. Private parent notes never appear.
 - **What's next?** Find the step matching `plan.nextStepId`. Only suggest alternatives with `canStart: true`. A flexible step can be available before it becomes the suggested next step. Other dates never offer a start action. Linked skills describe lesson content, not mastery.
 - **Is the day finished?** Only `plan.status: complete` means finished. An `open` plan has work left. `skipped` means every step was skipped. `missing` means there are no saved steps. Opening the day in Scholar normally creates them. `free_choice` means the child currently chooses freely and has no saved steps for that day. The API never creates a plan or forecasts future lessons.
 
@@ -50,6 +51,7 @@ On a shared Supabase project, Sidney's private parent area calls
 `family_lessons_today_v1()` with the signed-in owner's access token. This
 authenticated RPC returns today's raw lesson snapshots for child profiles
 owned by that family account. It takes no parameters and never builds a day.
+Unfinished offline steps carry the same optional `review` field as the lesson API.
 The child and device paths in Sidney have no access to this feature.
 Sign out of Sidney to end access there. This creates no external agent keys
 and changing a key does not change the owner's own access.

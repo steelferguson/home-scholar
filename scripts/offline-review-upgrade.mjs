@@ -19,6 +19,7 @@ function section(sql, first, last) {
 const replace = (sql, name) => section(sql, 'CREATE OR REPLACE FUNCTION ' + name + '(', '$$;')
 const changes = [
   section(agent, 'ALTER TABLE public.child_daily_steps', ';'),
+  replace(agent, 'scholar_private.project_lessons'),
   replace(agent, 'scholar_private.home_base_study_today'),
   replace(ledger, 'public.finish_daily_step'),
   replace(ledger, 'public.read_home_base_grant'),
