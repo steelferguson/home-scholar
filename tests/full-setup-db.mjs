@@ -49,7 +49,7 @@ for (const { file } of fresh) assert.ok(JULY.includes(file) || await exists(file
 // Ordering traps the README states, checked on the lists themselves.
 const at = (list, file) => list.findIndex(x => x.file === file)
 for (const list of [runNow, fresh]) {
-  const seeds = list.filter(x => /^seed_/.test(x.file) && !['seed_visual_lessons.sql', 'seed_kids_course_assignments.sql', 'seed_math_facts.sql', 'seed_jett_courses.sql'].includes(x.file) && !/^seed_(communication|ai_|coding|llm|mle|pipeline|practical|pytorch|reddit)/.test(x.file))
+  const seeds = list.filter(x => /^seed_/.test(x.file) && !['seed_visual_lessons.sql', 'seed_kids_course_assignments.sql', 'seed_math_facts.sql', 'seed_starter_courses.sql'].includes(x.file) && !/^seed_(communication|ai_|coding|llm|mle|pipeline|practical|pytorch|reddit)/.test(x.file))
   for (const s of seeds) assert.ok(at(list, 'setup_lesson_types.sql') < at(list, s.file), `setup_lesson_types.sql before ${s.file}`)
   assert.ok(at(list, 'daily_plan_v2.sql') < at(list, 'setup_skills.sql') && at(list, 'setup_skills.sql') < at(list, 'setup_checkpoints.sql'))
   assert.ok(at(list, 'seed_math_ideas.sql') < at(list, 'seed_math_ideas_2.sql'))
@@ -234,6 +234,13 @@ async function today(db, id) {
   return steps
 }
 
+async function enrolFixtures(db) {
+  await addChild(db, 'Jett')
+  for (const [setting, name] of [['choice', 'Zinc'], ['starter', 'Jett'], ['sport', 'Rush']]) {
+    await db.query("select set_config($1, $2, false)", ['scholar.' + setting + '_profile', await profile(db, name)])
+  }
+}
+
 // ---- B. Fresh database ----
 {
   const db = await start()
@@ -245,7 +252,7 @@ async function today(db, id) {
         // The family signs up and adds the children before the family scripts.
         if (file === 'free_choice.sql' && pass === 1) {
           await db.query(`INSERT INTO profiles(user_id,name,role) SELECT $1,'Parent','parent' WHERE NOT EXISTS (SELECT FROM profiles WHERE role='parent')`, [family])
-          await addChild(db, 'Rush'); await addChild(db, 'Zinc')
+          await addChild(db, 'Rush'); await addChild(db, 'Zinc'); await enrolFixtures(db)
         }
         await apply(db, file, log)
         if (file === 'migrate_child_profiles.sql' && pass === 1) await addStranger(db)
@@ -282,10 +289,11 @@ async function today(db, id) {
   try {
     const log = []
     const history = ['setup_db.sql', 'migrate_visual_lessons.sql', 'seed_visual_lessons.sql', ...JULY, 'migrate_child_profiles.sql',
-      'seed_kids_course_assignments.sql', 'seed_math_facts.sql', 'setup_wallet.sql', 'free_choice.sql', 'seed_jett_courses.sql', 'daily_plan.sql']
+      'seed_kids_course_assignments.sql', 'seed_math_facts.sql', 'setup_wallet.sql', 'free_choice.sql', 'seed_starter_courses.sql', 'daily_plan.sql']
     for (const file of alreadyRun) assert.ok(history.includes(file) || /^seed_/.test(file), `${file}: already-run list`)
     for (const file of history) {
       if (file === 'free_choice.sql') { await db.query(`INSERT INTO profiles(user_id,name,role) VALUES ($1,'Rush','child'),($1,'Zinc','child')`, [family]) }
+      if (file === 'free_choice.sql') await enrolFixtures(db)
       await apply(db, file, log, { historic: true })
     }
     for (const file of alreadyRun.filter(f => !history.includes(f))) await apply(db, file, log)

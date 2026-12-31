@@ -21,6 +21,8 @@ const BRIEF_TABLES = ['profiles', 'course_assignments', 'user_progress', 'player
   'skill_progress', 'skill_events', 'child_daily_steps', 'free_choice_completions', 'checkpoint_runs', 'engagement_badges', 'fluency_checks', 'child_settings', 'word_taps']
 // One row for an account's child: [sql, args] from (user, child, lesson, course, deck).
 const SEEDS = {
+  home_base_grants: (u, c) => [`insert into home_base_grants(token_hash, profile_id) values (sha256(uuid_send($1)), $1)`, [c]],
+  wallet_lesson_rewards: (u, c, l) => [`insert into wallet_lesson_rewards(profile_id, lesson_id, cents) values ($1, $2, 5)`, [c, l]],
   course_assignments: (u, c, l, course) => [`insert into course_assignments(profile_id, course_id) values ($1, $2)`, [c, course]],
   user_progress: (u, c, l) => [`insert into user_progress(user_id, profile_id, lesson_id) values ($1, $2, $3)`, [u, c, l]],
   player_state: (u, c) => [`insert into player_state(user_id, profile_id) values ($1, $2)`, [u, c]],
@@ -49,15 +51,17 @@ const SEEDS = {
 const readme = await read('README.md')
 const freshText = readme.slice(readme.indexOf('## B. A fresh database'), readme.indexOf('## Not in either list'))
 const fresh = [...freshText.matchAll(/^\d+\. `([\w.]+)`/gm)].map(m => m[1])
-assert.equal(fresh.at(-1), SCRIPT, `${SCRIPT} is last in the fresh list`)
+const tail = [SCRIPT, 'setup_home_base.sql', 'setup_lesson_agent.sql', 'setup_family_ledger.sql']
+assert.deepEqual(fresh.slice(-tail.length), tail, 'deletion and connection scripts in fresh setup')
 const runNowText = readme.slice(readme.indexOf('Run now, in this order'), readme.indexOf('## B. A fresh database'))
-assert.equal([...runNowText.matchAll(/^\d+\. `([\w.]+)`/gm)].map(m => m[1]).at(-1), SCRIPT, `${SCRIPT} is last in the production list`)
+assert.deepEqual([...runNowText.matchAll(/^\d+\. `([\w.]+)`/gm)].map(m => m[1]).slice(-tail.length), tail, 'deletion and connection scripts in production setup')
 
 const db = new PGlite()
 try {
   await db.exec(`CREATE SCHEMA auth; CREATE TABLE auth.users(id uuid PRIMARY KEY);
     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('test.uid', true), '')::uuid $$;
-    CREATE ROLE authenticated; CREATE ROLE anon;
+    CREATE ROLE authenticated; CREATE ROLE anon; CREATE ROLE service_role;
+    CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql STABLE AS $$ SELECT '{}'::jsonb $$;
     GRANT USAGE ON SCHEMA public, auth TO anon, authenticated;
     ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated;
     ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon, authenticated;

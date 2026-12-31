@@ -63,6 +63,7 @@ try {
   // A family child on free choice is still paid, with a wallet row.
   await as(family)
   const [zinc] = (await db.query(`INSERT INTO profiles(user_id,name) VALUES ($1,'Zinc') RETURNING id`, [family])).rows
+  await db.query("select set_config('scholar.choice_profile', $1, false)", [zinc.id])
   await db.exec(await read('free_choice.sql'))
   await db.exec(await read('daily_plan.sql')) // finish_free_choice reads the plan's steps
   assert.equal((await db.query(`SELECT finish_free_choice($1,$2,$3) AS cents`, [zinc.id, lesson2, crypto.randomUUID()])).rows[0].cents, 10, 'family free choice pays 10')

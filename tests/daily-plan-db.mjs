@@ -52,6 +52,7 @@ try {
   await db.exec(wallet) // Rerunning wallet setup must preserve the new permissions.
   assert.equal((await db.query("SELECT has_function_privilege('authenticated','award_wallet(uuid,text,uuid)','execute') AS allowed")).rows[0].allowed,false)
   const [zinc] = (await db.query("INSERT INTO profiles(user_id,name) VALUES ($1,'Zinc') RETURNING id",[family])).rows
+  await db.query("select set_config('scholar.choice_profile', $1, false)", [zinc.id])
   const freeSQL = await read('free_choice.sql')
   await db.exec(freeSQL); await db.exec(freeSQL)
   const free = async (lessonId, attempt=crypto.randomUUID(), profile=zinc.id) =>

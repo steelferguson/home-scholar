@@ -29,7 +29,7 @@ test('one lesson file per planned lesson, each listed in the seed with its title
   })
   assert.ok(seed.includes(`('${COURSE.slug}', '${COURSE.title}'`))
   assert.ok(seed.includes(`${files.length}, 'kids'`))
-  assert.match(seed, /lower\(trim\(p\.name\)\) = 'rush'/)
+  assert.match(seed, /p\.id = nullif\(current_setting\('scholar\.sport_profile', true\)/)
 })
 
 test('every planned move has a file, and every move file is used', () => {

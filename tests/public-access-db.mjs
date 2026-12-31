@@ -103,7 +103,7 @@ try {
 
   // ---- Finishing and paying (Task 2) ----
   // A third account copies the family's names: free_choice.sql and
-  // seed_jett_courses.sql must pick the family's Zinc and Rush only.
+  // seed_starter_courses.sql must pick the family's Zinc and Rush only.
   const copycat = id(3)
   await db.exec(`INSERT INTO auth.users VALUES ('${copycat}')`)
   const zinc = await person(family, 'Zinc', 'child')
@@ -112,9 +112,22 @@ try {
   const lessonOf = async course => (await su(`SELECT id FROM lessons WHERE course_id = $1`, [course])).rows[0].id
   const freeLesson = await lessonOf(freeCourse), familyLesson = await lessonOf(familyCourse)
   const wallet = await read('setup_wallet.sql'); await db.exec(wallet); await db.exec(wallet)
-  const freeChoice = await read('free_choice.sql'); await db.exec(freeChoice); await db.exec(freeChoice)
+  const freeChoice = await read('free_choice.sql')
+  await db.exec(freeChoice)
+  assert.equal(count(await su('SELECT 1 FROM free_choice_profiles')), 0)
+  await db.query("select set_config('scholar.choice_profile', $1, false)", [copyZinc])
+  await assert.rejects(db.exec(freeChoice), /Choose a family profile/)
+  await db.exec('ROLLBACK')
+  await db.query("select set_config('scholar.choice_profile', $1, false)", [zinc])
+  await db.exec(freeChoice); await db.exec(freeChoice)
   assert.deepEqual((await su(`SELECT profile_id FROM free_choice_profiles`)).rows.map(r => r.profile_id), [zinc], "free choice picks the family's Zinc only")
-  const jett = await read('seed_jett_courses.sql'); await db.exec(jett); await db.exec(jett)
+  const jett = await read('seed_starter_courses.sql')
+  await db.exec(jett)
+  assert.equal(count(await su('SELECT 1 FROM free_choice_profiles')), 1)
+  const starter = await person(family, 'Jett', 'child')
+  await db.query("select set_config('scholar.starter_profile', $1, false)", [starter])
+  await db.exec(jett); await db.exec(jett)
+  assert.equal(count(await su('SELECT 1 FROM course_assignments WHERE profile_id=$1', [starter])), 3)
   assert.deepEqual((await su(`SELECT user_id FROM profiles WHERE name = 'Jett'`)).rows.map(r => r.user_id), [family], 'Jett is added to the family only')
   assert.equal(count(await su(`SELECT 1 FROM course_assignments WHERE profile_id IN ($1, $2)`, [copyRush, copyZinc])), 0, 'the copycat gets no course')
 

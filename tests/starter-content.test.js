@@ -2,10 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 
-// Jett's courses: every lesson file the seed SQL points at must load and be answerable.
+// Starter courses: every lesson file the seed SQL points at must load and be answerable.
 const read = (course, file) => JSON.parse(readFileSync(new URL(`../public/content/${course}/${file}`, import.meta.url)))
 const lessons = course => readdirSync(new URL(`../public/content/${course}/`, import.meta.url)).sort().map(file => read(course, file))
-const seed = readFileSync(new URL('../scripts/seed_jett_courses.sql', import.meta.url), 'utf8')
+const seed = readFileSync(new URL('../scripts/seed_starter_courses.sql', import.meta.url), 'utf8')
 
 test('every content_url in the seed exists', () => {
   const urls = [...seed.matchAll(/'\/content\/([\w-]+)\/(lesson_\d+\.json)'/g)]

@@ -64,6 +64,8 @@ export async function checkLessonAgent(db, family, stranger, child, sibling) {
   assert.deepEqual(practice.steps.map(s => s.id), before.steps.map(s => s.id))
   assert.equal(practice.steps[0].course, 'math-facts')
   assert.equal(practice.steps[0].number, 1)
+  assert.equal(practice.steps[0].minutes, 3)
+  assert.equal(practice.steps.at(-1).minutes, null)
   assert.equal(practice.steps.at(-1).course, null)
   assert.doesNotMatch(JSON.stringify(practice), /"name"|"wallet"|"user_id"|"answers"|"note"|"profileId"|"paid"/)
   assert.equal((await study(siblingGrant, sibling)).freeChoice, true)
