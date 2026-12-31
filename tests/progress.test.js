@@ -100,3 +100,23 @@ test('a refresh cannot overwrite a completion saved while its request was pendin
   await loading
   assert.equal(store.getSnapshot().progress.lesson.status, 'completed')
 })
+
+test('background sync keeps saved work visible through slow or offline reads', async () => {
+  const rows = [{ lesson_id: 'letters', status: 'in_progress' }]
+  const { client } = clientFixture({ rows })
+  const store = createProgressStore(client, 'user')
+  await store.load()
+  rows[0] = { lesson_id: 'letters', status: 'completed' }
+  const pending = store.refresh()
+  assert.equal(store.getSnapshot().loading, false)
+  assert.equal(store.getSnapshot().progress.letters.status, 'in_progress')
+  await pending
+  assert.equal(store.getSnapshot().progress.letters.status, 'completed')
+  const original = client.from
+  client.from = () => { throw new Error('offline') }
+  await store.refresh()
+  assert.equal(store.getSnapshot().progress.letters.status, 'completed')
+  client.from = original
+  await store.markComplete('numbers')
+  assert.equal(store.getSnapshot().progress.numbers.status, 'completed')
+})

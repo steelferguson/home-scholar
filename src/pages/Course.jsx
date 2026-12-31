@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
 import { useProgress } from '../hooks/useProgress'
+import { useLearnerSync } from '../hooks/useLearnerSync'
 import { useFamily } from '../hooks/useFamily'
 import { isAssigned } from '../lib/courseAccess'
 import { useQuery, queryData } from '../hooks/useQuery'
@@ -19,7 +20,8 @@ export default function Course({ user, onSignOut, extraPractice = false }) {
     const lessons = await queryData(supabase.from('lessons').select('*').eq('course_id', course.id).order('lesson_number'))
     return { course, lessons: lessons || [] }
   }, [slug])
-  const { data, loading, error, retry } = useQuery(slug, load)
+  const { data, loading, error, retry, refresh } = useQuery(slug, load)
+  useLearnerSync(refresh)
   if (!extraPractice && data && !isAssigned(active, assignments, data.course.id)) return <Navigate to="/" replace />
   const completed = data?.lessons.filter(lesson => saved.progress[lesson.id]?.status === 'completed').length || 0
   const next = data?.lessons.find(lesson => saved.progress[lesson.id]?.status !== 'completed')

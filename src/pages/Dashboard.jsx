@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
 import { useProgress } from '../hooks/useProgress'
+import { useLearnerSync } from '../hooks/useLearnerSync'
 import { useFamily } from '../hooks/useFamily'
 import { visibleCourses } from '../lib/courseAccess'
 import { useQuery, queryData } from '../hooks/useQuery'
@@ -19,7 +20,8 @@ export default function Dashboard({ user, onSignOut }) {
     ])
     return { courses: courses || [], lessons: lessons || [] }
   }, [])
-  const { data, loading, error, retry } = useQuery('courses', load)
+  const { data, loading, error, retry, refresh } = useQuery('courses', load)
+  useLearnerSync(refresh)
   const courses = data ? visibleCourses(data.courses, active, assignments) : []
   const child = active?.role === 'child'
   return (

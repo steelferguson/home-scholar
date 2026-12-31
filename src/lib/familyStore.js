@@ -50,6 +50,23 @@ export function createFamilyStore(client, user, storage) {
         publish({ profiles, assignments, isFamily: family.data, active, unlocked, loading: false })
       } catch { publish({ loading: false, error: 'Could not load your family. Please try again.' }) }
     },
+    // Never call load() on resume. It would reselect the profile remembered
+    // by a different tab and could restore parent privileges.
+    async refreshAssignments() {
+      const { active, assignments } = state
+      if (active?.role !== 'child') return
+      const attempt = generation
+      try {
+        const { data, error } = await client.from('course_assignments')
+          .select('profile_id,course_id').eq('profile_id', active.id)
+        if (error || !data || attempt !== generation || active !== state.active || assignments !== state.assignments) return
+        const ids = data.filter(row => row.profile_id === active.id).map(row => row.course_id)
+        const previous = assignments[active.id] || []
+        if (previous.length !== ids.length || ids.some(id => !previous.includes(id))) {
+          publish({ assignments: { ...assignments, [active.id]: ids } })
+        }
+      } catch { /* A later foreground refresh retries after a network failure. */ }
+    },
     async unlock(password) {
       const attempt = ++generation
       const { data, error } = await client.auth.signInWithPassword({ email: user.email, password })

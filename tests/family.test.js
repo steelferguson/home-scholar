@@ -197,3 +197,39 @@ test('a failed delete keeps the account signed in and says so', async () => {
   assert.equal(signedOut, false)
   assert.equal(storage.getItem('home-scholar:child:family'), 'zinc')
 })
+
+test('refresh only applies the active learner’s courses and never unlocks the device', async () => {
+  const { create, assignments, storage } = fixture()
+  const store = create()
+  await store.load()
+  assignments.splice(0, 1, { profile_id: 'zinc', course_id: 'writing-print' }, { profile_id: 'rush', course_id: 'math' })
+  storage.setItem('home-scholar:profile:family', 'parent')
+  await store.refreshAssignments()
+  assert.deepEqual(store.getSnapshot().assignments, { zinc: ['writing-print'] })
+  assert.equal(store.getSnapshot().active.id, 'zinc')
+  assert.equal(store.getSnapshot().unlocked, false)
+  assignments.length = 0
+  await store.refreshAssignments()
+  assert.deepEqual(store.getSnapshot().assignments.zinc, [])
+})
+
+test('late refresh cannot follow a profile switch or undo a local assignment', async () => {
+  const { create, client } = fixture()
+  const store = create()
+  await store.load()
+  const orig = client.from
+  for (const switchChild of [false, true]) {
+    let finish
+    client.from = () => ({ select: () => ({ eq: () => new Promise(resolve => { finish = resolve }) }) })
+    const pending = store.refreshAssignments()
+    client.from = orig
+    if (switchChild) store.select('rush')
+    else {
+      await store.unlock('test-parent-password')
+      await store.assign('zinc', 'math', true)
+    }
+    finish({ data: [{ profile_id: 'zinc', course_id: 'stale' }] })
+    await pending
+    assert.deepEqual(store.getSnapshot().assignments.zinc, ['spanish-kids', 'math'])
+  }
+})

@@ -12,10 +12,10 @@ export function createProgressStore(client, userId, profileId = null) {
     state = { ...state, ...changes }
     listeners.forEach(listener => listener())
   }
-  const performLoad = async () => {
+  const performLoad = async (quiet = false) => {
     const version = ++loadVersion
     const startedAtWrite = writeVersion
-    publish({ loading: Boolean(userId), error: null })
+    if (!quiet) publish({ loading: Boolean(userId), error: null })
     if (!userId) return
     try {
       let query = client.from('user_progress')
@@ -36,7 +36,7 @@ export function createProgressStore(client, userId, profileId = null) {
         })
       }
     } catch {
-      if (version === loadVersion) {
+      if (!quiet && version === loadVersion) {
         loadFailed = true
         publish({ loading: false, error: 'Your saved progress could not be loaded.' })
       }
@@ -75,6 +75,7 @@ export function createProgressStore(client, userId, profileId = null) {
     subscribe: listener => { listeners.add(listener); return () => listeners.delete(listener) },
     getSnapshot: () => state,
     load,
+    refresh: () => state.loading ? initialLoad : loadFailed ? load() : performLoad(true),
     markComplete: lessonId => update(lessonId, { status: 'completed', completed_at: new Date().toISOString() }),
     savePosition: (lessonId, seconds) => Number.isFinite(seconds) && seconds >= 0
       ? update(lessonId, { status: 'in_progress', last_position_seconds: Math.floor(seconds) })
