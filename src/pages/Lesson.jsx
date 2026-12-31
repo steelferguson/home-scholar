@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect, useCallback, lazy, Suspense } from 'react'
-import { useParams, Link, Navigate, useNavigate } from 'react-router-dom'
+import { useParams, useLocation, Link, Navigate, useNavigate } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
 import { useProgress } from '../hooks/useProgress'
 import { attemptMemoryKey } from '../lib/lessonMemory'
@@ -39,6 +39,7 @@ const loadingCard = (
 export default function Lesson({ user, onSignOut, finishPlan, extraPractice, exitTo }) {
   const { slug, number } = useParams()
   const navigate = useNavigate()
+  const { state } = useLocation()
   const lessonNum = Number(number)
   const [vocab, setVocab] = useState(null)
   const [saving, setSaving] = useState(false)
@@ -104,7 +105,7 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice, exi
   const prevLesson = allLessons.find(l => l.lesson_number === lessonNum - 1)
   const nextLesson = allLessons.find(l => l.lesson_number === lessonNum + 1)
   const isCompleted = lesson && progress[lesson.id]?.status === 'completed'
-  const exitHref = exitTo || (finishPlan ? '/' : `/course/${slug}`)
+  const exitHref = state?.fromPath ? '/path' : exitTo || (finishPlan ? '/' : `/course/${slug}`)
 
   if (!finishPlan && course && !isAssigned(active, assignments, course.id)) return <Navigate to="/" replace />
 
@@ -156,7 +157,7 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice, exi
   if (lesson.lesson_type === 'writing_prompt') {
     return (
       <Suspense fallback={<div className="min-h-screen bg-gradient-to-b from-orange-400 to-rose-600 flex items-center justify-center"><div className="text-white text-3xl animate-bounce">✏️ Loading...</div></div>}>
-        <WritingPromptLesson key={lesson.id} lesson={lesson} finishPlan={finishPlan} extraPractice={extraPractice} onExit={() => navigate(finishPlan ? '/' : `/course/${slug}`)} onComplete={handleMarkComplete} />
+        <WritingPromptLesson key={lesson.id} lesson={lesson} finishPlan={finishPlan} extraPractice={extraPractice} onExit={() => navigate(exitHref)} onComplete={handleMarkComplete} />
       </Suspense>
     )
   }
@@ -164,7 +165,7 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice, exi
   if (lesson.lesson_type === 'skill_practice') {
     return (
       <Suspense fallback={<div className="min-h-screen bg-gradient-to-b from-emerald-400 to-teal-700 flex items-center justify-center"><div className="text-white text-3xl animate-bounce">🧮 Loading...</div></div>}>
-        <SkillPracticeLesson key={lesson.id} lesson={lesson} finishPlan={finishPlan} extraPractice={extraPractice} onExit={() => navigate(finishPlan ? '/' : `/course/${slug}`)} onComplete={handleMarkComplete} />
+        <SkillPracticeLesson key={lesson.id} lesson={lesson} finishPlan={finishPlan} extraPractice={extraPractice} onExit={() => navigate(exitHref)} onComplete={handleMarkComplete} />
       </Suspense>
     )
   }
@@ -172,7 +173,7 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice, exi
   if (lesson.lesson_type === 'cog_practice') {
     return (
       <Suspense fallback={<div className="min-h-screen bg-gradient-to-b from-sky-500 to-indigo-700 flex items-center justify-center"><div className="text-white text-3xl animate-bounce">🧠 Loading...</div></div>}>
-        <CogPracticeLesson key={lesson.id} lesson={lesson} finishPlan={finishPlan} extraPractice={extraPractice} onExit={() => navigate(finishPlan ? '/' : `/course/${slug}`)} onComplete={handleMarkComplete} />
+        <CogPracticeLesson key={lesson.id} lesson={lesson} finishPlan={finishPlan} extraPractice={extraPractice} onExit={() => navigate(exitHref)} onComplete={handleMarkComplete} />
       </Suspense>
     )
   }
@@ -188,7 +189,7 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice, exi
   if (lesson.lesson_type === 'typing_practice') {
     return (
       <Suspense fallback={<div className="min-h-screen bg-gradient-to-b from-slate-700 to-slate-900 flex items-center justify-center"><div className="text-white text-3xl animate-bounce">⌨️ Loading...</div></div>}>
-        <TypingPracticeLesson key={lesson.id} lesson={lesson} finishPlan={finishPlan} extraPractice={extraPractice} onExit={() => navigate(finishPlan ? '/' : `/course/${slug}`)} onComplete={handleMarkComplete} />
+        <TypingPracticeLesson key={lesson.id} lesson={lesson} finishPlan={finishPlan} extraPractice={extraPractice} onExit={() => navigate(exitHref)} onComplete={handleMarkComplete} />
       </Suspense>
     )
   }
@@ -196,7 +197,7 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice, exi
   if (lesson.lesson_type === 'word_work') {
     return (
       <Suspense fallback={<div className="min-h-screen bg-gradient-to-b from-orange-400 to-rose-600 flex items-center justify-center"><div className="text-white text-3xl animate-bounce">🔤 Loading...</div></div>}>
-        <WordWorkLesson key={lesson.id} lesson={lesson} finishPlan={finishPlan} extraPractice={extraPractice} onExit={() => navigate(finishPlan ? '/' : `/course/${slug}`)} onComplete={handleMarkComplete} />
+        <WordWorkLesson key={lesson.id} lesson={lesson} finishPlan={finishPlan} extraPractice={extraPractice} onExit={() => navigate(exitHref)} onComplete={handleMarkComplete} />
       </Suspense>
     )
   }
@@ -236,7 +237,7 @@ export default function Lesson({ user, onSignOut, finishPlan, extraPractice, exi
                 isCompleted={freeFinish || finishPlan ? receipt?.lessonId === lesson.id : isCompleted}
                 onSaveStep={(i) => { if (!isCompleted) savePosition(lesson.id, i).catch(() => {}) }}
                 onMarkComplete={handleMarkComplete}
-                onExit={() => navigate(finishPlan ? '/' : `/course/${slug}`)}
+                onExit={() => navigate(exitHref)}
               />
             </Suspense>
           </div>

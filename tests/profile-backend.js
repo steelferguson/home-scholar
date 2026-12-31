@@ -66,8 +66,9 @@ export const supabase = {
       if (action === 'revoke') localStorage.removeItem(key)
       return { data: { expiresAt: localStorage.getItem(key), token: action === 'rotate' ? 'hs_lessons_' + 'a'.repeat(64) : null } }
     }
-    if (name === 'create_home_base_grant' || name === 'create_home_base_wallet_grant') {
+    if (name === 'create_home_base_grant' || name === 'create_home_base_wallet_grant' || name === 'create_buddy_grant') {
       if (!passwordConfirmed || stranger || !initial.some(p => p.id === args.p_profile_id && p.role === 'child')) return { error: { code: '42501' } }
+      if (name === 'create_buddy_grant') localStorage.setItem('fixture:buddy-consent', JSON.stringify(args))
       localStorage.setItem('fixture:home-base-scope', name === 'create_home_base_grant' ? 'summary' : 'history')
       return { data: 'a'.repeat(64) }
     }
@@ -128,12 +129,17 @@ export const supabase = {
       return { data: null }
     }
     const today = profileId => rows.filter(r => r.profile_id === profileId && r.kind !== 'adjustment' && chicagoDate(new Date(r.created_at)) === chicagoDate()).reduce((sum, r) => sum + r.cents, 0)
+    if (name === 'my_path_suits_v1') {
+      const done = localStorage.getItem('fixture:path-finish:' + args.p_profile_id)
+      return { data: { version: 1, earned: done ? ['comet'] : [] } }
+    }
     if (name === 'finish_free_choice') {
       if (localStorage.getItem('fixture:fail-free-finish')) return {error:true}
       if (args.p_profile_id !== 'zinc') return {error:true}
       const receipts = JSON.parse(localStorage.getItem('fixture:free-receipts') || '{}')
       if (args.p_attempt_id in receipts) return {data:receipts[args.p_attempt_id]}
       const { data } = await supabase.rpc('award_wallet', { ...args, p_kind: args.p_lesson_id.startsWith('math-') ? 'practice' : 'lesson' })
+      if (args.p_lesson_id === 'strategies-6') localStorage.setItem('fixture:path-finish:' + args.p_profile_id, '1')
       receipts[args.p_attempt_id] = data[0].cents
       localStorage.setItem('fixture:free-receipts', JSON.stringify(receipts))
       await supabase.from('user_progress').upsert({profile_id:'zinc',user_id:'family',lesson_id:args.p_lesson_id,status:'completed'})

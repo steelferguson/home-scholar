@@ -41,6 +41,15 @@ export async function checkFamilyLedger(db, family, stranger, child, sibling) {
   const walletToken = await grant(child)
   const siblingToken = await grant(sibling)
   const siblingSummaryToken = (await one('SELECT create_home_base_grant($1) AS token', [sibling])).token
+  const suits = (token, id) => one('SELECT home_base_suits_v1($1,$2) AS data', [token, id]).then(row => row.data)
+  const suitToken = (await one('SELECT create_buddy_grant($1,false) AS token', [sibling])).token
+  await assert.rejects(query('SELECT path_awards_v1($1)', [sibling]), /permission/)
+  await assert.rejects(query('SELECT my_path_suits_v1($1)', [outside]))
+  await as(family, 'anon')
+  assert.equal(await suits(siblingToken, sibling), null)
+  assert.equal(await suits(suitToken, child), null)
+  assert.deepEqual(await suits(suitToken, sibling), { version: 1, earned: ['comet'] })
+  await as(family)
   const made = await adjustment(-250, 'Pencils')
   assert.deepEqual(await adjustment(-250, 'Pencils'), made)
   await assert.rejects(adjustment(-251, 'Pencils'), /different/)
@@ -54,6 +63,13 @@ export async function checkFamilyLedger(db, family, stranger, child, sibling) {
   assert.equal(await finishFree(lesson, attempt), 650)
   assert.equal(await finishFree(lesson), 0, 'a second finish does not repeat the assigned bonus')
   assert.equal(await thisWeek(sibling), before + 650, 'weekly earnings include custom cash once')
+  const earned = { version: 1, earned: ['comet'] }
+  assert.deepEqual((await one('SELECT my_path_suits_v1($1) AS data', [sibling])).data, earned)
+  await as(family, 'anon')
+  assert.deepEqual(await suits(suitToken, sibling), earned)
+  await query('SELECT revoke_home_base_grant($1)', [suitToken])
+  assert.equal(await suits(suitToken, sibling), null)
+  await as(family)
   await assign(sibling, otherLesson, 0, null)
   const unpaidAttempt = crypto.randomUUID()
   assert.equal(await finishFree(otherLesson, unpaidAttempt), 0, 'a literal zero overrides the default')
@@ -120,6 +136,25 @@ export async function checkFamilyLedger(db, family, stranger, child, sibling) {
   const rest = await wallet(siblingToken, page.next)
   assert.equal(new Set([...page.entries, ...rest.entries].map(entry => entry.id)).size, page.count)
   assert.equal(page.balance, [...page.entries, ...rest.entries].reduce((sum, row) => sum + row.cents, 0))
+  // A new free-choice learner starts with client progress only. Completing
+  // twelve different path sources reaches each threshold exactly once.
+  await db.exec('RESET ROLE')
+  const learner = (await one("INSERT INTO profiles(user_id,name,role) VALUES ($1,'Path test','child') RETURNING id", [family])).id
+  await query('INSERT INTO free_choice_profiles(profile_id) VALUES ($1)', [learner])
+  await query("INSERT INTO course_assignments(profile_id,course_id) SELECT $1,id FROM courses WHERE slug='math-practice'", [learner])
+  const lessons = (await query("SELECT l.id FROM lessons l JOIN courses c ON c.id=l.course_id WHERE c.slug='math-practice' ORDER BY lesson_number LIMIT 12")).rows
+  assert.equal(lessons.length, 12)
+  await query("INSERT INTO user_progress(user_id,profile_id,lesson_id,status,completed_at) VALUES ($1,$2,$3,'completed',now())", [family, learner, lessons[0].id])
+  await as(family)
+  const awards = async () => (await one('SELECT my_path_suits_v1($1) AS data', [learner])).data.earned
+  assert.deepEqual(await awards(), [])
+  for (const [i, source] of lessons.entries()) {
+    const finish = () => query('SELECT finish_free_choice($1,$2,gen_random_uuid())', [learner, source.id])
+    await finish()
+    await finish()
+    assert.deepEqual(await awards(), i < 4 ? ['comet'] : i < 11 ? ['comet', 'dragon'] : ['comet', 'dragon', 'moon'])
+  }
+  assert.equal((await one('SELECT earned_today FROM wallet_summary() WHERE profile_id=$1', [learner])).earned_today, 50)
   await db.exec("RESET ROLE; RESET test.jwt; RESET test.uid")
   console.log('PASS: per-activity money and stars, idempotent completions and adjustments, parent checks, grant scope and wallet pagination')
 }

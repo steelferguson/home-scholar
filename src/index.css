@@ -377,3 +377,21 @@ a { text-decoration: none; }
 .path-prereq-icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--c); font-size: 22px; }
 .path-prereq-icon .path-glyph { font-size: 16px; text-shadow: none; }
 .path-prereq .path-lesson-go { margin-left: auto; color: var(--c-dark); }
+
+.path-award { display:flex; align-items:center; gap:12px; margin:14px 0; padding:16px; border-radius:22px;
+  background:linear-gradient(115deg,#312972,#6341a3); color:white; box-shadow:0 4px #221754 }
+.path-award svg { flex:none }
+.path-award strong { color:#ffe59c; font-size:clamp(1.15rem,4vw,1.55rem); font-weight:900 }
+.path-award p { font-size:1rem; line-height:1.35 }
+@media (prefers-reduced-motion:no-preference) {
+  .path-award svg { animation:award-bounce .7s both }
+  @keyframes award-bounce { from { transform:scale(.2) rotate(-30deg) } 60% { transform:scale(1.2) rotate(10deg) } }
+}
+.path-reveal { margin:auto; border:0; color:white; background:#342675; width:min(90vw,420px); border-radius:28px; text-align:center; padding:0 0 22px }
+.path-reveal::backdrop { background:#17134199; backdrop-filter:blur(3px) }
+.path-reveal .path-award { display:grid; justify-items:center; padding:36px 24px 24px; margin:0; box-shadow:none;
+  background:radial-gradient(circle,#fff9 1px,transparent 2px) 0 0/54px 47px,linear-gradient(#7552ce,#342675) }
+.path-reveal svg { width:120px; height:120px; filter:drop-shadow(0 0 18px #ffd76088) }
+.path-reveal strong { font-size:1.7rem; line-height:1.1; display:block; margin-bottom:12px }
+.path-reveal p { font-size:1.12rem }
+.path-reveal button { font-weight:900; background:#ffe699; color:#352675; border-radius:40px; min-height:54px; padding:0 26px }

@@ -110,6 +110,8 @@ Home Base can read a linked child’s saved day for My Day and request hints fro
 
 _Last updated: 2026-12-31_
 
+**In review (2026-12-31)** · [Buddy suits](docs/BUDDY_SUITS.md) celebrate verified path milestones. New parent consent required for sharing.
+
 **Live** (database migrated + seeded on the production Supabase project):
 - **Lesson API v1** ([guide](docs/LESSON_API.md) · [OpenAPI](public/lesson-api.openapi.json)).
   A parent can issue a revocable key under Family for one child's saved plans,
