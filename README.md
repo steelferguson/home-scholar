@@ -148,6 +148,12 @@ _Last updated: 2026-12-31_
   `src/hooks/useNativeAudioSync.js` and `src/components/audio/NativeAudioPlayer.jsx`;
   none of it activates in a normal browser. See that repo's README for the
   bridge contract and gotchas
+- Device sync uses the same Supabase account and learner profile in the browser
+  and mobile app. The plan, course lists, path and parent Progress page check
+  again on return, on reconnect and once a minute while visible. An open lesson
+  keeps its place. Unfinished attempts, feedback preferences and photos waiting
+  for upload stay on the device. Sign in and select the learner on each device.
+  Test with the offline profiles server and `tests/device-sync-browser.mjs`.
 - Hosted at https://home-scholar-app.vercel.app (Vercel; deploy via
   `vercel --prod` from the repo root, SPA rewrite in vercel.json,
   VITE_SUPABASE_* env vars set on the Vercel project)

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { cueForSkill, learnerPrompt } from '../lib/coaching'
+import { useLearnerSync } from '../hooks/useLearnerSync'
 import { useFamily } from '../hooks/useFamily'
 import { useProgress } from '../hooks/useProgress'
 import { useSkills } from '../hooks/useSkills'
@@ -87,6 +88,7 @@ export default function Path({ user }) {
   const { active, assignments, isFamily } = useFamily()
   const saved = useProgress()
   const skills = useSkills(active?.id)
+  useLearnerSync(skills.refresh)
   const today = chicagoDate()
   const planned = isPlanned(active, isFamily)
   const [picked, setPicked] = useState(() => sessionStorage.getItem('path-subject'))

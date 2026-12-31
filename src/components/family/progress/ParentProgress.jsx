@@ -1,5 +1,6 @@
-import { lazy, Suspense, useMemo, useState } from 'react'
-import { useLoad } from '../report/reportApi'
+import { lazy, Suspense, useCallback, useMemo, useState } from 'react'
+import { useQuery } from '../../../hooks/useQuery'
+import { useVisibleRefresh } from '../../../hooks/useLearnerSync'
 import { semesterFor, lessonSkills } from '../../../lib/parentProgress'
 import { skillIndex } from '../../../lib/skills'
 import { loadProgress } from './progressApi'
@@ -37,7 +38,9 @@ function ChildProgress({ client, child }) {
   const [tab, setTab] = useState('courses')
   const [focus, setFocus] = useState(null) // a lesson another tab asked the library to open
   const [dates, setDates] = useState(null) // semester dates changed on this visit
-  const load = useLoad(() => loadProgress(client, child.id), child.id)
+  const read = useCallback(() => loadProgress(client, child.id), [client, child.id])
+  const load = useQuery(child.id, read)
+  useVisibleRefresh(load.refresh)
   const data = load.data
   const names = useMemo(() => skillIndex(data?.map), [data])
   const skillsByLesson = useMemo(() => lessonSkills(data?.map), [data])
@@ -60,8 +63,8 @@ function ChildProgress({ client, child }) {
         className="pg-tab" onClick={() => pick(id)}>{label}</button>)}
     </div>
     <div id="pg-panel" role="tabpanel" aria-labelledby={`pg-tab-${tab}`} className="pg-panel">
-      {load.status === 'loading' ? <Skeleton rows={4} label="Loading progress…" />
-        : load.status === 'error' ? <Problem message={load.error} onRetry={load.reload} />
+      {load.loading ? <Skeleton rows={4} label="Loading progress…" />
+        : load.error ? <Problem message="Could not load progress. Please try again." onRetry={load.retry} />
         : <Suspense fallback={<Skeleton rows={4} />}>
           {tab === 'courses' && <PaceTab view={view} onDates={setDates} onOpenLesson={openLesson} />}
           {tab === 'skills' && <SkillsTab view={view} onOpenLesson={openLesson} />}

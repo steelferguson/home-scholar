@@ -5,6 +5,7 @@ import { chicagoDate } from '../lib/wallet'
 import { planState, canStart, stepHref, stepForLesson, practiceCourses } from '../lib/dailyPlan'
 import { supabase } from '../supabaseClient'
 import { useQuery, queryData } from '../hooks/useQuery'
+import { useLearnerSync } from '../hooks/useLearnerSync'
 import { useFamily } from '../hooks/useFamily'
 import { useWallet } from '../hooks/useWallet'
 import WalletCard from '../components/wallet/WalletCard'
@@ -48,6 +49,7 @@ export default function ChildPlan({ user }) {
   }, [active.id])
   const [reload, setReload] = useState(0)
   const plan = useQuery([active.id, day, slug, number, reload].join('/'), load)
+  useLearnerSync(plan.refresh, !slug && ticking == null)
   const steps = plan.data?.steps
   const state = planState(steps)
   // Remember only that this tab came from Home Base, for this profile and day.
