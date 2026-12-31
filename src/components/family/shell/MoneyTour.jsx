@@ -76,6 +76,8 @@ function TourDialog({ index, setIndex, close, targets }) {
   const dialog = useRef(null)
   const card = useRef(null)
   const ring = useRef(null)
+  const copy = useRef(null)
+  const controls = useRef(null)
   const heading = useRef(null)
   const id = useId()
   const step = STEPS[index]
@@ -90,7 +92,11 @@ function TourDialog({ index, setIndex, close, targets }) {
     const anchor = targets.current?.querySelector(`[data-money-tour="${step.target}"]`)
     const tip = card.current
     const highlight = ring.current
+    const description = copy.current
+    const actions = controls.current
     const viewport = window.visualViewport
+    description.scrollTop = 0
+    tip.scrollTop = 0
     anchor?.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' })
     heading.current?.focus({ preventScroll: true })
 
@@ -103,43 +109,50 @@ function TourDialog({ index, setIndex, close, targets }) {
       const height = viewport?.height ?? window.innerHeight
       const right = left + width
       const bottom = top + height
-      tip.style.width = `${Math.min(400, width - margin * 2)}px`
+      const usableHeight = Math.max(1, height - margin * 2)
+      tip.style.width = `${Math.max(1, Math.min(400, width - margin * 2))}px`
       const tipWidth = tip.getBoundingClientRect().width
-      const fullHeight = Math.min(tip.scrollHeight + tip.offsetHeight - tip.clientHeight, height - margin * 2)
+      const border = tip.offsetHeight - tip.clientHeight
+      const actionHeight = actions.offsetHeight
+      const fullHeight = description.scrollHeight + actionHeight + border
+      // Leave room for navigation and enough of the scrollable explanation
+      // to tell where the step is. Center the tip if that would cover the anchor.
+      const minimum = actionHeight + border + Math.min(description.scrollHeight, 72)
       const rect = anchor?.isConnected ? anchor.getBoundingClientRect() : null
-      const visible = rect && rect.width > 0 && rect.height > 0 && rect.bottom > top && rect.top < bottom
-      const clampX = x => Math.max(left + margin, Math.min(x, right - margin - tipWidth))
-
-      highlight.hidden = !visible
-      tip.classList.toggle('without-highlight', !visible)
-      if (!visible) {
-        tip.style.maxHeight = `${height - margin * 2}px`
-        tip.style.left = `${clampX(left + (width - tipWidth) / 2)}px`
-        tip.style.top = `${top + (height - fullHeight) / 2}px`
-        return
-      }
-
       const edge = 4
-      const rimLeft = Math.max(left, rect.left - edge)
-      const rimTop = Math.max(top, rect.top - edge)
-      const rimRight = Math.min(right, rect.right + edge)
-      const rimBottom = Math.min(bottom, rect.bottom + edge)
-      Object.assign(highlight.style, {
-        left: `${rimLeft}px`, top: `${rimTop}px`,
-        width: `${rimRight - rimLeft}px`, height: `${rimBottom - rimTop}px`,
-      })
-      const below = rimBottom + gap
-      const above = rimTop - gap
-      const belowRoom = bottom - margin - below
-      const aboveRoom = above - (top + margin)
-      const putBelow = belowRoom >= fullHeight || belowRoom >= aboveRoom
-      const room = putBelow ? belowRoom : aboveRoom
-      // Short screens keep the control visible by scrolling the contents of the tip.
-      const tipHeight = Math.min(fullHeight, Math.max(80, room))
-      const y = putBelow ? below : above - tipHeight
+      const rimLeft = Math.max(left, (rect?.left ?? left) - edge)
+      const rimTop = Math.max(top, (rect?.top ?? top) - edge)
+      const rimRight = Math.min(right, (rect?.right ?? left) + edge)
+      const rimBottom = Math.min(bottom, (rect?.bottom ?? top) + edge)
+      const belowRoom = bottom - margin - rimBottom - gap
+      const aboveRoom = rimTop - gap - top - margin
+      const visible = rect && rect.width > 0 && rect.height > 0 &&
+        rect.bottom > top && rect.top < bottom && rect.right > left && rect.left < right
+      const anchored = visible && Math.max(aboveRoom, belowRoom) >= minimum
+      const placeBelow = belowRoom >= fullHeight || belowRoom >= aboveRoom
+      const room = anchored ? (placeBelow ? belowRoom : aboveRoom) : usableHeight
+      const tipHeight = Math.min(fullHeight, room)
+
+      highlight.hidden = !anchored
+      tip.classList.toggle('without-highlight', !anchored)
+      // On a viewport smaller than the controls themselves, let the whole
+      // tip scroll so that every control can still be reached.
+      tip.classList.toggle('scroll-all', tipHeight < actionHeight + border + 32)
       tip.style.maxHeight = `${tipHeight}px`
-      tip.style.left = `${clampX((rimLeft + rimRight - tipWidth) / 2)}px`
-      tip.style.top = `${Math.max(top + margin, Math.min(y, bottom - margin - tipHeight))}px`
+      const center = anchored ? (rimLeft + rimRight) / 2 : left + width / 2
+      const x = Math.max(left + margin, Math.min(center - tipWidth / 2, right - margin - tipWidth))
+      const y = anchored ? (placeBelow ? rimBottom + gap : rimTop - gap - tipHeight) : top + (height - tipHeight) / 2
+      tip.style.left = `${x}px`
+      tip.style.top = `${y}px`
+      if (anchored) {
+        Object.assign(highlight.style, {
+          left: `${rimLeft}px`, top: `${rimTop}px`,
+          width: `${rimRight - rimLeft}px`, height: `${rimBottom - rimTop}px`,
+        })
+      }
+      // Let keyboard users scroll clipped instructions before moving to the
+      // action buttons, without adding a tab stop to steps where the copy fits.
+      description.tabIndex = description.scrollHeight > description.clientHeight ? 0 : -1
     }
 
     place()
@@ -149,6 +162,7 @@ function TourDialog({ index, setIndex, close, targets }) {
     viewport?.addEventListener('scroll', place)
     const observer = new ResizeObserver(place)
     observer.observe(tip)
+    observer.observe(actions)
     if (anchor) observer.observe(anchor)
     return () => {
       window.removeEventListener('resize', place)
@@ -166,7 +180,7 @@ function TourDialog({ index, setIndex, close, targets }) {
       onKeyDown={event => {
         if (event.key !== 'Tab') return
         const buttons = card.current.querySelectorAll('button:not(:disabled)')
-        const first = buttons[0]
+        const first = copy.current.tabIndex === 0 ? copy.current : buttons[0]
         const lastButton = buttons[buttons.length - 1]
         if (event.shiftKey && (event.target === first || event.target === heading.current)) {
           event.preventDefault()
@@ -178,10 +192,12 @@ function TourDialog({ index, setIndex, close, targets }) {
       }}>
       <div ref={ring} className="pd-money-tour-ring" aria-hidden="true" hidden />
       <section ref={card} className="pd-money-tour-card">
-        <p className="pd-money-tour-progress">Step {index + 1} of {STEPS.length}</p>
-        <h2 ref={heading} tabIndex={-1} id={id + '-title'}>{step.title}</h2>
-        <p id={id + '-words'}>{step.words}</p>
-        <div className="pd-money-tour-controls">
+        <div ref={copy} className="pd-money-tour-copy" role="region" aria-label="Tour instructions">
+          <p className="pd-money-tour-progress">Step {index + 1} of {STEPS.length}</p>
+          <h2 ref={heading} tabIndex={-1} id={id + '-title'}>{step.title}</h2>
+          <p id={id + '-words'}>{step.words}</p>
+        </div>
+        <div ref={controls} className="pd-money-tour-controls">
           <button type="button" className="pd-textbutton" onClick={close}>Skip tour</button>
           <div>
             {index > 0 && <button type="button" className="pd-button" onClick={() => setIndex(index - 1)}>Back</button>}
