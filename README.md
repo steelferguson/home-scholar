@@ -43,7 +43,7 @@ Home Base can read a linked child’s saved day for My Day and request hints fro
 
 ## Status
 
-_Last updated: 2026-12-29_
+_Last updated: 2026-12-31_
 
 **Live** (database migrated + seeded on the production Supabase project):
 - **Lesson API v1** ([guide](docs/LESSON_API.md) · [OpenAPI](public/lesson-api.openapi.json)).
@@ -204,6 +204,14 @@ _Last updated: 2026-12-29_
   The companion native shell branch also prepares matching icon/splash assets.
 
 **In progress:**
+
+- Handwriting (`writing-print`) has 28 short tracing lessons for digits, capitals,
+  lowercase letters and mixed practice. To enable it on an existing installation,
+  run the updated `scripts/setup_lesson_types.sql`, then `scripts/seed_handwriting.sql`.
+  Refresh `scripts/setup_lesson_agent.sql` for the three-minute estimate in Home Base.
+  Assign Handwriting to selected children and add it to their plan if desired.
+  No finger paths are saved. Try `/preview.html?lesson=writing-print/lesson_01`
+  on the local development server.
 - Business Communication course: 11 visual lessons (pyramid principle, MECE,
   impromptu speaking, vocal delivery, SCQA presentations, business writing,
   meetings/feedback, Q&A, persuasion, data storytelling, remote presence)

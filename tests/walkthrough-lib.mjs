@@ -857,8 +857,8 @@ export const PLAYERS = {
 
 // A tab like the iPad's: touch, nothing from the internet, a voice that only
 // writes down what it would say (window.__spoken), and every error kept.
-export async function kidPage(browser, viewport = LANDSCAPE) {
-  const context = await browser.newContext({ viewport, hasTouch: true, isMobile: false, deviceScaleFactor: 1 })
+export async function kidPage(browser, viewport = LANDSCAPE, isMobile = false) {
+  const context = await browser.newContext({ viewport, hasTouch: true, isMobile, deviceScaleFactor: 1 })
   await context.route('**/*', route => (['127.0.0.1', 'localhost'].includes(new URL(route.request().url()).hostname) || /^(blob|data):/.test(route.request().url()) ? route.continue() : route.abort()))
   await context.addInitScript(() => {
     window.__spoken = []

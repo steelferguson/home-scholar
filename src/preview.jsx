@@ -29,6 +29,7 @@ function skillFromUrl() {
   return { key: `url/${q}`, course: 'url', file: 'url', content }
 }
 const CogPractice = lazy(() => import('./components/cog/CogPractice'))
+const HandwritingLesson = lazy(() => import('./components/handwriting/HandwritingLesson'))
 const TypingPractice = lazy(() => import('./components/typing/TypingPractice'))
 const WordWork = lazy(() => import('./components/words/WordWork'))
 
@@ -214,6 +215,12 @@ function Preview() {
         <CogPractice key={selected.key} content={selected.content} onExit={() => setSelected(null)} onFinish={async summary => { window.__lastCogSummary = summary; return null }} />
       </Suspense>
     )
+  }
+
+  if (selected.content.type === 'handwriting') {
+    return <Suspense fallback={<p>Loading…</p>}>
+      <HandwritingLesson key={selected.key} lesson={{ content_url: contentUrl }} onExit={() => setSelected(null)} />
+    </Suspense>
   }
 
   // Typing practice: the real player; finishing saves nothing and pays nothing.

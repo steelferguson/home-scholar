@@ -34,6 +34,9 @@ if (typeof localStorage !== 'undefined' && localStorage.getItem('fixture:skill-c
     courses.push({ id, slug, title, description: `${title} for second grade.`, audience: 'kids' })
     titles.forEach((t, i) => lessons.push({ id: `${id}-${i + 1}`, course_id: id, lesson_number: i + 1, title: t, lesson_type: type, content_url: `/content/${slug}/lesson_${pad(i + 1)}.json` }))
   }
+  if (localStorage.getItem('fixture:handwriting')) {
+    add('writing-print', 'writing-print', 'Handwriting', 'handwriting', ['Down and across · 1 4 7'])
+  }
   add('reading', 'reading-2', 'Reading', 'reading_passage', READING)
   add('ideas', 'math-ideas', 'Math Ideas', 'visual', IDEAS)
   add('strategies', 'math-strategies', 'Math Strategies', 'math_practice', STRATEGIES)

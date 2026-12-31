@@ -11,6 +11,7 @@ const ReadingPassage = lazy(() => import('../../reading/ReadingPassage'))
 const WritingPrompt = lazy(() => import('../../writing/WritingPrompt'))
 const SkillPractice = lazy(() => import('../../skill/SkillPractice'))
 const CogPractice = lazy(() => import('../../cog/CogPractice'))
+const HandwritingLesson = lazy(() => import('../../handwriting/HandwritingLesson'))
 const TypingPractice = lazy(() => import('../../typing/TypingPractice'))
 const WordWork = lazy(() => import('../../words/WordWork'))
 const Checkpoint = lazy(() => import('../../checkpoint/Checkpoint'))
@@ -55,6 +56,7 @@ function Player({ lesson, onClose }) {
   if (error) return <p className="pg-preview-note" role="alert">This lesson did not load. Close the preview and try again.</p>
   if (!content) return <p className="pg-preview-note" role="status">Loading the lesson…</p>
   const asLesson = { id: `preview-${lesson.id}`, title: lesson.title, content_url: lesson.url }
+  if (content.type === 'handwriting') return <HandwritingLesson key={lesson.id} lesson={asLesson} onExit={onClose} />
   if (content.type === 'visual') return <VisualLessonPlayer lesson={asLesson} savedStep={0} isCompleted={false} onSaveStep={nothing} onMarkComplete={nothing} onExit={onClose} />
   if (content.type === 'math_practice') return <MathSet lesson={asLesson} stats={NO_STATS} finishRound={nothing} onComplete={nothing} onExit={onClose} />
   if (content.type === 'checkpoint') return <Checkpoint definition={content} title={lesson.title} initialResults={null} onSave={nothing} onFinish={nothing} onExit={onClose} />
