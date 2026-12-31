@@ -67,7 +67,7 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY INVOKER SET search_path = '' AS $$
     LEFT JOIN public.child_settings cs ON cs.profile_id = p.id
     WHERE p.id = p_child AND p.user_id = p_owner AND p.role = 'child'
   ), steps AS (
-    SELECT s.step_id, s.slot, s.kind, s.label, s.title, s.lesson_id, s.completed, s.skipped, s.completed_at,
+    SELECT s.step_id, s.slot, s.kind, s.label, s.title, s.lesson_id, s.completed, s.skipped, s.completed_at, s.review_state,
       ch.day = ch.today AND NOT ch.free_choice AND public.plan_step_free(ch.id, ch.day, s.slot) AS free
     FROM child ch JOIN public.child_daily_steps s ON s.profile_id = ch.id AND s.school_day = ch.day
   ), extra AS (
@@ -92,7 +92,10 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY INVOKER SET search_path = '' AS $$
       SELECT jsonb_agg(jsonb_build_object('id', s.step_id, 'slot', s.slot, 'kind', s.kind,
         'label', s.label, 'title', coalesce(l.info->>'title', s.title, s.label, 'Lesson'),
         'lesson', l.info, 'free', s.free, 'completed', s.completed, 'skipped', s.skipped,
-        'completedAt', s.completed_at) ORDER BY s.slot)
+        'completedAt', s.completed_at)
+        || CASE WHEN s.kind = 'offline' AND NOT s.completed AND NOT s.skipped
+              AND s.review_state IN ('pending', 'correction')
+           THEN jsonb_build_object('review', s.review_state) ELSE '{}'::jsonb END ORDER BY s.slot)
       FROM steps s LEFT JOIN lessons l ON l.id = s.lesson_id
     ), '[]'::jsonb),
     'additionalCompletions', coalesce((

@@ -22,7 +22,11 @@ function lessonInfo(lesson) {
 
 function snapshot({ child, day, isToday, asOf, anyOrder, steps, additionalCompletions }) {
   const current = isToday && !child.freeChoice
-  const rows = steps.map(step => ({ ...step, any_order: anyOrder }))
+  const rows = steps.map(step => ({
+    ...step, any_order: anyOrder,
+    review_state: step.kind === 'offline' && !step.completed && !step.skipped
+      && (step.review === 'pending' || step.review === 'correction') ? step.review : null,
+  }))
   const state = planState(rows)
   const status = !rows.length ? (child.freeChoice ? 'free_choice' : 'missing')
     : !state.total ? 'skipped' : state.complete ? 'complete' : 'open'
@@ -35,6 +39,7 @@ function snapshot({ child, day, isToday, asOf, anyOrder, steps, additionalComple
       steps: rows.map(step => ({
         id: step.id, slot: step.slot, kind: step.kind, label: step.label, title: step.title,
         status: step.skipped ? 'skipped' : step.completed ? 'completed' : 'remaining',
+        ...(step.review_state ? { review: step.review_state } : {}),
         completedAt: step.completedAt, canStart: current && canStart(step, state),
         lesson: lessonInfo(step.lesson),
       })),

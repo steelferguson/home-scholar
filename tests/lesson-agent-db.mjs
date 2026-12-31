@@ -108,6 +108,37 @@ export async function checkLessonAgent(db, family, stranger, child, sibling) {
   assert.deepEqual((await read(token, '2020-03-08')).steps, [])
   await db.exec('RESET ROLE')
   assert.deepEqual(await counts(), initial)
+
+  // The owner view and the child-scoped credential see the same review status.
+  // Exercise real reports and decisions without changing the rest of the fixture.
+  await db.exec(`BEGIN; SET LOCAL test.uid = '${family}'; SET LOCAL ROLE authenticated`)
+  await password()
+  await db.query('SELECT set_plan_any_order($1,true)', [child])
+  const paper = after.steps.find(s => s.kind === 'offline' && !s.completed && !s.skipped)
+  assert.ok(paper)
+  const checkReview = async (review, completed = false) => {
+    const ownerPlan = (await today()).find(row => row.child.id === child)
+    await db.exec('SET LOCAL ROLE anon')
+    const agentPlan = await read(token)
+    await db.exec('SET LOCAL ROLE authenticated')
+    for (const plan of [ownerPlan, agentPlan]) {
+      const item = plan.steps.find(s => s.id === paper.id)
+      assert.equal(item.review, review)
+      assert.equal(Object.hasOwn(item, 'review'), !!review)
+      assert.equal(item.completed, completed)
+      assert.ok(plan.steps.every(s => s.id === paper.id || !Object.hasOwn(s, 'review')))
+      assert.doesNotMatch(JSON.stringify(plan), /private evidence|checked_by|revision|reported_at|"note"/)
+    }
+  }
+  await checkReview(undefined)
+  await db.query('SELECT report_offline_step($1,$2,0)', [child, paper.id])
+  await checkReview('pending')
+  await db.query("SELECT review_offline_step($1,$2,1,'correction','private evidence')", [child, paper.id])
+  await checkReview('correction')
+  await db.query("SELECT review_offline_step($1,$2,2,'approve','private evidence')", [child, paper.id])
+  await checkReview(undefined, true)
+  await db.exec('ROLLBACK')
+
   await db.query('DELETE FROM child_daily_steps WHERE profile_id=$1 AND school_day=$2', [child, before.day])
   const withoutPlan = await counts()
   await db.exec('SET ROLE anon')
