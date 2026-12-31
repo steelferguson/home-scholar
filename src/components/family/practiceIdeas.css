@@ -1,0 +1,45 @@
+.practice-ideas {
+  --idea-paper: #f2f6f5;
+  --idea-line: #d2e0db;
+  --idea-ink: #182825;
+  --idea-accent: #245f50;
+  --idea-muted: #475b55;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--idea-ink);
+  line-height: 1.45;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.practice-ideas h4 { font-size: 17px; font-weight: 650; }
+.practice-ideas > p, .practice-ideas small { color: var(--idea-muted); font-size: 14px; }
+.practice-ideas ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+.practice-ideas li {
+  background: var(--idea-paper);
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--idea-line);
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 6px;
+}
+.practice-ideas li > span { font-weight: 650; color: var(--idea-accent); font-size: 14px; }
+.practice-ideas li > strong { font-size: 18px; line-height: 1.25; }
+.practice-ideas li > button {
+  text-align: left;
+  background: transparent;
+  color: var(--idea-accent);
+  min-height: 48px;
+  padding: 0;
+  border: none;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media print { .practice-ideas { display: none; } }

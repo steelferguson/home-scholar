@@ -1,0 +1,50 @@
+// With tests/profiles-serve.mjs running, pass a package.json containing Playwright.
+import { createRequire } from 'node:module'
+import assert from 'node:assert/strict'
+const require = createRequire(process.argv[2] || import.meta.url)
+const { chromium } = require('playwright')
+const base = process.env.BASE_URL || 'http://127.0.0.1:5191'
+const browser = await chromium.launch()
+try {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })
+  await context.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort())
+  const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', e => errors.push(e.message))
+  const ideas = page.getByTestId('practice-ideas')
+  await page.goto(base + '/tests/progress.html')
+  await page.evaluate(() => {
+    localStorage.setItem('fixture:grade2', '1')
+    localStorage.setItem('fixture:skills', 'sample')
+  })
+  await page.reload()
+  await page.getByRole('tab', { name: 'Skills' }).click()
+  await ideas.waitFor()
+  assert.match(await ideas.innerText(), /Scheduled review due/)
+  assert.match(await ideas.innerText(), /20 of 20 across 2 days/)
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true)
+  await ideas.getByRole('button', { name: /Doubles/ }).click()
+  await page.getByTestId('skill-panel').waitFor()
+  await page.goto(base + '/tests/summary.html?children=2')
+  await ideas.waitFor()
+  const children = page.getByRole('group', { name: 'Whose summary' }).getByRole('button')
+  const learnerName = await children.first().innerText()
+  await children.last().click()
+  await page.getByTestId('summary-headline').waitFor()
+  assert.equal(await ideas.count(), 0)
+  await children.first().click()
+  await ideas.waitFor()
+  await page.getByRole('button', { name: 'Previous week' }).click()
+  await page.getByTestId('summary-headline').waitFor()
+  assert.equal(await ideas.count(), 0)
+  await page.evaluate(() => { localStorage.clear(); localStorage.setItem('fixture:skill-courses', '1'); localStorage.setItem('fixture:skills', 'sample') })
+  await page.goto(base + '/parent/family')
+  await page.locator('.family-profiles button').filter({ hasText: learnerName }).click()
+  await page.getByRole('link', { name: 'My path' }).click()
+  await page.locator('.path-node', { hasText: 'Taking away from 10' }).click()
+  await page.getByRole('dialog').getByText(/Try first, then check/).waitFor()
+  assert.deepEqual(errors, [])
+  console.log('PASS: practice recommendations, navigation, profile isolation, week switching and the learner prompt')
+} finally {
+  await browser.close()
+}
