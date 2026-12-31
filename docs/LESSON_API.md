@@ -66,3 +66,7 @@ The response includes only today's saved steps, curriculum references, timing,
 free choice and additional completed lesson titles. No plan is created.
 Revoke the Home Base connection to stop reads. External agent keys cannot
 be used here. Reapply `scripts/setup_lesson_agent.sql` to install the RPC.
+
+The connected Home Base day includes an optional `minutes` estimate per step,
+using the same typical lesson lengths as the parent view. Offline and unknown
+activities have no estimate. A time estimate is never evidence of completion.

@@ -1,7 +1,4 @@
--- Jett's three courses (Easy Math, Easy Spanish, Sight Words) and Jett's profile on free choice.
--- Run in the Supabase SQL Editor after the release that ships /content/easy-math,
--- /content/spanish-easy and /content/sight-words. Safe to re-run.
--- Content JSON ships with the app. Only Jett is assigned these courses; Rush and Zinc are untouched.
+-- Starter courses with optional free choice. Safe to repeat.
 BEGIN;
 
 -- 1. Courses (kids audience: hidden from every child until assigned).
@@ -33,42 +30,24 @@ JOIN (VALUES
 ) AS v(slug, n, title, kind, url) ON v.slug = c.slug
 ON CONFLICT (course_id, lesson_number) DO NOTHING;
 
--- 3 and 4. Jett, in the family of a child named Rush: created if a parent has
--- not added him yet, then his three courses and free choice (pay: 10¢ per set
--- or new lesson, 5¢ replay, 50¢ a day). Once setup_public_access.sql has run,
--- only a family account's Rush counts, so a namesake elsewhere is ignored.
+-- Optional enrolment by verified profile ID. See scripts/README.md.
 DO $$
-DECLARE rush_ids uuid[];
+DECLARE target uuid := nullif(current_setting('scholar.starter_profile', true), '')::uuid;
 BEGIN
-  EXECUTE 'SELECT coalesce(array_agg(p.id), ''{}'') FROM public.profiles p WHERE lower(trim(p.name)) = ''rush'' AND p.role = ''child'''
-    || CASE WHEN to_regclass('public.family_accounts') IS NOT NULL THEN ' AND public.is_family_account(p.user_id)' ELSE '' END
-  INTO rush_ids;
-
-  INSERT INTO public.profiles (user_id, name, role)
-  SELECT rush.user_id, 'Jett', 'child' FROM public.profiles rush
-  WHERE rush.id = ANY(rush_ids)
-    AND NOT EXISTS (SELECT FROM public.profiles j WHERE j.user_id = rush.user_id AND j.role = 'child' AND lower(trim(j.name)) = 'jett');
-
+  IF target IS NULL THEN RETURN; END IF;
+  IF NOT EXISTS (SELECT FROM public.profiles WHERE id = target AND role = 'child') THEN
+    RAISE EXCEPTION 'Choose a child profile';
+  END IF;
+  -- Legacy installations predate the family allowlist.
+  IF to_regclass('public.family_accounts') IS NOT NULL THEN
+    IF NOT EXISTS (SELECT FROM public.profiles p JOIN public.family_accounts f ON f.user_id = p.user_id WHERE p.id = target) THEN
+      RAISE EXCEPTION 'Choose a family profile';
+    END IF;
+  END IF;
+  INSERT INTO public.free_choice_profiles (profile_id) VALUES (target) ON CONFLICT DO NOTHING;
   INSERT INTO public.course_assignments (profile_id, course_id)
-  SELECT j.id, c.id FROM public.profiles j
-  JOIN public.profiles rush ON rush.user_id = j.user_id AND rush.id = ANY(rush_ids)
-  JOIN public.courses c ON c.slug IN ('easy-math', 'spanish-easy', 'sight-words')
-  WHERE lower(trim(j.name)) = 'jett' AND j.role = 'child'
-  ON CONFLICT (profile_id, course_id) DO NOTHING;
-
-  INSERT INTO public.free_choice_profiles (profile_id)
-  SELECT j.id FROM public.profiles j
-  JOIN public.profiles rush ON rush.user_id = j.user_id AND rush.id = ANY(rush_ids)
-  WHERE lower(trim(j.name)) = 'jett' AND j.role = 'child'
-  ON CONFLICT (profile_id) DO NOTHING;
+  SELECT target, id FROM public.courses WHERE slug IN ('easy-math', 'spanish-easy', 'sight-words')
+  ON CONFLICT DO NOTHING;
 END $$;
 
 COMMIT;
-
--- Check: Jett, his three courses, and free choice.
-SELECT p.name, c.title, (f.profile_id IS NOT NULL) AS free_choice
-FROM public.profiles p
-JOIN public.course_assignments a ON a.profile_id = p.id
-JOIN public.courses c ON c.id = a.course_id
-LEFT JOIN public.free_choice_profiles f ON f.profile_id = p.id
-WHERE lower(trim(p.name)) = 'jett' ORDER BY c.sort_order;

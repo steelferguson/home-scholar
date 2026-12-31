@@ -66,7 +66,7 @@ Success by the end of May 2027:
 | Quiz game question types: tap-picture, listen-choose, match-pairs, word-order, sight-word | `components/game/QuestionRound.jsx` | Reuse for vocabulary, grammar, sentence building |
 | Visual lessons: JSON step arrays (text, image, math, quiz, widget, video) with a widget registry | `components/visual/`, `widgets/index.js` | The home for concept lessons. Needs a kid theme and kid math widgets |
 | Daily plan: five fixed slots (four Math Facts sets, one Spanish Quest), in order, each pays the wallet | `scripts/daily_plan.sql`, `pages/ChildPlan.jsx` | Subjects are hard-coded in SQL and in the page. Must become configurable |
-| Free choice mode (Jett) | `scripts/free_choice.sql` | Leave as is |
+| Free choice mode | `scripts/free_choice.sql` | Leave as is |
 | Wallet: real cents, 10 for a new lesson, 5 for a replay, 50 a day | `scripts/setup_wallet.sql`, `lib/wallet.js` | Keep. Daily cap needs a decision once the plan has more slots (section 12) |
 | Coins and arcade platformer | `components/game/` | Keep as the fun reward |
 | Mind Quest reasoning engine: seeded item generators with levels, session and progress logic | `lib/cog/` (preview only, PR #11 open) | The pattern to copy for generated math problems. Also a ready enrichment subject |
@@ -536,7 +536,7 @@ the daily plan template stand in for the path.
   the skill being practiced.
 - One idea per screen in concept lessons. Show, then let him do, then ask.
 - No em dashes anywhere (house rule).
-- A content test (like `tests/jett-content.test.js`) validates every JSON:
+- A content test (like `tests/starter-content.test.js`) validates every JSON:
   schema, skill ids exist, answers in range, evidence ids exist, word counts
   and level in the declared band.
 - Family values check: a parent skims each batch of passages before it ships.

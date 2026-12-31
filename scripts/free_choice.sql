@@ -11,20 +11,21 @@ DROP POLICY IF EXISTS read_family_choice ON public.free_choice_profiles;
 CREATE POLICY read_family_choice ON public.free_choice_profiles FOR SELECT TO authenticated
 USING (EXISTS (SELECT FROM public.profiles p WHERE p.id=profile_id AND p.user_id=auth.uid()));
 
--- The family's Zinc (a sibling of Rush). Once setup_public_access.sql has run,
--- only a family account's children count, so a namesake elsewhere is ignored.
+-- Optional enrolment by verified profile ID. See scripts/README.md.
 DO $$
-DECLARE target uuid;
+DECLARE target uuid := nullif(current_setting('scholar.choice_profile', true), '')::uuid;
 BEGIN
-  IF NOT EXISTS (SELECT FROM public.free_choice_profiles) THEN
-    EXECUTE 'SELECT p.id FROM public.profiles p
-    WHERE lower(trim(p.name))=''zinc'' AND p.role=''child'' AND EXISTS (
-      SELECT FROM public.profiles sibling WHERE sibling.user_id=p.user_id
-      AND sibling.role=''child'' AND lower(trim(sibling.name))=''rush''
-    )' || CASE WHEN to_regclass('public.family_accounts') IS NOT NULL THEN ' AND public.is_family_account(p.user_id)' ELSE '' END
-    INTO STRICT target;
-    INSERT INTO public.free_choice_profiles VALUES (target);
+  IF target IS NULL THEN RETURN; END IF;
+  IF NOT EXISTS (SELECT FROM public.profiles WHERE id = target AND role = 'child') THEN
+    RAISE EXCEPTION 'Choose a child profile';
   END IF;
+  -- Legacy installations predate the family allowlist.
+  IF to_regclass('public.family_accounts') IS NOT NULL THEN
+    IF NOT EXISTS (SELECT FROM public.profiles p JOIN public.family_accounts f ON f.user_id = p.user_id WHERE p.id = target) THEN
+      RAISE EXCEPTION 'Choose a family profile';
+    END IF;
+  END IF;
+  INSERT INTO public.free_choice_profiles (profile_id) VALUES (target) ON CONFLICT DO NOTHING;
 END $$;
 
 CREATE TABLE IF NOT EXISTS public.free_choice_completions (

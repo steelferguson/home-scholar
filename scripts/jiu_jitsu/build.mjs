@@ -75,7 +75,7 @@ const q = s => s.replace(/'/g, "''")
 const seedSql = rows => `-- Jiu Jitsu: White Belt. ${rows.length} kid-theme visual lessons drawn by the figure rig (docs/GRAPPLE.md).
 -- Written by scripts/jiu_jitsu/build.mjs; do not edit by hand.
 -- Run in the Supabase SQL Editor after the release that ships /content/${COURSE.slug}. Safe to re-run.
--- Parents see every course. Rush is assigned this one; other children are untouched.
+-- Parents see every course. Select a child by ID in a private copy (scripts/README.md).
 BEGIN;
 
 INSERT INTO public.courses (slug, title, description, language_from, language_to, lesson_count, audience, sort_order) VALUES
@@ -93,14 +93,14 @@ ON CONFLICT (course_id, lesson_number) DO UPDATE SET title = EXCLUDED.title, con
 INSERT INTO public.course_assignments (profile_id, course_id)
 SELECT p.id, c.id FROM public.profiles p
 JOIN public.courses c ON c.slug = '${COURSE.slug}'
-WHERE lower(trim(p.name)) = 'rush' AND p.role = 'child' AND public.is_family_account(p.user_id)
+WHERE p.id = nullif(current_setting('scholar.sport_profile', true), '')::uuid AND p.role = 'child' AND public.is_family_account(p.user_id)
 ON CONFLICT (profile_id, course_id) DO NOTHING;
 
 COMMIT;
 
 -- Check: the course, its lesson count, and who it is assigned to.
 SELECT c.title, c.lesson_count, (SELECT count(*) FROM public.lessons l WHERE l.course_id = c.id) AS lessons,
-  (SELECT string_agg(p.name, ', ') FROM public.course_assignments a JOIN public.profiles p ON p.id = a.profile_id WHERE a.course_id = c.id) AS assigned_to
+  (SELECT count(*) FROM public.course_assignments a WHERE a.course_id = c.id) AS assignments
 FROM public.courses c WHERE c.slug = '${COURSE.slug}';
 `
 

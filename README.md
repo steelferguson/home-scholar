@@ -39,7 +39,7 @@ and a stable, documented, typed API, with future agent/MCP integration:
   safeguards and synthetic integration tests before enabling real child data.
 
 The [lesson API](docs/LESSON_API.md) implements the first read-only slice.
-Tutoring and broader cross-app capabilities remain future work.
+Home Base can read a linked child’s saved day for My Day and request hints from Sidney. [Connection details](docs/LESSON_API.md#my-day-and-guided-practice) cover the separate grants and their limits.
 
 ## Status
 
@@ -96,8 +96,7 @@ _Last updated: 2026-12-29_
   content spec and `tests/guitar-content.test.js` checks every chord shape,
   tab and strumming pattern. Song charts are simplified one-guitar
   arrangements written from memory, not checked against sources.
-- **Jiu Jitsu: White Belt** (`jiu-jitsu`, 34 kid-theme visual lessons, assigned
-  to Rush; parents see it too): falling, standing up, the shrimp and bridge,
+- **Jiu Jitsu: White Belt** (`jiu-jitsu`, 34 kid-theme visual lessons, optional assignment, also visible to parents): falling, standing up, the shrimp and bridge,
   the map of positions, escapes, guard, passing, staying on top, the arm
   locks and chokes that are legal for kids, takedowns, and flash card reviews
   ending in one "What do I do when..." cheat sheet. Every move has a
@@ -119,11 +118,11 @@ _Last updated: 2026-12-29_
   account (not in `family_accounts`) gets only Family, Account and Support
   (`sectionsFor()`); every other `/parent` URL lands on Family.
   Offline check: `node tests/profiles-serve.mjs` then `node tests/parent-shell-browser.mjs`.
-- **Jett's courses** (age 5, free choice): `easy-math` (addition 0-5, ten
+- **Starter courses** (free choice): `easy-math` (addition 0-5, ten
   questions, counting dots on set 1), `spanish-easy` (colors, numbers, family,
   food; three picture choices), `sight-words` (all 87 Dolch first and second
-  grade words; hear a word, tap it). Seeded by `scripts/seed_jett_courses.sql`,
-  which also creates Jett if missing and puts him on free choice.
+  grade words; hear a word, tap it). Seeded by `scripts/seed_starter_courses.sql`,
+  with optional enrolment by profile ID. See the [setup guide](scripts/README.md).
 - **Kids wallet** — real cents: 10¢ for a finished lesson or practice set, 5¢
   for a lesson again, 50¢ a day (midnight Central). `award_wallet()` in
   `scripts/setup_wallet.sql` is the one place that decides an award;

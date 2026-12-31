@@ -162,7 +162,13 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
         'id', step->'id', 'title', left(step->>'title', 500), 'free', step->'free',
         'status', CASE WHEN (step->>'skipped')::boolean THEN 'skipped'
           WHEN (step->>'completed')::boolean THEN 'done' ELSE 'todo' END,
-        'course', step#>'{lesson,courseSlug}', 'number', step#>'{lesson,number}'
+        'course', step#>'{lesson,courseSlug}', 'number', step#>'{lesson,number}',
+        -- Same estimates as src/lib/lessonKinds.js. No inference about offline tasks.
+        'minutes', CASE step#>>'{lesson,type}'
+          WHEN 'visual' THEN 8 WHEN 'quiz_game' THEN 5 WHEN 'math_practice' THEN 3
+          WHEN 'skill_practice' THEN 5 WHEN 'reading_passage' THEN 10 WHEN 'word_work' THEN 10
+          WHEN 'writing_prompt' THEN 20 WHEN 'cog_practice' THEN 6 WHEN 'typing_practice' THEN 5
+          WHEN 'checkpoint' THEN 45 ELSE NULL END
       ) ORDER BY slot)
       FROM jsonb_array_elements(snapshot->'steps') WITH ORDINALITY AS steps(step, slot)
     ), '[]'::jsonb),

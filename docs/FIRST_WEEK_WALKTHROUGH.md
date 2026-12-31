@@ -1,4 +1,4 @@
-# The first ten school days, played before Rush plays them
+# The first ten school days, using synthetic profiles
 
 December 2026. Every step the default plan serves in the first two school
 weeks was played start to finish by touch in a real browser: iPad on its side

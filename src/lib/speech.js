@@ -2,7 +2,7 @@
 // - speakSpanish: the quiz game's prompts. Prefers a pre-generated MP3 (from
 //   the same TTS pipeline that builds the audio lessons) when the question
 //   provides one; falls back to the browser's built-in speech synthesis.
-// - speakWord (and speakEnglish): English. Rush hears this on an iPad inside a
+// - speakWord (and speakEnglish): English. A child hears this on an iPad inside a
 //   web view, where synthesis is easy to lose: the voice list is empty until
 //   "voiceschanged", the first sound must start inside a tap, a queued
 //   utterance can silently never play, and the default voice can be a joke

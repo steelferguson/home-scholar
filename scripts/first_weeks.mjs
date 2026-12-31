@@ -33,7 +33,7 @@ export async function firstWeeks(days = 10, monday = '2027-01-04') {
     for (let i = 0; i < days; i++) {
       // Noon in Texas; five school days, then the weekend off.
       clock = RealDate.parse(`${monday}T18:00:00Z`) + (Math.floor(i / 5) * 7 + (i % 5)) * 864e5
-      const id = 'rush'
+      const id = 'example-learner'
       const { data: steps } = await planRpc('daily_plan', { p_profile_id: id })
       out.push({ schoolDay: i + 1, date: steps[0].school_day, steps: steps.map(s => ({ slug: s.slug, lesson: s.lesson_number, type: s.lesson_type, title: s.title, label: s.label, kind: s.kind, paid: s.paid })) })
       for (const s of steps) {

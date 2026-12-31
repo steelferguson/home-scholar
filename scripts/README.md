@@ -72,11 +72,15 @@ later script). Everything else is safe to re-run.
 - **`setup_semester.sql` after `setup_reports.sql`**, and again after any
   re-run of it: it replaces `child_settings_get()` and `child_settings_set()`
   with versions that also know the semester dates.
-- **`free_choice.sql` needs the family's profiles** (Rush and Zinc) to exist
-  the first time, and `seed_jett_courses.sql` needs Rush. On a fresh database,
-  sign in and add the children on the parent page before running them. Once
-  `setup_public_access.sql` has run, both look for those names in family
-  accounts only.
+- **Optional private enrolment.** Create the child in the parent dashboard first.
+  Check the family account and child ID in the private database. For a free-choice
+  learner, put `SET LOCAL scholar.choice_profile = '<profile UUID>';` immediately
+  after `BEGIN;` in a private copy of `free_choice.sql`. For the three starter
+  courses plus free choice, use `scholar.starter_profile` in `seed_starter_courses.sql`.
+  For Jiu Jitsu, use `scholar.sport_profile` in `seed_jiu_jitsu.sql`. Run each
+  complete transaction together. Never commit these values. Without a selection
+  these scripts leave enrolments alone. Verify free choice before seeding grade
+  courses, which are automatically assigned to learners on daily plans.
 - **`setup_wallet.sql` after `setup_public_access.sql`.** The wallet
   adjustment policy is written when `setup_wallet.sql` runs: run after it,
   only a family account can adjust a wallet. The functions in
@@ -115,7 +119,7 @@ The second grade seeds assign their courses to every child profile of a
 family account (`family_accounts`, `setup_public_access.sql`) **on a
 daily plan**, that is, not on free choice (`is_planned_child()` in
 `setup_lesson_types.sql`, the same line the app draws in
-`src/lib/courseAccess.js`). A free-choice child (Jett, 5, and Zinc) sees every
+`src/lib/courseAccess.js`). A free-choice child sees every
 assigned course on the dashboard and is paid for finishing it, so second grade
 courses there would be clutter and pay for work meant for the second grader.
 Their own courses (Easy Math, Easy Spanish, Sight Words, plus Math Facts and
@@ -146,7 +150,7 @@ Already run (July to December 2026, from the README and script headers):
   `course_assignments`, `flashcard_decks` and `flashcard_progress`)
 - `migrate_child_profiles.sql`, `seed_kids_course_assignments.sql`,
   `seed_math_facts.sql`, `setup_wallet.sql` (the 2026-11-14 hand-off)
-- `free_choice.sql`, `seed_jett_courses.sql`, `daily_plan.sql` (the five-slot
+- `free_choice.sql`, `seed_starter_courses.sql`, `daily_plan.sql` (the five-slot
   plan)
 - the adult course seeds listed as live in the top README: `seed_ai_systems_design.sql`,
   `seed_coding_with_ai.sql`, `seed_llm_training_scale.sql`,
@@ -198,7 +202,7 @@ content first, so every `content_url` the seeds add already loads.
 39. `seed_checkups.sql`
 40. `setup_plan_order.sql` - where appended lessons come in the plan
 41. `seed_communication_course.sql` - adult course (README: in progress)
-42. `seed_jiu_jitsu.sql` - Jiu Jitsu: White Belt, assigned to Rush (written by `scripts/jiu_jitsu/build.mjs`)
+42. `seed_jiu_jitsu.sql` - Jiu Jitsu: White Belt, optional assignment (written by `scripts/jiu_jitsu/build.mjs`)
 43. `seed_guitar.sql` - Guitar: Chords, Songs and Theory, adult course (pages in `public/guitar`)
 44. `setup_guitar_songs.sql` - songs each person marked as learned in the guitar course
 45. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
@@ -219,8 +223,8 @@ content first, so every `content_url` the seeds add already loads.
 8. `seed_kids_course_assignments.sql`
 9. `seed_math_facts.sql`
 10. `setup_wallet.sql`
-11. `free_choice.sql` - needs the Rush and Zinc profiles
-12. `seed_jett_courses.sql` - needs the Rush profile
+11. `free_choice.sql` - optional free choice by ID
+12. `seed_starter_courses.sql` - optional starter enrolment by ID
 13. `daily_plan.sql` (run once) - never again after `daily_plan_v2.sql`
 14. `setup_fact_speed.sql`
 15. `setup_lesson_types.sql`
@@ -268,7 +272,7 @@ content first, so every `content_url` the seeds add already loads.
 57. `seed_practical_python.sql`
 58. `seed_pytorch_speedrun.sql`
 59. `seed_reddit_coding.sql`
-60. `seed_jiu_jitsu.sql` - needs the Rush profile to assign it
+60. `seed_jiu_jitsu.sql` - optional assignment by ID
 61. `seed_guitar.sql`
 62. `setup_guitar_songs.sql`
 63. `lock_shared_tables.sql` - locks other apps' tables in the shared production database (row security on, `true` policies dropped, no anon/authenticated access); does nothing on a database without those tables
