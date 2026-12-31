@@ -38,6 +38,21 @@ and a stable, documented, typed API, with future agent/MCP integration:
   be handled explicitly. Use parent-controlled sharing, age-appropriate
   safeguards and synthetic integration tests before enabling real child data.
 
+### Product goal: printable and digital work in a homeschool day
+
+Home Scholar should support both paper worksheets (for example, math and
+reading) and tablet-based lessons, as parts of one parent-assigned learning
+plan. Make printable materials easy to obtain and distinguish printed or
+offline assignments from digital lessons. Expose authorized assignment
+identity, modality, estimated time, completion/evidence and remaining work
+so Home Base can organize them into worksheet and Home Scholar time blocks.
+Printing or merely opening an assignment is not proof of completion; offline
+work follows a configurable child/parent confirmation workflow, while digital
+work uses actual Scholar progress. No duplicate completion or reward when a
+child returns from Home Base. Home Base owns scheduling around real family
+events, activities, specials and breaks, not the curriculum; Sidney may help
+with the child's current approved assignment.
+
 The [lesson API](docs/LESSON_API.md) implements the first read-only slice.
 Home Base can read a linked child’s saved day for My Day and request hints from Sidney. [Connection details](docs/LESSON_API.md#my-day-and-guided-practice) cover the separate grants and their limits.
 
