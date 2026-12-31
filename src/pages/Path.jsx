@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { cueForSkill, learnerPrompt } from '../lib/coaching'
 import { useFamily } from '../hooks/useFamily'
 import { useProgress } from '../hooks/useProgress'
 import { useSkills } from '../hooks/useSkills'
@@ -237,6 +238,7 @@ function SkillSheet({ skill, data, today, available, lessonFor, done, planned, o
   }
   const progress = masteryProgress(rec, ruleFor(skill.id))
   const due = isReviewDue(rec, today)
+  const cue = cueForSkill(skill, rec, today)
   const href = lesson => `/course/${lesson.course.slug}/lesson/${lesson.lesson_number}${planned ? '?from=path' : ''}`
   return <div className="path-sheet-backdrop" onClick={onClose}>
     <section className={`path-sheet is-${status}`} role="dialog" aria-modal="true" aria-labelledby="path-sheet-title" onClick={event => event.stopPropagation()}>
@@ -258,6 +260,7 @@ function SkillSheet({ skill, data, today, available, lessonFor, done, planned, o
             : status === 'practicing' ? (progress >= 0.66 ? 'Almost mastered. Keep going!' : 'You are getting it. Keep practicing!')
             : 'New skill! Start here.'}
         </p>
+        {cue && <p className="path-sheet-note">{learnerPrompt[cue.approach]}</p>}
         {status === 'practicing' && <div className="path-meter" role="progressbar" aria-label="Toward mastery" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
           <span style={{ width: `${Math.max(6, progress * 100)}%` }} />
         </div>}

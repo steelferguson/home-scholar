@@ -3,6 +3,8 @@ import { skillGroups, skillDetail, weekChanges, nextReviewText, longDate, SKILL_
 import { skillGuide } from '../../../lib/skillGuide'
 import { kindLabel } from '../../../lib/lessonKinds'
 import { MissingNote } from '../report/Common'
+import PracticeIdeas from '../PracticeIdeas'
+import { practiceIdeas } from '../../../lib/coaching'
 import { Chip } from './parts'
 
 const capital = s => s[0].toUpperCase() + s.slice(1)
@@ -25,6 +27,7 @@ export default function SkillsTab({ view, onOpenLesson }) {
   const strands = group.strands.map(s => ({ ...s, skills: s.skills.filter(x => !state || x.state === state) })).filter(s => s.skills.length)
   return <div className="pg-stack" data-testid="progress-skills">
     {skillsMissing && <div className="pg-note"><MissingNote script="scripts/setup_skills.sql" what="Skill progress" /></div>}
+    {!skillsMissing && <PracticeIdeas items={practiceIdeas(map, progress, today, available)} onOpen={go} />}
     {changes && <Changes changes={changes} name={child.name} onOpen={go} />}
     <div className="pg-pills" role="group" aria-label="Subject">
       {groups.map(g => <button key={g.subject} type="button" className="pg-pill" aria-pressed={g.subject === group.subject} onClick={() => { setSubject(g.subject); setState(''); setOpen(null) }}>{g.name}</button>)}

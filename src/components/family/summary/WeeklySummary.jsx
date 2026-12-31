@@ -6,6 +6,7 @@ import { summaryText, itemsText, minutesText, readingLines, possessive } from '.
 import { useLoad } from '../report/reportApi'
 import { LoadState } from '../report/Common'
 import PhotoImage from '../photos/PhotoImage'
+import PracticeIdeas from '../PracticeIdeas'
 import { loadSummary } from './summaryApi'
 import './summary.css'
 
@@ -41,6 +42,7 @@ export default function WeeklySummary({ client, profiles, links }) {
     <LoadState load={load}>{summary => <>
       <p className="ws-headline" data-testid="summary-headline">{summary.headline}</p>
       <ShareBar key={`${child.id}:${start}`} summary={summary} onPrint={print.run} />
+      <PracticeIdeas items={summary.practice} />
       <div className="ws-grid"><SummarySections client={client} summary={summary} links={{ ...LINKS, ...links }} /></div>
       {print.on && createPortal(<PrintPage client={client} summary={summary} />, document.body)}
     </>}</LoadState>

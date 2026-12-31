@@ -7,6 +7,7 @@ import { shapeReport, currentWeekStart, shiftWeek } from '../../../lib/report'
 import { chicagoDate, addDays } from '../../../lib/skills'
 import { loadReviewQueue } from '../../../lib/workItems'
 import { DEFAULT_PLAN, rotationCourses } from '../../../lib/dailyPlan'
+import { practiceIdeas } from '../../../lib/coaching'
 import { buildSummary } from '../../../lib/weeklySummary'
 import { loadWeek, loadRecords } from '../report/reportApi'
 
@@ -57,7 +58,9 @@ async function loadPlan(client, profileId, today, map, runs, reports) {
   const reviews = (skills || []).filter(s => s.state === 'mastered' && s.next_review).map(s => ({ name: names.get(s.skill_id) || s.skill_id, due: s.next_review }))
   // Applied check-ups set the reading start (apply_placement()); the newest one counts.
   const applied = (runs || []).filter(r => r.applied && Number(r.outcome?.reading?.start_lesson) > 0).sort((a, b) => String(b.applied_at).localeCompare(String(a.applied_at)))[0]
-  return { courses, plan: { slots, courses, done, planned, reviews, readingStart: Number(applied?.outcome.reading.start_lesson) || 0 } }
+  const bySkill = Object.fromEntries((skills || []).map(row => [row.skill_id, row]))
+  const practice = practiceIdeas(map, bySkill, today)
+  return { courses, practice, plan: { slots, courses, done, planned, reviews, readingStart: Number(applied?.outcome.reading.start_lesson) || 0 } }
 }
 
 // The passages read in the week, newest first, with their content.
@@ -85,7 +88,8 @@ export async function loadSummary(client, child, start, fetchJson = defaultFetch
   const report = shapeReport(week.data, map)
   const prev = prevRaw && shapeReport(prevRaw, map)
   const current = start === thisWeek ? report : currentRaw && shapeReport(currentRaw, map)
-  const { courses, plan } = await loadPlan(client, child.id, today, map, runs, [prev, report, current]).catch(() => ({ courses: [], plan: null }))
+  const { courses, plan, practice } = await loadPlan(client, child.id, today, map, runs, [prev, report, current]).catch(() => ({ courses: [], plan: null }))
   const passages = await loadPassages(report, courses, fetchJson)
-  return { data: buildSummary({ name: child.name, start, today, report, prev, current, items: queue.items, runs, fluency, plan, passages, map }) }
+  const data = buildSummary({ name: child.name, start, today, report, prev, current, items: queue.items, runs, fluency, plan, passages, map })
+  return { data: { ...data, practice: start === thisWeek ? practice : null } }
 }
