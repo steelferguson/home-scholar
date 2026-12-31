@@ -1,0 +1,77 @@
+.pd-money-tour-launch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.pd-money-tour-launch.is-new {
+  padding: 10px 12px;
+  border: 1px solid #b8d7ca;
+  border-radius: 12px;
+  background: #f2faf7;
+  color: #244a3e;
+}
+.pd-money-tour-launch-actions,
+.pd-money-tour-controls,
+.pd-money-tour-controls > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pd-money-tour-launch button,
+.pd-money-tour-controls button { min-height: 48px; min-width: 48px; }
+.pd-money-tour {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: #222326;
+}
+.pd-money-tour::backdrop { background: transparent; }
+.pd-money-tour-ring {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px #d4f4e3, 0 0 0 200vmax #1a252285;
+}
+.pd-money-tour-card {
+  position: fixed;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  border: 1px solid #b8d7ca;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 36px #152d282b;
+  color: #222326;
+  overflow-wrap: anywhere;
+}
+.pd-money-tour-card.without-highlight { box-shadow: 0 0 0 200vmax #1a252285; }
+.pd-money-tour-progress {
+  margin-bottom: 4px;
+  color: #415b52;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.pd-money-tour-card h2 {
+  margin-bottom: 6px;
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.pd-money-tour-card h2:focus { outline: none; }
+.pd-money-tour-controls { margin-top: 14px; justify-content: space-between; }
+.pd-money-tour-controls .pd-button.is-primary { background: #175744; border-color: #175744; }
+.pd-money-tour-controls .pd-button.is-primary:hover { background: #114638; }
+.pd-family-money-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.pd-family-money-links a { display: inline-flex; align-items: center; }

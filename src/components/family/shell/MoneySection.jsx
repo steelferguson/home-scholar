@@ -4,6 +4,8 @@ import { useFamily } from '../../../hooks/useFamily'
 import { useWallet } from '../../../hooks/useWallet'
 import { formatCents, entryLabel } from '../../../lib/wallet'
 import { useAction } from './useAction'
+import MoneyTour from './MoneyTour'
+import { HOME_BASE } from './planTransfer'
 import WalletRewardEditor from './WalletRewardEditor'
 
 export default function MoneySection({ profiles }) {
@@ -14,6 +16,8 @@ export default function MoneySection({ profiles }) {
   const [disconnected, setDisconnected] = useState(null)
   const [adjusting, setAdjusting] = useState({}) // profileId -> { cents, reason }
   const pendingAdjustments = useRef(new Map())
+  const content = useRef(null)
+  const account = profiles[0]?.user_id
   if (!wallet) return null
 
   function disconnect(event, childId) {
@@ -49,15 +53,22 @@ export default function MoneySection({ profiles }) {
     })
   }
 
-  return <div className="family-money">
-    <p>The Scholar balance includes school earnings and adjustments. Record purchases and cash payouts in <a className="pd-textbutton" href="https://home-base-seven-beta.vercel.app/app/money">Home Base</a>, where the full family balance is tracked.</p>
+  return <div className="family-money" ref={content}>
+    {account && <MoneyTour key={account} account={account} targets={content} />}
+    <div>
+      <p>Home Base shows the full family balance and records purchases and cash payouts.</p>
+      <nav className="pd-family-money-links" aria-label="Home Base wallet">
+        <a data-money-tour="spending" className="pd-textbutton" href={HOME_BASE + '/app/money'}>Family money</a>
+        <a data-money-tour="connect" className="pd-textbutton" href={HOME_BASE + '/app/school'}>Connect a student</a>
+      </nav>
+    </div>
     {wallet.error && <p role="alert">{wallet.error} <button onClick={wallet.retry}>Try again</button></p>}
     {error && <p role="alert">{error}</p>}
     {profiles.map(child => { const sum = wallet.summaryOf(child.id); const draft = adjusting[child.id] || { cents: '', reason: '' }
       const setDraft = changes => setAdjusting({ ...adjusting, [child.id]: { ...draft, ...changes } })
       return <fieldset key={child.id}>
         <legend>{child.name}</legend>
-        <div className="money-row"><span>Scholar balance</span><strong data-testid={`balance-${child.name}`}>{wallet.loading ? '…' : formatCents(sum.balance)}</strong></div>
+        <div className="money-row" data-money-tour="balance"><span>Scholar balance</span><strong data-testid={`balance-${child.name}`}>{wallet.loading ? '…' : formatCents(sum.balance)}</strong></div>
         <div className="money-row"><span>Standard earnings today</span><span>{sum.earnedToday}¢ of {sum.cap}¢</span></div>
         <WalletRewardEditor child={child} />
         <form className="money-adjust" onSubmit={event => adjust(event, child.id, draft, () => setDraft({ cents: '', reason: '' }))}>
@@ -67,7 +78,7 @@ export default function MoneySection({ profiles }) {
           <input id={`reason-${child.id}`} maxLength={120} required value={draft.reason} onChange={event => setDraft({ reason: event.target.value })} placeholder="Why" />
           <label htmlFor={`adjust-password-${child.id}`}>Parent password for adjustment</label>
           <input id={`adjust-password-${child.id}`} name="password" type="password" autoComplete="current-password" required disabled={busy} />
-          <button disabled={busy}>Adjust {child.name}’s balance</button>
+          <button disabled={busy} data-money-tour="adjust">Adjust {child.name}’s balance</button>
         </form>
         {disconnecting === child.id ? <form className="money-adjust" onSubmit={event => disconnect(event, child.id)}>
           <label htmlFor={`disconnect-password-${child.id}`}>Confirm your parent password</label>
