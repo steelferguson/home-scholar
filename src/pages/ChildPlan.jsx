@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { homeBaseDay } from '../lib/homeBaseDay'
 import { chicagoDate } from '../lib/wallet'
 import { planState, canStart, stepHref, stepForLesson, practiceCourses } from '../lib/dailyPlan'
 import { supabase } from '../supabaseClient'
@@ -49,6 +50,22 @@ export default function ChildPlan({ user }) {
   const plan = useQuery([active.id, day, slug, number, reload].join('/'), load)
   const steps = plan.data?.steps
   const state = planState(steps)
+  // Remember only that this tab came from Home Base, for this profile and day.
+  // Returning from a lesson normally removes the query string.
+  const originKey = `from-base:${active.id}:${day}`
+  const [returnKey, setReturnKey] = useState(() => {
+    if (homeBaseDay(search)) return originKey
+    try { return sessionStorage.getItem(originKey) ? originKey : null } catch { return null }
+  })
+  const fromBase = homeBaseDay(search, steps, returnKey === originKey)
+  useEffect(() => {
+    if (!homeBaseDay(search)) return
+    try { sessionStorage.setItem(originKey, '1') } catch { /* current page still has its link */ }
+  }, [originKey, search])
+  const returnToBase = () => {
+    setReturnKey(null)
+    try { sessionStorage.removeItem(originKey) } catch { /* storage unavailable */ }
+  }
   // Daily app time budget (parent setting, scripts/setup_reports.sql): the
   // friendly stop card once today's estimate reaches it. Fails soft when the
   // reports script has not run. OK hides it for the rest of the day.
@@ -105,6 +122,10 @@ export default function ChildPlan({ user }) {
 
   return <div className="app-page"><AppHeader user={user} /><main className="dashboard-main plan-main">
     <div className="flex items-start justify-between gap-3"><h1 className="plan-heading">Today’s learning plan</h1><SoundToggle /></div>
+    {fromBase && <nav aria-label="My day" className="flex flex-wrap items-center justify-between gap-3">
+      <a className="path-link" href={fromBase.back} onClick={returnToBase} rel="noreferrer">← My day in Home Base</a>
+      {fromBase.next && <a className="plan-start" href="#today-next">Next · {fromBase.next.title}</a>}
+    </nav>}
     {screenTime && !budgetOk && <TimeBudgetCard budgetMinutes={screenTime.daily_minutes_budget} completedAt={screenTime.completed_at || []} name={active.name} onClose={closeBudget} />}
     <Link to="/path" className="path-link"><span aria-hidden="true">🗺️</span> My path</Link>
     <MyBooks client={supabase} profile={active} />
@@ -133,7 +154,7 @@ export default function ChildPlan({ user }) {
         const isNext = startable && step === state.next
         const href = stepHref(step)
         const status = step.completed ? 'is-done' : step.skipped ? 'is-skipped' : startable ? 'is-open' : 'is-locked'
-        return <li className={`plan-step ${status} ${isNext ? 'is-next' : ''}`} key={step.slot}>
+        return <li id={isNext ? "today-next" : undefined} className={`plan-step ${status} ${isNext ? 'is-next' : ''}`} key={step.slot}>
           <span className="plan-step-mark" aria-hidden="true">{step.completed ? '✓' : step.kind === 'offline' ? '✎' : i + 1}</span>
           <div className="plan-step-text">
             <span className="plan-step-label">{step.label}{step.paid && <span className="plan-coin" title="Earns money" aria-label="Earns money"> 🪙</span>}</span>
