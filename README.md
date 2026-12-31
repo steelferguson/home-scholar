@@ -74,6 +74,19 @@ Home Base coordinates teacher-guided blocks and the assigned adult's time
 around the household calendar. Scholar supplies learning content and the
 curriculum record; neither needs to duplicate the other's schedule.
 
+### Product goal: everyday learning habits versus core curriculum
+
+Preserve the existing short daily habit set and configured learning
+reward (for example, five eligible lessons at 10 cents each, up to
+50 cents per day). Homeschool core curriculum is a separate, changing
+learning plan, not a replacement for the consistent habits. Home Base
+can schedule the Daily Five inside the child's daily blocks every day.
+If the exact same verified Scholar assignment meets a habit and a
+curriculum requirement, report the same stable completion to both,
+without repeating work or awarding money twice. Do not treat elapsed
+time, unrelated lessons or unverified child reports as completion.
+Parents configure which work satisfies each requirement.
+
 ### Product goal: learning path milestones and earned suits
 
 Keep Home Scholar's existing learning path. Milestones along it can unlock
