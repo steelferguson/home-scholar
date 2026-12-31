@@ -16,6 +16,22 @@ test('progress counts every step except skipped ones', () => {
   assert.equal(planState([]).complete, false, 'an empty plan is not a finished plan')
 })
 
+test('pending offline work unlocks the next lesson without earning progress or completing the plan', () => {
+  const pending = step(1, { kind: 'offline', slug: null, review_state: 'pending' })
+  const lesson = step(2)
+  const state = planState([pending, lesson])
+  assert.deepEqual([state.done, state.total, state.next], [0, 2, lesson])
+  assert.equal(stepForLesson([pending, lesson], 'math-facts', 2), lesson)
+  assert.equal(canStart({ ...pending, free: true }, { ...state, anyOrder: true }), false)
+  const waiting = planState([pending, { ...lesson, completed: true }])
+  assert.deepEqual([waiting.done, waiting.complete, waiting.next], [1, false, null])
+  assert.equal(planState([{ ...pending, skipped: true }]).total, 0)
+  const fix = { ...pending, review_state: 'correction' }
+  assert.equal(planState([fix, lesson]).next, fix)
+  assert.equal(canStart(fix, planState([fix])), true)
+  assert.equal(planState([{ ...pending, review_state: 'approved', completed: true }]).complete, true)
+})
+
 test('in order only the next step starts; any order opens every unfinished step', () => {
   const steps = [step(1), step(2), step(3, { completed: true })]
   const state = planState(steps)

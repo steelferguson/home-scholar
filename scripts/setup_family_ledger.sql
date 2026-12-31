@@ -195,15 +195,22 @@ DECLARE
 BEGIN
   child_user := public.plan_family_child_user(p_profile_id);
   PERFORM pg_advisory_xact_lock(hashtext(p_profile_id::text));
-  IF p_day IS DISTINCT FROM (now() AT TIME ZONE 'America/Chicago')::date THEN RAISE EXCEPTION 'Open today’s plan'; END IF;
   SELECT * INTO step FROM public.child_daily_steps s
   WHERE s.profile_id = p_profile_id AND s.school_day = p_day AND s.slot = p_slot AND s.lesson_id IS NOT DISTINCT FROM p_lesson_id;
   IF NOT FOUND THEN RAISE EXCEPTION 'Open the next step'; END IF;
+  -- Approval and the receipt are one transaction under the profile lock.
+  -- Only a parent may approve an older, still outstanding paper assignment.
+  IF step.kind = 'offline' AND NOT step.completed AND step.review_state <> 'approved' THEN
+    RAISE EXCEPTION 'Offline work needs parent review';
+  END IF;
+  IF p_day IS DISTINCT FROM (now() AT TIME ZONE 'America/Chicago')::date
+    AND NOT (step.kind = 'offline' AND step.review_state = 'approved' AND NOT step.completed)
+    THEN RAISE EXCEPTION 'Open today’s plan'; END IF;
   IF step.skipped THEN RAISE EXCEPTION 'Skipped today'; END IF;
-  IF NOT step.completed AND NOT coalesce((SELECT cs.any_order FROM public.child_settings cs WHERE cs.profile_id = p_profile_id), false)
+  IF NOT step.completed AND step.kind <> 'offline' AND NOT coalesce((SELECT cs.any_order FROM public.child_settings cs WHERE cs.profile_id = p_profile_id), false)
     AND NOT public.plan_step_free(p_profile_id, p_day, p_slot)
     AND EXISTS (SELECT FROM public.child_daily_steps s WHERE s.profile_id = p_profile_id AND s.school_day = p_day
-      AND s.slot < p_slot AND NOT s.completed AND NOT s.skipped AND NOT public.plan_step_free(p_profile_id, p_day, s.slot))
+      AND s.slot < p_slot AND s.review_state <> 'pending' AND NOT s.completed AND NOT s.skipped AND NOT public.plan_step_free(p_profile_id, p_day, s.slot))
     THEN RAISE EXCEPTION 'Open the next step'; END IF;
   IF step.completed AND step.earned_kind IS NOT NULL THEN
     RETURN QUERY SELECT step.cents, public.wallet_today(p_profile_id), 50, step.earned_kind;
@@ -359,7 +366,8 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
         'label', left(coalesce(nullif(btrim(s.label), ''), 'Lesson'), 150),
         'title', left(coalesce(nullif(btrim(l.title), ''), nullif(btrim(s.title), ''), 'Lesson'), 500),
         'status', CASE WHEN s.completed THEN 'done' WHEN s.skipped THEN 'skipped' ELSE 'todo' END
-      ) ORDER BY s.slot)
+      ) || CASE WHEN s.review_state IN ('pending','correction') AND NOT s.completed AND NOT s.skipped
+        THEN jsonb_build_object('review',s.review_state) ELSE '{}'::jsonb END ORDER BY s.slot)
       FROM (
         SELECT * FROM public.child_daily_steps s
         WHERE s.profile_id = linked.profile_id AND s.school_day = linked.day

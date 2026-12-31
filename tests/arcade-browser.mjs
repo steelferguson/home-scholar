@@ -3,6 +3,7 @@
 // on-screen Run and Jump buttons move the player. Steel's iPad showed no way
 // to move because the controls were hidden on screens 640px and wider.
 // Usage: node tests/profiles-serve.mjs & node tests/arcade-browser.mjs [/abs/path/package.json with playwright]
+import { reviewReport } from './fixtures/plan-review.mjs'
 import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
 const require = createRequire(process.argv[2] || import.meta.url)
@@ -66,8 +67,14 @@ try {
   await sheet.getByLabel('What book did you read?').fill('The Wild Robot')
   await sheet.getByRole('radio', { name: '4 stars' }).click()
   await sheet.getByRole('button', { name: 'Save my book' }).click()
-  await page.getByText('6 of 7 done').waitFor()
+  await page.getByText('Waiting for a parent').waitFor()
+  await page.getByText('5 of 7 done').waitFor()
   await page.getByRole('button', { name: 'I did it' }).click()
+  await page.getByText('Waiting for a parent').nth(1).waitFor()
+  assert.equal(await page.getByRole('heading', { name: 'Daily plan complete!' }).count(), 0)
+  await reviewReport(page)
+  await page.getByText('6 of 7 done').waitFor()
+  await reviewReport(page)
   await page.getByText('7 of 7 done').waitFor()
   await page.getByRole('heading',{name:'Daily plan complete!'}).waitFor()
   await page.getByRole('link',{name:'Practice Spanish'}).click()

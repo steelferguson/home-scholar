@@ -2,7 +2,10 @@
 BEGIN;
 -- Rebuilding a day can renumber retained steps. A lesson can appear twice.
 ALTER TABLE public.child_daily_steps
-  ADD COLUMN IF NOT EXISTS step_id uuid NOT NULL DEFAULT gen_random_uuid();
+  ADD COLUMN IF NOT EXISTS step_id uuid NOT NULL DEFAULT gen_random_uuid(),
+  ADD COLUMN IF NOT EXISTS review_state text NOT NULL DEFAULT 'open' CHECK (review_state IN ('open','pending','correction','approved')),
+  ADD COLUMN IF NOT EXISTS review_revision integer NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS reported_at timestamptz;
 CREATE UNIQUE INDEX IF NOT EXISTS child_daily_steps_id ON public.child_daily_steps(step_id);
 
 CREATE SCHEMA IF NOT EXISTS scholar_private;
@@ -169,8 +172,10 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
           WHEN 'skill_practice' THEN 5 WHEN 'reading_passage' THEN 10 WHEN 'word_work' THEN 10
           WHEN 'writing_prompt' THEN 20 WHEN 'cog_practice' THEN 6 WHEN 'typing_practice' THEN 5 WHEN 'handwriting' THEN 3
           WHEN 'checkpoint' THEN 45 ELSE NULL END
-      ) ORDER BY slot)
+      ) || CASE WHEN r.review_state IN ('pending','correction') AND NOT r.completed AND NOT r.skipped
+        THEN jsonb_build_object('review',r.review_state) ELSE '{}'::jsonb END ORDER BY steps.slot)
       FROM jsonb_array_elements(snapshot->'steps') WITH ORDINALITY AS steps(step, slot)
+      LEFT JOIN public.child_daily_steps r ON r.step_id = (step->>'id')::uuid AND r.profile_id = p_expected_profile
     ), '[]'::jsonb),
     'extra', coalesce((
       SELECT jsonb_agg(left(item#>>'{lesson,title}', 500) ORDER BY pos)

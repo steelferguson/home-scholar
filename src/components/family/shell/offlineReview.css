@@ -1,0 +1,15 @@
+.pd-offline { display: grid; gap: 10px; min-width: 0; color: #222326; overflow-wrap: anywhere; }
+.pd-offline header, .pd-offline-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.pd-offline header { justify-content: space-between; }
+.pd-offline header strong { background: #e1f2eb; color: #175744; font-size: 15px; padding: 5px 12px; border-radius: 18px; }
+.pd-offline-row { display: grid; gap: 12px; align-items: center; padding-top: 14px; border-top: 1px solid #d1d2d4; }
+.pd-offline-row h3 { margin: 2px 0; font-size: 18px; }
+.pd-offline-pending { font-size: 15px; color: #175744; font-weight: 600; }
+.pd-offline .pd-button { min-height: 48px; white-space: normal; }
+.pd-offline .is-primary { background: #175744; border-color: #175744; }
+.pd-offline form { display: grid; gap: 10px; min-width: 0; padding: 14px; border-radius: 10px; background: #f2faf7; }
+.pd-offline label { display: grid; gap: 5px; font-size: 15px; font-weight: 600; }
+.pd-offline :is(input,textarea) { width: 100%; min-width: 0; min-height: 48px; background: white; padding: 10px; border: 1px solid #77877e; border-radius: 8px; font-size: 16px; font-weight: 400; }
+@media (min-width: 960px) {
+  .pd-offline-row:not(:has(form)) { grid-template-columns: minmax(0,1fr) auto; }
+}

@@ -2,7 +2,7 @@
 export const HOME_BASE = 'https://home-base-seven-beta.vercel.app'
 
 // Only a parent's tap calls this. Keep the full report and profile in Scholar.
-export function sendPlan(page, child, day, steps) {
+export function sendPlan(page, child, day, steps, queue = []) {
   const opener = page.opener
   if (!opener || opener.closed || !steps.length) return null
   const cancel = () => page.removeEventListener('message', received)
@@ -15,7 +15,17 @@ export function sendPlan(page, child, day, steps) {
   try {
     opener.postMessage({
       type: 'home-scholar:day', day, name: child.name,
-      steps: steps.map(({ label, title, status }) => ({ label: label || 'Lesson', title: title || label || 'Lesson', status })),
+      steps: steps.map(({ label, title, status, kind, slot }) => {
+        const item = { label: label || 'Lesson', title: title || label || 'Lesson', status }
+        // The weekly report has no review data. Match today's queue by content
+        // as well as slot, since rebuilding a plan can reorder assignments.
+        if (kind === 'offline' && status === 'todo') {
+          const review = queue.find(row => row.school_day === day && row.slot === slot
+            && row.label === label && row.title === title)?.review_state
+          if (review === 'pending' || review === 'correction') item.review = review
+        }
+        return item
+      }),
     }, HOME_BASE)
     return cancel
   } catch {

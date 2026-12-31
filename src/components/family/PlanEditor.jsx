@@ -12,6 +12,7 @@ import {
 
 // Config without a rotation pair (or without any key).
 const withoutKey = (config, key) => { const next = { ...config }; delete next[key]; return next }
+const underReview = step => step.review_state === 'pending' || step.review_state === 'correction'
 function unpair(config, slug) {
   if (!config.pairs?.[slug]) return config
   const pairs = { ...config.pairs }
@@ -49,7 +50,7 @@ export default function PlanEditor({ child, courses, startOpen = false }) {
   const load = useCallback(async () => {
     const [rows, steps] = await Promise.all([
       queryData(supabase.rpc('plan_template', { p_profile_id: id })),
-      queryData(supabase.rpc('daily_plan', { p_profile_id: id })),
+      queryData(supabase.rpc('daily_plan_with_review', { p_profile_id: id })),
     ])
     setSlots(fromTemplateRows(rows || []))
     setIsDefault(Boolean(rows?.[0]?.is_default))
@@ -97,6 +98,8 @@ export default function PlanEditor({ child, courses, startOpen = false }) {
   const setConfig = (index, changes) => edit(index, { ...slots[index], config: { ...slots[index].config, ...changes } })
   const replaceConfig = (index, config) => edit(index, { ...slots[index], config })
   const problems = (slots || []).map(slotProblem)
+  const hasReviews = today.some(underReview)
+  const canSkip = today.some(step => !step.completed && !step.skipped && !underReview(step))
   const kidsCourses = courses.filter(course => course.audience === 'kids')
   const courseChoices = kidsCourses.length ? kidsCourses : courses
   const courseOptions = current => {
@@ -112,12 +115,17 @@ export default function PlanEditor({ child, courses, startOpen = false }) {
       <h3>Today</h3>
       {today.length === 0 ? <p className="plan-slot-note">Nothing in today’s plan.</p> : today.map(step =>
         <div className="plan-today-row" key={step.slot} data-testid={`today-${child.name}-${step.slot}`}>
-          <span className={step.skipped ? 'is-muted' : ''}>{step.slot}. {step.label}: {step.title}{step.paid ? ' 🪙' : ''}{step.completed ? ' (done)' : step.skipped ? ' (skipped)' : ''}</span>
-          {!step.completed && <button type="button" disabled={busy} onClick={() => run(async () => { await rpc('skip_plan_step', { p_slot: step.slot, p_skipped: !step.skipped }); await load() })}>
+          <span className={step.skipped ? 'is-muted' : ''}>{step.slot}. {step.label}: {step.title}{step.paid ? ' (paid)' : ''}{step.completed ? ' (done)' : step.skipped ? ' (skipped)' : ''}</span>
+          {underReview(step) && <span>{step.review_state === 'pending' ? 'Waiting for review' : 'Returned for correction'}</span>}
+          {!step.completed && !underReview(step) && <button type="button" disabled={busy} onClick={() => run(async () => { await rpc('skip_plan_step', { p_slot: step.slot, p_skipped: !step.skipped }); await load() })}>
             {step.skipped ? 'Undo skip' : 'Skip today'}</button>}
         </div>)}
+      {hasReviews && <p className="plan-slot-note">Skipping or rebuilding keeps work waiting for review or correction. Check it on the Today page.</p>}
       <div className="plan-actions">
-        <button type="button" disabled={busy || !today.some(s => !s.completed && !s.skipped)} onClick={() => run(async () => { await rpc('skip_plan_step', { p_slot: null, p_skipped: true }); await load() }, 'Skipped the rest of today.')}>Skip the rest of today</button>
+        <button type="button" disabled={busy || !canSkip} onClick={() => run(async () => {
+          await rpc('skip_plan_step', { p_slot: null, p_skipped: true })
+          await load()
+        }, 'Skipped available steps for today.')}>{hasReviews ? 'Skip other steps today' : 'Skip the rest of today'}</button>
         <button type="button" disabled={busy || dirty} onClick={() => run(async () => { await rpc('rebuild_today_plan'); await load() }, 'Today’s unfinished steps were rebuilt from the template.')}>Rebuild today from the template</button>
       </div>
       {dirty && <p className="plan-slot-note">Save the template first to rebuild today with it.</p>}

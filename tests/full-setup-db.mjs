@@ -234,7 +234,16 @@ async function today(db, id) {
   await as(db, family)
   const steps = await rows(db, 'SELECT * FROM daily_plan($1)', [id])
   const receipts = []
-  for (const s of steps) receipts.push((await rows(db, 'SELECT * FROM finish_daily_step($1,$2,$3,$4)', [id, s.school_day, s.slot, s.lesson_id]))[0])
+  for (const s of steps) {
+    if (s.kind === 'offline') {
+      const [entry] = await rows(db, 'SELECT * FROM offline_review_queue($1) WHERE slot=$2', [id,s.slot])
+      await db.exec(`SELECT set_config('test.jwt',jsonb_build_object('amr',jsonb_build_array(
+        jsonb_build_object('method','password','timestamp',extract(epoch FROM now())::bigint)))::text,false)`)
+      await db.query("SELECT review_offline_step($1,$2,0,'approve')",[id,entry.step_id])
+      await db.exec('RESET test.jwt')
+    }
+    receipts.push((await rows(db, 'SELECT * FROM finish_daily_step($1,$2,$3,$4)', [id, s.school_day, s.slot, s.lesson_id]))[0])
+  }
   await as(db, null)
   assert.deepEqual(steps.map((s, i) => [s.slug, receipts[i].kind === 'unpaid' ? 0 : receipts[i].cents]).filter(([, c]) => c > 0).map(([s]) => s), ['math-facts', 'math-facts', 'math-facts', 'math-facts'])
   assert.ok(receipts.every((r, i) => (steps[i].paid ? r.kind === 'practice' && r.cents === 10 : r.kind === 'unpaid' && r.cents === 0)), JSON.stringify(receipts))

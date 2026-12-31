@@ -63,3 +63,24 @@ test('leaving the parent view cancels the pending acknowledgement', () => {
   page.acknowledge()
   assert.equal(page.closed, false)
 })
+
+test('only current, matching offline work carries a review status, never parent evidence', () => {
+  const page = popup()
+  const offline = Array.from({ length: 8 }, (_, slot) => ({
+    slot, kind: 'offline', label: 'Paper', title: 'Sums', status: 'todo', note: 'private',
+  }))
+  offline[2].status = 'done'
+  offline[3].status = 'skipped'
+  offline[4].kind = 'lesson'
+  const queue = offline.map(({ slot, label, title }) => ({
+    slot, label, title, school_day: day, step_id: 'private', note: 'private', revision: 2, review_state: 'pending',
+  }))
+  queue[1].review_state = 'correction'
+  queue[5].review_state = 'private'
+  queue[6].school_day = '2026-01-06'
+  queue[7].title = 'New step'
+  sendPlan(page, child, day, offline, queue)
+  assert.deepEqual(page.posts[0][0].steps, offline.map(({ label, title, status }, i) => ({
+    label, title, status, ...(i < 2 ? { review: i === 0 ? 'pending' : 'correction' } : {}),
+  })))
+})

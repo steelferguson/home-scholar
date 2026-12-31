@@ -22,7 +22,7 @@ export function ReadingLogSheet({ client, profile, onClose, onSaved, onSaveFaile
 }
 
 // The plan's off-screen reading step: "Log my book" saves the log, then
-// completes the step through onDone (finish_daily_step).
+// reports the step for a parent to check through onDone.
 export function LogBookStepButton({ client, profile, onDone, disabled, busy }) {
   const [open, setOpen] = useState(false)
   const finish = () => { setOpen(false); onDone() }
@@ -44,7 +44,10 @@ export default function MyBooks({ client, profile }) {
   return <>
     <button type="button" onClick={() => setOpen(true)} data-testid="my-books-button"
       className="inline-flex items-center justify-center gap-2 min-h-[56px] px-5 mb-[18px] ml-2.5 rounded-2xl bg-white border-2 border-violet-300 text-[20px] font-extrabold text-violet-900 shadow-[0_5px_0_#c4b5fd]">
-      <span aria-hidden="true">📚</span> My books
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+        <path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14" />
+      </svg>
+      My books
     </button>
     {open && !logging && <Sheet title="My books" onClose={() => setOpen(false)} testId="my-books">
       {rows == null ? <p role="status" className="text-lg">Opening your books…</p> : <div className="grid gap-4">
@@ -57,7 +60,6 @@ export default function MyBooks({ client, profile }) {
           className="min-h-[60px] rounded-2xl bg-emerald-600 text-[22px] font-extrabold text-white shadow-[0_5px_0_#047857]">＋ Log a book</button>
         {shelf.logs.length === 0 ? <p className="text-[18px] font-semibold text-stone-600 text-center py-4">No books yet. Read a real book, then log it here!</p>
           : <ul className="grid gap-2" data-testid="book-list">{shelf.logs.map(log => <li key={log.id} className="flex items-center gap-3 rounded-2xl bg-violet-50 px-4 py-3">
-            <span className="text-3xl flex-none" aria-hidden="true">📕</span>
             <span className="flex-1 min-w-0">
               <span className="block text-[19px] font-extrabold text-stone-900 break-words">{log.title}</span>
               <span className="block text-[16px] text-amber-600" aria-label={`${log.stars} stars`}>{'★'.repeat(log.stars)}<span className="text-stone-300">{'★'.repeat(5 - log.stars)}</span></span>
