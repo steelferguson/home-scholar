@@ -110,10 +110,41 @@ try {
   await page.keyboard.press('Escape')
   await dialog.waitFor({ state: 'hidden' })
 
+  // A small browser window or page zoom may leave no room beside the anchor.
+  // Keep the navigation visible and usable even when the explanation scrolls.
+  await page.setViewportSize({ width: 390, height: 182 })
+  await page.addStyleTag({ content: 'html { font-size: 170%; }' })
+  await launch.focus()
+  await page.keyboard.press('Enter')
+  await dialog.getByRole('heading', { name: 'School earnings' }).waitFor()
+  const instructions = dialog.getByRole('region', { name: 'Tour instructions' })
+  await instructions.focus()
+  await page.keyboard.press('End')
+  await page.waitForFunction(() => document.querySelector('.pd-money-tour-copy').scrollTop > 0)
+  for (const [index, [name]] of steps.entries()) {
+    await dialog.getByRole('heading', { name }).waitFor()
+    const geometry = await dialog.evaluate(el => {
+      const rect = el.querySelector('.pd-money-tour-card').getBoundingClientRect()
+      const ring = el.querySelector('.pd-money-tour-ring')
+      const rim = ring.getBoundingClientRect()
+      const separated = ring.hidden || rect.top >= rim.bottom || rect.bottom <= rim.top
+      const controls = [...el.querySelectorAll('button')].map(button => {
+        const box = button.getBoundingClientRect()
+        const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+        return box.top >= rect.top && box.bottom <= rect.bottom && box.bottom <= innerHeight && button.contains(hit)
+      })
+      return { separated, controls }
+    })
+    assert.equal(geometry.separated, true, 'a tight viewport never covers a highlighted control')
+    assert.ok(geometry.controls.every(Boolean), 'all tour buttons stay visible and tappable in a very short viewport')
+    await dialog.getByRole('button', { name: index === steps.length - 1 ? 'Done' : 'Next', exact: true }).tap()
+  }
+  await dialog.waitFor({ state: 'hidden' })
+  await page.setViewportSize({ width: 390, height: 844 })
   await page.getByRole('button', { name: 'Lock parent controls' }).tap()
   await page.getByLabel('Parent password').waitFor()
   assert.equal(await launch.count(), 0, 'locked accounts never see the parent tour')
-  console.log('PASS: mobile Money tour, live anchors, Back and Next, keyboard and focus, optional invitation and no wallet writes')
+  console.log('PASS: Money tour on mobile and a short zoomed screen, live anchors, instructions and buttons, keyboard focus, no wallet writes')
 } finally {
   await browser.close()
 }
