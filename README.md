@@ -74,6 +74,22 @@ Home Base coordinates teacher-guided blocks and the assigned adult's time
 around the household calendar. Scholar supplies learning content and the
 curriculum record; neither needs to duplicate the other's schedule.
 
+### Product goal: learning path milestones and earned suits
+
+Keep Home Scholar's existing learning path. Milestones along it can unlock
+cosmetic Buddy suits as a visible achievement, with a celebratory reveal
+when the learner reaches the verified milestone. Scholar owns learning
+progress and the milestone; it exposes the earned achievement through the
+authorized Home Base connection. Home Base owns the child's shared Buddy
+avatar, wardrobe and equipped suit. Scholar does not need a separate avatar
+to wear it.
+
+Earn a suit, rather than buy it. Progress toward a suit can use a visual
+puzzle or milestone trail, not a third currency. Preserve existing money
+rewards and family stars independently. A replay, refresh or duplicate event
+must not grant the same suit twice, change the money balance or cost stars.
+Only verified completion counts toward the corresponding achievement.
+
 The [lesson API](docs/LESSON_API.md) implements the first read-only slice.
 Home Base can read a linked child’s saved day for My Day and request hints from Sidney. [Connection details](docs/LESSON_API.md#my-day-and-guided-practice) cover the separate grants and their limits.
 
