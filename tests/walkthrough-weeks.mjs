@@ -9,6 +9,7 @@
 // SCREENSHOT_DIR keeps the pictures. Ten days take about an hour; with
 // SKIP=checkups,math-facts the steps of those courses are ticked, not played,
 // and FROM=6 ticks the days before day 6.
+import { reviewReport } from './fixtures/plan-review.mjs'
 import { createRequire } from 'node:module'
 import { readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -108,6 +109,8 @@ try {
           await sheet.getByRole('button', { name: 'Save my book' }).tap()
           await sheet.waitFor({ state: 'detached' }).catch(async () => { await w.snap('log saved'); await sheet.getByRole('button', { name: 'Close' }).tap().catch(() => {}) })
         } else await page.getByRole('button', { name: 'I did it' }).first().tap()
+        await row.getByText('Waiting for a parent').waitFor()
+        await reviewReport(page)
       } else {
         const content = JSON.parse(readFileSync(new URL(`../public/content/${step.slug}/lesson_${String(step.lesson).padStart(2, '0')}.json`, import.meta.url), 'utf8'))
         await start()

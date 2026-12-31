@@ -34,10 +34,12 @@ export async function firstWeeks(days = 10, monday = '2027-01-04') {
       // Noon in Texas; five school days, then the weekend off.
       clock = RealDate.parse(`${monday}T18:00:00Z`) + (Math.floor(i / 5) * 7 + (i % 5)) * 864e5
       const id = 'example-learner'
-      const { data: steps } = await planRpc('daily_plan', { p_profile_id: id })
+      const { data: steps } = await planRpc('daily_plan_with_review', { p_profile_id: id })
       out.push({ schoolDay: i + 1, date: steps[0].school_day, steps: steps.map(s => ({ slug: s.slug, lesson: s.lesson_number, type: s.lesson_type, title: s.title, label: s.label, kind: s.kind, paid: s.paid })) })
       for (const s of steps) {
-        const { error } = await planRpc('finish_daily_step', { p_profile_id: id, p_day: s.school_day, p_slot: s.slot, p_lesson_id: s.lesson_id }, async kind => (kind ? { data: [{ cents: 0 }] } : { earnedToday: 0 }))
+        const { error } = s.kind === 'offline'
+          ? await planRpc('review_offline_step', { p_profile_id: id, p_step_id: s.step_id, p_revision: s.revision, p_decision: 'approve' })
+          : await planRpc('finish_daily_step', { p_profile_id: id, p_day: s.school_day, p_slot: s.slot, p_lesson_id: s.lesson_id }, async kind => (kind ? { data: [{ cents: 0 }] } : { earnedToday: 0 }))
         if (error) throw new Error(`day ${i + 1} ${s.title}: ${error.message}`)
       }
     }

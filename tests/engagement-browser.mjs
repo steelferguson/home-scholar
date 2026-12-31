@@ -6,6 +6,7 @@
 // Screenshots at phone and tablet sizes go to SCREENSHOT_DIR.
 // Usage: node tests/profiles-serve.mjs & node tests/engagement-browser.mjs [/abs/path/package.json with playwright]
 // BASE_URL overrides http://127.0.0.1:5191.
+import { reviewReport } from './fixtures/plan-review.mjs'
 import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
 const require = createRequire(process.argv[2] || import.meta.url)
@@ -86,8 +87,16 @@ try {
   await sheet.getByLabel(/One sentence about it/).fill('Roz the robot learns to talk to the animals.')
   await both('eng-reading-log', { full: false })
   const doneBefore = await page.getByTestId('plan-progress').innerText()
+  await page.evaluate(() => localStorage.setItem('fixture:fail-plan-report', '1'))
   await sheet.getByRole('button', { name: 'Save my book' }).click()
   await sheet.waitFor({ state: 'detached' })
+  await page.getByText('Couldn’t confirm your report. Try again.').waitFor()
+  assert.equal(await page.getByTestId('plan-progress').innerText(), doneBefore)
+  await page.evaluate(() => localStorage.removeItem('fixture:fail-plan-report'))
+  await page.getByRole('button', { name: 'Send again' }).click()
+  await page.getByText('Waiting for a parent').waitFor()
+  assert.equal(await page.getByTestId('plan-progress').innerText(), doneBefore)
+  await reviewReport(page)
   await page.getByText(doneBefore.replace(/^3/, '4')).waitFor()
   await page.getByTestId('quest-card').getByRole('button').first().click()
   assert.match(await page.getByTestId('quest-books').innerText(), new RegExp(`${Math.min(3, booksBefore + 1)}/3`), 'the log counts toward the quest')
@@ -169,7 +178,7 @@ try {
   assert.equal(await page.getByTestId('streak-bar').count(), 0)
   assert.equal(await page.getByTestId('quest-card').count(), 0)
   assert.deepEqual(errors, [])
-  console.log('PASS: streak and folded quest above the plan with Start on the first screen, notes from Mom and Dad, reading log from the plan card completes the step and counts toward the quest, My books, path streak pill, quest complete badge, reading log in the review queue, fluency check timed, scored and saved, fail-soft without the SQL; no page errors')
+  console.log('PASS: streak and folded quest above the plan with Start on the first screen, notes from Mom and Dad, reading log from the plan card waits for approval and counts toward the quest, My books, path streak pill, quest complete badge, reading log in the review queue, fluency check timed, scored and saved, fail-soft without the SQL; no page errors')
 } catch (error) {
   const page = browser.contexts()[0]?.pages()[0]
   if (page) console.log('AT FAILURE:', page.url(), '| headings:', (await page.locator('h1, h2').allInnerTexts().catch(() => [])).join(' | '), '| alerts:', (await page.getByRole('alert').allInnerTexts().catch(() => [])).join(' | '), '| page errors:', errors.join(' || '))

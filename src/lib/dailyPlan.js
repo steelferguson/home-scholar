@@ -93,22 +93,26 @@ export function weekdayRotation(slot, courses = []) {
   return days.some(([, slug]) => slug) ? days.map(([d, slug]) => `${WEEKDAY_NAMES[d - 1]} ${name(slug)}`).join(', ') : ''
 }
 
+// An offline report releases the next lesson, but only a parent's approval
+// counts as completion. Older plans have no review state.
+export const waitingForParent = step => step.kind === 'offline' && !step.completed && !step.skipped && step.review_state === 'pending'
+
 // Steps that count today: skipped steps are shown but do not count. `next` is
 // the step to do now; a free step (config.free on its slot: any time today)
 // is only next when nothing else is left (`onlyFree`).
 export function planState(steps = []) {
   const counted = steps.filter(step => !step.skipped)
   const done = counted.filter(step => step.completed).length
-  const open = counted.filter(step => !step.completed)
+  const open = counted.filter(step => !step.completed && !waitingForParent(step))
   const next = open.find(step => !step.free) || open[0] || null
   const anyOrder = steps.some(step => step.any_order)
-  return { total: counted.length, done, next, anyOrder, onlyFree: open.length > 0 && done > 0 && open.every(step => step.free), complete: counted.length > 0 && done === counted.length }
+  return { total: counted.length, done, next, anyOrder, onlyFree: open.length > 0 && done > 0 && !counted.some(waitingForParent) && open.every(step => step.free), complete: counted.length > 0 && done === counted.length }
 }
 
 // Can the child start this step now? In order: only the next one, and any
 // free step. Same rule as finish_daily_step().
 export function canStart(step, state) {
-  if (!step || step.completed || step.skipped) return false
+  if (!step || step.completed || step.skipped || waitingForParent(step)) return false
   return state.anyOrder || step.free === true || step === state.next || Boolean(state.next && step.slot === state.next.slot)
 }
 

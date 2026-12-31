@@ -7,6 +7,7 @@
 // megapixel JPEG, stored sideways with an EXIF note, as an iPad does.
 // Usage: PORT=5191 node tests/profiles-serve.mjs & node tests/paper-photos-browser.mjs [/abs/path/package.json with playwright]
 // PORT or BASE_URL picks the server; screenshots go to SCREENSHOT_DIR.
+import { reviewReport } from './fixtures/plan-review.mjs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import assert from 'node:assert/strict'
@@ -89,6 +90,14 @@ try {
   await chooser.setFiles(photo)
   await sheet.getByRole('button', { name: 'Use this picture' }).click()
   await sheet.getByRole('button', { name: 'Send it, I’m done!' }).click()
+  await card.getByText('Waiting for a parent').waitFor()
+  assert.equal(await page.getByTestId('plan-progress').innerText(), '6 of 7 done')
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('fixture:work_items') || '[]')[0]?.photos?.length === 1)
+  await reviewReport(page, 'correction')
+  await card.getByRole('button', { name: 'Add a picture' }).waitFor()
+  await card.getByRole('button', { name: 'Send again' }).click()
+  await card.getByText('Waiting for a parent').waitFor()
+  await reviewReport(page)
   await page.getByText('7 of 7 done').waitFor()
   await card.getByText('Picture added').waitFor()
   await page.waitForFunction(() => JSON.parse(localStorage.getItem('fixture:work_items') || '[]')[0]?.photos?.length === 1)
@@ -335,6 +344,9 @@ try {
   await page.waitForTimeout(200)
   assert.equal(await page.getByRole('button', { name: 'Add a picture' }).count(), 0)
   await card.getByRole('button', { name: 'I did it' }).click()
+  await card.getByText('Waiting for a parent').waitFor()
+  assert.equal(await page.getByTestId('plan-progress').innerText(), '6 of 7 done')
+  await reviewReport(page)
   await page.getByText('7 of 7 done').waitFor()
   await page.evaluate(() => localStorage.setItem('fixture:grade2', '1'))
   await toCheck()

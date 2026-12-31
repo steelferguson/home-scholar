@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { loadOfflineReview } from './offlineReview.js'
 import { loadSkillMap } from '../../../lib/skillMap'
 import { currentWeekStart, shiftWeek, shapeReport } from '../../../lib/report'
 import { chicagoDate } from '../../../lib/engagement'
@@ -37,7 +38,8 @@ export async function loadToday(client, children) {
     }),
     Promise.all(children.map(async ({ child, planned }) => {
       const none = { status: 'ready', data: null }
-      const [runs, week, lastWeek, checks, screen, engagement, facts, template] = await Promise.all([
+      const [offline, runs, week, lastWeek, checks, screen, engagement, facts, template] = await Promise.all([
+        part(() => loadOfflineReview(client, child.id)),
         part(() => rpc(client, 'checkpoint_runs_for', child.id)),
         ...(planned ? [
           report(child.id, start), report(child.id, shiftWeek(start, -1)),
@@ -48,7 +50,7 @@ export async function loadToday(client, children) {
           part(() => rpc(client, 'skill_progress_for', child.id)), part(() => rpc(client, 'plan_template', child.id)),
         ] : [none, none, none, none, null, none, none]),
       ])
-      return { child, planned, runs, week, lastWeek, checks, screen, engagement, facts, template }
+      return { child, planned, offline, runs, week, lastWeek, checks, screen, engagement, facts, template }
     })),
   ])
   const parts = [review, ...rows.flatMap(r => [r.runs, r.week, r.lastWeek, r.checks])]

@@ -10,6 +10,16 @@ Run once means the script is not safe to run again (it creates tables or
 policies without `IF NOT EXISTS`, or, for `daily_plan.sql`, it would undo a
 later script). Everything else is safe to re-run.
 
+### Incremental rollout of offline review
+
+For a site already through `setup_buddy_suits.sql`, run
+`node scripts/offline-review-upgrade.mjs` from the repo root. Apply its SQL
+output as one transaction before deploying the new app. This includes only
+the new columns, changed functions and review setup. Existing completions,
+grants and earnings are preserved. Older apps must refresh to report new
+offline work. After replaying earlier plan, grant or ledger scripts, reapply
+the upgrade last.
+
 ## Ordering traps
 
 - **`daily_plan.sql` is never run again after `daily_plan_v2.sql`.** v2
@@ -212,6 +222,7 @@ content first, so every `content_url` the seeds add already loads.
 49. `setup_family_ledger.sql` - parent-assigned money and stars, and explicitly approved Home Base wallet history
 50. `seed_handwriting.sql` - optional Handwriting course. Update `setup_lesson_types.sql` first.
 51. `setup_buddy_suits.sql` - optional path milestones, new grants only
+52. `setup_offline_review.sql` - after the updated lesson agent and family ledger scripts, protect offline work and parent sign-off
 
 ## B. A fresh database
 
@@ -284,6 +295,7 @@ content first, so every `content_url` the seeds add already loads.
 67. `setup_family_ledger.sql`
 68. `seed_handwriting.sql` - optional Handwriting course. Update `setup_lesson_types.sql` first.
 69. `setup_buddy_suits.sql`
+70. `setup_offline_review.sql`
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.

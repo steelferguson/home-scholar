@@ -33,6 +33,8 @@ try {
     localStorage.setItem('fixture:report', 'live')
     localStorage.setItem('fixture:plan:rush:' + day, JSON.stringify([
       { school_day: day, slot: 1, kind: 'course_lesson', label: 'Reading', title: 'Fox', paid: false, completed: true, cents: 0 },
+      { school_day: day, slot: 2, kind: 'offline', label: 'Math', title: 'Sums', review_state: 'pending', note: 'Private' },
+      { school_day: day, slot: 3, kind: 'offline', label: 'Art', title: 'Paint', review_state: 'correction', note: 'Private' },
     ]))
   }, today)
   await popup.reload()
@@ -46,7 +48,11 @@ try {
   await send.tap()
   await parent.waitForFunction(() => window.received.length > 0)
   assert.deepEqual(await parent.evaluate(() => window.received), [{
-    type: 'home-scholar:day', day: today, name: 'Rush', steps: [{ label: 'Reading', title: 'Fox', status: 'done' }],
+    type: 'home-scholar:day', day: today, name: 'Rush', steps: [
+      { label: 'Reading', title: 'Fox', status: 'done' },
+      { label: 'Math', title: 'Sums', status: 'todo', review: 'pending' },
+      { label: 'Art', title: 'Paint', status: 'todo', review: 'correction' },
+    ],
   }])
   assert.equal(popup.isClosed(), false)
   await Promise.all([

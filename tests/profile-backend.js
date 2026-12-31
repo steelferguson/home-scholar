@@ -25,7 +25,7 @@ if (stranger) courses.push(
   { id: 'spanish-easy', slug: 'spanish-easy', title: 'Easy Spanish', audience: 'kids' })
 const freeCourseIds = courses.filter(c => FREE_SLUGS.includes(c.slug)).map(c => c.id)
 const freeLesson = id => lessons.some(l => l.id === id && freeCourseIds.includes(l.course_id))
-const FAMILY_ONLY_RPCS = ['award_wallet', 'child_word_taps', 'daily_plan', 'finish_daily_step', 'plan_template', 'save_plan_template', 'set_plan_any_order', 'skip_plan_step', 'rebuild_today_plan']
+const FAMILY_ONLY_RPCS = ['award_wallet', 'child_word_taps', 'daily_plan', 'daily_plan_with_review', 'offline_review_queue', 'report_offline_step', 'review_offline_step', 'finish_daily_step', 'plan_template', 'save_plan_template', 'set_plan_any_order', 'skip_plan_step', 'rebuild_today_plan']
 // Every table and rpc touched since localStorage was cleared, so a test can
 // prove a screen never loaded one (fixture:touched).
 const touch = name => {
@@ -95,6 +95,7 @@ export const supabase = {
       return { data: repeat ? -1 : 0 }
     }
     if (stranger && FAMILY_ONLY_RPCS.includes(name)) return { error: { message: 'not available' } }
+    if (name === 'review_offline_step' && !passwordConfirmed) return { error: { code: '42501' } }
     if (stranger && name === 'wallet_summary') return { data: [] }
     const key = 'fixture:wallet_entries'
     const rows = JSON.parse(localStorage.getItem(key) || '[]')

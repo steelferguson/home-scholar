@@ -6,6 +6,7 @@ import { isoWeekday } from '../../../lib/engagement'
 import { MissingNote } from '../report/Common'
 import { appTime, needsYou, questParts, todayPlan } from './needs'
 import { sectionPath } from './sections'
+import OfflineReview from './OfflineReview.jsx'
 import HomeBase from './HomeBase'
 import ConnectHomeBase from './ConnectHomeBase'
 import { HOME_BASE } from './planTransfer'
@@ -35,14 +36,16 @@ export default function TodayView({ client, children, planned, chosen }) {
       <button type="button" className="pd-textbutton" disabled={busy} onClick={refresh}>{busy ? 'Updating…' : 'Refresh'}</button></p>
     {error && <p role="alert" className="pd-note">Could not update just now. This is from {clockTime(data.at)}.</p>}
     {connecting ? <ConnectHomeBase children={children} /> : sharing && <HomeBase rows={plannedRows} today={data.today} />}
-    <NeedsYou items={items} failed={data.failed} onRetry={refresh} />
+    {rows.map(r => <OfflineReview key={r.child.id} client={client} child={r.child} queue={r.offline} today={data.today} refresh={refresh} />)}
+    <NeedsYou items={items} failed={data.failed} onRetry={refresh} offline={rows.some(r => r.offline.status !== 'ready' || r.offline.data.some(item => item.review_state !== 'open'))} />
     {plannedRows.map(r => <PlannedChild key={r.child.id} row={r} today={data.today} wallet={wallet} onRetry={refresh} />)}
     {rows.some(r => !r.planned) && <div className="pd-free">{rows.filter(r => !r.planned).map(r => <FreeChild key={r.child.id} child={r.child} wallet={wallet} />)}</div>}
     {!sharing && <a className="pd-button pd-home-link" href={`${HOME_BASE}/app/school`} rel="noreferrer">Open Home Base</a>}
   </div>
 }
 
-function NeedsYou({ items, failed, onRetry }) {
+function NeedsYou({ items, failed, onRetry, offline }) {
+  if (offline && !failed && !items.length) return null
   return <section className="pd-card pd-needs" aria-labelledby="needs-heading" data-testid="needs-you">
     <h2 id="needs-heading">Needs you</h2>
     {items.length > 0 && <ul>{items.map(item => <li key={item.id} data-testid={`need-${item.id}`}>

@@ -55,6 +55,27 @@ child returns from Home Base. Home Base owns scheduling around real family
 events, activities, specials and breaks, not the curriculum; Sidney may help
 with the child's current approved assignment.
 
+### Offline work in today's plan
+
+A child reports a finished offline assignment in Scholar. **Waiting for a
+parent** lets the child keep learning without counting that assignment as
+finished. In **Parent → Today**, check the work together. Approve it, send
+it back for correction or record completion directly. Each decision prompts
+for the parent password. The server requires a password sign-in within the
+last minute on the family account. Private notes stay with the decision and
+are never sent to the child, Home Base or Sidney.
+
+Reports survive skipping, rebuilding and the end of the day. A child can
+resubmit a correction today. For older reports, check the work together and
+record completion from the parent queue. Only the first approval can award
+the assigned earnings or stars. The queue updates on focus, on refresh and
+once a minute while open. It does not send a phone notification.
+
+Home Base can display status via a linked sync or a new snapshot. Reporting
+from Buddy itself is still planned. Existing lesson grants remain read-only.
+Install the [database update](scripts/README.md#incremental-rollout-of-offline-review)
+before releasing the app.
+
 ### Product goal: whole-curriculum progress, including teacher-guided work
 
 The curriculum record should include assigned, covered and completed

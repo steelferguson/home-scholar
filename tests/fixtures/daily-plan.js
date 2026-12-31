@@ -111,6 +111,7 @@ function build(id, day, kept) {
       if (slot.config.once === true && lessonDone(id, lesson)) continue
     } else if (slot.kind !== 'offline' || !slot.config.title?.trim()) continue
     const step = {
+      step_id: crypto.randomUUID(), revision: 0, review_state: 'open',
       school_day: day, slot: Math.max(0, ...steps.map(s => s.slot)) + 1, kind: slot.kind,
       label: slot.label?.trim() || course?.title || 'Off screen', lesson_id: lesson?.id || null,
       slug: course?.slug || null, course_title: course?.title || null, lesson_number: lesson?.lesson_number ?? null,
@@ -129,7 +130,17 @@ function build(id, day, kept) {
 function today(id) {
   const day = chicagoDate()
   const stored = read(dayKey(id, day), null)
-  if (stored?.length && stored.every(step => step && typeof step === 'object' && step.slot)) return stored
+  if (stored?.length && stored.every(step => step && typeof step === 'object' && step.slot)) {
+    if (stored.some(step => !step.step_id)) {
+      for (const step of stored) {
+        step.step_id ??= crypto.randomUUID()
+        step.review_state ??= 'open'
+        step.revision ??= 0
+      }
+      write(dayKey(id, day), stored)
+    }
+    return stored
+  }
   const steps = build(id, day, [])
   ;(stored || []).forEach((receipt, i) => { if (steps[i]) Object.assign(steps[i], { completed: true, cents: typeof receipt === 'number' ? receipt : receipt?.cents || 0 }) })
   if (steps.length) write(dayKey(id, day), steps)
@@ -142,20 +153,68 @@ const isFree = (id, step) => {
   const own = same.find(slot => slot.pos === step.template_position)
   return own ? own.config?.free === true : same.some(slot => slot.config?.free === true)
 }
-const rows = id => today(id).map(step => { const copy = { ...step, any_order: anyOrder(id), form: step.form ?? null, free: isFree(id, step) }; delete copy.template_position; delete copy.completed_at; return copy })
+const rows = (id, withReview) => today(id).map(step => {
+  const copy = { ...step, any_order: anyOrder(id), form: step.form ?? null, free: isFree(id, step) }
+  delete copy.template_position
+  delete copy.completed_at
+  delete copy.reported_at
+  if (!withReview) {
+    delete copy.step_id
+    delete copy.review_state
+    delete copy.revision
+  }
+  return copy
+})
+const blocked = (id, steps, step) => !anyOrder(id) && !isFree(id, step) && steps.some(s =>
+  s.slot < step.slot && !s.completed && !s.skipped && s.review_state !== 'pending' && !isFree(id, s))
 
 // Returns { data } or { error } like supabase.rpc, or undefined when not a plan RPC.
 export async function planRpc(name, args, award) {
   const id = args.p_profile_id
   const fail = message => ({ error: { message } })
-  if (name === 'daily_plan') return { data: rows(id) }
+  if (name === 'daily_plan' || name === 'daily_plan_with_review') return { data: rows(id, name === 'daily_plan_with_review') }
+  if (name === 'offline_review_queue') {
+    const data = allSteps(id).filter(s => s.kind === 'offline' && !s.skipped && !s.completed
+      && (s.day === chicagoDate() || ['pending', 'correction'].includes(s.review_state)))
+      .map(({ step_id, school_day, slot, label, title, review_state, reported_at, revision }) =>
+        ({ step_id, school_day, slot, label, title, review_state, reported_at, revision }))
+      .sort((a, b) => (b.review_state === 'pending') - (a.review_state === 'pending') || a.school_day.localeCompare(b.school_day) || a.slot - b.slot)
+    return { data }
+  }
+  if (name === 'report_offline_step' || name === 'review_offline_step') {
+    const report = name === 'report_offline_step'
+    const target = allSteps(id).find(s => s.step_id === args.p_step_id && s.kind === 'offline' && !s.skipped)
+    if (!target || (target.day !== chicagoDate() && (report || target.review_state === 'open'))) return fail('Refresh the assignment')
+    const key = dayKey(id, target.day)
+    const steps = read(key, [])
+    const step = steps.find(s => s.step_id === args.p_step_id)
+    if (report && localStorage.getItem('fixture:fail-plan-report')) return fail('offline')
+    if (!report && (!['approve', 'correction'].includes(args.p_decision) || args.p_note?.length > 500)) return fail('Invalid review')
+    const next = report ? 'pending' : args.p_decision === 'approve' ? 'approved' : 'correction'
+    const evidenceKey = 'fixture:review:' + step.step_id
+    const note = args.p_note?.trim() || null
+    if (step.review_state === next && step.revision - 1 === args.p_revision && (report || read(evidenceKey, null) === note)) return { data: next }
+    if (step.completed || step.revision !== args.p_revision) return fail('Refresh the assignment')
+    if (report) {
+      if (!['open', 'correction'].includes(step.review_state) || blocked(id, steps, step)) return fail('Open the next step')
+      step.reported_at = new Date().toISOString()
+    } else {
+      if (next === 'correction' && step.review_state !== 'pending') return fail('Refresh the assignment')
+      if (next === 'approved') Object.assign(step, { completed: true, completed_at: new Date().toISOString() })
+      write(evidenceKey, note)
+    }
+    step.review_state = next
+    step.revision++
+    write(key, steps)
+    return { data: next }
+  }
   if (name === 'finish_daily_step') {
     if (localStorage.getItem('fixture:fail-plan-finish')) return fail('offline')
     const steps = today(id)
     const step = steps.find(s => s.school_day === args.p_day && s.slot === args.p_slot && (s.lesson_id ?? null) === (args.p_lesson_id ?? null))
-    if (!step) return fail('Open the next step')
+    if (!step || (step.kind === 'offline' && !step.completed)) return fail('Open the next step')
     if (step.skipped) return fail('Skipped today')
-    if (!step.completed && !anyOrder(id) && !isFree(id, step) && steps.some(s => s.slot < step.slot && !s.completed && !s.skipped && !isFree(id, s))) return fail('Open the next step')
+    if (!step.completed && blocked(id, steps, step)) return fail('Open the next step')
     if (step.completed) return { data: [{ cents: step.cents, earned_today: 0, cap: 50, kind: step.paid ? 'practice' : 'unpaid' }] }
     let receipt
     if (step.paid) receipt = (await award(step.lesson_type === 'math_practice' ? 'practice' : 'lesson')).data[0]
@@ -174,14 +233,15 @@ export async function planRpc(name, args, award) {
   if (name === 'set_plan_any_order') { write(settingsKey(id), { ...read(settingsKey(id), {}), any_order: Boolean(args.p_any_order) }); return { data: Boolean(args.p_any_order) } }
   if (name === 'skip_plan_step') {
     const steps = today(id)
-    const targets = steps.filter(s => !s.completed && (args.p_slot == null || s.slot === args.p_slot))
+    const targets = steps.filter(s => !s.completed && !['pending', 'correction'].includes(s.review_state)
+      && (args.p_slot == null || s.slot === args.p_slot))
     if (args.p_slot != null && !targets.length) return fail('That step is finished or not in today’s plan')
     targets.forEach(s => { s.skipped = args.p_skipped ?? true })
     save(id, steps)
     return { data: targets.length }
   }
   if (name === 'rebuild_today_plan') {
-    const kept = today(id).filter(s => s.completed || s.skipped)
+    const kept = today(id).filter(s => s.completed || s.skipped || ['pending', 'correction'].includes(s.review_state))
     const steps = build(id, chicagoDate(), kept)
     steps.sort((a, b) => (a.template_position ?? 0) - (b.template_position ?? 0) || a.slot - b.slot).forEach((s, i) => { s.slot = i + 1 })
     save(id, steps)

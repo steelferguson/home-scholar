@@ -5,6 +5,7 @@
 // tablet sizes go to SCREENSHOT_DIR.
 // Usage: node tests/profiles-serve.mjs & node tests/plan-browser.mjs [/abs/path/package.json with playwright]
 // BASE_URL overrides http://127.0.0.1:5191.
+import { reviewReport } from './fixtures/plan-review.mjs'
 import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
 const require = createRequire(process.argv[2] || import.meta.url)
@@ -87,6 +88,18 @@ try {
   assert.equal(await page.getByRole('button', { name: 'I did it' }).count(), 2)
   assert.equal(await page.getByRole('button', { name: 'Log my book' }).count(), 1, 'the reading card opens the reading log (tests/engagement-browser.mjs)')
   await page.getByRole('button', { name: 'I did it' }).first().click()
+  await page.getByText('Waiting for a parent').waitFor({ timeout: 5000 })
+  assert.equal(await page.getByTestId('plan-progress').innerText(), '3 of 7 done')
+  await page.reload()
+  await page.getByText('Waiting for a parent').waitFor()
+  assert.equal(await page.getByRole('button', { name: 'I did it' }).count(), 1)
+  await reviewReport(page, 'correction')
+  await page.getByText(/Check with a parent/).waitFor()
+  assert.equal(await page.getByText('Private parent note').count(), 0)
+  await page.getByRole('button', { name: 'Send again' }).click()
+  await page.getByText('Waiting for a parent').waitFor()
+  assert.equal(await page.getByTestId('plan-progress').innerText(), '3 of 7 done')
+  await reviewReport(page)
   await page.getByText('4 of 7 done').waitFor()
   assert.match(await page.getByRole('link', { name: 'Start' }).getAttribute('href'), /spanish-kids-1\/lesson\/1$/, 'a card was ticked before the Spanish step: any order')
   await page.goto(`${base}/course/spanish-kids-1/lesson/1`)

@@ -183,7 +183,8 @@ try {
 
   // Nothing on a public screen loaded the wallet or a plan.
   const touched = await page.evaluate(() => JSON.parse(localStorage.getItem('fixture:touched') || '[]'))
-  for (const name of ['wallet_entries', 'rpc:wallet_summary', 'rpc:award_wallet', 'rpc:daily_plan', 'rpc:plan_template', 'work_items',
+  for (const name of ['wallet_entries', 'rpc:wallet_summary', 'rpc:award_wallet', 'rpc:daily_plan', 'rpc:plan_template',
+    'rpc:daily_plan_with_review', 'rpc:offline_review_queue', 'rpc:review_offline_step', 'rpc:report_offline_step', 'work_items',
     'rpc:child_word_taps', 'rpc:child_settings_get', 'rpc:child_week_report', 'rpc:child_records', 'rpc:child_screen_time_today',
     'rpc:checkpoint_runs_for', 'rpc:fluency_checks_for', 'rpc:child_engagement'])
     assert.ok(!touched.includes(name), `public account loaded ${name}: ${touched.join(', ')}`)
@@ -369,7 +370,7 @@ try {
   await page.getByTestId('earned').waitFor()
   assert.equal(await page.getByTestId('earned').innerText(), '+10¢ 💵')
   const familyTouched = await page.evaluate(() => JSON.parse(localStorage.getItem('fixture:touched') || '[]'))
-  assert.ok(familyTouched.includes('rpc:wallet_summary') && familyTouched.includes('rpc:daily_plan'), 'the family still loads its wallet and plan')
+  assert.ok(familyTouched.includes('rpc:wallet_summary') && familyTouched.includes('rpc:daily_plan_with_review'), 'the family still loads its wallet and plan')
 
   for (const [path, heading] of [['/privacy.html', 'Privacy Policy'], ['/support.html', 'Help']]) {
     await page.goto(`${base}${path}`)
