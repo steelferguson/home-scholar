@@ -53,6 +53,25 @@ child returns from Home Base. Home Base owns scheduling around real family
 events, activities, specials and breaks, not the curriculum; Sidney may help
 with the child's current approved assignment.
 
+### Product goal: whole-curriculum progress, including teacher-guided work
+
+The curriculum record should include assigned, covered and completed
+learning beyond the tablet, such as worksheets, independent book reading,
+oral retelling, and parent-guided math or other instruction. Parents should
+be able to record completion of a planned offline activity through a simple
+form or the authorized Home Base workflow, with the activity, subject or
+learning goal, completion status, date, optional notes and checker identity.
+Keep parent-confirmed evidence distinct from auto-recorded Scholar lesson
+results and from mastery. Support stable linked activity identifiers so that
+the daily and longitudinal parent views reconcile rather than create two
+completions. Expose the approved curriculum and progress context to authorized
+family integrations; preserve the existing read-only lesson endpoint and
+require separate parent-authorized writes for manual learning records.
+
+Home Base coordinates teacher-guided blocks and the assigned adult's time
+around the household calendar. Scholar supplies learning content and the
+curriculum record; neither needs to duplicate the other's schedule.
+
 The [lesson API](docs/LESSON_API.md) implements the first read-only slice.
 Home Base can read a linked child’s saved day for My Day and request hints from Sidney. [Connection details](docs/LESSON_API.md#my-day-and-guided-practice) cover the separate grants and their limits.
 
