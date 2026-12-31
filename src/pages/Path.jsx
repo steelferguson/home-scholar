@@ -12,6 +12,7 @@ import {
 import AppHeader from '../components/AppHeader'
 import LoadState from '../components/LoadState'
 import EngagementStrip from '../components/kid/EngagementStrip'
+import PathAward from '../components/kid/PathAward'
 import { supabase } from '../supabaseClient'
 
 // The kid path (SECOND_GRADE_PLAN.md 6.2): one winding path of skill nodes per
@@ -114,6 +115,7 @@ export default function Path({ user }) {
     <AppHeader user={user} backTo="/" backLabel={planned ? 'Today’s plan' : 'My courses'} />
     <main className="path-main">
       <div className="flex items-center justify-between gap-3 flex-wrap"><h1 className="path-title">My path</h1>{planned && <EngagementStrip client={supabase} profile={active} compact />}</div>
+      {active?.role === 'child' && isFamily && <PathAward key={active.id} id={active.id} />}
       {skills.loading || skills.error ? <LoadState loading={skills.loading} message={skills.loading ? 'Loading your path…' : 'Couldn’t load your path.'} onRetry={skills.retry} />
         : subjects.length === 0 ? <section className="state-card"><h2>Your path is on its way</h2><p>Ask a grown-up to add your lessons.</p></section>
         : <>
@@ -266,7 +268,7 @@ function SkillSheet({ skill, data, today, available, lessonFor, done, planned, o
         {status === 'practicing' && <div className="path-meter" role="progressbar" aria-label="Toward mastery" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
           <span style={{ width: `${Math.max(6, progress * 100)}%` }} />
         </div>}
-        <div className="path-lessons">{lessons.map(lesson => <Link key={lesson.id} to={href(lesson)} className={`path-lesson is-${lesson.role}`}>
+        <div className="path-lessons">{lessons.map(lesson => <Link key={lesson.id} to={href(lesson)} state={{ fromPath: true }} className={`path-lesson is-${lesson.role}`}>
           <span className="path-lesson-icon" aria-hidden="true">{lesson.role === 'concept' ? '💡' : done(lesson.id) ? '🔁' : '🎯'}</span>
           <span className="path-lesson-text"><span className="path-lesson-kind">{lesson.role === 'concept' ? 'Learn' : 'Practice'}</span>{lesson.title}</span>
           <span className="path-lesson-go" aria-hidden="true">›</span>

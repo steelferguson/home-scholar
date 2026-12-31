@@ -80,25 +80,29 @@ try {
   const link = sheet.getByRole('link', { name: /Plus 10/ })
   assert.match(await link.getAttribute('href'), /\/course\/math-strategies\/lesson\/6\?from=path$/)
   await link.click()
-  await page.getByRole('button', { name: 'Start', exact: true }).click()
-  const answer = page.getByTestId('answer')
-  for (let i = 0; i < 30; i++) {
-    if (await page.getByRole('heading', { name: 'Set complete!' }).count()) break
-    await page.getByRole('button', { name: 'Check answer' }).waitFor()
-    const [a, op, b] = await answer.locator('xpath=..').locator('span').allInnerTexts()
-    const value = op === '+' ? Number(a) + Number(b) : Number(a) - Number(b)
-    for (const ch of String(value)) await page.getByRole('button', { name: ch, exact: true }).click()
-    await page.getByRole('button', { name: 'Check answer' }).click()
-    await page.getByText('Yes!').or(page.getByRole('heading', { name: 'Set complete!' })).first().waitFor()
-    await page.waitForTimeout(550)
+  async function playSet() {
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
+    const answer = page.getByTestId('answer')
+    for (let i = 0; i < 30; i++) {
+      if (await page.getByRole('heading', { name: 'Set complete!' }).count()) break
+      await page.getByRole('button', { name: 'Check answer' }).waitFor()
+      const [a, op, b] = await answer.locator('xpath=..').locator('span').allInnerTexts()
+      const value = op === '+' ? Number(a) + Number(b) : Number(a) - Number(b)
+      for (const ch of String(value)) await page.getByRole('button', { name: ch, exact: true }).click()
+      await page.getByRole('button', { name: 'Check answer' }).click()
+      await page.getByText('Yes!').or(page.getByRole('heading', { name: 'Set complete!' })).first().waitFor()
+      await page.waitForTimeout(550)
+    }
+    await page.getByRole('heading', { name: 'Set complete!' }).waitFor()
+    await page.getByRole('button', { name: 'Done' }).click()
   }
-  await page.getByRole('heading', { name: 'Set complete!' }).waitFor()
-  await page.getByRole('button', { name: 'Done' }).click()
+  await playSet()
   await page.getByRole('heading', { name: 'My path' }).waitFor()
   const stored = await page.evaluate(() => ({
     progress: JSON.parse(localStorage.getItem('fixture:skill_progress:rush') || '{}'),
     wallet: JSON.parse(localStorage.getItem('fixture:wallet_entries') || '[]'),
   }))
+  assert.equal(await page.locator('.path-award').count(), 0, 'extra practice is not a finish receipt')
   assert.equal(stored.progress['facts.strategy.plus10'].sessions.length, 2, 'the set reported the strategy skill')
   assert.ok(stored.progress['facts.add.within10'] || stored.progress['facts.add.within20'], 'and the facts skills')
   assert.deepEqual(stored.wallet, [], 'path practice pays nothing')
@@ -132,6 +136,29 @@ try {
   await page.locator('.path-node').first().waitFor()
   assert.equal(await page.locator('.path-node.is-locked').count(), 0)
   assert.equal(await label('Make ten'), 'Make ten: ready to start')
+  assert.deepEqual(errors, [])
+  await page.evaluate(async () => {
+    const { sampleProgress } = await import('/tests/fixtures/skills.js')
+    localStorage.setItem('fixture:skill_progress:zinc', JSON.stringify(sampleProgress()))
+    localStorage.setItem('fixture:course_assignments', JSON.stringify(['strategies', 'math'].map(course_id => ({ profile_id: 'zinc', course_id }))))
+    localStorage.setItem('fixture:skills', 'sample')
+    sessionStorage.clear()
+  })
+  await page.goto(base + '/')
+  await page.getByLabel('Switch profile').selectOption('zinc')
+  await page.goto(base + '/path')
+  await node('Plus 10').click()
+  await sheet.getByRole('link', { name: /Plus 10/ }).click()
+  await playSet()
+  await page.waitForURL(base + '/path')
+  await page.locator("dialog.path-reveal").getByText('You earned Comet Pilot!').filter({ visible: true }).waitFor()
+  await page.getByRole('dialog', { name: 'Buddy milestone' }).waitFor()
+  await both('suit', false)
+  await page.getByRole('button', { name: 'Back to my path' }).tap()
+  await page.reload()
+  await page.locator("aside").getByText('You earned Comet Pilot!').filter({ visible: true }).waitFor()
+  assert.equal(await page.locator('aside .path-award').count(), 1)
+  assert.equal(await page.locator('.path-reveal[open]').count(), 0)
   assert.deepEqual(errors, [])
   console.log('PASS: math and reading paths with mixed progress, next-up node, locked node sheet, concept-first lessons, path practice records skills without pay or plan changes, fail-soft without skill tables; no page errors')
 } catch (error) {

@@ -91,7 +91,9 @@ export async function checkLessonAgent(db, family, stranger, child, sibling) {
     SELECT $1, $2, id, 'completed', now() FROM lessons WHERE id = $3 OR
       (course_id = (SELECT id FROM courses WHERE slug = 'math-ideas') AND lesson_number = 50)`,
   [family, child, before.steps[0].lesson.id])
+  assert.deepEqual((await first("SELECT my_path_suits_v1($1) AS award", [sibling])).award.earned, [])
   await db.query('SELECT finish_free_choice($1,$2,gen_random_uuid())', [sibling, before.steps[1].lesson.id])
+  assert.deepEqual((await first("SELECT my_path_suits_v1($1) AS award", [sibling])).award.earned, ["comet"])
   const counts = () => first('SELECT (SELECT count(*) FROM child_daily_steps) AS steps, (SELECT count(*) FROM wallet_entries) AS awards')
   const initial = await counts()
   await db.exec("SET test.uid = ''; SET ROLE anon")

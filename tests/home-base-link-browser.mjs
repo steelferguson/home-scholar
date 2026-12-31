@@ -31,6 +31,9 @@ try {
   const choose = popup.getByRole('combobox', { name: 'Scholar student' })
   await choose.selectOption({ label: 'Rush' })
   await popup.getByRole('checkbox', { name: /Also share money and stars history/ }).check()
+  const suits = popup.getByRole('checkbox', { name: /Share earned Buddy suits/ })
+  assert.equal(await suits.isChecked(), false)
+  await suits.check()
   await popup.getByText(/Imported entries stay/).waitFor()
   const share = popup.getByRole('button', { name: 'Share with Home Base' })
   await share.tap()
@@ -44,6 +47,7 @@ try {
   assert.deepEqual(await parent.evaluate(() => window.received), [
     { type: 'home-scholar:linked', nonce, token: 'a'.repeat(64), name: 'Rush' },
   ])
+  assert.deepEqual(await popup.evaluate(() => JSON.parse(localStorage.getItem('fixture:buddy-consent'))), { p_profile_id: 'rush', p_history: true })
   console.log('PASS: mobile popup runs exact-opener handshake, fresh password confirmation and one-child consent')
 
   const money = await context.newPage()
@@ -60,6 +64,7 @@ try {
   await remove.tap()
   await money.getByText('Home Base access removed.').waitFor()
   assert.equal(await money.evaluate(() => localStorage.getItem('fixture:revoked-home-base')), 'rush')
+  assert.deepEqual(await popup.evaluate(() => JSON.parse(localStorage.getItem('fixture:buddy-consent'))), { p_profile_id: 'rush', p_history: true })
   console.log('PASS: mobile Money confirms the parent password before removing one child’s connection')
 
   await rush.getByRole('button', { name: 'Assign money or stars' }).tap()
@@ -94,6 +99,7 @@ try {
   await rush.getByRole('button', { name: 'Adjust Rush’s balance' }).tap()
   await rush.getByText('Saved birthday money').waitFor()
   assert.equal(await money.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+  assert.deepEqual(await popup.evaluate(() => JSON.parse(localStorage.getItem('fixture:buddy-consent'))), { p_profile_id: 'rush', p_history: true })
   console.log('PASS: mobile Money can configure money and stars and record a password-confirmed adjustment')
 } finally {
   await browser.close()
