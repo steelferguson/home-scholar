@@ -28,6 +28,10 @@ grants and earnings are preserved. Older apps must refresh to report new
 offline work. After replaying earlier plan, grant or ledger scripts, reapply
 the upgrade, then `setup_buddy_reports.sql`. Existing links stay read-only.
 
+### Existing Buddy connections
+
+After `setup_buddy_reports.sql`, apply `setup_buddy_sharing.sql` before deploying the parent controls. No scopes change on upgrade.
+
 ## Ordering traps
 
 - **`daily_plan.sql` is never run again after `daily_plan_v2.sql`.** v2
@@ -229,9 +233,10 @@ content first, so every `content_url` the seeds add already loads.
 48. `setup_lesson_agent.sql` - optional per-child read access for the lesson API, disabled until a parent issues a key
 49. `setup_family_ledger.sql` - parent-assigned money and stars, and explicitly approved Home Base wallet history
 50. `seed_handwriting.sql` - optional Handwriting course. Update `setup_lesson_types.sql` first.
-51. `setup_buddy_suits.sql` - required before Buddy reports, optional path milestones for new grants only
+51. `setup_buddy_suits.sql` - required before Buddy reports, optional path milestones for consenting connections
 52. `setup_offline_review.sql` - after the updated lesson agent and family ledger scripts, protect offline work and parent sign-off
 53. `setup_buddy_reports.sql` - opt-in Buddy reports for parent review
+54. `setup_buddy_sharing.sql`
 
 ## B. A fresh database
 
@@ -306,6 +311,7 @@ content first, so every `content_url` the seeds add already loads.
 69. `setup_buddy_suits.sql`
 70. `setup_offline_review.sql`
 71. `setup_buddy_reports.sql`
+72. `setup_buddy_sharing.sql`
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.

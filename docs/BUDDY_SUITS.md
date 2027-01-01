@@ -7,7 +7,7 @@ and completed, unskipped digital plan rows once per lesson UUID across
 both routes. No clicks, progress flags alone, offline tasks or balances.
 This uses Scholar's existing completion checks, not independent grading.
 
-Only a new parent-approved suit grant may call home_base_suits_v1
+Only a parent-approved suit grant may call home_base_suits_v1
 (p_token, p_expected_profile). Null means no access. Success returns
 {"version":1,"earned":["comet"]}. No names, raw progress or financial
 details. Home Base requires a unique SIDNEY_SCHOLAR_PROFILES mapping
@@ -20,6 +20,26 @@ setup_family_ledger.sql and release Scholar first. Install Home Base
 parents can reconnect with suit sharing checked. Neither app requires
 the other release for existing features. To stop, revoke in Scholar
 and disconnect in Base. Leave additive tables intact.
+
+## Manage an existing connection
+
+After approval, apply `setup_buddy_sharing.sql` after `setup_buddy_reports.sql`
+and deploy Scholar. Existing consents stay unchanged. Home Base needs no update.
+The new random connection IDs identify rows for edits and cannot import suits.
+
+Open Parent → Money → Buddy suit sharing under the child. Check the connection
+date, wallet access and report setting. Choose Turn on suit sharing or Turn off
+suit sharing and confirm with the parent password. If connections are ambiguous,
+leave them unchanged. Refresh to check the saved status. Open Buddy in Home Base
+to import any eligible suits. Switching off stops future imports and preserves
+the child's closet. To roll back the interface, revert the app and leave the
+additive SQL in place. Rolling back the interface preserves saved choices.
+
+Synthetic profiles at 390 × 844 and 810 × 1080
+
+| Phone | Tablet |
+|---|---|
+| ![Phone sharing panel](share-390.png) | ![Tablet sharing panel](share-810.png) |
 
 ## Synthetic browser review
 

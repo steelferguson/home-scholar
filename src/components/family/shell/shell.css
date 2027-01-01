@@ -210,3 +210,14 @@
   min-width: 0;
   gap: .25rem;
 }
+
+.buddy-sharing, .buddy-panel, .buddy-link { display: grid; gap: 10px; min-width: 0; }
+.buddy-sharing { margin: 8px 0; }
+.buddy-sharing .pd-button { min-height: 48px; white-space: normal; }
+.buddy-panel { padding: 14px; border-radius: 14px; background: #edf3f6; font-size: 15px; line-height: 1.45; }
+.buddy-link { padding: 12px; border-radius: 10px; background: white; }
+.buddy-link strong { color: #57595f; font-size: 18px; }
+.buddy-link .is-on { color: #175744; }
+.buddy-link small { font-size: 14px; }
+.buddy-link input { min-width: 0; width: 100%; }
+.buddy-panel [role="alert"] { color: #922928; }
