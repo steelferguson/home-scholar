@@ -296,6 +296,24 @@ async function enrolFixtures(db) {
     const walletChild = await profile(db, 'Wallet fixture')
     await db.query('INSERT INTO course_assignments(profile_id,course_id) SELECT $1,course_id FROM course_assignments WHERE profile_id=$2', [walletChild, rush])
     await checkFamilyLedger(db, family, stranger, walletChild, await profile(db, 'Zinc'))
+    await db.exec('RESET ROLE')
+    await addChild(db, 'Ramp fixture')
+    const ramp = await profile(db, 'Ramp fixture')
+    const math = [7, 8, 7, 1, 2]
+    for (const [i, lesson_number] of math.entries()) {
+      const config = {course:'math-facts', lesson_number, ...(i === 4 ? {math_ramp_from:'2027-01-02'} : {})}
+      await db.query("INSERT INTO daily_plan_templates(profile_id,position,kind,config,paid) VALUES ($1,$2,'course_lesson',$3,true)", [ramp,i+1,JSON.stringify(config)])
+    }
+    // A missed set, a skipped set and an off day must not cause promotion.
+    for (const n of [2,3,4,6,7,8]) {
+      const d = '2027-01-0' + n
+      await db.query('SELECT plan_build_steps($1,$2)', [ramp,d])
+      const sets = await rows(db, 'SELECT l.lesson_number FROM child_daily_steps s JOIN lessons l ON s.lesson_id=l.id WHERE s.profile_id=$1 AND s.school_day=$2 AND s.paid ORDER BY slot', [ramp,d])
+      assert.deepEqual(sets.map(x=>x.lesson_number), n === 8 ? math : math.slice(0,4))
+      await db.query('UPDATE child_daily_steps SET completed=true,completed_at=now() WHERE profile_id=$1 AND school_day=$2 AND slot <= $3', [ramp,d,n === 3 || n === 4 ? 3 : 4])
+      if (n === 4) await db.query('UPDATE child_daily_steps SET skipped=true WHERE profile_id=$1 AND school_day=$2 AND slot=4',[ramp,d])
+    }
+    console.log('PASS: regular subtraction starts after three full prior math days')
     console.log(`PASS: fresh database, ${fresh.length} scripts from scripts/README.md applied twice (${fresh.filter(x => x.once).length} run once): every second grade course seeded and assigned only to the child on a plan; default week rotates by weekday; only the four Math Facts sets pay`)
   } finally { await db.close() }
 }

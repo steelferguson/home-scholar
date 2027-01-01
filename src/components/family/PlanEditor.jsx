@@ -175,6 +175,8 @@ export default function PlanEditor({ child, courses, startOpen = false }) {
           </select></label>}
         {slot.kind === 'course_lesson' && <label>Lesson number
           <input type="number" min="1" step="1" value={slot.config.lesson_number ?? ''} onChange={event => setConfig(index, { lesson_number: event.target.value })} /></label>}
+        {slot.config.math_ramp_from && slot.config.course === 'math-facts' && Number(slot.config.lesson_number) === 2 &&
+          <p className="plan-slot-note">Starts after three days of finishing both easy addition sets, easy subtraction and regular addition.</p>}
         {slot.kind === 'rotate' && <div className="plan-rotate">
           <span className="plan-slot-note">Courses to rotate (missing ones are skipped)</span>
           {[...courseChoices, ...rotationCourses(slot.config.courses).filter(s => !courseChoices.some(c => c.slug === s)).map(s => ({ slug: s, title: `${s} (not added yet)` }))].map(course =>

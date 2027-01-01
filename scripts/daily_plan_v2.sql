@@ -338,6 +338,22 @@ DECLARE
   v_pid uuid; v_pslug text; v_ptitle text; v_plesson uuid;
   v_done boolean; v_pdone boolean;
 BEGIN
+  -- Optional fifth math set. Count prior complete school days, never today's partial plan.
+  IF p_kind='course_lesson' AND p_config->>'course'='math-facts'
+      AND p_config->>'lesson_number'='2' AND p_config ? 'math_ramp_from' THEN
+    IF (SELECT count(*) FROM (
+      SELECT s.school_day FROM public.child_daily_steps s
+      JOIN public.lessons l ON l.id=s.lesson_id
+      JOIN public.courses c ON c.id=l.course_id AND c.slug='math-facts'
+      WHERE s.profile_id=p_profile_id AND s.school_day < p_day
+        AND to_char(s.school_day,'YYYY-MM-DD') >= p_config->>'math_ramp_from'
+        AND s.completed AND NOT s.skipped AND s.completed_at IS NOT NULL AND s.kind='course_lesson'
+      GROUP BY s.school_day
+      HAVING count(*) FILTER (WHERE l.lesson_number=7) >= 2
+         AND bool_or(l.lesson_number=8) AND bool_or(l.lesson_number=1)
+      LIMIT 3
+    ) qualified) < 3 THEN RETURN; END IF;
+  END IF;
   IF p_kind = 'rotate' THEN
     -- Entries are course slugs or groups (arrays of slugs); an entry with no
     -- course that has lessons is dropped before counting.

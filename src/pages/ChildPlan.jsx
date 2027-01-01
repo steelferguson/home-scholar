@@ -134,20 +134,17 @@ export default function ChildPlan({ user }) {
   }
 
   return <div className="app-page"><AppHeader user={user} /><main className="dashboard-main plan-main">
+    <nav className="lesson-views" aria-label="Learning">
+      <Link aria-current="page" to="/">Today</Link>
+      <Link to="/path">My path</Link>
+    </nav>
+    <section aria-label="Today">
     <div className="flex items-start justify-between gap-3"><h1 className="plan-heading">Today’s learning plan</h1><SoundToggle /></div>
     {fromBase && <nav aria-label="My day" className="flex flex-wrap items-center justify-between gap-3">
       <a className="path-link" href={fromBase.back} onClick={returnToBase} rel="noreferrer">← My day in Home Base</a>
       {fromBase.next && <a className="plan-start" href="#today-next">Next · {fromBase.next.title}</a>}
     </nav>}
     {screenTime && !budgetOk && <TimeBudgetCard budgetMinutes={screenTime.daily_minutes_budget} completedAt={screenTime.completed_at || []} name={active.name} onClose={closeBudget} />}
-    <Link to="/path" className="path-link">
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-        <path d="M2 6 9 3l6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15" />
-      </svg>
-      My path
-    </Link>
-    <MyBooks client={supabase} profile={active} />
-    <EngagementStrip client={supabase} profile={active} refresh={`${day}/${state.done}`} />
     {plan.loading || plan.error ? <LoadState loading={plan.loading} message={plan.loading ? 'Loading your plan…' : 'Couldn’t load your daily plan.'} onRetry={plan.retry} />
       : steps.length === 0 ? <section className="state-card"><h2>No plan today</h2><p>Ask a grown-up to set up your plan.</p></section> : <>
       <div className="plan-progress" aria-live="polite">
@@ -168,7 +165,7 @@ export default function ChildPlan({ user }) {
       {state.onlyFree && <section className="plan-complete is-soft"><h2>Great work!</h2>
         <p>Only “{state.next.label}” is left. Do some of it now, or come back to it tomorrow.</p></section>}
       <PhotoOutbox client={supabase} send={[active.id]} />
-      <ol className="plan-list">{steps.map((step, i) => {
+      <ol aria-label="Today’s lessons" className="plan-list">{steps.map((step, i) => {
         const startable = canStart(step, state)
         const isNext = startable && step === state.next
         const href = stepHref(step)
@@ -207,6 +204,9 @@ export default function ChildPlan({ user }) {
         </li>
       })}</ol>
     </>}
+    </section>
+    <MyBooks client={supabase} profile={active} />
+    <EngagementStrip client={supabase} profile={active} refresh={`${day}/${state.done}`} />
     <div className="mb-6"><ReviewNotes client={supabase} profile={active} /></div>
     <WalletCard profile={active} />
   </main></div>

@@ -229,7 +229,7 @@ _Last updated: 2027-01-01_
   the dashboard, parent balances + adjust-with-reason on the parent page.
   Checks: `node tests/wallet-db.mjs` (PGlite) and `node tests/wallet-browser.mjs`.
 - **Math Facts practice sets** — course `math-facts`, lesson type `math_practice`
-  includes Easy Addition and Easy Subtraction (sets 7 and 8). Each gives ten questions
+  includes Easy Addition and Easy Subtraction (sets 7 and 8). Each gives 20 questions
   with sums or starting numbers through ten and no negative answers. Existing
   addition, subtraction and mixed sets keep 20 typed answers on a big
   keypad (`components/math/`), wrong answers return at the end of the set,

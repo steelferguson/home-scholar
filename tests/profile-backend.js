@@ -148,7 +148,7 @@ export const supabase = {
     const today = profileId => rows.filter(r => r.profile_id === profileId && r.kind !== 'adjustment' && chicagoDate(new Date(r.created_at)) === chicagoDate()).reduce((sum, r) => sum + r.cents, 0)
     if (name === 'my_path_suits_v1') {
       const done = localStorage.getItem('fixture:path-finish:' + args.p_profile_id)
-      return { data: { version: 1, earned: done ? ['comet'] : [] } }
+      return { data: { version: 1, earned: done && localStorage.getItem('fixture:prior-days:' + args.p_profile_id) === '4' ? ['comet'] : [] } }
     }
     if (name === 'finish_free_choice') {
       if (localStorage.getItem('fixture:fail-free-finish')) return {error:true}
