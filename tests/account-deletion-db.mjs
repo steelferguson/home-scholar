@@ -51,7 +51,7 @@ const SEEDS = {
 const readme = await read('README.md')
 const freshText = readme.slice(readme.indexOf('## B. A fresh database'), readme.indexOf('## Not in either list'))
 const fresh = [...freshText.matchAll(/^\d+\. `([\w.]+)`/gm)].map(m => m[1])
-const tail = [SCRIPT, 'setup_home_base.sql', 'setup_lesson_agent.sql', 'setup_family_ledger.sql', 'seed_handwriting.sql', 'setup_buddy_suits.sql', 'setup_offline_review.sql', 'setup_buddy_reports.sql']
+const tail = [SCRIPT, 'setup_home_base.sql', 'setup_lesson_agent.sql', 'setup_family_ledger.sql', 'seed_handwriting.sql', 'setup_buddy_suits.sql', 'setup_offline_review.sql', 'setup_buddy_reports.sql', 'setup_offline_history.sql']
 assert.deepEqual(fresh.slice(-tail.length), tail, 'deletion and connection scripts in fresh setup')
 const runNowText = readme.slice(readme.indexOf('Run now, in this order'), readme.indexOf('## B. A fresh database'))
 assert.deepEqual([...runNowText.matchAll(/^\d+\. `([\w.]+)`/gm)].map(m => m[1]).slice(-tail.length), tail, 'deletion and connection scripts in production setup')

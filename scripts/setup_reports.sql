@@ -110,6 +110,8 @@ BEGIN
       'course_slug', s.course_slug, 'course_title', coalesce(s.course_title, c.title),
       'title', coalesce(l.title, s.title), 'lesson_type', l.lesson_type,
       'subject', public.report_subject(coalesce(s.course_slug, c.slug), s.kind),
+      -- Setup also runs before the optional offline review columns exist.
+      'review_state', CASE WHEN s.kind='offline' THEN to_jsonb(s)->>'review_state' END,
       'paid', s.paid, 'completed', s.completed, 'skipped', s.skipped, 'cents', s.cents, 'completed_at', s.completed_at,
       'correct', (SELECT (r->>'correct')::integer FROM jsonb_array_elements(v_results) r
         WHERE (r->>'day')::date = s.school_day AND (r->>'lesson_id')::uuid = s.lesson_id),
@@ -186,8 +188,12 @@ BEGIN
       'skipped', (SELECT count(*) FROM jsonb_array_elements(v_steps) s WHERE (s->>'day')::date = g.d AND (s->>'skipped')::boolean),
       'extra', (SELECT count(*) FROM jsonb_array_elements(v_extra) s WHERE (s->>'day')::date = g.d),
       'cents', coalesce((SELECT (c->>'cents')::integer FROM jsonb_array_elements(v_cents) c WHERE (c->>'day')::date = g.d), 0),
-      'first_done_at', (SELECT min((s->>'completed_at')::timestamptz) FROM jsonb_array_elements(v_steps) s WHERE (s->>'day')::date = g.d),
-      'last_done_at', (SELECT max((s->>'completed_at')::timestamptz) FROM jsonb_array_elements(v_steps) s WHERE (s->>'day')::date = g.d),
+      'first_done_at', (SELECT min((s->>'completed_at')::timestamptz) FROM jsonb_array_elements(v_steps) s WHERE (s->>'day')::date = g.d
+        AND s->>'review_state' IS DISTINCT FROM 'approved'
+        AND ((s->>'completed_at')::timestamptz AT TIME ZONE 'America/Chicago')::date = g.d),
+      'last_done_at', (SELECT max((s->>'completed_at')::timestamptz) FROM jsonb_array_elements(v_steps) s WHERE (s->>'day')::date = g.d
+        AND s->>'review_state' IS DISTINCT FROM 'approved'
+        AND ((s->>'completed_at')::timestamptz AT TIME ZONE 'America/Chicago')::date = g.d),
       'steps', coalesce((SELECT jsonb_agg(s - 'day' ORDER BY (s->>'slot')::integer) FROM jsonb_array_elements(v_steps) s WHERE (s->>'day')::date = g.d), '[]'::jsonb),
       'lessons_outside_plan', coalesce((SELECT jsonb_agg(s - 'day' ORDER BY s->>'at') FROM jsonb_array_elements(v_extra) s WHERE (s->>'day')::date = g.d), '[]'::jsonb)
     ) ORDER BY g.d)

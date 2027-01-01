@@ -167,3 +167,19 @@ test('every course slug maps to its subject', () => {
   assert.equal(subjectName('enrichment'), 'Enrichment')
   assert.equal(subjectName('checkup'), 'Check-ups')
 })
+
+test('weekly reports distinguish offline handoffs from digital completions', () => {
+  const step = { kind: 'offline', completed: false, review_state: 'pending' }
+  assert.equal(stepResult(step), 'Waiting for a parent')
+  assert.equal(stepResult({ ...step, review_state: 'correction' }), 'Try again')
+  assert.equal(stepResult({ ...step, review_state: 'approved', completed: true }), 'Parent verified')
+  assert.equal(stepResult({ ...step, review_state: 'open', completed: true }), 'Done')
+  assert.equal(stepResult({ ...step, review_state: 'approved' }), 'Not done')
+  assert.equal(stepResult({ ...step, skipped: true }), 'Skipped')
+  assert.equal(stepResult({ ...step, kind: 'lesson' }), 'Not done')
+  const waiting = { day: '2026-12-18', weekday: 5, school_day: true, planned: 1, steps: [step] }
+  const report = shapeReport({ days: [waiting], totals: { planned: 1 } }, map)
+  assert.equal(report.days[0].status, 'review')
+  assert.equal(report.days[0].completed, 0)
+  assert.equal(report.days[0].steps[0].result, 'Waiting for a parent')
+})
