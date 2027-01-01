@@ -72,3 +72,18 @@ be used here. Reapply `scripts/setup_lesson_agent.sql` to install the RPC.
 The connected Home Base day includes an optional `minutes` estimate per step,
 using the same typical lesson lengths as the parent view. Offline and unknown
 activities have no estimate. A time estimate is never evidence of completion.
+
+## Optional Buddy reports
+
+After offline review and Buddy suits, apply `scripts/setup_buddy_reports.sql`.
+Only a freshly authenticated parent can choose reporting when creating a
+Home Base connection. The grant covers a single child. Changing the child
+resets all consent choices.
+
+The Home Base server calls `home_base_reportable_v1` with that grant to
+read eligible off-screen steps for the current Chicago date, plus a pending
+count across dates. It sends a step ID and revision to
+`home_base_report_step_v1`. Scholar enforces plan order and accepts only
+a transition to pending. The normal Scholar review queue keeps earlier
+reports. Disconnecting revokes this permission with the connection.
+External lesson keys remain read-only.

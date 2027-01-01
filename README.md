@@ -71,8 +71,12 @@ record completion from the parent queue. Only the first approval can award
 the assigned earnings or stars. The queue updates on focus, on refresh and
 once a minute while open. It does not send a phone notification.
 
-Home Base can display status via a linked sync or a new snapshot. Reporting
-from Buddy itself is still planned. Existing lesson grants remain read-only.
+To send reports from Buddy, reconnect the child from Home Base’s School
+day, then select **Let Buddy report** in Scholar. This option starts off for
+each child. Buddy can submit today’s eligible off-screen steps. Parents
+review them here in **Parent → Today**. Home Base offers separate optional
+phone reminders. Existing connections and external lesson keys retain their
+original permissions.
 Install the [database update](scripts/README.md#incremental-rollout-of-offline-review)
 before releasing the app.
 
