@@ -10,6 +10,14 @@ Run once means the script is not safe to run again (it creates tables or
 policies without `IF NOT EXISTS`, or, for `daily_plan.sql`, it would undo a
 later script). Everything else is safe to re-run.
 
+### Weekly offline review history
+
+For sites through `setup_buddy_reports.sql`, reapply only
+`child_week_report` from `setup_reports.sql` and the
+`offline_decisions_for_week` function and its REVOKE and GRANT from
+`setup_offline_review.sql` in one transaction. Private notes require a fresh
+parent password and never appear in the weekly report payload.
+
 ### Incremental rollout of offline review
 
 For a site already through `setup_buddy_suits.sql`, run
@@ -19,11 +27,6 @@ the new columns, changed functions and review setup. Existing completions,
 grants and earnings are preserved. Older apps must refresh to report new
 offline work. After replaying earlier plan, grant or ledger scripts, reapply
 the upgrade, then `setup_buddy_reports.sql`. Existing links stay read-only.
-
-For a site through `setup_buddy_reports.sql`, reapply the
-`child_week_report` function from `setup_reports.sql`, then run
-`setup_offline_history.sql`. The weekly report includes review states.
-Private notes require a separate request with a fresh parent password.
 
 ## Ordering traps
 
@@ -229,7 +232,6 @@ content first, so every `content_url` the seeds add already loads.
 51. `setup_buddy_suits.sql` - required before Buddy reports, optional path milestones for new grants only
 52. `setup_offline_review.sql` - after the updated lesson agent and family ledger scripts, protect offline work and parent sign-off
 53. `setup_buddy_reports.sql` - opt-in Buddy reports for parent review
-54. `setup_offline_history.sql` - password-protected parent review history
 
 ## B. A fresh database
 
@@ -304,7 +306,6 @@ content first, so every `content_url` the seeds add already loads.
 69. `setup_buddy_suits.sql`
 70. `setup_offline_review.sql`
 71. `setup_buddy_reports.sql`
-72. `setup_offline_history.sql`
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.
