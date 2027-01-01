@@ -11,6 +11,7 @@ export default function ConnectHomeBase({ children }) {
   const [selected, choose] = useState('')
   const [password, setPassword] = useState('')
   const [needsPassword, requirePassword] = useState(false)
+  const [reports, allowReports] = useState(false)
   const [suits, shareSuits] = useState(false)
   const [history, shareHistory] = useState(false)
   const [sent, setSent] = useState(false)
@@ -36,7 +37,9 @@ export default function ConnectHomeBase({ children }) {
     setPassword('')
     run(async () => {
       if (needsPassword) await store.unlock(entered)
-      const { data, error } = await (suits
+      const { data, error } = await (reports
+        ? supabase.rpc('create_buddy_report_grant', { p_profile_id: child.id, p_history: history, p_suits: suits })
+        : suits
         ? supabase.rpc('create_buddy_grant', { p_profile_id: child.id, p_history: history })
         : supabase.rpc(history ? 'create_home_base_wallet_grant' : 'create_home_base_grant', { p_profile_id: child.id }))
       if (error?.code === '42501' && !needsPassword) {
@@ -56,7 +59,7 @@ export default function ConnectHomeBase({ children }) {
       : sent ? <p role="status">Return to Home Base to confirm the student.</p>
         : <form onSubmit={approve}>
           <label className="pd-picker"><span>Scholar student</span>
-            <select required value={selected} onChange={event => { choose(event.target.value); shareSuits(false) }} disabled={busy}>
+            <select required value={selected} onChange={event => { choose(event.target.value); shareSuits(false); shareHistory(false); allowReports(false); setPassword('') }} disabled={busy}>
               <option value="">Choose a child</option>
               {children.map(child => <option key={child.id} value={child.id}>{child.name}</option>)}
             </select>
@@ -68,6 +71,10 @@ export default function ConnectHomeBase({ children }) {
           <label className="pd-wallet-consent">
             <input type="checkbox" checked={suits} disabled={busy} onChange={event => shareSuits(event.target.checked)} />
             <span>Share earned Buddy suits with this child’s Home Base. Unlocked suits stay after disconnecting.</span>
+          </label>
+          <label className="pd-wallet-consent">
+            <input type="checkbox" checked={reports} disabled={busy} onChange={event => allowReports(event.target.checked)} />
+            <span>Let Buddy report today’s off-screen work for this child. A parent still checks it in Scholar before it counts or earns rewards.</span>
           </label>
           {history && <p>Home Base can import activity titles, adjustment reasons and amounts. Imported entries stay in its ledger after you disconnect.</p>}
           {needsPassword && <>

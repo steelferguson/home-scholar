@@ -66,9 +66,9 @@ export const supabase = {
       if (action === 'revoke') localStorage.removeItem(key)
       return { data: { expiresAt: localStorage.getItem(key), token: action === 'rotate' ? 'hs_lessons_' + 'a'.repeat(64) : null } }
     }
-    if (name === 'create_home_base_grant' || name === 'create_home_base_wallet_grant' || name === 'create_buddy_grant') {
+    if (name === 'create_home_base_grant' || name === 'create_home_base_wallet_grant' || name === 'create_buddy_grant' || name === 'create_buddy_report_grant') {
       if (!passwordConfirmed || stranger || !initial.some(p => p.id === args.p_profile_id && p.role === 'child')) return { error: { code: '42501' } }
-      if (name === 'create_buddy_grant') localStorage.setItem('fixture:buddy-consent', JSON.stringify(args))
+      if (name === 'create_buddy_grant' || name === 'create_buddy_report_grant') localStorage.setItem('fixture:buddy-consent', JSON.stringify(args))
       localStorage.setItem('fixture:home-base-scope', name === 'create_home_base_grant' ? 'summary' : 'history')
       return { data: 'a'.repeat(64) }
     }

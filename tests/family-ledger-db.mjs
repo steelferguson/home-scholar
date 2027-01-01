@@ -28,6 +28,8 @@ export async function checkFamilyLedger(db, family, stranger, child, sibling) {
   await auth(120)
   await assert.rejects(assign(sibling, lesson, 650, 2), /Fresh parent password/)
   await assert.rejects(adjustment(-250, 'Pencils'), /Fresh parent password/)
+  const grantReports = async id => (await one('SELECT create_buddy_report_grant($1,false,false) AS token', [id])).token
+  await assert.rejects(grantReports(child), /Fresh parent password/)
   await assert.rejects(grant(child), /Fresh parent password/)
   await auth()
   await assert.rejects(assign(outside, lesson, 650, 2), /Child profile unavailable/)
@@ -104,6 +106,29 @@ export async function checkFamilyLedger(db, family, stranger, child, sibling) {
     const review = (id, revision, decision, note=null, learner=child) => one('SELECT review_offline_step($1,$2,$3,$4,$5) AS result',[learner,id,revision,decision,note])
     const plan = async () => (await query('SELECT * FROM daily_plan_with_review($1)',[child])).rows
     const digital = (await plan()).find(s=>s.lesson_id)
+    await assert.rejects(grantReports(outside))
+    const enabled = await grantReports(child), other = await grantReports(sibling)
+    const work = async token => (await one('SELECT home_base_reportable_v1($1) AS data',[token])).data
+    const submit = async (token,id=initial.step_id) => (await one('SELECT home_base_report_step_v1($1,$2,0) AS result',[token,id])).result
+    await as(family, 'anon')
+    for (const token of [summaryToken,walletToken,'invalid']) {
+      assert.equal(await work(token),null)
+      await assert.rejects(submit(token))
+    }
+    await assert.rejects(submit(other))
+    await assert.rejects(submit(enabled,digital.step_id))
+    const card = (await work(enabled)).steps.find(s => s.id === initial.step_id)
+    assert.deepEqual(card, {id:initial.step_id, title:initial.title,revision:0,review_state:'open',locked:false})
+    await query('BEGIN')
+    assert.equal(await submit(enabled),'pending')
+    assert.equal(await submit(enabled),'pending')
+    assert.equal((await work(enabled)).steps.find(s=>s.id===initial.step_id).review_state,'pending')
+    assert.equal((await work(enabled)).pending,1)
+    await query('ROLLBACK')
+    await query('SELECT revoke_home_base_grant($1)',[enabled])
+    await assert.rejects(submit(enabled))
+    await as(family)
+    await assert.rejects(query('SELECT scholar_private.submit_offline_step($1,$2,0)',[child,initial.step_id]),/permission/)
     await assert.rejects(report(digital.step_id))
     await assert.rejects(review(digital.step_id,0,'approve'))
     await assert.rejects(review(initial.step_id,0,'correction'))

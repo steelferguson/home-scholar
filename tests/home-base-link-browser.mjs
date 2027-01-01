@@ -7,6 +7,12 @@ const { chromium } = createRequire(process.argv[2] || import.meta.url)('playwrig
 const browser = await chromium.launch()
 const scholar = process.env.BASE_URL || 'http://127.0.0.1:5191'
 try {
+  for (const enableReports of [true, false]) await exerciseLink(enableReports)
+} finally {
+  await browser.close()
+}
+
+async function exerciseLink(enableReports) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })
   await context.route('**/*', route => {
     const url = new URL(route.request().url())
@@ -31,6 +37,15 @@ try {
   const choose = popup.getByRole('combobox', { name: 'Scholar student' })
   await choose.selectOption({ label: 'Rush' })
   await popup.getByRole('checkbox', { name: /Also share money and stars history/ }).check()
+  const reports = popup.getByRole('checkbox', { name: /Let Buddy report/ })
+  assert.equal(await reports.count(), 1)
+  assert.equal(await reports.isChecked(), false)
+  await reports.check()
+  await choose.selectOption('')
+  await choose.selectOption({ label: 'Rush' })
+  assert.equal(await reports.isChecked(), false)
+  if (enableReports) await reports.check()
+  await popup.getByRole('checkbox', { name: /Also share money and stars history/ }).check()
   const suits = popup.getByRole('checkbox', { name: /Share earned Buddy suits/ })
   assert.equal(await suits.isChecked(), false)
   await suits.check()
@@ -47,9 +62,13 @@ try {
   assert.deepEqual(await parent.evaluate(() => window.received), [
     { type: 'home-scholar:linked', nonce, token: 'a'.repeat(64), name: 'Rush' },
   ])
-  assert.deepEqual(await popup.evaluate(() => JSON.parse(localStorage.getItem('fixture:buddy-consent'))), { p_profile_id: 'rush', p_history: true })
+  assert.deepEqual(await popup.evaluate(() => JSON.parse(localStorage.getItem('fixture:buddy-consent'))), { p_profile_id: 'rush', p_history: true, ...(enableReports ? { p_suits: true } : {}) })
   console.log('PASS: mobile popup runs exact-opener handshake, fresh password confirmation and one-child consent')
 
+  if (enableReports) {
+    await context.close()
+    return
+  }
   const money = await context.newPage()
   await money.goto(scholar + '/parent/money')
   await money.getByRole('button', { name: 'Disconnect Home Base for Rush' }).tap()
@@ -64,7 +83,7 @@ try {
   await remove.tap()
   await money.getByText('Home Base access removed.').waitFor()
   assert.equal(await money.evaluate(() => localStorage.getItem('fixture:revoked-home-base')), 'rush')
-  assert.deepEqual(await popup.evaluate(() => JSON.parse(localStorage.getItem('fixture:buddy-consent'))), { p_profile_id: 'rush', p_history: true })
+  assert.deepEqual(await popup.evaluate(() => JSON.parse(localStorage.getItem('fixture:buddy-consent'))), { p_profile_id: 'rush', p_history: true, ...(enableReports ? { p_suits: true } : {}) })
   console.log('PASS: mobile Money confirms the parent password before removing one child’s connection')
 
   await rush.getByRole('button', { name: 'Assign money or stars' }).tap()
@@ -99,8 +118,7 @@ try {
   await rush.getByRole('button', { name: 'Adjust Rush’s balance' }).tap()
   await rush.getByText('Saved birthday money').waitFor()
   assert.equal(await money.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
-  assert.deepEqual(await popup.evaluate(() => JSON.parse(localStorage.getItem('fixture:buddy-consent'))), { p_profile_id: 'rush', p_history: true })
+  assert.deepEqual(await popup.evaluate(() => JSON.parse(localStorage.getItem('fixture:buddy-consent'))), { p_profile_id: 'rush', p_history: true, ...(enableReports ? { p_suits: true } : {}) })
   console.log('PASS: mobile Money can configure money and stars and record a password-confirmed adjustment')
-} finally {
-  await browser.close()
+  await context.close()
 }
