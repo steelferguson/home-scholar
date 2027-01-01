@@ -10,6 +10,14 @@ Run once means the script is not safe to run again (it creates tables or
 policies without `IF NOT EXISTS`, or, for `daily_plan.sql`, it would undo a
 later script). Everything else is safe to re-run.
 
+### Weekly offline review history
+
+For sites through `setup_buddy_reports.sql`, reapply only
+`child_week_report` from `setup_reports.sql` and the
+`offline_decisions_for_week` function and its REVOKE and GRANT from
+`setup_offline_review.sql` in one transaction. Private notes require a fresh
+parent password and never appear in the weekly report payload.
+
 ### Incremental rollout of offline review
 
 For a site already through `setup_buddy_suits.sql`, run

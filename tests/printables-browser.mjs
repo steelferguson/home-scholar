@@ -8,7 +8,7 @@ import assert from 'node:assert/strict'
 const require = createRequire(process.argv[2] || import.meta.url)
 const { chromium } = require('playwright')
 const BASE = `http://127.0.0.1:${process.env.PORT || 5191}`
-const browser = await chromium.launch({ headless: true, channel: 'chrome' })
+const browser = await chromium.launch(process.env.PLAYWRIGHT_BROWSERS_PATH ? {} : { channel: 'chrome' })
 try {
   const context = await browser.newContext({ viewport: { width: 900, height: 1100 } })
   await context.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort())
@@ -29,6 +29,62 @@ try {
   await page.goto(`${BASE}/parent`)
   await page.getByRole('link', { name: /^Printables/ }).click()
   await page.getByRole('heading', { name: 'Printables' }).waitFor()
+
+  // Simulate an unavailable template, then an empty result and a recovery.
+  // Keep the fixture's real default for the existing checklist test below.
+  await page.goto(`${BASE}/parent/print?sheet=report&child=rush`)
+  await pages().first().waitFor()
+  await page.evaluate(async () => {
+    const { supabase } = await import('/src/supabaseClient.js')
+    const original = supabase.rpc.bind(supabase)
+    window.planResult = 'error'
+    window.printCalls = 0
+    window.print = () => { window.printCalls++ }
+    supabase.rpc = async (name, args) => {
+      if (name !== 'plan_template') return original(name, args)
+      if (window.planResult === 'error') return { error: { message: 'Offline' } }
+      if (window.planResult === 'empty') return { data: [] }
+      return { data: [{ kind: 'offline', label: 'Reading', config: { title: 'Read the third chapter' } }] }
+    }
+  })
+  await page.getByRole('button', { name: 'Weekly plan' }).click()
+  const print = page.getByRole('button', { name: 'Print', exact: true })
+  const retry = page.getByRole('button', { name: 'Try again' })
+  const blocked = async () => {
+    assert.equal(await print.isDisabled(), true, 'unavailable plans cannot be printed')
+    await page.emulateMedia({ media: 'print' })
+    assert.equal(await pages().count(), 0, 'browser print must not substitute work')
+    await page.emulateMedia({ media: null })
+  }
+  await page.getByRole('alert').filter({ hasText: /Rush/ }).waitFor({ timeout: 5000 })
+  await blocked()
+  await page.evaluate(() => { window.planResult = 'empty' })
+  await retry.click()
+  await page.getByRole('status').filter({ hasText: /no weekly activities/i }).waitFor()
+  await blocked()
+  await page.getByRole('button', { name: 'Show sample week' }).click()
+  await pages().first().waitFor()
+  assert.equal(await print.isEnabled(), true)
+  await print.click()
+  assert.equal(await page.evaluate(() => window.printCalls), 1)
+  await page.emulateMedia({ media: 'print' })
+  assert.match(await pages().first().innerText(), /Sample week/)
+  assert.doesNotMatch(await pages().first().innerText(), /Rush|Zinc/)
+  await page.emulateMedia({ media: null })
+  await page.getByRole('button', { name: 'Back to weekly plan' }).click()
+  await retry.waitFor()
+  await page.evaluate(() => { window.planResult = 'ready' })
+  await retry.click()
+  await pages().first().waitFor()
+  assert.match(await pages().first().innerText(), /Rush's school week/)
+  assert.match(await pages().first().innerText(), /Read the third chapter/)
+  assert.doesNotMatch(await pages().first().innerText(), /Sample week|Math Facts/)
+  await page.goto(`${BASE}/parent/print?sheet=plan&child=zinc`)
+  await page.getByText(/Zinc chooses/).waitFor()
+  await blocked()
+  await page.goto(`${BASE}/parent/print?sheet=plan&child=unknown`)
+  await page.getByText(/Choose a child/).first().waitFor()
+  await blocked()
 
   // Every sheet type.
   assert.ok(await open('skills=add2.regroup,time.read,money.count,data.graph,meas.length&level=2&n=12&seed=4821') >= 3)
