@@ -6,7 +6,7 @@
 // saved. An estimate only: the database decides the real day, and holidays,
 // skipped steps and template changes move everything. Pure functions.
 import { planKey } from './planOrder.js'
-import { isGroup, entryCourses } from './dailyPlan.js'
+import { onPlanDay, isGroup, entryCourses } from './dailyPlan.js'
 import { addDays } from './skills.js'
 
 export const isoWeekday = day => ((new Date(`${day}T12:00:00Z`).getUTCDay() + 6) % 7) + 1 // 1 = Monday
@@ -91,6 +91,7 @@ export function forecastDay(state, slots, day, { review } = {}) {
   const used = new Set()
   const steps = []
   for (const slot of slots || []) {
+    if (!onPlanDay(slot, isoWeekday(day))) continue
     const config = slot.config || {}
     let pick = null
     if (slot.kind === 'offline') {

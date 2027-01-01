@@ -2,7 +2,7 @@
 // own test: minutes in the app on each weekday, and whether every second
 // grade skill gets its idea lesson and some practice by the semester's end.
 // Pure functions on the data the Progress section loads (progressApi.js).
-import { rotationPick, isGroup } from './dailyPlan.js'
+import { onPlanDay, rotationPick, isGroup } from './dailyPlan.js'
 import { planCourses } from './parentProgress.js'
 import { createForecast, forecastCourses, isSchoolDay, nextSchoolDay, schoolDayOnOrAfter } from './planForecast.js'
 import { shortDate } from './report.js'
@@ -28,7 +28,9 @@ const mean = list => list.reduce((sum, n) => sum + n, 0) / (list.length || 1)
 export function weekMinutes(slots = [], existing = () => true) {
   return [1, 2, 3, 4, 5].map(day => {
     let minutes = 0, review = 0
-    for (const { kind, config: c = {} } of slots) {
+    for (const slot of slots) {
+      if (!onPlanDay(slot, day)) continue
+      const { kind, config: c = {} } = slot
       if (c.once === true || kind === 'offline') continue
       if (kind === 'review') { review += REVIEW_MINUTES; continue }
       if (kind !== 'rotate') { if (existing(c.course)) minutes += minutesOf(c.course); continue }

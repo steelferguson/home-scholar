@@ -133,6 +133,11 @@ export function shapeReport(raw, map) {
 // One step's result: "9 of 10 first try", "Done", "Skipped", "Not done".
 export function stepResult(step) {
   if (step.skipped) return 'Skipped'
+  if (step.kind === 'offline') {
+    if (step.completed && step.review_state === 'approved') return 'Parent verified'
+    if (!step.completed && step.review_state === 'pending') return 'Waiting for a parent'
+    if (!step.completed && step.review_state === 'correction') return 'Try again'
+  }
   if (!step.completed) return 'Not done'
   if (num(step.attempts) > 0) return `${num(step.correct)} of ${num(step.attempts)} first try`
   return 'Done'
@@ -140,6 +145,8 @@ export function stepResult(step) {
 // 'done' (every step done or skipped, one done), 'partial', 'missed' (a past
 // school day with nothing done), 'open' (today, not finished), 'none' (no plan).
 export function dayStatus(d) {
+  if (d.steps?.some(s => s.kind === 'offline' && !s.completed && !s.skipped
+    && ['pending', 'correction'].includes(s.review_state))) return 'review'
   if (!d.planned) return d.extra ? 'partial' : d.future || !d.schoolDay ? 'none' : d.isToday ? 'open' : 'missed'
   if (d.completed && d.completed + d.skipped >= d.planned) return 'done'
   if (d.isToday) return 'open'

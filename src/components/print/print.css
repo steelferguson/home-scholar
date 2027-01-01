@@ -15,6 +15,8 @@
 .print-controls input[type=checkbox], .print-controls input[type=radio] { width: 18px; height: 18px; }
 .print-controls button, .print-controls .pc-link { border: 1px solid #999; border-radius: 8px; padding: 8px 14px; font-weight: 600; background: #fff; min-height: 40px; }
 .print-controls .pc-primary { background: #2b2e34; color: #fff; border-color: #2b2e34; }
+.print-controls .pc-primary:disabled { background: #ddd; color: #444; cursor: not-allowed; }
+.print-root:has([data-sheet="plan"]) .print-controls :is(button, select) { min-height: 48px; }
 .print-controls .pc-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .print-controls .pc-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .print-controls .pc-tabs button[aria-pressed=true] { background: #2b2e34; color: #fff; border-color: #2b2e34; }

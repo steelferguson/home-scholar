@@ -105,6 +105,12 @@ export const supabase = {
       return { data: repeat ? -1 : 0 }
     }
     if (stranger && FAMILY_ONLY_RPCS.includes(name)) return { error: { message: 'not available' } }
+    if (name === 'offline_decisions_for_week') {
+      if (stranger || !passwordConfirmed || args.p_profile_id !== 'rush' || !args.p_week_start) return { error: { code: '42501' } }
+      await window.waitForHistory?.()
+      return { data: [{ school_day: args.p_week_start, slot: 3, label: 'Handwriting', title: 'Writing', decision: 'correction',
+        checked_at: args.p_week_start + 'T17:05:00Z', note: 'Private paper check' }] }
+    }
     if (name === 'review_offline_step' && !passwordConfirmed) return { error: { code: '42501' } }
     if (stranger && name === 'wallet_summary') return { data: [] }
     const key = 'fixture:wallet_entries'

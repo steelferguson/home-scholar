@@ -12,13 +12,14 @@ import { useQuery } from '../hooks/useQuery'
 import { loadSkillMap } from '../lib/skillMap'
 import { chicagoDate } from '../lib/skills'
 import { currentWeekStart, weekStart } from '../lib/report'
+import { isPlanned } from '../lib/courseAccess'
 import { DEFAULT_PLAN, fromTemplateRows } from '../lib/dailyPlan'
 import { SKILLS, IMPLEMENTED, skillLabel } from '../lib/mathgen/index.js'
 import { MIN_LEVEL, MAX_LEVEL } from '../lib/mathgen/item.js'
 import { MIN_PROBLEMS, MAX_PROBLEMS } from '../lib/printables/math.js'
 import { FACT_SETS, TABLES, usesTables } from '../lib/printables/facts.js'
 import { spellingWeek, spellingLessons, lessonFile, SPELLING_WEEKS, READING_PASSAGES } from '../lib/printables/literacy.js'
-import { personalEntries, COURSE_NAMES } from '../lib/printables/plan.js'
+import { personalEntries, COURSE_NAMES, planWeek } from '../lib/printables/plan.js'
 import { newSeed, parseSeed } from '../lib/printables/pages.js'
 import { MathSheet, FactSheet, FactGridSheet } from '../components/print/MathSheets'
 import { SpellingSheet, HandwritingSheet } from '../components/print/WordSheets'
@@ -66,18 +67,19 @@ function usePassage(number, enabled) {
   return useQuery(`print-passage/${number}/${enabled}`, load)
 }
 
-// The child's own plan template and the course names, falling back to the
-// default plan when the database cannot be read.
+// The server includes the assigned default when the family uses it.
+// A missing response must never create work in a child's name.
 function usePlan(childId, enabled) {
   const load = useCallback(async () => {
-    if (!enabled) return null
-    const [rows, courses] = await Promise.all([
-      childId ? supabase.rpc('plan_template', { p_profile_id: childId }).then(r => (r.error ? null : r.data), () => null) : null,
+    if (!enabled || !childId) return null
+    const [template, courses] = await Promise.all([
+      supabase.rpc('plan_template', { p_profile_id: childId }),
       supabase.from('courses').select('slug,title').then(r => r.data || [], () => []),
     ])
+    if (template.error || !Array.isArray(template.data)) throw new Error('Plan unavailable')
     const names = { ...COURSE_NAMES }
     for (const c of courses) if (c?.slug && c.title && !COURSE_NAMES[c.slug]) names[c.slug] = c.title
-    return { slots: rows?.length ? fromTemplateRows(rows) : DEFAULT_PLAN, names, own: Boolean(rows?.length) }
+    return planWeek(fromTemplateRows(template.data), names)
   }, [childId, enabled])
   return useQuery(`print-plan/${childId}/${enabled}`, load)
 }
@@ -98,7 +100,7 @@ function usePersonal(childId, enabled) {
 }
 
 export default function Printables() {
-  const { profiles } = useFamily()
+  const { profiles, isFamily } = useFamily()
   const children = profiles.filter(p => p.role === 'child')
   const [params, setParams] = useSearchParams()
   const [fallbackSeed] = useState(() => newSeed())
@@ -118,8 +120,12 @@ export default function Printables() {
   const skills = (get('skills') || 'add2.regroup').split(',').filter(id => SKILLS[id])
   const week = int(get('week'), 1, SPELLING_WEEKS, 1)
   const passage = int(get('passage'), 1, READING_PASSAGES, 1)
-  const childId = children.some(c => c.id === get('child')) ? get('child') : children[0]?.id || null
-  const child = children.find(c => c.id === childId) || null
+  const weekly = sheet === 'plan'
+  const sample = weekly && get('sample') === '1'
+  const requested = children.find(c => c.id === get('child'))
+  const child = weekly && get('child') ? requested
+    : requested || (weekly && children.find(c => isPlanned(c, isFamily))) || children[0]
+  const childId = child?.id || null
   const hwSource = ['letters', 'words', 'sentence', 'blank'].includes(get('source')) ? get('source') : 'letters'
   const factSet = FACT_SETS[get('set')] ? get('set') : 'add20'
   const tables = (get('tables') || '2,5,10').split(',').map(Number).filter(t => TABLES.includes(t))
@@ -127,7 +133,7 @@ export default function Printables() {
 
   const spelling = useSpellingWeek(week, sheet === 'spelling' || (sheet === 'handwriting' && hwSource === 'words'))
   const reading = usePassage(passage, sheet === 'passage')
-  const plan = usePlan(childId, sheet === 'plan')
+  const plan = usePlan(childId, weekly && !sample && isPlanned(child, isFamily))
   const personal = usePersonal(childId, sheet === 'personal')
 
   const seedControls = <div className="pc-row">
@@ -135,7 +141,8 @@ export default function Printables() {
     <button type="button" onClick={() => set({ seed: newSeed() })}>New problems</button>
     <span className="pc-note">Write down the sheet number to print the same sheet again.</span>
   </div>
-  const childPicker = children.length > 1 && <label>Child <select value={childId || ''} onChange={e => set({ child: e.target.value })}>
+  const childPicker = (children.length > 1 || (!child && children.length > 0)) && <label>Child <select value={childId || ''} onChange={e => set({ child: e.target.value })}>
+    {!child && <option value="" disabled>Select a child</option>}
     {children.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
   </select></label>
 
@@ -236,19 +243,45 @@ export default function Printables() {
     body = <ReadingLogSheet start={start} />
   } else if (sheet === 'report') {
     body = <BookReportSheet />
-  } else if (sheet === 'plan') {
-    controls = <>{childPicker}{plan.data && <p className="pc-note">{plan.data.own ? `From ${child?.name || 'the child'}’s plan template.` : 'The default second grade week (the child’s own plan could not be read).'}</p>}</>
-    body = plan.loading ? <p role="status">Loading the plan…</p> : <PlanSheet name={child?.name} slots={plan.data?.slots || DEFAULT_PLAN} names={plan.data?.names || COURSE_NAMES} />
+  } else if (weekly) {
+    let status
+    if (sample) {
+      body = <PlanSheet sample rows={planWeek(DEFAULT_PLAN)} />
+    } else if (!child) {
+      status = <p role="status">{children.length ? 'Choose a child to see their weekly plan.' : 'Add a child to print a weekly plan.'}</p>
+    } else if (!isPlanned(child, isFamily)) {
+      status = <p role="status">{child.name} chooses lessons freely and has no weekly plan.</p>
+    } else if (plan.loading) {
+      status = <p role="status">Loading {child.name}’s plan…</p>
+    } else if (plan.error || !plan.data?.length) {
+      status = <div className="pc-row">
+        {plan.error ? <p role="alert">Couldn’t load {child.name}’s weekly plan.</p>
+          : <p role="status">There are no weekly activities to print for {child.name}.</p>}
+        <button type="button" onClick={plan.retry}>Try again</button>
+      </div>
+    } else {
+      status = <p className="pc-note">From {child.name}’s plan template. Changes to individual days are separate.</p>
+      body = <PlanSheet name={child.name} rows={plan.data} />
+    }
+    controls = <>
+      <div className="pc-row">
+        {!sample && childPicker}
+        <button type="button" onClick={() => set({ sample: sample ? null : 1 })}>
+          {sample ? 'Back to weekly plan' : 'Show sample week'}
+        </button>
+      </div>
+      {status}
+    </>
   }
 
   return <div className="print-root">
     <div className="print-controls">
       <div className="pc-row" style={{ justifyContent: 'space-between' }}>
         <h1>Printables</h1>
-        <div className="pc-row"><button type="button" className="pc-primary" onClick={() => window.print()}>Print</button></div>
+        <div className="pc-row"><button type="button" className="pc-primary" disabled={weekly && !body} onClick={() => window.print()}>Print</button></div>
       </div>
       <div className="pc-tabs" role="group" aria-label="Kind of sheet">
-        {SHEETS.map(s => <button key={s.id} type="button" aria-pressed={sheet === s.id} onClick={() => setParams(s.id === 'math' ? {} : { sheet: s.id }, { replace: true })}>{s.label}</button>)}
+        {SHEETS.map(s => <button key={s.id} type="button" aria-pressed={sheet === s.id} onClick={() => setParams({ ...(s.id === 'math' ? {} : { sheet: s.id }), ...(get('child') ? { child: get('child') } : {}) }, { replace: true })}>{s.label}</button>)}
       </div>
       {controls}
       <p className="pc-note">Prints on US Letter in black and white. In the print dialog choose 100% scale (or "Actual size"). Answer keys and the grown-up's pages come last.</p>

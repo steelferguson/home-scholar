@@ -134,7 +134,7 @@ const as = (db, uid) => db.exec(`SELECT set_config('test.uid', '${uid || ''}', f
 const profile = async (db, name) => (await rows(db, `SELECT id FROM profiles WHERE name=$1`, [name]))[0]?.id
 const addChild = (db, name) => db.query(`INSERT INTO profiles(user_id,name,role) SELECT $1,$2,'child' WHERE NOT EXISTS (SELECT FROM profiles WHERE name=$2)`, [family, name])
 
-const GRADE2 = { 'math-facts': 6, 'math-strategies': 7, 'times-tables': 14, 'math-ideas': 52, 'math-practice': 85, 'reading-2': 120, 'reading-skills': 13, 'reading-stories': 30,
+const GRADE2 = { 'math-facts': 8, 'math-strategies': 7, 'times-tables': 14, 'math-ideas': 52, 'math-practice': 85, 'reading-2': 120, 'reading-skills': 13, 'reading-stories': 30,
   'word-work-2': 36, 'grammar-2': 36, 'grammar-ideas': 17, 'writing-2': 42, 'science-2': 20, 'science-practice': 31, 'social-2': 20, 'social-practice': 33,
   'mind-quest': 12, 'typing-1': 16, 'money-smart': 6, checkups: 4 }
 const NEW_COURSES = Object.keys(GRADE2).filter(s => s !== 'math-facts')

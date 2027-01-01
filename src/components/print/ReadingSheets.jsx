@@ -1,7 +1,7 @@
 import { Pages } from './Page'
 import { paperQuestions, questionPages, passagePages } from '../../lib/printables/literacy.js'
 import { CONTENT_HEIGHT } from '../../lib/printables/pages.js'
-import { planWeek, SCHOOL_DAYS } from '../../lib/printables/plan.js'
+import { SCHOOL_DAYS } from '../../lib/printables/plan.js'
 import { weekDays, shortDate } from '../../lib/report.js'
 
 const Lines = ({ n }) => <div className="ps-lines">{Array.from({ length: n }, (_, i) => <i key={i} />)}</div>
@@ -65,10 +65,11 @@ export function PassageSheet({ content, number }) {
   return <Pages title={content.title} footer={`Reading passage ${number}`} pages={pages} />
 }
 
-export function PlanSheet({ name, slots, names }) {
-  const rows = planWeek(slots, names)
-  return <Pages title={`${name ? `${name}'s` : 'My'} school week`} pages={[{
-    instructions: 'Tick each box when it is done.',
+export function PlanSheet({ name, rows, sample = false }) {
+  const title = sample ? 'Sample week · Second grade' : `${name}'s school week`
+  return <Pages title={title} pages={[{
+    noName: sample,
+    instructions: sample ? 'Example activities for planning a school week.' : 'Tick each box when it is done.',
     body: <table className="ps-table ps-plan">
       <thead><tr><th>Step</th>{SCHOOL_DAYS.map(d => <th key={d}>{d}</th>)}</tr></thead>
       <tbody>{rows.map((row, r) => <tr key={r}><th>{row.label}{row.offline ? ' (off screen)' : ''}</th>

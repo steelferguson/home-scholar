@@ -90,6 +90,16 @@ CREATE TABLE IF NOT EXISTS public.daily_plan_templates (
 ALTER TABLE public.daily_plan_templates ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.daily_plan_templates FROM PUBLIC, anon, authenticated;
 
+-- Optional ISO weekdays. Older templates and default slots run every day.
+ALTER TABLE public.daily_plan_templates DROP CONSTRAINT IF EXISTS plan_iso_days;
+ALTER TABLE public.daily_plan_templates ADD CONSTRAINT plan_iso_days CHECK (
+  NOT (config ? 'iso_days') OR (
+    jsonb_typeof(config->'iso_days') = 'array'
+    AND jsonb_array_length(config->'iso_days') BETWEEN 1 AND 7
+    AND (config->'iso_days') <@ '[1,2,3,4,5,6,7]'::jsonb
+  )
+);
+
 -- child_daily_steps: more than five slots, offline steps without a lesson, and
 -- what the page needs to show each step. Existing rows (today's and history)
 -- are kept and backfilled; the kind column marks rows not yet backfilled.
@@ -285,7 +295,9 @@ RETURNS boolean LANGUAGE sql STABLE SET search_path = '' AS $$
     SELECT coalesce(t.config->>'free', '') = 'true'
     FROM public.child_daily_steps s
     LEFT JOIN public.lessons l ON l.id = s.lesson_id
-    JOIN public.plan_template_rows(p_profile_id) t ON t.kind = s.kind AND CASE t.kind
+    JOIN public.plan_template_rows(p_profile_id) t ON t.kind = s.kind
+      AND (NOT (t.config ? 'iso_days') OR (t.config->'iso_days') @> jsonb_build_array(extract(isodow from p_day)::integer))
+      AND CASE t.kind
       WHEN 'offline' THEN s.title IS NOT DISTINCT FROM trim(t.config->>'title')
       WHEN 'rotate' THEN coalesce(s.course_slug, '') = ANY(public.plan_rotate_slugs(t.config))
       WHEN 'course_lesson' THEN s.course_slug = t.config->>'course' AND l.lesson_number::text = t.config->>'lesson_number'
@@ -414,7 +426,9 @@ DECLARE
 BEGIN
   SELECT coalesce(max(s.slot), 0) INTO v_slot FROM public.child_daily_steps s
   WHERE s.profile_id = p_profile_id AND s.school_day = p_day;
-  FOR t IN SELECT * FROM public.plan_template_rows(p_profile_id) LOOP
+  FOR t IN SELECT r.* FROM public.plan_template_rows(p_profile_id) r
+    WHERE NOT (r.config ? 'iso_days') OR (r.config->'iso_days') @> jsonb_build_array(extract(isodow from p_day)::integer)
+    ORDER BY r.pos LOOP
     -- A step kept from earlier today (finished or skipped) stands in for the
     -- first template slot with the same content, wherever that slot moved.
     v_kept := NULL;

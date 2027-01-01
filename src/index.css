@@ -395,3 +395,12 @@ a { text-decoration: none; }
 .path-reveal strong { font-size:1.7rem; line-height:1.1; display:block; margin-bottom:12px }
 .path-reveal p { font-size:1.12rem }
 .path-reveal button { font-weight:900; background:#ffe699; color:#352675; border-radius:40px; min-height:54px; padding:0 26px }
+
+.family-plan .plan-days { display: grid; min-width: 0; gap: 10px; padding: 12px; background: #f3f7f5; border: 1px solid #cfddd6; border-radius: 14px; }
+.plan-day-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: 5px; }
+.family-plan .plan-day-tabs button { padding: 6px 1px; min-height: 54px; background: #fff; border: 1px solid #bccbc4; border-radius: 9px; color: #21483d; font-size: 13px; }
+.plan-day-tabs strong { display: block; font-size: 17px; }
+.family-plan .plan-day-tabs [aria-pressed=true] { background: #205547; color: #fff; }
+.plan-day-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 4px; }
+.family-plan .plan-day-options .plan-check { background: white; border-radius: 8px; padding: 8px; min-height: 48px; font-size: 14px; line-height: 1.4; cursor: pointer; overflow-wrap: anywhere; }
+.family-plan .plan-day-options .plan-check input { accent-color: #205547; }

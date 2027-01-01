@@ -1,5 +1,5 @@
--- Second grade math facts: three more Math Facts sets (facts to 20, missing
--- numbers), a Math Strategies course and a Times Tables course. All are
+-- Second grade math facts: five more Math Facts sets (facts to 20, missing
+-- numbers and facts within ten), a Math Strategies course and a Times Tables course. All are
 -- math_practice lessons; the content JSONs ship with the app under /content/.
 -- Run in the Supabase SQL Editor after seed_math_facts.sql. Safe to re-run.
 -- Lessons 1 to 3 of math-facts are not touched (the daily plan uses them).
@@ -13,7 +13,7 @@ VALUES
   ('math-strategies', 'Math Strategies', 'Fact tricks: plus 0 and 1, doubles, near doubles, make ten, plus 9, plus 10 and fact families. A miss shows the trick.', 'English', 'English', 7, 'kids', 6),
   ('times-tables', 'Times Tables', 'Multiplication and division facts, one table at a time. Type the answer on the keypad.', 'English', 'English', 14, 'kids', 7)
 ON CONFLICT (slug) DO NOTHING;
-UPDATE public.courses SET lesson_count = 6 WHERE slug = 'math-facts' AND lesson_count < 6;
+UPDATE public.courses SET lesson_count = 8 WHERE slug = 'math-facts' AND lesson_count < 8;
 
 -- 2. Lessons.
 INSERT INTO public.lessons (course_id, lesson_number, title, lesson_type, content_url)
@@ -22,7 +22,9 @@ FROM public.courses c
 JOIN (VALUES
   (4, 'Adding to 20', '/content/math-facts/lesson_04.json'),
   (5, 'Subtracting from 20', '/content/math-facts/lesson_05.json'),
-  (6, 'Missing Numbers', '/content/math-facts/lesson_06.json')
+  (6, 'Missing Numbers', '/content/math-facts/lesson_06.json'),
+  (7, 'Easy Addition', '/content/math-facts/lesson_07.json'),
+  (8, 'Easy Subtraction', '/content/math-facts/lesson_08.json')
 ) AS v(n, title, url) ON TRUE
 WHERE c.slug = 'math-facts'
 ON CONFLICT (course_id, lesson_number) DO NOTHING;

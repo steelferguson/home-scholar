@@ -65,6 +65,13 @@ for the parent password. The server requires a password sign-in within the
 last minute on the family account. Private notes stay with the decision and
 are never sent to the child, Home Base or Sidney.
 
+In **Parent → Reports → This week**, expand a day to see which assignments
+are waiting, need another try or have been verified. A later approval counts
+on the original school day without extending the estimate of study time.
+**Review history** asks for your password again and shows the family's
+decisions and private notes for that child and week. It closes after one
+minute or when you leave. Notes stay out of printed reports and exports.
+
 Reports survive skipping, rebuilding and the end of the day. A child can
 resubmit a correction today. For older reports, check the work together and
 record completion from the parent queue. Only the first approval can award
@@ -222,7 +229,9 @@ _Last updated: 2027-01-01_
   the dashboard, parent balances + adjust-with-reason on the parent page.
   Checks: `node tests/wallet-db.mjs` (PGlite) and `node tests/wallet-browser.mjs`.
 - **Math Facts practice sets** — course `math-facts`, lesson type `math_practice`
-  (three sets: addition, subtraction, mixed, 0-9). 20 typed answers on a big
+  includes Easy Addition and Easy Subtraction (sets 7 and 8). Each gives ten questions
+  with sums or starting numbers through ten and no negative answers. Existing
+  addition, subtraction and mixed sets keep 20 typed answers on a big
   keypad (`components/math/`), wrong answers return at the end of the set,
   misses weight the next set (`flashcard_progress`, deck `math-facts`).
   Rules in `src/lib/mathFacts.js`; SQL in `scripts/seed_math_facts.sql`.

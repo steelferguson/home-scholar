@@ -251,7 +251,7 @@ test('every content_url in seed_math_facts_2.sql loads and builds a full set', a
   const { readFileSync } = await import('node:fs')
   const seed = readFileSync(new URL('../scripts/seed_math_facts_2.sql', import.meta.url), 'utf8')
   const urls = [...seed.matchAll(/'\/content\/([\w-]+)\/(lesson_\d+\.json)'/g)]
-  assert.equal(urls.length, 3 + 7 + 14)
+  assert.equal(urls.length, 5 + 7 + 14)
   for (const [, course, file] of urls) {
     const content = JSON.parse(readFileSync(new URL(`../public/content/${course}/${file}`, import.meta.url)))
     assert.equal(content.type, 'math_practice')
@@ -269,5 +269,22 @@ test('every content_url in seed_math_facts_2.sql loads and builds a full set', a
   for (const n of [1, 2, 3]) {
     const old = JSON.parse(readFileSync(new URL(`../public/content/math-facts/lesson_0${n}.json`, import.meta.url)))
     assert.deepEqual(Object.keys(old).sort(), ['operation', 'questions', 'type'], 'daily plan lessons stay plain')
+  }
+})
+
+test('easy sets cover every fact through ten and never go over ten or below zero', async () => {
+  const { readFileSync } = await import('node:fs')
+  for (const [n, op] of [[7, '+'], [8, '-']]) {
+    const content = JSON.parse(readFileSync(new URL(`../public/content/math-facts/lesson_0${n}.json`, import.meta.url)))
+    const bank = factsFor(content)
+    assert.equal(content.questions, 10)
+    assert.equal(new Set(bank.map(f => f.key)).size, 66)
+    for (const f of bank) {
+      assert.equal(f.op, op)
+      for (const value of [f.a, f.b, f.answer]) assert.ok(Number.isInteger(value) && value >= 0 && value <= 10)
+      assert.equal(f.answer, op === '+' ? f.a + f.b : f.a - f.b)
+    }
+    assert.ok(bank.some(f => f.key === (op === '+' ? '7+3' : '10-7')))
+    assert.ok(bank.some(f => f.key === (op === '+' ? '1+2' : '4-4')))
   }
 })

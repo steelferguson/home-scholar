@@ -5,10 +5,11 @@ import {
 } from '../../../lib/report'
 import { loadWeek, useLoad } from './reportApi'
 import { slipLine } from '../../../lib/readingSlips'
+import OfflineHistory from './OfflineHistory'
 import { LoadState, Tile, MissingNote } from './Common'
 
 const STATUS = {
-  done: ['✓', 'Plan done'], partial: ['•', 'Part done'], open: ['…', 'In progress'], missed: ['○', 'Nothing done'], none: ['', 'No plan'],
+  review: ['…', 'Waiting for review or a correction'], done: ['✓', 'Plan done'], partial: ['•', 'Part done'], open: ['…', 'In progress'], missed: ['○', 'Nothing done'], none: ['', 'No plan'],
 }
 
 // This week: day strip, totals by subject, skills mastered and stuck,
@@ -26,13 +27,16 @@ export default function WeekTab({ client, child }) {
       <h3 className="rp-weektitle"><span className="rp-printonly">{child.name}, weekly report: </span>{weekLabel(start)}</h3>
       <button type="button" className="rp-btn rp-noprint" disabled={!canGoForward(start)} onClick={() => setStart(shiftWeek(start, 1))} aria-label="Next week">Next ›</button>
     </div>
-    <LoadState load={load}>{report => <WeekBody report={report} child={child} />}</LoadState>
+    <LoadState load={load}>{report => <WeekBody report={report} child={child} client={client} start={start} />}</LoadState>
   </div>
 }
 
-function WeekBody({ report, child }) {
+function WeekBody({ report, child, client, start }) {
   const { totals, skills, reading, subjects } = report
   if (report.empty) return <p className="rp-note">No plan steps or lessons this week.</p>
+  const outstanding = report.days.flatMap(d => d.steps).filter(s => s.kind === 'offline' && !s.completed && !s.skipped)
+  const waiting = outstanding.filter(s => s.review_state === 'pending').length
+  const retry = outstanding.filter(s => s.review_state === 'correction').length
   const done = totals.completed + totals.extra
   return <>
     <div className="rp-tiles">
@@ -52,6 +56,10 @@ function WeekBody({ report, child }) {
       </div>)}
     </section>
     <p className="rp-legend">✓ plan done · • part done · ○ nothing done · counts are steps done of planned</p>
+
+    {(waiting > 0 || retry > 0) && <p className="rp-note">
+      {[waiting && (waiting + ' waiting for a parent'), retry && (retry + ' to try again')].filter(Boolean).join(' · ')}
+    </p>}
 
     <section className="rp-block">
       <h4>By subject</h4>
@@ -103,6 +111,8 @@ function WeekBody({ report, child }) {
         </ul>
       </details>)}
     </section>
+    {report.days.some(d => d.steps.some(s => s.kind === 'offline')) &&
+      <OfflineHistory key={child.id + start} client={client} profileId={child.id} start={start} />}
     <p className="rp-printonly rp-muted">Printed from Home Scholar. {done} lessons and steps done in the week of {shortDate(report.weekStart)}.</p>
   </>
 }
