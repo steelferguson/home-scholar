@@ -1,11 +1,11 @@
 # Buddy suits v1
 
-One, five and twelve distinct Grade 2 path lessons earn Comet Pilot
-(comet), Dragon Scout (dragon) and Moon Mage (moon). Each ID doubles as
-the permanent achievement key within v1. Count Scholar finish receipts
-and completed, unskipped digital plan rows once per lesson UUID across
-both routes. No clicks, progress flags alone, offline tasks or balances.
-This uses Scholar's existing completion checks, not independent grading.
+Every five active school days earn the next suit in order, Comet Pilot,
+Dragon Scout and Moon Mage. Existing awards carry over at rollout. Days
+need not be consecutive. One or more verified digital lesson finishes
+count once per Chicago date. Assigned daily repeats can count on a new
+day. Free-choice replays, skips and progress flags alone do not count.
+Home Base still receives only earned IDs. Daily Five is separate.
 
 Only a parent-approved suit grant may call home_base_suits_v1
 (p_token, p_expected_profile). Null means no access. Success returns
@@ -46,7 +46,7 @@ Synthetic profiles at 390 × 844 and 810 × 1080
 Run tests/profiles-serve.mjs and tests/path-browser.mjs with Playwright.
 Open My path, choose Plus 10 and finish the practice set. A planned
 learner's unpaid extra practice earns nothing. A free-choice learner's
-saved finish returns to the path with the first award. Dismiss and
+fifth active day returns to the path with the first award. Dismiss and
 reload to see a single inline announcement. Verify the opt-in and
 revoke controls separately with tests/home-base-link-browser.mjs.
 Run tests/full-setup-db.mjs for the underlying receipt and grant checks.

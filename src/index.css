@@ -404,3 +404,15 @@ a { text-decoration: none; }
 .plan-day-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 4px; }
 .family-plan .plan-day-options .plan-check { background: white; border-radius: 8px; padding: 8px; min-height: 48px; font-size: 14px; line-height: 1.4; cursor: pointer; overflow-wrap: anywhere; }
 .family-plan .plan-day-options .plan-check input { accent-color: #205547; }
+
+.lesson-views {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  padding: 5px; margin: 0 0 20px; border-radius: 20px; background: #e4eeeb;
+}
+.lesson-views a {
+  display: grid; place-items: center; min-height: 50px; border-radius: 16px;
+  color: #244b46; font-size: 19px; font-weight: 750; text-decoration: none;
+}
+.lesson-views a[aria-current] {
+  background: #116258; color: white; box-shadow: 0 3px 0 #0a463f;
+}

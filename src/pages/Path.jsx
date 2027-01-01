@@ -114,6 +114,10 @@ export default function Path({ user }) {
   return <div className={`app-page path-page path-${subject || 'math'}`}>
     <AppHeader user={user} backTo="/" backLabel={planned ? 'Today’s plan' : 'My courses'} />
     <main className="path-main">
+      {planned && <nav className="lesson-views" aria-label="Learning">
+        <Link to="/">Today</Link>
+        <Link aria-current="page" to="/path">My path</Link>
+      </nav>}
       <div className="flex items-center justify-between gap-3 flex-wrap"><h1 className="path-title">My path</h1>{planned && <EngagementStrip client={supabase} profile={active} compact />}</div>
       {active?.role === 'child' && isFamily && <PathAward key={active.id} id={active.id} />}
       {skills.loading || skills.error ? <LoadState loading={skills.loading} message={skills.loading ? 'Loading your path…' : 'Couldn’t load your path.'} onRetry={skills.retry} />

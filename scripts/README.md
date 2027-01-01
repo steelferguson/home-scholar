@@ -32,6 +32,10 @@ the upgrade, then `setup_buddy_reports.sql`. Existing links stay read-only.
 
 After `setup_buddy_reports.sql`, apply `setup_buddy_sharing.sql` before deploying the parent controls. No scopes change on upgrade.
 
+### Active days and staged math
+
+Apply `setup_active_days.sql` last, including after any replay of `setup_buddy_suits.sql`. For existing installations also replace only `plan_slot_lesson` from `daily_plan_v2.sql`.
+
 ## Ordering traps
 
 - **`daily_plan.sql` is never run again after `daily_plan_v2.sql`.** v2
@@ -237,6 +241,7 @@ content first, so every `content_url` the seeds add already loads.
 52. `setup_offline_review.sql` - after the updated lesson agent and family ledger scripts, protect offline work and parent sign-off
 53. `setup_buddy_reports.sql` - opt-in Buddy reports for parent review
 54. `setup_buddy_sharing.sql`
+55. `setup_active_days.sql`
 
 ## B. A fresh database
 
@@ -312,6 +317,7 @@ content first, so every `content_url` the seeds add already loads.
 70. `setup_offline_review.sql`
 71. `setup_buddy_reports.sql`
 72. `setup_buddy_sharing.sql`
+73. `setup_active_days.sql`
 
 Also create the public `visual` storage bucket if you host content there
 (`migrate_visual_lessons.sql` header); the app serves `/content/...` itself.

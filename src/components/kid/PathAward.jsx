@@ -4,9 +4,9 @@ import { useVisibleRefresh } from '../../hooks/useLearnerSync'
 import { supabase } from '../../supabaseClient'
 
 const awards = [
-  ['comet', 'Comet Pilot', 1],
-  ['dragon', 'Dragon Scout', 5],
-  ['moon', 'Moon Mage', 12],
+  ['comet', 'Comet Pilot'],
+  ['dragon', 'Dragon Scout'],
+  ['moon', 'Moon Mage'],
 ]
 
 
@@ -37,7 +37,7 @@ export default function PathAward({ id }) {
       <path fill="#713994" d="M35 10 40 23 54 29 40 34 35 48 30 34 16 29 30 23Z"/>
     </svg>
     <div><strong>You earned {last[1]}!</strong>
-      <p>{last[2] === 1 ? 'Your first path lesson!' : last[2] + ' different path lessons!'} Wear your suit in Buddy’s closet in Home Base.</p>
+      <p>Wear your suit in Buddy’s closet in Home Base.{earned.length < awards.length && ' Finish a lesson on five more days for the next suit.'}</p>
     </div>
   </div>
   return <>

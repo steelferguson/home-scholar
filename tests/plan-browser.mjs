@@ -42,6 +42,8 @@ try {
   assert.equal(await page.getByRole('link', { name: 'Start' }).count(), 1)
   assert.match(await page.getByRole('link', { name: 'Start' }).getAttribute('href'), /math-facts\/lesson\/3$/)
   assert.equal(await page.getByRole('button', { name: 'I did it' }).count(), 0, 'off-screen cards wait their turn')
+  assert.equal(await page.getByRole('region', {name:'Today', exact:true}).locator('.plan-step').count(), 7)
+  assert.equal(await page.getByRole('link', {name:'Today', exact:true}).getAttribute('aria-current'), 'page')
   await both('plan-mid')
 
   // Parent: skip the fourth math set today, allow any order, add a card.

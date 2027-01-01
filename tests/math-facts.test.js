@@ -277,7 +277,7 @@ test('easy sets cover every fact through ten and never go over ten or below zero
   for (const [n, op] of [[7, '+'], [8, '-']]) {
     const content = JSON.parse(readFileSync(new URL(`../public/content/math-facts/lesson_0${n}.json`, import.meta.url)))
     const bank = factsFor(content)
-    assert.equal(content.questions, 10)
+    assert.equal(content.questions, 20)
     assert.equal(new Set(bank.map(f => f.key)).size, 66)
     for (const f of bank) {
       assert.equal(f.op, op)

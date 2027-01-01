@@ -24,6 +24,9 @@ export async function checkFamilyLedger(db, family, stranger, child, sibling) {
   const adjustment = (cents, reason) => one('SELECT adjust_wallet($1,$2,$3,$4) AS data', [child, request, cents, reason])
   const finishFree = async (id, attempt = crypto.randomUUID()) => (await one('SELECT finish_free_choice($1,$2,$3) AS cents', [sibling, id, attempt])).cents
 
+  // Simulate a child who had already earned the first suit before rollout.
+  await db.exec('RESET ROLE')
+  await query('INSERT INTO buddy_day_baseline VALUES ($1, now(), 1) ON CONFLICT (profile_id) DO UPDATE SET previous=1', [sibling])
   await as(family)
   await auth(120)
   await assert.rejects(assign(sibling, lesson, 650, 2), /Fresh parent password/)
@@ -291,22 +294,29 @@ export async function checkFamilyLedger(db, family, stranger, child, sibling) {
   assert.equal(new Set([...page.entries, ...rest.entries].map(entry => entry.id)).size, page.count)
   assert.equal(page.balance, [...page.entries, ...rest.entries].reduce((sum, row) => sum + row.cents, 0))
   // A new free-choice learner starts with client progress only. Completing
-  // twelve different path sources reaches each threshold exactly once.
+  // many lessons in one day advances the suit counter just once.
   await db.exec('RESET ROLE')
   const learner = (await one("INSERT INTO profiles(user_id,name,role) VALUES ($1,'Path test','child') RETURNING id", [family])).id
   await query('INSERT INTO free_choice_profiles(profile_id) VALUES ($1)', [learner])
   await query("INSERT INTO course_assignments(profile_id,course_id) SELECT $1,id FROM courses WHERE slug='math-practice'", [learner])
-  const lessons = (await query("SELECT l.id FROM lessons l JOIN courses c ON c.id=l.course_id WHERE c.slug='math-practice' ORDER BY lesson_number LIMIT 12")).rows
-  assert.equal(lessons.length, 12)
+  const lessons = (await query("SELECT l.id FROM lessons l JOIN courses c ON c.id=l.course_id WHERE c.slug='math-practice' ORDER BY lesson_number LIMIT 16")).rows
+  assert.equal(lessons.length, 16)
   await query("INSERT INTO user_progress(user_id,profile_id,lesson_id,status,completed_at) VALUES ($1,$2,$3,'completed',now())", [family, learner, lessons[0].id])
   await as(family)
   const awards = async () => (await one('SELECT my_path_suits_v1($1) AS data', [learner])).data.earned
   assert.deepEqual(await awards(), [])
-  for (const [i, source] of lessons.entries()) {
+  for (const source of lessons) {
     const finish = () => query('SELECT finish_free_choice($1,$2,gen_random_uuid())', [learner, source.id])
     await finish()
     await finish()
-    assert.deepEqual(await awards(), i < 4 ? ['comet'] : i < 11 ? ['comet', 'dragon'] : ['comet', 'dragon', 'moon'])
+    assert.deepEqual(await awards(), [], 'same-day sets and retries count once')
+  }
+  await assert.rejects(query('UPDATE buddy_day_baseline SET previous=3'), /permission denied/)
+  for (let i = 1; i <= 14; i++) {
+    await db.exec('RESET ROLE')
+    await query("UPDATE free_choice_completions SET finished_at=now()-$3::int*interval '1 day' WHERE profile_id=$1 AND lesson_id=$2", [learner, lessons[i].id, i*2])
+    await as(family)
+    assert.deepEqual(await awards(), ['comet','dragon','moon'].slice(0, Math.floor((i+1)/5)))
   }
   assert.equal((await one('SELECT earned_today FROM wallet_summary() WHERE profile_id=$1', [learner])).earned_today, 50)
   await db.exec("RESET ROLE; RESET test.jwt; RESET test.uid")

@@ -38,6 +38,10 @@ try {
   await page.getByRole('link', { name: 'My path' }).click()
   await page.getByRole('heading', { name: 'My path' }).waitFor()
 
+  await page.getByRole('link', { name: 'Today', exact: true }).tap()
+  await page.getByTestId('plan-progress').waitFor()
+  assert.equal(await page.getByTestId('plan-progress').innerText(), planBefore)
+  await page.getByRole('link', { name: 'My path', exact: true }).tap()
   // Math: tabs only for subjects with lessons; node states from the sample.
   await page.locator('.path-node').first().waitFor()
   assert.deepEqual((await page.locator('.path-tab').allInnerTexts()).map(t => t.replace(/\s+/g, ' ')), ['🔢 Math', '📖 Reading'])
@@ -142,6 +146,7 @@ try {
     localStorage.setItem('fixture:skill_progress:zinc', JSON.stringify(sampleProgress()))
     localStorage.setItem('fixture:course_assignments', JSON.stringify(['strategies', 'math'].map(course_id => ({ profile_id: 'zinc', course_id }))))
     localStorage.setItem('fixture:skills', 'sample')
+    localStorage.setItem('fixture:prior-days:zinc', '4')
     sessionStorage.clear()
   })
   await page.goto(base + '/')
