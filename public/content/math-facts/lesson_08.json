@@ -1,0 +1,7 @@
+{
+  "type": "math_practice",
+  "title": "Easy Subtraction",
+  "operation": "subtraction",
+  "max_sum": 10,
+  "questions": 10
+}

@@ -140,7 +140,7 @@ Home Base can read a linked child’s saved day for My Day and request hints fro
 
 ## Status
 
-_Last updated: 2026-12-31_
+_Last updated: 2027-01-01_
 
 **In review (2026-12-31)** · [Buddy suits](docs/BUDDY_SUITS.md) celebrate verified path milestones. New parent consent required for sharing.
 
@@ -229,7 +229,9 @@ _Last updated: 2026-12-31_
   the dashboard, parent balances + adjust-with-reason on the parent page.
   Checks: `node tests/wallet-db.mjs` (PGlite) and `node tests/wallet-browser.mjs`.
 - **Math Facts practice sets** — course `math-facts`, lesson type `math_practice`
-  (three sets: addition, subtraction, mixed, 0-9). 20 typed answers on a big
+  includes Easy Addition and Easy Subtraction (sets 7 and 8). Each gives ten questions
+  with sums or starting numbers through ten and no negative answers. Existing
+  addition, subtraction and mixed sets keep 20 typed answers on a big
   keypad (`components/math/`), wrong answers return at the end of the set,
   misses weight the next set (`flashcard_progress`, deck `math-facts`).
   Rules in `src/lib/mathFacts.js`; SQL in `scripts/seed_math_facts.sql`.
