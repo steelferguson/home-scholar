@@ -1,0 +1,7 @@
+{
+  "type": "math_practice",
+  "title": "Easy Addition",
+  "operation": "addition",
+  "max_sum": 10,
+  "questions": 10
+}
