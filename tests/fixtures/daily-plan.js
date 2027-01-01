@@ -3,7 +3,7 @@
 // the real rule; keep this in step with it.
 import { courses, lessons } from './supabase'
 import { chicagoDate } from '../../src/lib/wallet'
-import { DEFAULT_PLAN, entryCourses, rotationCourses, canPay as payable } from '../../src/lib/dailyPlan'
+import { onPlanDay, DEFAULT_PLAN, entryCourses, rotationCourses, canPay as payable } from '../../src/lib/dailyPlan'
 import { planKey } from '../../src/lib/planOrder'
 
 const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback } catch { return fallback } }
@@ -91,6 +91,7 @@ function build(id, day, kept) {
   const matched = new Set()
   const weekday = ((new Date(`${day}T12:00:00Z`).getUTCDay() + 6) % 7) + 1
   for (const slot of templateRows(id)) {
+    if (!onPlanDay(slot, weekday)) continue
     const hold = steps.find(step => !matched.has(step) && sameContent(step, slot))
     if (hold) { matched.add(hold); hold.template_position = slot.pos; continue }
     let course = null, lesson = null

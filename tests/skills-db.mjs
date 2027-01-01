@@ -52,6 +52,23 @@ try {
   await as(family)
   const [rush] = await rows(`INSERT INTO profiles(user_id,name) VALUES ($1,'Rush') RETURNING id`, [family])
   const [parent] = await rows(`SELECT id FROM profiles WHERE user_id=$1 AND role='parent'`, [family])
+  // Weekday choices filter the actual generated steps, before slot numbering.
+  const [student] = await rows("INSERT INTO profiles(user_id,name) VALUES ($1,'Example') RETURNING id", [family])
+  const sample = [
+    {kind:'offline',config:{title:'Paper',iso_days:[1,2,3,4,5]}},
+    ...[1,2,3,3].map(lesson_number => ({kind:'course_lesson',paid:true,config:{course:'math-facts',lesson_number}})),
+  ]
+  const save = slots => rows('select save_plan_template($1,$2)',[student.id, JSON.stringify(slots)])
+  await save(sample)
+  for (const [date,n] of [['2027-01-02',4],['2027-01-03',4],['2027-01-04',5],['2027-01-08',5]]) {
+    await rows('select plan_build_steps($1,$2)',[student.id,date])
+    const steps = await rows('select slot,paid from child_daily_steps where profile_id=$1 and school_day=$2 order by slot',[student.id,date])
+    assert.equal(steps.length,n,date)
+    assert.equal(steps.filter(x=>x.paid).length,4)
+    assert.equal(steps[0].slot,1)
+  }
+  for (const iso_days of [[], [0], ['1'], [8], null]) await assert.rejects(save([{kind:'review',config:{iso_days}}]))
+  assert.equal((await rows('select * from plan_template_rows($1)',[student.id])).length,5)
   const lesson = async (slug, n) => (await rows(`SELECT l.id FROM lessons l JOIN courses c ON c.id=l.course_id WHERE c.slug=$1 AND l.lesson_number=$2`, [slug, n]))[0].id
   const facts2 = await lesson('math-facts', 2), reading1 = await lesson('reading-2', 1)
   const today = (await rows(`SELECT ((now() AT TIME ZONE 'America/Chicago')::date)::text AS d`))[0].d
