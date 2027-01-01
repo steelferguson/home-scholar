@@ -1,5 +1,5 @@
 // The weekly plan checklist and the personalized math sheet. Pure.
-import { DEFAULT_PLAN, rotationPick, rotationCourses, entryName, WEEKDAY_NAMES } from '../dailyPlan.js'
+import { onPlanDay, DEFAULT_PLAN, rotationPick, rotationCourses, entryName, WEEKDAY_NAMES } from '../dailyPlan.js'
 import { hasSkill } from '../mathgen/index.js'
 import { isReviewDue } from '../skills.js'
 
@@ -43,6 +43,8 @@ export function planWeek(slots = DEFAULT_PLAN, names = COURSE_NAMES) {
       label = slot.label || 'Review'
       cells = SCHOOL_DAYS.map(() => 'Review (if one is due)')
     } else continue
+    cells = cells.map((cell, i) => onPlanDay(slot, i + 1) ? cell : null)
+    if (!cells.some(Boolean)) continue
     const last = rows[rows.length - 1]
     if (last && last.kind === slot.kind && slot.kind === 'course_lesson' && JSON.stringify(last.cells) === JSON.stringify(cells)) { last.times++; continue }
     rows.push({ kind: slot.kind, label, cells, times: 1, offline: slot.kind === 'offline' })

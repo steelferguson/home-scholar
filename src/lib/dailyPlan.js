@@ -55,6 +55,8 @@ export const PRACTICE_PARTNERS = {
 }
 
 export const WEEKDAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+export const PLAN_DAYS = [1, 2, 3, 4, 5, 6, 7]
+export const onPlanDay = (slot, day) => (slot.config?.iso_days ?? PLAN_DAYS).includes(day)
 // A rotation entry is a course slug or a group (an array of slugs) that
 // takes turns on its day (plan_slot_lesson() in scripts/daily_plan_v2.sql).
 export const isGroup = entry => Array.isArray(entry)
@@ -89,7 +91,7 @@ export function weekdayRotation(slot, courses = []) {
   const pairs = slot.config?.pairs || {}
   const name = entry => isGroup(entry) ? `${entryName(entry, slug => bySlug.get(slug))} in turn`
     : pairs[entry] && bySlug.has(pairs[entry]) ? `${bySlug.get(entry)} or ${bySlug.get(pairs[entry])}` : bySlug.get(entry)
-  const days = [1, 2, 3, 4, 5].map(d => [d, rotationPick(list, d, slug => bySlug.has(slug))])
+  const days = (slot.config.iso_days ?? [1, 2, 3, 4, 5]).map(d => [d, rotationPick(list, d, slug => bySlug.has(slug))])
   return days.some(([, slug]) => slug) ? days.map(([d, slug]) => `${WEEKDAY_NAMES[d - 1]} ${name(slug)}`).join(', ') : ''
 }
 
@@ -155,6 +157,7 @@ export function changeKind(slot, kind, courses) {
   const next = newSlot(kind, courses)
   const course = slot.config?.course || rotationCourses(slot.config?.courses)[0]
   if (course && next.config.course !== undefined) next.config.course = course
+  if (slot.config?.iso_days) next.config.iso_days = slot.config.iso_days
   next.label = slot.label || ''
   next.paid = slot.paid && canPay(next)
   return next
@@ -171,6 +174,8 @@ export function moveSlot(slots, index, by) {
 // Same checks as save_plan_template(); returns a message or null.
 export function slotProblem(slot) {
   const c = slot.config || {}
+  if ('iso_days' in c && (!Array.isArray(c.iso_days) || !c.iso_days.length || new Set(c.iso_days).size !== c.iso_days.length
+    || !c.iso_days.every(day => PLAN_DAYS.includes(day)))) return 'Choose at least one day for this activity.'
   if (!SLOT_KINDS.includes(slot.kind)) return 'Choose a kind of slot.'
   if ((slot.kind === 'course_lesson' || slot.kind === 'next_lesson') && !c.course) return 'Choose a course.'
   if (slot.kind === 'course_lesson' && !(Number.isInteger(Number(c.lesson_number)) && Number(c.lesson_number) >= 1)) return 'Choose a lesson number.'

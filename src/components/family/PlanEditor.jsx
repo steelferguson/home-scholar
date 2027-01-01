@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import PlanDays from './PlanDays'
 import { supabase } from '../../supabaseClient'
 import { queryData } from '../../hooks/useQuery'
 import { semesterFor } from '../../lib/parentProgress'
@@ -98,6 +99,8 @@ export default function PlanEditor({ child, courses, startOpen = false }) {
   const setConfig = (index, changes) => edit(index, { ...slots[index], config: { ...slots[index].config, ...changes } })
   const replaceConfig = (index, config) => edit(index, { ...slots[index], config })
   const problems = (slots || []).map(slotProblem)
+  const canSave = dirty && !problems.some(Boolean) && slots.length > 0
+  const save = () => run(async () => { await rpc('save_plan_template', { p_slots: toTemplateJson(slots) }); await load() }, 'Template saved. It starts tomorrow.')
   const hasReviews = today.some(underReview)
   const canSkip = today.some(step => !step.completed && !step.skipped && !underReview(step))
   const kidsCourses = courses.filter(course => course.audience === 'kids')
@@ -112,6 +115,8 @@ export default function PlanEditor({ child, courses, startOpen = false }) {
     <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? `Hide ${child.name}’s plan` : `Edit ${child.name}’s plan`}</button>
     {open && !slots && !error && <p role="status">Loading plan…</p>}
     {open && slots && <>
+      <PlanDays slots={slots} courses={courses} busy={busy} canSave={canSave} save={save}
+        edit={(i, s) => { setMessage(null); setError(null); edit(i, s) }} message={error ? 'Check the error below.' : (!dirty && message?.startsWith('Template saved') ? 'Weekly schedule saved.' : null)} />
       <h3>Today</h3>
       {today.length === 0 ? <p className="plan-slot-note">Nothing in today’s plan.</p> : today.map(step =>
         <div className="plan-today-row" key={step.slot} data-testid={`today-${child.name}-${step.slot}`}>
@@ -146,7 +151,7 @@ export default function PlanEditor({ child, courses, startOpen = false }) {
       <h3>Plan template {isDefault && !dirty ? '(the recommended plan)' : ''}</h3>
       <p className="plan-slot-note">Changes start tomorrow, or today after “Rebuild today”. Courses not added yet are skipped until they exist.</p>
       <div className="plan-summary" data-testid={`plan-summary-${child.name}`}>
-        <h4>Minutes in the app</h4>
+        <h4>Weekday minutes in the app</h4>
         <dl>{minutes.map((day, i) => <div key={i}><dt>{WEEKDAY_NAMES[i]}</dt><dd>{day.minutes}</dd></div>)}</dl>
         <p className="plan-slot-note">About, for a day with every step done.{minutes[0]?.review > 0 ? ` A review adds about ${minutes[0].review} when one is due.` : ''} Off-screen cards{slots.some(s => s.config?.once === true) ? ' and the one-time check-up' : ''} are not counted.</p>
         <p role="status" className={`plan-verdict ${verdict && !verdict.ok ? 'is-short' : ''}`} data-testid={`plan-verdict-${child.name}`}>
@@ -214,7 +219,7 @@ export default function PlanEditor({ child, courses, startOpen = false }) {
       </div>
       {dirty && verdict && <p className={`plan-verdict ${verdict.ok ? '' : 'is-short'}`} data-testid={`plan-verdict-save-${child.name}`}>{verdict.line}</p>}
       <div className="plan-actions">
-        <button type="button" disabled={busy || !dirty || problems.some(Boolean) || slots.length === 0} onClick={() => run(async () => { await rpc('save_plan_template', { p_slots: toTemplateJson(slots) }); await load() }, 'Template saved. It starts tomorrow.')}>Save {child.name}’s template</button>
+        <button type="button" disabled={busy || !canSave} onClick={save}>Save {child.name}’s template</button>
         {dirty && <button type="button" disabled={busy} onClick={() => run(load)}>Discard changes</button>}
         {!resetting && <button type="button" disabled={busy || (isDefault && !dirty)} onClick={() => setResetting(true)}>Reset to the recommended plan</button>}
       </div>

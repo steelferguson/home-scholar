@@ -22,5 +22,5 @@ export const hasTimesTables = (slots = []) => slots.some(({ config: c = {} }) =>
 export function swapInTimesTables(slots = []) {
   const at = slots.findLastIndex(s => ['course_lesson', 'next_lesson'].includes(s.kind) && s.config?.course === 'math-facts')
   if (at < 0 || hasTimesTables(slots)) return null
-  return slots.map((s, i) => (i === at ? { kind: 'next_lesson', config: { course: TIMES_TABLES }, paid: Boolean(s.paid), label: 'Times Tables' } : s))
+  return slots.map((s, i) => (i === at ? { kind: 'next_lesson', config: { course: TIMES_TABLES, ...(s.config.iso_days ? { iso_days: s.config.iso_days } : {}) }, paid: Boolean(s.paid), label: 'Times Tables' } : s))
 }

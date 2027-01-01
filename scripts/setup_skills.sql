@@ -274,7 +274,9 @@ DECLARE
 BEGIN
   SELECT coalesce(max(s.slot), 0) INTO v_slot FROM public.child_daily_steps s
   WHERE s.profile_id = p_profile_id AND s.school_day = p_day;
-  FOR t IN SELECT * FROM public.plan_template_rows(p_profile_id) LOOP
+  FOR t IN SELECT r.* FROM public.plan_template_rows(p_profile_id) r
+    WHERE NOT (r.config ? 'iso_days') OR (r.config->'iso_days') @> jsonb_build_array(extract(isodow from p_day)::integer)
+    ORDER BY r.pos LOOP
     -- A step kept from earlier today (finished or skipped) stands in for the
     -- first template slot with the same content, wherever that slot moved.
     v_kept := NULL;
