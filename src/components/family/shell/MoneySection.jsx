@@ -1,3 +1,4 @@
+import BuddySharing from './BuddySharing'
 import { useRef, useState } from 'react'
 import { supabase } from '../../../supabaseClient'
 import { useFamily } from '../../../hooks/useFamily'
@@ -80,6 +81,7 @@ export default function MoneySection({ profiles }) {
           <input id={`adjust-password-${child.id}`} name="password" type="password" autoComplete="current-password" required disabled={busy} />
           <button disabled={busy} data-money-tour="adjust">Adjust {child.name}’s balance</button>
         </form>
+        {disconnected !== child.id && disconnecting !== child.id && <BuddySharing child={child} />}
         {disconnecting === child.id ? <form className="money-adjust" onSubmit={event => disconnect(event, child.id)}>
           <label htmlFor={`disconnect-password-${child.id}`}>Confirm your parent password</label>
           <input id={`disconnect-password-${child.id}`} type="password" name="password" autoComplete="current-password" required disabled={busy} />

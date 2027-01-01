@@ -133,9 +133,9 @@ Home Base can read a linked child’s saved day for My Day and request hints fro
 
 ## Status
 
-_Last updated: 2026-12-31_
+_Last updated: 2027-01-01_
 
-**In review (2026-12-31)** · [Buddy suits](docs/BUDDY_SUITS.md) celebrate verified path milestones. New parent consent required for sharing.
+**In review (2027-01-01)** · Parents can manage [Buddy suit sharing](docs/BUDDY_SUITS.md) on an existing connection under Money. Changes require a fresh parent password.
 
 **Live** (database migrated + seeded on the production Supabase project):
 - **Lesson API v1** ([guide](docs/LESSON_API.md) · [OpenAPI](public/lesson-api.openapi.json)).

@@ -72,6 +72,16 @@ export const supabase = {
       localStorage.setItem('fixture:home-base-scope', name === 'create_home_base_grant' ? 'summary' : 'history')
       return { data: 'a'.repeat(64) }
     }
+    if (name === 'buddy_sharing_links') {
+      if (stranger || args.p_profile_id !== 'rush') return { data: [] }
+      return { data: [{ id: 'link-1', created: '2026-10-19T17:00:00Z', history: true, reports: false,
+        suits: localStorage.getItem('fixture:sharing') === 'true' }] }
+    }
+    if (name === 'set_buddy_sharing') {
+      if (stranger || !passwordConfirmed || args.p_profile_id !== 'rush' || args.p_link_id !== 'link-1') return { error: { code: '42501' } }
+      localStorage.setItem('fixture:sharing', JSON.stringify(args.p_enabled))
+      return { data: args.p_enabled }
+    }
     if (name === 'revoke_home_base_profile') {
       if (!passwordConfirmed || stranger || !initial.some(p => p.id === args.p_profile_id && p.role === 'child')) return { error: { code: '42501' } }
       localStorage.setItem('fixture:revoked-home-base', args.p_profile_id)
