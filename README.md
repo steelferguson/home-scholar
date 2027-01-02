@@ -106,6 +106,32 @@ Home Base coordinates teacher-guided blocks and the assigned adult's time
 around the household calendar. Scholar supplies learning content and the
 curriculum record; neither needs to duplicate the other's schedule.
 
+### Product goal: day-aware assigned learning
+
+Home Scholar should know which day it is in the household's configured time
+zone and use the parent's assigned plan for that date. Weekday homeschool
+plans and weekend practice are distinct; Saturday and Sunday must each be
+independently configurable rather than assuming five identical school days
+or copying the weekday curriculum onto the weekend.
+
+- On weekdays, Rush should open Scholar directly to a prominent **Today**
+  checklist of the lessons assigned for that day, in an appropriate order.
+  Show completed, pending parent review and remaining work, with the next
+  lesson easy to start. Keep the broader learning path and optional practice
+  available without confusing them with required work.
+- Let parents configure recurring plans by day of week, including separate
+  Saturday and Sunday plans, and adjust a specific date without rewriting
+  past assignments or progress. Weekend habits and rewards can continue
+  without requiring the full homeschool curriculum.
+- Use the same dated plan, stable assignment identities and verified
+  completion in the app, parent view and scoped API to Home Base/Buddy and
+  Sidney. A day boundary, refresh, or device change must not reset today's
+  work, double-pay a reward, or treat an unassigned day as a completed day.
+- Verify weekday, Saturday and Sunday behavior separately, including the
+  household-local midnight rollover, date-specific overrides, and already
+  completed lessons. This is the product expectation; verify the actual
+  learner experience rather than assuming a recurring schedule is enough.
+
 ### Product goal: everyday learning habits versus core curriculum
 
 Preserve the existing short daily habit set and configured learning
