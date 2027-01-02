@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { WorksheetLink } from '../Worksheet'
 import { useFamily } from '../../../hooks/useFamily'
 import { shortDate } from '../../../lib/report'
 import { reviewOffline } from './offlineReview.js'
@@ -64,6 +65,7 @@ export default function OfflineReview({ child, client, queue, today, refresh }) 
         <div>
           <p className="pd-muted">{shortDate(step.school_day)}, {step.school_day.slice(0,4)} · {step.label}</p>
           <h3>{step.title || step.label}</h3>
+          <WorksheetLink title={step.title} />
           <p className={pending ? 'pd-offline-pending' : 'pd-muted'}>{stateText[step.review_state]}</p>
           {step.review_state === 'correction' && step.school_day < today &&
             <p>Only today’s work can be sent again. Check the corrected work in person, then choose Record completion.</p>}

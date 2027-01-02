@@ -13,7 +13,7 @@
 // up early and must end with no course assigned.
 // Usage: node tests/full-setup-db.mjs [/abs/path/package.json with @electric-sql/pglite]
 import { createRequire } from 'node:module'
-import { readFile, access } from 'node:fs/promises'
+import { readFile, access, readdir } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { checkFamilyLedger } from './family-ledger-db.mjs'
 import { checkLessonAgent } from './lesson-agent-db.mjs'
@@ -139,6 +139,50 @@ const GRADE2 = { 'math-facts': 8, 'math-strategies': 7, 'times-tables': 14, 'mat
   'mind-quest': 12, 'typing-1': 16, 'money-smart': 6, checkups: 4 }
 const NEW_COURSES = Object.keys(GRADE2).filter(s => s !== 'math-facts')
 const isoDow = day => ((new Date(`${day}T12:00:00Z`).getUTCDay() + 6) % 7) + 1
+
+// Audio rows depend on separate storage uploads. Check every bundled course
+// in both directions, including starter, optional and adult material.
+async function checkInventory(db) {
+  const root = new URL('../public/content/', import.meta.url)
+  const dirs = (await readdir(root, { withFileTypes: true })).filter(d => d.isDirectory() && d.name !== 'skills')
+  const catalog = await rows(db, "SELECT slug, audience, lesson_count FROM courses ORDER BY slug")
+  const kids = { ...GRADE2, 'writing-print': 28, 'easy-math': 2, 'spanish-easy': 4,
+    'spanish-kids-1': 3, 'sight-words': 8, 'jiu-jitsu': 34 }
+  assert.deepEqual(Object.fromEntries(catalog.filter(c => c.audience === 'kids').map(c => [c.slug, c.lesson_count])), kids)
+  assert.deepEqual(catalog.filter(c => !dirs.some(d => d.name === c.slug)).map(c => c.slug),
+    ['czech-2', 'english-connect-1', 'spanish-1'])
+  for (const { name } of dirs) {
+    const course = catalog.find(c => c.slug === name)
+    assert.ok(course, name)
+    const files = (await readdir(new URL(name + '/', root))).filter(f => f.endsWith('.json')).sort()
+    assert.equal(files.length, course.lesson_count, name)
+    const lessons = await rows(db, `SELECT lesson_number, content_url, lesson_type FROM lessons l
+      JOIN courses c ON c.id=l.course_id WHERE c.slug=$1 ORDER BY lesson_number`, [name])
+    assert.equal(lessons.length, files.length, name)
+    for (const [i, lesson] of lessons.entries()) {
+      const file = 'lesson_' + String(i + 1).padStart(2, '0') + '.json'
+      assert.equal(lesson.lesson_number, i + 1)
+      assert.equal(lesson.content_url, '/content/' + name + '/' + file)
+      const content = JSON.parse(await readFile(new URL(name + '/' + file, root), 'utf8'))
+      assert.equal(content.type, lesson.lesson_type, lesson.content_url)
+      if (name === 'math-facts') assert.equal(content.questions, 20)
+    }
+  }
+}
+
+async function checkWeekend(db, id) {
+  await db.exec('BEGIN')
+  await as(db, family)
+  const slots = ['Weekday', 'Math worksheet #23', 'Reading passage #1'].map((title, i) =>
+    ({ kind: 'offline', config: { title, iso_days: i ? [5 + i] : [1,2,3,4,5] } }))
+  await db.query('SELECT save_plan_template($1,$2)', [id, JSON.stringify(slots)])
+  for (const [i, day] of ['2027-01-15','2027-01-16','2027-01-17'].entries()) {
+    await db.query('SELECT plan_build_steps($1,$2::date)', [id, day])
+    assert.deepEqual(await rows(db, 'SELECT title,paid FROM child_daily_steps WHERE profile_id=$1 AND school_day=$2', [id,day]),
+      [{ title: slots[i].config.title, paid: false }])
+  }
+  await db.exec('ROLLBACK')
+}
 
 // What every finished setup must hold.
 async function check(db, label) {
@@ -281,6 +325,8 @@ async function enrolFixtures(db) {
     }
     assert.equal(log.length, fresh.length * 2 - 3)
     const rush = await profile(db, 'Rush')
+    await checkInventory(db)
+    await checkWeekend(db, rush)
     checkWeek(await week(db, rush), 'fresh')
     await db.exec('DELETE FROM child_daily_steps')
     const steps = await today(db, rush)
