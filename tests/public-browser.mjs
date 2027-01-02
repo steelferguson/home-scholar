@@ -3,7 +3,7 @@
 // the child lands on the course dashboard with only the free courses; a Math
 // Facts set earns 10 coins, a repeat 5, and a Spanish Quest round only its own
 // game coins. A brand-new public account adds a child by nickname with the free
-// courses ticked, the sign-in view sends one neutral "Forgot password?" link, and the sign-up view shows the privacy line. Delete account needs the password and ends on sign-in. The parent page is main's shell with only Family, Account and Support for a public account; every family section's URL typed directly lands on Family. The unlocked parent page (Support for a public account, the Guide for the family; never the locked Parent access screen or a child screen) links Privacy and Help, and both static pages load. Then the mirror for the family account (no delete): Rush on the plan page,
+// courses ticked, the sign-in view sends one neutral "Forgot password?" link, and the sign-up view shows the privacy line. Delete account needs the password (the account email for a Google sign-up) and ends on sign-in. The parent page is main's shell with only Family, Account and Support for a public account; every family section's URL typed directly lands on Family. The unlocked parent page (Support for a public account, the Guide for the family; never the locked Parent access screen or a child screen) links Privacy and Help, and both static pages load. Then the mirror for the family account (no delete): Rush on the plan page,
 // Zinc's wallet card and cents. The fixture mirrors setup_public_access.sql and
 // the public branch of finish_free_choice() (tests/profile-backend.js).
 // Usage: node tests/profiles-serve.mjs & node tests/public-browser.mjs [/abs/path/package.json with playwright]
@@ -310,7 +310,8 @@ try {
   const deleteButton = page.getByRole('button', { name: 'Delete account', exact: true })
   await deleteButton.click()
   await page.getByText('This deletes your account, every child and all progress. It cannot be undone.').waitFor()
-  await page.getByRole('form', { name: 'Your account' }).getByText('Signed in with Google? Lock parent controls, then use the password setup link first.', { exact: true }).waitFor({ timeout: 3000 })
+  await page.getByLabel('Password', { exact: true }).waitFor({ timeout: 3000 })
+  assert.equal(await page.getByLabel('Type your account email to confirm').count(), 0, 'a password account is asked for its password')
   await page.getByRole('button', { name: 'Cancel', exact: true }).click()
   assert.equal(await page.getByLabel('Password', { exact: true }).count(), 0, 'cancel closes the confirm')
   await deleteButton.click()
@@ -325,6 +326,24 @@ try {
   await page.getByRole('heading', { name: 'Sign in' }).waitFor()
   assert.ok((await page.evaluate(() => localStorage.getItem('fixture:touched'))).includes('rpc:delete_my_account'))
   assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('home-scholar:'))), [], 'no local state left for the account')
+  assert.deepEqual(errors, [])
+
+  // A Google sign-up has no password: it types its account email instead.
+  await signIn('newcomer')
+  await page.evaluate(() => localStorage.setItem('fixture:google', '1'))
+  await page.goto(`${base}/parent/account`)
+  await deleteButton.click()
+  assert.equal(await page.getByLabel('Password', { exact: true }).count(), 0, 'no password is asked for')
+  const emailField = page.getByLabel('Type your account email to confirm')
+  await emailField.fill('other@example.test')
+  await page.getByRole('button', { name: 'Delete everything' }).click()
+  await page.getByRole('alert').filter({ hasText: 'That is not the email for this account.' }).waitFor()
+  assert.ok(!(await page.evaluate(() => localStorage.getItem('fixture:touched') || '')).includes('rpc:delete_my_account'), 'a wrong email calls nothing')
+  await page.screenshot({ path: `${shots}/home-scholar-public-delete-google.png`, fullPage: true })
+  await emailField.fill('Newcomer@example.test')
+  await page.getByRole('button', { name: 'Delete everything' }).click()
+  await page.getByRole('heading', { name: 'Sign in' }).waitFor()
+  assert.ok((await page.evaluate(() => localStorage.getItem('fixture:touched'))).includes('rpc:delete_my_account'))
   assert.deepEqual(errors, [])
 
   // Family mirror: nothing changed.
@@ -379,5 +398,5 @@ try {
   }
 
   assert.deepEqual(errors, [])
-  console.log('PASS: public account sees no money, wallet, plan, printables, reports, check-ups or review queue; child lands on free courses; Math Facts +10 then +5 coins; Spanish Quest only its own round coins; a public parent set saves unpaid; no wallet or plan loads; a new public family adds children by nickname with the five free courses ticked and can change them; sign-up shows the privacy line; Forgot password? sends one neutral reset link (empty email sends nothing, failure says so); delete account needs the password and ends on sign-in with no local state; public parent shell has Family, Account and Support only, every family section URL lands on Family; family unchanged (main sections, no delete, Rush plan, Zinc cents); Privacy and Help in Support (public) and the Guide (family), never the locked Parent access screen or a child screen; /privacy.html and /support.html are the static pages; no page errors')
+  console.log('PASS: public account sees no money, wallet, plan, printables, reports, check-ups or review queue; child lands on free courses; Math Facts +10 then +5 coins; Spanish Quest only its own round coins; a public parent set saves unpaid; no wallet or plan loads; a new public family adds children by nickname with the five free courses ticked and can change them; sign-up shows the privacy line; Forgot password? sends one neutral reset link (empty email sends nothing, failure says so); delete account needs the password and ends on sign-in with no local state, and a Google sign-up types its email instead; public parent shell has Family, Account and Support only, every family section URL lands on Family; family unchanged (main sections, no delete, Rush plan, Zinc cents); Privacy and Help in Support (public) and the Guide (family), never the locked Parent access screen or a child screen; /privacy.html and /support.html are the static pages; no page errors')
 } finally { await browser.close() }

@@ -1,3 +1,10 @@
+// True only when Supabase lists the account's sign-ins and none is email and
+// password (a Google sign-up). Unknown counts as having a password.
+export function noPassword(user) {
+  const providers = user.identities?.map(identity => identity.provider) || user.app_metadata?.providers || []
+  return providers.length > 0 && !providers.includes('email')
+}
+
 // The authenticated parent session persists until a child is selected.
 // Parent controls opened from a child require fresh authentication and stay temporary.
 export function createFamilyStore(client, user, storage) {
@@ -18,6 +25,7 @@ export function createFamilyStore(client, user, storage) {
     publish({ unlocked: false, active })
   }
   return {
+    noPassword: Boolean(user.noPassword),
     subscribe: fn => { listeners.add(fn); return () => listeners.delete(fn) },
     getSnapshot: () => state,
     lock,
@@ -97,11 +105,16 @@ export function createFamilyStore(client, user, storage) {
       try { for (const courseId of courseIds) await this.assign(data.id, courseId, true) }
       catch { throw Object.assign(new Error('Added, but we could not add the courses. Tick them below.'), { childAdded: true }) }
     },
-    // Public accounts only (the database refuses a family account).
-    async deleteAccount(password) {
+    // Public accounts only (the database refuses a family account). `entered` is
+    // the password, or the account's own email when it has no password.
+    async deleteAccount(entered) {
       if (!state.unlocked) throw new Error('Parent sign-in required.')
-      const { data, error } = await client.auth.signInWithPassword({ email: user.email, password })
-      if (error || data?.user?.id !== user.id) throw new Error('Check your password and try again.')
+      if (user.noPassword) {
+        if (!user.email || entered.trim().toLowerCase() !== user.email.toLowerCase()) throw new Error('That is not the email for this account. Check it and try again.')
+      } else {
+        const { data, error } = await client.auth.signInWithPassword({ email: user.email, password: entered })
+        if (error || data?.user?.id !== user.id) throw new Error('Check your password and try again.')
+      }
       const deleted = await client.rpc('delete_my_account')
       if (deleted.error) throw new Error('We couldn’t delete your account. Please try again.')
       storage.removeItem(key)
