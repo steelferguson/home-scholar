@@ -492,7 +492,38 @@ To preview visual/quiz lesson content locally, run `npm run dev` and open
 npm run dev
 ```
 
-## Current Courses
+## Curriculum inventory
+
+The [ordered setup](scripts/README.md) registers 781 bundled lessons. The
+fresh-database check in `tests/full-setup-db.mjs` compares every content
+directory, lesson number, URL and player type with the resulting catalog.
+These counts describe the repository. A family’s installed seeds, selected
+courses and saved plans determine availability.
+
+| Area | Child courses and lesson counts |
+|---|---|
+| Math | Math Facts 8, Math Strategies 7, Times Tables 14, Math Ideas 52, Math Practice 85, Easy Math 2, Money Smart 6 |
+| Reading | Reading 120, Reading Detective 13, Chapter Stories 30, Sight Words 8 |
+| Language arts | Word Work 36, Grammar 36, Grammar Ideas 17, Writing 42, Handwriting 28 |
+| Science and social studies | Science 20, Science Practice 31, Social Studies 20, Social Studies Practice 33 |
+| Languages and enrichment | Spanish Quest 3, Easy Spanish 4, Mind Quest 12, Typing 16, Jiu Jitsu 34 |
+| Placement and review | Checkups 4 |
+
+The 26 child courses contain 681 lessons. The other 100 bundled lessons
+belong to 11 adult courses in communication, software, ML and guitar.
+Preview material for the learner under Parent → Progress. Keep answer keys
+with the adult. Handwriting and Jiu Jitsu have separate enrollment steps.
+
+For paper work, use [Parent → Plan → Add worksheet](docs/PARENT_GUIDE.md#assign-a-worksheet).
+The printed weekly checklist covers all seven days. A check on paper has no
+effect on the saved plan until a parent confirms the work.
+
+### Separately uploaded audio
+
+These durations and lesson totals assume the audio uploads are complete.
+A fresh setup creates the first three course records. Harmony requires
+the separate `harmony-1` record before running `scripts/upload_harmony.py`.
+
 
 | Course | Lessons | Duration |
 |--------|---------|----------|

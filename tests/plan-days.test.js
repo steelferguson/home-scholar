@@ -19,7 +19,7 @@ test('changes preserve days and page estimates follow the same rules as the buil
   assert.deepEqual(changeKind(slots[1],'review',[]).config.iso_days,[2])
   assert.deepEqual(swapInTimesTables(slots)[1].config.iso_days,[2])
   assert.deepEqual(toTemplateJson(slots)[0].config.iso_days,[2,6])
-  assert.deepEqual(planWeek(slots)[0].cells,[null,'Practice',null,null,null])
+  assert.deepEqual(planWeek(slots)[0].cells,[null,'Practice',null,null,null,'Practice',null])
   assert.equal(weekMinutes(slots)[0].minutes,0)
   assert.equal(forecastDay(new Map(),slots,'2027-01-02').length,1)
   assert.equal(forecastDay(new Map(),slots,'2027-01-03').length,0)

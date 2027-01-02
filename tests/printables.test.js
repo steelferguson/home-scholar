@@ -216,20 +216,20 @@ test('every reading passage prints its questions with an answer for each', () =>
   assert.deepEqual(paperQuestions({ questions: [{ type: 'mystery' }] }), [])
 })
 
-test('the default plan prints as a weekday checklist', () => {
+test('the default plan prints as a seven-day checklist', () => {
   const rows = planWeek(DEFAULT_PLAN)
   assert.ok(!rows.some(r => r.label === 'Getting started'), 'the once-only check is left out')
   const facts = rows.find(r => r.label === 'Math Facts')
   assert.equal(facts.times, 4)
   assert.equal(facts.cells[0], 'Math Facts x 4')
   const words = rows.find(r => r.cells[0] === 'Word Work')
-  assert.deepEqual(words.cells, ['Word Work', 'Grammar', 'Word Work', 'Writing', 'Grammar'])
+  assert.deepEqual(words.cells.slice(0, 5), ['Word Work', 'Grammar', 'Word Work', 'Writing', 'Grammar'])
   const enrich = rows.find(r => r.cells[0] === 'Science')
-  assert.deepEqual(enrich.cells, ['Science', 'Science', 'Social Studies', 'Social Studies', 'Mind Quest, Typing or Spanish Quest'], 'Friday names the group that takes turns')
+  assert.deepEqual(enrich.cells.slice(0, 5), ['Science', 'Science', 'Social Studies', 'Social Studies', 'Mind Quest, Typing or Spanish Quest'], 'Friday names the group that takes turns')
   const reading = rows.find(r => r.cells[0] === 'Reading Detective')
-  assert.deepEqual(reading.cells, ['Reading Detective', 'Reading', 'Reading Detective', 'Reading', 'Reading Detective'])
+  assert.deepEqual(reading.cells.slice(0, 5), ['Reading Detective', 'Reading', 'Reading Detective', 'Reading', 'Reading Detective'])
   assert.ok(rows.some(r => r.offline && r.cells[0] === 'Read a real book for 20 minutes'))
-  assert.ok(rows.every(r => r.cells.length === 5))
+  assert.ok(rows.every(r => r.cells.length === 7))
 })
 
 test('personalized practice picks math skills in progress and fails soft', () => {

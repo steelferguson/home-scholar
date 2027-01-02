@@ -123,6 +123,7 @@ test('book logs this week: one per book per day', () => {
 
 test('which offline step opens the reading log', () => {
   assert.equal(stepForm({ kind: 'offline', title: 'Read a real book for 20 minutes', label: 'Reading time' }), 'reading_log')
+  assert.equal(stepForm({ kind: 'offline', title: 'Reading passage #1', label: 'Reading comprehension' }), null)
   assert.equal(stepForm({ kind: 'offline', title: 'Writing on paper', label: 'Writing' }), null)
   assert.equal(stepForm({ kind: 'offline', title: 'Build a block tower', label: 'Hands-on' }), null)
   assert.equal(stepForm({ kind: 'offline', title: 'Anything', form: 'reading_log' }), 'reading_log')
