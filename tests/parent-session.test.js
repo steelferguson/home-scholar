@@ -41,11 +41,11 @@ test('explicit lock persists across reload even without a previous child', async
   const reopened = create(); await reopened.load()
   assert.equal(reopened.getSnapshot().active, null); assert.equal(reopened.getSnapshot().unlocked, false)
 })
-test('a new account with no profile chosen stays unlocked when the tab is left', async () => {
-  for (const rows of [[], [{ id: 'sam', role: 'child' }]]) {
+test('with no profile chosen, leaving the tab locks only once the account has a child', async () => {
+  for (const [rows, unlocked] of [[[], true], [[{ id: 'sam', role: 'child' }], false]]) {
     const { create } = fixture(rows); const store = create(); await store.load()
     assert.equal(store.getSnapshot().active, null); assert.equal(store.getSnapshot().unlocked, true)
     store.background()
-    assert.equal(store.getSnapshot().unlocked, true)
+    assert.equal(store.getSnapshot().unlocked, unlocked)
   }
 })
