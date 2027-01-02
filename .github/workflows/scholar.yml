@@ -1,0 +1,40 @@
+name: Scholar checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
+      - name: Install disposable test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund playwright@1.66.1 @electric-sql/pglite@0.6.4
+          "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check setup, catalog, rewards and API in memory
+        run: node tests/full-setup-db.mjs "$RUNNER_TEMP/tools/package.json"
+      - name: Check child and parent flows on a fresh local fixture
+        env:
+          SCREENSHOT_DIR: ${{ runner.temp }}
+        run: |
+          node tests/profiles-serve.mjs &
+          fixture=$!
+          trap 'kill "$fixture"' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 --fail --silent --show-error http://127.0.0.1:5191/ >/dev/null
+          for name in worksheet offline-review printables plan; do
+            node "tests/$name-browser.mjs" "$RUNNER_TEMP/tools/package.json"
+          done
