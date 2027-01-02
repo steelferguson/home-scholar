@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { chicagoDate, addDays } from '../../../lib/skills'
-import { buildCsv, recordsFileName, subjectName, shortDate, compactResult } from '../../../lib/report'
+import { buildCsv, recordsFileName, subjectName, shortDate, compactResult, shareOrDownload } from '../../../lib/report'
+import { isNativeShell } from '../../../lib/nativeBridge'
+import { useAction } from '../shell/useAction'
 import { loadRecords, useLoad } from './reportApi'
 import { LoadState } from './Common'
 
@@ -12,13 +14,17 @@ export default function RecordsTab({ client, child }) {
   const [range, setRange] = useState({ from: addDays(today, -13), to: today })
   const [draft, setDraft] = useState(range)
   const load = useLoad(() => loadRecords(client, child.id, range.from, range.to), `${child.id}:${range.from}:${range.to}`)
-  const download = rows => {
-    const blob = new Blob([buildCsv(rows)], { type: 'text/csv;charset=utf-8' })
-    const url = URL.createObjectURL(blob)
-    const a = Object.assign(document.createElement('a'), { href: url, download: recordsFileName(child.name, range.from, range.to) })
+  const { busy, error, run } = useAction()
+  const download = file => {
+    const url = URL.createObjectURL(file)
+    const a = Object.assign(document.createElement('a'), { href: url, download: file.name })
     document.body.appendChild(a); a.click(); a.remove()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
+  const exportCsv = rows => run(() => shareOrDownload({
+    text: buildCsv(rows), name: recordsFileName(child.name, range.from, range.to),
+    nav: navigator, touch: isNativeShell || window.matchMedia('(pointer: coarse)').matches, download,
+  }))
   return <div data-testid="report-records">
     <h3 className="rp-weektitle"><span className="rp-printonly">{child.name}: </span>Records, {shortDate(range.from)} to {shortDate(range.to)}</h3>
     <p className="rp-muted rp-noprint">Dates, subjects, lessons and results, for your own files or if {child.name} goes back to school. Texas does not require these.</p>
@@ -29,10 +35,11 @@ export default function RecordsTab({ client, child }) {
     </form>
     <LoadState load={load}>{rows => <>
       <div className="rp-actions rp-noprint">
-        <button type="button" className="rp-btn is-primary" disabled={!rows.length} onClick={() => download(rows)}>Download CSV</button>
+        <button type="button" className="rp-btn is-primary" disabled={busy || !rows.length} onClick={() => exportCsv(rows)}>Download CSV</button>
         <button type="button" className="rp-btn" onClick={() => window.print()}>Print</button>
         <span className="rp-muted">{rows.length} {rows.length === 1 ? 'record' : 'records'}</span>
       </div>
+      {error && <p role="alert" className="rp-note rp-noprint">{error}</p>}
       {rows.length === 0 ? <p className="rp-note">No records in these dates.</p>
         : <div className="rp-scroll"><table className="rp-table rp-records" data-testid="records-table">
           <thead><tr><th scope="col">Date</th><th scope="col">Subject</th><th scope="col">Lesson</th><th scope="col">Result</th></tr></thead>

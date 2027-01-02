@@ -222,5 +222,19 @@ export function buildCsv(rows, columns = RECORD_COLUMNS) {
   return `${lines.join('\r\n')}\r\n`
 }
 export const recordsFileName = (name, from, to) => `${String(name || 'child').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'child'}-records-${from}-to-${to}.csv`
+// Hands the CSV over. The iOS app's web view ignores blob downloads, so a touch
+// device that can share files gets the share sheet. A desktop always downloads,
+// even where its browser could share. share() must run in the same tap, so
+// nothing is awaited before it. No title: iOS would save it as a second file.
+// Closing the sheet is not an error.
+export async function shareOrDownload({ text, name, nav, touch, download }) {
+  const file = new File([text], name, { type: 'text/csv;charset=utf-8' })
+  if (!touch || !nav?.canShare?.({ files: [file] })) { download(file); return 'downloaded' }
+  try { await nav.share({ files: [file] }) } catch (err) {
+    if (err?.name === 'AbortError') return 'cancelled'
+    throw err
+  }
+  return 'shared'
+}
 // A record's result, shortened for the on-screen preview (the CSV keeps the full text).
 export const compactResult = text => String(text || '').replace(/ right first try/g, ' first try').replace(/earned (\d+) cents/g, '$1¢')
