@@ -168,7 +168,9 @@ Home Base can read a linked child’s saved day for My Day and request hints fro
 
 _Last updated: 2027-01-01_
 
-**In review (2027-01-01)** · Parents can manage [Buddy suit sharing](docs/BUDDY_SUITS.md) on an existing connection under Money. Changes require a fresh parent password.
+**Deployed (2027-01-01)** · Parents can manage [Buddy suit sharing](docs/BUDDY_SUITS.md) on an existing connection under Money. Changes require a fresh parent password and separate opt-in; a deployed control does not establish that an individual child's sharing is enabled.
+
+**Deployed day-aware plan (2027-01-01)** · Parent → Plan has independent weekday and weekend assignment controls ([#69](https://github.com/steelferguson/home-scholar/pull/69)); the child opens to Today with ordered assignments, progress and next action, with My Path separate ([#71](https://github.com/steelferguson/home-scholar/pull/71)). The live web release has passed synthetic browser and database checks; verify the actual child's weekday and weekend plans on the learner device.
 
 **Live** (database migrated + seeded on the production Supabase project):
 - **Lesson API v1** ([guide](docs/LESSON_API.md) · [OpenAPI](public/lesson-api.openapi.json)).
@@ -355,9 +357,11 @@ _Last updated: 2027-01-01_
 
 - **Second grade homeschool build-out** (`SECOND_GRADE_PLAN.md`, workstreams A
   to P plus a second round of practice, reviews and printables), in `main`
-  and on branch `claude/second-grade-round-2`, NOT yet on production: no SQL
-  has been run there and nothing is deployed. To go live: merge,
-  `vercel --prod`, then `scripts/README.md` list A in the Supabase SQL editor.
+  with the core school-day plan, learning path and Math Facts functionality
+  deployed. Individual course content, SQL seed/migration coverage, offline
+  assignments and parent review readiness must be verified separately; a web
+  release does not prove every course or fixture below is available to a child.
+  See [the setup guide](scripts/README.md) for required database steps.
   - Courses (content in `public/content/`): `reading-2` (120 passages with
     evidence questions, tappable glossary words, no read-aloud),
     `reading-skills` (Reading Detective, 13), `math-ideas`
