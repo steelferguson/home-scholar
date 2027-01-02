@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createFamilyStore } from '../src/lib/familyStore.js'
+import { createFamilyStore, noPassword } from '../src/lib/familyStore.js'
 import { createProgressStore } from '../src/lib/progressStore.js'
 import { visibleCourses, isAssigned } from '../src/lib/courseAccess.js'
 
@@ -14,7 +14,7 @@ function fixture(saved = 'zinc', assigned = [{ profile_id: 'zinc', course_id: 's
     from: table => table === 'course_assignments' ? assignmentsTable(assignments) : ({ select: () => ({ eq: () => ({ order: async () => ({ data: profiles }) }) }) }),
     rpc: async name => name === 'is_family_account' ? family : { error: { message: `unknown rpc ${name}` } },
   }
-  const create = () => createFamilyStore(client, { id: 'family', email: 'parent@example.test' }, storage)
+  const create = (account = {}) => createFamilyStore(client, { id: 'family', email: 'parent@example.test', ...account }, storage)
   return { create, client, storage, assignments }
 }
 function assignmentsTable(rows) {
@@ -183,6 +183,38 @@ test('deleting the account re-checks the password, then deletes, clears this acc
   assert.deepEqual(calls, ['delete_my_account', 'signOut:local'])
   assert.equal(storage.getItem('home-scholar:profile:family'), undefined)
   assert.equal(storage.getItem('home-scholar:child:family'), undefined)
+})
+test('an account with no password deletes by typing its own email', async () => {
+  const { create, client } = fixture('zinc', undefined, { data: false })
+  const calls = []
+  const rpc = client.rpc
+  client.rpc = async name => { calls.push(name); return name === 'delete_my_account' ? { data: null } : rpc(name) }
+  client.auth.signOut = async options => { calls.push(`signOut:${options?.scope}`); return {} }
+  const store = create({ noPassword: true }); await store.load()
+  await assert.rejects(store.deleteAccount('parent@example.test'), { message: 'Parent sign-in required.' })
+  await store.unlock('test-parent-password'); calls.length = 0
+  client.auth.signInWithPassword = async () => { calls.push('signInWithPassword'); return { error: true } }
+  for (const wrong of ['', 'other@example.test', 'test-parent-password']) {
+    await assert.rejects(store.deleteAccount(wrong), { message: 'That is not the email for this account. Check it and try again.' })
+  }
+  assert.deepEqual(calls, [], 'a wrong email calls nothing')
+  await store.deleteAccount('  Parent@Example.TEST ')
+  assert.deepEqual(calls, ['delete_my_account', 'signOut:local'])
+})
+test('a password account cannot delete by typing its email', async () => {
+  const { create, client } = fixture('zinc', undefined, { data: false })
+  const calls = []
+  const store = create({ noPassword: false }); await store.load(); await store.unlock('test-parent-password')
+  client.rpc = async name => { calls.push(name); return { data: null } }
+  await assert.rejects(store.deleteAccount('parent@example.test'), { message: 'Check your password and try again.' })
+  assert.deepEqual(calls, [])
+})
+test('only an account known to have no email sign-in counts as having no password', () => {
+  assert.equal(noPassword({ identities: [{ provider: 'google' }] }), true)
+  assert.equal(noPassword({ identities: [{ provider: 'google' }, { provider: 'email' }] }), false)
+  assert.equal(noPassword({ app_metadata: { providers: ['google'] } }), true)
+  assert.equal(noPassword({ app_metadata: { providers: ['email', 'google'] } }), false)
+  for (const unknown of [{}, { identities: [] }]) assert.equal(noPassword(unknown), false)
 })
 test('a failed delete keeps the account signed in and says so', async () => {
   const { create, client, storage } = fixture('zinc', undefined, { data: false })

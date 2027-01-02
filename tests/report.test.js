@@ -5,7 +5,7 @@ import {
   weekStart, shiftWeek, weekDays, weekLabel, currentWeekStart, canGoForward, shortDate, clockTime, timeSpan,
   pct, outOfTen, evidenceSentence, centsText, shapeReport, stepResult, dayStatus,
   coverage, coverageState, coverageSummary, sourceAvailability, csvField, buildCsv, recordsFileName, subjectName, compactResult,
-  subjectForCourse,
+  subjectForCourse, shareOrDownload,
 } from '../src/lib/report.js'
 import { minutesUsed, timeBudgetState, MAX_STEP_MINUTES, FIRST_STEP_MINUTES } from '../src/lib/timeBudget.js'
 import { sampleWeekReport } from './fixtures/report.js'
@@ -133,6 +133,53 @@ test('CSV quoting', () => {
   assert.equal(recordsFileName('Rush', '2026-12-01', '2026-12-31'), 'Rush-records-2026-12-01-to-2026-12-31.csv')
   assert.equal(compactResult('19 of 20 right first try, earned 10 cents'), '19 of 20 first try, 10¢')
   assert.equal(recordsFileName('', 'a', 'b'), 'child-records-a-to-b.csv')
+})
+
+// A navigator-like object that records what was shared.
+function fakeNavigator({ can = true, fail = null } = {}) {
+  const shared = []
+  return { shared, canShare: data => can && data.files.length === 1, share: async data => { shared.push(data); if (fail) throw fail } }
+}
+const exportCsv = async (nav, touch = true) => {
+  const downloads = []
+  const outcome = await shareOrDownload({ text: 'Date\r\n', name: 'Rush-records.csv', nav, touch, download: file => downloads.push(file) })
+  return { outcome, downloads }
+}
+
+test('CSV export: shares a CSV File when the device can share files', async () => {
+  const nav = fakeNavigator()
+  const { outcome, downloads } = await exportCsv(nav)
+  assert.equal(outcome, 'shared')
+  assert.equal(downloads.length, 0)
+  assert.equal(nav.shared.length, 1)
+  assert.deepEqual(Object.keys(nav.shared[0]), ['files'])
+  const [file] = nav.shared[0].files
+  assert.ok(file instanceof File)
+  assert.equal(file.name, 'Rush-records.csv')
+  assert.equal(file.type, 'text/csv;charset=utf-8')
+  assert.equal(await file.text(), 'Date\r\n')
+})
+
+test('CSV export: downloads when files cannot be shared, and always on a desktop', async () => {
+  const desktop = fakeNavigator()
+  for (const [nav, touch] of [[undefined, true], [{}, true], [fakeNavigator({ can: false }), true], [desktop, false]]) {
+    const { outcome, downloads } = await exportCsv(nav, touch)
+    assert.equal(outcome, 'downloaded')
+    assert.equal(downloads.length, 1)
+    assert.equal(downloads[0].name, 'Rush-records.csv')
+    assert.equal(await downloads[0].text(), 'Date\r\n')
+  }
+  assert.equal(desktop.shared.length, 0)
+})
+
+test('CSV export: closing the share sheet is not an error, and does not download', async () => {
+  const { outcome, downloads } = await exportCsv(fakeNavigator({ fail: new DOMException('Cancelled', 'AbortError') }))
+  assert.equal(outcome, 'cancelled')
+  assert.equal(downloads.length, 0)
+})
+
+test('CSV export: any other share failure reaches the caller', async () => {
+  await assert.rejects(exportCsv(fakeNavigator({ fail: new DOMException('Not allowed', 'NotAllowedError') })), { name: 'NotAllowedError', message: 'Not allowed' })
 })
 
 test('time budget: estimate from finish times', () => {

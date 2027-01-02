@@ -11,9 +11,11 @@ import { photoRpc, photoStorage } from './fixtures/paper-photos'
 // localStorage fixture:account = "stranger" (then reload) signs in a public
 // account: one child, Sam, and only the free courses (setup_public_access.sql).
 // "newcomer" is a brand-new public account with no profiles yet.
+// fixture:google makes the account a Google sign-up with no password.
 const account = localStorage.getItem('fixture:account')
 const stranger = account === 'stranger' || account === 'newcomer'
 const user = stranger ? { id: account, email: `${account}@example.test` } : { id: 'family', email: 'parent@example.test' }
+if (localStorage.getItem('fixture:google')) user.identities = [{ provider: 'google' }]
 const initial = account === 'newcomer' ? []
   : stranger ? [{ id: 'sam', user_id: 'stranger', name: 'Sam', role: 'child' }, { id: 'stranger-parent', user_id: 'stranger', name: 'Parent', role: 'parent' }]
   : [{ id: 'zinc', free_choice_profiles: { profile_id: 'zinc' }, user_id: 'family', name: 'Zinc', role: 'child' }, { id: 'rush', user_id: 'family', name: 'Rush', role: 'child' }, { id: 'parent', user_id: 'family', name: 'Parent', role: 'parent' }]
