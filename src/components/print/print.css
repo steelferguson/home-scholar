@@ -135,7 +135,8 @@
 .ps-table th, .ps-table td { border: 1.5px solid #000; padding: 0.05in 0.06in; vertical-align: top; text-align: left; }
 .ps-table th { font-size: 11pt; }
 .ps-log td { height: 1.05in; }
-.ps-plan td { height: 0.62in; font-size: 10.5pt; }
+.ps-plan { overflow-wrap: anywhere; line-height: 1.15; }
+.ps-plan td { height: 0.58in; font-size: 10pt; padding: 0.04in; }
 .ps-plan td .ps-ck { display: inline-block; width: 0.2in; height: 0.2in; border: 1.5px solid #000; margin-right: 0.06in; vertical-align: -0.04in; }
 .ps-plan th:first-child { width: 1.45in; }
 .ps-report { display: grid; gap: 0.12in; font-size: 13pt; }

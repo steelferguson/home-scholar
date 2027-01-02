@@ -1,3 +1,5 @@
+import { worksheetUrl } from './printables/worksheet.js'
+
 // Streaks, the weekly quest and weekly badges (SECOND_GRADE_PLAN.md 6.2).
 // The database (scripts/setup_engagement.sql, child_engagement()) is the real
 // rule; this file is the same rule in JavaScript so it can be unit tested, so
@@ -184,6 +186,7 @@ export function bookShelf(rows = [], today = chicagoDate()) {
 export function stepForm(step) {
   if (!step || step.kind !== 'offline') return null
   if (step.form) return step.form === 'reading_log' ? 'reading_log' : null
+  if (worksheetUrl(step.title)) return null
   return /\bread(ing)?\b/i.test(`${step.title || ''} ${step.label || ''}`) ? 'reading_log' : null
 }
 

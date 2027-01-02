@@ -13,7 +13,7 @@ export const COURSE_NAMES = {
   'social-practice': 'Social Studies Practice', 'math-strategies': 'Math Strategies', 'money-smart': 'Money Smart',
   'reading-stories': 'Chapter Stories', 'times-tables': 'Times Tables',
 }
-export const SCHOOL_DAYS = WEEKDAY_NAMES.slice(0, 5)
+export const SCHOOL_DAYS = WEEKDAY_NAMES
 
 // The week as a checklist: one row per plan step, one column per school day.
 // A cell is the thing to do that day, or null when the step does not happen.

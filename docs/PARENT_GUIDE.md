@@ -523,8 +523,9 @@ grown-up's page always last, so you can tear it off.
 - **Book report.** One page: title, author, characters, setting, beginning,
   middle and end, and a box to write or draw the favorite part.
 - **Weekly plan.** Your child's week as a checklist, subjects down the side
-  and Monday to Friday across, from their plan template (the default plan
-  if it cannot be read).
+  and Monday to Sunday across. It uses the recurring template. For a saved
+  day, including skips and completion, see Today. If loading fails, retry or
+  explicitly choose the sample week.
 
 Every sheet made from random problems shows a **sheet number** in its
 footer. Type that number into **Sheet number** (with the same settings) to
@@ -556,3 +557,21 @@ no required testing and no required reporting to the state. STAAR testing
 starts in third grade in public schools and does not apply to a homeschool.
 The second grade plan (`SECOND_GRADE_PLAN.md`) and the app's records can
 serve as the written curriculum.
+
+
+## Assign a worksheet
+
+1. In **Parent → Plan**, edit the child's plan. Under **Paper activity**,
+   choose addition with regrouping (12 problems) or reading comprehension
+   (one of 120 passages). Choose a number and tap **Add worksheet**.
+2. Select the days under **Lessons by day** and save. A number repeats the
+   same material each time. Keep the numbered card title for reprints.
+   For a new sheet, add a new number and remove the old slot. Changes start
+   tomorrow. **Skip today** affects only the current day.
+3. Open the saved card's print link in Plan or **Parent → Today**. Print
+   with the original settings. Keep the key for checking. Changing settings
+   in Printables only changes the preview and printout.
+4. The child taps **I did it** after working on paper. Check the sheet in
+   person. In **Parent → Today**, approve, return for correction or record
+   directly with the parent password. Check **Reports → This week** for the
+   original day's result. Opening or printing makes no progress or award.

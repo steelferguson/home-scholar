@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AddWorksheet, WorksheetLink } from './Worksheet'
 import PlanDays from './PlanDays'
 import { supabase } from '../../supabaseClient'
 import { queryData } from '../../hooks/useQuery'
@@ -205,6 +206,7 @@ export default function PlanEditor({ child, courses, startOpen = false }) {
         {slot.kind === 'offline' && slot.config.form === 'reading_log' && <p className="plan-slot-note">Opens the reading log: {child.name} writes down the book.</p>}
         {slot.kind === 'offline' && <>
           <label>Card title<input maxLength={120} value={slot.config.title || ''} onChange={event => setConfig(index, { title: event.target.value })} placeholder="Read a real book for 20 minutes" /></label>
+          {!slot.config.form && <WorksheetLink title={slot.config.title} />}
           <label>Note (optional)<input maxLength={300} value={slot.config.note || ''} onChange={event => setConfig(index, { note: event.target.value })} /></label>
         </>}
         {slot.kind === 'review' && <p className="plan-slot-note">Plans a lesson for a mastered skill that is due for review (needs scripts/setup_skills.sql). Skipped on days when nothing is due.</p>}
@@ -219,6 +221,7 @@ export default function PlanEditor({ child, courses, startOpen = false }) {
         </select>
         <button type="button" disabled={busy || slots.length >= 20} onClick={() => { setSlots([...slots, newSlot(addKind, courseChoices)]); setDirty(true) }}>Add slot</button>
       </div>
+      <AddWorksheet disabled={busy || slots.length >= 20} add={slot => { setSlots([...slots, slot]); setDirty(true) }} />
       {dirty && verdict && <p className={`plan-verdict ${verdict.ok ? '' : 'is-short'}`} data-testid={`plan-verdict-save-${child.name}`}>{verdict.line}</p>}
       <div className="plan-actions">
         <button type="button" disabled={busy || !canSave} onClick={save}>Save {child.name}’s template</button>
