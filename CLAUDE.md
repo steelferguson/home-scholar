@@ -120,8 +120,9 @@ All three have been run on the production project (July 2026).
   another localStorage scheme for this. Check: `tests/resume-browser.mjs`
 - Never let step navigation write progress on a completed lesson (it would
   un-complete it); replays of kid quiz rounds are practice — coins bank once
-- `usePlayerState` re-reads the DB row before every coin write (races);
-  a proper atomic-increment RPC is a known TODO
+- Game coins change only through `award_coins()` / `spend_coins()`
+  (`lib/coins.js`, `scripts/setup_coin_awards.sql`), never by writing
+  `player_state.coins`; an award's key is the attempt id, reused on retry
 - Kids UI: audio-first, big tap targets, no reading required, no punishment
   for wrong answers; generic platformer art only (no Nintendo IP)
 
@@ -136,5 +137,4 @@ All three have been run on the production project (July 2026).
   and `scripts/setup_plan_order.sql` (a test keeps the two in step)
 
 - Pre-generated Spanish TTS MP3s wired into question `audio_url`
-- Atomic coin increment RPC for arcade coins (wallet awards already go through `award_wallet()`)
 - More ML lessons/widgets (backprop, evaluation metrics, transformers e2e)

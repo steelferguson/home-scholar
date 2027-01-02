@@ -44,6 +44,7 @@ const SEEDS = {
   free_choice_profiles: (u, c) => [`insert into free_choice_profiles(profile_id) values ($1)`, [c]],
   flashcard_progress: (u, c, l, course, deck) => [`insert into flashcard_progress(profile_id, deck_id, card_key) values ($1, $2, '1+1')`, [c, deck]],
   wallet_entries: (u, c) => [`insert into wallet_entries(user_id, profile_id, cents, kind) values ($1, $2, 10, 'practice')`, [u, c]],
+  coin_awards: (u, c) => [`insert into coin_awards(key, profile_id, coins) values (gen_random_uuid(), $1, 10)`, [c]],
   learning_plans: (u, c) => [`insert into learning_plans(profile_id) values ($1)`, [c]],
 }
 

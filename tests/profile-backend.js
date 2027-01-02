@@ -106,6 +106,26 @@ export const supabase = {
       await supabase.from('user_progress').upsert({ profile_id: args.p_profile_id, user_id: user.id, lesson_id: args.p_lesson_id, status: 'completed' })
       return { data: repeat ? -1 : 0 }
     }
+    // Mirrors scripts/setup_coin_awards.sql. fixture:lose-award saves one award but loses its response.
+    if (name === 'award_coins' || name === 'spend_coins') {
+      const states = JSON.parse(localStorage.getItem('fixture:player_state') || '[]')
+      const receipts = JSON.parse(localStorage.getItem('fixture:coin-awards') || '[]')
+      let state = states.find(row => row.profile_id === args.p_profile_id)
+      if (!state) states.push(state = { user_id: user.id, profile_id: args.p_profile_id, coins: 0, streak_days: 0, last_played_at: null })
+      if (name === 'spend_coins') {
+        if (state.coins < args.p_coins) return { data: null }
+        state.coins -= args.p_coins
+      } else if (!receipts.includes(args.p_key)) {
+        state.coins += args.p_coins
+        localStorage.setItem('fixture:coin-awards', JSON.stringify([...receipts, args.p_key]))
+      }
+      localStorage.setItem('fixture:player_state', JSON.stringify(states))
+      if (name === 'award_coins' && localStorage.getItem('fixture:lose-award')) {
+        localStorage.removeItem('fixture:lose-award')
+        return { error: { message: 'Failed to fetch' } }
+      }
+      return { data: state.coins }
+    }
     if (stranger && FAMILY_ONLY_RPCS.includes(name)) return { error: { message: 'not available' } }
     if (name === 'offline_decisions_for_week') {
       if (stranger || !passwordConfirmed || args.p_profile_id !== 'rush' || !args.p_week_start) return { error: { code: '42501' } }
@@ -241,8 +261,11 @@ export const supabase = {
         if (remove) {
           rows = rows.filter(row => !filters.every(([k,v]) => row[k] === v)); localStorage.setItem(key, JSON.stringify(rows))
         } else if (payload) {
-          for (const item of Array.isArray(payload) ? payload : [payload]) {
-            rows = rows.filter(row => !(table !== 'profiles' && row.profile_id === item.profile_id
+          for (let item of Array.isArray(payload) ? payload : [payload]) {
+            // Like the database, an upsert of the streak keeps the coins.
+            if (table === 'player_state') item = { ...rows.find(row => row.profile_id === item.profile_id), ...item }
+            // quiz_results only ever inserts, so a repeated insert shows up as a second row.
+            rows = rows.filter(row => !(table !== 'profiles' && table !== 'quiz_results' && row.profile_id === item.profile_id
               && (table === 'course_assignments' ? row.course_id === item.course_id : item.card_key ? row.card_key === item.card_key : row.lesson_id === item.lesson_id)))
             rows.push(item)
           }

@@ -1,7 +1,7 @@
 import { useFamily } from './useFamily'
 import { useWallet } from './useWallet'
 import { useProgress } from './useProgress'
-import { addCoins } from './usePlayerState'
+import { awardCoins } from '../lib/coins'
 import { picksFreely, COINS_FIRST, COINS_REPEAT } from '../lib/courseAccess'
 import { supabase } from '../supabaseClient'
 
@@ -24,7 +24,7 @@ export function useFreeChoiceFinish({ withCoins = true } = {}) {
       return { cents: data }
     }
     const coins = withCoins ? (data === 0 ? COINS_FIRST : COINS_REPEAT) : 0
-    if (coins) await addCoins(active.user_id, active.id, coins)
+    if (coins) await awardCoins(supabase, active.id, coins, attemptId) // a retry sends the same attempt
     await Promise.allSettled([progress.retry()])
     return { coins }
   }

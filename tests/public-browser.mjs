@@ -143,7 +143,10 @@ try {
   await noFamilyWords('public Math Facts results')
   await page.screenshot({ path: `${shots}/home-scholar-public-math-earned.png` })
   await page.getByRole('button', { name: 'Play again' }).click()
+  // The repeat's coins are saved but the response is lost: the retry must not add them again (15 below, not 20).
+  await page.evaluate(() => localStorage.setItem('fixture:lose-award', '1'))
   await finishMathFactsSet({ fromIntro: false })
+  await page.getByRole('button', { name: 'Retry save' }).click()
   await page.getByTestId('earned').waitFor()
   assert.equal(await page.getByTestId('earned').innerText(), '+5 gems 💎')
   await page.getByRole('button', { name: 'Done' }).click()
@@ -151,7 +154,9 @@ try {
   assert.equal(await coins(), '15 💎')
 
   // Spanish Quest: the round banks its own coins (5 per first-try answer), with no second award.
+  // The coins are saved but the response is lost: "Retry save" sends only the coins again and shows the true balance.
   await page.goto(`${base}/course/spanish-kids-1/lesson/1`)
+  await page.evaluate(() => localStorage.setItem('fixture:lose-award', '1'))
   await page.getByRole('button', { name: /Let.s go/ }).click()
   for (const emoji of ['🐱', '🐶']) {
     await page.getByRole('button', { name: emoji }).first().waitFor()
@@ -159,7 +164,11 @@ try {
     await page.waitForTimeout(1300)
   }
   await page.getByText('2 / 2 first try').waitFor()
+  await page.getByRole('button', { name: 'Retry save' }).click()
   await page.getByText('+10 💎').waitFor()
+  await page.getByText('💎 25', { exact: true }).waitFor()
+  assert.equal(await page.getByRole('button', { name: 'Retry save' }).count(), 0)
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('fixture:quiz_results')).length), 1, 'the retry does not save the result twice')
   await page.getByRole('button', { name: 'All done for today' }).and(page.locator(':enabled')).waitFor()
   assert.equal(await page.getByTestId('earned').count(), 0, 'no second coin award for the round')
   await noFamilyWords('public Spanish Quest results')

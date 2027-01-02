@@ -34,7 +34,8 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
   const [screen, setScreen] = useState('intro') // intro | round | results | arcade
   const [roundResult, setRoundResult] = useState(null)
   const [saveError, setSaveError] = useState(null)
-  const { playerState, recordQuizResult, spendCoins } = usePlayerState(user.id)
+  const [unbanked, setUnbanked] = useState(null) // { coins, key } of a round whose coins did not save
+  const { playerState, bankCoins, recordQuizResult, spendCoins } = usePlayerState(user.id)
   const { active } = useFamily()
   const wallet = useWallet()
   const freeFinish = useFreeChoiceFinish({ withCoins: false }) // the round banks its own coins
@@ -67,6 +68,12 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
   const cheered = useRef(false) // this round's finish sound has played: not again for a retry or a saved finish
   const startRound = round => { cheered.current = Boolean(saved?.sent) && round?.index >= round?.total; setFrom(round); setPlaying(round); setSettled(false); setScreen('round') }
 
+  const bankRound = async round => {
+    setUnbanked(null)
+    try { await bankCoins(round.coins, round.key) }
+    catch { setUnbanked(round) }
+  }
+
   const handleRoundEnd = async (correct, total, coinsEarned, answers) => {
     // Grammar questions carry a skill; rounds without any report nothing.
     if (answers && !skillsSent.current) { skillsSent.current = true; void recordSkillResults(active?.id, lesson.id, quizSkillResults(answers)) }
@@ -82,6 +89,7 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
     setSettled(true)
     if (banked) {
       setCoinsBanked(true)
+      if (coinsEarned > 0) void bankRound({ coins: coinsEarned, key: attempt.current })
       try {
         await recordQuizResult(lesson.id, correct, total, coinsEarned)
         if (!freeFinish) onComplete()
@@ -180,7 +188,7 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
           <p className="text-white text-2xl font-bold mb-1">
             {roundResult.correct} / {roundResult.total} first try
           </p>
-          {roundResult.banked && !saveError ? (
+          {roundResult.banked && !saveError && !unbanked ? (
             <p className="text-yellow-300 text-3xl font-black mb-10 animate-pop">+{roundResult.coinsEarned} {ARCADE_GEM}</p>
           ) : (
             <p className="text-indigo-100 text-xl font-bold mb-10">Great practice! 💪</p>
@@ -189,6 +197,10 @@ export default function QuizGame({ user, lesson, onExit, onComplete, finishPlan,
 
           {pending && <p role="status">Saving your lesson…</p>}
           {earnError && (finishPlan || freeFinish) && <button onClick={() => handleRoundEnd(roundResult.correct, roundResult.total, roundResult.coinsEarned)}>Retry save</button>}
+          {unbanked && <>
+            <p role="alert" className="text-xl font-bold text-green-200">Couldn’t save this step.</p>
+            <button onClick={() => bankRound(unbanked)}>Retry save</button>
+          </>}
           <div className="flex flex-col gap-4 w-full max-w-xs">
             <button
               onClick={startArcade}
