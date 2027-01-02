@@ -160,6 +160,8 @@ async function check(db, label) {
   assert.deepEqual((await rows(db, `SELECT slug FROM courses WHERE tier = 'free' ORDER BY slug`)).map(r => r.slug),
     ['easy-math', 'math-facts', 'spanish-easy', 'spanish-kids-1', 'times-tables'], `${label}: the free courses`)
   assert.equal((await rows(db, `SELECT count(*)::int AS n FROM courses WHERE tier <> 'free' AND tier <> 'family'`))[0].n, 0, `${label}: no paid course`)
+  assert.deepEqual(await rows(db, `SELECT slug, tier FROM flashcard_decks ORDER BY slug`),
+    [{ slug: 'math-facts', tier: 'free' }, { slug: 'spelling-2', tier: 'family' }], `${label}: only the math-facts deck is free`)
   // Plan order: set for the listed lessons only (a course not seeded is skipped), and the kind check keeps investigation and paper.
   const seeded = new Set((await rows(db, 'SELECT slug FROM courses')).map(r => r.slug))
   const ordered = Object.entries(PLAN_ORDER).filter(([slug]) => seeded.has(slug)).reduce((n, [, table]) => n + Object.keys(table).length, 0)
